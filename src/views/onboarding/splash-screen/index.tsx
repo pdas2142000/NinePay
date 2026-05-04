@@ -1,11 +1,22 @@
-import { View, Text } from 'react-native';
+/**React Imports */
+import { ActivityIndicator, Image, View } from 'react-native';
 import React from 'react';
-import { splashScreenStyles as styles } from './styles';
 
+/*Local Import*/
+import { splashScreenStyles as styles } from './styles';
+import { colors, ms } from '../../../theme';
+
+/*Main export*/
 const SplashScreen: React.FC = () => {
     return (
         <View style={styles.np_container}>
-            <Text style={styles.np_text}>SplashScreen</Text>
+            <View style={styles.np_logo_box}>
+                <Image
+                    source={require('@images/Logo.png')}
+                    style={styles.np_image}
+                />
+            </View>
+            <ActivityIndicator size={ms(20)} color={colors.np_primary} />
         </View>
     );
 };

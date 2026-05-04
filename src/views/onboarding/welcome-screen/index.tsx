@@ -1,0 +1,53 @@
+/**React Imports */
+import { View, Image, Text, TouchableOpacity } from 'react-native';
+import React from 'react';
+
+/*Local Import*/
+import { WelcomeScreenStyles as styles } from './styles';
+import { colors, IconProps, ms } from '../../../theme';
+
+/** Liabary*/
+import LinearGradient from 'react-native-linear-gradient';
+
+/*Icons*/
+import RightIcon from '@svgs/right.svg';
+
+/*Main export*/
+const WelcomeScreen: React.FC = () => {
+    return (
+        <View style={styles.np_container}>
+            <LinearGradient
+                colors={['#2F3790', '#41489A', '#2A3285']}
+                locations={[0, 0.5, 1]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 0, y: 1 }}
+                style={styles.np_content}
+            >
+                <View style={styles.np_image_box}>
+                    <Image
+                        source={require('@images/stater_screen.png')}
+                        style={styles.np_image}
+                    />
+                </View>
+                <View style={styles.np_stater_text_container}>
+                    <Text style={styles.np_stater_header}>
+                        Welcome To NinePay!
+                    </Text>
+                    <Text style={styles.np_stater_text}>
+                        India’s PIN-based fintech super app enabling partners to
+                        earn stable, scalable B2B income easily.
+                    </Text>
+                    <TouchableOpacity activeOpacity={0.6} style={styles.np_btn}>
+                        <Text style={styles.np_btn_text}>Get Started</Text>
+                        <RightIcon
+                            {...IconProps(ms(20))}
+                            fill={colors.np_white}
+                        />
+                    </TouchableOpacity>
+                </View>
+            </LinearGradient>
+        </View>
+    );
+};
+
+export default WelcomeScreen;

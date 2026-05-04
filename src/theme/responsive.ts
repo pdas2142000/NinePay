@@ -15,3 +15,10 @@ export const ms = (size: number, factor: number = 0.5) =>
 export const isTab = DeviceInfo.isTablet();
 
 export const isSmallDevice = width < 362;
+
+export const IconProps = (size:number) => {
+    return {
+        width: ms(size),
+        height: ms(size)
+    }
+}

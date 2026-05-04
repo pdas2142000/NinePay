@@ -7,4 +7,5 @@ export const colors = {
     np_black: '#000000',
     np_orange: '#ff6600',
     np_green: '#077A2D',
+    np_white: '#ffffff',
 };

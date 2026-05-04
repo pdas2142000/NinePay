@@ -1,11 +1,12 @@
+/**React Imports */
 import { View } from 'react-native';
 import React from 'react';
-import SplashScreen from './src/views/onboarding/splash-screen';
+import WelcomeScreen from './src/views/onboarding/welcome-screen';
 
 const App = () => {
     return (
         <View style={{ flex: 1 }}>
-            <SplashScreen />
+            <WelcomeScreen />
         </View>
     );
 };
