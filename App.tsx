@@ -1,13 +1,56 @@
 /**React Imports */
-import { View } from 'react-native';
-import React from 'react';
-import WelcomeScreen from './src/views/onboarding/welcome-screen';
+import React, { useEffect, useState } from 'react';
+/** Liabary*/
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Toaster } from 'sonner-native';
+import { NavigationContainer } from '@react-navigation/native';
+import AppNavigation from './src/navigation/stack-navigation';
+import { AuthProvider } from './src/context/auth-context/AuthContext';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import NetInfo from '@react-native-community/netinfo';
+import NetworkErrorScreen from './src/views/onboarding/network-error-screen';
 
 const App = () => {
+    const [IsConnected, SetIsConnected] = useState<boolean | null>(true);
+
+    useEffect(() => {
+        const unsubscribe = NetInfo.addEventListener((state) => {
+            SetIsConnected(state.isConnected);
+        });
+
+        return () => {
+            unsubscribe();
+        };
+    }, []);
+
+    const queryClient = new QueryClient();
     return (
-        <View style={{ flex: 1 }}>
-            <WelcomeScreen />
-        </View>
+        <>
+            <GestureHandlerRootView style={{ flex: 1 }}>
+                <SafeAreaProvider>
+                    <QueryClientProvider client={queryClient}>
+                        {IsConnected ? (
+                            <>
+                                <NavigationContainer>
+                                    <AuthProvider>
+                                        <AppNavigation />
+                                    </AuthProvider>
+                                </NavigationContainer>
+                                <Toaster
+                                    {...{
+                                        closeButton: true,
+                                        duration: 1500,
+                                    }}
+                                />
+                            </>
+                        ) : (
+                            <NetworkErrorScreen />
+                        )}
+                    </QueryClientProvider>
+                </SafeAreaProvider>
+            </GestureHandlerRootView>
+        </>
     );
 };
 

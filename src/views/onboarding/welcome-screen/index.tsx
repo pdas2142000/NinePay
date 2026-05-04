@@ -1,5 +1,5 @@
 /**React Imports */
-import { View, Image, Text, TouchableOpacity } from 'react-native';
+import { View, Image, Text, TouchableOpacity, ScrollView } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
@@ -8,12 +8,14 @@ import { colors, IconProps, ms } from '../../../theme';
 
 /** Liabary*/
 import LinearGradient from 'react-native-linear-gradient';
+import { useNavigation } from '@react-navigation/native';
 
 /*Icons*/
 import RightIcon from '@svgs/right.svg';
 
 /*Main export*/
 const WelcomeScreen: React.FC = () => {
+    const Navigation = useNavigation<any>();
     return (
         <View style={styles.np_container}>
             <LinearGradient
@@ -23,28 +25,34 @@ const WelcomeScreen: React.FC = () => {
                 end={{ x: 0, y: 1 }}
                 style={styles.np_content}
             >
-                <View style={styles.np_image_box}>
-                    <Image
-                        source={require('@images/stater_screen.png')}
-                        style={styles.np_image}
-                    />
-                </View>
-                <View style={styles.np_stater_text_container}>
-                    <Text style={styles.np_stater_header}>
-                        Welcome To NinePay!
-                    </Text>
-                    <Text style={styles.np_stater_text}>
-                        India’s PIN-based fintech super app enabling partners to
-                        earn stable, scalable B2B income easily.
-                    </Text>
-                    <TouchableOpacity activeOpacity={0.6} style={styles.np_btn}>
-                        <Text style={styles.np_btn_text}>Get Started</Text>
-                        <RightIcon
-                            {...IconProps(ms(20))}
-                            fill={colors.np_white}
+                <ScrollView showsVerticalScrollIndicator={false}>
+                    <View style={styles.np_image_box}>
+                        <Image
+                            source={require('@images/stater_screen.png')}
+                            style={styles.np_image}
                         />
-                    </TouchableOpacity>
-                </View>
+                    </View>
+                    <View style={styles.np_stater_text_container}>
+                        <Text style={styles.np_stater_header}>
+                            Welcome To NinePay!
+                        </Text>
+                        <Text style={styles.np_stater_text}>
+                            India’s PIN-based fintech super app enabling
+                            partners to earn stable, scalable B2B income easily.
+                        </Text>
+                        <TouchableOpacity
+                            activeOpacity={0.6}
+                            style={styles.np_btn}
+                            onPress={() => Navigation.navigate('LoginScreen')}
+                        >
+                            <Text style={styles.np_btn_text}>Get Started</Text>
+                            <RightIcon
+                                {...IconProps(ms(20))}
+                                fill={colors.np_white}
+                            />
+                        </TouchableOpacity>
+                    </View>
+                </ScrollView>
             </LinearGradient>
         </View>
     );
