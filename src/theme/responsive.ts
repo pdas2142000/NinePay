@@ -1,4 +1,7 @@
+/**React Imports */
 import { Dimensions } from 'react-native';
+
+/** Liabary*/
 import { scale, verticalScale, moderateScale } from 'react-native-size-matters';
 import DeviceInfo from 'react-native-device-info';
 
