@@ -11,6 +11,10 @@ import { LoginBuilder } from '../../../components/forms/core';
 import { Control } from 'react-hook-form';
 import { LoginFormValues } from '../types/AuthFormTypes';
 
+/** Icons */
+import CheckIcon from '@svgs/check.svg';
+import { colors, IconProps, ms } from '../../../theme';
+
 /*Types*/
 interface LoginFormProps {
     control: Control<LoginFormValues>;
@@ -32,13 +36,13 @@ const LoginForm: React.FC<LoginFormProps> = ({ control }) => {
                     onPress={() => setRemember(!remember)}
                     activeOpacity={0.7}
                 >
-                    <View
-                        style={[
-                            styles.np_checkbox,
-                            remember && styles.np_checked_box,
-                        ]}
-                    >
-                        {remember && <View style={styles.np_inner_tick} />}
+                    <View style={[styles.np_checkbox]}>
+                        {remember && (
+                            <CheckIcon
+                                {...IconProps(ms(12))}
+                                fill={colors.np_primary}
+                            />
+                        )}
                     </View>
                     <Text style={styles.np_remember_text}>Remember me</Text>
                 </TouchableOpacity>

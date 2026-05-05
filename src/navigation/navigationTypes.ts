@@ -11,7 +11,7 @@ export type AuthStackParamList = {
     LoginScreen: undefined;
     WelcomeScreen: undefined;
     RegisterScreen: undefined;
-    ForgetPassword: undefined;
+    ForgotScreen: undefined;
 };
 export type ContentStackParamList = {
     HomeScreen: undefined;

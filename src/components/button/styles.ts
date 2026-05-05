@@ -4,7 +4,8 @@ import { colors, fonts, ms } from '../../theme';
 export const ButtonStyles = StyleSheet.create({
     np_button_wrapper: {
         width: '100%',
-        borderRadius: ms(10),
+        height: ms(45),
+        borderRadius: ms(100),
         overflow: 'hidden',
         marginTop: ms(20),
     },

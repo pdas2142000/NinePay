@@ -5,7 +5,10 @@ import { KeyboardTypeOptions } from 'react-native';
 /*Icons*/
 import UserIdIcon from '@svgs/user-id.svg';
 import PasswordIcon from '@svgs/password.svg';
-import { LoginFormValues } from '../../../views/auth/types/AuthFormTypes';
+import {
+    ForgetFormValues,
+    LoginFormValues,
+} from '../../../views/auth/types/AuthFormTypes';
 
 export const LoginBuilder = (control: Control<LoginFormValues>) => {
     return [
@@ -30,6 +33,21 @@ export const LoginBuilder = (control: Control<LoginFormValues>) => {
             keyboardType: 'numeric' as KeyboardTypeOptions,
             Icon: PasswordIcon,
             size: 17,
+        },
+    ];
+};
+
+export const ForgetBuilder = (control: Control<ForgetFormValues>) => {
+    return [
+        {
+            name: 'userId',
+            parent: 'Forgot',
+            type: 'text',
+            label: true,
+            placeholder: true,
+            control: control,
+            Icon: UserIdIcon,
+            size: 15,
         },
     ];
 };

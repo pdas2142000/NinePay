@@ -1,35 +1,10 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms, spacing } from '../../../theme';
+import { colors, fonts, ms } from '../../../theme';
 
 export const LoginScreenStyles = StyleSheet.create({
-    np_container: {
-        flex: 1,
-        backgroundColor: colors.np_background,
-    },
-    np_content: {
-        paddingHorizontal: spacing.md,
-        flex: 1,
-    },
-    np_image_box: {
-        width: ms(150),
-        height: ms(100),
-        marginTop: ms(45),
-        alignSelf: 'center',
-    },
-    np_image: {
-        width: '100%',
-        height: '100%',
-        resizeMode: 'contain',
-    },
-    np_title: {
-        fontFamily: fonts.Font_600,
-        color: colors.np_primary,
-        fontSize: ms(23),
-        marginTop: ms(15),
-        textAlign: 'center',
-    },
+    
     np_form_content: {
-        marginTop: ms(25),
+        marginTop: ms(30),
     },
     np_row: {
         marginTop: ms(10),
@@ -64,29 +39,14 @@ export const LoginScreenStyles = StyleSheet.create({
         marginLeft: ms(8),
         fontSize: ms(14),
         fontFamily: fonts.Font_500,
-        color: colors.np_black + 'AB',
+        color: colors.np_gray,
     },
     np_forgot_text: {
         fontSize: ms(14),
-        color: colors.np_primary,
-        fontFamily: fonts.Font_600,
-    },
-    np_footer_container: {
-        alignItems: 'center',
-        marginTop: ms(20),
-        flexDirection: 'row',
-        justifyContent: 'center',
-        gap: ms(5),
-    },
-    np_text: {
-        color: colors.np_gray, // gray
-        fontSize: ms(14),
-    },
-    np_link: {
-        color: colors.np_primary,
-        fontSize: ms(14),
-        fontFamily: fonts.Font_600,
+        color: colors.np_orange + '8A',
+        fontFamily: fonts.Font_500,
         textDecorationLine: 'underline',
-        textDecorationColor: colors.np_primary,
+        textDecorationColor: colors.np_orange + '8A',
     },
+   
 });
