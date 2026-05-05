@@ -41,8 +41,8 @@ export const InputFormStyles = StyleSheet.create({
     },
     np_error: {
         color: colors.np_error,
-        fontSize: isTab ? ms(12) : ms(13),
+        fontSize: isTab ? ms(12) : ms(12),
         paddingTop: ms(4),
-        fontFamily: fonts.Font_700,
+        fontFamily: fonts.Font_500,
     },
 });

@@ -5,16 +5,24 @@ import React from 'react';
 /*Local Import*/
 import { LoginScreenStyles as styles } from './styles';
 import LoginForm from './LoginForm';
+import { LoginFormValues } from '../types/AuthFormTypes';
 
 /** Liabary*/
 import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Components */
 import Button from '../../../components/button/Button';
+import { LoginSchema } from '../../../components/forms/core/schemas';
 
 /*Main export*/
 const LoginScreen: React.FC = () => {
-    const { control } = useForm<any>();
+    const { control, handleSubmit } = useForm<LoginFormValues>({
+        resolver: yupResolver(LoginSchema),
+    });
+    const OnSubmit = (data: LoginFormValues) => {
+        console.log(data);
+    };
     return (
         <View style={styles.np_container}>
             <ScrollView
@@ -40,7 +48,7 @@ const LoginScreen: React.FC = () => {
                         <Button
                             {...{
                                 title: 'Login',
-                                onPress: () => console.log('Login'),
+                                onPress: handleSubmit(OnSubmit),
                                 loading: false,
                                 disabled: false,
                             }}

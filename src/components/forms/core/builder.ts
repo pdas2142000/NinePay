@@ -5,8 +5,9 @@ import { KeyboardTypeOptions } from 'react-native';
 /*Icons*/
 import UserIdIcon from '@svgs/user-id.svg';
 import PasswordIcon from '@svgs/password.svg';
+import { LoginFormValues } from '../../../views/auth/types/AuthFormTypes';
 
-export const LoginBuilder = (control: Control<any>) => {
+export const LoginBuilder = (control: Control<LoginFormValues>) => {
     return [
         {
             name: 'userId',

@@ -9,10 +9,11 @@ import { LoginBuilder } from '../../../components/forms/core';
 
 /** Liabary*/
 import { Control } from 'react-hook-form';
+import { LoginFormValues } from '../types/AuthFormTypes';
 
 /*Types*/
 interface LoginFormProps {
-    control: Control<any>;
+    control: Control<LoginFormValues>;
 }
 
 /*Main export*/
