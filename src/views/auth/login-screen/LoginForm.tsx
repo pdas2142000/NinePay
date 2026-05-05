@@ -6,10 +6,11 @@ import React, { useState } from 'react';
 import { LoginScreenStyles as styles } from './styles';
 import { InputForm } from '../../../components/forms/fields';
 import { LoginBuilder } from '../../../components/forms/core';
+import { LoginFormValues } from '../types/AuthFormTypes';
 
 /** Liabary*/
 import { Control } from 'react-hook-form';
-import { LoginFormValues } from '../types/AuthFormTypes';
+import { useNavigation } from '@react-navigation/native';
 
 /** Icons */
 import CheckIcon from '@svgs/check.svg';
@@ -23,6 +24,8 @@ interface LoginFormProps {
 /*Main export*/
 const LoginForm: React.FC<LoginFormProps> = ({ control }) => {
     const [remember, setRemember] = useState<boolean>(false);
+    const Navigation = useNavigation<any>();
+
     return (
         <View style={styles.np_form_content}>
             {LoginBuilder(control).map((item, index) => {
@@ -47,7 +50,7 @@ const LoginForm: React.FC<LoginFormProps> = ({ control }) => {
                     <Text style={styles.np_remember_text}>Remember me</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                    onPress={() => console.log('Forgot Password')}
+                    onPress={() => Navigation.navigate('ForgotScreen')}
                 >
                     <Text style={styles.np_forgot_text}>Forgot password?</Text>
                 </TouchableOpacity>

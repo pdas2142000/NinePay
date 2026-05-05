@@ -5,13 +5,22 @@ import React from 'react';
 /*Local Import*/
 import { AuthLayoutStyles as styles } from './styles';
 
+/** Liabary*/
+import { useNavigation } from '@react-navigation/native';
+
+/** Icons */
+import LeftIcon from '@svgs/left.svg';
+import { colors, IconProps } from '../../../theme';
+import { ms } from 'react-native-size-matters';
+
 /*Types*/
 interface AuthLayoutProps {
     children: React.ReactNode;
-    title?: string;
-    subText?: string;
+    title: string;
+    subText: string;
     footerText?: string;
     footerLink?: string;
+    isGoback?: boolean;
 }
 
 /*Main export*/
@@ -19,7 +28,11 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     children,
     title,
     subText,
+    footerText,
+    footerLink,
+    isGoback,
 }) => {
+    const Navigation = useNavigation<any>();
     return (
         <View style={styles.np_container}>
             <ScrollView
@@ -39,11 +52,34 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                             <Text style={styles.np_sub_text}>{subText}</Text>
                         </View>
                         {children}
+
                         <View style={styles.np_footer_container}>
-                            <Text style={styles.np_text}>New to NinePay?</Text>
-                            <TouchableOpacity>
-                                <Text style={styles.np_link}>Join Us</Text>
-                            </TouchableOpacity>
+                            {isGoback ? (
+                                <TouchableOpacity
+                                    activeOpacity={0.8}
+                                    onPress={() => Navigation.goBack()}
+                                    style={styles.np_goback_container}
+                                >
+                                    <LeftIcon
+                                        {...IconProps(ms(17))}
+                                        fill={colors.np_black}
+                                    />
+                                    <Text style={styles.np_goback_link}>
+                                        Go Back
+                                    </Text>
+                                </TouchableOpacity>
+                            ) : (
+                                <>
+                                    <Text style={styles.np_text}>
+                                        {footerText || ''}
+                                    </Text>
+                                    <TouchableOpacity activeOpacity={0.8}>
+                                        <Text style={styles.np_link}>
+                                            {footerLink || ''}
+                                        </Text>
+                                    </TouchableOpacity>
+                                </>
+                            )}
                         </View>
                     </View>
                 </View>

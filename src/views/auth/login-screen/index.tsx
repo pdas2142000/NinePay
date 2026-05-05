@@ -11,7 +11,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Components */
 import Button from '../../../components/button/Button';
-import { LoginSchema } from '../../../components/forms/core/schemas';
+import { LoginSchema } from '../../../components/forms/core';
 import AuthLayout from '../auth-layout';
 
 /*Main export*/

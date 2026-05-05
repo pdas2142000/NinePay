@@ -1,9 +1,15 @@
+/**React Imports */
 import { Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import React from 'react';
+
+/*Local Import*/
 import { ButtonStyles as styles } from './styles';
-import LinearGradient from 'react-native-linear-gradient';
 import { colors } from '../../theme';
 
+/** Liabary*/
+import LinearGradient from 'react-native-linear-gradient';
+
+/*Types*/
 interface ButtonProps {
     title: string;
     onPress: () => void;
@@ -11,6 +17,7 @@ interface ButtonProps {
     disabled?: boolean;
 }
 
+/**Main Export*/
 const Button: React.FC<ButtonProps> = ({
     title,
     onPress,

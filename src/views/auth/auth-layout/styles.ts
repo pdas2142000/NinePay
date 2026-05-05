@@ -55,4 +55,14 @@ export const AuthLayoutStyles = StyleSheet.create({
         textDecorationLine: 'underline',
         textDecorationColor: colors.np_primary,
     },
+    np_goback_container: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(2),
+    },
+    np_goback_link: {
+        color: colors.np_black,
+        fontSize: ms(13),
+        fontFamily: fonts.Font_500,
+    },
 });
