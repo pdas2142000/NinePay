@@ -1,4 +1,5 @@
 /**Screens*/
+import LoginScreen from '../views/auth/login-screen';
 import HomeScreen from '../views/content/home-screen';
 import WelcomeScreen from '../views/onboarding/welcome-screen';
 
@@ -12,6 +13,11 @@ export const AuthScreens: AuthScreenConfig[] = [
     {
         name: 'WelcomeScreen',
         component: WelcomeScreen,
+        options: { animation: 'simple_push' },
+    },
+    {
+        name: 'LoginScreen',
+        component: LoginScreen,
         options: { animation: 'simple_push' },
     },
 ];

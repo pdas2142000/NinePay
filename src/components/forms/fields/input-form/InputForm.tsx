@@ -1,0 +1,142 @@
+/**React Imports */
+import {
+    View,
+    Text,
+    TextInputProps,
+    TextInput,
+    TouchableOpacity,
+} from 'react-native';
+
+import React, { useState } from 'react';
+
+/*Local Import*/
+import { InputFormStyles as styles } from './styles';
+import Formfields from '../../core/formFields.json';
+import { colors, IconProps, isTab, ms } from '../../../../theme';
+
+/**Liabary */
+import { Controller } from 'react-hook-form';
+
+/*Icons*/
+import EyeIcon from '@svgs/eye.svg';
+import EyeSlashIcon from '@svgs/eye_slash.svg';
+
+/*Types*/
+interface CustomInputProps {
+    name: string;
+    control: any;
+    parent?: string;
+    type?: string;
+    label?: boolean;
+    keyboardType?: TextInputProps['keyboardType'];
+    isPasswordShow?: boolean;
+    Icon?: any;
+    isDisabled?: boolean;
+    size?: number;
+}
+
+/*Main export*/
+export const InputForm: React.FC<CustomInputProps> = ({
+    name,
+    control,
+    parent,
+    type,
+    label,
+    keyboardType,
+    isPasswordShow,
+    Icon,
+    size,
+    isDisabled,
+}) => {
+    const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
+
+    const Fields: Record<string, any> = Formfields;
+    const FieldName = parent ? Fields[parent][name] : Fields[name];
+
+    return (
+        <Controller
+            name={name}
+            control={control}
+            render={({
+                field: { onChange, onBlur, value },
+                fieldState: { error },
+            }) => {
+                return (
+                    <View style={[styles.np_input_wrap]}>
+                        {label ? (
+                            <Text style={styles.np_form_label}>
+                                {FieldName?.label} <Text />
+                                <Text style={{ color: colors.np_gray }}>
+                                    {FieldName?.optional}
+                                </Text>
+                            </Text>
+                        ) : null}
+                        <View
+                            style={[
+                                styles.np_wrapper,
+                                type === 'textarea' ? styles.np_textarea : null,
+                            ]}
+                        >
+                            {Icon && (
+                                <View style={styles.np_icon_box}>
+                                    <Icon
+                                        {...IconProps(ms(size || 15))}
+                                        fill={colors.np_black}
+                                    />
+                                </View>
+                            )}
+                            <TextInput
+                                style={[
+                                    styles.np_input_field,
+                                    type === 'textarea'
+                                        ? styles.np_textarea
+                                        : null,
+                                ]}
+                                placeholder={FieldName?.placeholder || ''}
+                                value={value || ''}
+                                onBlur={onBlur}
+                                onFocus={onBlur}
+                                onChangeText={onChange}
+                                placeholderTextColor={colors.np_gray + 'BD'}
+                                autoCapitalize="none"
+                                multiline={type === 'textarea' ? true : false}
+                                keyboardType={keyboardType}
+                                cursorColor={colors.np_black}
+                                secureTextEntry={
+                                    type === 'password' && !isPasswordVisible
+                                }
+                                editable={!isDisabled}
+                            />
+                            {type === 'password' && (
+                                <TouchableOpacity
+                                    style={{ marginRight: ms(10) }}
+                                    onPress={() =>
+                                        setIsPasswordVisible(!isPasswordVisible)
+                                    }
+                                >
+                                    {isPasswordVisible ? (
+                                        <EyeIcon
+                                            {...IconProps(isTab ? 18 : 20)}
+                                            fill={colors.np_gray + '47'}
+                                        />
+                                    ) : (
+                                        <EyeSlashIcon
+                                            {...IconProps(isTab ? 18 : 20)}
+                                            fill={colors.np_gray + '75'}
+                                        />
+                                    )}
+                                </TouchableOpacity>
+                            )}
+                        </View>
+                        {error && (
+                            <Text style={styles.np_error}>
+                                {' '}
+                                {error.message}{' '}
+                            </Text>
+                        )}
+                    </View>
+                );
+            }}
+        />
+    );
+};

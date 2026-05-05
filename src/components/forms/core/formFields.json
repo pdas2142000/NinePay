@@ -1,0 +1,30 @@
+{
+    "Login": {
+        "userId": {
+            "label": "User ID / Phone *",
+            "placeholder": "Enter your User ID or Phone Number",
+            "validation": {
+                "pattern": "^(?:[6-9]\\d{9}|[a-zA-Z][a-zA-Z0-9_]{2,49})$"
+            },
+            "errors": {
+                "required": "User ID or Phone number is required",
+                "max": "Must be less than 50 characters",
+                "valid": "Enter a valid User ID or 10-digit mobile number"
+            }
+        },
+        "password": {
+            "label": "Password *",
+            "placeholder": "Enter password",
+            "validation": {
+                "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$"
+            },
+            "errors": {
+                "required": "password is required",
+                "minlength": {
+                    "value": 8,
+                    "message": "password must be at least 8 characters long"
+                }
+            }
+        }
+    }
+}
