@@ -1,6 +1,14 @@
 /**React Imports */
-import { View, Image, Text, TouchableOpacity, ScrollView } from 'react-native';
-import React from 'react';
+import {
+    View,
+    Image,
+    Text,
+    TouchableOpacity,
+    ScrollView,
+    Animated,
+    Easing,
+} from 'react-native';
+import React, { useEffect, useRef } from 'react';
 
 /*Local Import*/
 import { WelcomeScreenStyles as styles } from './styles';
@@ -16,6 +24,25 @@ import RightIcon from '@svgs/right.svg';
 /*Main export*/
 const WelcomeScreen: React.FC = () => {
     const Navigation = useNavigation<any>();
+    const translateX = useRef(new Animated.Value(0)).current;
+    useEffect(() => {
+        Animated.loop(
+            Animated.sequence([
+                Animated.timing(translateX, {
+                    toValue: 4, // move right
+                    duration: 600,
+                    easing: Easing.inOut(Easing.ease),
+                    useNativeDriver: true,
+                }),
+                Animated.timing(translateX, {
+                    toValue: 0, // move back
+                    duration: 600,
+                    easing: Easing.inOut(Easing.ease),
+                    useNativeDriver: true,
+                }),
+            ]),
+        ).start();
+    });
     return (
         <View style={styles.np_container}>
             <LinearGradient
@@ -46,10 +73,16 @@ const WelcomeScreen: React.FC = () => {
                             onPress={() => Navigation.navigate('LoginScreen')}
                         >
                             <Text style={styles.np_btn_text}>Get Started</Text>
-                            <RightIcon
-                                {...IconProps(ms(20))}
-                                fill={colors.np_white}
-                            />
+                            <View style={styles.np_btn_icon}>
+                                <Animated.View
+                                    style={{ transform: [{ translateX }] }}
+                                >
+                                    <RightIcon
+                                        {...IconProps(ms(22))}
+                                        fill={colors.np_white}
+                                    />
+                                </Animated.View>
+                            </View>
                         </TouchableOpacity>
                     </View>
                 </ScrollView>
