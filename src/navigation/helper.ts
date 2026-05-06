@@ -1,6 +1,7 @@
 /**Screens*/
 import ForgotScreen from '../views/auth/forgot-screen';
 import LoginScreen from '../views/auth/login-screen';
+import RegisterScreen from '../views/auth/register-sccreen';
 import HomeScreen from '../views/content/home-screen';
 import WelcomeScreen from '../views/onboarding/welcome-screen';
 
@@ -24,6 +25,11 @@ export const AuthScreens: AuthScreenConfig[] = [
     {
         name: 'ForgotScreen',
         component: ForgotScreen,
+        options: { animation: 'simple_push' },
+    },
+    {
+        name: 'RegisterScreen',
+        component: RegisterScreen,
         options: { animation: 'simple_push' },
     },
 ];

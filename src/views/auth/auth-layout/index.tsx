@@ -21,6 +21,7 @@ interface AuthLayoutProps {
     footerText?: string;
     footerLink?: string;
     isGoback?: boolean;
+    screenName?: string;
 }
 
 /*Main export*/
@@ -31,6 +32,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     footerText,
     footerLink,
     isGoback,
+    screenName,
 }) => {
     const Navigation = useNavigation<any>();
     return (
@@ -51,7 +53,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                             <Text style={styles.np_title}>{title}</Text>
                             <Text style={styles.np_sub_text}>{subText}</Text>
                         </View>
-                        {children}
+                        <View style={{ flexGrow: 1 }}>{children}</View>
 
                         <View style={styles.np_footer_container}>
                             {isGoback ? (
@@ -73,7 +75,12 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                                     <Text style={styles.np_text}>
                                         {footerText || ''}
                                     </Text>
-                                    <TouchableOpacity activeOpacity={0.8}>
+                                    <TouchableOpacity
+                                        activeOpacity={0.8}
+                                        onPress={() =>
+                                            Navigation.navigate(screenName)
+                                        }
+                                    >
                                         <Text style={styles.np_link}>
                                             {footerLink || ''}
                                         </Text>

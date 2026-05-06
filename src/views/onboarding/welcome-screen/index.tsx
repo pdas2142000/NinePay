@@ -25,6 +25,7 @@ import RightIcon from '@svgs/right.svg';
 const WelcomeScreen: React.FC = () => {
     const Navigation = useNavigation<any>();
     const translateX = useRef(new Animated.Value(0)).current;
+
     useEffect(() => {
         Animated.loop(
             Animated.sequence([
@@ -35,7 +36,7 @@ const WelcomeScreen: React.FC = () => {
                     useNativeDriver: true,
                 }),
                 Animated.timing(translateX, {
-                    toValue: 0, // move back
+                    toValue: -1, // move back
                     duration: 600,
                     easing: Easing.inOut(Easing.ease),
                     useNativeDriver: true,
@@ -43,6 +44,7 @@ const WelcomeScreen: React.FC = () => {
             ]),
         ).start();
     });
+
     return (
         <View style={styles.np_container}>
             <LinearGradient

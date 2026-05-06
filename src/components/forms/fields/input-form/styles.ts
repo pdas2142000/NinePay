@@ -6,8 +6,8 @@ export const InputFormStyles = StyleSheet.create({
         marginBottom: ms(10),
     },
     np_form_label: {
-        color: colors.np_black,
-        fontFamily: fonts.Font_600,
+        color: colors.np_text,
+        fontFamily: fonts.Font_500,
         fontSize: isTab ? ms(15) : ms(13),
         marginBottom: ms(5),
     },
@@ -16,9 +16,9 @@ export const InputFormStyles = StyleSheet.create({
         borderRadius: ms(100),
         flexDirection: 'row',
         alignItems: 'center',
-        borderWidth: ms(1),
+        borderWidth: ms(0.8),
         backgroundColor: colors.np_gray + '0D',
-        borderColor: colors.np_gray + '47',
+        borderColor: colors.np_border,
         overflow: 'hidden',
     },
     np_icon_box: {
@@ -35,7 +35,7 @@ export const InputFormStyles = StyleSheet.create({
     np_input_field: {
         paddingRight: ms(10),
         fontSize: isTab ? ms(14) : ms(14),
-        fontFamily: fonts.Font_500,
+        fontFamily: fonts.Font_600,
         letterSpacing: ms(0.5),
         flex: 1,
     },

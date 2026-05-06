@@ -27,8 +27,9 @@ const LoginScreen: React.FC = () => {
             {...{
                 title: 'Welcome Back!',
                 subText: 'Please login to your account',
-                footerText: 'New to NinePay? ',
-                footerLink: 'Join Us',
+                footerText: 'Don’t have an account? ',
+                footerLink: 'Join NinePay!',
+                screenName: 'RegisterScreen',
             }}
         >
             <LoginForm

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms, spacing } from '../../../theme';
+import { colors, fonts, haddingFonts, ms, spacing } from '../../../theme';
 
 export const AuthLayoutStyles = StyleSheet.create({
     np_container: {
@@ -22,10 +22,10 @@ export const AuthLayoutStyles = StyleSheet.create({
         resizeMode: 'contain',
     },
     np_title_container: {
-        marginTop: ms(12),
+        marginTop: ms(10),
     },
     np_title: {
-        fontFamily: fonts.Font_600,
+        fontFamily: haddingFonts.Font_600,
         color: colors.np_text,
         fontSize: ms(28),
         textAlign: 'center',
@@ -35,13 +35,15 @@ export const AuthLayoutStyles = StyleSheet.create({
         color: colors.np_gray,
         fontSize: ms(13),
         textAlign: 'center',
+        marginTop: ms(-8),
     },
     np_footer_container: {
         alignItems: 'center',
-        marginTop: ms(20),
+        marginBottom: ms(20),
         flexDirection: 'row',
         justifyContent: 'center',
         gap: ms(5),
+        // backgroundColor: 'red',
     },
     np_text: {
         color: colors.np_gray, // gray

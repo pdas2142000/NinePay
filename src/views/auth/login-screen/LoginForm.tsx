@@ -39,7 +39,16 @@ const LoginForm: React.FC<LoginFormProps> = ({ control }) => {
                     onPress={() => setRemember(!remember)}
                     activeOpacity={0.7}
                 >
-                    <View style={[styles.np_checkbox]}>
+                    <View
+                        style={[
+                            styles.np_checkbox,
+                            {
+                                borderColor: remember
+                                    ? colors.np_primary
+                                    : colors.np_gray,
+                            },
+                        ]}
+                    >
                         {remember && (
                             <CheckIcon
                                 {...IconProps(ms(12))}

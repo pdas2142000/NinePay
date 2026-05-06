@@ -2,9 +2,8 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '../../../theme';
 
 export const LoginScreenStyles = StyleSheet.create({
-    
     np_form_content: {
-        marginTop: ms(30),
+        marginTop: ms(40),
     },
     np_row: {
         marginTop: ms(10),
@@ -48,5 +47,4 @@ export const LoginScreenStyles = StyleSheet.create({
         textDecorationLine: 'underline',
         textDecorationColor: colors.np_orange + '8A',
     },
-   
 });
