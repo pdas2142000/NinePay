@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import {fonts, ms } from '../../theme';
+import { fonts, ms } from '../../theme';
 
 export const StatusButtonStyles = StyleSheet.create({
     np_status_button: {
@@ -9,7 +9,7 @@ export const StatusButtonStyles = StyleSheet.create({
         overflow: 'hidden',
         alignItems: 'center',
         justifyContent: 'center',
-        marginTop: ms(15),
+        marginTop: ms(10),
     },
     np_back_text: {
         fontSize: ms(14),

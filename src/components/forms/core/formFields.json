@@ -196,7 +196,7 @@
             }
         },
         "signature": {
-            "label": "Upload Signature",
+            "label": "Upload Signature*",
             "placeholder": "Upload a clear picture of your signature",
             "errors": {
                 "required": "Signature is required",
@@ -204,7 +204,7 @@
             }
         },
         "profile_picture": {
-            "label": "Profile Picture",
+            "label": "Profile Picture*",
             "placeholder": "Upload a clear selfie or passport size photo",
             "errors": {
                 "required": "Profile picture is required",

@@ -178,6 +178,7 @@ export const UploadDocument = (control: Control<any>) => {
             label: true,
             placeholder: true,
             control: control,
+            isDataUpload: true,
         },
         {
             name: 'aadhaar_back',
@@ -186,6 +187,7 @@ export const UploadDocument = (control: Control<any>) => {
             label: true,
             placeholder: true,
             control: control,
+            isDataUpload: true,
         },
         {
             name: 'pan_card',

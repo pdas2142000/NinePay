@@ -1,7 +1,11 @@
+/**React Imports */
 import { Text, TouchableOpacity } from 'react-native';
 import React from 'react';
+
+/*Local Import*/
 import { StatusButtonStyles as styles } from './styles';
 
+/**Types*/
 interface StatusButtonProps {
     onPress: () => void;
     Color: string;
@@ -9,6 +13,7 @@ interface StatusButtonProps {
     text: string;
 }
 
+/*Main export*/
 const StatusButton: React.FC<StatusButtonProps> = ({
     onPress,
     Color,

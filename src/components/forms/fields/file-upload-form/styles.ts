@@ -22,7 +22,10 @@ export const FileUploadFormstyles = StyleSheet.create({
     np_lable_icon_box: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: ms(5),
+        gap: ms(8),
+    },
+    np_action_btn_wrapper: {
+        marginRight: ms(2),
     },
     np_preview_box: {
         backgroundColor: colors.np_primary + '12',
@@ -87,5 +90,11 @@ export const FileUploadFormstyles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         zIndex: -10,
+    },
+    np_error: {
+        color: colors.np_error,
+        fontSize: isTab ? ms(12) : ms(12),
+        paddingTop: ms(4),
+        fontFamily: fonts.Font_500,
     },
 });

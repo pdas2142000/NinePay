@@ -81,16 +81,21 @@ export const RegisterScreenStyles = StyleSheet.create({
     np_form_content: {
         marginTop: ms(20),
     },
+    np_upload_document_wraper: {
+        gap: ms(12),
+    },
     np_register_footer: {
         marginTop: ms(20),
     },
     np_footer_container: {
         alignItems: 'center',
-        marginBottom: ms(20),
         flexDirection: 'row',
         justifyContent: 'center',
         gap: ms(5),
         // backgroundColor: 'red',
+    },
+    np_footer_wrapper: {
+        marginBottom: ms(20),
     },
     np_text: {
         color: colors.np_gray, // gray

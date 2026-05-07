@@ -6,16 +6,20 @@ import React, { useState } from 'react';
 import { RegisterScreenStyles as styles } from './styles';
 import RegisterHeader from './RegisterHeader';
 import HeaderInfo from './HeaderInfo';
+
+/* Liabary*/
 import { useForm } from 'react-hook-form';
-import RegisterForm from './RegisterForm';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useNavigation } from '@react-navigation/native';
 import { RegisterFormValues } from '../types/AuthFormTypes';
 import { RegisterSchema } from '../../../components/forms/core';
-import Button from '../../../components/button/Button';
-import { useNavigation } from '@react-navigation/native';
-import UploadDocumentForm from './UploadDocumentForm';
-import StatusButton from '../../../components/status-button/StatusButton';
 import { colors } from '../../../theme';
+
+/*Components */
+import StatusButton from '../../../components/status-button/StatusButton';
+import RegisterForm from './RegisterForm';
+import Button from '../../../components/button/Button';
+import UploadDocumentForm from './UploadDocumentForm';
 
 /*Main export*/
 const RegisterScreen: React.FC = () => {
@@ -127,7 +131,7 @@ const RegisterScreen: React.FC = () => {
                         <Text>Step 3</Text>
                     )}
 
-                    <View>
+                    <View style={styles.np_footer_wrapper}>
                         <Button
                             {...{
                                 title: 'Next',
@@ -137,14 +141,16 @@ const RegisterScreen: React.FC = () => {
                             }}
                         />
                         {step > 1 ? (
-                            <StatusButton
-                                {...{
-                                    onPress: prevStep,
-                                    Color: colors.np_primary + '12',
-                                    textColor: colors.np_secondary,
-                                    text: 'Go Back',
-                                }}
-                            />
+                            <View>
+                                <StatusButton
+                                    {...{
+                                        onPress: prevStep,
+                                        Color: colors.np_primary + '12',
+                                        textColor: colors.np_secondary,
+                                        text: 'Go Back',
+                                    }}
+                                />
+                            </View>
                         ) : (
                             <View
                                 style={[

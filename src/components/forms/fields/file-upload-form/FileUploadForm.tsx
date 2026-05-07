@@ -1,28 +1,41 @@
+/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
+
+/*Local Import*/
 import { FileUploadFormstyles as styles } from './styles';
 import Formfields from '../../core/formFields.json';
-import { Controller } from 'react-hook-form';
-import EyeIcon from '@svgs/eye.svg';
 import { colors, IconProps } from '../../../../theme';
+
+/** Liabary*/
+import { Controller } from 'react-hook-form';
+
+/*Icons*/
+import EyeIcon from '@svgs/eye.svg';
 import UploadIcon from '@svgs/register/cloud.svg';
-import ImageUplodedIcon from '@svgs/register/upload-image.svg';
 import PictureIcon from '@svgs/register/picture.svg';
-import DotsIcon from '@svgs/register/dots.svg';
 import EditIcon from '@svgs/register/pencil.svg';
 import TrashIcon from '@svgs/register/trash.svg';
+
+/*Components*/
 import StatusButton from '../../../status-button/StatusButton';
 
+/*Types*/
 interface FileUploadFormProps {
     name: string;
     parent?: string;
     control: any;
+    label?: boolean;
+    isDataUpload?: boolean;
 }
 
-const FileUploadForm: React.FC<FileUploadFormProps> = ({
+/** Main export*/
+export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     name,
     parent,
     control,
+    label,
+    isDataUpload,
 }) => {
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
@@ -38,7 +51,11 @@ const FileUploadForm: React.FC<FileUploadFormProps> = ({
                     <View style={styles.np_container}>
                         {/* lable */}
                         <View style={styles.np_lable_box}>
-                            <Text style={styles.np_lable_text}>lable</Text>
+                            {label ? (
+                                <Text style={styles.np_lable_text}>
+                                    {FieldName?.label}
+                                </Text>
+                            ) : null}
                             <View style={styles.np_lable_icon_box}>
                                 <TouchableOpacity
                                     activeOpacity={0.8}
@@ -52,7 +69,20 @@ const FileUploadForm: React.FC<FileUploadFormProps> = ({
                             </View>
                         </View>
                         {/* input box */}
-                        <View style={styles.np_input_box}>
+                        <View
+                            style={[
+                                styles.np_input_box,
+                                {
+                                    borderColor: error
+                                        ? colors.np_error
+                                        : colors.np_gray,
+                                    borderStyle: error ? 'dashed' : 'solid',
+                                    backgroundColor: error
+                                        ? colors.np_error + '12'
+                                        : colors.np_white,
+                                },
+                            ]}
+                        >
                             <View style={styles.np_image_upload_wrapper}>
                                 <View style={styles.np_image_box}>
                                     <UploadIcon
@@ -69,7 +99,12 @@ const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                     </Text>
                                 </View>
                             </View>
-                            <View style={styles.np_lable_icon_box}>
+                            <View
+                                style={[
+                                    styles.np_lable_icon_box,
+                                    styles.np_action_btn_wrapper,
+                                ]}
+                            >
                                 <TouchableOpacity
                                     activeOpacity={0.8}
                                     style={styles.np_preview_box}
@@ -97,12 +132,22 @@ const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                 </TouchableOpacity>
                             </View>
                         </View>
+                        {error && (
+                            <Text style={styles.np_error}>
+                                {' '}
+                                {error.message}{' '}
+                            </Text>
+                        )}
                         <StatusButton
                             {...{
                                 onPress: () => {},
-                                Color: colors.np_orange + '12',
-                                textColor: colors.np_orange,
-                                text: 'Upload',
+                                Color: isDataUpload
+                                    ? colors.np_green + '12'
+                                    : colors.np_orange + '12',
+                                textColor: isDataUpload
+                                    ? colors.np_green
+                                    : colors.np_orange,
+                                text: isDataUpload ? 'Uploaded' : 'Upload',
                             }}
                         />
                     </View>
@@ -111,5 +156,3 @@ const FileUploadForm: React.FC<FileUploadFormProps> = ({
         />
     );
 };
-
-export default FileUploadForm;
