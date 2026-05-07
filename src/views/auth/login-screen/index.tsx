@@ -16,12 +16,14 @@ import AuthLayout from '../auth-layout';
 
 /*Main export*/
 const LoginScreen: React.FC = () => {
-    const { control, handleSubmit } = useForm<LoginFormValues>({
+    const { control, handleSubmit, reset } = useForm<LoginFormValues>({
         resolver: yupResolver(LoginSchema),
     });
     const OnSubmit = (data: LoginFormValues) => {
         console.log(data);
+        reset();
     };
+
     return (
         <AuthLayout
             {...{

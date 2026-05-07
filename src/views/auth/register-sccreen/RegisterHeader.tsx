@@ -32,7 +32,6 @@ const RegisterHeader: React.FC<StepIndicatorProps> = ({ currentStep }) => {
 
                 return (
                     <React.Fragment key={index}>
-                        {/* Step Circle and Label */}
                         <View style={styles.np_step_container}>
                             <View
                                 style={[
