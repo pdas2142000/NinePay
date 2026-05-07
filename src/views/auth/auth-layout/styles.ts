@@ -39,13 +39,13 @@ export const AuthLayoutStyles = StyleSheet.create({
     },
     np_footer_container: {
         alignItems: 'center',
-        marginBottom: ms(20),
+        marginVertical: ms(20),
         flexDirection: 'row',
         justifyContent: 'center',
         gap: ms(5),
     },
     np_text: {
-        color: colors.np_gray, 
+        color: colors.np_gray,
         fontSize: ms(14),
         fontFamily: fonts.Font_400,
     },

@@ -169,5 +169,47 @@
                 "max": "Aadhaar must be exactly 12 characters"
             }
         }
+    },
+    "Documents": {
+        "aadhaar_front": {
+            "label": "Upload Aadhaar Front Picture*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Aadhaar front image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "aadhaar_back": {
+            "label": "Upload Aadhaar Back Picture*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Aadhaar back image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "pan_card": {
+            "label": "Upload PAN Card Picture*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "PAN card image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "signature": {
+            "label": "Upload Signature",
+            "placeholder": "Upload a clear picture of your signature",
+            "errors": {
+                "required": "Signature is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "profile_picture": {
+            "label": "Profile Picture",
+            "placeholder": "Upload a clear selfie or passport size photo",
+            "errors": {
+                "required": "Profile picture is required",
+                "size": "File size must be less than 10MB"
+            }
+        }
     }
 }

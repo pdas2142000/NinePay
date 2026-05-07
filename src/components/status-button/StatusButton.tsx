@@ -1,0 +1,34 @@
+import { Text, TouchableOpacity } from 'react-native';
+import React from 'react';
+import { StatusButtonStyles as styles } from './styles';
+
+interface StatusButtonProps {
+    onPress: () => void;
+    Color: string;
+    textColor?: string;
+    text: string;
+}
+
+const StatusButton: React.FC<StatusButtonProps> = ({
+    onPress,
+    Color,
+    textColor,
+    text,
+}) => {
+    return (
+        <TouchableOpacity
+            activeOpacity={0.8}
+            style={[
+                styles.np_status_button,
+                { backgroundColor: Color, borderColor: Color },
+            ]}
+            onPress={onPress}
+        >
+            <Text style={[styles.np_back_text, { color: textColor }]}>
+                {text || 'Back'}
+            </Text>
+        </TouchableOpacity>
+    );
+};
+
+export default StatusButton;

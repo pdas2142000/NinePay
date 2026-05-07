@@ -13,6 +13,9 @@ import { RegisterFormValues } from '../types/AuthFormTypes';
 import { RegisterSchema } from '../../../components/forms/core';
 import Button from '../../../components/button/Button';
 import { useNavigation } from '@react-navigation/native';
+import UploadDocumentForm from './UploadDocumentForm';
+import StatusButton from '../../../components/status-button/StatusButton';
+import { colors } from '../../../theme';
 
 /*Main export*/
 const RegisterScreen: React.FC = () => {
@@ -20,7 +23,10 @@ const RegisterScreen: React.FC = () => {
 
     const Navigation = useNavigation<any>();
 
-    const { control, handleSubmit } = useForm<RegisterFormValues>();
+    const { control: RegisterControl, handleSubmit: RegisterHandleSubmit } =
+        useForm<RegisterFormValues>();
+    const { control: DocumentControl, handleSubmit: DocumentHandleSubmit } =
+        useForm<any>();
     //     {
     //     resolver: yupResolver(RegisterSchema),
     // }
@@ -33,7 +39,11 @@ const RegisterScreen: React.FC = () => {
         if (step > 1) setStep(step - 1);
     };
 
-    const OnSubmit = (data: RegisterFormValues) => {
+    const RegisterOnSubmit = (data: RegisterFormValues) => {
+        console.log(data);
+        nextStep();
+    };
+    const DocumentOnSubmit = (data: RegisterFormValues) => {
         console.log(data);
         nextStep();
     };
@@ -78,6 +88,14 @@ const RegisterScreen: React.FC = () => {
         }
     };
 
+    const globalSubmit = (stepNo: Number) => {
+        if (stepNo === 1) {
+            return RegisterHandleSubmit(RegisterOnSubmit);
+        } else {
+            return DocumentHandleSubmit(DocumentOnSubmit);
+        }
+    };
+
     return (
         <View style={styles.np_container}>
             <ScrollView showsVerticalScrollIndicator={false}>
@@ -96,11 +114,15 @@ const RegisterScreen: React.FC = () => {
                     {step === 1 ? (
                         <RegisterForm
                             {...{
-                                control,
+                                control: RegisterControl,
                             }}
                         />
                     ) : step === 2 ? (
-                        <Text>Step 2</Text>
+                        <UploadDocumentForm
+                            {...{
+                                control: DocumentControl,
+                            }}
+                        />
                     ) : (
                         <Text>Step 3</Text>
                     )}
@@ -109,19 +131,20 @@ const RegisterScreen: React.FC = () => {
                         <Button
                             {...{
                                 title: 'Next',
-                                onPress: handleSubmit(OnSubmit),
+                                onPress: globalSubmit(step),
                                 loading: false,
                                 disabled: false,
                             }}
                         />
                         {step > 1 ? (
-                            <TouchableOpacity
-                                activeOpacity={0.8}
-                                style={styles.np_back_button}
-                                onPress={prevStep}
-                            >
-                                <Text style={styles.np_back_text}>Go Back</Text>
-                            </TouchableOpacity>
+                            <StatusButton
+                                {...{
+                                    onPress: prevStep,
+                                    Color: colors.np_primary + '12',
+                                    textColor: colors.np_secondary,
+                                    text: 'Go Back',
+                                }}
+                            />
                         ) : (
                             <View
                                 style={[

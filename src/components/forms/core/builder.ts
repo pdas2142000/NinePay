@@ -168,3 +168,48 @@ export const RegisterBuilder = (control: Control<RegisterFormValues>) => {
         },
     ];
 };
+
+export const UploadDocument = (control: Control<any>) => {
+    return [
+        {
+            name: 'aadhaar_front',
+            parent: 'Documents',
+            type: 'file',
+            label: true,
+            placeholder: true,
+            control: control,
+        },
+        {
+            name: 'aadhaar_back',
+            parent: 'Documents',
+            type: 'file',
+            label: true,
+            placeholder: true,
+            control: control,
+        },
+        {
+            name: 'pan_card',
+            parent: 'Documents',
+            type: 'file',
+            label: true,
+            placeholder: true,
+            control: control,
+        },
+        {
+            name: 'signature',
+            parent: 'Documents',
+            type: 'file',
+            label: true,
+            placeholder: true,
+            control: control,
+        },
+        {
+            name: 'profile_picture',
+            parent: 'Documents',
+            type: 'file',
+            label: true,
+            placeholder: true,
+            control: control,
+        },
+    ];
+};

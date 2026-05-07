@@ -96,7 +96,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 <View style={styles.np_icon_box}>
                                     <Icon
                                         {...IconProps(ms(size || 15))}
-                                        fill={colors.np_black}
+                                        fill={colors.np_text + "CC"}
                                     />
                                 </View>
                             )}
@@ -112,7 +112,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 onBlur={onBlur}
                                 onFocus={onBlur}
                                 onChangeText={onChange}
-                                placeholderTextColor={colors.np_gray + 'BD'}
+                                placeholderTextColor={colors.np_text + '80'}
                                 autoCapitalize="none"
                                 multiline={type === 'textarea' ? true : false}
                                 keyboardType={keyboardType}

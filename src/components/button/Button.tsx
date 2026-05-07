@@ -12,7 +12,7 @@ import LinearGradient from 'react-native-linear-gradient';
 /*Types*/
 interface ButtonProps {
     title: string;
-    onPress: () => void;
+    onPress: any;
     loading?: boolean;
     disabled?: boolean;
 }
