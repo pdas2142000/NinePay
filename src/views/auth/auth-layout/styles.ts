@@ -43,10 +43,9 @@ export const AuthLayoutStyles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'center',
         gap: ms(5),
-        // backgroundColor: 'red',
     },
     np_text: {
-        color: colors.np_gray, // gray
+        color: colors.np_gray, 
         fontSize: ms(14),
         fontFamily: fonts.Font_400,
     },
@@ -61,6 +60,8 @@ export const AuthLayoutStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: ms(2),
+        alignSelf: 'center',
+        marginTop: ms(15),
     },
     np_goback_link: {
         color: colors.np_black,

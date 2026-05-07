@@ -33,7 +33,7 @@ const Button: React.FC<ButtonProps> = ({
             style={[styles.np_button_wrapper, isDisabled && styles.np_disabled]}
         >
             <LinearGradient
-                colors={['#2F3790', '#41489A', '#2A3285']}
+                colors={[colors.np_primary, colors.np_secondary]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1.2, y: 1 }}
                 style={styles.np_button}

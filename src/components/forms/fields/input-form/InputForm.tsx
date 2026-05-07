@@ -5,6 +5,7 @@ import {
     TextInputProps,
     TextInput,
     TouchableOpacity,
+    Image,
 } from 'react-native';
 
 import React, { useState } from 'react';
@@ -33,6 +34,7 @@ interface CustomInputProps {
     Icon?: any;
     isDisabled?: boolean;
     size?: number;
+    isImage?: boolean;
 }
 
 /*Main export*/
@@ -47,6 +49,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
     Icon,
     size,
     isDisabled,
+    isImage,
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
 
@@ -77,6 +80,18 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 type === 'textarea' ? styles.np_textarea : null,
                             ]}
                         >
+                            {isImage && (
+                                <View style={styles.np_image_box}>
+                                    <Image
+                                        source={
+                                            name === 'pan_number'
+                                                ? require('@images/pan.png')
+                                                : require('@images/aadhaar.png')
+                                        }
+                                        style={styles.np_image}
+                                    />
+                                </View>
+                            )}
                             {Icon && (
                                 <View style={styles.np_icon_box}>
                                     <Icon

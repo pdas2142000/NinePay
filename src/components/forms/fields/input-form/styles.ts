@@ -28,6 +28,16 @@ export const InputFormStyles = StyleSheet.create({
         paddingLeft: ms(10),
         paddingRight: ms(5),
     },
+    np_image_box: {
+        width: ms(35),
+        height: '100%',
+        paddingLeft: ms(10),
+    },
+    np_image: {
+        width: '85%',
+        height: '85%',
+        resizeMode: 'contain',
+    },
     np_textarea: {
         height: ms(100),
         textAlignVertical: 'top',

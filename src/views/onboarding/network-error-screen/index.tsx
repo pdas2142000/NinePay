@@ -1,12 +1,5 @@
 /**React Imports */
-import {
-    View,
-    Text,
-    StatusBar,
-    Pressable,
-    ActivityIndicator,
-    DevSettings,
-} from 'react-native';
+import { View, Text, StatusBar, DevSettings } from 'react-native';
 import React, { useState } from 'react';
 
 /*Local Import*/
@@ -15,6 +8,7 @@ import { colors } from '../../../theme';
 
 /** Liabary*/
 import LottieView from 'lottie-react-native';
+import Button from '../../../components/button/Button';
 
 /*Main export*/
 const NetworkErrorScreen: React.FC = () => {
@@ -57,17 +51,14 @@ const NetworkErrorScreen: React.FC = () => {
                     </Text>
                 </View>
             </View>
-            <Pressable
-                style={styles.np_reload}
-                onPress={handleReload}
-                disabled={loading}
-            >
-                {loading ? (
-                    <ActivityIndicator size="small" color={colors.np_white} />
-                ) : (
-                    <Text style={styles.np_retry}>Reload</Text>
-                )}
-            </Pressable>
+            <Button
+                {...{
+                    title: 'Reload',
+                    onPress: handleReload,
+                    loading: loading,
+                    disabled: false,
+                }}
+            />
         </View>
     );
 };

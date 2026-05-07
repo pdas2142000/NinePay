@@ -32,3 +32,122 @@ export const ForgotSchema = yup.object().shape({
             Formfields.Login.userId.errors.valid,
         ),
 });
+
+export const RegisterSchema = yup.object().shape({
+    fullname: yup
+        .string()
+        .required(Formfields.Register.fullname.errors.required)
+        .matches(
+            new RegExp(Formfields.Register.fullname.validation.pattern),
+            Formfields.Register.fullname.errors.valid,
+        )
+        .min(
+            Formfields.Register.fullname.validation.min,
+            Formfields.Register.fullname.errors.min,
+        )
+        .max(
+            Formfields.Register.fullname.validation.max,
+            Formfields.Register.fullname.errors.max,
+        ),
+
+    email: yup
+        .string()
+        .required(Formfields.Register.email.errors.required)
+        .matches(
+            new RegExp(Formfields.Register.email.validation.pattern),
+            Formfields.Register.email.errors.valid,
+        )
+        .max(
+            Formfields.Register.email.validation.max,
+            Formfields.Register.email.errors.max,
+        ),
+
+    phone: yup
+        .string()
+        .required(Formfields.Register.phone.errors.required)
+        .matches(
+            new RegExp(Formfields.Register.phone.validation.pattern),
+            Formfields.Register.phone.errors.valid,
+        ),
+    role: yup.string().required(Formfields.Register.role.errors.required),
+
+    district: yup
+        .string()
+        .required(Formfields.Register.district.errors.required)
+        .matches(
+            new RegExp(Formfields.Register.district.validation.pattern),
+            Formfields.Register.district.errors.valid,
+        )
+        .min(
+            Formfields.Register.district.validation.min,
+            Formfields.Register.district.errors.min,
+        )
+        .max(
+            Formfields.Register.district.validation.max,
+            Formfields.Register.district.errors.max,
+        ),
+
+    state: yup
+        .string()
+        .required(Formfields.Register.state.errors.required)
+        .matches(
+            new RegExp(Formfields.Register.state.validation.pattern),
+            Formfields.Register.state.errors.valid,
+        )
+        .min(
+            Formfields.Register.state.validation.min,
+            Formfields.Register.state.errors.min,
+        )
+        .max(
+            Formfields.Register.state.validation.max,
+            Formfields.Register.state.errors.max,
+        ),
+
+    pincode: yup
+        .string()
+        .required(Formfields.Register.pincode.errors.required)
+        .matches(
+            new RegExp(Formfields.Register.pincode.validation.pattern),
+            Formfields.Register.pincode.errors.valid,
+        ),
+
+    full_address: yup
+        .string()
+        .required(Formfields.Register.full_address.errors.required)
+        .matches(
+            new RegExp(Formfields.Register.full_address.validation.pattern),
+            Formfields.Register.full_address.errors.valid,
+        )
+        .min(
+            Formfields.Register.full_address.validation.min,
+            Formfields.Register.full_address.errors.min,
+        )
+        .max(
+            Formfields.Register.full_address.validation.max,
+            Formfields.Register.full_address.errors.max,
+        ),
+
+    pan_number: yup
+        .string()
+        .required(Formfields.Register.pan_number.errors.required)
+        .matches(
+            new RegExp(Formfields.Register.pan_number.validation.pattern),
+            Formfields.Register.pan_number.errors.valid,
+        )
+        .max(
+            Formfields.Register.pan_number.validation.max,
+            Formfields.Register.pan_number.errors.max,
+        ),
+
+    aadhaar_number: yup
+        .string()
+        .required(Formfields.Register.aadhaar_number.errors.required)
+        .matches(
+            new RegExp(Formfields.Register.aadhaar_number.validation.pattern),
+            Formfields.Register.aadhaar_number.errors.valid,
+        )
+        .max(
+            Formfields.Register.aadhaar_number.validation.max,
+            Formfields.Register.aadhaar_number.errors.max,
+        ),
+});

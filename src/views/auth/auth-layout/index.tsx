@@ -53,10 +53,9 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                             <Text style={styles.np_title}>{title}</Text>
                             <Text style={styles.np_sub_text}>{subText}</Text>
                         </View>
-                        <View style={{ flexGrow: 1 }}>{children}</View>
-
-                        <View style={styles.np_footer_container}>
-                            {isGoback ? (
+                        <View style={{ flexGrow: 1 }}>
+                            {children}
+                            {isGoback && (
                                 <TouchableOpacity
                                     activeOpacity={0.8}
                                     onPress={() => Navigation.goBack()}
@@ -70,24 +69,26 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                                         Go Back
                                     </Text>
                                 </TouchableOpacity>
-                            ) : (
-                                <>
-                                    <Text style={styles.np_text}>
-                                        {footerText || ''}
-                                    </Text>
-                                    <TouchableOpacity
-                                        activeOpacity={0.8}
-                                        onPress={() =>
-                                            Navigation.navigate(screenName)
-                                        }
-                                    >
-                                        <Text style={styles.np_link}>
-                                            {footerLink || ''}
-                                        </Text>
-                                    </TouchableOpacity>
-                                </>
                             )}
                         </View>
+
+                        {!isGoback && (
+                            <View style={styles.np_footer_container}>
+                                <Text style={styles.np_text}>
+                                    {footerText || ''}
+                                </Text>
+                                <TouchableOpacity
+                                    activeOpacity={0.8}
+                                    onPress={() =>
+                                        Navigation.navigate(screenName)
+                                    }
+                                >
+                                    <Text style={styles.np_link}>
+                                        {footerLink || ''}
+                                    </Text>
+                                </TouchableOpacity>
+                            </View>
+                        )}
                     </View>
                 </View>
             </ScrollView>

@@ -78,4 +78,46 @@ export const RegisterScreenStyles = StyleSheet.create({
         color: colors.np_gray + '8A',
         lineHeight: ms(16),
     },
+    np_form_content: {
+        marginTop: ms(20),
+    },
+    np_register_footer: {
+        marginTop: ms(20),
+    },
+    np_footer_container: {
+        alignItems: 'center',
+        marginBottom: ms(20),
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: ms(5),
+        // backgroundColor: 'red',
+    },
+    np_text: {
+        color: colors.np_gray, // gray
+        fontSize: ms(14),
+        fontFamily: fonts.Font_400,
+    },
+    np_link: {
+        color: colors.np_primary,
+        fontSize: ms(14),
+        fontFamily: fonts.Font_600,
+        textDecorationLine: 'underline',
+        textDecorationColor: colors.np_primary,
+    },
+    np_back_button: {
+        backgroundColor: '#ffe7d8',
+        borderWidth: ms(0.8),
+        borderColor: '#ffdcc4',
+        height: ms(45),
+        borderRadius: ms(100),
+        overflow: 'hidden',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: ms(15),
+    },
+    np_back_text: {
+        color: colors.np_orange,
+        fontSize: ms(14),
+        fontFamily: fonts.Font_600,
+    },
 });

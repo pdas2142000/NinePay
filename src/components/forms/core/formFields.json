@@ -39,5 +39,135 @@
                 "valid": "Enter a valid User ID or 10-digit mobile number"
             }
         }
+    },
+    "Register": {
+        "fullname": {
+            "label": "Full Name*",
+            "placeholder": "enter your full name as per aadhaar",
+            "validation": {
+                "pattern": "^[a-zA-Z\\s]+$",
+                "min": 2,
+                "max": 255
+            },
+            "errors": {
+                "required": "Full name is required",
+                "min": "Name must be at least 2 characters",
+                "max": "Name must be less than 255 characters",
+                "valid": "Name must contain only alphabets"
+            }
+        },
+        "email": {
+            "label": "Email*",
+            "placeholder": "e.g. name@gmail.com",
+            "validation": {
+                "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+                "max": 250
+            },
+            "errors": {
+                "required": "Email is required",
+                "valid": "Enter a valid email address",
+                "max": "Email must be less than 250 characters"
+            }
+        },
+        "phone": {
+            "label": "Phone Number*",
+            "placeholder": "e.g. 9999999999",
+            "validation": {
+                "pattern": "^[6-9]\\d{9}$"
+            },
+            "errors": {
+                "required": "Phone number is required",
+                "valid": "Enter a valid 10-digit mobile number"
+            }
+        },
+        "role": {
+            "label": "Role*",
+            "placeholder": "select role",
+            "errors": {
+                "required": "Please select a role"
+            }
+        },
+        "district": {
+            "label": "District*",
+            "placeholder": "enter district",
+            "validation": {
+                "pattern": "^[a-zA-Z\\s]+$",
+                "min": 3,
+                "max": 100
+            },
+            "errors": {
+                "required": "District is required",
+                "min": "District must be at least 3 characters",
+                "max": "District must be less than 100 characters",
+                "valid": "District must contain only alphabets"
+            }
+        },
+        "state": {
+            "label": "State*",
+            "placeholder": "enter state",
+            "validation": {
+                "pattern": "^[a-zA-Z\\s]+$",
+                "min": 3,
+                "max": 100
+            },
+            "errors": {
+                "required": "State is required",
+                "min": "State must be at least 3 characters",
+                "max": "State must be less than 100 characters",
+                "valid": "State must contain only alphabets"
+            }
+        },
+        "pincode": {
+            "label": "Pincode*",
+            "placeholder": "enter 6-digit pincode(e.g. 700100)",
+            "validation": {
+                "pattern": "^[0-9]{6}$"
+            },
+            "errors": {
+                "required": "Pincode is required",
+                "valid": "Enter a valid 6-digit pincode"
+            }
+        },
+        "full_address": {
+            "label": "Full Address*",
+            "placeholder": "enter your complete address",
+            "validation": {
+                "min": 2,
+                "max": 255,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9,\\-/.]*(?:\\s[a-zA-Z0-9,\\-/.]+)*$"
+            },
+            "errors": {
+                "required": "Address is required",
+                "min": "Address must be at least 2 characters",
+                "max": "Address must be less than 255 characters",
+                "valid": "Please enter a valid address"
+            }
+        },
+        "pan_number": {
+            "label": "PAN Number*",
+            "placeholder": "e.g. ABCDE1234F",
+            "validation": {
+                "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]{1}$",
+                "max": 10
+            },
+            "errors": {
+                "required": "PAN number is required",
+                "valid": "Enter a valid PAN number",
+                "max": "PAN must be exactly 10 characters"
+            }
+        },
+        "aadhaar_number": {
+            "label": "Aadhaar Number*",
+            "placeholder": "e.g. 123456789012",
+            "validation": {
+                "pattern": "^[2-9]{1}[0-9]{3}[0-9]{4}[0-9]{4}$",
+                "max": 12
+            },
+            "errors": {
+                "required": "Aadhaar number is required",
+                "valid": "Enter a valid 12-digit Aadhaar number",
+                "max": "Aadhaar must be exactly 12 characters"
+            }
+        }
     }
 }

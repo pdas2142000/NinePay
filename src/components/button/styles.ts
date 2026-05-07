@@ -17,7 +17,7 @@ export const ButtonStyles = StyleSheet.create({
     },
     np_text: {
         color: colors.np_white,
-        fontSize: ms(16),
+        fontSize: ms(14),
         fontFamily: fonts.Font_600,
     },
     np_disabled: {
