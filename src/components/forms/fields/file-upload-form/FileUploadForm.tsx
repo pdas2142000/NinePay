@@ -18,8 +18,8 @@ import EditIcon from '@svgs/register/pencil.svg';
 import TrashIcon from '@svgs/register/trash.svg';
 
 /*Components*/
-import StatusButton from '../../../status-button/StatusButton';
 import ActionModal from '../../../action-modal/ActionModal';
+import PreviewImageBox from '../../../modal-content/preview-image-box/PreviewImageBox';
 
 /*Types*/
 interface FileUploadFormProps {
@@ -28,6 +28,8 @@ interface FileUploadFormProps {
     control: any;
     label?: boolean;
     children?: React.ReactNode;
+    previewImage?: any;
+    imageMode?: any;
 }
 
 /** Main export*/
@@ -37,6 +39,8 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     control,
     label,
     children,
+    previewImage,
+    imageMode,
 }) => {
     const [ShowPreviewModal, setShowPreview] = useState<boolean>(false);
     const [ModalType, setModalType] = useState<string>('');
@@ -194,7 +198,16 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                     ModalType === 'preview' ? true : false,
                             }}
                         >
-                            <Text>helo</Text>
+                            {ModalType === 'preview' ? (
+                                <PreviewImageBox
+                                    {...{
+                                        image: previewImage,
+                                        mode: imageMode,
+                                    }}
+                                />
+                            ) : (
+                                <Text>helo</Text>
+                            )}
                         </ActionModal>
                     </>
                 );

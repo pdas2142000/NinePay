@@ -7,34 +7,37 @@ import FastImage from 'react-native-fast-image';
 
 /*Local Import*/
 import { ImageBoxStyles as styles } from './styles';
+import { colors, ms } from '../../theme';
 
 /*Types*/
 interface ImageBoxProps {
-    uri?: string;
+    source?: any;
     fallbackSource?: any;
     resizeMode?: keyof typeof FastImage.resizeMode;
 }
 
 /*Main export*/
 const ImageBox: React.FC<ImageBoxProps> = ({
-    uri,
+    source,
     fallbackSource,
     resizeMode = 'cover',
 }) => {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<boolean>(false);
+
+    const imageSource = error
+        ? fallbackSource
+        : typeof source === 'string'
+        ? { uri: source } // remote image
+        : source; // local image
+
     return (
         <>
             <FastImage
                 style={styles.np_image}
-                source={
-                    error
-                        ? fallbackSource
-                        : {
-                              uri,
-                          }
-                }
+                source={imageSource}
                 resizeMode={FastImage.resizeMode[resizeMode]}
+                onLoadStart={() => setLoading(true)}
                 onLoadEnd={() => setLoading(false)}
                 onError={() => {
                     setLoading(false);
@@ -44,7 +47,10 @@ const ImageBox: React.FC<ImageBoxProps> = ({
 
             {loading && (
                 <View style={styles.np_loader}>
-                    <ActivityIndicator size="small" />
+                    <ActivityIndicator
+                        size={ms(20)}
+                        color={colors.np_primary}
+                    />
                 </View>
             )}
         </>
