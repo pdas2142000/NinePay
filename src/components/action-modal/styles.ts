@@ -13,7 +13,7 @@ export const ActionModalStyles = StyleSheet.create({
     },
     np_is_modal_center: {
         justifyContent: 'center',
-        paddingHorizontal: ms(16),
+        paddingHorizontal: ms(14),
     },
     np_is_modal_center_content: {
         borderRadius: ms(12),

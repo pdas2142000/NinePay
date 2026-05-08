@@ -8,7 +8,5 @@ export const PreviewImageBoxStyles = StyleSheet.create({
         overflow: 'hidden',
         backgroundColor: colors.np_white,
         borderRadius: ms(10),
-        elevation: ms(3),
-        shadowColor: colors.np_black,
     },
 });
