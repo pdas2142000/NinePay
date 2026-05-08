@@ -11,12 +11,20 @@ export const ActionModalStyles = StyleSheet.create({
         justifyContent: 'flex-end',
         alignItems: 'center',
     },
+    np_is_modal_center: {
+        justifyContent: 'center',
+        paddingHorizontal: ms(16),
+    },
+    np_is_modal_center_content: {
+        borderRadius: ms(8),
+    },
     np_modal_content: {
         width: '100%',
         maxHeight: SCREEN_HEIGHT * 0.85,
         backgroundColor: colors.np_white,
-        borderRadius: ms(8),
         overflow: 'hidden',
+        borderTopLeftRadius: ms(8),
+        borderTopRightRadius: ms(8),
     },
     np_modal_header: {
         flexDirection: 'row',
@@ -26,12 +34,26 @@ export const ActionModalStyles = StyleSheet.create({
         paddingVertical: ms(7),
         backgroundColor: colors.np_white,
         elevation: 3,
-        shadowColor: colors.np_white,
+        shadowColor: colors.np_black + '4D',
     },
     np_modal_header_text: {
-        fontSize: ms(16),
+        fontSize: ms(15),
         fontFamily: fonts.Font_700,
         color: colors.np_text,
         paddingVertical: ms(5),
+    },
+    np_modal_header_close: {
+        width: ms(25),
+        height: ms(25),
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: colors.np_text + '1A',
+        borderRadius: ms(100),
+        borderWidth: ms(0.8),
+        borderColor: colors.np_text + '1A',
+    },
+    np_modal_body: {
+        paddingHorizontal: ms(16),
+        marginVertical: ms(10),
     },
 });
