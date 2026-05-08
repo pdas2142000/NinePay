@@ -79,10 +79,10 @@ export const RegisterScreenStyles = StyleSheet.create({
         lineHeight: ms(16),
     },
     np_form_content: {
-        marginTop: ms(20),
+        marginTop: ms(32),
     },
     np_upload_document_wraper: {
-        gap: ms(12),
+        gap: ms(15),
     },
     np_register_footer: {
         marginTop: ms(20),
@@ -124,5 +124,8 @@ export const RegisterScreenStyles = StyleSheet.create({
         color: colors.np_orange,
         fontSize: ms(14),
         fontFamily: fonts.Font_600,
+    },
+    np_btn_container: {
+        marginTop: ms(10),
     },
 });

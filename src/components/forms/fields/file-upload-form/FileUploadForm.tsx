@@ -1,6 +1,6 @@
 /**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
-import React from 'react';
+import React, { useState } from 'react';
 
 /*Local Import*/
 import { FileUploadFormstyles as styles } from './styles';
@@ -19,6 +19,7 @@ import TrashIcon from '@svgs/register/trash.svg';
 
 /*Components*/
 import StatusButton from '../../../status-button/StatusButton';
+import ActionModal from '../../../action-modal/ActionModal';
 
 /*Types*/
 interface FileUploadFormProps {
@@ -26,7 +27,7 @@ interface FileUploadFormProps {
     parent?: string;
     control: any;
     label?: boolean;
-    isDataUpload?: boolean;
+    children?: React.ReactNode;
 }
 
 /** Main export*/
@@ -35,10 +36,30 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     parent,
     control,
     label,
-    isDataUpload,
+    children,
 }) => {
+    const [ShowPreviewModal, setShowPreview] = useState<boolean>(false);
+    const [ModalType, setModalType] = useState<string>('');
+
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
+
+    const onModalOpen = (type: string) => {
+        setModalType(type);
+        setShowPreview(true);
+    };
+
+    const onModalClose = () => {
+        setShowPreview(false);
+        setModalType('');
+    };
+    const modalHeader =
+        ModalType === 'preview'
+            ? 'Preview Sample'
+            : ModalType === 'upload'
+            ? 'Choose Upload Option '
+            : 'Edit Document';
+
     return (
         <Controller
             name={name}
@@ -48,109 +69,134 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                 fieldState: { error },
             }) => {
                 return (
-                    <View style={styles.np_container}>
-                        {/* lable */}
-                        <View style={styles.np_lable_box}>
-                            {label ? (
-                                <Text style={styles.np_lable_text}>
-                                    {FieldName?.label}
-                                </Text>
-                            ) : null}
-                            <View style={styles.np_lable_icon_box}>
-                                <TouchableOpacity
-                                    activeOpacity={0.8}
-                                    style={styles.np_preview_box}
-                                >
-                                    <EyeIcon
-                                        {...IconProps(18)}
-                                        fill={colors.np_secondary + 'B3'}
-                                    />
-                                </TouchableOpacity>
-                            </View>
-                        </View>
-                        {/* input box */}
-                        <View
-                            style={[
-                                styles.np_input_box,
-                                {
-                                    borderColor: error
-                                        ? colors.np_error
-                                        : colors.np_gray,
-                                    borderStyle: error ? 'dashed' : 'solid',
-                                    backgroundColor: error
-                                        ? colors.np_error + '12'
-                                        : colors.np_white,
-                                },
-                            ]}
-                        >
-                            <View style={styles.np_image_upload_wrapper}>
-                                <View style={styles.np_image_box}>
-                                    <UploadIcon
-                                        {...IconProps(22)}
-                                        fill={colors.np_primary}
-                                    />
-                                </View>
-                                <View style={styles.np_image_info_box}>
-                                    <Text style={styles.np_image_info_text}>
-                                        Click to upload
+                    <>
+                        <View style={styles.np_container}>
+                            {/* lable */}
+                            <View style={styles.np_lable_box}>
+                                {label ? (
+                                    <Text style={styles.np_lable_text}>
+                                        {FieldName?.label}
                                     </Text>
-                                    <Text style={styles.np_image_info_subtext}>
-                                        Allowed [jpg,jpeg,png] less than 10MB
-                                    </Text>
+                                ) : null}
+                                <View style={styles.np_lable_icon_box}>
+                                    <TouchableOpacity
+                                        activeOpacity={0.8}
+                                        style={styles.np_preview_box}
+                                        onPress={() => onModalOpen('preview')}
+                                    >
+                                        <EyeIcon
+                                            {...IconProps(18)}
+                                            fill={colors.np_secondary + 'B3'}
+                                        />
+                                    </TouchableOpacity>
                                 </View>
                             </View>
+                            {/* input box */}
                             <View
                                 style={[
-                                    styles.np_lable_icon_box,
-                                    styles.np_action_btn_wrapper,
+                                    styles.np_input_box,
+                                    {
+                                        borderColor: error
+                                            ? colors.np_error
+                                            : colors.np_text + '1A',
+                                        borderStyle: error ? 'dashed' : 'solid',
+                                        backgroundColor: error
+                                            ? colors.np_error + '12'
+                                            : colors.np_white,
+                                    },
                                 ]}
                             >
-                                <TouchableOpacity
-                                    activeOpacity={0.8}
-                                    style={styles.np_preview_box}
-                                >
-                                    <EditIcon
-                                        {...IconProps(15)}
-                                        fill={colors.np_secondary + 'B3'}
-                                    />
-                                </TouchableOpacity>
-                                <TouchableOpacity
-                                    activeOpacity={0.8}
+                                <View style={styles.np_image_upload_wrapper}>
+                                    <TouchableOpacity
+                                        activeOpacity={0.8}
+                                        style={styles.np_image_box}
+                                        onPress={() => onModalOpen('upload')}
+                                    >
+                                        <UploadIcon
+                                            {...IconProps(22)}
+                                            fill={colors.np_primary}
+                                        />
+                                    </TouchableOpacity>
+                                    <View style={styles.np_image_info_box}>
+                                        <TouchableOpacity
+                                            activeOpacity={0.8}
+                                            onPress={() =>
+                                                onModalOpen('upload')
+                                            }
+                                        >
+                                            <Text
+                                                style={
+                                                    styles.np_image_info_text
+                                                }
+                                                numberOfLines={1}
+                                                ellipsizeMode="tail"
+                                            >
+                                                Click to upload
+                                            </Text>
+                                        </TouchableOpacity>
+                                        <Text
+                                            style={styles.np_image_info_subtext}
+                                        >
+                                            Allowed [jpg,jpeg,png] less than
+                                            10MB
+                                        </Text>
+                                    </View>
+                                </View>
+                                <View
                                     style={[
-                                        styles.np_preview_box,
-                                        {
-                                            backgroundColor:
-                                                colors.np_error + '12',
-                                            borderColor: colors.np_error + '12',
-                                        },
+                                        styles.np_lable_icon_box,
+                                        styles.np_action_btn_wrapper,
                                     ]}
                                 >
-                                    <TrashIcon
-                                        {...IconProps(15)}
-                                        fill={colors.np_error}
-                                    />
-                                </TouchableOpacity>
+                                    <TouchableOpacity
+                                        activeOpacity={0.8}
+                                        style={styles.np_preview_box}
+                                    >
+                                        <EditIcon
+                                            {...IconProps(15)}
+                                            fill={colors.np_secondary + 'B3'}
+                                        />
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        activeOpacity={0.8}
+                                        style={[
+                                            styles.np_preview_box,
+                                            {
+                                                backgroundColor:
+                                                    colors.np_error + '12',
+                                                borderColor:
+                                                    colors.np_error + '12',
+                                            },
+                                        ]}
+                                    >
+                                        <TrashIcon
+                                            {...IconProps(15)}
+                                            fill={colors.np_error}
+                                        />
+                                    </TouchableOpacity>
+                                </View>
                             </View>
+                            {error && (
+                                <Text style={styles.np_error}>
+                                    {' '}
+                                    {error.message}{' '}
+                                </Text>
+                            )}
+                            {children}
                         </View>
-                        {error && (
-                            <Text style={styles.np_error}>
-                                {' '}
-                                {error.message}{' '}
-                            </Text>
-                        )}
-                        <StatusButton
+                        <ActionModal
                             {...{
-                                onPress: () => {},
-                                Color: isDataUpload
-                                    ? colors.np_green + '12'
-                                    : colors.np_orange + '12',
-                                textColor: isDataUpload
-                                    ? colors.np_green
-                                    : colors.np_orange,
-                                text: isDataUpload ? 'Uploaded' : 'Upload',
+                                isModalVisible: ShowPreviewModal,
+                                setIsModalVisible: setShowPreview,
+                                header: modalHeader,
+                                onCloseModal: onModalClose,
+                                isModalCenter:
+                                    ModalType === 'preview' ? true : false,
                             }}
-                        />
-                    </View>
+                        >
+                            <Text>helo</Text>
+                        </ActionModal>
+                    </>
                 );
             }}
         />

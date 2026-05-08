@@ -1,9 +1,10 @@
 /**React Imports */
-import { Text, TouchableOpacity } from 'react-native';
+import { ActivityIndicator, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
 import { StatusButtonStyles as styles } from './styles';
+import { ms } from '../../theme';
 
 /**Types*/
 interface StatusButtonProps {
@@ -11,6 +12,7 @@ interface StatusButtonProps {
     Color: string;
     textColor?: string;
     text: string;
+    loading?: boolean;
 }
 
 /*Main export*/
@@ -19,6 +21,7 @@ const StatusButton: React.FC<StatusButtonProps> = ({
     Color,
     textColor,
     text,
+    loading,
 }) => {
     return (
         <TouchableOpacity
@@ -29,9 +32,13 @@ const StatusButton: React.FC<StatusButtonProps> = ({
             ]}
             onPress={onPress}
         >
-            <Text style={[styles.np_back_text, { color: textColor }]}>
-                {text || 'Back'}
-            </Text>
+            {loading ? (
+                <ActivityIndicator size={ms(20)} color={textColor} />
+            ) : (
+                <Text style={[styles.np_back_text, { color: textColor }]}>
+                    {text || 'Back'}
+                </Text>
+            )}
         </TouchableOpacity>
     );
 };

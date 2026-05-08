@@ -83,7 +83,7 @@ const RegisterScreen: React.FC = () => {
                             title: 'Review Your ',
                             subText: 'Documents',
                             description:
-                                'Review the details and documents you have provided to ensure everything is correct before submitting your registration.',
+                                'Review your details and documents before submitting your registration form.',
                         }}
                     />
                 );

@@ -169,7 +169,7 @@ export const RegisterBuilder = (control: Control<RegisterFormValues>) => {
     ];
 };
 
-export const UploadDocument = (control: Control<any>) => {
+export const UploadDocumentBuilder = (control: Control<any>) => {
     return [
         {
             name: 'aadhaar_front',
