@@ -7,7 +7,7 @@ export const FileUploadFormstyles = StyleSheet.create({
         borderRadius: ms(15),
         padding: ms(12),
         elevation: ms(3),
-        shadowColor: colors.np_black + '26',
+        shadowColor: colors.np_black,
     },
     np_lable_box: {
         flexDirection: 'row',
@@ -96,5 +96,8 @@ export const FileUploadFormstyles = StyleSheet.create({
         fontSize: isTab ? ms(12) : ms(12),
         paddingTop: ms(4),
         fontFamily: fonts.Font_500,
+    },
+    np_modal_content: {
+        padding: ms(10),
     },
 });

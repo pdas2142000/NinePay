@@ -50,11 +50,11 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
 
     const onModalOpen = (type: string) => {
         setModalType(type);
-        setShowPreview(true);
+        setShowPreviewModal(true);
     };
 
     const onModalClose = () => {
-        setShowPreview(false);
+        setShowPreviewModal(false);
         setModalType('');
     };
     const modalHeader =
@@ -198,16 +198,18 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                     ModalType === 'preview' ? true : false,
                             }}
                         >
-                            {ModalType === 'preview' ? (
-                                <PreviewImageBox
-                                    {...{
-                                        image: previewImage,
-                                        mode: imageMode,
-                                    }}
-                                />
-                            ) : (
-                                <Text>helo</Text>
-                            )}
+                            <View style={styles.np_modal_content}>
+                                {ModalType === 'preview' ? (
+                                    <PreviewImageBox
+                                        {...{
+                                            image: previewImage,
+                                            mode: imageMode,
+                                        }}
+                                    />
+                                ) : (
+                                    <Text>helo</Text>
+                                )}
+                            </View>
                         </ActionModal>
                     </>
                 );
