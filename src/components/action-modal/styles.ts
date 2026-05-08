@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms } from '../../theme';
+import { colors, haddingFonts, ms } from '../../theme';
 import { Dimensions } from 'react-native';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
@@ -38,7 +38,7 @@ export const ActionModalStyles = StyleSheet.create({
     },
     np_modal_header_text: {
         fontSize: ms(15),
-        fontFamily: fonts.Font_700,
+        fontFamily: haddingFonts.Font_600,
         color: colors.np_text,
         paddingVertical: ms(5),
     },
@@ -53,7 +53,7 @@ export const ActionModalStyles = StyleSheet.create({
         borderColor: colors.np_text + '1A',
     },
     np_modal_body: {
-        paddingHorizontal: ms(16),
+        paddingHorizontal: ms(14),
         marginVertical: ms(10),
     },
 });

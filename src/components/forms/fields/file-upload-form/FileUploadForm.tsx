@@ -42,7 +42,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     previewImage,
     imageMode,
 }) => {
-    const [ShowPreviewModal, setShowPreview] = useState<boolean>(false);
+    const [ShowPreviewModal, setShowPreviewModal] = useState<boolean>(false);
     const [ModalType, setModalType] = useState<string>('');
 
     const Fields: Record<string, any> = Formfields;
@@ -191,7 +191,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                         <ActionModal
                             {...{
                                 isModalVisible: ShowPreviewModal,
-                                setIsModalVisible: setShowPreview,
+                                setIsModalVisible: setShowPreviewModal,
                                 header: modalHeader,
                                 onCloseModal: onModalClose,
                                 isModalCenter:

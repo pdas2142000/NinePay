@@ -28,7 +28,14 @@ const RegisterScreen: React.FC = () => {
     const Navigation = useNavigation<any>();
 
     const { control: RegisterControl, handleSubmit: RegisterHandleSubmit } =
-        useForm<RegisterFormValues>();
+        useForm<RegisterFormValues>({
+            defaultValues: {
+                role: {
+                    id: '',
+                    value: '',
+                },
+            },
+        });
     const { control: DocumentControl, handleSubmit: DocumentHandleSubmit } =
         useForm<any>();
     //     {
@@ -44,7 +51,7 @@ const RegisterScreen: React.FC = () => {
     };
 
     const RegisterOnSubmit = (data: RegisterFormValues) => {
-        console.log(data);
+        console.log('RegisterOnSubmit', data);
         nextStep();
     };
     const DocumentOnSubmit = (data: RegisterFormValues) => {

@@ -21,6 +21,7 @@ import {
     LoginFormValues,
     RegisterFormValues,
 } from '../../../views/auth/types/AuthFormTypes';
+import { Role } from '../../../views/auth/register-sccreen/helper';
 
 export const LoginBuilder = (control: Control<LoginFormValues>) => {
     return [
@@ -64,7 +65,31 @@ export const ForgetBuilder = (control: Control<ForgetFormValues>) => {
     ];
 };
 
-export const RegisterBuilder = (control: Control<RegisterFormValues>) => {
+interface BaseField {
+    name: keyof RegisterFormValues;
+    control: Control<RegisterFormValues>;
+    parent?: string;
+    label?: boolean;
+    placeholder?: boolean;
+    Icon?: any;
+    size?: number;
+    isImage?: boolean;
+    photo?: any;
+}
+
+interface TextField extends BaseField {
+    type: 'text';
+}
+
+interface DropdownField extends BaseField {
+    type: 'dropdown';
+    options: any;
+}
+
+type RegisterBuilderItem = TextField | DropdownField;
+export const RegisterBuilder = (
+    control: Control<RegisterFormValues>,
+): RegisterBuilderItem[] => {
     return [
         {
             name: 'fullname',
@@ -99,12 +124,13 @@ export const RegisterBuilder = (control: Control<RegisterFormValues>) => {
         {
             name: 'role',
             parent: 'Register',
-            type: 'text',
+            type: 'dropdown',
             label: true,
             placeholder: true,
             control: control,
             Icon: RoleIcon,
             size: 16,
+            options: Role,
         },
         {
             name: 'district',
@@ -164,7 +190,7 @@ export const RegisterBuilder = (control: Control<RegisterFormValues>) => {
             placeholder: true,
             control: control,
             isImage: true,
-            photo: '@images/aadhaar.png',
+            photo: require('@images/aadhaar.png'),
         },
     ];
 };

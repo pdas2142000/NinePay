@@ -11,7 +11,10 @@ export interface RegisterFormValues {
     phone: string;
     district: string;
     state: string;
-    role: string;
+    role: {
+        id: string;
+        value: string;
+    };
     pincode: string;
     full_address: string;
     pan_number: string;

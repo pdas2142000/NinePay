@@ -1,0 +1,128 @@
+import { View, Text, Pressable } from 'react-native';
+import React, { useState } from 'react';
+import { DropdownFormStyles as styles } from './styles';
+import { colors, IconProps, ms } from '../../../../theme';
+import DownIcon from '@svgs/down.svg';
+import ActionModal from '../../../action-modal/ActionModal';
+import DropdownContent from '../../../modal-content/dropdown-content/DropdownContent';
+import Formfields from '../../core/formFields.json';
+import { Control, Controller } from 'react-hook-form';
+import { RegisterFormValues } from '../../../../views/auth/types/AuthFormTypes';
+
+interface DropdownItem {
+    id: string;
+    value: string;
+}
+
+interface DropdownFormProps {
+    name: keyof RegisterFormValues;
+    control: Control<RegisterFormValues>;
+    parent?: string;
+    label?: boolean;
+    options: DropdownItem[];
+    Icon?: any;
+}
+
+const DropdownForm: React.FC<DropdownFormProps> = ({
+    name,
+    control,
+    parent,
+    label,
+    options,
+    Icon,
+}) => {
+    const [ShowRoleModal, setShowRoleModal] = useState<boolean>(false);
+
+    const Fields: Record<string, any> = Formfields;
+    const FieldName = parent ? Fields[parent][name] : Fields[name];
+
+    const onModalClose = () => setShowRoleModal(false);
+    const openRoleModal = () => setShowRoleModal(true);
+
+    return (
+        <Controller
+            name={name}
+            control={control}
+            render={({ field: { onChange, value }, fieldState: { error } }) => {
+                const selectedValue = value as DropdownItem | undefined;
+                return (
+                    <>
+                        <View style={styles.np_dropdown_form}>
+                            {label ? (
+                                <Text style={styles.np_form_label}>
+                                    {FieldName.label}
+                                </Text>
+                            ) : null}
+                            <Pressable
+                                style={styles.np_wrapper}
+                                onPress={openRoleModal}
+                            >
+                                <View style={styles.np_dropdown_content}>
+                                    <Icon
+                                        {...IconProps(ms(15))}
+                                        fill={colors.np_text + 'CC'}
+                                    />
+                                    <View style={styles.np_text_box}>
+                                        {selectedValue?.value ? (
+                                            <Text style={styles.np_text}>
+                                                {selectedValue?.value}
+                                            </Text>
+                                        ) : (
+                                            <Text
+                                                style={[
+                                                    styles.np_text,
+                                                    {
+                                                        color:
+                                                            colors.np_text +
+                                                            '80',
+                                                    },
+                                                ]}
+                                            >
+                                                select role
+                                            </Text>
+                                        )}
+                                    </View>
+                                    <View>
+                                        <DownIcon
+                                            {...IconProps(ms(20))}
+                                            fill={colors.np_text}
+                                        />
+                                    </View>
+                                </View>
+                            </Pressable>
+                            {error && (
+                                <Text style={styles.np_error}>
+                                    {' '}
+                                    {error.message}{' '}
+                                </Text>
+                            )}
+                        </View>
+                        <ActionModal
+                            {...{
+                                isModalVisible: ShowRoleModal,
+                                setIsModalVisible: setShowRoleModal,
+                                header: 'helo',
+                                onCloseModal: onModalClose,
+                                isModalCenter: false,
+                            }}
+                        >
+                            <DropdownContent
+                                {...{
+                                    onChange,
+                                    setShowRoleModal,
+                                    selectItem:
+                                        typeof value === 'object'
+                                            ? value
+                                            : undefined,
+                                    options,
+                                }}
+                            />
+                        </ActionModal>
+                    </>
+                );
+            }}
+        />
+    );
+};
+
+export default DropdownForm;
