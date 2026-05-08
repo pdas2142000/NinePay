@@ -9,7 +9,7 @@ export const InputFormStyles = StyleSheet.create({
         color: colors.np_text,
         fontFamily: fonts.Font_500,
         fontSize: isTab ? ms(15) : ms(13),
-        marginBottom: ms(5), 
+        marginBottom: ms(5),
     },
     np_wrapper: {
         height: isTab ? ms(44) : ms(45),
@@ -17,7 +17,7 @@ export const InputFormStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         borderWidth: ms(0.8),
-        backgroundColor: colors.np_gray + '0D',
+        backgroundColor: colors.np_background_secondary + '66',
         borderColor: colors.np_border,
         overflow: 'hidden',
     },

@@ -10,7 +10,7 @@ export const DropdownContentStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        paddingVertical: ms(5),
+        padding: ms(10),
     },
     np_text: {
         color: colors.np_black,

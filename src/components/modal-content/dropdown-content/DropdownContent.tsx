@@ -33,10 +33,28 @@ const DropdownContent: React.FC<DropdownContentProps> = ({
                 return (
                     <TouchableOpacity
                         key={item?.id || index}
-                        style={styles.np_dropdown_item}
+                        style={[
+                            styles.np_dropdown_item,
+                            {
+                                backgroundColor: isActive
+                                    ? colors.np_orange + '0D'
+                                    : colors.np_white,
+                            },
+                        ]}
                         onPress={() => onSelectItem(item)}
                     >
-                        <Text style={styles.np_text}>{item?.value || ''}</Text>
+                        <Text
+                            style={[
+                                styles.np_text,
+                                {
+                                    color: isActive
+                                        ? colors.np_orange
+                                        : colors.np_black,
+                                },
+                            ]}
+                        >
+                            {item?.value || ''}
+                        </Text>
 
                         {isActive && (
                             <CheckCircleIcon

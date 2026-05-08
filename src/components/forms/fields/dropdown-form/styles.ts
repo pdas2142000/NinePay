@@ -17,7 +17,7 @@ export const DropdownFormStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         borderWidth: ms(0.8),
-        backgroundColor: colors.np_gray + '0D',
+        backgroundColor: colors.np_background_secondary + '66',
         borderColor: colors.np_border,
         overflow: 'hidden',
     },

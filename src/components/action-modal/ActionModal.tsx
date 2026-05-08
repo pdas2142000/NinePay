@@ -58,7 +58,7 @@ const ActionModal: React.FC<ActionModalProps> = ({
                         showsVerticalScrollIndicator={false}
                         contentContainerStyle={{ flexGrow: 1 }}
                     >
-                        <View style={styles.np_modal_body}>{children}</View>
+                        <View>{children}</View>
                     </ScrollView>
                 </View>
             </View>

@@ -16,15 +16,15 @@ export const ActionModalStyles = StyleSheet.create({
         paddingHorizontal: ms(16),
     },
     np_is_modal_center_content: {
-        borderRadius: ms(8),
+        borderRadius: ms(12),
     },
     np_modal_content: {
         width: '100%',
         maxHeight: SCREEN_HEIGHT * 0.85,
         backgroundColor: colors.np_white,
         overflow: 'hidden',
-        borderTopLeftRadius: ms(8),
-        borderTopRightRadius: ms(8),
+        borderTopLeftRadius: ms(12),
+        borderTopRightRadius: ms(12),
     },
     np_modal_header: {
         flexDirection: 'row',
@@ -51,9 +51,5 @@ export const ActionModalStyles = StyleSheet.create({
         borderRadius: ms(100),
         borderWidth: ms(0.8),
         borderColor: colors.np_text + '1A',
-    },
-    np_modal_body: {
-        paddingHorizontal: ms(14),
-        marginVertical: ms(10),
     },
 });
