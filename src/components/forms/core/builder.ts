@@ -204,7 +204,7 @@ export const UploadDocumentBuilder = (control: Control<any>) => {
             label: true,
             placeholder: true,
             control: control,
-            isDataUpload: true,
+            isDataUpload: false,
             previewImage: require('@images/aadhaar_front.png'),
             imageMode: 'cover',
         },
@@ -215,7 +215,7 @@ export const UploadDocumentBuilder = (control: Control<any>) => {
             label: true,
             placeholder: true,
             control: control,
-            isDataUpload: true,
+            isDataUpload: false,
             previewImage: require('@images/aadhaar_back.png'),
             imageMode: 'cover',
         },
@@ -228,6 +228,7 @@ export const UploadDocumentBuilder = (control: Control<any>) => {
             control: control,
             previewImage: require('@images/pancard.png'),
             imageMode: 'cover',
+            isDataUpload: false,
         },
         {
             name: 'signature',
@@ -238,6 +239,7 @@ export const UploadDocumentBuilder = (control: Control<any>) => {
             control: control,
             previewImage: require('@images/signature.png'),
             imageMode: 'contain',
+            isDataUpload: false,
         },
         {
             name: 'profile_picture',
@@ -248,6 +250,7 @@ export const UploadDocumentBuilder = (control: Control<any>) => {
             control: control,
             previewImage: require('@images/user.png'),
             imageMode: 'contain',
+            isDataUpload: false,
         },
     ];
 };

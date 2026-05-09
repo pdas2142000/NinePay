@@ -40,8 +40,6 @@ const RegisterScreen: React.FC = () => {
             },
         },
     });
-    const { control: DocumentControl, handleSubmit: DocumentHandleSubmit } =
-        useForm<any>();
 
     const nextStep = () => {
         if (step < 3) setStep(step + 1);
@@ -53,10 +51,6 @@ const RegisterScreen: React.FC = () => {
 
     const RegisterOnSubmit = (data: RegisterFormValues) => {
         console.log('RegisterOnSubmit', data);
-        nextStep();
-    };
-    const DocumentOnSubmit = (data: RegisterFormValues) => {
-        console.log(data);
         nextStep();
     };
 
@@ -103,8 +97,6 @@ const RegisterScreen: React.FC = () => {
     const globalSubmit = (stepNo: Number) => {
         if (stepNo === 1) {
             return RegisterHandleSubmit(RegisterOnSubmit);
-        } else {
-            return DocumentHandleSubmit(DocumentOnSubmit);
         }
     };
 
@@ -143,11 +135,7 @@ const RegisterScreen: React.FC = () => {
                             }}
                         />
                     ) : step === 2 ? (
-                        <UploadDocumentForm
-                            {...{
-                                control: DocumentControl,
-                            }}
-                        />
+                        <UploadDocumentForm />
                     ) : (
                         <Text>Step 3</Text>
                     )}

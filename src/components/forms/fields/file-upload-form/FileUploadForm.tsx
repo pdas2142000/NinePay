@@ -40,6 +40,9 @@ interface FileUploadFormProps {
     children?: React.ReactNode;
     previewImage?: any;
     imageMode?: any;
+
+    onResetStatus?: () => void;
+    previousUploaded?: boolean;
 }
 
 /** Main export*/
@@ -51,12 +54,16 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     children,
     previewImage,
     imageMode,
+    onResetStatus,
+    previousUploaded,
 }) => {
     const [ShowPreviewModal, setShowPreviewModal] = useState<boolean>(false);
     const [ModalType, setModalType] = useState<string>('');
 
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
+
+    const isDisabled = !previousUploaded;
 
     const onModalOpen = (type: string) => {
         setModalType(type);
@@ -261,7 +268,6 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             name={name}
             control={control}
             render={({ field: { onChange, value }, fieldState: { error } }) => {
-                console.log('selectImages', value);
                 return (
                     <>
                         <View style={styles.np_container}>
@@ -399,9 +405,10 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         <TouchableOpacity
                                             activeOpacity={0.8}
                                             style={styles.np_preview_box}
-                                            onPress={() =>
-                                                onModalOpen('upload')
-                                            }
+                                            onPress={() => {
+                                                onResetStatus?.();
+                                                onModalOpen('upload');
+                                            }}
                                         >
                                             <EditIcon
                                                 {...IconProps(15)}
@@ -422,6 +429,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                                 },
                                             ]}
                                             onPress={() => {
+                                                onResetStatus?.();
                                                 onChange(null);
                                             }}
                                         >
@@ -440,20 +448,22 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                 </Text>
                             )}
                             {children}
-                            <View style={styles.np_desable_box}>
-                                <View style={styles.np_lock_box}>
-                                    <LockIcon
-                                        {...IconProps(22)}
-                                        fill={colors.np_primary}
-                                    />
+                            {isDisabled && (
+                                <View style={styles.np_desable_box}>
+                                    <View style={styles.np_lock_box}>
+                                        <LockIcon
+                                            {...IconProps(22)}
+                                            fill={colors.np_primary}
+                                        />
+                                    </View>
+                                    <View style={styles.np_desable_text_box}>
+                                        <Text style={styles.np_desable_text}>
+                                            Please complete the upload{'\n'}
+                                            fields above.
+                                        </Text>
+                                    </View>
                                 </View>
-                                <View style={styles.np_desable_text_box}>
-                                    <Text style={styles.np_desable_text}>
-                                        Please complete the upload{'\n'}fields
-                                        above.
-                                    </Text>
-                                </View>
-                            </View>
+                            )}
                         </View>
                         <ActionModal
                             {...{
