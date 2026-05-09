@@ -40,7 +40,7 @@ interface FileUploadFormProps {
     children?: React.ReactNode;
     previewImage?: any;
     imageMode?: any;
-
+    isUploaded?: boolean;
     onResetStatus?: () => void;
     previousUploaded?: boolean;
 }
@@ -56,6 +56,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     imageMode,
     onResetStatus,
     previousUploaded,
+    isUploaded,
 }) => {
     const [ShowPreviewModal, setShowPreviewModal] = useState<boolean>(false);
     const [ModalType, setModalType] = useState<string>('');
@@ -405,10 +406,9 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         <TouchableOpacity
                                             activeOpacity={0.8}
                                             style={styles.np_preview_box}
-                                            onPress={() => {
-                                                onResetStatus?.();
-                                                onModalOpen('upload');
-                                            }}
+                                            onPress={() =>
+                                                onModalOpen('upload')
+                                            }
                                         >
                                             <EditIcon
                                                 {...IconProps(15)}
@@ -417,27 +417,31 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                                 }
                                             />
                                         </TouchableOpacity>
-                                        <TouchableOpacity
-                                            activeOpacity={0.8}
-                                            style={[
-                                                styles.np_preview_box,
-                                                {
-                                                    backgroundColor:
-                                                        colors.np_error + '12',
-                                                    borderColor:
-                                                        colors.np_error + '12',
-                                                },
-                                            ]}
-                                            onPress={() => {
-                                                onResetStatus?.();
-                                                onChange(null);
-                                            }}
-                                        >
-                                            <TrashIcon
-                                                {...IconProps(15)}
-                                                fill={colors.np_error}
-                                            />
-                                        </TouchableOpacity>
+                                        {!isUploaded && (
+                                            <TouchableOpacity
+                                                activeOpacity={0.8}
+                                                style={[
+                                                    styles.np_preview_box,
+                                                    {
+                                                        backgroundColor:
+                                                            colors.np_error +
+                                                            '12',
+                                                        borderColor:
+                                                            colors.np_error +
+                                                            '12',
+                                                    },
+                                                ]}
+                                                onPress={() => {
+                                                    onResetStatus?.();
+                                                    onChange(null);
+                                                }}
+                                            >
+                                                <TrashIcon
+                                                    {...IconProps(15)}
+                                                    fill={colors.np_error}
+                                                />
+                                            </TouchableOpacity>
+                                        )}
                                     </View>
                                 )}
                             </View>
@@ -488,9 +492,10 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         <TouchableOpacity
                                             activeOpacity={0.8}
                                             style={styles.np_button}
-                                            onPress={() =>
-                                                openGallery(onChange)
-                                            }
+                                            onPress={() => {
+                                                onResetStatus?.();
+                                                openGallery(onChange);
+                                            }}
                                         >
                                             <Text style={styles.np_button_text}>
                                                 Choose From Gallery
@@ -499,7 +504,10 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         <TouchableOpacity
                                             activeOpacity={0.8}
                                             style={styles.np_button}
-                                            onPress={() => openCamera(onChange)}
+                                            onPress={() => {
+                                                onResetStatus?.();
+                                                openCamera(onChange);
+                                            }}
                                         >
                                             <Text style={styles.np_button_text}>
                                                 Take Photo

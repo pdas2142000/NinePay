@@ -13,6 +13,7 @@ interface StatusButtonProps {
     textColor?: string;
     text: string;
     loading?: boolean;
+    isDesabled?: boolean;
 }
 
 /*Main export*/
@@ -22,15 +23,20 @@ const StatusButton: React.FC<StatusButtonProps> = ({
     textColor,
     text,
     loading,
+    isDesabled,
 }) => {
     return (
         <TouchableOpacity
             activeOpacity={0.8}
             style={[
                 styles.np_status_button,
-                { backgroundColor: Color, borderColor: Color },
+                {
+                    backgroundColor: Color,
+                    borderColor: Color,
+                },
             ]}
             onPress={onPress}
+            disabled={isDesabled}
         >
             {loading ? (
                 <ActivityIndicator size={ms(20)} color={textColor} />

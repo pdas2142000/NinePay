@@ -76,6 +76,7 @@ const UploadDocumentForm: React.FC = () => {
                             key={index}
                             {...item}
                             onResetStatus={() => resetUploadStatus(item.name)}
+                            isUploaded={isUploaded}
                             previousUploaded={
                                 index === 0
                                     ? true
@@ -105,6 +106,7 @@ const UploadDocumentForm: React.FC = () => {
                                             : 'Upload',
 
                                         loading: isLoading,
+                                        isDesabled: isUploaded,
                                     }}
                                 />
                             </View>
