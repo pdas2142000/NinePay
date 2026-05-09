@@ -1,6 +1,6 @@
 /**React Imports */
 import { View, ScrollView, TouchableOpacity, Text } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 /*Local Import*/
 import { RegisterScreenStyles as styles } from './styles';
@@ -27,20 +27,21 @@ const RegisterScreen: React.FC = () => {
 
     const Navigation = useNavigation<any>();
 
-    const { control: RegisterControl, handleSubmit: RegisterHandleSubmit } =
-        useForm<RegisterFormValues>({
-            defaultValues: {
-                role: {
-                    id: '',
-                    value: '',
-                },
+    const {
+        control: RegisterControl,
+        handleSubmit: RegisterHandleSubmit,
+        setValue,
+    } = useForm<RegisterFormValues>({
+        resolver: yupResolver(RegisterSchema),
+        defaultValues: {
+            role: {
+                id: '',
+                value: '',
             },
-        });
+        },
+    });
     const { control: DocumentControl, handleSubmit: DocumentHandleSubmit } =
         useForm<any>();
-    //     {
-    //     resolver: yupResolver(RegisterSchema),
-    // }
 
     const nextStep = () => {
         if (step < 3) setStep(step + 1);
@@ -106,6 +107,19 @@ const RegisterScreen: React.FC = () => {
             return DocumentHandleSubmit(DocumentOnSubmit);
         }
     };
+
+    useEffect(() => {
+        setValue('fullname', 'pratik das');
+        setValue('email', 'pdas2142000@gmail.com');
+        setValue('phone', '7750096574');
+        setValue('role', { id: 'distributor', value: 'Distributor' });
+        setValue('district', 'ahmedabad');
+        setValue('state', 'gujarat');
+        setValue('pincode', '700100');
+        setValue('full_address', 'ahmedabad');
+        setValue('pan_number', 'AAAAA1234A');
+        setValue('aadhaar_number', '789654125365');
+    });
 
     return (
         <View style={styles.np_container}>

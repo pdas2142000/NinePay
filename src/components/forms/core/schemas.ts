@@ -69,7 +69,20 @@ export const RegisterSchema = yup.object().shape({
             new RegExp(Formfields.Register.phone.validation.pattern),
             Formfields.Register.phone.errors.valid,
         ),
-    role: yup.string().required(Formfields.Register.role.errors.required),
+    role: yup
+        .object({
+            id: yup.string(),
+            value: yup.string(),
+        })
+        .nullable()
+        .required(Formfields.Register.role.errors.required)
+        .test(
+            'role-selected',
+            Formfields.Register.role.errors.required,
+            (value) => {
+                return !!value?.id && !!value?.value;
+            },
+        ),
 
     district: yup
         .string()

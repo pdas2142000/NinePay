@@ -133,6 +133,16 @@ export const RegisterBuilder = (
             options: Role,
         },
         {
+            name: 'pincode',
+            parent: 'Register',
+            type: 'text',
+            label: true,
+            placeholder: true,
+            control: control,
+            Icon: PincodeIcon,
+            size: 18,
+        },
+        {
             name: 'district',
             parent: 'Register',
             type: 'text',
@@ -151,16 +161,6 @@ export const RegisterBuilder = (
             control: control,
             Icon: StateIcon,
             size: 15,
-        },
-        {
-            name: 'pincode',
-            parent: 'Register',
-            type: 'text',
-            label: true,
-            placeholder: true,
-            control: control,
-            Icon: PincodeIcon,
-            size: 18,
         },
         {
             name: 'full_address',

@@ -8,6 +8,8 @@ export const FileUploadFormstyles = StyleSheet.create({
         padding: ms(12),
         elevation: ms(3),
         shadowColor: colors.np_black,
+        position: 'relative',
+        overflow: 'hidden',
     },
     np_lable_box: {
         flexDirection: 'row',
@@ -55,8 +57,8 @@ export const FileUploadFormstyles = StyleSheet.create({
         flexShrink: 1,
     },
     np_image_box: {
-        width: ms(55),
-        height: ms(55),
+        width: ms(60),
+        height: ms(60),
         backgroundColor: colors.np_primary + '0D',
         borderRadius: ms(10),
         overflow: 'hidden',
@@ -66,20 +68,35 @@ export const FileUploadFormstyles = StyleSheet.create({
         justifyContent: 'center',
     },
     np_image_info_box: {
-        gap: ms(2),
+        gap: ms(5),
         flexShrink: 1,
     },
     np_image_info_text: {
         color: colors.np_primary,
         fontFamily: fonts.Font_600,
-        fontSize: ms(13),
-        textDecorationLine: 'underline',
+        fontSize: ms(14),
         textDecorationColor: colors.np_primary,
+        textDecorationLine: 'underline',
+    },
+    np_active_text: {
+        textDecorationLine: 'none',
+        color: colors.np_black,
     },
     np_image_info_subtext: {
-        color: colors.np_text + '33',
+        color: colors.np_text + '80',
         fontFamily: fonts.Font_500,
         fontSize: ms(12),
+    },
+    np_image_info: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(8),
+    },
+    np_dot: {
+        width: ms(4),
+        height: ms(4),
+        borderRadius: ms(10),
+        backgroundColor: colors.np_text + '33',
     },
     np_action_container: {
         position: 'absolute',
@@ -99,5 +116,33 @@ export const FileUploadFormstyles = StyleSheet.create({
     },
     np_modal_content: {
         padding: ms(10),
+    },
+    np_button_box: {
+        gap: ms(3),
+        marginBottom: ms(20),
+    },
+    np_button: {
+        paddingVertical: ms(3),
+    },
+    np_button_text: {
+        color: colors.np_text,
+        fontSize: ms(14),
+        fontFamily: fonts.Font_600,
+    },
+    np_desable_box: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: colors.np_black + '80',
+        zIndex: 10,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_desable_text: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_500,
+        fontSize: ms(14),
     },
 });

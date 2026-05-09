@@ -1,5 +1,13 @@
 /**React Imports */
-import { View, Text, TouchableOpacity } from 'react-native';
+import {
+    View,
+    Text,
+    TouchableOpacity,
+    Platform,
+    PermissionsAndroid,
+    Linking,
+    Alert,
+} from 'react-native';
 import React, { useState } from 'react';
 
 /*Local Import*/
@@ -9,6 +17,7 @@ import { colors, IconProps } from '../../../../theme';
 
 /** Liabary*/
 import { Controller } from 'react-hook-form';
+import ImagePicker from 'react-native-image-crop-picker';
 
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';
@@ -64,14 +73,194 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             ? 'Choose Upload Option '
             : 'Edit Document';
 
+    const requestGalleryPermission = async () => {
+        try {
+            if (Platform.OS !== 'android') {
+                return true;
+            }
+
+            let permission: any;
+
+            if (Number(Platform.Version) >= 33) {
+                permission = PermissionsAndroid.PERMISSIONS.READ_MEDIA_IMAGES;
+            } else {
+                permission =
+                    PermissionsAndroid.PERMISSIONS.READ_EXTERNAL_STORAGE;
+            }
+
+            // Check existing permission first
+            const alreadyGranted = await PermissionsAndroid.check(permission);
+
+            if (alreadyGranted) {
+                return true;
+            }
+
+            const granted = await PermissionsAndroid.request(permission, {
+                title: 'Gallery Permission',
+                message: 'App needs access to your gallery',
+                buttonPositive: 'Allow',
+                buttonNegative: 'Cancel',
+            });
+
+            console.log('Permission Result =>', granted);
+
+            if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+                return true;
+            }
+
+            if (granted === PermissionsAndroid.RESULTS.DENIED) {
+                console.log('User denied permission');
+                return false;
+            }
+
+            if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
+                console.log('Never ask again selected');
+
+                Alert.alert(
+                    'Permission Required',
+                    'Please enable gallery permission from settings',
+                    [
+                        {
+                            text: 'Open Settings',
+                            onPress: () => Linking.openSettings(),
+                        },
+                        {
+                            text: 'Cancel',
+                            style: 'cancel',
+                        },
+                    ],
+                );
+
+                return false;
+            }
+
+            return false;
+        } catch (err) {
+            console.log('Permission Error =>', err);
+            return false;
+        }
+    };
+    const requestCameraPermission = async () => {
+        try {
+            if (Platform.OS !== 'android') {
+                return true;
+            }
+
+            const permission = PermissionsAndroid.PERMISSIONS.CAMERA;
+
+            const alreadyGranted = await PermissionsAndroid.check(permission);
+
+            if (alreadyGranted) {
+                return true;
+            }
+
+            const granted = await PermissionsAndroid.request(permission, {
+                title: 'Camera Permission',
+                message: 'App needs access to your camera',
+                buttonPositive: 'Allow',
+                buttonNegative: 'Cancel',
+            });
+
+            console.log('Camera Permission =>', granted);
+
+            if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+                return true;
+            }
+
+            if (granted === PermissionsAndroid.RESULTS.DENIED) {
+                Alert.alert('Permission Denied', 'Camera permission denied');
+                return false;
+            }
+
+            if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
+                Alert.alert(
+                    'Permission Required',
+                    'Please enable camera permission from settings',
+                    [
+                        {
+                            text: 'Open Settings',
+                            onPress: () => Linking.openSettings(),
+                        },
+                        {
+                            text: 'Cancel',
+                            style: 'cancel',
+                        },
+                    ],
+                );
+
+                return false;
+            }
+
+            return false;
+        } catch (err) {
+            console.log('Camera Permission Error =>', err);
+            return false;
+        }
+    };
+
+    const openCamera = async (onChange: (value: any) => void) => {
+        try {
+            const permission = await requestCameraPermission();
+
+            if (!permission) {
+                return;
+            }
+
+            const clickedImage = await ImagePicker.openCamera({
+                width: 400,
+                height: 400,
+                cropping: true,
+                compressImageQuality: 0.6,
+                mediaType: 'photo',
+            });
+
+            onChange(clickedImage);
+            setShowPreviewModal(false);
+        } catch (error) {
+            console.log('Camera error:', error);
+        }
+    };
+
+    const openGallery = async (onChange: (value: any) => void) => {
+        try {
+            const permission = await requestGalleryPermission();
+
+            if (!permission) {
+                console.log('Permission denied');
+                return;
+            }
+
+            const img = await ImagePicker.openPicker({
+                width: 400,
+                height: 400,
+                mediaType: 'photo',
+                cropping: Number(Platform.Version) >= 29,
+                compressImageQuality: 0.6,
+            });
+
+            onChange(img);
+            setShowPreviewModal(false);
+        } catch (e) {
+            console.log('Gallery Error =>', e);
+        }
+    };
+
+    const formatFileSize = (bytes: number) => {
+        if (bytes < 1024) {
+            return `${bytes} B`;
+        } else if (bytes < 1024 * 1024) {
+            return `${(bytes / 1024).toFixed(2)} KB`;
+        } else {
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+    };
+
     return (
         <Controller
             name={name}
             control={control}
-            render={({
-                field: { onChange, onBlur, value },
-                fieldState: { error },
-            }) => {
+            render={({ field: { onChange, value }, fieldState: { error } }) => {
+                console.log('selectImages', value);
                 return (
                     <>
                         <View style={styles.np_container}>
@@ -116,10 +305,17 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         style={styles.np_image_box}
                                         onPress={() => onModalOpen('upload')}
                                     >
-                                        <UploadIcon
-                                            {...IconProps(22)}
-                                            fill={colors.np_primary}
-                                        />
+                                        {value ? (
+                                            <PictureIcon
+                                                {...IconProps(25)}
+                                                fill={colors.np_primary}
+                                            />
+                                        ) : (
+                                            <UploadIcon
+                                                {...IconProps(25)}
+                                                fill={colors.np_primary}
+                                            />
+                                        )}
                                     </TouchableOpacity>
                                     <View style={styles.np_image_info_box}>
                                         <TouchableOpacity
@@ -129,56 +325,112 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                             }
                                         >
                                             <Text
-                                                style={
-                                                    styles.np_image_info_text
-                                                }
+                                                style={[
+                                                    styles.np_image_info_text,
+                                                    value &&
+                                                        styles.np_active_text,
+                                                ]}
                                                 numberOfLines={1}
-                                                ellipsizeMode="tail"
+                                                ellipsizeMode="middle"
                                             >
-                                                Click to upload
+                                                {value
+                                                    ? value.filename
+                                                    : 'Click to upload'}
                                             </Text>
                                         </TouchableOpacity>
-                                        <Text
-                                            style={styles.np_image_info_subtext}
-                                        >
-                                            Allowed [jpg,jpeg,png] less than
-                                            10MB
-                                        </Text>
+                                        <View>
+                                            {value ? (
+                                                <View
+                                                    style={styles.np_image_info}
+                                                >
+                                                    <Text
+                                                        style={[
+                                                            styles.np_image_info_subtext,
+                                                            {
+                                                                textTransform:
+                                                                    'uppercase',
+                                                            },
+                                                        ]}
+                                                    >
+                                                        {
+                                                            value?.mime.split(
+                                                                '/',
+                                                            )[1]
+                                                        }
+                                                    </Text>
+                                                    <View
+                                                        style={styles.np_dot}
+                                                    />
+                                                    <Text
+                                                        style={[
+                                                            styles.np_image_info_subtext,
+                                                            {
+                                                                textTransform:
+                                                                    'uppercase',
+                                                            },
+                                                        ]}
+                                                    >
+                                                        {formatFileSize(
+                                                            value?.size,
+                                                        )}
+                                                    </Text>
+                                                </View>
+                                            ) : (
+                                                <Text
+                                                    style={
+                                                        styles.np_image_info_subtext
+                                                    }
+                                                >
+                                                    Allowed [jpg,jpeg,png] less
+                                                    than 10MB
+                                                </Text>
+                                            )}
+                                        </View>
                                     </View>
                                 </View>
-                                <View
-                                    style={[
-                                        styles.np_lable_icon_box,
-                                        styles.np_action_btn_wrapper,
-                                    ]}
-                                >
-                                    <TouchableOpacity
-                                        activeOpacity={0.8}
-                                        style={styles.np_preview_box}
-                                    >
-                                        <EditIcon
-                                            {...IconProps(15)}
-                                            fill={colors.np_secondary + 'B3'}
-                                        />
-                                    </TouchableOpacity>
-                                    <TouchableOpacity
-                                        activeOpacity={0.8}
+                                {value && (
+                                    <View
                                         style={[
-                                            styles.np_preview_box,
-                                            {
-                                                backgroundColor:
-                                                    colors.np_error + '12',
-                                                borderColor:
-                                                    colors.np_error + '12',
-                                            },
+                                            styles.np_lable_icon_box,
+                                            styles.np_action_btn_wrapper,
                                         ]}
                                     >
-                                        <TrashIcon
-                                            {...IconProps(15)}
-                                            fill={colors.np_error}
-                                        />
-                                    </TouchableOpacity>
-                                </View>
+                                        <TouchableOpacity
+                                            activeOpacity={0.8}
+                                            style={styles.np_preview_box}
+                                            onPress={() =>
+                                                onModalOpen('upload')
+                                            }
+                                        >
+                                            <EditIcon
+                                                {...IconProps(15)}
+                                                fill={
+                                                    colors.np_secondary + 'B3'
+                                                }
+                                            />
+                                        </TouchableOpacity>
+                                        <TouchableOpacity
+                                            activeOpacity={0.8}
+                                            style={[
+                                                styles.np_preview_box,
+                                                {
+                                                    backgroundColor:
+                                                        colors.np_error + '12',
+                                                    borderColor:
+                                                        colors.np_error + '12',
+                                                },
+                                            ]}
+                                            onPress={() => {
+                                                onChange(null);
+                                            }}
+                                        >
+                                            <TrashIcon
+                                                {...IconProps(15)}
+                                                fill={colors.np_error}
+                                            />
+                                        </TouchableOpacity>
+                                    </View>
+                                )}
                             </View>
                             {error && (
                                 <Text style={styles.np_error}>
@@ -187,6 +439,9 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                 </Text>
                             )}
                             {children}
+                            <View style={styles.np_desable_box}>
+                                <Text style={styles.np_desable_text} >desable</Text>
+                            </View>
                         </View>
                         <ActionModal
                             {...{
@@ -207,7 +462,28 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         }}
                                     />
                                 ) : (
-                                    <Text>helo</Text>
+                                    <View style={styles.np_button_box}>
+                                        <TouchableOpacity
+                                            activeOpacity={0.8}
+                                            style={styles.np_button}
+                                            onPress={() =>
+                                                openGallery(onChange)
+                                            }
+                                        >
+                                            <Text style={styles.np_button_text}>
+                                                Choose From Gallery
+                                            </Text>
+                                        </TouchableOpacity>
+                                        <TouchableOpacity
+                                            activeOpacity={0.8}
+                                            style={styles.np_button}
+                                            onPress={() => openCamera(onChange)}
+                                        >
+                                            <Text style={styles.np_button_text}>
+                                                Take Photo
+                                            </Text>
+                                        </TouchableOpacity>
+                                    </View>
                                 )}
                             </View>
                         </ActionModal>
