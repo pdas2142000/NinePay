@@ -21,6 +21,7 @@ import ImagePicker from 'react-native-image-crop-picker';
 
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';
+import LockIcon from '@svgs/lock.svg';
 import UploadIcon from '@svgs/register/cloud.svg';
 import PictureIcon from '@svgs/register/picture.svg';
 import EditIcon from '@svgs/register/pencil.svg';
@@ -440,7 +441,18 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                             )}
                             {children}
                             <View style={styles.np_desable_box}>
-                                <Text style={styles.np_desable_text} >desable</Text>
+                                <View style={styles.np_lock_box}>
+                                    <LockIcon
+                                        {...IconProps(22)}
+                                        fill={colors.np_primary}
+                                    />
+                                </View>
+                                <View style={styles.np_desable_text_box}>
+                                    <Text style={styles.np_desable_text}>
+                                        Please complete the upload{'\n'}fields
+                                        above.
+                                    </Text>
+                                </View>
                             </View>
                         </View>
                         <ActionModal
