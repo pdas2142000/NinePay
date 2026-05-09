@@ -96,7 +96,9 @@ const RegisterScreen: React.FC = () => {
 
     const globalSubmit = (stepNo: Number) => {
         if (stepNo === 1) {
-            return RegisterHandleSubmit(RegisterOnSubmit);
+            return RegisterHandleSubmit(RegisterOnSubmit)();
+        } else if (stepNo === 2) {
+            nextStep();
         }
     };
 
@@ -144,7 +146,7 @@ const RegisterScreen: React.FC = () => {
                         <Button
                             {...{
                                 title: 'Next',
-                                onPress: globalSubmit(step),
+                                onPress: () => globalSubmit(step),
                                 loading: false,
                                 disabled: false,
                             }}
