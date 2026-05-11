@@ -1,17 +1,34 @@
+/**React Imports */
 import { View } from 'react-native';
 import React, { useState } from 'react';
+
+/** Liabary*/
 import { useForm } from 'react-hook-form';
-import { RegisterScreenStyles as styles } from './styles';
-import { FileUploadForm } from '../../../components/forms/fields';
+import { yupResolver } from '@hookform/resolvers/yup';
+
+/*Local Import*/
+import { RegisterScreenStyles as styles } from '../styles';
+import { FileUploadForm } from '../../../../components/forms/fields';
 import {
     UploadDocumentBuilder,
     UploadDocumentSchema,
-} from '../../../components/forms/core';
-import StatusButton from '../../../components/status-button/StatusButton';
-import { colors } from '../../../theme';
-import { yupResolver } from '@hookform/resolvers/yup';
+} from '../../../../components/forms/core';
+import { colors } from '../../../../theme';
 
-const UploadDocumentForm: React.FC = () => {
+/**Components */
+import StatusButton from '../../../../components/status-button/StatusButton';
+import Button from '../../../../components/button/Button';
+
+interface UploadDocumentFormProps {
+    nextStep: () => void;
+    prevStep: () => void;
+}
+
+/*Main export*/
+const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
+    nextStep,
+    prevStep,
+}) => {
     const { control, trigger, getValues } = useForm<any>({
         resolver: yupResolver(UploadDocumentSchema),
     });
@@ -114,6 +131,24 @@ const UploadDocumentForm: React.FC = () => {
                     );
                 }
             })}
+            <View style={styles.np_footer_wrapper}>
+                <Button
+                    {...{
+                        title: 'Next',
+                        onPress: nextStep,
+                        loading: false,
+                        disabled: false,
+                    }}
+                />
+                <StatusButton
+                    {...{
+                        onPress: prevStep,
+                        Color: colors.np_primary + '12',
+                        textColor: colors.np_secondary,
+                        text: 'Go Back',
+                    }}
+                />
+            </View>
         </View>
     );
 };

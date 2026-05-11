@@ -3,8 +3,9 @@ import { View, Text } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
-import { RegisterScreenStyles as styles } from './styles';
-import { colors } from '../../../theme';
+import { RegisterScreenStyles as styles } from '../styles';
+import { colors } from '../../../../theme';
+
 
 /*Types*/
 interface HeaderInfoProps {

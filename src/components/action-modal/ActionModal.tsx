@@ -1,9 +1,15 @@
+/**React Imports */
 import { View, Text, Modal, ScrollView, TouchableOpacity } from 'react-native';
 import React from 'react';
+
+/*Local Import*/
 import { ActionModalStyles as styles } from './styles';
-import CrossIcon from '@svgs/cross.svg';
 import { colors, IconProps } from '../../theme';
 
+/*Icons*/
+import CrossIcon from '@svgs/cross.svg';
+
+/*Types*/
 interface ActionModalProps {
     isModalVisible: boolean;
     setIsModalVisible: (visible: boolean) => void;
@@ -13,6 +19,7 @@ interface ActionModalProps {
     isModalCenter?: boolean;
 }
 
+/*Main export*/
 const ActionModal: React.FC<ActionModalProps> = ({
     isModalVisible,
     setIsModalVisible,

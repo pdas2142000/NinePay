@@ -37,10 +37,10 @@ export const RegisterScreenStyles = StyleSheet.create({
         alignItems: 'center',
     },
     np_active_circle: {
-        backgroundColor: colors.np_primary, // Dark purple/blue from image
+        backgroundColor: colors.np_primary,
     },
     np_inactive_circle: {
-        backgroundColor: '#D1D1D6', // Grey circle
+        backgroundColor: colors.np_light_gray,
     },
     np_label: {
         position: 'absolute',
@@ -54,17 +54,17 @@ export const RegisterScreenStyles = StyleSheet.create({
         color: colors.np_primary,
     },
     np_inactive_label: {
-        color: '#D1D1D6',
+        color: colors.np_light_gray,
     },
     np_line: {
         flex: 1,
         height: 2,
-        backgroundColor: '#D1D1D6',
+        backgroundColor: colors.np_light_gray,
         marginHorizontal: -ms(10),
         zIndex: 1,
     },
     np_active_line: {
-        backgroundColor: '#4A4E8E',
+        backgroundColor: colors.np_primary,
     },
     np_header_info: {},
     np_header_title: {
@@ -92,13 +92,12 @@ export const RegisterScreenStyles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'center',
         gap: ms(5),
-        // backgroundColor: 'red',
     },
     np_footer_wrapper: {
         marginBottom: ms(20),
     },
     np_text: {
-        color: colors.np_gray, // gray
+        color: colors.np_gray,
         fontSize: ms(14),
         fontFamily: fonts.Font_400,
     },
@@ -109,17 +108,6 @@ export const RegisterScreenStyles = StyleSheet.create({
         textDecorationLine: 'underline',
         textDecorationColor: colors.np_primary,
     },
-    np_back_button: {
-        backgroundColor: '#ffe7d8',
-        borderWidth: ms(0.8),
-        borderColor: '#ffdcc4',
-        height: ms(45),
-        borderRadius: ms(100),
-        overflow: 'hidden',
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginTop: ms(15),
-    },
     np_back_text: {
         color: colors.np_orange,
         fontSize: ms(14),
@@ -127,5 +115,111 @@ export const RegisterScreenStyles = StyleSheet.create({
     },
     np_btn_container: {
         marginTop: ms(10),
+    },
+
+    // document review
+    np_review_header_info: {
+        marginBottom: ms(10),
+    },
+    np_review_header_title: {
+        fontFamily: haddingFonts.Font_600,
+        fontSize: ms(13),
+        color: colors.np_text,
+    },
+    np_document_review: {
+        backgroundColor: colors.np_white,
+        borderRadius: ms(15),
+        padding: ms(12),
+        borderWidth: ms(0.8),
+        borderColor: colors.np_text + '26',
+        gap: ms(15),
+    },
+    np_document_review_content: {
+        flexDirection: 'row',
+        gap: ms(15),
+    },
+    np_profile_view: {
+        width: ms(80),
+        height: ms(80),
+        borderRadius: ms(100),
+        backgroundColor: colors.np_white,
+        elevation: ms(3),
+        shadowColor: colors.np_black,
+    },
+    np_document_view: {
+        flex: 1,
+        justifyContent: 'space-between',
+    },
+    np_review_line: {
+        width: ms(1),
+        height: '100%',
+        backgroundColor: colors.np_text + '33',
+    },
+    np_info_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(8),
+    },
+    np_icon_box: {
+        backgroundColor: colors.np_primary + '0D',
+        width: ms(22),
+        height: ms(22),
+        borderRadius: ms(100),
+        borderWidth: ms(0.8),
+        borderColor: colors.np_primary + '0D',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_info_text: {
+        fontFamily: fonts.Font_600,
+        fontSize: ms(13),
+        color: colors.np_text,
+    },
+    np_user_info_box: {
+        flex: 1,
+    },
+    np_info_label: {
+        fontFamily: fonts.Font_600,
+        fontSize: ms(11),
+        color: colors.np_text + '8A',
+    },
+    np_document_review_body_info: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        gap: ms(10),
+    },
+    np_document_image_container: {
+        borderWidth: ms(0.8),
+        borderRadius: ms(10),
+        borderColor: colors.np_text + '26',
+        paddingHorizontal: ms(10),
+        paddingVertical: ms(10),
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+    },
+    np_document_info_box: {
+        flexDirection: 'row',
+        gap: ms(10),
+        flex: 1,
+    },
+    np_logo_box: {
+        width: ms(35),
+        height: ms(35),
+        overflow: 'hidden',
+        padding: ms(2),
+    },
+    np_preview_box: {
+        backgroundColor: colors.np_primary + '0D',
+        width: ms(25),
+        height: ms(25),
+        borderRadius: ms(5),
+        borderWidth: ms(0.8),
+        borderColor: colors.np_primary + '0D',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_modal_content: {
+        padding: ms(10),
     },
 });

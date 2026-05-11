@@ -3,8 +3,8 @@ import React from 'react';
 import { View, Text } from 'react-native';
 
 /*Local Import*/
-import { RegisterScreenStyles as styles } from './styles';
-import { colors, IconProps } from '../../../theme';
+import { RegisterScreenStyles as styles } from '../styles';
+import { colors, IconProps } from '../../../../theme';
 
 /*Icons*/
 import PersonalInfoIcon from '@svgs/personal_info.svg';

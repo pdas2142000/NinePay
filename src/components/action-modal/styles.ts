@@ -7,7 +7,7 @@ const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 export const ActionModalStyles = StyleSheet.create({
     np_modal_overlay: {
         flex: 1,
-        backgroundColor: 'rgba(0,0,0,0.3)',
+        backgroundColor: colors.np_black + '80',
         justifyContent: 'flex-end',
         alignItems: 'center',
     },

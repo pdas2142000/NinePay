@@ -7,7 +7,7 @@ import FastImage from 'react-native-fast-image';
 /*Types*/
 
 type PreviewImageBoxProps = {
-    image: string;
+    image: any;
     mode: keyof typeof FastImage.resizeMode;
 };
 
