@@ -1,17 +1,33 @@
+/**React Imports */
 import { View, Text } from 'react-native';
-import React from 'react';
+import React, { useCallback } from 'react';
+
+/*Local Import*/
 import { TermsAndConditionsStyles as styles } from './styles';
-import Button from '../../button/Button';
-import StatusButton from '../../status-button/StatusButton';
 import { colors } from '../../../theme';
 
+/*Components*/
+import Button from '../../button/Button';
+import StatusButton from '../../status-button/StatusButton';
+
+/*Liabary*/
+import { useNavigation } from '@react-navigation/native';
+
+/*Types*/
 interface termsAndConditionsProps {
     closeModal: () => void;
 }
 
+/*Main Export*/
 const TermsAndConditions: React.FC<termsAndConditionsProps> = ({
     closeModal,
 }) => {
+    const Navigation = useNavigation<any>();
+
+    const onNavigationScreen = useCallback(() => {
+        Navigation.navigate('ThankYouScreen');
+    }, [Navigation]);
+
     return (
         <View style={styles.np_container}>
             <Text style={styles.np_paragraph}>
@@ -102,8 +118,8 @@ const TermsAndConditions: React.FC<termsAndConditionsProps> = ({
             <View style={styles.np_footer_wrapper}>
                 <Button
                     {...{
-                        title: 'Accrpt',
-                        onPress: () => {},
+                        title: 'Accept',
+                        onPress: onNavigationScreen,
                         loading: false,
                         disabled: false,
                     }}

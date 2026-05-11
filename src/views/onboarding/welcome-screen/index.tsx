@@ -46,7 +46,7 @@ const WelcomeScreen: React.FC = () => {
     });
 
     const onNavigationScreen = useCallback(() => {
-        Navigation.navigate('ForgotScreen');
+        Navigation.navigate('LoginScreen');
     }, [Navigation]);
 
     return (
