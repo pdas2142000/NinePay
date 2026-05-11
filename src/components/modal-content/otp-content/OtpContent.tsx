@@ -12,12 +12,14 @@ import { useNavigation } from '@react-navigation/native';
 interface OtpContentProps {
     phoneNumber: string;
     isFourcedPassword?: boolean;
+    isForgetPassword?: boolean;
     setOtpModal: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const OtpContent: React.FC<OtpContentProps> = ({
     phoneNumber,
     isFourcedPassword,
+    isForgetPassword,
     setOtpModal,
 }) => {
     const lastFourDigits = phoneNumber?.slice(-4);
@@ -56,9 +58,12 @@ const OtpContent: React.FC<OtpContentProps> = ({
 
     const OnSubmit = (data: any) => {
         console.log(data);
-        if (isFourcedPassword) {
+        if (isFourcedPassword || isForgetPassword) {
             setOtpModal(false);
             Navigation.navigate('ChangePasswordScreen');
+        } else {
+            setOtpModal(false);
+            Navigation.goBack();
         }
     };
 
