@@ -1,6 +1,6 @@
 /**React Imports */
 import { Text, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 
 /*Local Import*/
 import { LoginScreenStyles as styles } from './styles';
@@ -32,6 +32,10 @@ const LoginForm: React.FC = () => {
         console.log(data);
         reset();
     };
+
+    const onNavigationScreen = useCallback(() => {
+        Navigation.navigate('ForgotScreen');
+    }, [Navigation]);
 
     return (
         <View style={styles.np_form_content}>
@@ -65,9 +69,7 @@ const LoginForm: React.FC = () => {
                     </View>
                     <Text style={styles.np_remember_text}>Remember me</Text>
                 </TouchableOpacity>
-                <TouchableOpacity
-                    onPress={() => Navigation.navigate('ForgotScreen')}
-                >
+                <TouchableOpacity onPress={onNavigationScreen}>
                     <Text style={styles.np_forgot_text}>Forgot password?</Text>
                 </TouchableOpacity>
             </View>

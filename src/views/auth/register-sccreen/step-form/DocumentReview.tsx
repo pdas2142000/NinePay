@@ -11,6 +11,7 @@ import React, { useState } from 'react';
 import { RegisterScreenStyles as styles } from '../styles';
 import { colors, IconProps, ms } from '../../../../theme';
 import { DocumentData, userInfo } from '../helper';
+import TermsAndConditions from '../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
 
 /**Components */
 import ImageBox from '../../../../components/image-box/ImageBox';
@@ -21,7 +22,6 @@ import StatusButton from '../../../../components/status-button/StatusButton';
 
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';
-import TermsAndConditions from '../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
 
 interface DocumentReviewProps {
     prevStep: () => void;

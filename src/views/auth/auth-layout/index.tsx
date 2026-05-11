@@ -1,6 +1,6 @@
 /**React Imports */
 import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
-import React from 'react';
+import React, { useCallback } from 'react';
 
 /*Local Import*/
 import { AuthLayoutStyles as styles } from './styles';
@@ -35,6 +35,11 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     screenName,
 }) => {
     const Navigation = useNavigation<any>();
+
+    const onNavigationScreen = useCallback(() => {
+        Navigation.goBack();
+    }, [Navigation]);
+
     return (
         <View style={styles.np_container}>
             <ScrollView
@@ -58,7 +63,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                             {isGoback && (
                                 <TouchableOpacity
                                     activeOpacity={0.8}
-                                    onPress={() => Navigation.goBack()}
+                                    onPress={onNavigationScreen}
                                     style={styles.np_goback_container}
                                 >
                                     <LeftIcon

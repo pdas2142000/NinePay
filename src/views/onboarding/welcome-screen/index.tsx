@@ -8,7 +8,7 @@ import {
     Animated,
     Easing,
 } from 'react-native';
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 
 /*Local Import*/
 import { WelcomeScreenStyles as styles } from './styles';
@@ -45,6 +45,10 @@ const WelcomeScreen: React.FC = () => {
         ).start();
     });
 
+    const onNavigationScreen = useCallback(() => {
+        Navigation.navigate('ForgotScreen');
+    }, [Navigation]);
+
     return (
         <View style={styles.np_container}>
             <LinearGradient
@@ -72,7 +76,7 @@ const WelcomeScreen: React.FC = () => {
                         <TouchableOpacity
                             activeOpacity={0.6}
                             style={styles.np_btn}
-                            onPress={() => Navigation.navigate('LoginScreen')}
+                            onPress={onNavigationScreen}
                         >
                             <Text style={styles.np_btn_text}>Get Started</Text>
                             <View style={styles.np_btn_icon}>

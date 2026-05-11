@@ -1,6 +1,6 @@
 /**React Imports */
 import { Text, TouchableOpacity, View } from 'react-native';
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 
 /** Local Import*/
 import { RegisterScreenStyles as styles } from '../styles';
@@ -55,6 +55,10 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep }) => {
         setValue('aadhaar_number', '789654125365');
     });
 
+    const onNavigationScreen = useCallback(() => {
+        Navigation.navigate('LoginScreen');
+    }, [Navigation]);
+
     return (
         <View style={styles.np_form_content}>
             {RegisterBuilder(control).map((item: any, index: number) => {
@@ -85,7 +89,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep }) => {
                     </Text>
                     <TouchableOpacity
                         activeOpacity={0.8}
-                        onPress={() => Navigation.navigate('LoginScreen')}
+                        onPress={onNavigationScreen}
                     >
                         <Text style={styles.np_link}>Login</Text>
                     </TouchableOpacity>

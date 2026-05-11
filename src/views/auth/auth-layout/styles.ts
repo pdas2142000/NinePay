@@ -64,7 +64,7 @@ export const AuthLayoutStyles = StyleSheet.create({
         marginTop: ms(15),
     },
     np_goback_link: {
-        color: colors.np_black,
+        color: colors.np_text,
         fontSize: ms(13),
         fontFamily: fonts.Font_500,
     },
