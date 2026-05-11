@@ -144,7 +144,8 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
                         title: 'Next',
                         onPress: nextStep,
                         loading: false,
-                        disabled: !isAllUploaded,
+                        // disabled: !isAllUploaded,
+                        disabled: false,
                     }}
                 />
                 <StatusButton

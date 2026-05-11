@@ -21,6 +21,7 @@ import StatusButton from '../../../../components/status-button/StatusButton';
 
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';
+import TermsAndConditions from '../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
 
 interface DocumentReviewProps {
     prevStep: () => void;
@@ -30,16 +31,19 @@ interface DocumentReviewProps {
 const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
     const [isDocumentReviewModal, setIsDocumentReviewModal] =
         useState<boolean>(false);
+    const [modalType, setModalType] = useState<string>('');
     const [selectedItem, setSelectedItem] =
         useState<ImageSourcePropType | null>(null);
 
     const onModalClose = () => {
         setIsDocumentReviewModal(false);
+        setModalType('');
     };
 
-    const openModal = (item: ImageSourcePropType) => {
+    const openModal = (item: ImageSourcePropType | null, type: string) => {
         setIsDocumentReviewModal(true);
         setSelectedItem(item);
+        setModalType(type);
     };
 
     return (
@@ -143,7 +147,9 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                                 <TouchableOpacity
                                     activeOpacity={0.8}
                                     style={styles.np_preview_box}
-                                    onPress={() => openModal(item?.reviewImage)}
+                                    onPress={() =>
+                                        openModal(item?.reviewImage, 'review')
+                                    }
                                 >
                                     <EyeIcon
                                         {...IconProps(18)}
@@ -159,7 +165,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                 <Button
                     {...{
                         title: 'Submit',
-                        onPress: () => {},
+                        onPress: () => openModal(null, 'terms'),
                         loading: false,
                         disabled: false,
                     }}
@@ -177,18 +183,25 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                 {...{
                     isModalVisible: isDocumentReviewModal,
                     setIsModalVisible: setIsDocumentReviewModal,
-                    header: 'Review Document',
+                    header:
+                        modalType === 'review'
+                            ? 'Review Document'
+                            : 'Terms & Conditions',
                     onCloseModal: onModalClose,
                     isModalCenter: true,
                 }}
             >
                 <View style={styles.np_modal_content}>
-                    <PreviewImageBox
-                        {...{
-                            image: selectedItem,
-                            mode: 'cover',
-                        }}
-                    />
+                    {modalType === 'review' ? (
+                        <PreviewImageBox
+                            {...{
+                                image: selectedItem,
+                                mode: 'cover',
+                            }}
+                        />
+                    ) : (
+                        <TermsAndConditions />
+                    )}
                 </View>
             </ActionModal>
         </View>
