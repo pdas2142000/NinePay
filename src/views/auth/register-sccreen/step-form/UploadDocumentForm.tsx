@@ -79,11 +79,18 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
         }));
     };
 
+    const uploadFields = UploadDocumentBuilder(control);
+
+    // check all uploaded
+    const isAllUploaded = uploadFields.every(
+        (item) => uploadedFiles[item.name],
+    );
+
     return (
         <View
             style={[styles.np_form_content, styles.np_upload_document_wraper]}
         >
-            {UploadDocumentBuilder(control).map((item, index) => {
+            {uploadFields.map((item, index) => {
                 const isLoading = loadingFiles[item.name];
                 const isUploaded = uploadedFiles[item.name];
 
@@ -137,7 +144,7 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
                         title: 'Next',
                         onPress: nextStep,
                         loading: false,
-                        disabled: false,
+                        disabled: !isAllUploaded,
                     }}
                 />
                 <StatusButton
