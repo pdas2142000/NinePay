@@ -1,37 +1,5 @@
 import * as yup from 'yup';
-import Formfields from '../core/formFields.json';
-
-export const LoginSchema = yup.object().shape({
-    userId: yup
-        .string()
-        .required(Formfields.Login.userId.errors.required)
-        .matches(
-            new RegExp(Formfields.Login.userId.validation.pattern),
-            Formfields.Login.userId.errors.valid,
-        ),
-
-    password: yup
-        .string()
-        .required(Formfields.Login.password.errors.required)
-        .matches(
-            new RegExp(Formfields.Login.password.validation.pattern),
-            Formfields.Login.password.errors.valid,
-        )
-        .min(
-            Formfields.Login.password.validation.min,
-            Formfields.Login.password.errors.min,
-        ),
-});
-
-export const ForgotSchema = yup.object().shape({
-    userId: yup
-        .string()
-        .required(Formfields.Forgot.userId.errors.required)
-        .matches(
-            new RegExp(Formfields.Forgot.userId.validation.pattern),
-            Formfields.Login.userId.errors.valid,
-        ),
-});
+import Formfields from '../formFields.json';
 
 export const RegisterSchema = yup.object().shape({
     fullname: yup
@@ -163,43 +131,4 @@ export const RegisterSchema = yup.object().shape({
             Formfields.Register.aadhaar_number.validation.max,
             Formfields.Register.aadhaar_number.errors.max,
         ),
-});
-
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
-
-const fileValidation = (requiredMessage: string, sizeMessage: string) =>
-    yup
-        .object()
-        .nullable()
-        .required(requiredMessage)
-        .test(
-            'fileSize',
-            sizeMessage,
-            (value: any) => !!value && value.size <= MAX_FILE_SIZE,
-        );
-export const UploadDocumentSchema = yup.object().shape({
-    aadhaar_front: fileValidation(
-        Formfields.Documents.aadhaar_front.errors.required,
-        Formfields.Documents.aadhaar_front.errors.size,
-    ),
-
-    aadhaar_back: fileValidation(
-        Formfields.Documents.aadhaar_back.errors.required,
-        Formfields.Documents.aadhaar_back.errors.size,
-    ),
-
-    pan_card: fileValidation(
-        Formfields.Documents.pan_card.errors.required,
-        Formfields.Documents.pan_card.errors.size,
-    ),
-
-    signature: fileValidation(
-        Formfields.Documents.signature.errors.required,
-        Formfields.Documents.signature.errors.size,
-    ),
-
-    profile_picture: fileValidation(
-        Formfields.Documents.profile_picture.errors.required,
-        Formfields.Documents.profile_picture.errors.size,
-    ),
 });

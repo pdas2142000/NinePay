@@ -5,26 +5,33 @@ import React, { useState } from 'react';
 /*Local Import*/
 import { LoginScreenStyles as styles } from './styles';
 import { InputForm } from '../../../components/forms/fields';
-import { LoginBuilder } from '../../../components/forms/core';
+import { LoginBuilder, LoginSchema } from '../../../components/forms/core';
 import { LoginFormValues } from '../types/AuthFormTypes';
+import { colors, IconProps, ms } from '../../../theme';
 
 /** Liabary*/
-import { Control } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { useNavigation } from '@react-navigation/native';
+import { yupResolver } from '@hookform/resolvers/yup';
 
 /** Icons */
 import CheckIcon from '@svgs/check.svg';
-import { colors, IconProps, ms } from '../../../theme';
 
-/*Types*/
-interface LoginFormProps {
-    control: Control<LoginFormValues>;
-}
+/**Components */
+import Button from '../../../components/button/Button';
 
 /*Main export*/
-const LoginForm: React.FC<LoginFormProps> = ({ control }) => {
+const LoginForm: React.FC = () => {
     const [remember, setRemember] = useState<boolean>(false);
     const Navigation = useNavigation<any>();
+
+    const { control, handleSubmit, reset } = useForm<LoginFormValues>({
+        resolver: yupResolver(LoginSchema),
+    });
+    const OnSubmit = (data: LoginFormValues) => {
+        console.log(data);
+        reset();
+    };
 
     return (
         <View style={styles.np_form_content}>
@@ -64,6 +71,14 @@ const LoginForm: React.FC<LoginFormProps> = ({ control }) => {
                     <Text style={styles.np_forgot_text}>Forgot password?</Text>
                 </TouchableOpacity>
             </View>
+            <Button
+                {...{
+                    title: 'Login',
+                    onPress: handleSubmit(OnSubmit),
+                    loading: false,
+                    disabled: false,
+                }}
+            />
         </View>
     );
 };

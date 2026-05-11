@@ -78,6 +78,15 @@ export const InputForm: React.FC<CustomInputProps> = ({
                             style={[
                                 styles.np_wrapper,
                                 type === 'textarea' ? styles.np_textarea : null,
+                                {
+                                    borderColor: error
+                                        ? colors.np_error
+                                        : colors.np_border,
+                                    borderStyle: error ? 'dashed' : 'solid',
+                                    backgroundColor: error
+                                        ? colors.np_error + '12'
+                                        : colors.np_background_secondary + '66',
+                                },
                             ]}
                         >
                             {isImage && (
@@ -96,7 +105,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 <View style={styles.np_icon_box}>
                                     <Icon
                                         {...IconProps(ms(size || 15))}
-                                        fill={colors.np_text + "CC"}
+                                        fill={colors.np_text + 'CC'}
                                     />
                                 </View>
                             )}

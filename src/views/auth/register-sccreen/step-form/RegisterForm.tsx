@@ -8,6 +8,7 @@ import {
     RegisterBuilder,
     RegisterSchema,
 } from '../../../../components/forms/core';
+import { RegisterFormValues } from '../../types/AuthFormTypes';
 
 /**Components */
 import DropdownForm from '../../../../components/forms/fields/dropdown-form/DropdownForm';
@@ -17,7 +18,6 @@ import Button from '../../../../components/button/Button';
 /** Liabary*/
 import { useNavigation } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
-import { RegisterFormValues } from '../../types/AuthFormTypes';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /** Types*/
@@ -41,6 +41,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep }) => {
         console.log(data);
         nextStep();
     };
+
     useEffect(() => {
         setValue('fullname', 'pratik das');
         setValue('email', 'pdas2142000@gmail.com');
@@ -53,6 +54,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep }) => {
         setValue('pan_number', 'AAAAA1234A');
         setValue('aadhaar_number', '789654125365');
     });
+
     return (
         <View style={styles.np_form_content}>
             {RegisterBuilder(control).map((item: any, index: number) => {

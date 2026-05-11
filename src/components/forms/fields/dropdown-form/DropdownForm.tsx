@@ -1,13 +1,22 @@
+/**React Imports */
 import { View, Text, Pressable } from 'react-native';
 import React, { useState } from 'react';
+
+/** Liabary*/
+import { Control, Controller } from 'react-hook-form';
+
+/*Local Import*/
 import { DropdownFormStyles as styles } from './styles';
 import { colors, IconProps, ms } from '../../../../theme';
-import DownIcon from '@svgs/down.svg';
-import ActionModal from '../../../action-modal/ActionModal';
-import DropdownContent from '../../../modal-content/dropdown-content/DropdownContent';
 import Formfields from '../../core/formFields.json';
-import { Control, Controller } from 'react-hook-form';
 import { RegisterFormValues } from '../../../../views/auth/types/AuthFormTypes';
+import DropdownContent from '../../../modal-content/dropdown-content/DropdownContent';
+
+/*Icons*/
+import DownIcon from '@svgs/down.svg';
+
+/**Components */
+import ActionModal from '../../../action-modal/ActionModal';
 
 interface DropdownItem {
     id: string;
@@ -23,6 +32,7 @@ interface DropdownFormProps {
     Icon?: any;
 }
 
+/*Main export*/
 const DropdownForm: React.FC<DropdownFormProps> = ({
     name,
     control,
@@ -54,7 +64,19 @@ const DropdownForm: React.FC<DropdownFormProps> = ({
                                 </Text>
                             ) : null}
                             <Pressable
-                                style={styles.np_wrapper}
+                                style={[
+                                    styles.np_wrapper,
+                                    {
+                                        borderColor: error
+                                            ? colors.np_error
+                                            : colors.np_border,
+                                        borderStyle: error ? 'dashed' : 'solid',
+                                        backgroundColor: error
+                                            ? colors.np_error + '12'
+                                            : colors.np_background_secondary +
+                                              '66',
+                                    },
+                                ]}
                                 onPress={openRoleModal}
                             >
                                 <View style={styles.np_dropdown_content}>
