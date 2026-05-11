@@ -19,6 +19,7 @@ import Button from '../../../../components/button/Button';
 import { useNavigation } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useLocation } from '../../../../viewmodels/auth-viewmodels/registerViewmodels';
 
 /** Types*/
 interface RegisterFormProps {
@@ -27,32 +28,40 @@ interface RegisterFormProps {
 
 /** Main export*/
 const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep }) => {
-    const { control, handleSubmit, setValue } = useForm<RegisterFormValues>({
-        resolver: yupResolver(RegisterSchema),
-        defaultValues: {
-            role: {
-                id: '',
-                value: '',
+    const { control, handleSubmit, setValue, watch } =
+        useForm<RegisterFormValues>({
+            resolver: yupResolver(RegisterSchema),
+            defaultValues: {
+                role: {
+                    id: '',
+                    value: '',
+                },
             },
-        },
-    });
+        });
     const Navigation = useNavigation<any>();
+
+    const pincode = watch('pincode');
+
+    const { data: locationData, isLoading } = useLocation(pincode);
+    const district = locationData?.[0]?.PostOffice?.[0]?.District;
+    const state = locationData?.[0]?.PostOffice?.[0]?.State;
+
     const onSubmit = (data: any) => {
         console.log(data);
         nextStep();
     };
 
     useEffect(() => {
-        setValue('fullname', 'pratik das');
-        setValue('email', 'pdas2142000@gmail.com');
-        setValue('phone', '7750096574');
-        setValue('role', { id: 'distributor', value: 'Distributor' });
-        setValue('district', 'ahmedabad');
-        setValue('state', 'gujarat');
-        setValue('pincode', '700100');
-        setValue('full_address', 'ahmedabad');
-        setValue('pan_number', 'AAAAA1234A');
-        setValue('aadhaar_number', '789654125365');
+        // setValue('fullname', 'pratik das');
+        // setValue('email', 'pdas2142000@gmail.com');
+        // setValue('phone', '7750096574');
+        // setValue('role', { id: 'distributor', value: 'Distributor' });
+        setValue('district', district);
+        setValue('state', state);
+        // setValue('pincode', '700100');
+        // setValue('full_address', 'ahmedabad');
+        // setValue('pan_number', 'AAAAA1234A');
+        // setValue('aadhaar_number', '789654125365');
     });
 
     const onNavigationScreen = useCallback(() => {
@@ -63,7 +72,13 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep }) => {
         <View style={styles.np_form_content}>
             {RegisterBuilder(control).map((item: any, index: number) => {
                 if (item.type === 'text') {
-                    return <InputForm key={index} {...item} />;
+                    return (
+                        <InputForm
+                            key={index}
+                            {...item}
+                            isLoading={isLoading}
+                        />
+                    );
                 } else if (item.type === 'dropdown') {
                     return <DropdownForm key={index} {...item} />;
                 }

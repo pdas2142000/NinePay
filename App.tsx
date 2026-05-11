@@ -11,6 +11,10 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import NetInfo from '@react-native-community/netinfo';
 import NetworkErrorScreen from './src/views/onboarding/network-error-screen';
 
+/**
+ * App Entry Point
+ * @returns
+ */
 const App = () => {
     const [IsConnected, SetIsConnected] = useState<boolean | null>(true);
 

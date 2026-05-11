@@ -36,7 +36,11 @@ interface DropdownField extends BaseField {
     options: any;
 }
 
-type RegisterBuilderItem = TextField | DropdownField;
+interface IsDesabled extends BaseField {
+    isDisabled?: boolean;
+}
+
+type RegisterBuilderItem = TextField | DropdownField | IsDesabled;
 export const RegisterBuilder = (
     control: Control<RegisterFormValues>,
 ): RegisterBuilderItem[] => {
@@ -101,6 +105,7 @@ export const RegisterBuilder = (
             control: control,
             Icon: DistrictIcon,
             size: 18,
+            isDisabled: true,
         },
         {
             name: 'state',
@@ -111,6 +116,7 @@ export const RegisterBuilder = (
             control: control,
             Icon: StateIcon,
             size: 15,
+            isDisabled: true,
         },
         {
             name: 'full_address',

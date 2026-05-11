@@ -6,6 +6,7 @@ import {
     TextInput,
     TouchableOpacity,
     Image,
+    ActivityIndicator,
 } from 'react-native';
 
 import React, { useState } from 'react';
@@ -35,6 +36,7 @@ interface CustomInputProps {
     isDisabled?: boolean;
     size?: number;
     isImage?: boolean;
+    isLoading?: boolean;
 }
 
 /*Main export*/
@@ -50,6 +52,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
     size,
     isDisabled,
     isImage,
+    isLoading,
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
 
@@ -83,7 +86,9 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                         ? colors.np_error
                                         : colors.np_border,
                                     borderStyle: error ? 'dashed' : 'solid',
-                                    backgroundColor: error
+                                    backgroundColor: isDisabled
+                                        ? colors.np_black + '12'
+                                        : error
                                         ? colors.np_error + '12'
                                         : colors.np_background_secondary + '66',
                                 },
@@ -109,6 +114,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     />
                                 </View>
                             )}
+
                             <TextInput
                                 style={[
                                     styles.np_input_field,
@@ -120,7 +126,16 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 value={value || ''}
                                 onBlur={onBlur}
                                 onFocus={onBlur}
-                                onChangeText={onChange}
+                                onChangeText={(text) => {
+                                    if (name === 'pincode') {
+                                        const formattedText = text
+                                            .replace(/[^0-9]/g, '')
+                                            .slice(0, 6);
+                                        onChange(formattedText);
+                                    } else {
+                                        onChange(text);
+                                    }
+                                }}
                                 placeholderTextColor={colors.np_text + '80'}
                                 autoCapitalize="none"
                                 multiline={type === 'textarea' ? true : false}
@@ -151,6 +166,20 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     )}
                                 </TouchableOpacity>
                             )}
+                            {(name === 'district' || name === 'state') &&
+                                isLoading && (
+                                    <View
+                                        style={[
+                                            styles.np_icon_box,
+                                            { marginRight: ms(5) },
+                                        ]}
+                                    >
+                                        <ActivityIndicator
+                                            size={ms(15)}
+                                            color={colors.np_primary}
+                                        />
+                                    </View>
+                                )}
                         </View>
                         {error && (
                             <Text style={styles.np_error}>

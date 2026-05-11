@@ -82,9 +82,9 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
     const uploadFields = UploadDocumentBuilder(control);
 
     // check all uploaded
-    const isAllUploaded = uploadFields.every(
-        (item) => uploadedFiles[item.name],
-    );
+    // const isAllUploaded = uploadFields.every(
+    //     (item) => uploadedFiles[item.name],
+    // );
 
     return (
         <View
