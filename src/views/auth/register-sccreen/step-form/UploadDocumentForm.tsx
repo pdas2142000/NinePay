@@ -40,6 +40,7 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
     const [uploadedFiles, setUploadedFiles] = useState<any>({});
 
     const onSingleUpload = async (fieldName: string) => {
+       
         const isValid = await trigger(fieldName);
 
         if (!isValid) return;

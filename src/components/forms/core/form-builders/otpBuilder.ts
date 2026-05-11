@@ -1,10 +1,11 @@
 import { Control } from 'react-hook-form';
 /*Icons*/
 import OtpIcon from '@svgs/otp.svg';
+import { OtpFormValues } from '../../../../views/auth/types/AuthFormTypes';
 
 interface BaseField {
     name: string;
-    control: Control<any>;
+    control: Control<OtpFormValues>;
     parent?: string;
     label?: boolean;
     placeholder?: boolean;
@@ -15,7 +16,7 @@ interface BaseField {
 
 type RegisterBuilderItem = BaseField;
 
-export const OtpBuilder = (control: Control<any>): RegisterBuilderItem[] => {
+export const OtpBuilder = (control: Control<OtpFormValues>): RegisterBuilderItem[] => {
     return [
         {
             name: 'otp',

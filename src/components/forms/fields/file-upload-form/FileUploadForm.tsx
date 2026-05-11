@@ -269,6 +269,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             name={name}
             control={control}
             render={({ field: { onChange, value }, fieldState: { error } }) => {
+                console.log('object', value);
                 return (
                     <>
                         <View style={styles.np_container}>

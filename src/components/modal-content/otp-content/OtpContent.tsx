@@ -8,6 +8,7 @@ import Button from '../../button/Button';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { OtpSchema } from '../../forms/core/form-schemas';
 import { useNavigation } from '@react-navigation/native';
+import { OtpFormValues } from '../../../views/auth/types/AuthFormTypes';
 
 interface OtpContentProps {
     phoneNumber: string;
@@ -24,7 +25,7 @@ const OtpContent: React.FC<OtpContentProps> = ({
 }) => {
     const lastFourDigits = phoneNumber?.slice(-4);
 
-    const { control, handleSubmit } = useForm<any>({
+    const { control, handleSubmit } = useForm<OtpFormValues>({
         resolver: yupResolver(OtpSchema),
     });
 

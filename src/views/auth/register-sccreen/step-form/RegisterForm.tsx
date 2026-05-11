@@ -52,16 +52,16 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep }) => {
     };
 
     useEffect(() => {
-        // setValue('fullname', 'pratik das');
-        // setValue('email', 'pdas2142000@gmail.com');
-        // setValue('phone', '7750096574');
-        // setValue('role', { id: 'distributor', value: 'Distributor' });
+        setValue('fullname', 'pratik das');
+        setValue('email', 'pdas2142000@gmail.com');
+        setValue('phone', '7750096574');
+        setValue('role', { id: 'distributor', value: 'Distributor' });
         setValue('district', district);
         setValue('state', state);
-        // setValue('pincode', '700100');
-        // setValue('full_address', 'ahmedabad');
-        // setValue('pan_number', 'AAAAA1234A');
-        // setValue('aadhaar_number', '789654125365');
+        setValue('pincode', '756048');
+        setValue('full_address', 'ahmedabad');
+        setValue('pan_number', 'AAAAA1234A');
+        setValue('aadhaar_number', '789654125365');
     });
 
     const onNavigationScreen = useCallback(() => {

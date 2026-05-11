@@ -17,3 +17,12 @@ export interface RegisterFormValues {
     pan_number: string;
     aadhaar_number: string;
 }
+
+export interface ChangePasswordFormValues {
+    password: string;
+    confirm_password: string;
+}
+
+export interface OtpFormValues {
+    otp: string;
+}

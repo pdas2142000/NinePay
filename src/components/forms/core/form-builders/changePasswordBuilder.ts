@@ -3,10 +3,11 @@ import { KeyboardTypeOptions } from 'react-native';
 
 /*Icons*/
 import PasswordIcon from '@svgs/password.svg';
+import { ChangePasswordFormValues } from '../../../../views/auth/types/AuthFormTypes';
 
 interface BaseField {
     name: string;
-    control: Control<any>;
+    control: Control<ChangePasswordFormValues>;
     parent?: string;
     label?: boolean;
     placeholder?: boolean;
@@ -22,7 +23,9 @@ interface isPasswordShow extends BaseField {
 
 type RegisterBuilderItem = BaseField | isPasswordShow;
 
-export const ChangePasswordBuilder = (control: Control<any>): RegisterBuilderItem[] => {
+export const ChangePasswordBuilder = (
+    control: Control<ChangePasswordFormValues>,
+): RegisterBuilderItem[] => {
     return [
         {
             name: 'password',
