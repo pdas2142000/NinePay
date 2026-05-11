@@ -16,7 +16,7 @@
             "label": "Password*",
             "placeholder": "enter password",
             "validation": {
-                "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
+                "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&_])[A-Za-z\\d@$!%*?&_]{8,}$",
                 "min": 8
             },
             "errors": {
@@ -209,6 +209,43 @@
             "errors": {
                 "required": "Profile picture is required",
                 "size": "File size must be less than 10MB"
+            }
+        }
+    },
+    "OTP": {
+        "otp": {
+            "label": "OTP*",
+            "placeholder": "enter OTP",
+            "errors": {
+                "required": "OTP is required"
+            }
+        }
+    },
+    "Change_Passwprd": {
+        "password": {
+            "label": "Password*",
+            "placeholder": "enter password",
+            "validation": {
+                "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&_])[A-Za-z\\d@$!%*?&_]{8,}$",
+                "min": 8
+            },
+            "errors": {
+                "required": "Password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character"
+            }
+        },
+        "confirm_password": {
+            "label": "Confirm Password*",
+            "placeholder": "confirm password",
+            "validation": {
+                "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&_])[A-Za-z\\d@$!%*?&_]{8,}$",
+                "min": 8
+            },
+            "errors": {
+                "required": "Confirm password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character"
             }
         }
     }

@@ -19,23 +19,37 @@ import CheckIcon from '@svgs/check.svg';
 
 /**Components */
 import Button from '../../../components/button/Button';
+import ActionModal from '../../../components/action-modal/ActionModal';
+import OtpContent from '../../../components/modal-content/otp-content/OtpContent';
 
 /*Main export*/
 const LoginForm: React.FC = () => {
     const [remember, setRemember] = useState<boolean>(false);
+    const [otpModal, setOtpModal] = useState<boolean>(false);
+
     const Navigation = useNavigation<any>();
 
-    const { control, handleSubmit, reset } = useForm<LoginFormValues>({
+    const { control, handleSubmit, watch } = useForm<LoginFormValues>({
         resolver: yupResolver(LoginSchema),
     });
+
+    const isFourcedPassword = true;
+    const phoneNumber = watch('userId');
+
     const OnSubmit = (data: LoginFormValues) => {
         console.log(data);
-        reset();
+        if (isFourcedPassword) {
+            setOtpModal(true);
+        }
     };
 
     const onNavigationScreen = useCallback(() => {
         Navigation.navigate('ForgotScreen');
     }, [Navigation]);
+
+    const onModalClose = () => {
+        setOtpModal(false);
+    };
 
     return (
         <View style={styles.np_form_content}>
@@ -81,6 +95,23 @@ const LoginForm: React.FC = () => {
                     disabled: false,
                 }}
             />
+            <ActionModal
+                {...{
+                    isModalVisible: otpModal,
+                    setIsModalVisible: setOtpModal,
+                    header: 'Varifay OTP',
+                    onCloseModal: onModalClose,
+                    isModalCenter: false,
+                }}
+            >
+                <OtpContent
+                    {...{
+                        phoneNumber,
+                        isFourcedPassword:true,
+                        setOtpModal
+                    }}
+                />
+            </ActionModal>
         </View>
     );
 };

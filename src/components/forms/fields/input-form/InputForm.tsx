@@ -127,7 +127,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 onBlur={onBlur}
                                 onFocus={onBlur}
                                 onChangeText={(text) => {
-                                    if (name === 'pincode') {
+                                    if (name === 'pincode' || name === 'otp') {
                                         const formattedText = text
                                             .replace(/[^0-9]/g, '')
                                             .slice(0, 6);
