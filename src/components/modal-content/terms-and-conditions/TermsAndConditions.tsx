@@ -5,7 +5,13 @@ import Button from '../../button/Button';
 import StatusButton from '../../status-button/StatusButton';
 import { colors } from '../../../theme';
 
-const TermsAndConditions: React.FC = () => {
+interface termsAndConditionsProps {
+    closeModal: () => void;
+}
+
+const TermsAndConditions: React.FC<termsAndConditionsProps> = ({
+    closeModal,
+}) => {
     return (
         <View style={styles.np_container}>
             <Text style={styles.np_paragraph}>
@@ -104,7 +110,7 @@ const TermsAndConditions: React.FC = () => {
                 />
                 <StatusButton
                     {...{
-                        onPress: () => {},
+                        onPress: closeModal,
                         Color: colors.np_error + '12',
                         textColor: colors.np_error,
                         text: 'Decline',

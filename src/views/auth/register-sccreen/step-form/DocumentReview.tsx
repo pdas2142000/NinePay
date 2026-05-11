@@ -117,9 +117,13 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                 <View style={[styles.np_document_review]}>
                     {DocumentData?.map((item, index) => {
                         return (
-                            <View
+                            <TouchableOpacity
                                 key={index}
                                 style={styles.np_document_image_container}
+                                activeOpacity={0.8}
+                                onPress={() =>
+                                    openModal(item?.reviewImage, 'review')
+                                }
                             >
                                 <View style={styles.np_document_info_box}>
                                     <View style={styles.np_logo_box}>
@@ -156,7 +160,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                                         fill={colors.np_secondary + 'B3'}
                                     />
                                 </TouchableOpacity>
-                            </View>
+                            </TouchableOpacity>
                         );
                     })}
                 </View>
@@ -200,7 +204,11 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                             }}
                         />
                     ) : (
-                        <TermsAndConditions />
+                        <TermsAndConditions
+                            {...{
+                                closeModal: onModalClose,
+                            }}
+                        />
                     )}
                 </View>
             </ActionModal>
