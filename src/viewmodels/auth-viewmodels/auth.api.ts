@@ -1,3 +1,4 @@
+import { UserDocumentsResponse } from '../../models/auth-models/registerModal';
 import { API, locationApi } from '../../services/appliactionService';
 import { RegisterFormValues } from '../../views/auth/types/AuthFormTypes';
 
@@ -46,7 +47,9 @@ export const documentUpload = async (
     return response.data;
 };
 
-export const userDocuments = async (userId: string) => {
+export const userDocuments = async (
+    userId: string,
+): Promise<UserDocumentsResponse> => {
     const response = await API.get(`/api/v1/kyc/${userId}`);
     return response.data;
 };

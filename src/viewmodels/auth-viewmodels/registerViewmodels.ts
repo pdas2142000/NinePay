@@ -8,6 +8,7 @@ import {
 import { RegisterFormValues } from '../../views/auth/types/AuthFormTypes';
 import {
     UploadDocumentPayload,
+    UserDocumentsResponse,
     UseUploadDocumentsProps,
 } from '../../models/auth-models/registerModal';
 
@@ -50,9 +51,8 @@ export const useUploadDocuments = ({ userId }: UseUploadDocumentsProps) => {
     });
 };
 
-
 export const useGetUserDocuments = (userId: string) => {
-    return useQuery({
+    return useQuery<UserDocumentsResponse>({
         queryKey: ['user_documents', userId],
         queryFn: () => userDocuments(userId),
         enabled: !!userId,
