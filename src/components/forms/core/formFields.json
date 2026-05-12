@@ -133,14 +133,20 @@
             "placeholder": "enter your complete address",
             "validation": {
                 "min": 2,
-                "max": 255,
-                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9,\\-/.]*(?:\\s[a-zA-Z0-9,\\-/.]+)*$"
+                "max": 255
             },
             "errors": {
                 "required": "Address is required",
                 "min": "Address must be at least 2 characters",
                 "max": "Address must be less than 255 characters",
                 "valid": "Please enter a valid address"
+            }
+        },
+        "gstin": {
+            "label": "GST No.",
+            "placeholder": "enter GST number",
+            "errors": {
+                "required": "Address is required"
             }
         },
         "pan_number": {

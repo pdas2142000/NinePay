@@ -1,5 +1,6 @@
 /*Local Import*/
 import { RegisterFormValues } from '../../../../views/auth/types/AuthFormTypes';
+import { Role } from '../../../../views/auth/register-sccreen/helper';
 
 /** Liabary*/
 import { Control } from 'react-hook-form';
@@ -13,7 +14,7 @@ import DistrictIcon from '@svgs/register/district.svg';
 import StateIcon from '@svgs/register/state.svg';
 import PincodeIcon from '@svgs/register/pincode.svg';
 import FullAddressIcon from '@svgs/register/location-home.svg';
-import { Role } from '../../../../views/auth/register-sccreen/helper';
+import GstIcon from '@svgs/register/gst.svg';
 
 interface BaseField {
     name: keyof RegisterFormValues;
@@ -126,6 +127,16 @@ export const RegisterBuilder = (
             placeholder: true,
             control: control,
             Icon: FullAddressIcon,
+            size: 18,
+        },
+        {
+            name: 'gstin',
+            parent: 'Register',
+            type: 'text',
+            label: true,
+            placeholder: true,
+            control: control,
+            Icon: GstIcon,
             size: 18,
         },
         {

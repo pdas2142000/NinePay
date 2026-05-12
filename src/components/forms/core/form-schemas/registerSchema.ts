@@ -95,10 +95,6 @@ export const RegisterSchema = yup.object().shape({
     full_address: yup
         .string()
         .required(Formfields.Register.full_address.errors.required)
-        .matches(
-            new RegExp(Formfields.Register.full_address.validation.pattern),
-            Formfields.Register.full_address.errors.valid,
-        )
         .min(
             Formfields.Register.full_address.validation.min,
             Formfields.Register.full_address.errors.min,

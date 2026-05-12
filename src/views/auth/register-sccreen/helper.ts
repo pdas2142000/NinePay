@@ -11,10 +11,9 @@ interface RoleType {
     value: string;
 }
 export const Role: RoleType[] = [
-    { id: 'distributor', value: 'Distributor' },
-    { id: 'retailer', value: 'Retailer' },
+    { id: 'DISTRIBUTOR', value: 'Distributor' },
+    { id: 'RETAILER', value: 'Retailer' },
 ];
-
 
 interface DocumentDataType {
     lable: string;

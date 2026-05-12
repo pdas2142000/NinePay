@@ -16,6 +16,7 @@ export interface RegisterFormValues {
     full_address: string;
     pan_number: string;
     aadhaar_number: string;
+    gstin?: string | null | undefined;
 }
 
 export interface ChangePasswordFormValues {

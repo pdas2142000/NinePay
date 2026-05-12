@@ -1,5 +1,5 @@
 /**React Imports */
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, ToastAndroid, TouchableOpacity, View } from 'react-native';
 import React, { useCallback, useEffect } from 'react';
 
 /** Local Import*/
@@ -19,7 +19,10 @@ import Button from '../../../../components/button/Button';
 import { useNavigation } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useLocation } from '../../../../viewmodels/auth-viewmodels/registerViewmodels';
+import {
+    useLocation,
+    useRegisterUserPersonalDetails,
+} from '../../../../viewmodels/auth-viewmodels/registerViewmodels';
 
 /** Types*/
 interface RegisterFormProps {
@@ -38,28 +41,52 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep }) => {
                 },
             },
         });
+    const { mutate, isPending } = useRegisterUserPersonalDetails();
     const Navigation = useNavigation<any>();
-
     const pincode = watch('pincode');
 
     const { data: locationData, isLoading } = useLocation(pincode);
     const district = locationData?.[0]?.PostOffice?.[0]?.District;
     const state = locationData?.[0]?.PostOffice?.[0]?.State;
 
-    const onSubmit = (data: any) => {
-        console.log(data);
-        nextStep();
+    const onSubmit = (data: RegisterFormValues) => {
+        const payload: any = {
+            role: data.role.id,
+            onboardedBy: null,
+            fullName: data.fullname,
+            email: data.email,
+            phone: data.phone,
+            panNumber: data.pan_number,
+            aadhaarNumber: data.aadhaar_number,
+            gstin: data.gstin || null,
+            state: data.state,
+            city: data.district,
+            pincode: data.pincode,
+            fullAddress: data.full_address,
+        };
+        mutate(payload, {
+            onSuccess: (res) => {
+                console.log('response_data', res?.registrationStatus);
+                if (res?.registrationStatus === 'DETAILS_SUBMITTED') {
+                    nextStep();
+                    // toast.success('Details submitted successfully');
+                    ToastAndroid.show(
+                        'Details submitted successfully',
+                        ToastAndroid.TOP,
+                    );
+                }
+            },
+        });
     };
 
     useEffect(() => {
-        setValue('fullname', 'pratik das');
-        setValue('email', 'pdas2142000@gmail.com');
-        setValue('phone', '7750096574');
-        setValue('role', { id: 'distributor', value: 'Distributor' });
+        setValue('fullname', 'Ranjan kumar');
+        setValue('email', 'pratikkumardas2000@gmail.com');
+        setValue('phone', '7842617925');
         setValue('district', district);
         setValue('state', state);
         setValue('pincode', '756048');
-        setValue('full_address', 'ahmedabad');
+        setValue('full_address', 'khaira kantapada baleswar');
         setValue('pan_number', 'AAAAA1234A');
         setValue('aadhaar_number', '789654125365');
     });
@@ -89,8 +116,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep }) => {
                     {...{
                         title: 'Next',
                         onPress: handleSubmit(onSubmit),
-                        loading: false,
-                        disabled: false,
+                        loading: isPending,
+                        disabled: isPending,
                     }}
                 />
                 <View
