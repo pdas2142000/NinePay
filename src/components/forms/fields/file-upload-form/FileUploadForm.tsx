@@ -61,7 +61,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
 
-    const isDisabled = !previousUploaded;
+    const isDisabled = !previousUploaded && !isUploaded;
 
     const onModalOpen = (type: string) => {
         setModalType(type);

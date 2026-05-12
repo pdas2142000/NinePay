@@ -13,6 +13,7 @@ import NetInfo from '@react-native-community/netinfo';
 import { AuthProvider } from './src/context/auth-context/AuthContext';
 import NetworkErrorScreen from './src/views/onboarding/network-error-screen';
 import AppNavigation from './src/navigation/stack-navigation';
+import { UserProfileProvider } from './src/context/user-profile-context/UserProfileContext';
 
 /**
  * App Entry Point
@@ -39,9 +40,11 @@ const App = () => {
                         {IsConnected ? (
                             <>
                                 <NavigationContainer>
-                                    <AuthProvider>
-                                        <AppNavigation />
-                                    </AuthProvider>
+                                    <UserProfileProvider>
+                                        <AuthProvider>
+                                            <AppNavigation />
+                                        </AuthProvider>
+                                    </UserProfileProvider>
                                 </NavigationContainer>
                                 <Toaster
                                     {...{

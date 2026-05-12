@@ -65,3 +65,11 @@ export const userInfo: UserInfoType[] = [
         icon: EmailIcon,
     },
 ];
+
+export const documentTypeMap: Record<string, string> = {
+    aadhaar_front: 'AADHAAR_FRONT',
+    aadhaar_back: 'AADHAAR_BACK',
+    pan_card: 'PAN_CARD',
+    profile_picture: 'SELFIE',
+    signature: 'SIGNATURE',
+};

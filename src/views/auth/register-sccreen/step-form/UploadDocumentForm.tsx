@@ -1,6 +1,6 @@
 /**React Imports */
 import { View } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 /** Liabary*/
 import { useForm } from 'react-hook-form';
@@ -18,6 +18,12 @@ import { colors } from '../../../../theme';
 /**Components */
 import StatusButton from '../../../../components/status-button/StatusButton';
 import Button from '../../../../components/button/Button';
+import { useUserProfile } from '../../../../context/user-profile-context/UserProfileContext';
+import {
+    useGetUserDocuments,
+    useUploadDocuments,
+} from '../../../../viewmodels/auth-viewmodels/registerViewmodels';
+import { documentTypeMap } from '../helper';
 
 interface UploadDocumentFormProps {
     nextStep: () => void;
@@ -33,21 +39,41 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
         resolver: yupResolver(UploadDocumentSchema),
     });
 
+    const { user } = useUserProfile();
+    const { mutate } = useUploadDocuments({
+        userId: user?.userId ?? '',
+    });
+    const { data: uplodedDocumentsData } = useGetUserDocuments(
+        user?.userId ?? '',
+    );
+
+    console.log('uplodedDocumentsData', uplodedDocumentsData);
+
     // loading state
     const [loadingFiles, setLoadingFiles] = useState<any>({});
 
     // success uploaded state
     const [uploadedFiles, setUploadedFiles] = useState<any>({});
 
+    const [serverUploadedFiles, setServerUploadedFiles] = useState<
+        Record<string, boolean>
+    >({});
+
+    // merge both states
+    const mergedUploadedFiles = {
+        ...serverUploadedFiles,
+        ...uploadedFiles,
+    };
+
     const onSingleUpload = async (fieldName: string) => {
-       
         const isValid = await trigger(fieldName);
 
         if (!isValid) return;
 
         const fileData = getValues(fieldName);
 
-        console.log('Uploading =>', fieldName, fileData);
+        // safety check
+        if (!fileData?.path) return;
 
         // start loading
         setLoadingFiles((prev: any) => ({
@@ -55,22 +81,44 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
             [fieldName]: true,
         }));
 
-        // fake api delay 3 sec
-        setTimeout(() => {
-            // stop loading
-            setLoadingFiles((prev: any) => ({
-                ...prev,
-                [fieldName]: false,
-            }));
+        const formData = new FormData();
 
-            // mark uploaded success
-            setUploadedFiles((prev: any) => ({
-                ...prev,
-                [fieldName]: true,
-            }));
+        formData.append('file', {
+            uri: fileData.path,
+            type: fileData.mime,
+            name: fileData.filename,
+        } as any);
 
-            console.log('Upload Success =>', fieldName);
-        }, 3000);
+        mutate(
+            {
+                formData,
+                documentType: documentTypeMap[fieldName],
+            },
+            {
+                onSuccess: (res) => {
+                    console.log('response_data', res);
+                    // stop loading
+                    setLoadingFiles((prev: any) => ({
+                        ...prev,
+                        [fieldName]: false,
+                    }));
+
+                    // upload success
+                    setUploadedFiles((prev: any) => ({
+                        ...prev,
+                        [fieldName]: true,
+                    }));
+                },
+
+                onError: (error) => {
+                    console.log('Upload Error =>', error);
+                    setLoadingFiles((prev: any) => ({
+                        ...prev,
+                        [fieldName]: false,
+                    }));
+                },
+            },
+        );
     };
 
     const resetUploadStatus = (fieldName: string) => {
@@ -84,16 +132,49 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
 
     // check all uploaded
     const isAllUploaded = uploadFields.every(
-        (item) => uploadedFiles[item.name],
+        (item) => mergedUploadedFiles[item.name],
     );
+
+    // set uploaded data from api
+    useEffect(() => {
+        if (!uplodedDocumentsData?.documents) return;
+
+        const uploadedStatus: Record<string, boolean> = {};
+
+        uplodedDocumentsData.documents.forEach((doc: any) => {
+            switch (doc.documentType) {
+                case 'AADHAAR_FRONT':
+                    uploadedStatus.aadhaar_front = true;
+                    break;
+
+                case 'AADHAAR_BACK':
+                    uploadedStatus.aadhaar_back = true;
+                    break;
+
+                case 'PAN_CARD':
+                    uploadedStatus.pan_card = true;
+                    break;
+
+                case 'SIGNATURE':
+                    uploadedStatus.signature = true;
+                    break;
+
+                case 'SELFIE':
+                    uploadedStatus.profile_picture = true;
+                    break;
+            }
+        });
+
+        setServerUploadedFiles(uploadedStatus);
+        setUploadedFiles(uploadedStatus);
+    }, [uplodedDocumentsData]);
 
     return (
         <View
             style={[styles.np_form_content, styles.np_upload_document_wraper]}
         >
             {uploadFields.map((item, index) => {
-                const isLoading = loadingFiles[item.name];
-                const isUploaded = uploadedFiles[item.name];
+                const isUploaded = mergedUploadedFiles[item.name];
 
                 if (item.type === 'file') {
                     return (
@@ -105,10 +186,8 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
                             previousUploaded={
                                 index === 0
                                     ? true
-                                    : uploadedFiles[
-                                          UploadDocumentBuilder(control)[
-                                              index - 1
-                                          ]?.name
+                                    : !!mergedUploadedFiles[
+                                          uploadFields[index - 1]?.name
                                       ]
                             }
                         >
@@ -130,7 +209,8 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
                                             ? 'Uploaded'
                                             : 'Upload',
 
-                                        loading: isLoading,
+                                        loading:
+                                            loadingFiles[item.name] || false,
                                         isDesabled: isUploaded,
                                     }}
                                 />

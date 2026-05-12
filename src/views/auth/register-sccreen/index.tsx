@@ -83,6 +83,7 @@ const RegisterScreen: React.FC = () => {
                         <RegisterForm
                             {...{
                                 nextStep: nextStep,
+                                setStep: setStep,
                             }}
                         />
                     ) : step === 2 ? (
