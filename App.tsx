@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
 
 /** Liabary*/
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster } from 'sonner-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -14,6 +13,8 @@ import { AuthProvider } from './src/context/auth-context/AuthContext';
 import NetworkErrorScreen from './src/views/onboarding/network-error-screen';
 import AppNavigation from './src/navigation/stack-navigation';
 import { UserProfileProvider } from './src/context/user-profile-context/UserProfileContext';
+import { ToastProvider } from './src/context/toast-context/ToastContext';
+import AppToast from './src/components/app-toast/AppToast';
 
 /**
  * App Entry Point
@@ -39,6 +40,8 @@ const App = () => {
                     <QueryClientProvider client={queryClient}>
                         {IsConnected ? (
                             <>
+                            <ToastProvider>
+
                                 <NavigationContainer>
                                     <UserProfileProvider>
                                         <AuthProvider>
@@ -46,12 +49,8 @@ const App = () => {
                                         </AuthProvider>
                                     </UserProfileProvider>
                                 </NavigationContainer>
-                                <Toaster
-                                    {...{
-                                        closeButton: true,
-                                        duration: 1500,
-                                    }}
-                                />
+                                <AppToast/>
+                            </ToastProvider>
                             </>
                         ) : (
                             <NetworkErrorScreen />

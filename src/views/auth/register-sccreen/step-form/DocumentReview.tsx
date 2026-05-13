@@ -25,7 +25,7 @@ import EyeIcon from '@svgs/eye.svg';
 
 interface DocumentReviewProps {
     prevStep: () => void;
-}
+}   
 
 /*Main export*/
 const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {

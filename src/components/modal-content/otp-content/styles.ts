@@ -3,7 +3,6 @@ import { colors, fonts, ms } from '../../../theme';
 
 export const OtpContentStyles = StyleSheet.create({
     np_container: {
-        // flex: 1,
         padding: ms(16),
     },
     np_text: {
@@ -12,6 +11,7 @@ export const OtpContentStyles = StyleSheet.create({
         color: colors.np_text + '80',
         fontSize: ms(14),
         lineHeight: ms(20),
+        marginBottom: ms(20),
     },
     np_resend_box: {
         flexDirection: 'row',

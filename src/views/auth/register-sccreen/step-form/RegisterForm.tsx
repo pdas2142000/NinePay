@@ -70,7 +70,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
         };
         mutate(payload, {
             onSuccess: (res) => {
-                console.log('object', res);
                 if (res?.registrationStatus === 'DETAILS_SUBMITTED') {
                     setUser(res);
                     nextStep();
@@ -93,15 +92,15 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
     };
 
     useEffect(() => {
-        // setValue('fullname', 'Ranjan kumar');
-        // setValue('email', 'pratikkumardas2000@gmail.com');
-        // setValue('phone', '7842617925');
+        setValue('fullname', 'Ranjan kumar');
+        setValue('email', 'pratikkumardas2000@gmail.com');
+        setValue('phone', '7842617925');
         setValue('district', district);
         setValue('state', state);
-        // setValue('pincode', '756048');
-        // setValue('full_address', 'khaira kantapada baleswar');
-        // setValue('pan_number', 'AAAAA1234A');
-        // setValue('aadhaar_number', '789654125365');
+        setValue('pincode', '756049');
+        setValue('full_address', 'khaira kantapada baleswar');
+        setValue('pan_number', 'AAAAA1234A');
+        setValue('aadhaar_number', '789654125365');
     });
 
     const onNavigationScreen = useCallback(() => {
