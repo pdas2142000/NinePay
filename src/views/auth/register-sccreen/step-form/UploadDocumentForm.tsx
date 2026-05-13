@@ -132,8 +132,7 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
                 documentType: documentTypeMap[fieldName],
             },
             {
-                onSuccess: (res) => {
-                    console.log('response_data', res);
+                onSuccess: () => {
                     // stop loading
                     setLoadingFiles((prev: any) => ({
                         ...prev,

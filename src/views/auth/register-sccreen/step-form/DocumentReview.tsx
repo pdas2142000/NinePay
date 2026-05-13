@@ -1,16 +1,11 @@
 /**React Imports */
-import {
-    ImageSourcePropType,
-    Text,
-    TouchableOpacity,
-    View,
-} from 'react-native';
+import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
 
 /*Local Import*/
 import { RegisterScreenStyles as styles } from '../styles';
 import { colors, IconProps, ms } from '../../../../theme';
-import { DocumentData, userInfo } from '../helper';
+import { DocumentData, DocumentDataType, userInfo } from '../helper';
 import TermsAndConditions from '../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
 
 /**Components */
@@ -22,29 +17,67 @@ import StatusButton from '../../../../components/status-button/StatusButton';
 
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';
+import {
+    useGetSingleDocument,
+    useGetUserDocuments,
+    useGetUserInformation,
+} from '../../../../viewmodels/auth-viewmodels/registerViewmodels';
+import { useUserProfile } from '../../../../context/user-profile-context/UserProfileContext';
+import { UserReviewResponse } from '../../../../models/auth-models/registerModal';
 
 interface DocumentReviewProps {
     prevStep: () => void;
-}   
+}
+
+interface extendedReviewData extends UserReviewResponse {
+    fullName: string;
+    phone: string;
+    email: string;
+}
 
 /*Main export*/
 const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
     const [isDocumentReviewModal, setIsDocumentReviewModal] =
         useState<boolean>(false);
     const [modalType, setModalType] = useState<string>('');
-    const [selectedItem, setSelectedItem] =
-        useState<ImageSourcePropType | null>(null);
+    const [selectedItem, setSelectedItem] = useState<DocumentDataType | null>(
+        null,
+    );
+    const [documentId, setDocumentId] = useState<string | null>(null);
+
+    const { user } = useUserProfile();
+    const { data: userResponseData } = useGetUserInformation(
+        user?.userId ?? '',
+    );
+    const { data: uplodedDocumentsData } = useGetUserDocuments(
+        user?.userId ?? '',
+    );
+    const { data: singleDocumentData, isPending } = useGetSingleDocument(
+        documentId ?? '',
+    );
 
     const onModalClose = () => {
         setIsDocumentReviewModal(false);
         setModalType('');
     };
 
-    const openModal = (item: ImageSourcePropType | null, type: string) => {
-        setIsDocumentReviewModal(true);
+    const openModal = (
+        item: DocumentDataType | null,
+        type: string,
+        Id: string | null,
+    ) => {
+        setDocumentId(Id);
         setSelectedItem(item);
         setModalType(type);
+        setIsDocumentReviewModal(true);
     };
+
+    const extractArratDocument =
+        uplodedDocumentsData?.documents?.map((item) => ({
+            fileName: item.originalFilename,
+            documentId: item.documentId,
+            documentType: item?.documentType,
+        })) ?? [];
 
     return (
         <View style={{ marginTop: ms(25) }}>
@@ -54,34 +87,31 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                 </Text>
             </View>
             <View style={styles.np_document_review}>
-                <View style={styles.np_document_review_content}>
-                    <View style={styles.np_profile_view}>
-                        <ImageBox
-                            {...{
-                                source: require('@images/user.png'),
-                                resizeMode: 'contain',
-                            }}
-                        />
-                    </View>
-                    <View style={styles.np_review_line} />
-                    <View style={styles.np_document_view}>
-                        {userInfo?.map((item, index) => {
-                            const Icon = item.icon;
-                            return (
-                                <View key={index} style={styles.np_info_box}>
-                                    <View style={styles.np_icon_box}>
-                                        <Icon
-                                            {...IconProps(12)}
-                                            fill={colors.np_secondary + 'B3'}
-                                        />
+                <View style={styles.np_document_view}>
+                    {userResponseData &&
+                        userInfo(userResponseData as extendedReviewData)?.map(
+                            (item, index) => {
+                                const Icon = item.icon;
+                                return (
+                                    <View
+                                        key={index}
+                                        style={styles.np_info_box}
+                                    >
+                                        <View style={styles.np_icon_box}>
+                                            <Icon
+                                                {...IconProps(12)}
+                                                fill={
+                                                    colors.np_secondary + 'B3'
+                                                }
+                                            />
+                                        </View>
+                                        <Text style={styles.np_info_text}>
+                                            {item?.value}
+                                        </Text>
                                     </View>
-                                    <Text style={styles.np_info_text}>
-                                        {item?.value}
-                                    </Text>
-                                </View>
-                            );
-                        })}
-                    </View>
+                                );
+                            },
+                        )}
                 </View>
             </View>
             <View
@@ -91,21 +121,36 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                 ]}
             >
                 <View style={styles.np_document_review_body_info}>
-                    <UserInfoBox label={'Selected Role'} value={'Retalier'} />
-                    <UserInfoBox label={'PAN Card'} value={'ABCDE1234F'} />
+                    <UserInfoBox
+                        label={'Selected Role'}
+                        value={userResponseData?.role ?? 'N/A'}
+                    />
+                    <UserInfoBox
+                        label={'PAN Card'}
+                        value={userResponseData?.panNumber ?? 'N/A'}
+                    />
                     <UserInfoBox
                         label={'Aadhar Card'}
-                        value={'12341234 1234'}
+                        value={userResponseData?.adharNumber ?? 'N/A'}
                     />
                 </View>
                 <View style={styles.np_document_review_body_info}>
-                    <UserInfoBox label={'PIN Code'} value={'123456'} />
-                    <UserInfoBox label={'State'} value={'Maharashtra'} />
-                    <UserInfoBox label={'District'} value={'Pune'} />
+                    <UserInfoBox
+                        label={'PIN Code'}
+                        value={userResponseData?.pincode ?? 'N/A'}
+                    />
+                    <UserInfoBox
+                        label={'State'}
+                        value={userResponseData?.state ?? 'N/A'}
+                    />
+                    <UserInfoBox
+                        label={'District'}
+                        value={userResponseData?.city ?? 'N/A'}
+                    />
                 </View>
                 <UserInfoBox
                     label={'Address'}
-                    value={'Flat No. 302, Shree Residency, Baner Road'}
+                    value={userResponseData?.fullAddress ?? 'N/A'}
                 />
             </View>
             <View style={{ marginTop: ms(20) }}>
@@ -115,14 +160,15 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     </Text>
                 </View>
                 <View style={[styles.np_document_review]}>
-                    {DocumentData?.map((item, index) => {
+                    {DocumentData(extractArratDocument)?.map((item, index) => {
                         return (
                             <TouchableOpacity
                                 key={index}
                                 style={styles.np_document_image_container}
                                 activeOpacity={0.8}
                                 onPress={() =>
-                                    openModal(item?.reviewImage, 'review')
+                                    item?.documentId &&
+                                    openModal(item, 'review', item.documentId)
                                 }
                             >
                                 <View style={styles.np_document_info_box}>
@@ -152,13 +198,26 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                                     activeOpacity={0.8}
                                     style={styles.np_preview_box}
                                     onPress={() =>
-                                        openModal(item?.reviewImage, 'review')
+                                        item?.documentId &&
+                                        openModal(
+                                            item,
+                                            'review',
+                                            item.documentId,
+                                        )
                                     }
                                 >
-                                    <EyeIcon
-                                        {...IconProps(18)}
-                                        fill={colors.np_secondary + 'B3'}
-                                    />
+                                    {isPending &&
+                                    documentId === item?.documentId ? (
+                                        <ActivityIndicator
+                                            size={ms(12)}
+                                            color={colors.np_primary}
+                                        />
+                                    ) : (
+                                        <EyeIcon
+                                            {...IconProps(18)}
+                                            fill={colors.np_secondary + 'B3'}
+                                        />
+                                    )}
                                 </TouchableOpacity>
                             </TouchableOpacity>
                         );
@@ -169,7 +228,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                 <Button
                     {...{
                         title: 'Submit',
-                        onPress: () => openModal(null, 'terms'),
+                        onPress: () => openModal(null, 'terms', null),
                         loading: false,
                         disabled: false,
                     }}
@@ -189,7 +248,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     setIsModalVisible: setIsDocumentReviewModal,
                     header:
                         modalType === 'review'
-                            ? 'Review Document'
+                            ? selectedItem?.lable
                             : 'Terms & Conditions',
                     onCloseModal: onModalClose,
                     isModalCenter: true,
@@ -199,8 +258,11 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     {modalType === 'review' ? (
                         <PreviewImageBox
                             {...{
-                                image: selectedItem,
-                                mode: 'cover',
+                                image: singleDocumentData,
+                                mode:
+                                    selectedItem?.reviewImage === 15
+                                        ? 'contain'
+                                        : 'cover',
                             }}
                         />
                     ) : (

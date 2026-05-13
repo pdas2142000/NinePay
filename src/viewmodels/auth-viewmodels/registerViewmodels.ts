@@ -4,11 +4,14 @@ import {
     getLocationByPincode,
     registerUserPersonalDetails,
     userDocuments,
+    userInformation,
+    userSingleDocument,
 } from './auth.api';
 import { RegisterFormValues } from '../../views/auth/types/AuthFormTypes';
 import {
     UploadDocumentPayload,
     UserDocumentsResponse,
+    UserReviewResponse,
     UseUploadDocumentsProps,
 } from '../../models/auth-models/registerModal';
 
@@ -51,10 +54,36 @@ export const useUploadDocuments = ({ userId }: UseUploadDocumentsProps) => {
     });
 };
 
+/**
+ * get user documents
+ * @param userId
+ * @returns
+ */
 export const useGetUserDocuments = (userId: string) => {
     return useQuery<UserDocumentsResponse>({
         queryKey: ['user_documents', userId],
         queryFn: () => userDocuments(userId),
         enabled: !!userId,
+    });
+};
+
+/**
+ *  get user information
+ * @param userId
+ * @returns
+ */
+export const useGetUserInformation = (userId: string) => {
+    return useQuery<UserReviewResponse>({
+        queryKey: ['user_information', userId],
+        queryFn: () => userInformation(userId),
+        enabled: !!userId,
+    });
+};
+
+export const useGetSingleDocument = (id: string) => {
+    return useQuery({
+        queryKey: ['single_document', id],
+        queryFn: () => userSingleDocument(id),
+        enabled: !!id,
     });
 };

@@ -79,7 +79,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
                     nextStep();
                 }
                 if (res?.registrationStatus === 'DOCUMENTS_UPLOADED') {
-                    showToast('info', 'Documents already uploaded');
+                    showToast('success', 'Documents already uploaded');
                     setStep(3);
                     setUser(res);
                 }

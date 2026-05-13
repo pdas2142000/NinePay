@@ -1,4 +1,7 @@
-import { UserDocumentsResponse } from '../../models/auth-models/registerModal';
+import {
+    UserDocumentsResponse,
+    UserReviewResponse,
+} from '../../models/auth-models/registerModal';
 import { API, locationApi } from '../../services/appliactionService';
 import { RegisterFormValues } from '../../views/auth/types/AuthFormTypes';
 
@@ -47,9 +50,36 @@ export const documentUpload = async (
     return response.data;
 };
 
+/**
+ * get user documents
+ * @param userId
+ * @returns
+ */
 export const userDocuments = async (
     userId: string,
 ): Promise<UserDocumentsResponse> => {
     const response = await API.get(`/api/v1/kyc/${userId}`);
+    return response.data;
+};
+
+/**
+ * get user information
+ * @param userId
+ * @returns
+ */
+export const userInformation = async (
+    userId: string,
+): Promise<UserReviewResponse> => {
+    const response = await API.get(`/api/v1/users/${userId}`);
+    return response.data;
+};
+
+/**
+ * get user single document
+ * @param id
+ * @returns
+ */
+export const userSingleDocument = async (id: string) => {
+    const response = await API.get(`/api/v1/kyc/document/${id}/presigned-url`);
     return response.data;
 };

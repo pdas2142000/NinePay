@@ -41,6 +41,7 @@ export const ActionModalStyles = StyleSheet.create({
         fontFamily: haddingFonts.Font_600,
         color: colors.np_text,
         paddingVertical: ms(5),
+        textTransform: 'capitalize',
     },
     np_modal_header_close: {
         width: ms(25),

@@ -15,31 +15,61 @@ export const Role: RoleType[] = [
     { id: 'RETAILER', value: 'Retailer' },
 ];
 
-interface DocumentDataType {
+export interface DocumentDataType {
     lable: string;
     image: ImageSourcePropType;
     reviewImage: ImageSourcePropType;
+    documentId?: string;
 }
-export const DocumentData: DocumentDataType[] = [
+
+type UploadDocumentType = {
+    fileName: string;
+    documentId: string;
+    documentType: string;
+};
+
+export const DocumentData = (
+    documentData: UploadDocumentType[],
+): DocumentDataType[] => [
     {
         lable: 'aadhar front',
         image: require('@images/aadhaar.png'),
         reviewImage: require('@images/aadhaar_front.png'),
+        documentId:
+            documentData.find((item) => item.documentType === 'AADHAAR_FRONT')
+                ?.documentId ?? '',
     },
     {
         lable: 'aadhar back',
         image: require('@images/aadhaar.png'),
         reviewImage: require('@images/aadhaar_back.png'),
+        documentId:
+            documentData.find((item) => item.documentType === 'AADHAAR_BACK')
+                ?.documentId ?? '',
     },
     {
         lable: 'pan card',
         image: require('@images/pan.png'),
         reviewImage: require('@images/pancard.png'),
+        documentId:
+            documentData.find((item) => item.documentType === 'PAN_CARD')
+                ?.documentId ?? '',
     },
     {
         lable: 'signature',
         image: require('@images/signature_info.png'),
         reviewImage: require('@images/signature.png'),
+        documentId:
+            documentData.find((item) => item.documentType === 'SIGNATURE')
+                ?.documentId ?? '',
+    },
+    {
+        lable: 'profile photo',
+        image: require('@images/user.png'),
+        reviewImage: require('@images/user.png'),
+        documentId:
+            documentData.find((item) => item.documentType === 'SELFIE')
+                ?.documentId ?? '',
     },
 ];
 
@@ -48,20 +78,26 @@ interface UserInfoType {
     value: string;
     icon: any;
 }
-export const userInfo: UserInfoType[] = [
+
+export type UserResponseData = {
+    fullName: string;
+    phone: string;
+    email: string;
+};
+export const userInfo = (data: UserResponseData): UserInfoType[] => [
     {
         id: 1,
-        value: 'Amit Singh',
+        value: data?.fullName ?? 'N/A',
         icon: UserIcon,
     },
     {
         id: 2,
-        value: '9123456780',
+        value: data?.phone ?? 'N/A',
         icon: PhoneCallIcon,
     },
     {
         id: 3,
-        value: 'amit.singh@outlook.com',
+        value: data?.email ?? 'N/A',
         icon: EmailIcon,
     },
 ];

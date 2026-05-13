@@ -129,7 +129,7 @@ export const RegisterScreenStyles = StyleSheet.create({
     np_document_review: {
         backgroundColor: colors.np_white,
         borderRadius: ms(15),
-        padding: ms(12),
+        padding: ms(11),
         borderWidth: ms(0.8),
         borderColor: colors.np_text + '26',
         gap: ms(15),
@@ -138,22 +138,9 @@ export const RegisterScreenStyles = StyleSheet.create({
         flexDirection: 'row',
         gap: ms(15),
     },
-    np_profile_view: {
-        width: ms(80),
-        height: ms(80),
-        borderRadius: ms(100),
-        backgroundColor: colors.np_white,
-        elevation: ms(3),
-        shadowColor: colors.np_black,
-    },
     np_document_view: {
         flex: 1,
-        justifyContent: 'space-between',
-    },
-    np_review_line: {
-        width: ms(1),
-        height: '100%',
-        backgroundColor: colors.np_text + '33',
+        gap: ms(5),
     },
     np_info_box: {
         flexDirection: 'row',

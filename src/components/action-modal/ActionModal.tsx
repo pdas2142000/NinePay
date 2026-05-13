@@ -49,7 +49,7 @@ const ActionModal: React.FC<ActionModalProps> = ({
                 >
                     <View style={styles.np_modal_header}>
                         <Text style={styles.np_modal_header_text}>
-                            {header}
+                            {header} {''}
                         </Text>
                         <TouchableOpacity
                             onPress={onCloseModal}
