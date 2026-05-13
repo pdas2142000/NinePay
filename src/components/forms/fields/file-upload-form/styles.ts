@@ -48,7 +48,7 @@ export const FileUploadFormstyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
         marginTop: ms(12),
-        gap: ms(5),
+        gap: ms(10),
     },
     np_image_upload_wrapper: {
         flexDirection: 'row',

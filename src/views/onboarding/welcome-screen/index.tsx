@@ -7,7 +7,6 @@ import {
     ScrollView,
     Animated,
     Easing,
-    Button,
 } from 'react-native';
 import React, { useCallback, useEffect, useRef } from 'react';
 
@@ -21,14 +20,11 @@ import { useNavigation } from '@react-navigation/native';
 
 /*Icons*/
 import RightIcon from '@svgs/right.svg';
-import { useToast } from '../../../context/toast-context/ToastContext';
 
 /*Main export*/
 const WelcomeScreen: React.FC = () => {
     const Navigation = useNavigation<any>();
     const translateX = useRef(new Animated.Value(0)).current;
-
-    const { showToast } = useToast();
 
     useEffect(() => {
         Animated.loop(
@@ -52,10 +48,6 @@ const WelcomeScreen: React.FC = () => {
     const onNavigationScreen = useCallback(() => {
         Navigation.navigate('LoginScreen');
     }, [Navigation]);
-
-    const openToast = () => {
-        showToast('success', 'Profile Updated Successfully');
-    };
 
     return (
         <View style={styles.np_container}>
@@ -98,7 +90,6 @@ const WelcomeScreen: React.FC = () => {
                                 </Animated.View>
                             </View>
                         </TouchableOpacity>
-                        <Button title="Show Toast" onPress={openToast} />
                     </View>
                 </ScrollView>
             </LinearGradient>

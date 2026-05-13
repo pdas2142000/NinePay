@@ -1,6 +1,6 @@
 /**React Imports */
 import { View } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 
 /** Liabary*/
 import { useForm } from 'react-hook-form';
@@ -47,8 +47,6 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
         user?.userId ?? '',
     );
 
-    console.log('uplodedDocumentsData', uplodedDocumentsData);
-
     // loading state
     const [loadingFiles, setLoadingFiles] = useState<any>({});
 
@@ -64,6 +62,45 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
         ...serverUploadedFiles,
         ...uploadedFiles,
     };
+
+    // uploaded document details map
+    const uploadedDocumentMap = useMemo(() => {
+        if (!uplodedDocumentsData?.documents) return {};
+
+        const map: Record<string, any> = {};
+
+        uplodedDocumentsData.documents.forEach((doc: any) => {
+            const fileData = {
+                filename: doc.originalFilename,
+                size: doc.fileSizeBytes,
+                mimeType: doc.mimeType,
+            };
+
+            switch (doc.documentType) {
+                case 'AADHAAR_FRONT':
+                    map.aadhaar_front = fileData;
+                    break;
+
+                case 'AADHAAR_BACK':
+                    map.aadhaar_back = fileData;
+                    break;
+
+                case 'PAN_CARD':
+                    map.pan_card = fileData;
+                    break;
+
+                case 'SIGNATURE':
+                    map.signature = fileData;
+                    break;
+
+                case 'SELFIE':
+                    map.profile_picture = fileData;
+                    break;
+            }
+        });
+
+        return map;
+    }, [uplodedDocumentsData]);
 
     const onSingleUpload = async (fieldName: string) => {
         const isValid = await trigger(fieldName);
@@ -183,6 +220,7 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
                             {...item}
                             onResetStatus={() => resetUploadStatus(item.name)}
                             isUploaded={isUploaded}
+                            uploadedDocument={uploadedDocumentMap[item.name]}
                             previousUploaded={
                                 index === 0
                                     ? true

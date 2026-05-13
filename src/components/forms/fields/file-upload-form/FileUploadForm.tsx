@@ -40,6 +40,7 @@ interface FileUploadFormProps {
     isUploaded?: boolean;
     onResetStatus?: () => void;
     previousUploaded?: boolean;
+    uploadedDocument?: any;
 }
 
 /** Main export*/
@@ -54,6 +55,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     onResetStatus,
     previousUploaded,
     isUploaded,
+    uploadedDocument,
 }) => {
     const [ShowPreviewModal, setShowPreviewModal] = useState<boolean>(false);
     const [ModalType, setModalType] = useState<string>('');
@@ -131,6 +133,15 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             name={name}
             control={control}
             render={({ field: { onChange, value }, fieldState: { error } }) => {
+                const displayFileName =
+                    value?.filename || uploadedDocument?.filename;
+
+                const displayFileSize = value?.size || uploadedDocument?.size;
+
+                const displayMimeType =
+                    value?.mime || uploadedDocument?.mimeType;
+
+                const hasFile = value || uploadedDocument;
                 return (
                     <>
                         <View style={styles.np_container}>
@@ -175,7 +186,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         style={styles.np_image_box}
                                         onPress={() => onModalOpen('upload')}
                                     >
-                                        {value ? (
+                                        {hasFile ? (
                                             <PictureIcon
                                                 {...IconProps(25)}
                                                 fill={colors.np_primary}
@@ -203,13 +214,12 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                                 numberOfLines={1}
                                                 ellipsizeMode="middle"
                                             >
-                                                {value
-                                                    ? value.filename
-                                                    : 'Click to upload'}
+                                                {displayFileName ||
+                                                    'Click to upload'}
                                             </Text>
                                         </TouchableOpacity>
                                         <View>
-                                            {value ? (
+                                            {hasFile ? (
                                                 <View
                                                     style={styles.np_image_info}
                                                 >
@@ -223,7 +233,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                                         ]}
                                                     >
                                                         {
-                                                            value?.mime.split(
+                                                            displayMimeType?.split(
                                                                 '/',
                                                             )[1]
                                                         }
@@ -241,7 +251,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                                         ]}
                                                     >
                                                         {formatFileSize(
-                                                            value?.size,
+                                                            displayFileSize,
                                                         )}
                                                     </Text>
                                                 </View>
@@ -258,7 +268,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         </View>
                                     </View>
                                 </View>
-                                {value && (
+                                {hasFile && (
                                     <View
                                         style={[
                                             styles.np_lable_icon_box,

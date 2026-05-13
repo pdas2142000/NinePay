@@ -1,5 +1,5 @@
 /**React Imports */
-import { Text, ToastAndroid, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import React, { useCallback, useEffect } from 'react';
 
 /** Local Import*/
@@ -24,6 +24,7 @@ import {
     useRegisterUserPersonalDetails,
 } from '../../../../viewmodels/auth-viewmodels/registerViewmodels';
 import { useUserProfile } from '../../../../context/user-profile-context/UserProfileContext';
+import { useToast } from '../../../../context/toast-context/ToastContext';
 
 /** Types*/
 interface RegisterFormProps {
@@ -45,10 +46,12 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
         });
 
     const { mutate, isPending } = useRegisterUserPersonalDetails();
-    const Navigation = useNavigation<any>();
     const { setUser } = useUserProfile();
+    const { showToast } = useToast();
 
+    const Navigation = useNavigation<any>();
     const pincode = watch('pincode');
+
     const { data: locationData, isLoading } = useLocation(pincode);
     const district = locationData?.[0]?.PostOffice?.[0]?.District;
     const state = locationData?.[0]?.PostOffice?.[0]?.State;
@@ -71,21 +74,14 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
         mutate(payload, {
             onSuccess: (res) => {
                 if (res?.registrationStatus === 'DETAILS_SUBMITTED') {
+                    showToast('success', 'Details submitted successfully');
                     setUser(res);
                     nextStep();
-                    // toast.success('Details submitted successfully');
-                    ToastAndroid.show(
-                        'Details submitted successfully',
-                        ToastAndroid.TOP,
-                    );
                 }
                 if (res?.registrationStatus === 'DOCUMENTS_UPLOADED') {
+                    showToast('info', 'Documents already uploaded');
                     setStep(3);
                     setUser(res);
-                    ToastAndroid.show(
-                        'Documents already uploaded',
-                        ToastAndroid.SHORT,
-                    );
                 }
             },
         });
