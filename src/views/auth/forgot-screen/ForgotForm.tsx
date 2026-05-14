@@ -56,7 +56,6 @@ const ForgotForm: React.FC = () => {
                 <OtpContent
                     {...{
                         phoneNumber,
-                        isFourcedPassword: true,
                         setOtpModal,
                         isForgetPassword: true,
                     }}

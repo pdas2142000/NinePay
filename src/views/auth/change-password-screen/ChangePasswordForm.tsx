@@ -1,6 +1,6 @@
 /**React Imports */
 import { View } from 'react-native';
-import React from 'react';
+import React, { useState } from 'react';
 
 /*Local Import*/
 import { ms } from '../../../theme';
@@ -15,15 +15,30 @@ import { yupResolver } from '@hookform/resolvers/yup';
 /**Components */
 import Button from '../../../components/button/Button';
 import { ChangePasswordFormValues } from '../types/AuthFormTypes';
+import ActionModal from '../../../components/action-modal/ActionModal';
+import OtpContent from '../../../components/modal-content/otp-content/OtpContent';
+
+interface ChangePasswordFormProps {
+    phoneNumber?: string;
+}
 
 /*Main export*/
-const ChangePasswordForm: React.FC = () => {
+const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
+    phoneNumber,
+}) => {
     const { control, handleSubmit } = useForm<ChangePasswordFormValues>({
         resolver: yupResolver(ChangePasswordSchema),
     });
 
+    const [otpModal, setOtpModal] = useState<boolean>(false);
+
     const OnSubmit = (data: ChangePasswordFormValues) => {
-        console.log(data);
+        console.log('object', data);
+        setOtpModal(true);
+    };
+
+    const onModalClose = () => {
+        setOtpModal(false);
     };
 
     return (
@@ -41,6 +56,23 @@ const ChangePasswordForm: React.FC = () => {
                     disabled: false,
                 }}
             />
+            <ActionModal
+                {...{
+                    isModalVisible: otpModal,
+                    setIsModalVisible: setOtpModal,
+                    header: 'Varifay OTP',
+                    onCloseModal: onModalClose,
+                    isModalCenter: false,
+                }}
+            >
+                <OtpContent
+                    {...{
+                        phoneNumber,
+                        isFourcedPassword: true,
+                        setOtpModal,
+                    }}
+                />
+            </ActionModal>
         </View>
     );
 };

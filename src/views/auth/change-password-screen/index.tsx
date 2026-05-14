@@ -2,7 +2,13 @@ import React from 'react';
 import AuthLayout from '../auth-layout';
 import ChangePasswordForm from './ChangePasswordForm';
 
-const ChangePasswordScreen: React.FC = () => {
+interface ChangePasswordFormProps {
+    route: any;
+}
+
+const ChangePasswordScreen: React.FC<ChangePasswordFormProps> = ({ route }) => {
+    console.log('object', route);
+    const { phoneNumber } = route.params;
     return (
         <AuthLayout
             {...{
@@ -11,7 +17,11 @@ const ChangePasswordScreen: React.FC = () => {
                 isGoback: true,
             }}
         >
-            <ChangePasswordForm />
+            <ChangePasswordForm 
+                {...{
+                    phoneNumber
+                }}
+            />
         </AuthLayout>
     );
 };

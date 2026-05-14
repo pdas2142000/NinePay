@@ -1,5 +1,5 @@
 import { View, Text, TouchableOpacity } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { OtpContentStyles as styles } from './styles';
 import { OtpBuilder } from '../../forms/core';
 import { useForm } from 'react-hook-form';
@@ -11,15 +11,13 @@ import { useNavigation } from '@react-navigation/native';
 import { OtpFormValues } from '../../../views/auth/types/AuthFormTypes';
 
 interface OtpContentProps {
-    phoneNumber: string;
-    isFourcedPassword?: boolean;
+    phoneNumber?: string;
     isForgetPassword?: boolean;
     setOtpModal: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 const OtpContent: React.FC<OtpContentProps> = ({
     phoneNumber,
-    isFourcedPassword,
     isForgetPassword,
     setOtpModal,
 }) => {
@@ -48,6 +46,14 @@ const OtpContent: React.FC<OtpContentProps> = ({
         return () => clearInterval(interval);
     }, [timer]);
 
+    const onNavigationScreen = useCallback(() => {
+        if (isForgetPassword) {
+            Navigation.navigate('ChangePasswordScreen');
+        } else {
+            Navigation.replace('ThankYouScreen');
+        }
+    }, [Navigation, isForgetPassword]);
+
     const handleResendOtp = () => {
         // Resend OTP API call here
         console.log('Resend OTP');
@@ -59,9 +65,9 @@ const OtpContent: React.FC<OtpContentProps> = ({
 
     const OnSubmit = (data: any) => {
         console.log(data);
-        if (isFourcedPassword || isForgetPassword) {
+        if (isForgetPassword) {
             setOtpModal(false);
-            Navigation.navigate('ChangePasswordScreen');
+            onNavigationScreen();
         } else {
             setOtpModal(false);
             Navigation.goBack();

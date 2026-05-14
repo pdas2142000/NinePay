@@ -33,23 +33,29 @@ const LoginForm: React.FC = () => {
         resolver: yupResolver(LoginSchema),
     });
 
-    const isFourcedPassword = true;
+    const isFourcedPassword = false;
     const phoneNumber = watch('userId');
+
+    const onModalClose = () => {
+        setOtpModal(false);
+    };
+
+    const onScreenNavigation = useCallback(() => {
+        Navigation.navigate('ChangePasswordScreen', {
+            phoneNumber: phoneNumber,
+        });
+    }, [Navigation, phoneNumber]);
 
     const OnSubmit = (data: LoginFormValues) => {
         console.log(data);
         if (isFourcedPassword) {
-            setOtpModal(true);
-        }
+            onScreenNavigation();
+        } else console.log(setOtpModal(true));
     };
 
     const onNavigationScreen = useCallback(() => {
         Navigation.navigate('ForgotScreen');
     }, [Navigation]);
-
-    const onModalClose = () => {
-        setOtpModal(false);
-    };
 
     return (
         <View style={styles.np_form_content}>
@@ -107,8 +113,8 @@ const LoginForm: React.FC = () => {
                 <OtpContent
                     {...{
                         phoneNumber,
-                        isFourcedPassword:true,
-                        setOtpModal
+                        isFourcedPassword: true,
+                        setOtpModal,
                     }}
                 />
             </ActionModal>
