@@ -7,6 +7,13 @@ import { RegisterScreenStyles as styles } from '../styles';
 import { colors, IconProps, ms } from '../../../../theme';
 import { DocumentData, DocumentDataType, userInfo } from '../helper';
 import TermsAndConditions from '../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
+import {
+    useGetSingleDocument,
+    useGetUserDocuments,
+    useGetUserInformation,
+} from '../../../../viewmodels/auth-viewmodels/registerViewmodels';
+import { useUserProfile } from '../../../../context/user-profile-context/UserProfileContext';
+import { UserReviewResponse } from '../../../../models/auth-models/registerModal';
 
 /**Components */
 import ImageBox from '../../../../components/image-box/ImageBox';
@@ -17,13 +24,6 @@ import StatusButton from '../../../../components/status-button/StatusButton';
 
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';
-import {
-    useGetSingleDocument,
-    useGetUserDocuments,
-    useGetUserInformation,
-} from '../../../../viewmodels/auth-viewmodels/registerViewmodels';
-import { useUserProfile } from '../../../../context/user-profile-context/UserProfileContext';
-import { UserReviewResponse } from '../../../../models/auth-models/registerModal';
 
 interface DocumentReviewProps {
     prevStep: () => void;
@@ -296,7 +296,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     ) : (
                         <TermsAndConditions
                             {...{
-                                setIsDocumentReviewModal
+                                setIsDocumentReviewModal,
                             }}
                         />
                     )}

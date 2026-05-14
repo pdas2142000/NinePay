@@ -9,6 +9,12 @@ import {
     RegisterSchema,
 } from '../../../../components/forms/core';
 import { RegisterFormValues } from '../../types/AuthFormTypes';
+import {
+    useLocation,
+    useRegisterUserPersonalDetails,
+} from '../../../../viewmodels/auth-viewmodels/registerViewmodels';
+import { useUserProfile } from '../../../../context/user-profile-context/UserProfileContext';
+import { useToast } from '../../../../context/toast-context/ToastContext';
 
 /**Components */
 import DropdownForm from '../../../../components/forms/fields/dropdown-form/DropdownForm';
@@ -19,12 +25,7 @@ import Button from '../../../../components/button/Button';
 import { useNavigation } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import {
-    useLocation,
-    useRegisterUserPersonalDetails,
-} from '../../../../viewmodels/auth-viewmodels/registerViewmodels';
-import { useUserProfile } from '../../../../context/user-profile-context/UserProfileContext';
-import { useToast } from '../../../../context/toast-context/ToastContext';
+import axios from 'axios';
 
 /** Types*/
 interface RegisterFormProps {
@@ -85,19 +86,29 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
                     setUser(res);
                 }
             },
+            onError: (error) => {
+                if (axios.isAxiosError(error)) {
+                    showToast(
+                        'error',
+                        error.response?.data?.status === 409
+                            ? 'user already exist'
+                            : 'something went wrong',
+                    );
+                }
+            },
         });
     };
 
     useEffect(() => {
-        setValue('fullname', 'Ranjan kumar');
-        setValue('email', 'pratikkumardas2000@gmail.com');
-        setValue('phone', '7842617925');
+        // setValue('fullname', 'Ranjan kumar');
+        // setValue('email', 'pratikkumardas2000@gmail.com');
+        // setValue('phone', '7842617925');
         setValue('district', district);
         setValue('state', state);
-        setValue('pincode', '756049');
-        setValue('full_address', 'khaira kantapada baleswar');
-        setValue('pan_number', 'AAAAA1234A');
-        setValue('aadhaar_number', '789654125365');
+        // setValue('pincode', '756049');
+        // setValue('full_address', 'khaira kantapada baleswar');
+        // setValue('pan_number', 'AAAAA1234A');
+        // setValue('aadhaar_number', '789654125365');
     });
 
     const onNavigationScreen = useCallback(() => {
