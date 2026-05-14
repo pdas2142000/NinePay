@@ -24,6 +24,8 @@ export const useLocation = (pincode: string) => {
         queryKey: ['location', pincode],
         queryFn: () => getLocationByPincode(pincode),
         enabled: pincode?.length === 6,
+        staleTime: 1000 * 60 * 5,
+        retry: false,
     });
 };
 

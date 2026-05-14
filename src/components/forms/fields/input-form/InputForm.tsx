@@ -37,6 +37,7 @@ interface CustomInputProps {
     size?: number;
     isImage?: boolean;
     isLoading?: boolean;
+    length?: number;
 }
 
 /*Main export*/
@@ -53,6 +54,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
     isDisabled,
     isImage,
     isLoading,
+    length,
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
 
@@ -86,10 +88,10 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                         ? colors.np_error
                                         : colors.np_border,
                                     borderStyle: error ? 'dashed' : 'solid',
-                                    backgroundColor: isDisabled
-                                        ? colors.np_black + '12'
-                                        : error
+                                    backgroundColor: error
                                         ? colors.np_error + '12'
+                                        : isDisabled
+                                        ? colors.np_black + '12'
                                         : colors.np_background_secondary + '66',
                                 },
                             ]}
@@ -125,20 +127,23 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 placeholder={FieldName?.placeholder || ''}
                                 value={value || ''}
                                 onBlur={onBlur}
-                                onFocus={onBlur}
                                 onChangeText={(text) => {
-                                    if (name === 'pincode' || name === 'otp') {
+                                    if (name === 'pincode') {
                                         const formattedText = text.replace(
                                             /[^0-9]/g,
                                             '',
                                         );
                                         onChange(formattedText);
-                                    } else {
-                                        onChange(text);
+                                        return;
                                     }
+                                    onChange(text);
                                 }}
                                 placeholderTextColor={colors.np_text + '80'}
-                                autoCapitalize="none"
+                                autoCapitalize={
+                                    name === 'pan_number'
+                                        ? 'characters'
+                                        : 'none'
+                                }
                                 multiline={type === 'textarea' ? true : false}
                                 keyboardType={keyboardType}
                                 cursorColor={colors.np_black}
@@ -146,11 +151,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     type === 'password' && !isPasswordVisible
                                 }
                                 editable={!isDisabled}
-                                maxLength={
-                                    name === 'pincode' || name === 'otp'
-                                        ? 6
-                                        : undefined
-                                }
+                                maxLength={length || undefined}
                             />
                             {type === 'password' && (
                                 <TouchableOpacity

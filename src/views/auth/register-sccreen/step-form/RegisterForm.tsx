@@ -44,16 +44,17 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
                     value: '',
                 },
             },
+            mode: 'onChange',
         });
+
+    const pincode = watch('pincode') || '';
+    const { showToast } = useToast();
+    const Navigation = useNavigation<any>();
 
     const { mutate, isPending } = useRegisterUserPersonalDetails();
     const { setUser, user, clearUser } = useUserProfile();
-    const { showToast } = useToast();
-
-    const Navigation = useNavigation<any>();
-    const pincode = watch('pincode');
-
     const { data: locationData, isLoading } = useLocation(pincode);
+
     const district = user?.city || locationData?.[0]?.PostOffice?.[0]?.District;
     const state = user?.state || locationData?.[0]?.PostOffice?.[0]?.State;
 
@@ -72,7 +73,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
             pincode: data.pincode,
             fullAddress: data.full_address,
         };
-
         mutate(payload, {
             onSuccess: (res) => {
                 if (res?.registrationStatus === 'DETAILS_SUBMITTED') {
@@ -99,22 +99,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
         });
     };
 
-    useEffect(() => {
-        setValue('fullname', user?.fullName || '');
-        setValue('email', user?.email || '');
-        setValue('phone', user?.phone || '');
-        setValue('district', district);
-        setValue('state', state);
-        setValue('role', {
-            id: user?.role || '',
-            value: user?.role || '',
-        });
-        setValue('pincode', user?.pincode || '');
-        setValue('full_address', user?.fullAddress || '');
-        setValue('pan_number', user?.panNumber || '');
-        setValue('aadhaar_number', user?.adharNumber || '');
-    });
-
     const onNavigationScreen = useCallback(() => {
         Navigation.navigate('LoginScreen');
         clearUser();
@@ -133,6 +117,34 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
 
         return () => backHandler.remove();
     }, [clearUser]);
+
+    useEffect(() => {
+        if (user?.pincode) {
+            setValue('pincode', user.pincode);
+        }
+        setValue('fullname', user?.fullName || '');
+        setValue('email', user?.email || '');
+        setValue('phone', user?.phone || '');
+        setValue('district', district);
+        setValue('state', state);
+        setValue('role', {
+            id: user?.role || '',
+            value: user?.role || '',
+        });
+        setValue('full_address', user?.fullAddress || '');
+        setValue('pan_number', user?.panNumber || '');
+        setValue('aadhaar_number', user?.adharNumber || '');
+        // setValue('fullname', 'Anil kumar');
+        // setValue('email', 'pdas7391462008@gmail.com');
+        // setValue('phone', '7750096577');
+        // setValue('district', district);
+        // // setValue('pincode',)
+        // setValue('state', state);
+        // setValue('pincode', '756049');
+        // setValue('full_address', 'khaira kantapada baleswar');
+        // setValue('pan_number', 'AAAAA1234A');
+        // setValue('aadhaar_number', '789654125365');
+    });
 
     return (
         <View style={styles.np_form_content}>

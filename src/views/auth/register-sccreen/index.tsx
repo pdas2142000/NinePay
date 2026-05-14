@@ -1,6 +1,6 @@
 /**React Imports */
 import { View, ScrollView } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 /*Local Import*/
 import { RegisterScreenStyles as styles } from './styles';
@@ -15,6 +15,8 @@ import DocumentReview from './step-form/DocumentReview';
 /*Main export*/
 const RegisterScreen: React.FC = () => {
     const [step, setStep] = useState<number>(1);
+
+    const scrollRef = useRef<ScrollView>(null);
 
     const nextStep = () => {
         if (step < 3) setStep(step + 1);
@@ -64,9 +66,16 @@ const RegisterScreen: React.FC = () => {
         }
     };
 
+    useEffect(() => {
+        scrollRef.current?.scrollTo({
+            y: 0,
+            animated: false,
+        });
+    }, [step]);
+
     return (
         <View style={styles.np_container}>
-            <ScrollView showsVerticalScrollIndicator={false}>
+            <ScrollView ref={scrollRef} showsVerticalScrollIndicator={false}>
                 <View style={styles.np_header_wrapper}>
                     <RegisterHeader
                         {...{

@@ -45,7 +45,16 @@ interface keyboard extends BaseField {
     keyboardType?: KeyboardTypeOptions;
 }
 
-type RegisterBuilderItem = TextField | DropdownField | IsDesabled | keyboard;
+interface length extends BaseField {
+    length?: number;
+}
+
+type RegisterBuilderItem =
+    | TextField
+    | DropdownField
+    | IsDesabled
+    | keyboard
+    | length;
 export const RegisterBuilder = (
     control: Control<RegisterFormValues>,
 ): RegisterBuilderItem[] => {
@@ -79,6 +88,8 @@ export const RegisterBuilder = (
             control: control,
             Icon: PhoneCallIcon,
             size: 16,
+            keyboardType: 'phone-pad',
+            length: 10,
         },
         {
             name: 'role',
@@ -100,7 +111,8 @@ export const RegisterBuilder = (
             control: control,
             Icon: PincodeIcon,
             size: 18,
-            keyboardType: 'numeric',
+            keyboardType: 'number-pad',
+            length: 6,
         },
         {
             name: 'district',
@@ -143,6 +155,7 @@ export const RegisterBuilder = (
             control: control,
             Icon: GstIcon,
             size: 18,
+            length: 15,
         },
         {
             name: 'pan_number',
@@ -153,6 +166,7 @@ export const RegisterBuilder = (
             control: control,
             isImage: true,
             photo: require('@images/pan.png'),
+            length: 10,
         },
         {
             name: 'aadhaar_number',
@@ -163,6 +177,8 @@ export const RegisterBuilder = (
             control: control,
             isImage: true,
             photo: require('@images/aadhaar.png'),
+            length: 12,
+            keyboardType: 'number-pad',
         },
     ];
 };

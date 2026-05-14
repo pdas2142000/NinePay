@@ -11,12 +11,15 @@ export interface RegisterFormValues {
     phone: string;
     district: string;
     state: string;
-    role: any;
+    role: {
+        id: string;
+        value: string;
+    };
     pincode: string;
     full_address: string;
     pan_number: string;
     aadhaar_number: string;
-    gstin?: string | null | undefined;
+    gstin?: any;
 }
 
 export interface ChangePasswordFormValues {

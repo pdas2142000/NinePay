@@ -1,6 +1,6 @@
 /**React Imports */
 import React, { useEffect, useRef } from 'react';
-import { Animated, Modal, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, Text, TouchableOpacity, View } from 'react-native';
 
 /*Local Import*/
 import { useToast } from '../../context/toast-context/ToastContext';
@@ -57,13 +57,13 @@ const AppToast = () => {
     const getToastIcon = () => {
         switch (toast.type) {
             case 'success':
-                return <SuccessIcon {...IconProps(15)} fill="#22C55E" />;
+                return <SuccessIcon {...IconProps(16)} fill="#22C55E" />;
 
             case 'error':
-                return <ErrorIcon {...IconProps(15)} fill="#EF4444" />;
+                return <ErrorIcon {...IconProps(16)} fill="#EF4444" />;
 
             case 'info':
-                return <InfoIcon {...IconProps(15)} fill="#3B82F6" />;
+                return <InfoIcon {...IconProps(16)} fill="#3B82F6" />;
 
             default:
                 return <SuccessIcon {...IconProps(15)} fill="#22C55E" />;
@@ -87,44 +87,41 @@ const AppToast = () => {
     };
 
     return (
-        <Modal
-            visible={toast.visible}
-            transparent
-            statusBarTranslucent
-            animationType="none"
-        >
-            <View pointerEvents="box-none" style={styles.np_toast_container}>
-                <Animated.View
-                    style={[
-                        styles.np_toast_box,
-                        {
-                            opacity: opacityAnim,
-                            transform: [{ scale: scaleAnim }],
-                        },
-                    ]}
-                >
-                    <View style={styles.np_toast_content}>
-                        {getToastIcon()}
-                        <Text
-                            style={[
-                                styles.np_text,
-                                { color: getToastTextColor() },
-                            ]}
-                        >
-                            {toast.message}
-                        </Text>
-                    </View>
-
-                    <TouchableOpacity
-                        style={styles.np_toast_close}
-                        onPress={hideToast}
-                        activeOpacity={0.8}
+        // <Modal
+        //     visible={toast.visible}
+        //     transparent
+        //     statusBarTranslucent
+        //     animationType="none"
+        // >
+        // </Modal>
+        <View pointerEvents="box-none" style={styles.np_toast_container}>
+            <Animated.View
+                style={[
+                    styles.np_toast_box,
+                    {
+                        opacity: opacityAnim,
+                        transform: [{ scale: scaleAnim }],
+                    },
+                ]}
+            >
+                <View style={styles.np_toast_content}>
+                    {getToastIcon()}
+                    <Text
+                        style={[styles.np_text, { color: getToastTextColor() }]}
                     >
-                        <CrossIcon {...IconProps(20)} fill={colors.np_white} />
-                    </TouchableOpacity>
-                </Animated.View>
-            </View>
-        </Modal>
+                        {toast.message}
+                    </Text>
+                </View>
+
+                <TouchableOpacity
+                    style={styles.np_toast_close}
+                    onPress={hideToast}
+                    activeOpacity={0.8}
+                >
+                    <CrossIcon {...IconProps(20)} fill={colors.np_text} />
+                </TouchableOpacity>
+            </Animated.View>
+        </View>
     );
 };
 

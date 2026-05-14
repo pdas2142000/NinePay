@@ -139,14 +139,19 @@
                 "required": "Address is required",
                 "min": "Address must be at least 2 characters",
                 "max": "Address must be less than 255 characters",
-                "valid": "Please enter a valid address"
+                "valid": "Please enter a valid address using letters and numbers only"
             }
         },
         "gstin": {
             "label": "GST No.",
             "placeholder": "enter GST number",
+            "validation": {
+                "max": 15
+            },
             "errors": {
-                "required": "Address is required"
+                "required": "Address is required",
+                "valid": "Enter a valid GST number",
+                "max": "GST must be less than 15 characters"
             }
         },
         "pan_number": {
