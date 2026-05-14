@@ -57,18 +57,32 @@ const AppToast = () => {
     const getToastIcon = () => {
         switch (toast.type) {
             case 'success':
-                return <SuccessIcon {...IconProps(20)} fill="#22C55E" />;
+                return <SuccessIcon {...IconProps(15)} fill="#22C55E" />;
 
             case 'error':
-                return <ErrorIcon {...IconProps(20)} fill="#EF4444" />;
+                return <ErrorIcon {...IconProps(15)} fill="#EF4444" />;
 
             case 'info':
-                return <InfoIcon {...IconProps(20)} fill="#3B82F6" />;
+                return <InfoIcon {...IconProps(15)} fill="#3B82F6" />;
 
             default:
-                return (
-                    <SuccessIcon {...IconProps(20)} fill={colors.np_green} />
-                );
+                return <SuccessIcon {...IconProps(15)} fill="#22C55E" />;
+        }
+    };
+
+    const getToastTextColor = () => {
+        switch (toast.type) {
+            case 'success':
+                return '#22C55E';
+
+            case 'error':
+                return '#EF4444';
+
+            case 'info':
+                return '#3B82F6';
+
+            default:
+                return colors.np_white;
         }
     };
 
@@ -89,7 +103,16 @@ const AppToast = () => {
             >
                 <View style={styles.np_toast_content}>
                     {getToastIcon()}
-                    <Text style={styles.np_text}>{toast.message}</Text>
+                    <Text
+                        style={[
+                            styles.np_text,
+                            {
+                                color: getToastTextColor(),
+                            },
+                        ]}
+                    >
+                        {toast.message}
+                    </Text>
                 </View>
                 <TouchableOpacity
                     style={styles.np_toast_close}

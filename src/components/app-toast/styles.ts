@@ -12,6 +12,7 @@ export const AppToastStyles = StyleSheet.create({
     },
     np_toast_content: {
         flexDirection: 'row',
+        alignItems: 'center',
         gap: ms(8),
         flexShrink: 1,
     },
