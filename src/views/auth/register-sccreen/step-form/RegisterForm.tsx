@@ -38,12 +38,6 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
     const { control, handleSubmit, setValue, watch } =
         useForm<RegisterFormValues>({
             resolver: yupResolver(RegisterSchema),
-            defaultValues: {
-                role: {
-                    id: '',
-                    value: '',
-                },
-            },
             mode: 'onChange',
         });
 
@@ -60,7 +54,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
 
     const onSubmit = (data: RegisterFormValues) => {
         const payload: any = {
-            role: data.role.id,
+            role: data.role,
             onboardedBy: null,
             fullName: data.fullname,
             email: data.email,
@@ -127,10 +121,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
         setValue('phone', user?.phone || '');
         setValue('district', district);
         setValue('state', state);
-        setValue('role', {
-            id: user?.role || '',
-            value: user?.role || '',
-        });
+        setValue('role', user?.role || '');
         setValue('full_address', user?.fullAddress || '');
         setValue('pan_number', user?.panNumber || '');
         setValue('aadhaar_number', user?.adharNumber || '');

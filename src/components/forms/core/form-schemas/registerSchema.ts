@@ -1,7 +1,8 @@
 import * as yup from 'yup';
 import Formfields from '../formFields.json';
+import { RegisterFormValues } from '../../../../views/auth/types/AuthFormTypes';
 
-export const RegisterSchema = yup.object().shape({
+export const RegisterSchema: yup.ObjectSchema<RegisterFormValues> = yup.object({
     fullname: yup
         .string()
         .required(Formfields.Register.fullname.errors.required)
@@ -39,20 +40,7 @@ export const RegisterSchema = yup.object().shape({
             new RegExp(/^[6-9]\d{9}$/),
             Formfields.Register.phone.errors.valid,
         ),
-    role: yup
-        .object({
-            id: yup.string(),
-            value: yup.string(),
-        })
-        .nullable()
-        .required(Formfields.Register.role.errors.required)
-        .test(
-            'role-selected',
-            Formfields.Register.role.errors.required,
-            (value) => {
-                return !!value?.id && !!value?.value;
-            },
-        ),
+    role: yup.string().required(Formfields.Register.role.errors.required),
 
     district: yup
         .string()

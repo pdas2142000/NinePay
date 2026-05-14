@@ -54,7 +54,7 @@ const DropdownForm: React.FC<DropdownFormProps> = ({
             name={name}
             control={control}
             render={({ field: { onChange, value }, fieldState: { error } }) => {
-                const selectedValue = value as DropdownItem | undefined;
+                const selectedValue = options.find((item) => item.id === value);
                 return (
                     <>
                         <View style={styles.np_dropdown_form}>

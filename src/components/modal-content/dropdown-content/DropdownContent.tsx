@@ -10,7 +10,7 @@ interface DropdownItem {
 }
 
 interface DropdownContentProps {
-    onChange: (item: DropdownItem) => void;
+    onChange: (id: string) => void;
     setShowRoleModal: React.Dispatch<React.SetStateAction<boolean>>;
     selectItem?: DropdownItem;
     options: DropdownItem[];
@@ -22,7 +22,7 @@ const DropdownContent: React.FC<DropdownContentProps> = ({
     options,
 }) => {
     const onSelectItem = (item: DropdownItem) => {
-        onChange(item);
+        onChange(item.id);
         setTimeout(() => setShowRoleModal(false), 200);
     };
 
