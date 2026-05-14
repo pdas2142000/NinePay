@@ -1,6 +1,6 @@
 /**React Imports */
 import { View } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 /*Local Import*/
 import { ms } from '../../../theme';
@@ -26,9 +26,10 @@ interface ChangePasswordFormProps {
 const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
     phoneNumber,
 }) => {
-    const { control, handleSubmit } = useForm<ChangePasswordFormValues>({
-        resolver: yupResolver(ChangePasswordSchema),
-    });
+    const { control, handleSubmit, setValue } =
+        useForm<ChangePasswordFormValues>({
+            resolver: yupResolver(ChangePasswordSchema),
+        });
 
     const [otpModal, setOtpModal] = useState<boolean>(false);
 
@@ -40,6 +41,11 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
     const onModalClose = () => {
         setOtpModal(false);
     };
+
+    useEffect(() => {
+        setValue('password', 'Pdas@2000');
+        setValue('confirm_password', 'Pdas@2000');
+    }, [setValue]);
 
     return (
         <View style={{ marginTop: ms(40) }}>

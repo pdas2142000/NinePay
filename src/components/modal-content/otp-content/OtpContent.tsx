@@ -70,7 +70,6 @@ const OtpContent: React.FC<OtpContentProps> = ({
             onNavigationScreen();
         } else {
             setOtpModal(false);
-            Navigation.goBack();
         }
     };
 

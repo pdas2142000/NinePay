@@ -1,6 +1,6 @@
 /**React Imports */
 import { Text, TouchableOpacity, View } from 'react-native';
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 
 /*Local Import*/
 import { LoginScreenStyles as styles } from './styles';
@@ -29,9 +29,11 @@ const LoginForm: React.FC = () => {
 
     const Navigation = useNavigation<any>();
 
-    const { control, handleSubmit, watch } = useForm<LoginFormValues>({
-        resolver: yupResolver(LoginSchema),
-    });
+    const { control, handleSubmit, watch, setValue } = useForm<LoginFormValues>(
+        {
+            resolver: yupResolver(LoginSchema),
+        },
+    );
 
     const isFourcedPassword = false;
     const phoneNumber = watch('userId');
@@ -56,6 +58,11 @@ const LoginForm: React.FC = () => {
     const onNavigationScreen = useCallback(() => {
         Navigation.navigate('ForgotScreen');
     }, [Navigation]);
+
+    useEffect(() => {
+        setValue('userId', '7750096574');
+        setValue('password', 'Pdas2100@');
+    }, [setValue]);
 
     return (
         <View style={styles.np_form_content}>
@@ -113,7 +120,7 @@ const LoginForm: React.FC = () => {
                 <OtpContent
                     {...{
                         phoneNumber,
-                        isFourcedPassword: true,
+                        isFourcedPassword,
                         setOtpModal,
                     }}
                 />
