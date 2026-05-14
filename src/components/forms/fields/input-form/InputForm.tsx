@@ -128,9 +128,10 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 onFocus={onBlur}
                                 onChangeText={(text) => {
                                     if (name === 'pincode' || name === 'otp') {
-                                        const formattedText = text
-                                            .replace(/[^0-9]/g, '')
-                                            .slice(0, 6);
+                                        const formattedText = text.replace(
+                                            /[^0-9]/g,
+                                            '',
+                                        );
                                         onChange(formattedText);
                                     } else {
                                         onChange(text);
@@ -145,6 +146,11 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     type === 'password' && !isPasswordVisible
                                 }
                                 editable={!isDisabled}
+                                maxLength={
+                                    name === 'pincode' || name === 'otp'
+                                        ? 6
+                                        : undefined
+                                }
                             />
                             {type === 'password' && (
                                 <TouchableOpacity

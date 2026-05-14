@@ -15,6 +15,7 @@ import StateIcon from '@svgs/register/state.svg';
 import PincodeIcon from '@svgs/register/pincode.svg';
 import FullAddressIcon from '@svgs/register/location-home.svg';
 import GstIcon from '@svgs/register/gst.svg';
+import { KeyboardTypeOptions } from 'react-native';
 
 interface BaseField {
     name: keyof RegisterFormValues;
@@ -40,8 +41,11 @@ interface DropdownField extends BaseField {
 interface IsDesabled extends BaseField {
     isDisabled?: boolean;
 }
+interface keyboard extends BaseField {
+    keyboardType?: KeyboardTypeOptions;
+}
 
-type RegisterBuilderItem = TextField | DropdownField | IsDesabled;
+type RegisterBuilderItem = TextField | DropdownField | IsDesabled | keyboard;
 export const RegisterBuilder = (
     control: Control<RegisterFormValues>,
 ): RegisterBuilderItem[] => {
@@ -96,6 +100,7 @@ export const RegisterBuilder = (
             control: control,
             Icon: PincodeIcon,
             size: 18,
+            keyboardType: 'numeric',
         },
         {
             name: 'district',

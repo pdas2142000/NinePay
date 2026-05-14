@@ -1,5 +1,5 @@
 /**React Imports */
-import { View } from 'react-native';
+import { BackHandler, View } from 'react-native';
 import React, { useEffect, useMemo, useState } from 'react';
 
 /** Liabary*/
@@ -39,7 +39,7 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
         resolver: yupResolver(UploadDocumentSchema),
     });
 
-    const { user } = useUserProfile();
+    const { user, clearUser } = useUserProfile();
     const { mutate } = useUploadDocuments({
         userId: user?.userId ?? '',
     });
@@ -204,6 +204,20 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
         setServerUploadedFiles(uploadedStatus);
         setUploadedFiles(uploadedStatus);
     }, [uplodedDocumentsData]);
+
+    useEffect(() => {
+        const backAction = () => {
+            clearUser();
+            return false; // allow default back action
+        };
+
+        const backHandler = BackHandler.addEventListener(
+            'hardwareBackPress',
+            backAction,
+        );
+
+        return () => backHandler.remove();
+    }, [clearUser]);
 
     return (
         <View

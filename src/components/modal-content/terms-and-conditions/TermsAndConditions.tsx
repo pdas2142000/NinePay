@@ -37,16 +37,25 @@ const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
 
     const pdfUrl = `${config.API_URL}/api/v1/users/${user?.userId}/declaration/preview`;
 
-    const onNavigationScreen = useCallback(() => {
-        Navigation.replace('ThankYouScreen');
-    }, [Navigation]);
+    const onNavigationScreen = useCallback(
+        (title?: string, subtext?: string) => {
+            Navigation.replace('ThankYouScreen', {
+                title: title,
+                subtext: subtext,
+            });
+        },
+        [Navigation],
+    );
 
     const onAgreementSubmit = () => {
         mutate(undefined, {
             onSuccess: () => {
                 showToast('success', 'Agreement submitted successfully');
                 setIsDocumentReviewModal(false);
-                onNavigationScreen();
+                onNavigationScreen(
+                    'Registration Successful',
+                    'Your account has been created successfully. A temporary password has been sent to your registered email address.',
+                );
             },
             onError: () => {
                 showToast('error', 'Something went wrong');
@@ -95,13 +104,16 @@ const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
                         )}
                     </View>
                     <Text style={styles.np_text}>
-                        By accepting you agree to the terms and conditions
+                        I accept{' '}
+                        <Text style={{ color: colors.np_orange }}>
+                            terms and conditions
+                        </Text>
                     </Text>
                 </TouchableOpacity>
             </View>
             <Button
                 {...{
-                    title: 'Accept',
+                    title: 'Final Submit',
                     onPress: onAgreementSubmit,
                     loading: isPending,
                     disabled: !isChecked,

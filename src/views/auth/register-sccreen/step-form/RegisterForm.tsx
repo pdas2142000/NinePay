@@ -1,5 +1,5 @@
 /**React Imports */
-import { Text, TouchableOpacity, View } from 'react-native';
+import { BackHandler, Text, TouchableOpacity, View } from 'react-native';
 import React, { useCallback, useEffect } from 'react';
 
 /** Local Import*/
@@ -47,15 +47,15 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
         });
 
     const { mutate, isPending } = useRegisterUserPersonalDetails();
-    const { setUser } = useUserProfile();
+    const { setUser, user, clearUser } = useUserProfile();
     const { showToast } = useToast();
 
     const Navigation = useNavigation<any>();
     const pincode = watch('pincode');
 
     const { data: locationData, isLoading } = useLocation(pincode);
-    const district = locationData?.[0]?.PostOffice?.[0]?.District;
-    const state = locationData?.[0]?.PostOffice?.[0]?.State;
+    const district = user?.city || locationData?.[0]?.PostOffice?.[0]?.District;
+    const state = user?.state || locationData?.[0]?.PostOffice?.[0]?.State;
 
     const onSubmit = (data: RegisterFormValues) => {
         const payload: any = {
@@ -100,20 +100,39 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
     };
 
     useEffect(() => {
-        // setValue('fullname', 'Ranjan kumar');
-        // setValue('email', 'pratikkumardas2000@gmail.com');
-        // setValue('phone', '7842617925');
+        setValue('fullname', user?.fullName || '');
+        setValue('email', user?.email || '');
+        setValue('phone', user?.phone || '');
         setValue('district', district);
         setValue('state', state);
-        // setValue('pincode', '756049');
-        // setValue('full_address', 'khaira kantapada baleswar');
-        // setValue('pan_number', 'AAAAA1234A');
-        // setValue('aadhaar_number', '789654125365');
+        setValue('role', {
+            id: user?.role || '',
+            value: user?.role || '',
+        });
+        setValue('pincode', user?.pincode || '');
+        setValue('full_address', user?.fullAddress || '');
+        setValue('pan_number', user?.panNumber || '');
+        setValue('aadhaar_number', user?.adharNumber || '');
     });
 
     const onNavigationScreen = useCallback(() => {
         Navigation.navigate('LoginScreen');
-    }, [Navigation]);
+        clearUser();
+    }, [Navigation, clearUser]);
+
+    useEffect(() => {
+        const backAction = () => {
+            clearUser();
+            return false; // allow default back action
+        };
+
+        const backHandler = BackHandler.addEventListener(
+            'hardwareBackPress',
+            backAction,
+        );
+
+        return () => backHandler.remove();
+    }, [clearUser]);
 
     return (
         <View style={styles.np_form_content}>

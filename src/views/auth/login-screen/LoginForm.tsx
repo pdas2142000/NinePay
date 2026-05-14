@@ -35,7 +35,7 @@ const LoginForm: React.FC = () => {
         },
     );
 
-    const isFourcedPassword = false;
+    const isFourcedPassword = true;
     const phoneNumber = watch('userId');
 
     const onModalClose = () => {

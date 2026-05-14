@@ -35,5 +35,7 @@ export const ThankYouScreenStyles = StyleSheet.create({
         textAlign: 'center',
         fontFamily: fonts.Font_500,
         color: colors.np_text + '80',
+        marginTop: ms(10),
+        lineHeight: ms(17),
     },
 });

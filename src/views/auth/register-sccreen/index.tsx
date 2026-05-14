@@ -87,17 +87,17 @@ const RegisterScreen: React.FC = () => {
                             }}
                         />
                     ) : step === 2 ? (
-                        <UploadDocumentForm 
-                        {...{
-                            nextStep: nextStep,
-                            prevStep: prevStep
-                        }}
+                        <UploadDocumentForm
+                            {...{
+                                nextStep: nextStep,
+                                prevStep: prevStep,
+                            }}
                         />
                     ) : (
-                        <DocumentReview 
-                        {...{
-                            prevStep: prevStep
-                        }}
+                        <DocumentReview
+                            {...{
+                                prevStep: prevStep,
+                            }}
                         />
                     )}
                 </View>

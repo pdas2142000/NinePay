@@ -48,11 +48,11 @@ const OtpContent: React.FC<OtpContentProps> = ({
 
     const onNavigationScreen = useCallback(() => {
         if (isForgetPassword) {
-            Navigation.navigate('ChangePasswordScreen');
+            Navigation.navigate('ChangePasswordScreen', { phoneNumber, isForgetPassword });
         } else {
             Navigation.replace('ThankYouScreen');
         }
-    }, [Navigation, isForgetPassword]);
+    }, [Navigation, isForgetPassword, phoneNumber]);
 
     const handleResendOtp = () => {
         // Resend OTP API call here

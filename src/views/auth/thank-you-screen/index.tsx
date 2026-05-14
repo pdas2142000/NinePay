@@ -5,12 +5,23 @@ import Button from '../../../components/button/Button';
 import { useNavigation } from '@react-navigation/native';
 import LottieView from 'lottie-react-native';
 
-const ThankYouScreen: React.FC = () => {
+interface ThankYouScreenProps {
+    route: {
+        params: {
+            title: string;
+            subtext: string;
+        };
+    };
+}
+
+const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
     const Navigation = useNavigation<any>();
+    const { title, subtext } = route.params || {};
 
     const onNavigationScreen = useCallback(() => {
-        Navigation.navigate('LoginScreen');
+        Navigation.replace('LoginScreen');
     }, [Navigation]);
+    
     return (
         <View style={styles.np_container}>
             <View style={styles.np_content}>
@@ -23,13 +34,8 @@ const ThankYouScreen: React.FC = () => {
                     />
                 </View>
                 <View style={styles.np_text_box}>
-                    <Text style={styles.np_text}>
-                        🎉 Registration Successful
-                    </Text>
-                    <Text style={styles.np_sub_text}>
-                        Your account has been created successfully. A temporary
-                        password has been sent to your registered email address.
-                    </Text>
+                    <Text style={styles.np_text}>🎉 {title}</Text>
+                    <Text style={styles.np_sub_text}>{subtext}</Text>
                 </View>
             </View>
             <Button

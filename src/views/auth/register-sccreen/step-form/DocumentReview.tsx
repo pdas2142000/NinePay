@@ -1,6 +1,12 @@
 /**React Imports */
-import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
+import {
+    ActivityIndicator,
+    BackHandler,
+    Text,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
 
 /*Local Import*/
 import { RegisterScreenStyles as styles } from '../styles';
@@ -45,7 +51,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
     );
     const [documentId, setDocumentId] = useState<string | null>(null);
 
-    const { user } = useUserProfile();
+    const { user, clearUser } = useUserProfile();
     const { data: userResponseData } = useGetUserInformation(
         user?.userId ?? '',
     );
@@ -78,6 +84,20 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
             documentId: item.documentId,
             documentType: item?.documentType,
         })) ?? [];
+
+    useEffect(() => {
+        const backAction = () => {
+            clearUser();
+            return false; // allow default back action
+        };
+
+        const backHandler = BackHandler.addEventListener(
+            'hardwareBackPress',
+            backAction,
+        );
+
+        return () => backHandler.remove();
+    }, [clearUser]);
 
     return (
         <View style={{ marginTop: ms(25) }}>

@@ -229,7 +229,7 @@
     },
     "Change_Passwprd": {
         "password": {
-            "label": "Password*",
+            "label": "New Password*",
             "placeholder": "enter password",
             "validation": {
                 "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&_])[A-Za-z\\d@$!%*?&_]{8,}$",
