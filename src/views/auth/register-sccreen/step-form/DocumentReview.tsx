@@ -122,8 +122,10 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
             >
                 <View style={styles.np_document_review_body_info}>
                     <UserInfoBox
-                        label={'Selected Role'}
-                        value={userResponseData?.role ?? 'N/A'}
+                        label={'Role'}
+                        value={
+                            userResponseData?.role.toLocaleLowerCase() ?? 'N/A'
+                        }
                     />
                     <UserInfoBox
                         label={'PAN Card'}
@@ -292,7 +294,11 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                             }}
                         />
                     ) : (
-                        <TermsAndConditions />
+                        <TermsAndConditions
+                            {...{
+                                setIsDocumentReviewModal
+                            }}
+                        />
                     )}
                 </View>
             </ActionModal>

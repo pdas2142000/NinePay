@@ -24,6 +24,7 @@ export const TermsAndConditionsStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         flexShrink: 1,
+        paddingTop: ms(10),
     },
     np_text: {
         color: colors.np_text,

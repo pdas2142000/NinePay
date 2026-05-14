@@ -7,7 +7,10 @@ import { TermsAndConditionsStyles as styles } from './styles';
 import { useUserProfile } from '../../../context/user-profile-context/UserProfileContext';
 import { config } from '../../../config/config';
 import { colors, IconProps } from '../../../theme';
+import { useToast } from '../../../context/toast-context/ToastContext';
+import { useAgreeDeclaration } from '../../../viewmodels/auth-viewmodels/registerViewmodels';
 
+/**Icons */
 import CheckIcon from '@svgs/check.svg';
 
 /*Components*/
@@ -17,23 +20,56 @@ import Button from '../../button/Button';
 import { useNavigation } from '@react-navigation/native';
 import { WebView } from 'react-native-webview';
 
+interface TermsAndConditionsProps {
+    setIsDocumentReviewModal: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
 /*Main Export*/
-const TermsAndConditions: React.FC = () => {
+const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
+    setIsDocumentReviewModal,
+}) => {
     const [isChecked, setIsChecked] = useState<boolean>(false);
 
     const Navigation = useNavigation<any>();
     const { user } = useUserProfile();
+    const { mutate, isPending } = useAgreeDeclaration(user?.userId ?? '');
+    const { showToast } = useToast();
+
     const pdfUrl = `${config.API_URL}/api/v1/users/${user?.userId}/declaration/preview`;
 
-    console.log('pdfUrl', pdfUrl);
-
     const onNavigationScreen = useCallback(() => {
-        Navigation.navigate('ThankYouScreen');
+        Navigation.replace('ThankYouScreen');
     }, [Navigation]);
+
+    const onAgreementSubmit = () => {
+        mutate(undefined, {
+            onSuccess: () => {
+                showToast('success', 'Agreement submitted successfully');
+                setIsDocumentReviewModal(false);
+                onNavigationScreen();
+            },
+            onError: () => {
+                showToast('error', 'Something went wrong');
+            },
+        });
+    };
 
     return (
         <View style={styles.np_container}>
-            <WebView source={{ uri: pdfUrl }} style={{ flex: 1 }} />
+            <WebView
+                source={{
+                    uri: `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(
+                        pdfUrl,
+                    )}`,
+                }}
+                style={{ flex: 1 }}
+                javaScriptEnabled
+                domStorageEnabled
+                startInLoadingState
+                scalesPageToFit={true}
+                setBuiltInZoomControls={true}
+                setDisplayZoomControls={false}
+            />
 
             <View style={styles.np_checkbox_wrapper}>
                 <TouchableOpacity
@@ -66,8 +102,8 @@ const TermsAndConditions: React.FC = () => {
             <Button
                 {...{
                     title: 'Accept',
-                    onPress: onNavigationScreen,
-                    loading: false,
+                    onPress: onAgreementSubmit,
+                    loading: isPending,
                     disabled: !isChecked,
                 }}
             />

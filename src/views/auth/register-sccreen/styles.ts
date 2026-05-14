@@ -161,6 +161,7 @@ export const RegisterScreenStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         fontSize: ms(13),
         color: colors.np_text,
+        textTransform: 'capitalize',
     },
     np_user_info_box: {
         flex: 1,

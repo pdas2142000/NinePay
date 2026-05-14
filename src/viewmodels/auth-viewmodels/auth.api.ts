@@ -83,3 +83,13 @@ export const userSingleDocument = async (id: string): Promise<Blob> => {
     const response = await API.get(`/api/v1/kyc/document/${id}/presigned-url`);
     return response.data;
 };
+
+/**
+ * agree declaration
+ * @param id
+ * @returns
+ */
+export const agreeDeclaration = async (id: string) => {
+    const response = await API.post(`/api/v1/users/${id}/agree-declaration`);
+    return response.data;
+};

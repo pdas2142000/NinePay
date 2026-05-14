@@ -5,10 +5,10 @@ const { width } = Dimensions.get('window');
 export const AppToastStyles = StyleSheet.create({
     np_toast_container: {
         position: 'absolute',
-        top: ms(20),
+        top: ms(40),
         width: '100%',
         alignItems: 'center',
-        zIndex: 999,
+        zIndex: 9999,
     },
     np_toast_content: {
         flexDirection: 'row',

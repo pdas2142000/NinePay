@@ -1,5 +1,6 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import {
+    agreeDeclaration,
     documentUpload,
     getLocationByPincode,
     registerUserPersonalDetails,
@@ -90,5 +91,11 @@ export const useGetSingleDocument = (id: string) => {
         queryKey: ['single_document', id],
         queryFn: () => userSingleDocument(id),
         enabled: !!id,
+    });
+};
+
+export const useAgreeDeclaration = (userId: string) => {
+    return useMutation({
+        mutationFn: () => agreeDeclaration(userId),
     });
 };
