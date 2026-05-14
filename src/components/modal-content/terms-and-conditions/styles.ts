@@ -1,9 +1,11 @@
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { colors, fonts, haddingFonts, ms } from '../../../theme';
 
 export const TermsAndConditionsStyles = StyleSheet.create({
     np_container: {
-        flex: 1,
+        width: '100%',
+        height: Dimensions.get('window').height - ms(180),
+        backgroundColor: colors.np_white,
     },
     np_heading: {
         fontSize: ms(15),
@@ -18,7 +20,29 @@ export const TermsAndConditionsStyles = StyleSheet.create({
         color: colors.np_text + '80',
         fontFamily: fonts.Font_500,
     },
-    np_footer_wrapper: {
-        marginBottom: ms(20),
+    np_checkbox_wrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        flexShrink: 1,
+    },
+    np_text: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_500,
+        fontSize: ms(13),
+        flexShrink: 1,
+    },
+    np_checkbox: {
+        width: ms(18),
+        height: ms(18),
+        borderWidth: 1.5,
+        borderColor: colors.np_gray + '47',
+        borderRadius: ms(4),
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    np_checked_box: {
+        flexDirection: 'row',
+        gap: ms(10),
+        alignItems: 'center',
     },
 });

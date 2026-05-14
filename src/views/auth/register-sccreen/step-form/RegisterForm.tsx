@@ -71,6 +71,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
             pincode: data.pincode,
             fullAddress: data.full_address,
         };
+
         mutate(payload, {
             onSuccess: (res) => {
                 if (res?.registrationStatus === 'DETAILS_SUBMITTED') {

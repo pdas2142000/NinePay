@@ -80,8 +80,13 @@ export const useGetUserInformation = (userId: string) => {
     });
 };
 
+/**
+ * get single document
+ * @param id
+ * @returns
+ */
 export const useGetSingleDocument = (id: string) => {
-    return useQuery({
+    return useQuery<Blob>({
         queryKey: ['single_document', id],
         queryFn: () => userSingleDocument(id),
         enabled: !!id,

@@ -224,6 +224,31 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     })}
                 </View>
             </View>
+            <View style={styles.np_info_footer_box}>
+                <View style={styles.np_info_circle} />
+                <View style={styles.np_info_text_box}>
+                    <Text style={styles.np_info_footer_text}>
+                        Need to make changes?
+                        <Text style={styles.np_info_footer_sub_text}>
+                            {' '}
+                            {''}
+                            if you need to update any details,please{' '}
+                            <Text
+                                style={[
+                                    styles.np_info_footer_text,
+                                    {
+                                        textDecorationLine: 'underline',
+                                        textDecorationColor: colors.np_primary,
+                                    },
+                                ]}
+                            >
+                                go back
+                            </Text>{' '}
+                            to previous step.
+                        </Text>
+                    </Text>
+                </View>
+            </View>
             <View style={styles.np_footer_wrapper}>
                 <Button
                     {...{
@@ -242,6 +267,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     }}
                 />
             </View>
+
             <ActionModal
                 {...{
                     isModalVisible: isDocumentReviewModal,
@@ -249,7 +275,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     header:
                         modalType === 'review'
                             ? selectedItem?.lable
-                            : 'Terms & Conditions',
+                            : 'declaration preview',
                     onCloseModal: onModalClose,
                     isModalCenter: true,
                 }}
@@ -266,11 +292,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                             }}
                         />
                     ) : (
-                        <TermsAndConditions
-                            {...{
-                                closeModal: onModalClose,
-                            }}
-                        />
+                        <TermsAndConditions />
                     )}
                 </View>
             </ActionModal>

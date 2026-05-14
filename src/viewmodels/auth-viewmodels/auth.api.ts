@@ -79,7 +79,7 @@ export const userInformation = async (
  * @param id
  * @returns
  */
-export const userSingleDocument = async (id: string) => {
+export const userSingleDocument = async (id: string): Promise<Blob> => {
     const response = await API.get(`/api/v1/kyc/document/${id}/presigned-url`);
     return response.data;
 };
