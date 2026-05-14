@@ -22,6 +22,7 @@ interface BaseField {
     size?: number;
     isImage?: boolean;
     photo?: any;
+    length?: number;
 }
 
 interface TextField extends BaseField {
@@ -49,6 +50,7 @@ export const LoginBuilder = (
             control: control,
             Icon: UserIdIcon,
             size: 18,
+            length: 10,
         },
         {
             name: 'password',

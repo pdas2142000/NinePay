@@ -32,6 +32,7 @@ const LoginForm: React.FC = () => {
     const { control, handleSubmit, watch, setValue } = useForm<LoginFormValues>(
         {
             resolver: yupResolver(LoginSchema),
+            mode: 'onChange',
         },
     );
 
