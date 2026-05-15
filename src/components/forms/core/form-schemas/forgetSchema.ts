@@ -5,8 +5,12 @@ export const ForgotSchema = yup.object().shape({
     userId: yup
         .string()
         .required(Formfields.Forgot.userId.errors.required)
+        .max(
+            Formfields.Forgot.userId.validation.max,
+            Formfields.Forgot.userId.errors.max,
+        )
         .matches(
-            new RegExp(Formfields.Forgot.userId.validation.pattern),
-            Formfields.Login.userId.errors.valid,
+            /^([a-zA-Z0-9]+|[6-9]\d{9})$/,
+            Formfields.Forgot.userId.errors.valid,
         ),
 });

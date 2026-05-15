@@ -10,8 +10,9 @@ const ForgotScreen: React.FC = () => {
     return (
         <AuthLayout
             {...{
-                title: 'Welcome Back!',
-                subText: 'Please login to your account',
+                title: 'Forgot Your Password?',
+                subText:
+                    'Enter your registered mobile number or email to receive an OTP and reset your password.',
                 isGoback: true,
             }}
         >

@@ -4,3 +4,4 @@ export * from './loginBuilder';
 export * from './registerBuilder';
 export * from './otpBuilder';
 export * from './changePasswordBuilder';
+export * from './setNewPasswordBuilder';

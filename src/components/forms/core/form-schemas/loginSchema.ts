@@ -1,7 +1,7 @@
 import * as yup from 'yup';
 import Formfields from '../formFields.json';
 
-export const LoginSchema = yup.object().shape({
+export const LoginSchema = yup.object().shape({ 
     userId: yup
         .string()
         .required(Formfields.Login.userId.errors.required)

@@ -27,3 +27,9 @@ export interface ChangePasswordFormValues {
 export interface OtpFormValues {
     otp: string;
 }
+
+export interface SetNewPassword {
+    password: string;
+    confirm_password: string;
+    otp: string;
+}

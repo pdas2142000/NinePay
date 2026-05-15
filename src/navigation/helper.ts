@@ -6,6 +6,7 @@ import RegisterScreen from '../views/auth/register-sccreen';
 import ThankYouScreen from '../views/auth/thank-you-screen';
 import HomeScreen from '../views/content/home-screen';
 import WelcomeScreen from '../views/onboarding/welcome-screen';
+import SetNewPasswordScreen from '../views/auth/set-new-password-screen';
 
 /**Types*/
 import { AuthScreenConfig, MainScreenConfig } from './stack-navigation/type';
@@ -42,6 +43,11 @@ export const AuthScreens: AuthScreenConfig[] = [
     {
         name: 'ChangePasswordScreen',
         component: ChangePasswordScreen,
+        options: { animation: 'simple_push' },
+    },
+    {
+        name: 'SetNewPasswordScreen',
+        component: SetNewPasswordScreen,
         options: { animation: 'simple_push' },
     },
 ];

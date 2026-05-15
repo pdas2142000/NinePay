@@ -11,7 +11,6 @@ import { useNavigation } from '@react-navigation/native';
 /** Icons */
 import LeftIcon from '@svgs/left.svg';
 import { colors, IconProps } from '../../../theme';
-import { ms } from 'react-native-size-matters';
 
 /*Types*/
 interface AuthLayoutProps {
@@ -58,7 +57,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                             <Text style={styles.np_title}>{title}</Text>
                             <Text style={styles.np_sub_text}>{subText}</Text>
                         </View>
-                        <View style={{ flexGrow: 1 }}>
+                        <View style={styles.np_form_wrapper}>
                             {children}
                             {isGoback && (
                                 <TouchableOpacity
@@ -67,7 +66,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                                     style={styles.np_goback_container}
                                 >
                                     <LeftIcon
-                                        {...IconProps(ms(17))}
+                                        {...IconProps(17)}
                                         fill={colors.np_text}
                                     />
                                     <Text style={styles.np_goback_link}>

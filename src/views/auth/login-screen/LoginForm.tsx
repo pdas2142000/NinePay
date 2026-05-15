@@ -44,7 +44,7 @@ const LoginForm: React.FC = () => {
     };
 
     const onScreenNavigation = useCallback(() => {
-        Navigation.navigate('ChangePasswordScreen', {
+        Navigation.navigate('SetNewPasswordScreen', {
             phoneNumber: phoneNumber,
             isFourcedPassword,
         });

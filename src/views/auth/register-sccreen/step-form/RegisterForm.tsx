@@ -124,16 +124,15 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
         // setValue('full_address', user?.fullAddress || '');
         // setValue('pan_number', user?.panNumber || '');
         // setValue('aadhaar_number', user?.adharNumber || '');
-        setValue('fullname', 'kunal kumar');
-        setValue('email', 'pdas73912000@gmail.com');
-        setValue('phone', '7750069754');
+        // setValue('fullname', 'kunal kumar');
+        // setValue('email', 'pdas73912000@gmail.com');
+        // setValue('phone', '7750069754');
         setValue('district', district);
-        // setValue('pincode',)
         setValue('state', state);
-        setValue('pincode', '756049');
-        setValue('full_address', 'khaira kantapada baleswar');
-        setValue('pan_number', 'AAAAA1234A');
-        setValue('aadhaar_number', '789654125365');
+        // setValue('pincode', '756049');
+        // setValue('full_address', 'khaira kantapada baleswar');
+        // setValue('pan_number', 'AAAAA1234A');
+        // setValue('aadhaar_number', '789654125365');
     });
 
     return (
