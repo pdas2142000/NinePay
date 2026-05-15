@@ -1,21 +1,31 @@
+/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useEffect, useState } from 'react';
+
+/*Local Import*/
 import { OtpContentStyles as styles } from './styles';
 import { OtpBuilder } from '../../forms/core';
-import { useForm } from 'react-hook-form';
-import { InputForm } from '../../forms/fields';
-import Button from '../../button/Button';
-import { yupResolver } from '@hookform/resolvers/yup';
 import { OtpSchema } from '../../forms/core/form-schemas';
 import { OtpFormValues } from '../../../views/auth/types/AuthFormTypes';
-import { useNavigation } from '@react-navigation/native';
 
+/** Liabary*/
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+
+/**Components */
+import { InputForm } from '../../forms/fields';
+import Button from '../../button/Button';
+import { useAuth } from '../../../context/auth-context/AuthContext';
+import { useToast } from '../../../context/toast-context/ToastContext';
+
+/**Types*/
 interface OtpContentProps {
     phoneNumber?: string;
     setOtpModal: React.Dispatch<React.SetStateAction<boolean>>;
     isFourcedPassword?: boolean;
 }
 
+/**Main export*/
 const OtpContent: React.FC<OtpContentProps> = ({
     phoneNumber,
     setOtpModal,
@@ -29,7 +39,8 @@ const OtpContent: React.FC<OtpContentProps> = ({
     const [timer, setTimer] = useState<number>(30);
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
 
-    const Navigation = useNavigation<any>();
+    const { login } = useAuth();
+    const { showToast } = useToast();
 
     useEffect(() => {
         let interval: ReturnType<typeof setInterval>;
@@ -54,9 +65,15 @@ const OtpContent: React.FC<OtpContentProps> = ({
         setIsResendDisabled(true);
     };
 
+    const Token = '12345';
+
     const OnSubmit = (data: any) => {
-        console.log(data);
-        Navigation.replace('LoginScreen');
+        console.log('object', data);
+        showToast('success', 'Login successfully');
+        login({
+            Token: Token || null,
+            user: data || null,
+        });
         setOtpModal(false);
     };
 
