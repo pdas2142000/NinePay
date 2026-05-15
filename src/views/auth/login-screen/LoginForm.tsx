@@ -21,6 +21,9 @@ import CheckIcon from '@svgs/check.svg';
 import Button from '../../../components/button/Button';
 import ActionModal from '../../../components/action-modal/ActionModal';
 import OtpContent from '../../../components/modal-content/otp-content/OtpContent';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const STORAGE_KEY = 'REMEMBER_LOGIN';
 
 /*Main export*/
 const LoginForm: React.FC = () => {
@@ -50,12 +53,53 @@ const LoginForm: React.FC = () => {
         });
     }, [Navigation, phoneNumber, isFourcedPassword]);
 
-    const OnSubmit = (data: LoginFormValues) => {
-        console.log(data);
-        if (isFourcedPassword) {
-            onScreenNavigation();
-        } else {
-            setOtpModal(true);
+    // Load saved login data
+    useEffect(() => {
+        const loadRememberedData = async () => {
+            try {
+                const savedData = await AsyncStorage.getItem(STORAGE_KEY);
+
+                if (savedData) {
+                    const parsedData = JSON.parse(savedData);
+
+                    setRemember(true);
+
+                    setValue('userId', parsedData.userId || '');
+                    setValue('password', parsedData.password || '');
+                }
+            } catch (error) {
+                console.log('Error loading remembered login:', error);
+            }
+        };
+
+        loadRememberedData();
+    }, [setValue]);
+
+    const OnSubmit = async (data: LoginFormValues) => {
+        try {
+            // Save login if remember me checked
+            if (remember) {
+                await AsyncStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify({
+                        userId: data.userId,
+                        password: data.password,
+                    }),
+                );
+            } else {
+                // Remove saved login if unchecked
+                await AsyncStorage.removeItem(STORAGE_KEY);
+            }
+
+            console.log(data);
+
+            if (isFourcedPassword) {
+                onScreenNavigation();
+            } else {
+                setOtpModal(true);
+            }
+        } catch (error) {
+            console.log('Remember me error:', error);
         }
     };
 
@@ -63,10 +107,10 @@ const LoginForm: React.FC = () => {
         Navigation.navigate('ForgotScreen');
     }, [Navigation]);
 
-    useEffect(() => {
-        setValue('userId', '7207055501');
-        setValue('password', 'Pdas2100@');
-    }, [setValue]);
+    // useEffect(() => {
+    //     setValue('userId', '7207055501');
+    //     setValue('password', 'Pdas2100@');
+    // }, [setValue]);
 
     return (
         <View style={styles.np_form_content}>
