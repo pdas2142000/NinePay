@@ -41,30 +41,31 @@ const useLoginViewModel = () => {
     const phoneNumber = watch('userId');
 
     /**
-     * Load remembered data when component mounts
+     * Load remembered data
+     */
+    const loadRememberedData = useCallback(async () => {
+        try {
+            const savedData = await AsyncStorage.getItem(STORAGE_KEY);
+
+            if (savedData) {
+                const parsedData = JSON.parse(savedData);
+
+                setRemember(true);
+
+                setValue('userId', parsedData.userId || '');
+                setValue('password', parsedData.password || '');
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    }, [setValue]);
+
+    /**
+     * Load data only once
      */
     useEffect(() => {
         loadRememberedData();
-    });
-
-    /**
-     * Load remembered data
-     */
-    const loadRememberedData = async () => {
-        try {
-            const savedData = await AsyncStorage.getItem(STORAGE_KEY); // get saved data
-            if (savedData) {
-                const parsedData = JSON.parse(savedData); // parse saved data
-
-                setRemember(true); // set remember state
-
-                setValue('userId', parsedData.userId || ''); // set form values
-                setValue('password', parsedData.password || ''); // set form values
-            }
-        } catch (error) {
-            console.log(error); // log error
-        }
-    };
+    }, [loadRememberedData]);
 
     /**
      * Handle form submit
@@ -100,7 +101,7 @@ const useLoginViewModel = () => {
     const onModalClose = () => {
         setOtpModal(false); // set otp modal state
     };
-    
+
     return {
         control,
         remember,

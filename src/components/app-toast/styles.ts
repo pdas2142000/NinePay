@@ -24,6 +24,7 @@ export const AppToastStyles = StyleSheet.create({
         backgroundColor: colors.np_black,
         flexDirection: 'row',
         justifyContent: 'space-between',
+        alignItems: 'center',
     },
     np_text: {
         color: colors.np_white,

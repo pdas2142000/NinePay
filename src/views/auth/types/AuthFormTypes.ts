@@ -5,6 +5,15 @@ export interface LoginFormValues {
 export interface ForgetFormValues {
     userId: string;
 }
+export type ForgotPayload = {
+    usernameOrMobile: string;
+};
+
+export type SetNewPasswordPayload = {
+    usernameOrMobile: string;
+    newPassword: string;
+    otp: string;
+};
 export interface RegisterFormValues {
     fullname: string;
     email: string;

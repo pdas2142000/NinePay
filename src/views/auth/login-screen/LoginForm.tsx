@@ -5,6 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { LoginScreenStyles as styles } from './styles';
 import { InputForm } from '../../../components/forms/fields';
 import { colors, IconProps, ms } from '../../../theme';
+import { LoginBuilder } from '../../../components/forms/core';
 
 /** Icons */
 import CheckIcon from '@svgs/check.svg';
@@ -14,29 +15,23 @@ import Button from '../../../components/button/Button';
 import ActionModal from '../../../components/action-modal/ActionModal';
 import OtpContent from '../../../components/modal-content/otp-content/OtpContent';
 import useLoginViewModel from '../../../viewmodels/auth-viewmodels/useLoginViewModel';
-import { LoginBuilder } from '../../../components/forms/core';
 
 /*Main export*/
 const LoginForm: React.FC = () => {
     const {
         control,
         remember,
-        setRemember,
         otpModal,
-        setOtpModal,
         phoneNumber,
+        isFourcedPassword,
+        setRemember,
+        setOtpModal,
         handleSubmit,
         onSubmit,
         navigateForgot,
-        isFourcedPassword,
         onModalClose,
     } = useLoginViewModel();
-
-    // useEffect(() => {
-    //     setValue('userId', '7207055501');
-    //     setValue('password', 'Pdas2100@');
-    // }, [setValue]);
-
+    
     return (
         <View style={styles.np_form_content}>
             {LoginBuilder(control).map((item, index) => {

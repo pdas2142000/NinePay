@@ -25,7 +25,7 @@ import Button from '../../../../components/button/Button';
 import { useNavigation } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import axios from 'axios';
+import { handleApiError } from '../../../../utils/handleApiError';
 
 /** Types*/
 interface RegisterFormProps {
@@ -81,13 +81,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
                 }
             },
             onError: (error) => {
-                if (axios.isAxiosError(error)) {
-                    showToast(
-                        'error',
-                        error?.response?.data?.message ||
-                            'Something went wrong',
-                    );
-                }
+                handleApiError(error, showToast);
             },
         });
     };

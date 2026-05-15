@@ -2,7 +2,7 @@ import {
     UserDocumentsResponse,
     UserReviewResponse,
 } from '../../models/auth-models/registerModal';
-import { API, locationApi } from '../../services/appliactionService';
+import { API, locationApi } from '../../services/config/api';
 import { RegisterFormValues } from '../../views/auth/types/AuthFormTypes';
 
 /**

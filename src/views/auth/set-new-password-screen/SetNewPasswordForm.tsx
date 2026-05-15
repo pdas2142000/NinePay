@@ -6,7 +6,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { SetNewPasswordFormStyles as styles } from './styles';
 import { SetNewPasswordBuilder } from '../../../components/forms/core';
 import { InputForm } from '../../../components/forms/fields';
-import { SetNewPassword } from '../types/AuthFormTypes';
+import { SetNewPassword, SetNewPasswordPayload } from '../types/AuthFormTypes';
 import { SetNewPasswordSchema } from '../../../components/forms/core/form-schemas/setNewPasswordSchema';
 
 /** Liabary*/
@@ -16,18 +16,29 @@ import { useNavigation } from '@react-navigation/native';
 
 /**Components */
 import Button from '../../../components/button/Button';
+import { useSetNewPasswordQuery } from '../../../services/auth/auth.query';
+import { handleApiError } from '../../../utils/handleApiError';
+import { useToast } from '../../../context/toast-context/ToastContext';
+
+interface SetNewPasswordFormProps {
+    phoneNumber: string;
+}
 
 /**Main Export */
-const SetNewPasswordForm: React.FC = () => {
+const SetNewPasswordForm: React.FC<SetNewPasswordFormProps> = ({
+    phoneNumber,
+}) => {
     const [timer, setTimer] = useState<number>(60);
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
 
-    const { control, handleSubmit } = useForm<SetNewPassword>({
+    const { control, handleSubmit, getValues } = useForm<SetNewPassword>({
         resolver: yupResolver(SetNewPasswordSchema),
         mode: 'onChange',
     });
 
     const Navigation = useNavigation<any>();
+    const { mutate, isPending } = useSetNewPasswordQuery();
+    const { showToast } = useToast();
 
     const onNavigationScreen = useCallback(
         (title?: string, subtext?: string) => {
@@ -55,16 +66,38 @@ const SetNewPasswordForm: React.FC = () => {
 
     const handleResendOtp = () => {
         console.log('Resend OTP');
+        const values = getValues();
+
+        const payload: SetNewPasswordPayload = {
+            newPassword: values.password || '',
+            otp: values.otp || '',
+            usernameOrMobile: phoneNumber,
+        };
+
+        console.log('object', payload);
         setTimer(60);
         setIsResendDisabled(true);
     };
 
     const OnSubmit = (data: SetNewPassword) => {
-        console.log('object', data);
-        onNavigationScreen(
-            'Password Changed',
-            'Your password has been updated successfully. Please log in again to continue.',
-        );
+        const payload: SetNewPasswordPayload = {
+            newPassword: data.password,
+            otp: data.otp,
+            usernameOrMobile: phoneNumber,
+        };
+
+        mutate(payload, {
+            onSuccess: (res) => {
+                console.log('response_object', res);
+                onNavigationScreen(
+                    'Password Changed',
+                    'Your password has been updated successfully. Please log in again to continue.',
+                );
+            },
+            onError: (error) => {
+                handleApiError(error, showToast);
+            },
+        });
     };
 
     return (
@@ -95,8 +128,8 @@ const SetNewPasswordForm: React.FC = () => {
                 {...{
                     title: 'Submit',
                     onPress: handleSubmit(OnSubmit),
-                    loading: false,
-                    disabled: false,
+                    loading: isPending,
+                    disabled: isPending,
                 }}
             />
         </View>

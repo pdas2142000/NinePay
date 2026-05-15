@@ -25,7 +25,11 @@ const SetNewPasswordScreen: React.FC<SetNewPasswordScreenProps> = ({
                 isGoback: true,
             }}
         >
-            <SetNewPasswordForm />
+            <SetNewPasswordForm
+                {...{
+                    phoneNumber
+                }}
+            />
         </AuthLayout>
     );
 };

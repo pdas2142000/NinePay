@@ -19,7 +19,7 @@ const LoginScreen: React.FC = () => {
                 screenName: 'RegisterScreen',
             }}
         >
-            <LoginForm />
+            <LoginForm /> 
         </AuthLayout> 
     );
 };

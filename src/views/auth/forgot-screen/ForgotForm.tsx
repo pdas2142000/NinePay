@@ -9,12 +9,15 @@ import { useNavigation } from '@react-navigation/native';
 
 /*Local Import*/
 import { ForgotStyles as styles } from './styles';
-import { ForgetFormValues } from '../types/AuthFormTypes';
+import { ForgetFormValues, ForgotPayload } from '../types/AuthFormTypes';
 import { ForgetBuilder, ForgotSchema } from '../../../components/forms/core';
 import { InputForm } from '../../../components/forms/fields';
 
 /**Components */
 import Button from '../../../components/button/Button';
+import { useForgetPasswordQuery } from '../../../services/auth/auth.query';
+import { useToast } from '../../../context/toast-context/ToastContext';
+import { handleApiError } from '../../../utils/handleApiError';
 
 /*Main export*/
 const ForgotForm: React.FC = () => {
@@ -22,6 +25,9 @@ const ForgotForm: React.FC = () => {
         resolver: yupResolver(ForgotSchema),
         mode: 'onChange',
     });
+
+    const { mutate, isPending } = useForgetPasswordQuery();
+    const { showToast } = useToast();
 
     const Navigation = useNavigation<any>();
     const phoneNumber = watch('userId');
@@ -31,9 +37,22 @@ const ForgotForm: React.FC = () => {
             phoneNumber,
         });
     }, [Navigation, phoneNumber]);
+
     const OnSubmit = (data: ForgetFormValues) => {
-        console.log(data);
-        onScreenNavigation();
+        const payload: ForgotPayload = {
+            usernameOrMobile: data.userId,
+        };
+
+        mutate(payload, {
+            onSuccess: (res) => {
+                console.log('response_object', res);
+                showToast('success', 'OTP sent successfully');
+                onScreenNavigation();
+            },
+            onError: (error) => {
+                handleApiError(error, showToast);
+            },
+        });
     };
 
     // useEffect(() => {
@@ -51,8 +70,8 @@ const ForgotForm: React.FC = () => {
                 {...{
                     title: 'Submit',
                     onPress: handleSubmit(OnSubmit),
-                    loading: false,
-                    disabled: false,
+                    loading: isPending,
+                    disabled: isPending,
                 }}
             />
         </View>
