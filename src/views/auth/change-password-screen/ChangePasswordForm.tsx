@@ -37,13 +37,6 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
 
     const OnSubmit = (data: ChangePasswordFormValues) => {
         console.log('object', data);
-        // if (isForgetPassword) {
-        //     onNavigationScreen(
-        //         'Password Changed',
-        //         'Your password has been updated successfully. Please log in again to continue.',
-        //     );
-        // } else {
-        // }
         setOtpModal(true);
     };
 

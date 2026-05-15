@@ -32,10 +32,11 @@ export const OtpContentStyles = StyleSheet.create({
     },
     np_info_footer_box: {
         backgroundColor: colors.np_secondary + '0D',
-        paddingHorizontal: ms(10),
-        paddingVertical: ms(5),
-        borderRadius: ms(10),
+        paddingHorizontal: ms(12),
+        paddingVertical: ms(7),
+        borderRadius: ms(100),
         flexDirection: 'row',
+        alignItems: 'center',
         gap: ms(10),
         marginTop: ms(5),
     },
@@ -46,7 +47,6 @@ export const OtpContentStyles = StyleSheet.create({
         backgroundColor: colors.np_primary,
         alignItems: 'center',
         justifyContent: 'center',
-        marginTop: ms(4),
     },
     np_info_text_box: {
         flexDirection: 'row',

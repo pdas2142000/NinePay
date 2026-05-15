@@ -19,7 +19,7 @@ import Button from '../../../components/button/Button';
 
 /**Main Export */
 const SetNewPasswordForm: React.FC = () => {
-    const [timer, setTimer] = useState<number>(30);
+    const [timer, setTimer] = useState<number>(60);
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
 
     const { control, handleSubmit } = useForm<SetNewPassword>({
@@ -55,7 +55,7 @@ const SetNewPasswordForm: React.FC = () => {
 
     const handleResendOtp = () => {
         console.log('Resend OTP');
-        setTimer(30);
+        setTimer(60);
         setIsResendDisabled(true);
     };
 
