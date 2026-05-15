@@ -84,9 +84,8 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
                 if (axios.isAxiosError(error)) {
                     showToast(
                         'error',
-                        error.response?.data?.status === 409
-                            ? 'user already exist'
-                            : 'something went wrong',
+                        error?.response?.data?.message ||
+                            'Something went wrong',
                     );
                 }
             },
@@ -113,28 +112,28 @@ const RegisterForm: React.FC<RegisterFormProps> = ({ nextStep, setStep }) => {
     }, [clearUser]);
 
     useEffect(() => {
-        if (user?.pincode) {
-            setValue('pincode', user.pincode);
-        }
-        setValue('fullname', user?.fullName || '');
-        setValue('email', user?.email || '');
-        setValue('phone', user?.phone || '');
-        setValue('district', district);
-        setValue('state', state);
-        setValue('role', user?.role || '');
-        setValue('full_address', user?.fullAddress || '');
-        setValue('pan_number', user?.panNumber || '');
-        setValue('aadhaar_number', user?.adharNumber || '');
-        // setValue('fullname', 'Anil kumar');
-        // setValue('email', 'pdas7391462008@gmail.com');
-        // setValue('phone', '7750096577');
+        // if (user?.pincode) {
+        //     setValue('pincode', user.pincode);
+        // }
+        // setValue('fullname', user?.fullName || '');
+        // setValue('email', user?.email || '');
+        // setValue('phone', user?.phone || '');
         // setValue('district', district);
-        // // setValue('pincode',)
         // setValue('state', state);
-        // setValue('pincode', '756049');
-        // setValue('full_address', 'khaira kantapada baleswar');
-        // setValue('pan_number', 'AAAAA1234A');
-        // setValue('aadhaar_number', '789654125365');
+        // setValue('role', user?.role || '');
+        // setValue('full_address', user?.fullAddress || '');
+        // setValue('pan_number', user?.panNumber || '');
+        // setValue('aadhaar_number', user?.adharNumber || '');
+        setValue('fullname', 'kunal kumar');
+        setValue('email', 'pdas73912000@gmail.com');
+        setValue('phone', '7750069754');
+        setValue('district', district);
+        // setValue('pincode',)
+        setValue('state', state);
+        setValue('pincode', '756049');
+        setValue('full_address', 'khaira kantapada baleswar');
+        setValue('pan_number', 'AAAAA1234A');
+        setValue('aadhaar_number', '789654125365');
     });
 
     return (
