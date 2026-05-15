@@ -1,14 +1,23 @@
+/**React Imports */
 import { Text, TouchableOpacity, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+
+/*Local Import*/
 import { SetNewPasswordFormStyles as styles } from './styles';
 import { SetNewPasswordBuilder } from '../../../components/forms/core';
 import { InputForm } from '../../../components/forms/fields';
 import { SetNewPassword } from '../types/AuthFormTypes';
+import { SetNewPasswordSchema } from '../../../components/forms/core/form-schemas/setNewPasswordSchema';
+
+/** Liabary*/
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { SetNewPasswordSchema } from '../../../components/forms/core/form-schemas/setNewPasswordSchema';
+import { useNavigation } from '@react-navigation/native';
+
+/**Components */
 import Button from '../../../components/button/Button';
 
+/**Main Export */
 const SetNewPasswordForm: React.FC = () => {
     const [timer, setTimer] = useState<number>(30);
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
@@ -17,6 +26,18 @@ const SetNewPasswordForm: React.FC = () => {
         resolver: yupResolver(SetNewPasswordSchema),
         mode: 'onChange',
     });
+
+    const Navigation = useNavigation<any>();
+
+    const onNavigationScreen = useCallback(
+        (title?: string, subtext?: string) => {
+            Navigation.replace('ThankYouScreen', {
+                title: title,
+                subtext: subtext,
+            });
+        },
+        [Navigation],
+    );
 
     useEffect(() => {
         let interval: ReturnType<typeof setInterval>;
@@ -33,16 +54,17 @@ const SetNewPasswordForm: React.FC = () => {
     }, [timer]);
 
     const handleResendOtp = () => {
-        // Resend OTP API call here
         console.log('Resend OTP');
-
-        // Reset timer
         setTimer(30);
         setIsResendDisabled(true);
     };
 
     const OnSubmit = (data: SetNewPassword) => {
-        console.log(data);
+        console.log('object', data);
+        onNavigationScreen(
+            'Password Changed',
+            'Your password has been updated successfully. Please log in again to continue.',
+        );
     };
 
     return (
@@ -71,7 +93,7 @@ const SetNewPasswordForm: React.FC = () => {
             </View>
             <Button
                 {...{
-                    title: 'Varify OTP',
+                    title: 'Submit',
                     onPress: handleSubmit(OnSubmit),
                     loading: false,
                     disabled: false,

@@ -36,7 +36,7 @@ const LoginForm: React.FC = () => {
         },
     );
 
-    const isFourcedPassword = true;
+    const isFourcedPassword = false;
     const phoneNumber = watch('userId');
 
     const onModalClose = () => {
@@ -44,7 +44,7 @@ const LoginForm: React.FC = () => {
     };
 
     const onScreenNavigation = useCallback(() => {
-        Navigation.navigate('SetNewPasswordScreen', {
+        Navigation.navigate('ChangePasswordScreen', {
             phoneNumber: phoneNumber,
             isFourcedPassword,
         });
