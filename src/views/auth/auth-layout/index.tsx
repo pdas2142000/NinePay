@@ -68,7 +68,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                                 >
                                     <LeftIcon
                                         {...IconProps(ms(17))}
-                                        fill={colors.np_black}
+                                        fill={colors.np_text}
                                     />
                                     <Text style={styles.np_goback_link}>
                                         Go Back

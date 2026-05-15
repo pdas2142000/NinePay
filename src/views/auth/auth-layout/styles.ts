@@ -67,5 +67,6 @@ export const AuthLayoutStyles = StyleSheet.create({
         color: colors.np_text,
         fontSize: ms(13),
         fontFamily: fonts.Font_500,
+        marginTop: ms(-1),
     },
 });

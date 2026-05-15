@@ -30,4 +30,33 @@ export const OtpContentStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         fontSize: ms(14),
     },
+    np_info_footer_box: {
+        backgroundColor: colors.np_secondary + '0D',
+        paddingHorizontal: ms(10),
+        paddingVertical: ms(5),
+        borderRadius: ms(10),
+        flexDirection: 'row',
+        gap: ms(10),
+        marginTop: ms(5),
+    },
+    np_info_circle: {
+        width: ms(7),
+        height: ms(7),
+        borderRadius: ms(100),
+        backgroundColor: colors.np_primary,
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginTop: ms(4),
+    },
+    np_info_text_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        flexShrink: 1,
+    },
+    np_info_footer_text: {
+        fontFamily: fonts.Font_700,
+        fontSize: ms(11),
+        color: colors.np_primary,
+        lineHeight: ms(15),
+    },
 });

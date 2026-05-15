@@ -46,14 +46,17 @@ const LoginForm: React.FC = () => {
     const onScreenNavigation = useCallback(() => {
         Navigation.navigate('ChangePasswordScreen', {
             phoneNumber: phoneNumber,
+            isFourcedPassword,
         });
-    }, [Navigation, phoneNumber]);
+    }, [Navigation, phoneNumber, isFourcedPassword]);
 
     const OnSubmit = (data: LoginFormValues) => {
         console.log(data);
         if (isFourcedPassword) {
             onScreenNavigation();
-        } else console.log(setOtpModal(true));
+        } else {
+            setOtpModal(true);
+        }
     };
 
     const onNavigationScreen = useCallback(() => {
@@ -61,7 +64,7 @@ const LoginForm: React.FC = () => {
     }, [Navigation]);
 
     useEffect(() => {
-        setValue('userId', '7750096574');
+        setValue('userId', '7207055501');
         setValue('password', 'Pdas2100@');
     }, [setValue]);
 
@@ -76,7 +79,7 @@ const LoginForm: React.FC = () => {
                 <TouchableOpacity
                     style={styles.np_remember_container}
                     onPress={() => setRemember(!remember)}
-                    activeOpacity={0.7}
+                    activeOpacity={0.8}
                 >
                     <View
                         style={[

@@ -2,6 +2,7 @@ import { Control } from 'react-hook-form';
 /*Icons*/
 import OtpIcon from '@svgs/otp.svg';
 import { OtpFormValues } from '../../../../views/auth/types/AuthFormTypes';
+import { KeyboardTypeOptions } from 'react-native';
 
 interface BaseField {
     name: string;
@@ -12,11 +13,15 @@ interface BaseField {
     type?: string;
     Icon?: any;
     size?: number;
+    length?: number;
+    keyboardType?: KeyboardTypeOptions;
 }
 
 type RegisterBuilderItem = BaseField;
 
-export const OtpBuilder = (control: Control<OtpFormValues>): RegisterBuilderItem[] => {
+export const OtpBuilder = (
+    control: Control<OtpFormValues>,
+): RegisterBuilderItem[] => {
     return [
         {
             name: 'otp',
@@ -27,6 +32,8 @@ export const OtpBuilder = (control: Control<OtpFormValues>): RegisterBuilderItem
             control: control,
             Icon: OtpIcon,
             size: 20,
+            length: 6,
+            keyboardType: 'numeric',
         },
     ];
 };

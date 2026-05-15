@@ -1,6 +1,6 @@
 /**React Imports */
 import { View } from 'react-native';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 /*Local Import*/
 import { ms } from '../../../theme';
@@ -11,7 +11,6 @@ import { ChangePasswordSchema } from '../../../components/forms/core/form-schema
 /** Liabary*/
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useNavigation } from '@react-navigation/native';
 
 /**Components */
 import Button from '../../../components/button/Button';
@@ -21,53 +20,41 @@ import OtpContent from '../../../components/modal-content/otp-content/OtpContent
 
 interface ChangePasswordFormProps {
     phoneNumber?: string;
-    isForgetPassword?: boolean;
+    isFourcedPassword?: boolean;
 }
 
 /*Main export*/
 const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
     phoneNumber,
-    isForgetPassword,
+    isFourcedPassword,
 }) => {
     const [otpModal, setOtpModal] = useState<boolean>(false);
 
-    const { control, handleSubmit, setValue } =
-        useForm<ChangePasswordFormValues>({
-            resolver: yupResolver(ChangePasswordSchema),
-        });
-
-    const Navigation = useNavigation<any>();
-
-    const onNavigationScreen = useCallback(
-        (title?: string, subtext?: string) => {
-            Navigation.replace('ThankYouScreen', {
-                title: title,
-                subtext: subtext,
-            });
-        },
-        [Navigation],
-    );
+    const { control, handleSubmit } = useForm<ChangePasswordFormValues>({
+        resolver: yupResolver(ChangePasswordSchema),
+        mode: 'onChange',
+    });
 
     const OnSubmit = (data: ChangePasswordFormValues) => {
         console.log('object', data);
-        if (isForgetPassword) {
-            onNavigationScreen(
-                'Password Changed',
-                'Your password has been updated successfully. Please log in again to continue.',
-            );
-        } else {
-            setOtpModal(true);
-        }
+        // if (isForgetPassword) {
+        //     onNavigationScreen(
+        //         'Password Changed',
+        //         'Your password has been updated successfully. Please log in again to continue.',
+        //     );
+        // } else {
+        // }
+        setOtpModal(true);
     };
 
     const onModalClose = () => {
         setOtpModal(false);
     };
 
-    useEffect(() => {
-        setValue('password', 'Pdas@2000');
-        setValue('confirm_password', 'Pdas@2000');
-    }, [setValue]);
+    // useEffect(() => {
+    //     setValue('password', 'Pdas@2000');
+    //     setValue('confirm_password', 'Pdas@2000');
+    // }, [setValue]);
 
     return (
         <View style={{ marginTop: ms(40) }}>
@@ -96,8 +83,8 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
                 <OtpContent
                     {...{
                         phoneNumber,
-                        isFourcedPassword: true,
                         setOtpModal,
+                        isFourcedPassword,
                     }}
                 />
             </ActionModal>

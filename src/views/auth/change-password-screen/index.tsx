@@ -7,12 +7,14 @@ interface ChangePasswordFormProps {
         params: {
             phoneNumber?: string;
             isForgetPassword?: boolean;
+            isFourcedPassword?: boolean;
         };
     };
 }
 
 const ChangePasswordScreen: React.FC<ChangePasswordFormProps> = ({ route }) => {
-    const { phoneNumber,isForgetPassword } = route.params;
+    const { phoneNumber, isForgetPassword, isFourcedPassword } = route.params;
+    console.log('isFourcedPassword', isFourcedPassword);
     return (
         <AuthLayout
             {...{
@@ -24,7 +26,8 @@ const ChangePasswordScreen: React.FC<ChangePasswordFormProps> = ({ route }) => {
             <ChangePasswordForm
                 {...{
                     phoneNumber,
-                    isForgetPassword
+                    isForgetPassword,
+                    isFourcedPassword
                 }}
             />
         </AuthLayout>

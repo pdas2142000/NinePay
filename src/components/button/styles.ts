@@ -14,6 +14,7 @@ export const ButtonStyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: ms(10),
+        flex: 1,
     },
     np_text: {
         color: colors.np_white,

@@ -1,5 +1,5 @@
 import { View, Text, TouchableOpacity } from 'react-native';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { OtpContentStyles as styles } from './styles';
 import { OtpBuilder } from '../../forms/core';
 import { useForm } from 'react-hook-form';
@@ -7,30 +7,29 @@ import { InputForm } from '../../forms/fields';
 import Button from '../../button/Button';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { OtpSchema } from '../../forms/core/form-schemas';
-import { useNavigation } from '@react-navigation/native';
 import { OtpFormValues } from '../../../views/auth/types/AuthFormTypes';
+import { useNavigation } from '@react-navigation/native';
 
 interface OtpContentProps {
     phoneNumber?: string;
-    isForgetPassword?: boolean;
     setOtpModal: React.Dispatch<React.SetStateAction<boolean>>;
+    isFourcedPassword?: boolean;
 }
 
 const OtpContent: React.FC<OtpContentProps> = ({
     phoneNumber,
-    isForgetPassword,
     setOtpModal,
+    isFourcedPassword,
 }) => {
-    const lastFourDigits = phoneNumber?.slice(-4);
-
     const { control, handleSubmit } = useForm<OtpFormValues>({
         resolver: yupResolver(OtpSchema),
+        mode: 'onChange',
     });
-
-    const Navigation = useNavigation<any>();
 
     const [timer, setTimer] = useState<number>(30);
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
+
+    const Navigation = useNavigation<any>();
 
     useEffect(() => {
         let interval: ReturnType<typeof setInterval>;
@@ -46,14 +45,6 @@ const OtpContent: React.FC<OtpContentProps> = ({
         return () => clearInterval(interval);
     }, [timer]);
 
-    const onNavigationScreen = useCallback(() => {
-        if (isForgetPassword) {
-            Navigation.navigate('ChangePasswordScreen', { phoneNumber, isForgetPassword });
-        } else {
-            Navigation.replace('ThankYouScreen');
-        }
-    }, [Navigation, isForgetPassword, phoneNumber]);
-
     const handleResendOtp = () => {
         // Resend OTP API call here
         console.log('Resend OTP');
@@ -65,19 +56,19 @@ const OtpContent: React.FC<OtpContentProps> = ({
 
     const OnSubmit = (data: any) => {
         console.log(data);
-        if (isForgetPassword) {
-            setOtpModal(false);
-            onNavigationScreen();
-        } else {
-            setOtpModal(false);
-        }
+        Navigation.replace('LoginScreen');
+        setOtpModal(false);
     };
+
+    const maskedNumber = phoneNumber
+        ? `${phoneNumber.slice(0, 2)}******${phoneNumber.slice(-2)}`
+        : '';
 
     return (
         <View style={styles.np_container}>
             <Text style={styles.np_text}>
                 We’ve sent a verification code to your registered mobile number
-                ending in {lastFourDigits}. Please enter the OTP below to
+                ending in {maskedNumber}. Please enter the OTP below to
                 continue.
             </Text>
             {OtpBuilder(control).map((item, index) => {
@@ -85,23 +76,38 @@ const OtpContent: React.FC<OtpContentProps> = ({
                     return <InputForm key={index} {...item} />;
                 }
             })}
-            <View style={styles.np_resend_box}>
-                <Text style={styles.np_resend_text}>Don't receive OTP?</Text>
-                {isResendDisabled ? (
-                    <Text style={styles.np_resend_text_link}>
-                        Resend in {timer}s
-                    </Text>
-                ) : (
-                    <TouchableOpacity
-                        activeOpacity={0.8}
-                        onPress={handleResendOtp}
-                    >
-                        <Text style={styles.np_resend_text_link}>
-                            Resend OTP
+            {isFourcedPassword ? (
+                <View style={styles.np_info_footer_box}>
+                    <View style={styles.np_info_circle} />
+                    <View style={styles.np_info_text_box}>
+                        <Text style={styles.np_info_footer_text}>
+                            This OTP is valid for one-time verification only. If
+                            you enter an incorrect OTP, please log in again
+                            using your new password.
                         </Text>
-                    </TouchableOpacity>
-                )}
-            </View>
+                    </View>
+                </View>
+            ) : (
+                <View style={styles.np_resend_box}>
+                    <Text style={styles.np_resend_text}>
+                        Don't receive OTP?
+                    </Text>
+                    {isResendDisabled ? (
+                        <Text style={styles.np_resend_text_link}>
+                            Resend in {timer}s
+                        </Text>
+                    ) : (
+                        <TouchableOpacity
+                            activeOpacity={0.8}
+                            onPress={handleResendOtp}
+                        >
+                            <Text style={styles.np_resend_text_link}>
+                                Resend OTP
+                            </Text>
+                        </TouchableOpacity>
+                    )}
+                </View>
+            )}
             <Button
                 {...{
                     title: 'Varify OTP',

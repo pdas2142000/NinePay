@@ -20,7 +20,7 @@ const LoginScreen: React.FC = () => {
             }}
         >
             <LoginForm />
-        </AuthLayout>
+        </AuthLayout> 
     );
 };
 
