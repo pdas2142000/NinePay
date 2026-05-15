@@ -45,7 +45,6 @@
             "label": "Full Name*",
             "placeholder": "enter your full name as per aadhaar",
             "validation": {
-                "pattern": "^[a-zA-Z\\s]+$",
                 "min": 2,
                 "max": 255
             },
@@ -60,7 +59,6 @@
             "label": "Email*",
             "placeholder": "e.g. name@gmail.com",
             "validation": {
-                "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
                 "max": 250
             },
             "errors": {
@@ -73,7 +71,7 @@
             "label": "Phone Number*",
             "placeholder": "e.g. 9999999999",
             "validation": {
-                "pattern": "^[6-9]\\d{9}$"
+                "max": 10
             },
             "errors": {
                 "required": "Phone number is required",
@@ -91,7 +89,6 @@
             "label": "District*",
             "placeholder": "enter district",
             "validation": {
-                "pattern": "^[a-zA-Z\\s]+$",
                 "min": 3,
                 "max": 100
             },
@@ -106,7 +103,6 @@
             "label": "State*",
             "placeholder": "enter state",
             "validation": {
-                "pattern": "^[a-zA-Z\\s]+$",
                 "min": 3,
                 "max": 100
             },
@@ -121,7 +117,7 @@
             "label": "Pincode*",
             "placeholder": "enter 6-digit pincode(e.g. 700100)",
             "validation": {
-                "pattern": "^[0-9]{6}$"
+                "max": 6
             },
             "errors": {
                 "required": "Pincode is required",
@@ -158,7 +154,6 @@
             "label": "PAN Number*",
             "placeholder": "e.g. ABCDE1234F",
             "validation": {
-                "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]{1}$",
                 "max": 10
             },
             "errors": {
@@ -171,7 +166,6 @@
             "label": "Aadhaar Number*",
             "placeholder": "e.g. 123456789012",
             "validation": {
-                "pattern": "^[2-9]{1}[0-9]{3}[0-9]{4}[0-9]{4}$",
                 "max": 12
             },
             "errors": {
@@ -237,7 +231,6 @@
             "label": "New Password*",
             "placeholder": "enter password",
             "validation": {
-                "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&_])[A-Za-z\\d@$!%*?&_]{8,}$",
                 "min": 8
             },
             "errors": {
@@ -250,7 +243,39 @@
             "label": "Confirm Password*",
             "placeholder": "confirm password",
             "validation": {
-                "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&_])[A-Za-z\\d@$!%*?&_]{8,}$",
+                "min": 8
+            },
+            "errors": {
+                "required": "Confirm password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character"
+            }
+        }
+    },
+    "Set_New_Password": {
+        "otp": {
+            "label": "OTP*",
+            "placeholder": "enter OTP",
+            "errors": {
+                "required": "OTP is required"
+            }
+        },
+        "password": {
+            "label": "New Password*",
+            "placeholder": "enter password",
+            "validation": {
+                "min": 8
+            },
+            "errors": {
+                "required": "Password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character"
+            }
+        },
+        "confirm_password": {
+            "label": "Confirm Password*",
+            "placeholder": "confirm password",
+            "validation": {
                 "min": 8
             },
             "errors": {

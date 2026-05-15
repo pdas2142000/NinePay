@@ -39,6 +39,10 @@ export const RegisterSchema: yup.ObjectSchema<RegisterFormValues> = yup.object({
         .matches(
             new RegExp(/^[6-9]\d{9}$/),
             Formfields.Register.phone.errors.valid,
+        )
+        .max(
+            Formfields.Register.phone.validation.max,
+            Formfields.Register.phone.errors.valid,
         ),
     role: yup.string().required(Formfields.Register.role.errors.required),
 
@@ -80,8 +84,11 @@ export const RegisterSchema: yup.ObjectSchema<RegisterFormValues> = yup.object({
         .matches(
             new RegExp(/^[1-9]\d{5}$/),
             Formfields.Register.pincode.errors.valid,
+        )
+        .max(
+            Formfields.Register.pincode.validation.max,
+            Formfields.Register.pincode.errors.valid,
         ),
-
     full_address: yup
         .string()
         .required(Formfields.Register.full_address.errors.required)
