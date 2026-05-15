@@ -2,6 +2,10 @@ import {
     createNativeStackNavigator,
     NativeStackNavigationProp,
 } from '@react-navigation/native-stack';
+import {
+    BottomTabNavigationProp,
+    createBottomTabNavigator,
+} from '@react-navigation/bottom-tabs';
 
 // -----------------------------
 // Stack Param List & Navigation
@@ -17,7 +21,7 @@ export type AuthStackParamList = {
     SetNewPasswordScreen: undefined;
 };
 export type ContentStackParamList = {
-    HomeScreen: undefined;
+    BottomNavigation: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();
@@ -26,3 +30,13 @@ export const MainStackNav = createNativeStackNavigator<ContentStackParamList>();
 // Stack Navigation Helper
 export type StackNavigation<Screen extends keyof AuthStackParamList> =
     NativeStackNavigationProp<AuthStackParamList, Screen>;
+
+export type BottomTabParamList = {
+    HomeScreen: undefined;
+    ServicesScreen: undefined;
+};
+
+export const Tab = createBottomTabNavigator<BottomTabParamList>();
+
+export type TabNavigation<Screen extends keyof BottomTabParamList> =
+    BottomTabNavigationProp<BottomTabParamList, Screen>;

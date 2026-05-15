@@ -4,12 +4,25 @@ import ForgotScreen from '../views/auth/forgot-screen';
 import LoginScreen from '../views/auth/login-screen';
 import RegisterScreen from '../views/auth/register-sccreen';
 import ThankYouScreen from '../views/auth/thank-you-screen';
-import HomeScreen from '../views/content/home-screen';
+import HomeScreen from '../views/content/tab-screen/home-screen';
 import WelcomeScreen from '../views/onboarding/welcome-screen';
 import SetNewPasswordScreen from '../views/auth/set-new-password-screen';
 
 /**Types*/
-import { AuthScreenConfig, MainScreenConfig } from './stack-navigation/type';
+import {
+    AuthScreenConfig,
+    BottomScreenType,
+    MainScreenConfig,
+} from './stack-navigation/type';
+
+/**Local Imports */
+import { ms } from '../theme';
+
+/**Icons */
+import HomeIcon from '@svgs/home.svg';
+import ServiceIcon from '@svgs/service.svg';
+import ServicesScreen from '../views/content/tab-screen/services-screen';
+import BottomNavigation from './tab-navigation';
 
 /**
  * Auth stack Screens
@@ -57,8 +70,29 @@ export const AuthScreens: AuthScreenConfig[] = [
  */
 export const MainScreens: MainScreenConfig[] = [
     {
+        name: 'BottomNavigation',
+        component: BottomNavigation,
+        options: { animation: 'simple_push' },
+    },
+];
+
+/**
+ * Bottom navigation
+ */
+
+export const BottomTabScreens: BottomScreenType[] = [
+    {
         name: 'HomeScreen',
         component: HomeScreen,
-        options: { animation: 'simple_push' },
+        label: 'Home',
+        Icon: HomeIcon,
+        size: ms(20),
+    },
+    {
+        name: 'ServicesScreen',
+        component: ServicesScreen,
+        label: 'Services',
+        Icon: ServiceIcon,
+        size: ms(20),
     },
 ];

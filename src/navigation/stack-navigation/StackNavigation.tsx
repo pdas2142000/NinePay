@@ -22,7 +22,7 @@ export const AuthStack = () => {
 export const MainStack = () => {
     return (
         <MainStackNav.Navigator
-            initialRouteName="HomeScreen"
+            initialRouteName="BottomNavigation"
             screenOptions={{ headerShown: false }}
         >
             {MainScreens.map(({ name, component, options }) => (
