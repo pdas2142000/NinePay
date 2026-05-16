@@ -13,16 +13,11 @@ import {
     removeRememberLogin,
     saveRememberLogin,
 } from '../../storage/remember.storage';
-
-/**Types*/
-export interface LoginFormValues {
-    userId: string;
-    password: string;
-}
+import { LoginFormValues } from '../../models/auth-models/login.model';
 
 /**Main Export */
 const useLoginViewModel = () => {
-    const navigation = useNavigation<any>(); // navigation hook
+    const Navigation = useNavigation<any>(); // navigation hook
 
     const [remember, setRemember] = useState<boolean>(false); // remember state
     const [otpModal, setOtpModal] = useState<boolean>(false); // otp modal state
@@ -90,8 +85,8 @@ const useLoginViewModel = () => {
      * Navigate to forgot screen
      */
     const navigateForgot = useCallback(() => {
-        navigation.navigate('ForgotScreen');
-    }, [navigation]);
+        Navigation.navigate('ForgotScreen');
+    }, [Navigation]);
 
     /**
      * Forced password if user login frist time

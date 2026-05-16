@@ -31,7 +31,7 @@ export const AuthLayoutStyles = StyleSheet.create({
     np_title: {
         fontFamily: haddingFonts.Font_600,
         color: colors.np_text,
-        fontSize: ms(28),
+        fontSize: ms(25),
         textAlign: 'center',
     },
     np_sub_text: {
@@ -39,7 +39,6 @@ export const AuthLayoutStyles = StyleSheet.create({
         color: colors.np_gray,
         fontSize: ms(13),
         textAlign: 'center',
-        marginTop: ms(-8),
     },
     np_footer_container: {
         alignItems: 'center',

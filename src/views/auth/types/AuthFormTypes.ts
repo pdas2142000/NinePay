@@ -2,12 +2,7 @@ export interface LoginFormValues {
     userId: string;
     password: string;
 }
-export interface ForgetFormValues {
-    userId: string;
-}
-export type ForgotPayload = {
-    usernameOrMobile: string;
-};
+
 
 export type SetNewPasswordPayload = {
     usernameOrMobile: string;

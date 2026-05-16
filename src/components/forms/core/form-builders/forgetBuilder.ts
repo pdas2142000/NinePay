@@ -1,7 +1,7 @@
 /*Icons*/
 import UserIdIcon from '@svgs/user-id.svg';
 import { Control } from 'react-hook-form';
-import { ForgetFormValues } from '../../../../views/auth/types/AuthFormTypes';
+import { ForgetFormValues } from '../../../../models/auth-models/forgot.model';
 
 interface ForgetBuilderItem {
     name: keyof ForgetFormValues;
