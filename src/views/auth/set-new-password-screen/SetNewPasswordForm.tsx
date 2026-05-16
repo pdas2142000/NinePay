@@ -6,11 +6,11 @@ import React from 'react';
 import { SetNewPasswordFormStyles as styles } from './styles';
 import { SetNewPasswordBuilder } from '../../../components/forms/core';
 import { InputForm } from '../../../components/forms/fields';
+import useSetNewPasswordViewModel from '../../../viewmodels/auth-viewmodels/useSetNewPasswordViewModel';
+import { SetNewPasswordFormProps } from '../../../models/auth-models/setNewPassword.model';
 
 /**Components */
 import Button from '../../../components/button/Button';
-import useSetNewPasswordViewModel from '../../../viewmodels/auth-viewmodels/useSetNewPassword';
-import { SetNewPasswordFormProps } from '../../../models/auth-models/setNewPassword.model';
 
 /**Main Export */
 const SetNewPasswordForm: React.FC<SetNewPasswordFormProps> = ({

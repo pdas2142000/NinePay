@@ -1,28 +1,19 @@
+/** Liabary */
 import { Control } from 'react-hook-form';
+
+/** React Imports */
 import { KeyboardTypeOptions } from 'react-native';
+
+/** Local Import */
+import {
+    ChangePasswordFormValues,
+    RegisterBuilderItem,
+} from '../../../../models/auth-models/changePassword.model';
 
 /*Icons*/
 import PasswordIcon from '@svgs/password.svg';
-import { ChangePasswordFormValues } from '../../../../views/auth/types/AuthFormTypes';
 
-interface BaseField {
-    name: string;
-    control: Control<ChangePasswordFormValues>;
-    parent?: string;
-    label?: boolean;
-    placeholder?: boolean;
-    type?: string;
-    Icon?: any;
-    size?: number;
-}
-
-interface isPasswordShow extends BaseField {
-    isPasswordShow: boolean;
-    keyboardType: KeyboardTypeOptions;
-}
-
-type RegisterBuilderItem = BaseField | isPasswordShow;
-
+/**Main Export */
 export const ChangePasswordBuilder = (
     control: Control<ChangePasswordFormValues>,
 ): RegisterBuilderItem[] => {
