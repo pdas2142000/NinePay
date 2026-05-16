@@ -5,7 +5,10 @@ import { useToast } from '../../context/toast-context/ToastContext';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { OtpSchema } from '../../components/forms/core';
 import { useForm } from 'react-hook-form';
-import { OtpFormValues, OtpScreenProps } from '../../models/auth-models/otp.model';
+import {
+    OtpFormValues,
+    OtpScreenProps,
+} from '../../models/auth-models/otp.model';
 
 const useOtpViewModel = ({ phoneNumber, setOtpModal }: OtpScreenProps) => {
     /**
@@ -19,14 +22,13 @@ const useOtpViewModel = ({ phoneNumber, setOtpModal }: OtpScreenProps) => {
     /**
      * States
      */
-    const [timer, setTimer] = useState<number>(30);
+    const [timer, setTimer] = useState<number>(60);
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
 
     /**
      * Context
      */
     const { login } = useAuth();
-
     const { showToast } = useToast();
 
     /**
@@ -34,7 +36,6 @@ const useOtpViewModel = ({ phoneNumber, setOtpModal }: OtpScreenProps) => {
      */
     useEffect(() => {
         let interval: ReturnType<typeof setInterval>;
-
         if (timer > 0) {
             interval = setInterval(() => {
                 setTimer((prev) => prev - 1);
@@ -42,7 +43,6 @@ const useOtpViewModel = ({ phoneNumber, setOtpModal }: OtpScreenProps) => {
         } else {
             setIsResendDisabled(false);
         }
-
         return () => clearInterval(interval);
     }, [timer]);
 
@@ -55,8 +55,7 @@ const useOtpViewModel = ({ phoneNumber, setOtpModal }: OtpScreenProps) => {
         /**
          * Reset Timer
          */
-        setTimer(30);
-
+        setTimer(60);
         setIsResendDisabled(true);
     };
 
@@ -65,14 +64,11 @@ const useOtpViewModel = ({ phoneNumber, setOtpModal }: OtpScreenProps) => {
      */
     const onSubmit = (data: OtpFormValues) => {
         const token = '12345';
-
         showToast('success', 'Login successfully');
-
         login({
             Token: token || null,
             user: data || null,
         });
-
         setOtpModal(false);
     };
 

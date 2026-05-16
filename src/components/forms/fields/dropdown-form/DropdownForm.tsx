@@ -9,8 +9,8 @@ import { Control, Controller } from 'react-hook-form';
 import { DropdownFormStyles as styles } from './styles';
 import { colors, IconProps, ms } from '../../../../theme';
 import Formfields from '../../core/formFields.json';
-import { RegisterFormValues } from '../../../../views/auth/types/AuthFormTypes';
 import DropdownContent from '../../../modal-content/dropdown-content/DropdownContent';
+import { ProfileDetailsFormValues } from '../../../../models/auth-models/profileDetails.model';
 
 /*Icons*/
 import DownIcon from '@svgs/down.svg';
@@ -24,8 +24,8 @@ interface DropdownItem {
 }
 
 interface DropdownFormProps {
-    name: keyof RegisterFormValues;
-    control: Control<RegisterFormValues>;
+    name: keyof ProfileDetailsFormValues;
+    control: Control<ProfileDetailsFormValues>;
     parent?: string;
     label?: boolean;
     options: DropdownItem[];

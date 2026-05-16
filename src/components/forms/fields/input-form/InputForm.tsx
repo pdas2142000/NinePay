@@ -136,6 +136,12 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                         onChange(formattedText);
                                         return;
                                     }
+                                    if (name === 'pan_number') {
+                                        const formattedText =
+                                            text.toUpperCase();
+                                        onChange(formattedText);
+                                        return;
+                                    }
                                     onChange(text);
                                 }}
                                 placeholderTextColor={colors.np_text + '80'}

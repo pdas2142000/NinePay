@@ -19,7 +19,6 @@ interface BaseField {
     size?: number;
     isImage?: boolean;
     photo?: any;
-    length?: number;
 }
 
 interface TextField extends BaseField {

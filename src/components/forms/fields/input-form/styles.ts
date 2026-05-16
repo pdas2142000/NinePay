@@ -3,7 +3,7 @@ import { colors, fonts, isTab, ms } from '../../../../theme';
 
 export const InputFormStyles = StyleSheet.create({
     np_input_wrap: {
-        marginBottom: ms(10),
+        marginBottom: ms(15),
     },
     np_form_label: {
         color: colors.np_text,

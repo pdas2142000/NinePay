@@ -8,7 +8,7 @@ export const RegisterScreenStyles = StyleSheet.create({
     },
     np_content: {
         flex: 1,
-        paddingHorizontal: ms(13),
+        paddingHorizontal: ms(18),
     },
     np_form_wrapper: {
         marginTop: ms(10),
@@ -24,6 +24,7 @@ export const RegisterScreenStyles = StyleSheet.create({
         width: '75%',
         alignSelf: 'center',
         paddingTop: ms(15),
+        paddingHorizontal: ms(4),
     },
     np_step_container: {
         alignItems: 'center',

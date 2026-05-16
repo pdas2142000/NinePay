@@ -27,7 +27,6 @@ export const LoginBuilder = (
             control: control,
             Icon: UserIdIcon,
             size: 18,
-            length: 10,
         },
         {
             name: 'password',

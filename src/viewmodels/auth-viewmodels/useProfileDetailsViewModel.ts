@@ -16,7 +16,10 @@ import {
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigation } from '@react-navigation/native';
-import { useLocation, useRegisterUserPersonalDetails } from '../../services/auth/auth.query';
+import {
+    useLocation,
+    useRegisterUserPersonalDetails,
+} from '../../services/auth/auth.query';
 
 /**Main Export */
 const useProfileDetailsViewModel = ({
@@ -50,8 +53,8 @@ const useProfileDetailsViewModel = ({
     /**
      * Derived Data
      */
-    const district = user?.city || locationData?.[0]?.PostOffice?.[0]?.District;
-    const state = user?.state || locationData?.[0]?.PostOffice?.[0]?.State;
+    const district = locationData?.[0]?.PostOffice?.[0]?.District || user?.city;
+    const state = locationData?.[0]?.PostOffice?.[0]?.State || user?.state;
 
     /**
      * Submit Handler
@@ -120,29 +123,32 @@ const useProfileDetailsViewModel = ({
      * Prefill Form Data
      */
     useEffect(() => {
+        if (!user) return;
+
         if (user?.pincode) {
             setValue('pincode', user.pincode);
         }
         setValue('fullname', user?.fullName || '');
         setValue('email', user?.email || '');
         setValue('phone', user?.phone || '');
-        setValue('district', district || '');
-        setValue('state', state || '');
         setValue('role', user?.role || '');
         setValue('full_address', user?.fullAddress || '');
         setValue('pan_number', user?.panNumber || '');
         setValue('aadhaar_number', user?.adharNumber || '');
+    }, [user, setValue]);
 
-        // setValue('fullname', 'kunal kumar');
-        // setValue('email', 'pdas73912000@gmail.com');
-        // setValue('phone', '7750069788');
-        // setValue('district', district);
-        // setValue('state', state);
-        // setValue('pincode', '756049');
-        // setValue('full_address', 'khaira kantapada baleswar');
-        // setValue('pan_number', 'ABDER1234Q');
-        // setValue('aadhaar_number', '789654125355');
-    }, [user, district, state, setValue]);
+    /**
+     * Auto Fill District & State From Pincode
+     */
+    useEffect(() => {
+        if (district) {
+            setValue('district', district);
+        }
+
+        if (state) {
+            setValue('state', state);
+        }
+    }, [district, state, setValue]);
 
     return {
         control,

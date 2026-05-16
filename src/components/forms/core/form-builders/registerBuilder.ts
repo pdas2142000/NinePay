@@ -15,7 +15,7 @@ import PincodeIcon from '@svgs/register/pincode.svg';
 import FullAddressIcon from '@svgs/register/location-home.svg';
 import GstIcon from '@svgs/register/gst.svg';
 import { KeyboardTypeOptions } from 'react-native';
-import { ProfileDetailsFormValues } from '../../../../views/auth/types/AuthFormTypes';
+import { ProfileDetailsFormValues } from '../../../../models/auth-models/profileDetails.model';
 
 interface BaseField {
     name: keyof ProfileDetailsFormValues;

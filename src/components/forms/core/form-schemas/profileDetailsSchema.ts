@@ -116,7 +116,7 @@ export const ProfileDetailsSchema: yup.ObjectSchema<ProfileDetailsFormValues> =
             .string()
             .required(Formfields.Register.pan_number.errors.required)
             .matches(
-                new RegExp(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/i),
+                new RegExp(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/),
                 Formfields.Register.pan_number.errors.valid,
             )
             .max(
