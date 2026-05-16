@@ -29,7 +29,7 @@ export const TermsAndConditionsStyles = StyleSheet.create({
     np_text: {
         color: colors.np_text,
         fontFamily: fonts.Font_500,
-        fontSize: ms(13),
+        fontSize: ms(14),
         flexShrink: 1,
     },
     np_checkbox: {

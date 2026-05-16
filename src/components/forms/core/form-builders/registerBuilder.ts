@@ -1,5 +1,4 @@
 /*Local Import*/
-import { RegisterFormValues } from '../../../../views/auth/types/AuthFormTypes';
 import { Role } from '../../../../views/auth/register-sccreen/helper';
 
 /** Liabary*/
@@ -16,10 +15,11 @@ import PincodeIcon from '@svgs/register/pincode.svg';
 import FullAddressIcon from '@svgs/register/location-home.svg';
 import GstIcon from '@svgs/register/gst.svg';
 import { KeyboardTypeOptions } from 'react-native';
+import { ProfileDetailsFormValues } from '../../../../views/auth/types/AuthFormTypes';
 
 interface BaseField {
-    name: keyof RegisterFormValues;
-    control: Control<RegisterFormValues>;
+    name: keyof ProfileDetailsFormValues;
+    control: Control<ProfileDetailsFormValues>;
     parent?: string;
     label?: boolean;
     placeholder?: boolean;
@@ -49,15 +49,15 @@ interface length extends BaseField {
     length?: number;
 }
 
-type RegisterBuilderItem =
+type ProfileDetailsBuilderItem =
     | TextField
     | DropdownField
     | IsDesabled
     | keyboard
     | length;
-export const RegisterBuilder = (
-    control: Control<RegisterFormValues>,
-): RegisterBuilderItem[] => {
+export const ProfileDetailsBuilder = (
+    control: Control<ProfileDetailsFormValues>,
+): ProfileDetailsBuilderItem[] => {
     return [
         {
             name: 'fullname',

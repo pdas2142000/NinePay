@@ -8,9 +8,9 @@ import RegisterHeader from './register-header/RegisterHeader';
 import HeaderInfo from './register-header/HeaderInfo';
 
 /*Components */
-import RegisterForm from './step-form/RegisterForm';
 import UploadDocumentForm from './step-form/UploadDocumentForm';
 import DocumentReview from './step-form/DocumentReview';
+import ProfileDetailsForm from './step-form/ProfileDetailsForm';
 
 /*Main export*/
 const RegisterScreen: React.FC = () => {
@@ -89,7 +89,7 @@ const RegisterScreen: React.FC = () => {
                     </View>
 
                     {step === 1 ? (
-                        <RegisterForm
+                        <ProfileDetailsForm
                             {...{
                                 nextStep: nextStep,
                                 setStep: setStep,
