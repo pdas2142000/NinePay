@@ -27,6 +27,7 @@ export const AuthLayoutStyles = StyleSheet.create({
     np_form_wrapper: {
         flexGrow: 1,
         marginBottom: ms(15),
+        marginTop: ms(30),
     },
     np_title: {
         fontFamily: haddingFonts.Font_600,

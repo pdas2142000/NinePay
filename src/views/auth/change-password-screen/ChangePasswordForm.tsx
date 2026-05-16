@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
-import { ms } from '../../../theme';
 import { ChangePasswordBuilder } from '../../../components/forms/core';
 import useChangePasswordViewModel from '../../../viewmodels/auth-viewmodels/useChangePasswordViewModel';
 import { ChangePasswordFormProps } from '../../../models/auth-models/changePassword.model';
@@ -35,7 +34,7 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
     });
 
     return (
-        <View style={{ marginTop: ms(40) }}>
+        <View>
             {ChangePasswordBuilder(control).map((item, index) => {
                 if (item.type === 'password') {
                     return <InputForm key={index} {...item} />;

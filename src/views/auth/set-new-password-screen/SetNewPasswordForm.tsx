@@ -34,7 +34,7 @@ const SetNewPasswordForm: React.FC<SetNewPasswordFormProps> = ({
     });
 
     return (
-        <View style={styles.np_container}>
+        <View>
             {SetNewPasswordBuilder(control).map((item, index) => {
                 if (item.type === 'text' || item.type === 'password') {
                     return <InputForm key={index} {...item} />;

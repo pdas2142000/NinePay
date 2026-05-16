@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
-import { ForgotStyles as styles } from './styles';
 import { ForgetBuilder } from '../../../components/forms/core';
 import { InputForm } from '../../../components/forms/fields';
 import useForgotViewModel from '../../../viewmodels/auth-viewmodels/useForgotViewModel';
@@ -24,7 +23,7 @@ const ForgotForm: React.FC = () => {
     } = useForgotViewModel();
 
     return (
-        <View style={styles.np_form_content}>
+        <View>
             {ForgetBuilder(control).map((item, index) => {
                 if (item.type === 'text') {
                     return <InputForm key={index} {...item} />;

@@ -13,7 +13,7 @@ const LoginScreen: React.FC = () => {
         <AuthLayout
             {...{
                 title: 'Welcome Back!',
-                subText: 'Please login to your account',
+                subText: 'Please enter your credentials to access your account',
                 footerText: 'Don’t have an account? ',
                 footerLink: 'Join NinePay!',
                 screenName: 'RegisterScreen',

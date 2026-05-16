@@ -2,9 +2,6 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '../../../theme';
 
 export const SetNewPasswordFormStyles = StyleSheet.create({
-    np_container: {
-        marginTop: ms(40),
-    },
     np_resend_box: {
         flexDirection: 'row',
         alignItems: 'center',

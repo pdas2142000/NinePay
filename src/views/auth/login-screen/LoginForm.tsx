@@ -36,7 +36,7 @@ const LoginForm: React.FC = () => {
     } = useLoginViewModel();
 
     return (
-        <View style={styles.np_form_content}>
+        <View>
             {LoginBuilder(control).map((item, index) => {
                 if (item.type === 'text' || item.type === 'password') {
                     return <InputForm key={index} {...item} />;

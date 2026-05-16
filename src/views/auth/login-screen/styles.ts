@@ -2,9 +2,6 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '../../../theme';
 
 export const LoginScreenStyles = StyleSheet.create({
-    np_form_content: {
-        marginTop: ms(40),
-    },
     np_row: {
         marginTop: ms(10),
         flexDirection: 'row',
