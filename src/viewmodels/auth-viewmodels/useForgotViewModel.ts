@@ -1,16 +1,23 @@
+/**React Imports */
 import { useCallback } from 'react';
+/**Local Import */
 import { handleApiError } from '../../utils/handleApiError';
 import { useForgetPasswordQuery } from '../../services/auth/auth.query';
 import { ForgotSchema } from '../../components/forms/core';
+import { useToast } from '../../context/toast-context/ToastContext';
+
+/**Liabary */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useToast } from '../../context/toast-context/ToastContext';
 import { useNavigation } from '@react-navigation/native';
+
+/**Types */
 import {
     ForgetFormValues,
     ForgotPayload,
 } from '../../models/auth-models/forgot.model';
 
+/**Main Export */
 const useForgotViewModel = () => {
     const Navigation = useNavigation<any>();
 
@@ -51,12 +58,12 @@ const useForgotViewModel = () => {
             usernameOrMobile: data.userId,
         };
 
+        /**
+         * API Call
+         */
         mutate(payload, {
-            onSuccess: (res) => {
-                console.log('response_object', res);
-
+            onSuccess: () => {
                 showToast('success', 'OTP sent successfully');
-
                 onScreenNavigation();
             },
 

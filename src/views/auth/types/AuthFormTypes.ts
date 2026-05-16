@@ -4,11 +4,7 @@ export interface LoginFormValues {
 }
 
 
-export type SetNewPasswordPayload = {
-    usernameOrMobile: string;
-    newPassword: string;
-    otp: string;
-};
+
 export interface RegisterFormValues {
     fullname: string;
     email: string;
@@ -23,17 +19,9 @@ export interface RegisterFormValues {
     gstin?: any;
 }
 
-export interface ChangePasswordFormValues {
-    password: string;
-    confirm_password: string;
-}
+
 
 export interface OtpFormValues {
     otp: string;
 }
 
-export interface SetNewPassword {
-    password: string;
-    confirm_password: string;
-    otp: string;
-}

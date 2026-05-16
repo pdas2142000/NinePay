@@ -1,25 +1,18 @@
+/**React Imports */
+import { KeyboardTypeOptions } from 'react-native';
+
+/** Liabary */
 import { Control } from 'react-hook-form';
-import { SetNewPassword } from '../../../../views/auth/types/AuthFormTypes';
 
 /*Icons*/
 import OtpIcon from '@svgs/otp.svg';
 import PasswordIcon from '@svgs/password.svg';
-import { KeyboardTypeOptions } from 'react-native';
 
-interface ForgetBuilderItem {
-    name: keyof SetNewPassword;
-    control: Control<SetNewPassword>;
-    parent?: string;
-    label?: boolean;
-    placeholder?: boolean;
-    Icon?: any;
-    size?: number;
-    type?: string;
-    length?: number;
-    keyboardType?: KeyboardTypeOptions;
-    isPasswordShow?: boolean;
-}
-
+/**Local Import */
+import {
+    ForgetBuilderItem,
+    SetNewPassword,
+} from '../../../../models/auth-models/setNewPassword.model';
 
 export const SetNewPasswordBuilder = (
     control: Control<SetNewPassword>,

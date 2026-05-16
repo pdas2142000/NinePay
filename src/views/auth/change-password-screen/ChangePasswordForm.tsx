@@ -1,22 +1,17 @@
 /**React Imports */
 import { View } from 'react-native';
-import React, { useState } from 'react';
+import React from 'react';
 
 /*Local Import*/
 import { ms } from '../../../theme';
 import { ChangePasswordBuilder } from '../../../components/forms/core';
 import { InputForm } from '../../../components/forms/fields';
-import { ChangePasswordSchema } from '../../../components/forms/core/form-schemas/changePasswordSchema';
-
-/** Liabary*/
-import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Components */
 import Button from '../../../components/button/Button';
-import { ChangePasswordFormValues } from '../types/AuthFormTypes';
 import ActionModal from '../../../components/action-modal/ActionModal';
 import OtpContent from '../../../components/modal-content/otp-content/OtpContent';
+import useChangePasswordViewModel from '../../../viewmodels/auth-viewmodels/useChangePasswordViewModel';
 
 interface ChangePasswordFormProps {
     phoneNumber?: string;
@@ -28,21 +23,17 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
     phoneNumber,
     isFourcedPassword,
 }) => {
-    const [otpModal, setOtpModal] = useState<boolean>(false);
-
-    const { control, handleSubmit } = useForm<ChangePasswordFormValues>({
-        resolver: yupResolver(ChangePasswordSchema),
-        mode: 'onChange',
+    const {
+        control,
+        handleSubmit,
+        onSubmit,
+        otpModal,
+        setOtpModal,
+        onModalClose,
+    } = useChangePasswordViewModel({
+        phoneNumber,
+        isFourcedPassword,
     });
-
-    const OnSubmit = (data: ChangePasswordFormValues) => {
-        console.log('object', data);
-        setOtpModal(true);
-    };
-
-    const onModalClose = () => {
-        setOtpModal(false);
-    };
 
     // useEffect(() => {
     //     setValue('password', 'Pdas@2000');
@@ -59,7 +50,7 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
             <Button
                 {...{
                     title: 'Submit',
-                    onPress: handleSubmit(OnSubmit),
+                    onPress: handleSubmit(onSubmit),
                     loading: false,
                     disabled: false,
                 }}
