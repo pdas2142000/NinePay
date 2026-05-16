@@ -13,7 +13,15 @@ import Button from '../../../components/button/Button';
 
 /*Main export*/
 const ForgotForm: React.FC = () => {
-    const { control, handleSubmit, onSubmit, isPending } = useForgotViewModel();
+    /**
+     * Screen business logic from ForgotPasswordViewModel
+     */
+    const {
+        control, // react-hook-form control
+        handleSubmit, // form submit handler
+        onSubmit, // forgot password submit function
+        isPending, // API loading state
+    } = useForgotViewModel();
 
     return (
         <View style={styles.np_form_content}>

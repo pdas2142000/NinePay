@@ -6,6 +6,7 @@ import { LoginScreenStyles as styles } from './styles';
 import { InputForm } from '../../../components/forms/fields';
 import { colors, IconProps, ms } from '../../../theme';
 import { LoginBuilder } from '../../../components/forms/core';
+import useLoginViewModel from '../../../viewmodels/auth-viewmodels/useLoginViewModel';
 
 /** Icons */
 import CheckIcon from '@svgs/check.svg';
@@ -14,7 +15,6 @@ import CheckIcon from '@svgs/check.svg';
 import Button from '../../../components/button/Button';
 import ActionModal from '../../../components/action-modal/ActionModal';
 import OtpContent from '../../../components/modal-content/otp-content/OtpContent';
-import useLoginViewModel from '../../../viewmodels/auth-viewmodels/useLoginViewModel';
 
 /*Main export*/
 const LoginForm: React.FC = () => {

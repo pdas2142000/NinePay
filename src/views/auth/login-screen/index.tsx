@@ -5,7 +5,7 @@ import React from 'react';
 import LoginForm from './LoginForm';
 
 /**Components */
-import AuthLayout from '../auth-layout';
+import AuthLayout from '../../../components/layout/auth-layout';
 
 /*Main export*/
 const LoginScreen: React.FC = () => {
@@ -19,8 +19,8 @@ const LoginScreen: React.FC = () => {
                 screenName: 'RegisterScreen',
             }}
         >
-            <LoginForm /> 
-        </AuthLayout> 
+            <LoginForm />
+        </AuthLayout>
     );
 };
 

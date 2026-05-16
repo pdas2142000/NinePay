@@ -2,8 +2,8 @@
 import React from 'react';
 
 /*Local Import*/
-import AuthLayout from '../auth-layout';
 import ForgotForm from './ForgotForm';
+import AuthLayout from '../../../components/layout/auth-layout';
 
 /*Main export*/
 const ForgotScreen: React.FC = () => {

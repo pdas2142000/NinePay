@@ -1,15 +1,16 @@
+/**React Imports */
 import React from 'react';
-import AuthLayout from '../auth-layout';
+
+/**Local Import */
 import SetNewPasswordForm from './SetNewPasswordForm';
 
-interface SetNewPasswordScreenProps {
-    route: {
-        params: {
-            phoneNumber: string;
-        };
-    };
-}
+/**Components */
+import AuthLayout from '../../../components/layout/auth-layout';
 
+/**Types */
+import { SetNewPasswordScreenProps } from '../../../models/auth-models/setNewPassword.model';
+
+/**Main Export */
 const SetNewPasswordScreen: React.FC<SetNewPasswordScreenProps> = ({
     route,
 }) => {
@@ -27,7 +28,7 @@ const SetNewPasswordScreen: React.FC<SetNewPasswordScreenProps> = ({
         >
             <SetNewPasswordForm
                 {...{
-                    phoneNumber
+                    phoneNumber,
                 }}
             />
         </AuthLayout>

@@ -1,20 +1,20 @@
+/**React Imports */
 import React from 'react';
-import AuthLayout from '../auth-layout';
+
+/**Local Import */
 import ChangePasswordForm from './ChangePasswordForm';
 
-interface ChangePasswordFormProps {
-    route: {
-        params: {
-            phoneNumber?: string;
-            isForgetPassword?: boolean;
-            isFourcedPassword?: boolean;
-        };
-    };
-}
+/**Components */
+import AuthLayout from '../../../components/layout/auth-layout';
 
-const ChangePasswordScreen: React.FC<ChangePasswordFormProps> = ({ route }) => {
+/**Types */
+import { ChangePasswordScreenProps } from '../../../models/auth-models/changePassword.model';
+
+const ChangePasswordScreen: React.FC<ChangePasswordScreenProps> = ({
+    route,
+}) => {
     const { phoneNumber, isForgetPassword, isFourcedPassword } = route.params;
-    console.log('isFourcedPassword', isFourcedPassword);
+
     return (
         <AuthLayout
             {...{
@@ -27,7 +27,7 @@ const ChangePasswordScreen: React.FC<ChangePasswordFormProps> = ({ route }) => {
                 {...{
                     phoneNumber,
                     isForgetPassword,
-                    isFourcedPassword
+                    isFourcedPassword,
                 }}
             />
         </AuthLayout>

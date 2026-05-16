@@ -33,3 +33,11 @@ export interface ForgetBuilderItem {
     keyboardType?: KeyboardTypeOptions;
     isPasswordShow?: boolean;
 }
+
+export interface SetNewPasswordScreenProps {
+    route: {
+        params: {
+            phoneNumber: string;
+        };
+    };
+}

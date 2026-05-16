@@ -3,7 +3,6 @@ import ChangePasswordScreen from '../views/auth/change-password-screen';
 import ForgotScreen from '../views/auth/forgot-screen';
 import LoginScreen from '../views/auth/login-screen';
 import RegisterScreen from '../views/auth/register-sccreen';
-import ThankYouScreen from '../views/auth/thank-you-screen';
 import HomeScreen from '../views/content/tab-screen/home-screen';
 import WelcomeScreen from '../views/onboarding/welcome-screen';
 import SetNewPasswordScreen from '../views/auth/set-new-password-screen';
@@ -23,6 +22,7 @@ import HomeIcon from '@svgs/home.svg';
 import ServiceIcon from '@svgs/service.svg';
 import ServicesScreen from '../views/content/tab-screen/services-screen';
 import BottomNavigation from './tab-navigation';
+import ThankYouScreen from '../components/thank-you-screen';
 
 /**
  * Auth stack Screens

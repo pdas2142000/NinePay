@@ -1,5 +1,5 @@
-import { Control } from "react-hook-form";
-import { KeyboardTypeOptions } from "react-native";
+import { Control } from 'react-hook-form';
+import { KeyboardTypeOptions } from 'react-native';
 
 export type ChangePasswordFormProps = {
     phoneNumber: string | undefined;
@@ -10,7 +10,6 @@ export interface ChangePasswordFormValues {
     password: string;
     confirm_password: string;
 }
-
 
 interface BaseField {
     name: string;
@@ -29,3 +28,13 @@ interface isPasswordShow extends BaseField {
 }
 
 export type RegisterBuilderItem = BaseField | isPasswordShow;
+
+export interface ChangePasswordScreenProps {
+    route: {
+        params: {
+            phoneNumber?: string;
+            isForgetPassword?: boolean;
+            isFourcedPassword?: boolean;
+        };
+    };
+}

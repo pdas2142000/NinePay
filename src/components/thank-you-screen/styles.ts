@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, haddingFonts, ms } from '../../../theme';
+import { colors, fonts, haddingFonts, ms } from '../../theme';
 
 export const ThankYouScreenStyles = StyleSheet.create({
     np_container: {
