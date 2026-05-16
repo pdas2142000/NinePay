@@ -12,7 +12,7 @@ import { ChangePasswordFormProps } from '../../../models/auth-models/changePassw
 import { InputForm } from '../../../components/forms/fields';
 import Button from '../../../components/button/Button';
 import ActionModal from '../../../components/action-modal/ActionModal';
-import OtpContent from '../otp-screen/OtpContent';
+import OtpScreen from '../otp-screen';
 
 /*Main export*/
 const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
@@ -58,7 +58,7 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
                     isModalCenter: false,
                 }}
             >
-                <OtpContent
+                <OtpScreen
                     {...{
                         phoneNumber,
                         setOtpModal,

@@ -8,7 +8,7 @@ import { useUserProfile } from '../../../context/user-profile-context/UserProfil
 import { config } from '../../../config/config';
 import { colors, IconProps } from '../../../theme';
 import { useToast } from '../../../context/toast-context/ToastContext';
-import { useAgreeDeclaration } from '../../../viewmodels/auth-viewmodels/registerViewmodels';
+import { useAgreeDeclaration } from '../../../services/auth/auth.query';
 
 /**Icons */
 import CheckIcon from '@svgs/check.svg';
