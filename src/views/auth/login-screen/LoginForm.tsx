@@ -18,20 +18,23 @@ import useLoginViewModel from '../../../viewmodels/auth-viewmodels/useLoginViewM
 
 /*Main export*/
 const LoginForm: React.FC = () => {
+    /**
+     * Screen business logic from LoginViewModel
+     */
     const {
-        control,
-        remember,
-        otpModal,
-        phoneNumber,
-        isFourcedPassword,
-        setRemember,
-        setOtpModal,
-        handleSubmit,
-        onSubmit,
-        navigateForgot,
-        onModalClose,
+        control, // react-hook-form control
+        remember, // remember me checkbox state
+        otpModal, // OTP modal visibility state
+        phoneNumber, // entered phone number
+        isFourcedPassword, // forced password change flag
+        setRemember, // update remember me state
+        setOtpModal, // update OTP modal state
+        handleSubmit, // form submit handler
+        onSubmit, // login submit function
+        navigateForgot, // navigate to forgot password screen
+        onModalClose, // close OTP modal handler
     } = useLoginViewModel();
-    
+
     return (
         <View style={styles.np_form_content}>
             {LoginBuilder(control).map((item, index) => {

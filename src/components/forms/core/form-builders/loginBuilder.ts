@@ -4,38 +4,15 @@ import { KeyboardTypeOptions } from 'react-native';
 /** Liabary*/
 import { Control } from 'react-hook-form';
 
-/*Local Import*/
-import { LoginFormValues } from '../../../../views/auth/types/AuthFormTypes';
-
 /*Icons*/
 import UserIdIcon from '@svgs/user-id.svg';
 import PasswordIcon from '@svgs/password.svg';
 
 /*Types*/
-interface BaseField {
-    name: keyof LoginFormValues;
-    control: Control<LoginFormValues>;
-    parent?: string;
-    label?: boolean;
-    placeholder?: boolean;
-    Icon?: any;
-    size?: number;
-    isImage?: boolean;
-    photo?: any;
-    length?: number;
-}
-
-interface TextField extends BaseField {
-    type: 'text';
-}
-
-interface PasswordField extends BaseField {
-    type: 'password';
-    isPasswordShow: boolean;
-    keyboardType: KeyboardTypeOptions;
-}
-
-type LoginBuilderItem = TextField | PasswordField;
+import {
+    LoginBuilderItem,
+    LoginFormValues,
+} from '../../../../models/auth-models/login.model';
 
 export const LoginBuilder = (
     control: Control<LoginFormValues>,
