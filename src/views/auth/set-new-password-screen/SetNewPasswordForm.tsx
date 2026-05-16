@@ -7,6 +7,8 @@ import { SetNewPasswordFormStyles as styles } from './styles';
 import { SetNewPasswordBuilder } from '../../../components/forms/core';
 import { InputForm } from '../../../components/forms/fields';
 import useSetNewPasswordViewModel from '../../../viewmodels/auth-viewmodels/useSetNewPasswordViewModel';
+
+/**Types*/
 import { SetNewPasswordFormProps } from '../../../models/auth-models/setNewPassword.model';
 
 /**Components */
