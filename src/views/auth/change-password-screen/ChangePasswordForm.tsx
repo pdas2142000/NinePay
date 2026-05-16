@@ -12,7 +12,7 @@ import { ChangePasswordFormProps } from '../../../models/auth-models/changePassw
 import { InputForm } from '../../../components/forms/fields';
 import Button from '../../../components/button/Button';
 import ActionModal from '../../../components/action-modal/ActionModal';
-import OtpContent from '../../../components/modal-content/otp-content/OtpContent';
+import OtpContent from '../otp-screen/OtpContent';
 
 /*Main export*/
 const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({

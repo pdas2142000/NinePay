@@ -1,10 +1,10 @@
-/**React Imports */
-import { ImageSourcePropType } from 'react-native';
-
 /*Icons*/
 import UserIcon from '@svgs/user.svg';
 import PhoneCallIcon from '@svgs/register/phone-call.svg';
 import EmailIcon from '@svgs/register/email.svg';
+
+/*Types*/
+import { DocumentDataType, UploadDocumentType } from '../../../models/auth-models/documentReview.model';
 
 interface RoleType {
     id: string;
@@ -14,19 +14,6 @@ export const Role: RoleType[] = [
     { id: 'DISTRIBUTOR', value: 'Distributor' },
     { id: 'RETAILER', value: 'Retailer' },
 ];
-
-export interface DocumentDataType {
-    lable: string;
-    image: ImageSourcePropType;
-    reviewImage: ImageSourcePropType;
-    documentId?: string;
-}
-
-type UploadDocumentType = {
-    fileName: string;
-    documentId: string;
-    documentType: string;
-};
 
 export const DocumentData = (
     documentData: UploadDocumentType[],

@@ -14,7 +14,7 @@ import CheckIcon from '@svgs/check.svg';
 /**Components */
 import Button from '../../../components/button/Button';
 import ActionModal from '../../../components/action-modal/ActionModal';
-import OtpContent from '../../../components/modal-content/otp-content/OtpContent';
+import OtpScreen from '../otp-screen';
 
 /*Main export*/
 const LoginForm: React.FC = () => {
@@ -88,7 +88,7 @@ const LoginForm: React.FC = () => {
                     isModalCenter: false,
                 }}
             >
-                <OtpContent
+                <OtpScreen
                     {...{
                         phoneNumber,
                         isFourcedPassword,

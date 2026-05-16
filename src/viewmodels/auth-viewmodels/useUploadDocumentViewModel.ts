@@ -8,7 +8,6 @@ import {
     UploadDocumentBuilder,
     UploadDocumentSchema,
 } from '../../components/forms/core';
-import { useGetUserDocuments, useUploadDocuments } from './registerViewmodels';
 import { useUserProfile } from '../../context/user-profile-context/UserProfileContext';
 import {
     UploadDocumentFormProps,
@@ -18,6 +17,10 @@ import {
 /** Liabary */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import {
+    useGetUserDocuments,
+    useUploadDocuments,
+} from '../../services/auth/auth.query';
 
 /**Main Export */
 const useUploadDocumentViewModel = ({

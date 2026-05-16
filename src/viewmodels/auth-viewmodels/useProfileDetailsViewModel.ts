@@ -4,10 +4,6 @@ import { BackHandler } from 'react-native';
 
 /**Local Import */
 import { handleApiError } from '../../utils/handleApiError';
-import {
-    useLocation,
-    useRegisterUserPersonalDetails,
-} from './registerViewmodels';
 import { ProfileDetailsSchema } from '../../components/forms/core';
 import { useUserProfile } from '../../context/user-profile-context/UserProfileContext';
 import { useToast } from '../../context/toast-context/ToastContext';
@@ -20,6 +16,7 @@ import {
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigation } from '@react-navigation/native';
+import { useLocation, useRegisterUserPersonalDetails } from '../../services/auth/auth.query';
 
 /**Main Export */
 const useProfileDetailsViewModel = ({

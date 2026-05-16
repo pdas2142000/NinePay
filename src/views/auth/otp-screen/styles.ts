@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '../../../theme';
 
-export const OtpContentStyles = StyleSheet.create({
+export const OtpScreenStyles = StyleSheet.create({
     np_container: {
         padding: ms(16),
     },

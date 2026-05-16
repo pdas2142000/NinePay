@@ -1,6 +1,104 @@
-import { LoginFormValues } from '../../viewmodels/auth-viewmodels/useLoginViewModel';
-import { ForgotPayload, SetNewPasswordPayload } from '../../views/auth/types/AuthFormTypes';
-import { API } from '../config/api';
+import { ForgotPayload } from '../../models/auth-models/forgot.model';
+import { LoginFormValues } from '../../models/auth-models/login.model';
+import { SetNewPasswordPayload } from '../../models/auth-models/setNewPassword.model';
+import {
+    UserDocumentsResponse,
+    UserReviewResponse,
+} from '../../models/auth-models/documentReview.model';
+import { ProfileDetailsFormValues } from '../../models/auth-models/profileDetails.model';
+import { API, locationApi } from '../../services/config/api';
+
+/**
+ * get location by pincode
+ * @param pincode
+ * @returns
+ */
+export const getLocationByPincode = async (pincode: string) => {
+    const response = await locationApi.get(`/${pincode}`);
+    return response.data;
+};
+
+/**
+ * user registration personal details
+ * @param data
+ * @returns
+ */
+export const registerUserPersonalDetails = async (
+    data: ProfileDetailsFormValues,
+) => {
+    const response = await API.post('/api/v1/users', data);
+    return response.data;
+};
+
+/**
+ * upload documents
+ * @param formData
+ * @param userId
+ * @param documentType
+ * @returns
+ */
+export const documentUpload = async (
+    formData: FormData,
+    userId: string,
+    documentType: string,
+) => {
+    const response = await API.post(
+        `/api/v1/kyc/${userId}/documents?documentType=${documentType}`,
+        formData,
+        {
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            },
+        },
+    );
+
+    return response.data;
+};
+
+/**
+ * get user documents
+ * @param userId
+ * @returns
+ */
+export const userDocuments = async (
+    userId: string,
+): Promise<UserDocumentsResponse> => {
+    const response = await API.get(`/api/v1/kyc/${userId}`);
+    return response.data;
+};
+
+/**
+ * get user information
+ * @param userId
+ * @returns
+ */
+export const userInformation = async (
+    userId: string,
+): Promise<UserReviewResponse> => {
+    const response = await API.get(`/api/v1/users/${userId}`);
+    return response.data;
+};
+
+/**
+ * get user single document
+ * @param id
+ * @returns
+ */
+export const userSingleDocument = async (id: string): Promise<Blob> => {
+    const response = await API.get(`/api/v1/kyc/document/${id}/presigned-url`);
+    return response.data;
+};
+
+/**
+ * agree declaration
+ * @param id
+ * @returns
+ */
+export const agreeDeclaration = async (id: string) => {
+    const response = await API.post(`/api/v1/users/${id}/agree-declaration`);
+    return response.data;
+};
+
 
 /**
  * login user

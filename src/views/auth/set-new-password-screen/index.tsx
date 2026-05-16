@@ -1,8 +1,9 @@
 /**React Imports */
-import React from 'react';
+import React, { useMemo } from 'react';
 
 /**Local Import */
 import SetNewPasswordForm from './SetNewPasswordForm';
+import { maskPhoneNumber } from '../../../utils/maskPhone';
 
 /**Components */
 import AuthLayout from '../../../components/layout/auth-layout';
@@ -15,9 +16,10 @@ const SetNewPasswordScreen: React.FC<SetNewPasswordScreenProps> = ({
     route,
 }) => {
     const { phoneNumber } = route.params || {};
-    const maskedNumber = phoneNumber
-        ? `${phoneNumber.slice(0, 2)}******${phoneNumber.slice(-2)}`
-        : '';
+    const maskedNumber = useMemo(() => {
+        return maskPhoneNumber(phoneNumber);
+    }, [phoneNumber]);
+
     return (
         <AuthLayout
             {...{

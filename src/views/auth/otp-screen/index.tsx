@@ -1,85 +1,38 @@
 /**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 /*Local Import*/
-import { OtpContentStyles as styles } from './styles';
-import { OtpBuilder } from '../../forms/core';
-import { OtpSchema } from '../../forms/core/form-schemas';
-import { OtpFormValues } from '../../../views/auth/types/AuthFormTypes';
-
-/** Liabary*/
-import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
+import { OtpScreenStyles as styles } from './styles';
+import { OtpBuilder } from '../../../components/forms/core';
+import { OtpScreenProps } from '../../../models/auth-models/otp.model';
 
 /**Components */
-import { InputForm } from '../../forms/fields';
-import Button from '../../button/Button';
-import { useAuth } from '../../../context/auth-context/AuthContext';
-import { useToast } from '../../../context/toast-context/ToastContext';
-
-/**Types*/
-interface OtpContentProps {
-    phoneNumber?: string;
-    setOtpModal: React.Dispatch<React.SetStateAction<boolean>>;
-    isFourcedPassword?: boolean;
-}
+import { InputForm } from '../../../components/forms/fields';
+import Button from '../../../components/button/Button';
+import useOtpViewModel from '../../../viewmodels/auth-viewmodels/useOtpViewModel';
 
 /**Main export*/
-const OtpContent: React.FC<OtpContentProps> = ({
+const OtpScreen: React.FC<OtpScreenProps> = ({
     phoneNumber,
     setOtpModal,
     isFourcedPassword,
 }) => {
-    const { control, handleSubmit } = useForm<OtpFormValues>({
-        resolver: yupResolver(OtpSchema),
-        mode: 'onChange',
+    /**
+     * OTP ViewModel
+     */
+    const {
+        control, // react hook form control
+        timer, // otp resend timer
+        maskedNumber, // masked mobile number
+        isResendDisabled, // resend button state
+        handleSubmit, // form submit handler
+        onSubmit, // otp submit function
+        handleResendOtp, // resend otp handler
+    } = useOtpViewModel({
+        phoneNumber,
+        setOtpModal,
     });
-
-    const [timer, setTimer] = useState<number>(30);
-    const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
-
-    const { login } = useAuth();
-    const { showToast } = useToast();
-
-    useEffect(() => {
-        let interval: ReturnType<typeof setInterval>;
-
-        if (timer > 0) {
-            interval = setInterval(() => {
-                setTimer((prev) => prev - 1);
-            }, 1000);
-        } else {
-            setIsResendDisabled(false);
-        }
-
-        return () => clearInterval(interval);
-    }, [timer]);
-
-    const handleResendOtp = () => {
-        // Resend OTP API call here
-        console.log('Resend OTP');
-
-        // Reset timer
-        setTimer(30);
-        setIsResendDisabled(true);
-    };
-
-    const Token = '12345';
-
-    const OnSubmit = (data: any) => {
-        console.log('object', data);
-        showToast('success', 'Login successfully');
-        login({
-            Token: Token || null,
-            user: data || null,
-        });
-        setOtpModal(false);
-    };
-
-    const maskedNumber = phoneNumber
-        ? `${phoneNumber.slice(0, 2)}******${phoneNumber.slice(-2)}`
-        : '';
 
     return (
         <View style={styles.np_container}>
@@ -128,7 +81,7 @@ const OtpContent: React.FC<OtpContentProps> = ({
             <Button
                 {...{
                     title: 'Varify OTP',
-                    onPress: handleSubmit(OnSubmit),
+                    onPress: handleSubmit(onSubmit),
                     loading: false,
                     disabled: false,
                 }}
@@ -137,4 +90,4 @@ const OtpContent: React.FC<OtpContentProps> = ({
     );
 };
 
-export default OtpContent;
+export default OtpScreen;

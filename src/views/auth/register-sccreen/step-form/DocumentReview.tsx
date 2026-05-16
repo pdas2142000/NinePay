@@ -1,25 +1,17 @@
 /**React Imports */
-import {
-    ActivityIndicator,
-    BackHandler,
-    Text,
-    TouchableOpacity,
-    View,
-} from 'react-native';
-import React, { useEffect, useState } from 'react';
+import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
+import React from 'react';
 
 /*Local Import*/
 import { RegisterScreenStyles as styles } from '../styles';
 import { colors, IconProps, ms } from '../../../../theme';
-import { DocumentData, DocumentDataType, userInfo } from '../helper';
+import { DocumentData, userInfo } from '../helper';
 import TermsAndConditions from '../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
+import useDocumentReviewViewModel from '../../../../viewmodels/auth-viewmodels/useDocumentReviewViewModel';
 import {
-    useGetSingleDocument,
-    useGetUserDocuments,
-    useGetUserInformation,
-} from '../../../../viewmodels/auth-viewmodels/registerViewmodels';
-import { useUserProfile } from '../../../../context/user-profile-context/UserProfileContext';
-import { UserReviewResponse } from '../../../../models/auth-models/registerModal';
+    DocumentReviewProps,
+    extendedReviewData,
+} from '../../../../models/auth-models/documentReview.model';
 
 /**Components */
 import ImageBox from '../../../../components/image-box/ImageBox';
@@ -31,73 +23,26 @@ import StatusButton from '../../../../components/status-button/StatusButton';
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';
 
-interface DocumentReviewProps {
-    prevStep: () => void;
-}
-
-interface extendedReviewData extends UserReviewResponse {
-    fullName: string;
-    phone: string;
-    email: string;
-}
-
 /*Main export*/
 const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
-    const [isDocumentReviewModal, setIsDocumentReviewModal] =
-        useState<boolean>(false);
-    const [modalType, setModalType] = useState<string>('');
-    const [selectedItem, setSelectedItem] = useState<DocumentDataType | null>(
-        null,
-    );
-    const [documentId, setDocumentId] = useState<string | null>(null);
-
-    const { user, clearUser } = useUserProfile();
-    const { data: userResponseData } = useGetUserInformation(
-        user?.userId ?? '',
-    );
-    const { data: uplodedDocumentsData } = useGetUserDocuments(
-        user?.userId ?? '',
-    );
-    const { data: singleDocumentData, isPending } = useGetSingleDocument(
-        documentId ?? '',
-    );
-
-    const onModalClose = () => {
-        setIsDocumentReviewModal(false);
-        setModalType('');
-    };
-
-    const openModal = (
-        item: DocumentDataType | null,
-        type: string,
-        Id: string | null,
-    ) => {
-        setDocumentId(Id);
-        setSelectedItem(item);
-        setModalType(type);
-        setIsDocumentReviewModal(true);
-    };
-
-    const extractArratDocument =
-        uplodedDocumentsData?.documents?.map((item) => ({
-            fileName: item.originalFilename,
-            documentId: item.documentId,
-            documentType: item?.documentType,
-        })) ?? [];
-
-    useEffect(() => {
-        const backAction = () => {
-            clearUser();
-            return false; // allow default back action
-        };
-
-        const backHandler = BackHandler.addEventListener(
-            'hardwareBackPress',
-            backAction,
-        );
-
-        return () => backHandler.remove();
-    }, [clearUser]);
+    /**
+     * Document Review ViewModel
+     */
+    const {
+        modalType, // current modal type
+        isPending, // single document loading state
+        selectedItem, // selected document item
+        userResponseData, // user information data
+        singleDocumentData, // single document preview
+        isDocumentReviewModal, // modal visibility state
+        extractArratDocument, // extracted uploaded documents
+        documentId, // selected document id
+        setIsDocumentReviewModal, // modal state setter
+        openModal, // open modal handler
+        onModalClose, // close modal handler
+    } = useDocumentReviewViewModel({
+        prevStep,
+    });
 
     return (
         <View style={{ marginTop: ms(25) }}>

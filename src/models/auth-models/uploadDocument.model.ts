@@ -8,3 +8,12 @@ export interface UploadedFile {
     size: number;
     mimeType: string;
 };
+
+export interface UseUploadDocumentsProps {
+    userId: string;
+}
+
+export interface UploadDocumentPayload {
+    formData: FormData;
+    documentType: string;
+}

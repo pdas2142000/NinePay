@@ -1,8 +1,14 @@
+/**
+ * Profile details props
+ */
 export interface ProfileDetailsProps {
     nextStep: () => void;
     setStep: (step: number) => void;
 }
 
+/**
+ * Profile details form values
+ */
 export interface ProfileDetailsFormValues {
     fullname: string;
     email: string;
@@ -16,3 +22,4 @@ export interface ProfileDetailsFormValues {
     aadhaar_number: string;
     gstin?: any;
 }
+
