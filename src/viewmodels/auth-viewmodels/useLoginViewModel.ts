@@ -5,18 +5,20 @@ import { useCallback, useEffect, useState } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useNavigation } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 /**Local Import*/
 import { LoginSchema } from '../../components/forms/core';
+import {
+    getRememberLogin,
+    removeRememberLogin,
+    saveRememberLogin,
+} from '../../storage/remember.storage';
 
 /**Types*/
 export interface LoginFormValues {
     userId: string;
     password: string;
 }
-
-const STORAGE_KEY = 'REMEMBER_LOGIN'; // storage key
 
 /**Main Export */
 const useLoginViewModel = () => {
@@ -45,18 +47,15 @@ const useLoginViewModel = () => {
      */
     const loadRememberedData = useCallback(async () => {
         try {
-            const savedData = await AsyncStorage.getItem(STORAGE_KEY);
+            const data = await getRememberLogin();
 
-            if (savedData) {
-                const parsedData = JSON.parse(savedData);
-
+            if (data?.remember) {
+                setValue('userId', data.userId);
+                setValue('password', data.password);
                 setRemember(true);
-
-                setValue('userId', parsedData.userId || '');
-                setValue('password', parsedData.password || '');
             }
         } catch (error) {
-            console.log(error);
+            console.log('loadRememberedData Error:', error);
         }
     }, [setValue]);
 
@@ -73,9 +72,13 @@ const useLoginViewModel = () => {
     const onSubmit = async (data: LoginFormValues) => {
         try {
             if (remember) {
-                await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(data)); // save data
+                await saveRememberLogin({
+                    userId: data.userId,
+                    password: data.password,
+                    remember: true,
+                });
             } else {
-                await AsyncStorage.removeItem(STORAGE_KEY); // remove data
+                await removeRememberLogin();
             }
             setOtpModal(true); // set otp modal state
         } catch (error) {

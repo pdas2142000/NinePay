@@ -4,7 +4,7 @@ import {
     GetUserData,
     RemoveAuthUser,
     SetAuthToken,
-} from '../../storage/storage';
+} from '../../storage/auth.storage';
 
 /** Local Imports */
 type AuthContextType = {
