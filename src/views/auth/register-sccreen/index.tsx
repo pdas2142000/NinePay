@@ -1,6 +1,6 @@
 /**React Imports */
 import { View, ScrollView } from 'react-native';
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 
 /*Local Import*/
 import { RegisterScreenStyles as styles } from './styles';
@@ -12,67 +12,21 @@ import UploadDocumentForm from './step-form/UploadDocumentForm';
 import DocumentReview from './step-form/DocumentReview';
 import ProfileDetailsForm from './step-form/ProfileDetailsForm';
 import AnimateView from '../../../components/animate-view/AnimateView';
+import useRegisterViewModel from '../../../viewmodels/auth-viewmodels/useRegisterViewModel';
 
 /*Main export*/
 const RegisterScreen: React.FC = () => {
-    const [step, setStep] = useState<number>(1);
-
-    const scrollRef = useRef<ScrollView>(null);
-
-    const nextStep = () => {
-        if (step < 3) setStep(step + 1);
-    };
-
-    const prevStep = () => {
-        if (step > 1) setStep(step - 1);
-    };
-
-    const renderStepContent = () => {
-        switch (step) {
-            case 1:
-                return (
-                    <HeaderInfo
-                        {...{
-                            title: 'Enter Your ',
-                            subText: 'Personal Details ',
-                            description:
-                                'Enter personal details like name, phone, PAN, and Aadhaar for registration.',
-                        }}
-                    />
-                );
-            case 2:
-                return (
-                    <HeaderInfo
-                        {...{
-                            title: 'Upload Identity ',
-                            subText: 'Documents',
-                            description:
-                                'Please upload valid identity documents such as PAN and Aadhaar for verification purposes.',
-                        }}
-                    />
-                );
-            case 3:
-                return (
-                    <HeaderInfo
-                        {...{
-                            title: 'Review Your ',
-                            subText: 'Documents',
-                            description:
-                                'Review your details and documents before submitting your registration form.',
-                        }}
-                    />
-                );
-            default:
-                return null;
-        }
-    };
-
-    useEffect(() => {
-        scrollRef.current?.scrollTo({
-            y: 0,
-            animated: false,
-        });
-    }, [step]);
+    /**
+     * Register Screen ViewModel
+     */
+    const {
+        step, // current active registration step
+        nextStep, // move to next step
+        prevStep, // move to previous step
+        setStep, // manually update current step
+        scrollRef, // scrollview reference for auto scroll handling
+        stepInfo, // current step header information
+    } = useRegisterViewModel();
 
     return (
         <View style={styles.np_container}>
@@ -90,7 +44,7 @@ const RegisterScreen: React.FC = () => {
                         translateY={25}
                     >
                         <View style={styles.np_form_wrapper}>
-                            {renderStepContent()}
+                            <HeaderInfo {...stepInfo} />
                         </View>
                     </AnimateView>
                     <AnimateView

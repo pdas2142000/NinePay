@@ -13,7 +13,6 @@ import DistrictIcon from '@svgs/register/district.svg';
 import StateIcon from '@svgs/register/state.svg';
 import PincodeIcon from '@svgs/register/pincode.svg';
 import FullAddressIcon from '@svgs/register/location-home.svg';
-import GstIcon from '@svgs/register/gst.svg';
 import { KeyboardTypeOptions } from 'react-native';
 import { ProfileDetailsFormValues } from '../../../../models/auth-models/profileDetails.model';
 
@@ -146,17 +145,17 @@ export const ProfileDetailsBuilder = (
             Icon: FullAddressIcon,
             size: 18,
         },
-        {
-            name: 'gstin',
-            parent: 'Register',
-            type: 'text',
-            label: true,
-            placeholder: true,
-            control: control,
-            Icon: GstIcon,
-            size: 18,
-            length: 15,
-        },
+        // {
+        //     name: 'gstin',
+        //     parent: 'Register',
+        //     type: 'text',
+        //     label: true,
+        //     placeholder: true,
+        //     control: control,
+        //     Icon: GstIcon,
+        //     size: 18,
+        //     length: 15,
+        // },
         {
             name: 'pan_number',
             parent: 'Register',
