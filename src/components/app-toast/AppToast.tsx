@@ -1,6 +1,6 @@
 /**React Imports */
-import React, { useEffect, useRef } from 'react';
-import { Animated, Modal, Text, TouchableOpacity, View } from 'react-native';
+import React, { useEffect } from 'react';
+import { Modal, Text, TouchableOpacity, View } from 'react-native';
 
 /*Local Import*/
 import { useToast } from '../../context/toast-context/ToastContext';
@@ -13,46 +13,61 @@ import ErrorIcon from '@svgs/error_cross.svg';
 import InfoIcon from '@svgs/info.svg';
 import CrossIcon from '@svgs/cross.svg';
 
+import Animated, {
+    useSharedValue,
+    useAnimatedStyle,
+    withTiming,
+    withSpring,
+    Easing,
+} from 'react-native-reanimated';
+
 /*Main export*/
 const AppToast = () => {
     const { toast, hideToast } = useToast();
 
-    const scaleAnim = useRef(new Animated.Value(0)).current;
-
-    const opacityAnim = useRef(new Animated.Value(0)).current;
+    /**
+     * Reanimated Values
+     */
+    const scale = useSharedValue(0.8);
+    const opacity = useSharedValue(0);
 
     useEffect(() => {
         if (toast.visible) {
-            Animated.parallel([
-                Animated.spring(scaleAnim, {
-                    toValue: 1,
-                    friction: 6,
-                    tension: 80,
-                    useNativeDriver: true,
-                }),
+            /**
+             * Show Animation
+             */
+            scale.value = withSpring(1, {
+                damping: 12,
+                stiffness: 120,
+            });
 
-                Animated.timing(opacityAnim, {
-                    toValue: 1,
-                    duration: 250,
-                    useNativeDriver: true,
-                }),
-            ]).start();
+            opacity.value = withTiming(1, {
+                duration: 250,
+                easing: Easing.out(Easing.ease),
+            });
         } else {
-            Animated.parallel([
-                Animated.timing(scaleAnim, {
-                    toValue: 0,
-                    duration: 200,
-                    useNativeDriver: true,
-                }),
+            /**
+             * Hide Animation
+             */
+            scale.value = withTiming(0.8, {
+                duration: 180,
+            });
 
-                Animated.timing(opacityAnim, {
-                    toValue: 0,
-                    duration: 200,
-                    useNativeDriver: true,
-                }),
-            ]).start();
+            opacity.value = withTiming(0, {
+                duration: 180,
+            });
         }
-    }, [toast.visible, scaleAnim, opacityAnim]);
+    }, [toast.visible, scale, opacity]);
+
+    /**
+     * Animated Style
+     */
+    const animatedStyle = useAnimatedStyle(() => {
+        return {
+            opacity: opacity.value,
+            transform: [{ scale: scale.value }],
+        };
+    });
 
     const getToastIcon = () => {
         switch (toast.type) {
@@ -94,15 +109,7 @@ const AppToast = () => {
             statusBarTranslucent
         >
             <View pointerEvents="box-none" style={styles.np_toast_container}>
-                <Animated.View
-                    style={[
-                        styles.np_toast_box,
-                        {
-                            opacity: opacityAnim,
-                            transform: [{ scale: scaleAnim }],
-                        },
-                    ]}
-                >
+                <Animated.View style={[styles.np_toast_box, animatedStyle]}>
                     <View style={styles.np_toast_content}>
                         {getToastIcon()}
                         <Text

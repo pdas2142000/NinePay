@@ -35,7 +35,7 @@ const RegisterScreen: React.FC = () => {
                             title: 'Enter Your ',
                             subText: 'Personal Details ',
                             description:
-                                'Enter your personal details such as name, phone number, PAN, and Aadhaar to begin registration.',
+                                'Enter personal details like name, phone, PAN, and Aadhaar for registration.',
                         }}
                     />
                 );

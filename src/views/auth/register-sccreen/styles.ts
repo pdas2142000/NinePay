@@ -75,9 +75,9 @@ export const RegisterScreenStyles = StyleSheet.create({
     },
     np_header_description: {
         fontFamily: fonts.Font_500,
-        fontSize: ms(13),
-        color: colors.np_gray + '8A',
-        lineHeight: ms(16),
+        fontSize: ms(14),
+        color: colors.np_text + '80',
+        lineHeight: ms(18),
     },
     np_form_content: {
         marginTop: ms(32),

@@ -9,8 +9,8 @@ export const splashScreenStyles = StyleSheet.create({
         alignItems: 'center',
     },
     np_logo_box: {
-        width: isTab ? ms(200) : ms(150),
-        height: isTab ? ms(150) : ms(100),
+        width: isTab ? ms(200) : ms(160),
+        height: isTab ? ms(150) : ms(160),
     },
     np_image: {
         width: '100%',

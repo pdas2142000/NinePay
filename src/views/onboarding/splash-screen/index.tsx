@@ -4,19 +4,24 @@ import React from 'react';
 
 /*Local Import*/
 import { splashScreenStyles as styles } from './styles';
-import { colors, ms } from '../../../theme';
+import Animated from 'react-native-reanimated';
+import { colors } from '../../../theme';
+import useSplashViewmodel from '../../../viewmodels/startup-viewmodels/useSplashViewmodel';
 
 /*Main export*/
 const SplashScreen: React.FC = () => {
+    const { animatedLogoStyle } = useSplashViewmodel();
+
     return (
         <View style={styles.np_container}>
-            <View style={styles.np_logo_box}>
+            <Animated.View style={[styles.np_logo_box, animatedLogoStyle]}>
                 <Image
                     source={require('@images/Logo.png')}
                     style={styles.np_image}
+                    resizeMode="contain"
                 />
-            </View>
-            <ActivityIndicator size={ms(20)} color={colors.np_primary} />
+            </Animated.View>
+            <ActivityIndicator size={20} color={colors.np_primary} />
         </View>
     );
 };

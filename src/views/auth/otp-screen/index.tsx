@@ -80,7 +80,7 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
             )}
             <Button
                 {...{
-                    title: 'Varify OTP',
+                    title: 'Verify OTP',
                     onPress: handleSubmit(onSubmit),
                     loading: false,
                     disabled: false,

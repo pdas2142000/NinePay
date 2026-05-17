@@ -1,53 +1,25 @@
 /**React Imports */
-import {
-    View,
-    Image,
-    Text,
-    TouchableOpacity,
-    ScrollView,
-    Animated,
-    Easing,
-} from 'react-native';
-import React, { useCallback, useEffect, useRef } from 'react';
+import { View, Image, Text, TouchableOpacity, ScrollView } from 'react-native';
+import React from 'react';
 
 /*Local Import*/
 import { WelcomeScreenStyles as styles } from './styles';
 import { colors, IconProps, ms } from '../../../theme';
 
+import useWelcomeViewmodel from '../../../viewmodels/startup-viewmodels/useWelcomeViewmodel';
 /** Liabary*/
 import LinearGradient from 'react-native-linear-gradient';
-import { useNavigation } from '@react-navigation/native';
 
 /*Icons*/
 import RightIcon from '@svgs/right.svg';
+import Animated from 'react-native-reanimated';
 
 /*Main export*/
 const WelcomeScreen: React.FC = () => {
-    const Navigation = useNavigation<any>();
-    const translateX = useRef(new Animated.Value(0)).current;
-
-    useEffect(() => {
-        Animated.loop(
-            Animated.sequence([
-                Animated.timing(translateX, {
-                    toValue: 4,
-                    duration: 600,
-                    easing: Easing.inOut(Easing.ease),
-                    useNativeDriver: true,
-                }),
-                Animated.timing(translateX, {
-                    toValue: -1,
-                    duration: 600,
-                    easing: Easing.inOut(Easing.ease),
-                    useNativeDriver: true,
-                }),
-            ]),
-        ).start();
-    });
-
-    const onNavigationScreen = useCallback(() => {
-        Navigation.navigate('LoginScreen');
-    }, [Navigation]);
+    /**
+     * Welcome ViewModel
+     */
+    const { arrowAnimatedStyle, onNavigationScreen } = useWelcomeViewmodel();
 
     return (
         <View style={styles.np_container}>
@@ -80,9 +52,7 @@ const WelcomeScreen: React.FC = () => {
                         >
                             <Text style={styles.np_btn_text}>Get Started</Text>
                             <View style={styles.np_btn_icon}>
-                                <Animated.View
-                                    style={{ transform: [{ translateX }] }}
-                                >
+                                <Animated.View style={arrowAnimatedStyle}>
                                     <RightIcon
                                         {...IconProps(ms(22))}
                                         fill={colors.np_white}

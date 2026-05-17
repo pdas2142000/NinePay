@@ -36,7 +36,7 @@ const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
     const { showToast } = useToast();
 
     const pdfUrl = `${config.API_URL}/api/v1/users/${user?.userId}/declaration/preview`;
-
+    
     const onNavigationScreen = useCallback(
         (title?: string, subtext?: string) => {
             Navigation.replace('ThankYouScreen', {
