@@ -1,20 +1,14 @@
 /**React Imports */
-import { View, Text, TouchableOpacity, Platform } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
 
 /*Local Import*/
 import { FileUploadFormstyles as styles } from './styles';
 import Formfields from '../../core/formFields.json';
 import { colors, IconProps } from '../../../../theme';
-import {
-    formatFileSize,
-    requestCameraPermission,
-    requestGalleryPermission,
-} from './helper';
 
 /** Liabary*/
 import { Controller } from 'react-hook-form';
-import ImagePicker from 'react-native-image-crop-picker';
 
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';
@@ -27,6 +21,11 @@ import TrashIcon from '@svgs/register/trash.svg';
 /*Components*/
 import ActionModal from '../../../action-modal/ActionModal';
 import PreviewImageBox from '../../../modal-content/preview-image-box/PreviewImageBox';
+import {
+    openCamera,
+    openGallery,
+} from '../../../../services/media/image.service';
+import { formatFileSize } from '../../../../utils/formatFileSize';
 
 /*Types*/
 interface FileUploadFormProps {
@@ -81,50 +80,23 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             ? 'Choose Upload Option '
             : 'Edit Document';
 
-    const openCamera = async (onChange: (value: any) => void) => {
+    const handleCamera = async (onChange: (value: any) => void) => {
         try {
-            const permission = await requestCameraPermission();
-
-            if (!permission) {
-                return;
-            }
-
-            const clickedImage = await ImagePicker.openCamera({
-                width: 400,
-                height: 400,
-                cropping: true,
-                compressImageQuality: 0.6,
-                mediaType: 'photo',
-            });
-
-            onChange(clickedImage);
+            const image = await openCamera();
+            onChange(image);
             setShowPreviewModal(false);
         } catch (error) {
-            console.log('Camera error:', error);
+            console.log(error);
         }
     };
 
-    const openGallery = async (onChange: (value: any) => void) => {
+    const handleGallery = async (onChange: (value: any) => void) => {
         try {
-            const permission = await requestGalleryPermission();
-
-            if (!permission) {
-                console.log('Permission denied');
-                return;
-            }
-
-            const img = await ImagePicker.openPicker({
-                width: 400,
-                height: 400,
-                mediaType: 'photo',
-                cropping: Number(Platform.Version) >= 29,
-                compressImageQuality: 0.6,
-            });
-
-            onChange(img);
+            const image = await openGallery();
+            onChange(image);
             setShowPreviewModal(false);
-        } catch (e) {
-            console.log('Gallery Error =>', e);
+        } catch (error) {
+            console.log(error);
         }
     };
 
@@ -366,7 +338,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                             style={styles.np_button}
                                             onPress={() => {
                                                 onResetStatus?.();
-                                                openGallery(onChange);
+                                                handleGallery(onChange);
                                             }}
                                         >
                                             <Text style={styles.np_button_text}>
@@ -378,7 +350,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                             style={styles.np_button}
                                             onPress={() => {
                                                 onResetStatus?.();
-                                                openCamera(onChange);
+                                                handleCamera(onChange);
                                             }}
                                         >
                                             <Text style={styles.np_button_text}>
