@@ -7,6 +7,10 @@ export const TermsAndConditionsStyles = StyleSheet.create({
         height: Dimensions.get('window').height - ms(180),
         backgroundColor: colors.np_white,
     },
+    np_pdf: {
+        flex: 1,
+        width: '100%',
+    },
     np_heading: {
         fontSize: ms(15),
         fontFamily: haddingFonts.Font_600,

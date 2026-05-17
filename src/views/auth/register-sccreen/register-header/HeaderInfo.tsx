@@ -6,7 +6,6 @@ import React from 'react';
 import { RegisterScreenStyles as styles } from '../styles';
 import { colors } from '../../../../theme';
 
-
 /*Types*/
 interface HeaderInfoProps {
     title: string;

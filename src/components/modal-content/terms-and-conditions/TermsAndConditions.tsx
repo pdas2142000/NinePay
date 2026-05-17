@@ -1,5 +1,5 @@
 /**React Imports */
-import { Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import React, { useCallback, useState } from 'react';
 
 /*Local Import*/
@@ -9,6 +9,7 @@ import { config } from '../../../config/config';
 import { colors, IconProps } from '../../../theme';
 import { useToast } from '../../../context/toast-context/ToastContext';
 import { useAgreeDeclaration } from '../../../services/auth/auth.query';
+import { replace } from '../../../navigation/navigationService';
 
 /**Icons */
 import CheckIcon from '@svgs/check.svg';
@@ -17,8 +18,7 @@ import CheckIcon from '@svgs/check.svg';
 import Button from '../../button/Button';
 
 /*Liabary*/
-import { WebView } from 'react-native-webview';
-import { replace } from '../../../navigation/navigationService';
+import Pdf from 'react-native-pdf';
 
 interface TermsAndConditionsProps {
     setIsDocumentReviewModal: React.Dispatch<React.SetStateAction<boolean>>;
@@ -64,19 +64,21 @@ const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
 
     return (
         <View style={styles.np_container}>
-            <WebView
+            <Pdf
                 source={{
-                    uri: `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(
-                        pdfUrl,
-                    )}`,
+                    uri: pdfUrl,
+                    cache: true,
                 }}
-                style={{ flex: 1 }}
-                javaScriptEnabled
-                domStorageEnabled
-                startInLoadingState
-                scalesPageToFit={true}
-                setBuiltInZoomControls={true}
-                setDisplayZoomControls={false}
+                style={styles.np_pdf}
+                trustAllCerts={false}
+                enablePaging={false}
+                enableRTL={false}
+                horizontal={false}
+                spacing={10}
+                fitPolicy={0}
+                renderActivityIndicator={() => (
+                    <ActivityIndicator size="large" />
+                )}
             />
 
             <View style={styles.np_checkbox_wrapper}>
