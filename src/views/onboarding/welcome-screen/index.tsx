@@ -13,6 +13,7 @@ import LinearGradient from 'react-native-linear-gradient';
 /*Icons*/
 import RightIcon from '@svgs/right.svg';
 import Animated from 'react-native-reanimated';
+import AnimateView from '../../../components/animate-view/AnimateView';
 
 /*Main export*/
 const WelcomeScreen: React.FC = () => {
@@ -31,35 +32,55 @@ const WelcomeScreen: React.FC = () => {
                 style={styles.np_content}
             >
                 <ScrollView showsVerticalScrollIndicator={false}>
-                    <View style={styles.np_image_box}>
+                    <AnimateView
+                        {...{
+                            delay: 100,
+                            style: styles.np_image_box,
+                        }}
+                    >
                         <Image
                             source={require('@images/stater_screen.png')}
                             style={styles.np_image}
                         />
-                    </View>
+                    </AnimateView>
                     <View style={styles.np_stater_text_container}>
-                        <Text style={styles.np_stater_header}>
-                            Welcome To NinePay!
-                        </Text>
-                        <Text style={styles.np_stater_text}>
-                            India’s PIN-based fintech super app enabling
-                            partners to earn stable, scalable B2B income easily.
-                        </Text>
-                        <TouchableOpacity
-                            activeOpacity={0.6}
-                            style={styles.np_btn}
-                            onPress={onNavigationScreen}
+                        <AnimateView delay={250}>
+                            <Text style={styles.np_stater_header}>
+                                Welcome To NinePay!
+                            </Text>
+                        </AnimateView>
+                        <AnimateView delay={400}>
+                            <Text style={styles.np_stater_text}>
+                                India’s PIN-based fintech super app enabling
+                                partners to earn stable, scalable B2B income
+                                easily.
+                            </Text>
+                        </AnimateView>
+                        <AnimateView
+                            {...{
+                                delay: 550,
+                                initialScale: 0.85,
+                                scale: 1,
+                            }}
                         >
-                            <Text style={styles.np_btn_text}>Get Started</Text>
-                            <View style={styles.np_btn_icon}>
-                                <Animated.View style={arrowAnimatedStyle}>
-                                    <RightIcon
-                                        {...IconProps(ms(22))}
-                                        fill={colors.np_white}
-                                    />
-                                </Animated.View>
-                            </View>
-                        </TouchableOpacity>
+                            <TouchableOpacity
+                                activeOpacity={0.6}
+                                style={styles.np_btn}
+                                onPress={onNavigationScreen}
+                            >
+                                <Text style={styles.np_btn_text}>
+                                    Get Started
+                                </Text>
+                                <View style={styles.np_btn_icon}>
+                                    <Animated.View style={arrowAnimatedStyle}>
+                                        <RightIcon
+                                            {...IconProps(ms(22))}
+                                            fill={colors.np_white}
+                                        />
+                                    </Animated.View>
+                                </View>
+                            </TouchableOpacity>
+                        </AnimateView>
                     </View>
                 </ScrollView>
             </LinearGradient>

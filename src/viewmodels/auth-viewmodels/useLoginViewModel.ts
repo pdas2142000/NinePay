@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from 'react';
 
 /** Liabary*/
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useNavigation } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
 
 /**Local Import*/
@@ -13,13 +12,13 @@ import {
     removeRememberLogin,
     saveRememberLogin,
 } from '../../storage/remember.storage';
+import { navigate } from '../../navigation/navigationService';
 
 /**Types */
 import { LoginFormValues } from '../../models/auth-models/login.model';
 
 /**Main Export */
 const useLoginViewModel = () => {
-    const Navigation = useNavigation<any>(); // navigation hook
 
     const [remember, setRemember] = useState<boolean>(false); // remember state
     const [otpModal, setOtpModal] = useState<boolean>(false); // otp modal state
@@ -64,6 +63,11 @@ const useLoginViewModel = () => {
     }, [loadRememberedData]);
 
     /**
+     * Forced password if user login frist time
+     */
+    const isFourcedPassword = false;
+
+    /**
      * Handle form submit
      */
     const onSubmit = async (data: LoginFormValues) => {
@@ -77,7 +81,12 @@ const useLoginViewModel = () => {
             } else {
                 await removeRememberLogin();
             }
-            setOtpModal(true); // set otp modal state
+            if (isFourcedPassword) {
+                navigate('ChangePasswordScreen', {
+                    phoneNumber: data.userId,
+                    isFourcedPassword,
+                });
+            } else setOtpModal(true); // set otp modal state
         } catch (error) {
             console.log(error); // log error
         }
@@ -87,13 +96,8 @@ const useLoginViewModel = () => {
      * Navigate to forgot screen
      */
     const navigateForgot = useCallback(() => {
-        Navigation.navigate('ForgotScreen');
-    }, [Navigation]);
-
-    /**
-     * Forced password if user login frist time
-     */
-    const isFourcedPassword = false;
+        navigate('ForgotScreen');
+    }, []);
 
     /**
      * Close otp modal

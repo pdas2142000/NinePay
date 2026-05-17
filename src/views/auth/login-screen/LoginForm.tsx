@@ -15,6 +15,7 @@ import CheckIcon from '@svgs/check.svg';
 import Button from '../../../components/button/Button';
 import ActionModal from '../../../components/action-modal/ActionModal';
 import OtpScreen from '../otp-screen';
+import AnimateView from '../../../components/animate-view/AnimateView';
 
 /*Main export*/
 const LoginForm: React.FC = () => {
@@ -71,19 +72,21 @@ const LoginForm: React.FC = () => {
                     <Text style={styles.np_forgot_text}>Forgot password?</Text>
                 </TouchableOpacity>
             </View>
-            <Button
-                {...{
-                    title: 'Login',
-                    onPress: handleSubmit(onSubmit),
-                    loading: false,
-                    disabled: false,
-                }}
-            />
+            <AnimateView delay={550} initialScale={0.9}>
+                <Button
+                    {...{
+                        title: 'Login',
+                        onPress: handleSubmit(onSubmit),
+                        loading: false,
+                        disabled: false,
+                    }}
+                />
+            </AnimateView>
             <ActionModal
                 {...{
                     isModalVisible: otpModal,
                     setIsModalVisible: setOtpModal,
-                    header: 'Varifay OTP',
+                    header: 'Verifay OTP',
                     onCloseModal: onModalClose,
                     isModalCenter: false,
                 }}

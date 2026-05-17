@@ -11,6 +11,7 @@ import { OtpScreenProps } from '../../../models/auth-models/otp.model';
 import { InputForm } from '../../../components/forms/fields';
 import Button from '../../../components/button/Button';
 import useOtpViewModel from '../../../viewmodels/auth-viewmodels/useOtpViewModel';
+import AnimateView from '../../../components/animate-view/AnimateView';
 
 /**Main export*/
 const OtpScreen: React.FC<OtpScreenProps> = ({
@@ -36,56 +37,66 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
 
     return (
         <View style={styles.np_container}>
-            <Text style={styles.np_text}>
-                We’ve sent a verification code to your registered mobile number
-                ending in {maskedNumber}. Please enter the OTP below to
-                continue.
-            </Text>
-            {OtpBuilder(control).map((item, index) => {
-                if (item.type === 'text') {
-                    return <InputForm key={index} {...item} />;
-                }
-            })}
+            <AnimateView delay={100}>
+                <Text style={styles.np_text}>
+                    We’ve sent a verification code to your registered mobile
+                    number ending in {maskedNumber}. Please enter the OTP below
+                    to continue.
+                </Text>
+            </AnimateView>
+            <AnimateView delay={250}>
+                {OtpBuilder(control).map((item, index) => {
+                    if (item.type === 'text') {
+                        return <InputForm key={index} {...item} />;
+                    }
+                })}
+            </AnimateView>
             {isFourcedPassword ? (
-                <View style={styles.np_info_footer_box}>
-                    <View style={styles.np_info_circle} />
-                    <View style={styles.np_info_text_box}>
-                        <Text style={styles.np_info_footer_text}>
-                            This OTP is valid for one-time verification only. If
-                            you enter an incorrect OTP, please log in again
-                            using your new password.
-                        </Text>
-                    </View>
-                </View>
-            ) : (
-                <View style={styles.np_resend_box}>
-                    <Text style={styles.np_resend_text}>
-                        Don't receive OTP?
-                    </Text>
-                    {isResendDisabled ? (
-                        <Text style={styles.np_resend_text_link}>
-                            Resend in {timer}s
-                        </Text>
-                    ) : (
-                        <TouchableOpacity
-                            activeOpacity={0.8}
-                            onPress={handleResendOtp}
-                        >
-                            <Text style={styles.np_resend_text_link}>
-                                Resend OTP
+                <AnimateView delay={400} initialScale={0.95}>
+                    <View style={styles.np_info_footer_box}>
+                        <View style={styles.np_info_circle} />
+                        <View style={styles.np_info_text_box}>
+                            <Text style={styles.np_info_footer_text}>
+                                This OTP is valid for one-time verification
+                                only. If you enter an incorrect OTP, please log
+                                in again using your new password.
                             </Text>
-                        </TouchableOpacity>
-                    )}
-                </View>
+                        </View>
+                    </View>
+                </AnimateView>
+            ) : (
+                <AnimateView delay={400}>
+                    <View style={styles.np_resend_box}>
+                        <Text style={styles.np_resend_text}>
+                            Don't receive OTP?
+                        </Text>
+                        {isResendDisabled ? (
+                            <Text style={styles.np_resend_text_link}>
+                                Resend in {timer}s
+                            </Text>
+                        ) : (
+                            <TouchableOpacity
+                                activeOpacity={0.8}
+                                onPress={handleResendOtp}
+                            >
+                                <Text style={styles.np_resend_text_link}>
+                                    Resend OTP
+                                </Text>
+                            </TouchableOpacity>
+                        )}
+                    </View>
+                </AnimateView>
             )}
-            <Button
-                {...{
-                    title: 'Verify OTP',
-                    onPress: handleSubmit(onSubmit),
-                    loading: false,
-                    disabled: false,
-                }}
-            />
+            <AnimateView delay={550} initialScale={0.9}>
+                <Button
+                    {...{
+                        title: 'Verify OTP',
+                        onPress: handleSubmit(onSubmit),
+                        loading: false,
+                        disabled: false,
+                    }}
+                />
+            </AnimateView>
         </View>
     );
 };

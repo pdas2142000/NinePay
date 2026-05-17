@@ -9,12 +9,15 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import NetInfo from '@react-native-community/netinfo';
 
 /** Local Imports */
-import { AuthProvider } from './src/context/auth-context/AuthContext';
 import NetworkErrorScreen from './src/views/onboarding/network-error-screen';
 import AppNavigation from './src/navigation/stack-navigation';
 import { UserProfileProvider } from './src/context/user-profile-context/UserProfileContext';
-import { ToastProvider } from './src/context/toast-context/ToastContext';
 import AppToast from './src/components/app-toast/AppToast';
+import { navigationRef } from './src/navigation/navigationService';
+
+/**Context */
+import { ToastProvider } from './src/context/toast-context/ToastContext';
+import { AuthProvider } from './src/context/auth-context/AuthContext';
 
 /**
  * App Entry Point
@@ -40,17 +43,16 @@ const App = () => {
                     <QueryClientProvider client={queryClient}>
                         {IsConnected ? (
                             <>
-                            <ToastProvider>
-
-                                <NavigationContainer>
-                                    <UserProfileProvider>
-                                        <AuthProvider>
-                                            <AppNavigation />
-                                        </AuthProvider>
-                                    </UserProfileProvider>
-                                </NavigationContainer>
-                                <AppToast/>
-                            </ToastProvider>
+                                <ToastProvider>
+                                    <NavigationContainer ref={navigationRef}>
+                                        <UserProfileProvider>
+                                            <AuthProvider>
+                                                <AppNavigation />
+                                            </AuthProvider>
+                                        </UserProfileProvider>
+                                    </NavigationContainer>
+                                    <AppToast />
+                                </ToastProvider>
                             </>
                         ) : (
                             <NetworkErrorScreen />

@@ -10,7 +10,6 @@ import { useToast } from '../../context/toast-context/ToastContext';
 /** Liabary */
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
-import { useNavigation } from '@react-navigation/native';
 
 /**Type */
 import {
@@ -18,13 +17,12 @@ import {
     SetNewPasswordFormProps,
     SetNewPasswordPayload,
 } from '../../models/auth-models/setNewPassword.model';
+import { replace } from '../../navigation/navigationService';
 
 /**Main Export */
 const useSetNewPasswordViewModel = ({
     phoneNumber,
 }: SetNewPasswordFormProps) => {
-    const navigation = useNavigation<any>();
-
     const { showToast } = useToast();
 
     /**
@@ -40,7 +38,7 @@ const useSetNewPasswordViewModel = ({
     /**
      * Form Hook
      */
-    const { control, handleSubmit, getValues } = useForm<SetNewPassword>({
+    const { control, handleSubmit } = useForm<SetNewPassword>({
         resolver: yupResolver(SetNewPasswordSchema),
         mode: 'onChange',
     });
@@ -55,12 +53,12 @@ const useSetNewPasswordViewModel = ({
      */
     const onNavigationScreen = useCallback(
         (title?: string, subtext?: string) => {
-            navigation.replace('ThankYouScreen', {
+            replace('ThankYouScreen', {
                 title,
                 subtext,
             });
         },
-        [navigation],
+        [],
     );
 
     /**
@@ -82,14 +80,12 @@ const useSetNewPasswordViewModel = ({
      * Resend OTP
      */
     const handleResendOtp = () => {
-        const values = getValues();
-        const payload: SetNewPasswordPayload = {
-            newPassword: values.password || '',
-            otp: values.otp || '',
-            usernameOrMobile: phoneNumber,
-        };
-
-        console.log('resend_payload', payload);
+        // const values = getValues();
+        // const payload: SetNewPasswordPayload = {
+        //     newPassword: values.password || '',
+        //     otp: values.otp || '',
+        //     usernameOrMobile: phoneNumber,
+        // };
 
         /**
          * Call Resend OTP API Here

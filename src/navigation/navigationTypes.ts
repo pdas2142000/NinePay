@@ -16,7 +16,10 @@ export type AuthStackParamList = {
     WelcomeScreen: undefined;
     RegisterScreen: undefined;
     ForgotScreen: undefined;
-    ThankYouScreen: undefined;
+    ThankYouScreen: {
+        title?: string;
+        subtext?: string;
+    };
     ChangePasswordScreen: undefined;
     SetNewPasswordScreen: undefined;
 };

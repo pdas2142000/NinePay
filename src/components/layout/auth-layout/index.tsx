@@ -1,16 +1,19 @@
 /**React Imports */
 import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
-import React, { useCallback } from 'react';
+import React from 'react';
 
 /*Local Import*/
 import { AuthLayoutStyles as styles } from './styles';
-
-/** Liabary*/
-import { useNavigation } from '@react-navigation/native';
+import {
+    goBack,
+    navigate,
+    RootStackParamList,
+} from '../../../navigation/navigationService';
 
 /** Icons */
 import LeftIcon from '@svgs/left.svg';
 import { colors, IconProps } from '../../../theme';
+import AnimateView from '../../animate-view/AnimateView';
 
 /*Types*/
 interface AuthLayoutProps {
@@ -20,7 +23,7 @@ interface AuthLayoutProps {
     footerText?: string;
     footerLink?: string;
     isGoback?: boolean;
-    screenName?: string;
+    screenName?: keyof RootStackParamList;
 }
 
 /*Main export*/
@@ -33,12 +36,6 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     isGoback,
     screenName,
 }) => {
-    const Navigation = useNavigation<any>();
-
-    const onNavigationScreen = useCallback(() => {
-        Navigation.goBack();
-    }, [Navigation]);
-
     return (
         <View style={styles.np_container}>
             <ScrollView
@@ -47,51 +44,67 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
             >
                 <View style={styles.np_content}>
                     <View style={{ flexGrow: 1 }}>
-                        <View style={styles.np_image_box}>
+                        <AnimateView delay={100} style={styles.np_image_box}>
                             <Image
                                 source={require('@images/Logo.png')}
                                 style={styles.np_image}
                             />
-                        </View>
-                        <View style={styles.np_title_container}>
+                        </AnimateView>
+                        <AnimateView
+                            delay={250}
+                            style={styles.np_title_container}
+                        >
                             <Text style={styles.np_title}>{title}</Text>
                             <Text style={styles.np_sub_text}>{subText}</Text>
-                        </View>
-                        <View style={styles.np_form_wrapper}>
-                            {children}
-                            {isGoback && (
-                                <TouchableOpacity
-                                    activeOpacity={0.8}
-                                    onPress={onNavigationScreen}
-                                    style={styles.np_goback_container}
-                                >
-                                    <LeftIcon
-                                        {...IconProps(17)}
-                                        fill={colors.np_text}
-                                    />
-                                    <Text style={styles.np_goback_link}>
-                                        Go Back
-                                    </Text>
-                                </TouchableOpacity>
-                            )}
-                        </View>
+                        </AnimateView>
+                        <AnimateView delay={400} style={styles.np_form_wrapper}>
+                            <>
+                                {children}
+
+                                {isGoback && (
+                                    <AnimateView delay={650}>
+                                        <TouchableOpacity
+                                            activeOpacity={0.8}
+                                            onPress={() => goBack()}
+                                            style={styles.np_goback_container}
+                                        >
+                                            <LeftIcon
+                                                {...IconProps(17)}
+                                                fill={colors.np_text}
+                                            />
+
+                                            <Text style={styles.np_goback_link}>
+                                                Go Back
+                                            </Text>
+                                        </TouchableOpacity>
+                                    </AnimateView>
+                                )}
+                            </>
+                        </AnimateView>
 
                         {!isGoback && (
-                            <View style={styles.np_footer_container}>
+                            <AnimateView
+                                {...{
+                                    delay: 650,
+                                    style: styles.np_footer_container,
+                                }}
+                            >
                                 <Text style={styles.np_text}>
                                     {footerText || ''}
                                 </Text>
                                 <TouchableOpacity
                                     activeOpacity={0.8}
-                                    onPress={() =>
-                                        Navigation.navigate(screenName)
-                                    }
+                                    onPress={() => {
+                                        if (screenName) {
+                                            navigate(screenName);
+                                        }
+                                    }}
                                 >
                                     <Text style={styles.np_link}>
                                         {footerLink || ''}
                                     </Text>
                                 </TouchableOpacity>
-                            </View>
+                            </AnimateView>
                         )}
                     </View>
                 </View>

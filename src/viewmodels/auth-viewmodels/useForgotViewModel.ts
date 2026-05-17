@@ -9,18 +9,16 @@ import { useToast } from '../../context/toast-context/ToastContext';
 /**Liabary */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useNavigation } from '@react-navigation/native';
 
 /**Types */
 import {
     ForgetFormValues,
     ForgotPayload,
 } from '../../models/auth-models/forgot.model';
+import { navigate } from '../../navigation/navigationService';
 
 /**Main Export */
 const useForgotViewModel = () => {
-    const Navigation = useNavigation<any>();
-
     const { showToast } = useToast();
 
     /**
@@ -45,10 +43,10 @@ const useForgotViewModel = () => {
      * Navigate Screen
      */
     const onScreenNavigation = useCallback(() => {
-        Navigation.navigate('SetNewPasswordScreen', {
+        navigate('SetNewPasswordScreen', {
             phoneNumber,
         });
-    }, [Navigation, phoneNumber]);
+    }, [phoneNumber]);
 
     /**
      * Submit Handler

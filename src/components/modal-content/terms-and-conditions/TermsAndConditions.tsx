@@ -17,8 +17,8 @@ import CheckIcon from '@svgs/check.svg';
 import Button from '../../button/Button';
 
 /*Liabary*/
-import { useNavigation } from '@react-navigation/native';
 import { WebView } from 'react-native-webview';
+import { replace } from '../../../navigation/navigationService';
 
 interface TermsAndConditionsProps {
     setIsDocumentReviewModal: React.Dispatch<React.SetStateAction<boolean>>;
@@ -30,21 +30,20 @@ const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
 }) => {
     const [isChecked, setIsChecked] = useState<boolean>(false);
 
-    const Navigation = useNavigation<any>();
     const { user } = useUserProfile();
     const { mutate, isPending } = useAgreeDeclaration(user?.userId ?? '');
     const { showToast } = useToast();
 
     const pdfUrl = `${config.API_URL}/api/v1/users/${user?.userId}/declaration/preview`;
-    
+
     const onNavigationScreen = useCallback(
         (title?: string, subtext?: string) => {
-            Navigation.replace('ThankYouScreen', {
+            replace('ThankYouScreen', {
                 title: title,
                 subtext: subtext,
             });
         },
-        [Navigation],
+        [],
     );
 
     const onAgreementSubmit = () => {

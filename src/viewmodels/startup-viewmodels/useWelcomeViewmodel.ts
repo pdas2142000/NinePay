@@ -7,11 +7,9 @@ import {
     withSequence,
     withTiming,
 } from 'react-native-reanimated';
-import { useNavigation } from '@react-navigation/native';
+import { navigate } from '../../navigation/navigationService';
 
 const useWelcomeViewmodel = () => {
-    const Navigation = useNavigation<any>();
-
     /**
      * Button Arrow Animation
      */
@@ -51,8 +49,8 @@ const useWelcomeViewmodel = () => {
     });
 
     const onNavigationScreen = useCallback(() => {
-        Navigation.navigate('LoginScreen');
-    }, [Navigation]);
+        navigate('LoginScreen');
+    }, []);
 
     return { arrowAnimatedStyle, onNavigationScreen };
 };

@@ -15,18 +15,17 @@ import {
 /**Liabary */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { useNavigation } from '@react-navigation/native';
 import {
     useLocation,
     useRegisterUserPersonalDetails,
 } from '../../services/auth/auth.query';
+import { navigate } from '../../navigation/navigationService';
 
 /**Main Export */
 const useProfileDetailsViewModel = ({
     nextStep,
     setStep,
 }: ProfileDetailsProps) => {
-    const Navigation = useNavigation<any>();
     const { showToast } = useToast();
     const { setUser, user, clearUser } = useUserProfile();
 
@@ -100,9 +99,9 @@ const useProfileDetailsViewModel = ({
      * Navigation
      */
     const onNavigationScreen = useCallback(() => {
-        Navigation.navigate('LoginScreen');
+        navigate('LoginScreen');
         clearUser();
-    }, [Navigation, clearUser]);
+    }, [clearUser]);
 
     /**
      * Hardware Back Handler
