@@ -56,13 +56,13 @@ const RegisterScreen: React.FC = () => {
                         <>
                             {step === 1 ? (
                                 <ProfileDetailsForm
-                                    nextStep={nextStep}
-                                    setStep={setStep}
+                                nextStep={nextStep}
+                                setStep={setStep}
                                 />
                             ) : step === 2 ? (
                                 <UploadDocumentForm
-                                    nextStep={nextStep}
-                                    prevStep={prevStep}
+                                nextStep={nextStep}
+                                prevStep={prevStep}
                                 />
                             ) : (
                                 <DocumentReview prevStep={prevStep} />

@@ -32,7 +32,7 @@ const useProfileDetailsViewModel = ({
     /**
      * Form Hook
      */
-    const { control, handleSubmit, setValue, watch } =
+    const { control, handleSubmit, setValue, watch, clearErrors, trigger } =
         useForm<ProfileDetailsFormValues>({
             resolver: yupResolver(ProfileDetailsSchema),
             mode: 'onChange',
@@ -141,13 +141,25 @@ const useProfileDetailsViewModel = ({
      */
     useEffect(() => {
         if (district) {
-            setValue('district', district);
+            setValue('district', district, {
+                shouldValidate: true,
+                shouldDirty: true,
+            });
+
+            clearErrors('district');
+            trigger('district');
         }
 
         if (state) {
-            setValue('state', state);
+            setValue('state', state, {
+                shouldValidate: true,
+                shouldDirty: true,
+            });
+
+            clearErrors('state');
+            trigger('state');
         }
-    }, [district, state, setValue]);
+    }, [district, state, setValue, clearErrors, trigger]);
 
     return {
         control,
