@@ -18,6 +18,7 @@ import { navigationRef } from './src/navigation/navigationService';
 /**Context */
 import { ToastProvider } from './src/context/toast-context/ToastContext';
 import { AuthProvider } from './src/context/auth-context/AuthContext';
+import { linking } from './src/navigation/linking';
 
 /**
  * App Entry Point
@@ -44,7 +45,12 @@ const App = () => {
                         {IsConnected ? (
                             <>
                                 <ToastProvider>
-                                    <NavigationContainer ref={navigationRef}>
+                                    <NavigationContainer
+                                        {...{
+                                            ref: navigationRef,
+                                            linking: linking,
+                                        }}
+                                    >
                                         <UserProfileProvider>
                                             <AuthProvider>
                                                 <AppNavigation />
