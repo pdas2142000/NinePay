@@ -7,8 +7,8 @@ export const CustomTabstyles = StyleSheet.create({
         alignItems: 'center',
         flexDirection: 'row',
         backgroundColor: colors.np_white,
-        height: ms(50),
-
+        height: ms(55),
+        paddingHorizontal: ms(4),
         shadowColor: colors.np_black,
         shadowOffset: {
             width: 0,

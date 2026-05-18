@@ -45,10 +45,10 @@ const TabItem: React.FC<TabItemProps> = ({
     /**
      * Animation
      */
-    const pressedScale = useSharedValue(isFocused ? 1.05 : 1);
+    const pressedScale = useSharedValue(isFocused ? 1.02 : 1);
 
     useEffect(() => {
-        pressedScale.value = withSpring(isFocused ? 1.05 : 1, {
+        pressedScale.value = withSpring(isFocused ? 1.02 : 1, {
             damping: 12,
             stiffness: 140,
         });
