@@ -10,7 +10,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
     },
 };
 
-// https://yourdomain.com/.well-known/assetlinks.json // Asset Link in website
+// https://ninepay.in/.well-known/assetlinks.json // Asset Link in website
 // [
 //   {
 //     "relation": ["delegate_permission/common.handle_all_urls"],

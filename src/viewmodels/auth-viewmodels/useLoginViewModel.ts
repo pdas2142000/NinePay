@@ -19,7 +19,6 @@ import { LoginFormValues } from '../../models/auth-models/login.model';
 
 /**Main Export */
 const useLoginViewModel = () => {
-
     const [remember, setRemember] = useState<boolean>(false); // remember state
     const [otpModal, setOtpModal] = useState<boolean>(false); // otp modal state
 
@@ -105,6 +104,11 @@ const useLoginViewModel = () => {
     const onModalClose = () => {
         setOtpModal(false); // set otp modal state
     };
+
+    useEffect(() => {
+        setValue('userId', '7207055501');
+        setValue('password', 'Pdas2142000@');
+    }, [setValue, phoneNumber]);
 
     return {
         control,
