@@ -6,6 +6,10 @@ import RegisterScreen from '../views/auth/register-sccreen';
 import HomeScreen from '../views/content/tab-screen/home-screen';
 import WelcomeScreen from '../views/onboarding/welcome-screen';
 import SetNewPasswordScreen from '../views/auth/set-new-password-screen';
+import ThankYouScreen from '../components/thank-you-screen';
+import ServicesScreen from '../views/content/tab-screen/services-screen';
+import SearchScreen from '../views/content/tab-screen/search-screen';
+import ProfileScreen from '../views/content/tab-screen/profile-screen';
 
 /**Types*/
 import {
@@ -16,13 +20,14 @@ import {
 
 /**Local Imports */
 import { ms } from '../theme';
+import BottomNavigation from './tab-navigation';
 
 /**Icons */
 import HomeIcon from '@svgs/home.svg';
 import ServiceIcon from '@svgs/service.svg';
-import ServicesScreen from '../views/content/tab-screen/services-screen';
-import BottomNavigation from './tab-navigation';
-import ThankYouScreen from '../components/thank-you-screen';
+import SearchIcon from '@svgs/search.svg';
+import HistoryIcon from '@svgs/history.svg';
+import ProfileIcon from '@svgs/user.svg';
 
 /**
  * Auth stack Screens
@@ -93,6 +98,27 @@ export const BottomTabScreens: BottomScreenType[] = [
         component: ServicesScreen,
         label: 'Services',
         Icon: ServiceIcon,
+        size: ms(20),
+    },
+    {
+        name: 'SearchScreen',
+        component: SearchScreen,
+        label: 'Search',
+        Icon: SearchIcon,
+        size: ms(20),
+    },
+    {
+        name: 'HistoryScreen',
+        component: SearchScreen,
+        label: 'History',
+        Icon: HistoryIcon,
+        size: ms(20),
+    },
+    {
+        name: 'ProfileScreen',
+        component: ProfileScreen,
+        label: 'Profile',
+        Icon: ProfileIcon,
         size: ms(20),
     },
 ];

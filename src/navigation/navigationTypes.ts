@@ -37,6 +37,9 @@ export type StackNavigation<Screen extends keyof AuthStackParamList> =
 export type BottomTabParamList = {
     HomeScreen: undefined;
     ServicesScreen: undefined;
+    SearchScreen: undefined;
+    HistoryScreen: undefined;
+    ProfileScreen: undefined;
 };
 
 export const Tab = createBottomTabNavigator<BottomTabParamList>();

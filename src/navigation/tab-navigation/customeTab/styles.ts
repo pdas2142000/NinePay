@@ -7,40 +7,45 @@ export const CustomTabstyles = StyleSheet.create({
         alignItems: 'center',
         flexDirection: 'row',
         backgroundColor: colors.np_white,
-        height: ms(48),
-        zIndex: 1000,
-        borderTopWidth: ms(0.5),
-        borderTopColor: colors.np_gray + '1A',
+        height: ms(50),
+
+        shadowColor: colors.np_black,
+        shadowOffset: {
+            width: 0,
+            height: -2,
+        },
+        shadowOpacity: 0.08,
+        shadowRadius: 6,
+        elevation: 12,
     },
-    as_button_text: {
-        fontFamily: fonts.Font_500,
-        fontSize: ms(14),
-        textTransform: 'capitalize',
-    },
-    as_img_box: {
-        width: ms(50),
-        aspectRatio: 1 / 0.3,
-        marginBottom: ms(3),
-        marginTop: ms(2),
-    },
+
     as_content_box: {
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginTop: ms(5),
-    },
-    as_img: {
-        width: '100%',
-        height: '100%',
-        resizeMode: 'cover',
-    },
-    as_active_icon_box: {
-        backgroundColor: '#98a7db8a',
-    },
-    as_setting_box: {
-        width: ms(40),
-        height: ms(40),
+        minHeight: ms(37),
+        minWidth: ms(45),
+        paddingHorizontal: ms(7),
+        borderRadius: ms(30),
+
+        flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        borderRadius: ms(20),
+
+        overflow: 'visible',
+    },
+
+    as_active_tab: {
+        backgroundColor: colors.np_primary + '26',
+        borderWidth: ms(0.8),
+        borderColor: colors.np_primary + '26',
+    },
+
+    label_container: {
+        overflow: 'hidden',
+        marginLeft: ms(7),
+    },
+
+    as_button_text: {
+        fontSize: ms(12),
+        fontFamily: fonts.Font_600,
+        textTransform: 'capitalize',
     },
 });
