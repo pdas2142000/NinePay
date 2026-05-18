@@ -1,5 +1,7 @@
 import { StyleSheet } from 'react-native';
 
 export const HomeScreenStyles = StyleSheet.create({
-    np_container: {},
+    np_container: {
+        flex: 1,
+    },
 });

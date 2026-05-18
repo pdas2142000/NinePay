@@ -1,22 +1,16 @@
-import { View, Text } from 'react-native';
+/**React Imports */
+import { View } from 'react-native';
 import React from 'react';
-import { HomeScreenStyles as styles } from './styles';
-import { useAuth } from '../../../../context/auth-context/AuthContext';
-import Button from '../../../../components/button/Button';
 
+/**Local Import */
+import { HomeScreenStyles as styles } from './styles';
+import WorkInProgress from '../../../../components/work_in-progress/WorkInProgress';
+
+/**Main export */
 const HomeScreen: React.FC = () => {
-    const { logout } = useAuth();
     return (
         <View style={styles.np_container}>
-            <Text>HomeScreen</Text>
-            <Button
-                {...{
-                    title: 'Logout',
-                    onPress: logout,
-                    loading: false,
-                    disabled: false,
-                }}
-            />
+            <WorkInProgress />
         </View>
     );
 };
