@@ -33,9 +33,9 @@ export const CustomTabstyles = StyleSheet.create({
     },
 
     as_active_tab: {
-        backgroundColor: colors.np_primary + '26',
-        borderWidth: ms(0.8),
-        borderColor: colors.np_primary + '26',
+        backgroundColor: colors.np_primary,
+        // borderWidth: ms(0.8),
+        // borderColor: colors.np_primary + '26',
     },
 
     label_container: {

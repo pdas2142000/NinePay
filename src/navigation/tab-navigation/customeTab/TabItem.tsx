@@ -238,7 +238,7 @@ const TabItem: React.FC<TabItemProps> = ({
             /**
              * Final scale
              */
-            scale={1}
+            scale={0.95}
             /**
              * Animation duration
              */
@@ -317,7 +317,7 @@ const TabItem: React.FC<TabItemProps> = ({
                  */}
                 <IconComponent
                     {...IconProps(currentTab.size)}
-                    fill={isFocused ? colors.np_primary : colors.np_text + 'B3'}
+                    fill={isFocused ? colors.np_white : colors.np_text + 'B3'}
                 />
 
                 {/**
@@ -349,7 +349,7 @@ const TabItem: React.FC<TabItemProps> = ({
                         style={[
                             styles.as_button_text,
                             {
-                                color: colors.np_primary,
+                                color: colors.np_white,
                             },
                         ]}
                     >
