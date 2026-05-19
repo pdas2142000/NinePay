@@ -1,22 +1,21 @@
 /**React Imports */
-import { ScrollView, View } from 'react-native';
+import { ScrollView, StatusBar, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
 import { HomeScreenStyles as styles } from './styles';
-import HomeHeader from './home-header/HomeHeader';
-import HomeWalletCard from './home-wallet-card/HomeWalletCard';
 import AnimateView from '../../../../components/animate-view/AnimateView';
 import BankingServices from './banking-services/BankingServices';
 import RechargeAndBillService from './recharge-and-bill-service/RechargeAndBillService';
 import PopularServices from './popular-services/PopularServices';
 import AppFooter from '../../../../components/app-footer/AppFooter';
+import HomeHeaderSwapper from './home-header-swapper/HomeHeaderSwapper';
 
 /**Main export */
 const HomeScreen: React.FC = () => {
     return (
         <View style={styles.np_container}>
-            <AnimateView
+            {/* <AnimateView
                 delay={0}
                 duration={500}
                 translateY={-20}
@@ -24,14 +23,16 @@ const HomeScreen: React.FC = () => {
                 initialScale={0.98}
             >
                 <HomeHeader />
-            </AnimateView>
+            </AnimateView> */}
+            <StatusBar barStyle="light-content" backgroundColor="#111a7a" />
+            <HomeHeaderSwapper />
             <ScrollView
-                showsVerticalScrollIndicator={false}
+                // showsVerticalScrollIndicator={false}
                 scrollEventThrottle={16}
                 contentContainerStyle={styles.np_scroll_content}
             >
                 {/* Wallet Card Animation */}
-                <AnimateView
+                {/* <AnimateView
                     {...{
                         delay: 100,
                         duration: 500,
@@ -39,7 +40,7 @@ const HomeScreen: React.FC = () => {
                     }}
                 >
                     <HomeWalletCard />
-                </AnimateView>
+                </AnimateView> */}
                 {/* Banking Services */}
                 <AnimateView
                     {...{
