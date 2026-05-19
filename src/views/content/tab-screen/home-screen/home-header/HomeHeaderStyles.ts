@@ -17,8 +17,7 @@ export const HomeHeaderStyles = StyleSheet.create({
             height: 2,
         },
         shadowRadius: 6,
-
-        zIndex: 9999,
+        elevation: 5,
     },
 
     np_header_left_box: {

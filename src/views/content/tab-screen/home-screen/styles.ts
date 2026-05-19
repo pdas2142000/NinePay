@@ -7,7 +7,7 @@ export const HomeScreenStyles = StyleSheet.create({
         backgroundColor: colors.np_white,
     },
     np_scroll_content: {
-        paddingTop: ms(20),
+        paddingTop: ms(25),
         paddingHorizontal: spacing.md,
         paddingBottom: ms(30),
     },

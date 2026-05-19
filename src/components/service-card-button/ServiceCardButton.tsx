@@ -21,7 +21,7 @@ const ServiceCardButton: React.FC<ServiceCardButtonProps> = ({ data }) => {
                 return (
                     <TouchableOpacity
                         key={item.id}
-                        activeOpacity={0.8}
+                        activeOpacity={0.5}
                         style={styles.actionCard}
                     >
                         <Icon

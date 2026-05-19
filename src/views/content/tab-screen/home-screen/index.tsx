@@ -1,16 +1,10 @@
 /**React Imports */
-import {
-    NativeScrollEvent,
-    NativeSyntheticEvent,
-    ScrollView,
-    View,
-} from 'react-native';
-import React, { useCallback, useEffect, useState } from 'react';
+import { ScrollView, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
 
 /**Local Import */
 import { HomeScreenStyles as styles } from './styles';
 import HomeHeader from './home-header/HomeHeader';
-import { useSharedValue } from 'react-native-reanimated';
 import HomeWalletCard from './home-wallet-card/HomeWalletCard';
 import AnimateView from '../../../../components/animate-view/AnimateView';
 import { useIsFocused } from '@react-navigation/native';
@@ -21,32 +15,13 @@ import PopularServices from './popular-services/PopularServices';
 /**Main export */
 const HomeScreen: React.FC = () => {
     const [showShadow, setShowShadow] = useState<boolean>(false);
-    const scrollY = useSharedValue(0);
+
     const isFocused = useIsFocused();
-
-    const handleScroll = useCallback(
-        (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-            scrollY.value = event.nativeEvent.contentOffset.y;
-        },
-        [scrollY],
-    );
-
-    //     const [showText, setShowText] = useState(false);
-
-    //   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    //     const scrollY = event.nativeEvent.contentOffset.y;
-
-    //     if (scrollY > 20) {
-    //       setShowText(true);
-    //     } else {
-    //       setShowText(false);
-    //     }
-    //   };
 
     useEffect(() => {
         const timer = setTimeout(() => {
             setShowShadow(true);
-        }, 600);
+        }, 700);
 
         return () => {
             clearTimeout(timer);
@@ -63,12 +38,11 @@ const HomeScreen: React.FC = () => {
                 opacityValue={1}
                 initialScale={0.98}
             >
-                <HomeHeader scrollY={scrollY} />
+                <HomeHeader />
             </AnimateView>
 
             <ScrollView
                 showsVerticalScrollIndicator={false}
-                onScroll={handleScroll}
                 scrollEventThrottle={16}
                 contentContainerStyle={styles.np_scroll_content}
             >
@@ -82,6 +56,7 @@ const HomeScreen: React.FC = () => {
                 >
                     <HomeWalletCard showShadow={showShadow} />
                 </AnimateView>
+                {/* Banking Services */}
                 <AnimateView
                     {...{
                         delay: 250,
@@ -91,6 +66,8 @@ const HomeScreen: React.FC = () => {
                 >
                     <BankingServices showShadow={showShadow} />
                 </AnimateView>
+
+                {/* Recharge & Bill Services */}
                 <AnimateView
                     {...{
                         delay: 300,

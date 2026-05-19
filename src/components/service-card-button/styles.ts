@@ -40,9 +40,10 @@ export const ServiceCardStyles = StyleSheet.create({
     },
 
     actionText: {
-        fontSize: ms(11),
+        fontSize: ms(10),
         fontFamily: fonts.Font_600,
         color: '#1E1E1E',
         textAlign: 'center',
+        maxWidth: CARD_SIZE-10,
     },
 });

@@ -24,7 +24,7 @@ export const PopularServicesStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         fontSize: ms(14),
         color: colors.np_primary,
-        marginTop: ms(15),
+        marginTop: ms(20),
         marginBottom: ms(13),
     },
 });

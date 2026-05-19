@@ -2,10 +2,10 @@ import { View, Text } from 'react-native';
 import React from 'react';
 import { RechargeAndBillServiceStyles as styles } from './RechargeAndBillServiceStyles';
 import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
-import CmsIcon from '@svgs/cms.svg';
-import DepositIcon from '@svgs/deposit.svg';
-import EnquiryIcon from '@svgs/enquiry.svg';
-import DmtIcon from '@svgs/dmt.svg';
+import LoanIcon from '@svgs/loan.svg';
+import PhoneIcon from '@svgs/phone.svg';
+import ElectricityBillIcon from '@svgs/lightbulb-on.svg';
+import MoreIcon from '@svgs/more.svg';
 
 interface ServiceCardProps {
     showShadow?: boolean;
@@ -38,27 +38,27 @@ export default RechargeAndBillService;
 
 const servicesRowOne = [
     {
-        id: 3,
-        title: 'CMS',
-        icon: CmsIcon,
-        size: 21,
-    },
-    {
-        id: 4,
-        title: 'Cash Deposit',
-        icon: DepositIcon,
-        size: 22,
+        id: 1,
+        title: 'Recharge',
+        icon: PhoneIcon,
+        size: 20,
     },
     {
         id: 2,
-        title: 'DMT',
-        icon: DmtIcon,
-        size: 19,
+        title: 'Loan EMI',
+        icon: LoanIcon,
+        size: 20,
     },
     {
-        id: 1,
-        title: 'Balance Enquiry',
-        icon: EnquiryIcon,
+        id: 3,
+        title: 'Electricity Bill',
+        icon: ElectricityBillIcon,
+        size: 20,
+    },
+    {
+        id: 4,
+        title: 'More',
+        icon: MoreIcon,
         size: 20,
     },
 ];

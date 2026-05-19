@@ -77,7 +77,7 @@ const HomeWalletCard: React.FC<HomeWalletCardProps> = ({ showShadow }) => {
                 }}
             >
                 <View style={styles.np_wallet_card_amount_box}>
-                    <RupeeIcon {...IconProps(21)} fill={colors.np_text} />
+                    <RupeeIcon {...IconProps(25)} fill={colors.np_text} />
                     <Text style={styles.np_wallet_card_amount}>
                         {isBalanceVisible ? '10,000' : '*****'}
                     </Text>

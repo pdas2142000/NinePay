@@ -1,23 +1,22 @@
 import { View, Text } from 'react-native';
 import React from 'react';
 import { PopularServicesStyles as styles } from './PopularServicesStyles';
-import CmsIcon from '@svgs/cms.svg';
-import DepositIcon from '@svgs/deposit.svg';
-import EnquiryIcon from '@svgs/enquiry.svg';
-import DmtIcon from '@svgs/dmt.svg';
+import TrainIcon from '@svgs/train.svg';
+import FlightIcon from '@svgs/flight.svg';
+import MetroIcon from '@svgs/metro.svg';
+import MoreIcon from '@svgs/more.svg';
 import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
 
 interface PopularServicesProps {
     showShadow?: boolean;
 }
 
-const PopularServices: React.FC<PopularServicesProps> = ({showShadow}) => {
+const PopularServices: React.FC<PopularServicesProps> = ({ showShadow }) => {
     return (
         <View>
             <Text style={styles.np_service_header_card_text}>
-                Recharge &amp; Bill Services
+                Popular Services
             </Text>
-
             <View
                 style={[
                     styles.np_service_card_container,
@@ -38,27 +37,27 @@ export default PopularServices;
 
 const servicesRowOne = [
     {
-        id: 3,
-        title: 'CMS',
-        icon: CmsIcon,
-        size: 21,
-    },
-    {
-        id: 4,
-        title: 'Cash Deposit',
-        icon: DepositIcon,
+        id: 1,
+        title: 'Train Tickets',
+        icon: TrainIcon,
         size: 22,
     },
     {
         id: 2,
-        title: 'DMT',
-        icon: DmtIcon,
-        size: 19,
+        title: 'Flight Tickets',
+        icon: FlightIcon,
+        size: 25,
     },
     {
-        id: 1,
-        title: 'Balance Enquiry',
-        icon: EnquiryIcon,
+        id: 3,
+        title: 'Metro Tickets',
+        icon: MetroIcon,
+        size: 20,
+    },
+    {
+        id: 4,
+        title: 'More',
+        icon: MoreIcon,
         size: 20,
     },
 ];

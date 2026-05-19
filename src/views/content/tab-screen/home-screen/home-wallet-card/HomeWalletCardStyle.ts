@@ -83,7 +83,8 @@ export const HomeWalletCardStyles = StyleSheet.create({
     np_wallet_card_amount: {
         color: colors.np_text,
         fontFamily: fonts.Font_600,
-        fontSize: ms(32),
+        fontSize: ms(35),
+        marginTop: ms(-2),
     },
 
     container: {
