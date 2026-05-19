@@ -2,7 +2,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useCallback, useState } from 'react';
 import { HomeWalletCardStyles as styles } from './HomeWalletCardStyle';
 import MoneyIcon from '@svgs/shield-check.svg';
-import { colors, IconProps } from '../../../../../theme';
+import { colors, IconProps, ms } from '../../../../../theme';
 import ViewIcon from '@svgs/view.svg';
 import ViewSlashIcon from '@svgs/view_slash.svg';
 import RupeeIcon from '@svgs/rupee.svg';
@@ -11,6 +11,7 @@ import DmtIcon from '@svgs/dmt.svg';
 import AddIcon from '@svgs/add.svg';
 import TransferIcon from '@svgs/transfer.svg';
 import AnimateView from '../../../../../components/animate-view/AnimateView';
+import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
 
 interface HomeWalletCardProps {
     showShadow?: boolean;
@@ -30,7 +31,13 @@ const HomeWalletCard: React.FC<HomeWalletCardProps> = ({ showShadow }) => {
                 showShadow && styles.np_wallet_card_shadow,
             ]}
         >
-            <AnimateView delay={0} duration={400} translateY={15}>
+            <AnimateView
+                {...{
+                    delay: 0,
+                    duration: 400,
+                    translateY: 15,
+                }}
+            >
                 <View style={styles.np_card_header_box}>
                     <View style={styles.np_wallet_card_header}>
                         <MoneyIcon
@@ -62,8 +69,13 @@ const HomeWalletCard: React.FC<HomeWalletCardProps> = ({ showShadow }) => {
                 </View>
             </AnimateView>
 
-            {/* AMOUNT ANIMATION */}
-            <AnimateView delay={100} duration={450} translateY={20}>
+            <AnimateView
+                {...{
+                    delay: 100,
+                    duration: 450,
+                    translateY: 20,
+                }}
+            >
                 <View style={styles.np_wallet_card_amount_box}>
                     <RupeeIcon {...IconProps(21)} fill={colors.np_text} />
                     <Text style={styles.np_wallet_card_amount}>
@@ -72,33 +84,19 @@ const HomeWalletCard: React.FC<HomeWalletCardProps> = ({ showShadow }) => {
                 </View>
             </AnimateView>
 
-            {/* SERVICES GRID ANIMATION */}
-            <AnimateView delay={200} duration={500} translateY={25}>
-                <View style={styles.container}>
-                    {services.map((item) => {
-                        const Icon = item.icon;
-
-                        return (
-                            <TouchableOpacity
-                                key={item.id}
-                                activeOpacity={0.8}
-                                style={styles.actionCard}
-                            >
-                                <Icon
-                                    {...IconProps(item.size)}
-                                    fill={colors.np_primary}
-                                />
-                                <Text
-                                    numberOfLines={1}
-                                    ellipsizeMode="tail"
-                                    minimumFontScale={0.8}
-                                    style={styles.actionText}
-                                >
-                                    {item.title}
-                                </Text>
-                            </TouchableOpacity>
-                        );
-                    })}
+            <AnimateView
+                {...{
+                    delay: 200,
+                    duration: 500,
+                    translateY: 25,
+                }}
+            >
+                <View style={{ marginTop: ms(20) }}>
+                    <ServiceCardButton
+                        {...{
+                            data: services,
+                        }}
+                    />
                 </View>
             </AnimateView>
         </View>
@@ -112,24 +110,24 @@ const services = [
         id: 3,
         title: 'Add',
         icon: AddIcon,
-        size: 22,
+        size: 21,
     },
     {
         id: 4,
         title: 'Transfer',
         icon: TransferIcon,
-        size: 20,
+        size: 19,
     },
     {
         id: 1,
         title: 'AEPS',
         icon: AepsIcon,
-        size: 22,
+        size: 20,
     },
     {
         id: 2,
         title: 'DMT',
         icon: DmtIcon,
-        size: 20,
+        size: 19,
     },
 ];

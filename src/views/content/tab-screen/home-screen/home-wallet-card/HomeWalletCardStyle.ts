@@ -15,7 +15,8 @@ export const HomeWalletCardStyles = StyleSheet.create({
     np_wallet_card_container: {
         backgroundColor: colors.np_white,
         borderRadius: ms(20),
-        padding: ms(15),
+        padding: ms(16),
+        zIndex: -1,
     },
     np_wallet_card_shadow: {
         // Android
@@ -115,7 +116,7 @@ export const HomeWalletCardStyles = StyleSheet.create({
     },
 
     actionText: {
-        fontSize: ms(12),
+        fontSize: ms(11),
         fontFamily: fonts.Font_600,
         color: '#1E1E1E',
         textAlign: 'center',

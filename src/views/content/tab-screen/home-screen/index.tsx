@@ -14,6 +14,9 @@ import { useSharedValue } from 'react-native-reanimated';
 import HomeWalletCard from './home-wallet-card/HomeWalletCard';
 import AnimateView from '../../../../components/animate-view/AnimateView';
 import { useIsFocused } from '@react-navigation/native';
+import BankingServices from './banking-services/BankingServices';
+import RechargeAndBillService from './recharge-and-bill-service/RechargeAndBillService';
+import PopularServices from './popular-services/PopularServices';
 
 /**Main export */
 const HomeScreen: React.FC = () => {
@@ -27,6 +30,18 @@ const HomeScreen: React.FC = () => {
         },
         [scrollY],
     );
+
+    //     const [showText, setShowText] = useState(false);
+
+    //   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    //     const scrollY = event.nativeEvent.contentOffset.y;
+
+    //     if (scrollY > 20) {
+    //       setShowText(true);
+    //     } else {
+    //       setShowText(false);
+    //     }
+    //   };
 
     useEffect(() => {
         const timer = setTimeout(() => {
@@ -66,6 +81,33 @@ const HomeScreen: React.FC = () => {
                     }}
                 >
                     <HomeWalletCard showShadow={showShadow} />
+                </AnimateView>
+                <AnimateView
+                    {...{
+                        delay: 250,
+                        duration: 500,
+                        translateY: 25,
+                    }}
+                >
+                    <BankingServices showShadow={showShadow} />
+                </AnimateView>
+                <AnimateView
+                    {...{
+                        delay: 300,
+                        duration: 500,
+                        translateY: 25,
+                    }}
+                >
+                    <RechargeAndBillService showShadow={showShadow} />
+                </AnimateView>
+                <AnimateView
+                    {...{
+                        delay: 450,
+                        duration: 500,
+                        translateY: 25,
+                    }}
+                >
+                    <PopularServices showShadow={showShadow} />
                 </AnimateView>
             </ScrollView>
         </View>
