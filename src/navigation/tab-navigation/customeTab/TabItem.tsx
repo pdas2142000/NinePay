@@ -294,7 +294,7 @@ const TabItem: React.FC<TabItemProps> = ({
                  * Active tab gets slightly larger scale.
                  */
                 onPressOut={() => {
-                    pressedScale.value = withSpring(isFocused ? 1.05 : 1);
+                    pressedScale.value = withSpring(isFocused ? 1.02 : 1);
                 }}
                 /**
                  * Handle Tab Navigation

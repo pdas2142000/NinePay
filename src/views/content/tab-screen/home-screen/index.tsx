@@ -1,34 +1,19 @@
 /**React Imports */
 import { ScrollView, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 /**Local Import */
 import { HomeScreenStyles as styles } from './styles';
 import HomeHeader from './home-header/HomeHeader';
 import HomeWalletCard from './home-wallet-card/HomeWalletCard';
 import AnimateView from '../../../../components/animate-view/AnimateView';
-import { useIsFocused } from '@react-navigation/native';
 import BankingServices from './banking-services/BankingServices';
 import RechargeAndBillService from './recharge-and-bill-service/RechargeAndBillService';
 import PopularServices from './popular-services/PopularServices';
+import AppFooter from '../../../../components/app-footer/AppFooter';
 
 /**Main export */
 const HomeScreen: React.FC = () => {
-    const [showShadow, setShowShadow] = useState<boolean>(false);
-
-    const isFocused = useIsFocused();
-
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setShowShadow(true);
-        }, 700);
-
-        return () => {
-            clearTimeout(timer);
-            setShowShadow(false);
-        };
-    }, [isFocused]);
-
     return (
         <View style={styles.np_container}>
             <AnimateView
@@ -40,7 +25,6 @@ const HomeScreen: React.FC = () => {
             >
                 <HomeHeader />
             </AnimateView>
-
             <ScrollView
                 showsVerticalScrollIndicator={false}
                 scrollEventThrottle={16}
@@ -54,7 +38,7 @@ const HomeScreen: React.FC = () => {
                         translateY: 25,
                     }}
                 >
-                    <HomeWalletCard showShadow={showShadow} />
+                    <HomeWalletCard />
                 </AnimateView>
                 {/* Banking Services */}
                 <AnimateView
@@ -64,7 +48,7 @@ const HomeScreen: React.FC = () => {
                         translateY: 25,
                     }}
                 >
-                    <BankingServices showShadow={showShadow} />
+                    <BankingServices />
                 </AnimateView>
 
                 {/* Recharge & Bill Services */}
@@ -75,7 +59,7 @@ const HomeScreen: React.FC = () => {
                         translateY: 25,
                     }}
                 >
-                    <RechargeAndBillService showShadow={showShadow} />
+                    <RechargeAndBillService />
                 </AnimateView>
                 <AnimateView
                     {...{
@@ -84,8 +68,9 @@ const HomeScreen: React.FC = () => {
                         translateY: 25,
                     }}
                 >
-                    <PopularServices showShadow={showShadow} />
+                    <PopularServices />
                 </AnimateView>
+                <AppFooter />
             </ScrollView>
         </View>
     );

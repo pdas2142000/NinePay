@@ -7,11 +7,7 @@ import PhoneIcon from '@svgs/phone.svg';
 import ElectricityBillIcon from '@svgs/lightbulb-on.svg';
 import MoreIcon from '@svgs/more.svg';
 
-interface ServiceCardProps {
-    showShadow?: boolean;
-}
-
-const RechargeAndBillService: React.FC<ServiceCardProps> = ({ showShadow }) => {
+const RechargeAndBillService: React.FC = () => {
     return (
         <View>
             <Text style={styles.np_service_header_card_text}>
@@ -21,7 +17,7 @@ const RechargeAndBillService: React.FC<ServiceCardProps> = ({ showShadow }) => {
             <View
                 style={[
                     styles.np_service_card_container,
-                    showShadow && styles.np_wallet_card_shadow,
+                    // showShadow && styles.np_wallet_card_shadow,
                 ]}
             >
                 <ServiceCardButton

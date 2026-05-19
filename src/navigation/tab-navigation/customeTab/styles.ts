@@ -20,7 +20,7 @@ export const CustomTabstyles = StyleSheet.create({
     },
 
     as_content_box: {
-        minHeight: ms(37),
+        minHeight: ms(35),
         minWidth: ms(45),
         paddingHorizontal: ms(7),
         borderRadius: ms(30),
@@ -33,7 +33,7 @@ export const CustomTabstyles = StyleSheet.create({
     },
 
     as_active_tab: {
-        backgroundColor: colors.np_primary,
+        backgroundColor: colors.np_secondary,
         // borderWidth: ms(0.8),
         // borderColor: colors.np_primary + '26',
     },

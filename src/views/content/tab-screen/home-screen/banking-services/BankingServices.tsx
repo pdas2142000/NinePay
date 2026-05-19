@@ -12,11 +12,7 @@ import MoreIcon from '@svgs/more.svg';
 import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
 import { ms } from '../../../../../theme';
 
-interface ServiceCardProps {
-    showShadow?: boolean;
-}
-
-const BankingServices: React.FC<ServiceCardProps> = ({ showShadow }) => {
+const BankingServices: React.FC = () => {
     return (
         <View>
             <Text style={styles.np_service_header_card_text}>
@@ -26,7 +22,7 @@ const BankingServices: React.FC<ServiceCardProps> = ({ showShadow }) => {
             <View
                 style={[
                     styles.np_service_card_container,
-                    showShadow && styles.np_wallet_card_shadow,
+                    // showShadow && styles.np_wallet_card_shadow,
                 ]}
             >
                 <ServiceCardButton

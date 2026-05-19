@@ -25,6 +25,7 @@ export type AuthStackParamList = {
 };
 export type ContentStackParamList = {
     BottomNavigation: undefined;
+    WorkInProgress: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();

@@ -13,11 +13,7 @@ import TransferIcon from '@svgs/transfer.svg';
 import AnimateView from '../../../../../components/animate-view/AnimateView';
 import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
 
-interface HomeWalletCardProps {
-    showShadow?: boolean;
-}
-
-const HomeWalletCard: React.FC<HomeWalletCardProps> = ({ showShadow }) => {
+const HomeWalletCard: React.FC = () => {
     const [isBalanceVisible, setIsBalanceVisible] = useState<boolean>(true);
 
     const handleToggleBalance = useCallback(() => {
@@ -28,7 +24,7 @@ const HomeWalletCard: React.FC<HomeWalletCardProps> = ({ showShadow }) => {
         <View
             style={[
                 styles.np_wallet_card_container,
-                showShadow && styles.np_wallet_card_shadow,
+                // showShadow && styles.np_wallet_card_shadow,
             ]}
         >
             <AnimateView

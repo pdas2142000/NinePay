@@ -28,6 +28,7 @@ import ServiceIcon from '@svgs/service.svg';
 import SearchIcon from '@svgs/search.svg';
 import HistoryIcon from '@svgs/history.svg';
 import ProfileIcon from '@svgs/user.svg';
+import WorkInProgress from '../components/work_in-progress/WorkInProgress';
 
 /**
  * Auth stack Screens
@@ -77,6 +78,11 @@ export const MainScreens: MainScreenConfig[] = [
     {
         name: 'BottomNavigation',
         component: BottomNavigation,
+        options: { animation: 'simple_push' },
+    },
+    {
+        name: 'WorkInProgress',
+        component: WorkInProgress,
         options: { animation: 'simple_push' },
     },
 ];

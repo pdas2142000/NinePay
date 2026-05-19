@@ -7,22 +7,13 @@ import MetroIcon from '@svgs/metro.svg';
 import MoreIcon from '@svgs/more.svg';
 import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
 
-interface PopularServicesProps {
-    showShadow?: boolean;
-}
-
-const PopularServices: React.FC<PopularServicesProps> = ({ showShadow }) => {
+const PopularServices: React.FC = () => {
     return (
         <View>
             <Text style={styles.np_service_header_card_text}>
                 Popular Services
             </Text>
-            <View
-                style={[
-                    styles.np_service_card_container,
-                    showShadow && styles.np_wallet_card_shadow,
-                ]}
-            >
+            <View style={[styles.np_service_card_container]}>
                 <ServiceCardButton
                     {...{
                         data: servicesRowOne,
