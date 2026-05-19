@@ -1,12 +1,13 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
-import { PopularServicesStyles as styles } from './PopularServicesStyles';
-import TrainIcon from '@svgs/train.svg';
-import FlightIcon from '@svgs/flight.svg';
-import MetroIcon from '@svgs/metro.svg';
-import MoreIcon from '@svgs/more.svg';
-import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
 
+/**Local Import */
+import { PopularServicesStyles as styles } from './PopularServicesStyles';
+import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
+import { PopularServicesData } from '../helper';
+
+/**Main Export */
 const PopularServices: React.FC = () => {
     return (
         <View>
@@ -16,7 +17,7 @@ const PopularServices: React.FC = () => {
             <View style={[styles.np_service_card_container]}>
                 <ServiceCardButton
                     {...{
-                        data: servicesRowOne,
+                        data: PopularServicesData,
                     }}
                 />
             </View>
@@ -25,30 +26,3 @@ const PopularServices: React.FC = () => {
 };
 
 export default PopularServices;
-
-const servicesRowOne = [
-    {
-        id: 1,
-        title: 'Train Tickets',
-        icon: TrainIcon,
-        size: 22,
-    },
-    {
-        id: 2,
-        title: 'Flight Tickets',
-        icon: FlightIcon,
-        size: 25,
-    },
-    {
-        id: 3,
-        title: 'Metro Tickets',
-        icon: MetroIcon,
-        size: 20,
-    },
-    {
-        id: 4,
-        title: 'More',
-        icon: MoreIcon,
-        size: 20,
-    },
-];

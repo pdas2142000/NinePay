@@ -1,12 +1,20 @@
+/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
+
+/*Local Import*/
 import { HomeHeaderStyles as styles } from './HomeHeaderStyles';
-import ImageBox from '../../../../../components/image-box/ImageBox';
-import SupportIcon from '@svgs/support.svg';
-import BellIcon from '@svgs/bell.svg';
 import { colors, IconProps } from '../../../../../theme';
 import { navigate } from '../../../../../navigation/navigationService';
 
+/**Components */
+import ImageBox from '../../../../../components/image-box/ImageBox';
+
+/**Svgs */
+import SupportIcon from '@svgs/support.svg';
+import BellIcon from '@svgs/bell.svg';
+
+/**Main Export */
 const HomeHeader: React.FC = () => {
     const onNavigation = () => {
         navigate('WorkInProgress');

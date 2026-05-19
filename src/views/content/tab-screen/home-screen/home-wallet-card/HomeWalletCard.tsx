@@ -1,8 +1,13 @@
+/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useCallback, useState } from 'react';
+
+/**Local Import */
 import { HomeWalletCardStyles as styles } from './HomeWalletCardStyle';
-import MoneyIcon from '@svgs/shield-check.svg';
 import { colors, IconProps, ms } from '../../../../../theme';
+
+/**Icons */
+import MoneyIcon from '@svgs/shield-check.svg';
 import ViewIcon from '@svgs/view.svg';
 import ViewSlashIcon from '@svgs/view_slash.svg';
 import RupeeIcon from '@svgs/rupee.svg';
@@ -10,9 +15,12 @@ import AepsIcon from '@svgs/aeps.svg';
 import DmtIcon from '@svgs/dmt.svg';
 import AddIcon from '@svgs/add.svg';
 import TransferIcon from '@svgs/transfer.svg';
+
+/**Components */
 import AnimateView from '../../../../../components/animate-view/AnimateView';
 import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
 
+/**Main Export */
 const HomeWalletCard: React.FC = () => {
     const [isBalanceVisible, setIsBalanceVisible] = useState<boolean>(true);
 
@@ -21,12 +29,7 @@ const HomeWalletCard: React.FC = () => {
     }, []);
 
     return (
-        <View
-            style={[
-                styles.np_wallet_card_container,
-                // showShadow && styles.np_wallet_card_shadow,
-            ]}
-        >
+        <View style={[styles.np_wallet_card_container]}>
             <AnimateView
                 {...{
                     delay: 0,
@@ -44,7 +47,6 @@ const HomeWalletCard: React.FC = () => {
                             Available Balance
                         </Text>
                     </View>
-
                     <TouchableOpacity
                         activeOpacity={0.8}
                         onPress={handleToggleBalance}
@@ -64,7 +66,6 @@ const HomeWalletCard: React.FC = () => {
                     </TouchableOpacity>
                 </View>
             </AnimateView>
-
             <AnimateView
                 {...{
                     delay: 100,
@@ -79,7 +80,6 @@ const HomeWalletCard: React.FC = () => {
                     </Text>
                 </View>
             </AnimateView>
-
             <AnimateView
                 {...{
                     delay: 200,

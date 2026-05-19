@@ -1,8 +1,12 @@
+/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { colors, IconProps } from '../../theme';
 import { ServiceCardStyles as styles } from './styles';
 
+/***Types */
 interface ServiceCardButtonProps {
     data: {
         id: number;
@@ -12,6 +16,7 @@ interface ServiceCardButtonProps {
     }[];
 }
 
+/**Main Export */
 const ServiceCardButton: React.FC<ServiceCardButtonProps> = ({ data }) => {
     return (
         <View style={styles.container}>
