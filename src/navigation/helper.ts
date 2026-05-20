@@ -25,10 +25,11 @@ import BottomNavigation from './tab-navigation';
 /**Icons */
 import HomeIcon from '@svgs/home.svg';
 import ServiceIcon from '@svgs/service.svg';
-import SearchIcon from '@svgs/search.svg';
+import WalletIcon from '@svgs/wallet.svg';
 import HistoryIcon from '@svgs/history.svg';
 import ProfileIcon from '@svgs/user.svg';
 import WorkInProgress from '../components/work_in-progress/WorkInProgress';
+import WalletScreen from '../views/content/tab-screen/wallet-screen';
 
 /**
  * Auth stack Screens
@@ -97,34 +98,34 @@ export const BottomTabScreens: BottomScreenType[] = [
         component: HomeScreen,
         label: 'Home',
         Icon: HomeIcon,
-        size: ms(20),
+        size: ms(17),
     },
     {
         name: 'ServicesScreen',
         component: ServicesScreen,
         label: 'Services',
         Icon: ServiceIcon,
-        size: ms(20),
+        size: ms(17),
     },
     {
-        name: 'SearchScreen',
-        component: SearchScreen,
-        label: 'Search',
-        Icon: SearchIcon,
-        size: ms(20),
+        name: 'WalletScreen',
+        component: WalletScreen,
+        label: 'Wallet',
+        Icon: WalletIcon,
+        size: ms(17),
     },
     {
         name: 'HistoryScreen',
         component: SearchScreen,
         label: 'History',
         Icon: HistoryIcon,
-        size: ms(20),
+        size: ms(17),
     },
     {
         name: 'ProfileScreen',
         component: ProfileScreen,
         label: 'Profile',
         Icon: ProfileIcon,
-        size: ms(20),
+        size: ms(17),
     },
 ];

@@ -1,24 +1,45 @@
+/**React Imports */
 import { Text, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
+
+/**Local Import */
+import { colors, IconProps, ms } from '../../../../../theme';
 import { HomeHeaderSwapperStyles as styles } from './HomeHeaderSwapperStyles';
+
+/**Components */
 import ImageBox from '../../../../../components/image-box/ImageBox';
+
+/**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
-import { colors, IconProps } from '../../../../../theme';
 import ViewIcon from '@svgs/view.svg';
 import ViewSlashIcon from '@svgs/view_slash.svg';
-import WalletIcon from '@svgs/wallet.svg';
+import LanguageIcon from '@svgs/language.svg';
+import NotificaltionIcon from '@svgs/bell.svg';
+import ReservedIcon from '@svgs/reserved-balance.svg';
+import RightIcon from '@svgs/right.svg';
+import Pulse from '../../../../../components/pluse/Pluse';
+import useWelcomeViewmodel from '../../../../../viewmodels/startup-viewmodels/useWelcomeViewmodel';
+import Animated from 'react-native-reanimated';
+import { navigate } from '../../../../../navigation/navigationService';
 
+/**Main Export */
 const HomeHeaderSwapper: React.FC = () => {
     const [showAmount, setShowAmount] = useState<boolean>(true);
+    const { arrowAnimatedStyle } = useWelcomeViewmodel();
     const toggleAmount = () => {
         setShowAmount(!showAmount);
     };
+
+    const onNavigationScreen = () => {
+        navigate('WalletScreen');
+    };
+
     return (
         <View style={styles.np_container}>
             <ImageBox
                 {...{
                     source: require('@images/banner.png'),
-                    resizeMode: 'cover',
+                    resizeMode: 'stretch',
                 }}
             />
             <View style={styles.np_swapper_box}>
@@ -41,34 +62,81 @@ const HomeHeaderSwapper: React.FC = () => {
                             >
                                 {showAmount ? (
                                     <ViewSlashIcon
-                                        {...IconProps(20)}
+                                        {...IconProps(18)}
                                         fill={colors.np_white}
                                     />
                                 ) : (
                                     <ViewIcon
-                                        {...IconProps(18)}
+                                        {...IconProps(16)}
                                         fill={colors.np_white}
                                     />
                                 )}
                             </TouchableOpacity>
-                            <TouchableOpacity
-                                activeOpacity={0.8}
-                                style={styles.np_btn_box}
-                            >
-                                <WalletIcon
-                                    {...IconProps(20)}
-                                    fill={colors.np_white}
-                                />
-                            </TouchableOpacity>
                         </View>
                     </View>
-                    <TouchableOpacity
-                        activeOpacity={0.8}
-                        style={styles.np_btn_box}
-                    >
-                        <Text>n</Text>
-                    </TouchableOpacity>
+                    <View style={styles.np_swapper_header_icon_box}>
+                        <TouchableOpacity
+                            activeOpacity={0.8}
+                            style={styles.np_btn_box}
+                        >
+                            <LanguageIcon
+                                {...IconProps(16)}
+                                fill={colors.np_white}
+                            />
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                            activeOpacity={0.8}
+                            style={styles.np_btn_box}
+                        >
+                            <NotificaltionIcon
+                                {...IconProps(16)}
+                                fill={colors.np_white}
+                            />
+                        </TouchableOpacity>
+                    </View>
                 </View>
+                <View style={styles.np_user_info_container}>
+                    <View style={styles.np_reserved_container}>
+                        <ReservedIcon
+                            {...IconProps(12)}
+                            fill={colors.np_white}
+                        />
+                        <Text style={styles.np_reserved_text}>
+                            Include Reserved Amount
+                        </Text>
+                    </View>
+                    <View style={styles.np_line_box} />
+                    <View style={styles.np_status_container}>
+                        <Pulse
+                            {...{
+                                size: 6,
+                                color: colors.np_green_light,
+                                duration: 1500,
+                            }}
+                        />
+                        <Text style={styles.np_status_text}>Retailler</Text>
+                    </View>
+                </View>
+                <View style={styles.np_text_container}>
+                    <Text style={styles.np_info_text}>
+                        Easy Cash Access with{'\n'}NinePay UPI
+                    </Text>
+                </View>
+                <TouchableOpacity
+                    activeOpacity={0.6}
+                    style={styles.np_btn}
+                    onPress={onNavigationScreen}
+                >
+                    <Text style={styles.np_btn_text}>Recharge Wallet</Text>
+                    <View style={styles.np_btn_icon}>
+                        <Animated.View style={arrowAnimatedStyle}>
+                            <RightIcon
+                                {...IconProps(ms(18))}
+                                fill={colors.np_white}
+                            />
+                        </Animated.View>
+                    </View>
+                </TouchableOpacity>
             </View>
         </View>
     );

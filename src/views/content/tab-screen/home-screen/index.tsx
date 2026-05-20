@@ -25,14 +25,15 @@ const HomeScreen: React.FC = () => {
                 <HomeHeader />
             </AnimateView> */}
             <StatusBar barStyle="light-content" backgroundColor="#111a7a" />
-            <HomeHeaderSwapper />
             <ScrollView
-                // showsVerticalScrollIndicator={false}
+                showsVerticalScrollIndicator={false}
                 scrollEventThrottle={16}
                 contentContainerStyle={styles.np_scroll_content}
             >
-                {/* Wallet Card Animation */}
-                {/* <AnimateView
+                <HomeHeaderSwapper />
+                <View style={styles.np_inner_container}>
+                    {/* Wallet Card Animation */}
+                    {/* <AnimateView
                     {...{
                         delay: 100,
                         duration: 500,
@@ -41,37 +42,38 @@ const HomeScreen: React.FC = () => {
                 >
                     <HomeWalletCard />
                 </AnimateView> */}
-                {/* Banking Services */}
-                <AnimateView
-                    {...{
-                        delay: 250,
-                        duration: 500,
-                        translateY: 25,
-                    }}
-                >
-                    <BankingServices />
-                </AnimateView>
+                    {/* Banking Services */}
+                    <AnimateView
+                        {...{
+                            delay: 250,
+                            duration: 500,
+                            translateY: 25,
+                        }}
+                    >
+                        <BankingServices />
+                    </AnimateView>
 
-                {/* Recharge & Bill Services */}
-                <AnimateView
-                    {...{
-                        delay: 300,
-                        duration: 500,
-                        translateY: 25,
-                    }}
-                >
-                    <RechargeAndBillService />
-                </AnimateView>
-                <AnimateView
-                    {...{
-                        delay: 450,
-                        duration: 500,
-                        translateY: 25,
-                    }}
-                >
-                    <PopularServices />
-                </AnimateView>
-                <AppFooter />
+                    {/* Recharge & Bill Services */}
+                    <AnimateView
+                        {...{
+                            delay: 300,
+                            duration: 500,
+                            translateY: 25,
+                        }}
+                    >
+                        <RechargeAndBillService />
+                    </AnimateView>
+                    <AnimateView
+                        {...{
+                            delay: 450,
+                            duration: 500,
+                            translateY: 25,
+                        }}
+                    >
+                        <PopularServices />
+                    </AnimateView>
+                    <AppFooter />
+                </View>
             </ScrollView>
         </View>
     );

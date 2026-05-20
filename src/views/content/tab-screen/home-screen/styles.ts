@@ -8,7 +8,9 @@ export const HomeScreenStyles = StyleSheet.create({
     },
     np_scroll_content: {
         // paddingTop: ms(25),
-        paddingHorizontal: spacing.md,
         paddingBottom: ms(30),
+    },
+    np_inner_container: {
+        paddingHorizontal: spacing.md,
     },
 });

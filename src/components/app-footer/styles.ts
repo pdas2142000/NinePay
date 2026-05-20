@@ -5,7 +5,8 @@ export const AppFooterStyles = StyleSheet.create({
     np_footer_container: {
         alignItems: 'center',
         gap: ms(2),
-        marginTop: ms(50),
+        marginTop: ms(40),
+        marginBottom: ms(30),
     },
     np_inner_container: {
         flexDirection: 'row',
