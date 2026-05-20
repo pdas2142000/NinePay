@@ -19,7 +19,7 @@ interface ServiceCardButtonProps {
 /**Main Export */
 const ServiceCardButton: React.FC<ServiceCardButtonProps> = ({ data }) => {
     return (
-        <View style={styles.container}>
+        <View style={styles.np_container}>
             {data.map((item) => {
                 const Icon = item.icon;
 
@@ -27,17 +27,16 @@ const ServiceCardButton: React.FC<ServiceCardButtonProps> = ({ data }) => {
                     <TouchableOpacity
                         key={item.id}
                         activeOpacity={0.5}
-                        style={styles.actionCard}
+                        style={styles.np_action_card}
                     >
                         <Icon
                             {...IconProps(item.size)}
                             fill={colors.np_primary}
                         />
                         <Text
-                            numberOfLines={1}
                             ellipsizeMode="tail"
                             minimumFontScale={0.8}
-                            style={styles.actionText}
+                            style={styles.np_action_text}
                         >
                             {item.title}
                         </Text>

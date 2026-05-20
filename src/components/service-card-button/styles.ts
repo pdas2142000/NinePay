@@ -3,22 +3,21 @@ import { colors, fonts, ms } from '../../theme';
 const { width } = Dimensions.get('window');
 
 const CONTAINER_PADDING = 30;
-const CARD_GAP = 5;
+const CARD_GAP = 4;
 
 /**
  * Responsive 4 cards
  */
-const CARD_SIZE = (width - CONTAINER_PADDING * 2.8 - CARD_GAP * 4) / 4;
+const CARD_SIZE = (width - CONTAINER_PADDING * 2.5 - CARD_GAP * 4) / 4;
 
 export const ServiceCardStyles = StyleSheet.create({
-    container: {
+    np_container: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
         gap: CARD_GAP,
     },
-
-    actionCard: {
+    np_action_card: {
         width: CARD_SIZE,
         aspectRatio: 1,
         backgroundColor: colors.np_primary + '0D',
@@ -29,21 +28,11 @@ export const ServiceCardStyles = StyleSheet.create({
         borderColor: colors.np_primary + '1A',
         gap: ms(5),
     },
-
-    iconContainer: {
-        width: 42,
-        height: 42,
-        borderRadius: 21,
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: 'rgba(0, 200, 150, 0.08)',
-    },
-
-    actionText: {
-        fontSize: ms(10),
+    np_action_text: {
+        fontSize: ms(9),
         fontFamily: fonts.Font_600,
-        color: '#1E1E1E',
+        color: colors.np_text,
         textAlign: 'center',
-        maxWidth: CARD_SIZE-10,
+        maxWidth: CARD_SIZE - 10,
     },
 });
