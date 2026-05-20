@@ -45,7 +45,10 @@ export function MyTabBar({ state, navigation }: BottomTabBarProps) {
                         );
 
                         if (!currentTab) return null;
-                        const IconComponent = currentTab.Icon;
+                        const IconComponent =
+                            isFocused && currentTab.ActiveIcon
+                                ? currentTab.ActiveIcon
+                                : currentTab.Icon;
                         const isCenter = currentTab.name === 'WalletScreen';
 
                         return (

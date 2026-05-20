@@ -25,5 +25,6 @@ export type BottomScreenType = {
     component: React.ComponentType<any>;
     label: string;
     Icon: React.FC<React.SVGProps<SVGSVGElement>>;
+    ActiveIcon?: React.FC<React.SVGProps<SVGSVGElement>>;
     size: number;
 };

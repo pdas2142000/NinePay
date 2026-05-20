@@ -24,10 +24,14 @@ import BottomNavigation from './tab-navigation';
 
 /**Icons */
 import HomeIcon from '@svgs/home.svg';
+import HomeActiveIcon from '@svgs/active-home.svg';
 import ServiceIcon from '@svgs/service.svg';
+import ServiceActiveIcon from '@svgs/service-active.svg';
 import WalletIcon from '@svgs/wallet.svg';
 import HistoryIcon from '@svgs/history.svg';
+import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
+import ProfileActiveIcon from '@svgs/user-active.svg';
 import WorkInProgress from '../components/work_in-progress/WorkInProgress';
 import WalletScreen from '../views/content/tab-screen/wallet-screen';
 
@@ -98,6 +102,7 @@ export const BottomTabScreens: BottomScreenType[] = [
         component: HomeScreen,
         label: 'Home',
         Icon: HomeIcon,
+        ActiveIcon: HomeActiveIcon,
         size: ms(17),
     },
     {
@@ -105,6 +110,7 @@ export const BottomTabScreens: BottomScreenType[] = [
         component: ServicesScreen,
         label: 'Services',
         Icon: ServiceIcon,
+        ActiveIcon: ServiceActiveIcon,
         size: ms(17),
     },
     {
@@ -119,13 +125,15 @@ export const BottomTabScreens: BottomScreenType[] = [
         component: SearchScreen,
         label: 'History',
         Icon: HistoryIcon,
-        size: ms(17),
+        ActiveIcon: HistoryActiveIcon,
+        size: ms(19),
     },
     {
         name: 'ProfileScreen',
         component: ProfileScreen,
         label: 'Profile',
         Icon: ProfileIcon,
+        ActiveIcon: ProfileActiveIcon,
         size: ms(17),
     },
 ];
