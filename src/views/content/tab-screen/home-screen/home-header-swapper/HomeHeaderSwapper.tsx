@@ -101,7 +101,7 @@ const HomeHeaderSwapper: React.FC<HomeHeaderSwapperProps> = ({
                                         style={styles.np_btn_box}
                                     >
                                         <LanguageIcon
-                                            {...IconProps(16)}
+                                            {...IconProps(18)}
                                             fill={colors.np_white}
                                         />
                                     </TouchableOpacity>
@@ -110,43 +110,28 @@ const HomeHeaderSwapper: React.FC<HomeHeaderSwapperProps> = ({
                                         style={styles.np_btn_box}
                                     >
                                         <NotificaltionIcon
-                                            {...IconProps(16)}
+                                            {...IconProps(18)}
                                             fill={colors.np_white}
                                         />
                                     </TouchableOpacity>
                                 </View>
                             </View>
                         </AnimateView>
-
                         <AnimateView
                             delay={350}
                             duration={500}
                             translateY={20}
                             opacityValue={1}
+                            style={{ marginTop: ms(10) }}
                         >
-                            <View style={styles.np_user_info_container}>
-                                <View style={styles.np_reserved_container}>
-                                    <ReservedIcon
-                                        {...IconProps(12)}
-                                        fill={colors.np_white}
-                                    />
-                                    <Text style={styles.np_reserved_text}>
-                                        Include Reserved Amount
-                                    </Text>
-                                </View>
-                                <View style={styles.np_line_box} />
-                                <View style={styles.np_status_container}>
-                                    <Pulse
-                                        {...{
-                                            size: 6,
-                                            color: colors.np_green_light,
-                                            duration: 1500,
-                                        }}
-                                    />
-                                    <Text style={styles.np_status_text}>
-                                        Retailler
-                                    </Text>
-                                </View>
+                            <View style={styles.np_reserved_container}>
+                                <ReservedIcon
+                                    {...IconProps(14)}
+                                    fill={colors.np_white}
+                                />
+                                <Text style={styles.np_reserved_text}>
+                                    Include Reserved Amount
+                                </Text>
                             </View>
                         </AnimateView>
                         <AnimateView
@@ -167,6 +152,7 @@ const HomeHeaderSwapper: React.FC<HomeHeaderSwapperProps> = ({
                             translateY={30}
                             opacityValue={1}
                             initialScale={0.9}
+                            style={styles.np_btn_container}
                         >
                             <TouchableOpacity
                                 activeOpacity={0.6}
@@ -185,6 +171,18 @@ const HomeHeaderSwapper: React.FC<HomeHeaderSwapperProps> = ({
                                     </Animated.View>
                                 </View>
                             </TouchableOpacity>
+                            <View style={styles.np_status_container}>
+                                <Pulse
+                                    {...{
+                                        size: 6,
+                                        color: colors.np_green_light,
+                                        duration: 1500,
+                                    }}
+                                />
+                                <Text style={styles.np_status_text}>
+                                    Retailler
+                                </Text>
+                            </View>
                         </AnimateView>
                     </>
                 ) : (

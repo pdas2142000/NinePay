@@ -23,13 +23,13 @@ export const HomeHeaderStyles = StyleSheet.create({
     np_header_left_box: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: ms(8),
+        gap: ms(10),
     },
 
     np_header_right_box: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: ms(8),
+        gap: ms(10),
     },
 
     np_image_box: {
@@ -51,7 +51,7 @@ export const HomeHeaderStyles = StyleSheet.create({
     np_btn_box: {
         width: ms(30),
         height: ms(30),
-        borderRadius: ms(100),
+        borderRadius: ms(8),
         backgroundColor: colors.np_white + '26',
         alignItems: 'center',
         justifyContent: 'center',

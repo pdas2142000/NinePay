@@ -15,12 +15,13 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
         height: '100%',
         backgroundColor: colors.np_black + '1F',
         paddingHorizontal: ms(16),
-        paddingVertical: ms(9),
+        paddingVertical: ms(12),
     },
     np_swapper_content: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
+        marginTop: ms(5),
     },
     np_swapper_header: {
         flexDirection: 'row',
@@ -41,7 +42,7 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
     np_swapper_header_icon_box: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: ms(8),
+        gap: ms(10),
     },
     np_btn_box: {
         width: ms(30),
@@ -66,16 +67,16 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
         gap: ms(3),
     },
     np_reserved_text: {
-        fontFamily: fonts.Font_600,
+        fontFamily: fonts.Font_500,
         color: colors.np_white,
-        fontSize: ms(10),
+        fontSize: ms(12),
         textAlign: 'center',
     },
     np_reserved_container: {
         backgroundColor: colors.np_orange + '80',
         borderRadius: ms(100),
-        paddingHorizontal: ms(7),
-        paddingVertical: ms(4),
+        paddingHorizontal: ms(10),
+        paddingVertical: ms(5),
         alignSelf: 'flex-start',
         alignItems: 'center',
         borderWidth: ms(1),
@@ -86,8 +87,8 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
     },
     np_status_container: {
         borderRadius: ms(100),
-        paddingHorizontal: ms(7),
-        paddingVertical: ms(4),
+        paddingVertical: ms(6),
+        paddingHorizontal: ms(12),
         alignSelf: 'flex-start',
         flexDirection: 'row',
         gap: ms(8),
@@ -125,13 +126,12 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
     np_btn: {
         borderRadius: ms(100),
         paddingVertical: ms(4),
+        paddingHorizontal: ms(5),
         alignSelf: 'flex-start',
         flexDirection: 'row',
         alignItems: 'center',
         gap: ms(10),
-        marginTop: ms(12),
         justifyContent: 'center',
-        paddingHorizontal: ms(5),
         backgroundColor: colors.np_white + '26',
         borderColor: colors.np_white + '80',
         borderWidth: ms(1),
@@ -165,6 +165,13 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
         lineHeight: ms(25),
     },
     np_start_btn: {
-        marginTop: ms(10),
+        // marginTop: ms(10),
+    },
+    np_btn_container: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        // backgroundColor: 'red',
+        marginTop: ms(15),
     },
 });
