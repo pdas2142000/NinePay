@@ -8,7 +8,7 @@ export const HomeHeaderStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        backgroundColor: colors.np_white,
+        backgroundColor: colors.np_primary_dark,
 
         // base shadow (only default state)
         shadowColor: colors.np_black,
@@ -35,7 +35,7 @@ export const HomeHeaderStyles = StyleSheet.create({
     np_image_box: {
         width: ms(35),
         height: ms(35),
-        borderRadius: ms(100),
+        borderRadius: ms(8),
         overflow: 'hidden',
         backgroundColor: colors.np_white,
         elevation: ms(2),
@@ -44,7 +44,7 @@ export const HomeHeaderStyles = StyleSheet.create({
 
     np_header_name: {
         fontSize: ms(14),
-        color: colors.np_text,
+        color: colors.np_white,
         fontFamily: haddingFonts.Font_500,
     },
 
@@ -52,10 +52,20 @@ export const HomeHeaderStyles = StyleSheet.create({
         width: ms(30),
         height: ms(30),
         borderRadius: ms(100),
-        backgroundColor: colors.np_primary + '0D',
+        backgroundColor: colors.np_white + '26',
         alignItems: 'center',
         justifyContent: 'center',
         borderWidth: ms(0.8),
-        borderColor: colors.np_primary + '0D',
+        borderColor: colors.np_white + '80',
+    },
+    np_bg_update: {
+        backgroundColor: colors.np_white,
+    },
+    np_bg_update_text: {
+        color: colors.np_text,
+    },
+    bp_bg_update_icon_box: {
+        backgroundColor: colors.np_primary + '0D',
+        borderColor: colors.np_primary + '1A',
     },
 });

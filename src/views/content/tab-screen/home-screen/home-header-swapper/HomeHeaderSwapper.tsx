@@ -2,12 +2,21 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import React, { useState } from 'react';
 
+/**Liabary */
+import Animated from 'react-native-reanimated';
+
 /**Local Import */
 import { colors, IconProps, ms } from '../../../../../theme';
 import { HomeHeaderSwapperStyles as styles } from './HomeHeaderSwapperStyles';
+import useWelcomeViewmodel from '../../../../../viewmodels/startup-viewmodels/useWelcomeViewmodel';
 
 /**Components */
+import AnimateView from '../../../../../components/animate-view/AnimateView';
 import ImageBox from '../../../../../components/image-box/ImageBox';
+import Pulse from '../../../../../components/pluse/Pluse';
+
+/**Services */
+import { navigate } from '../../../../../navigation/navigationService';
 
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
@@ -17,11 +26,6 @@ import LanguageIcon from '@svgs/language.svg';
 import NotificaltionIcon from '@svgs/bell.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
 import RightIcon from '@svgs/right.svg';
-import Pulse from '../../../../../components/pluse/Pluse';
-import useWelcomeViewmodel from '../../../../../viewmodels/startup-viewmodels/useWelcomeViewmodel';
-import Animated from 'react-native-reanimated';
-import { navigate } from '../../../../../navigation/navigationService';
-import AnimateView from '../../../../../components/animate-view/AnimateView';
 
 /**Main Export */
 const HomeHeaderSwapper: React.FC = () => {
@@ -61,25 +65,23 @@ const HomeHeaderSwapper: React.FC = () => {
                                     {showAmount ? '10,000' : '*****'}
                                 </Text>
                             </View>
-                            <View style={styles.np_swapper_header_icon_box}>
-                                <TouchableOpacity
-                                    activeOpacity={0.8}
-                                    style={styles.np_btn_box}
-                                    onPress={toggleAmount}
-                                >
-                                    {showAmount ? (
-                                        <ViewSlashIcon
-                                            {...IconProps(18)}
-                                            fill={colors.np_white}
-                                        />
-                                    ) : (
-                                        <ViewIcon
-                                            {...IconProps(16)}
-                                            fill={colors.np_white}
-                                        />
-                                    )}
-                                </TouchableOpacity>
-                            </View>
+                            <TouchableOpacity
+                                activeOpacity={0.8}
+                                style={styles.np_btn_box}
+                                onPress={toggleAmount}
+                            >
+                                {showAmount ? (
+                                    <ViewSlashIcon
+                                        {...IconProps(18)}
+                                        fill={colors.np_white}
+                                    />
+                                ) : (
+                                    <ViewIcon
+                                        {...IconProps(16)}
+                                        fill={colors.np_white}
+                                    />
+                                )}
+                            </TouchableOpacity>
                         </View>
                         <View style={styles.np_swapper_header_icon_box}>
                             <TouchableOpacity

@@ -13,4 +13,11 @@ export const HomeScreenStyles = StyleSheet.create({
     np_inner_container: {
         paddingHorizontal: spacing.md,
     },
+    np_header_container: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1000,
+    },
 });

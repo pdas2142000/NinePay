@@ -129,7 +129,7 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: ms(10),
-        marginTop: ms(8),
+        marginTop: ms(12),
         justifyContent: 'center',
         paddingHorizontal: ms(5),
         backgroundColor: colors.np_white + '26',

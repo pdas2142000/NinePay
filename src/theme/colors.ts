@@ -1,5 +1,6 @@
 export const colors = {
     np_primary: '#262C73',
+    np_primary_dark: '#111a7a',
     np_secondary: '#4A4DDB',
     np_background: '#fff',
     np_background_secondary: '#EDF0F7',
