@@ -34,6 +34,7 @@ import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
 import WorkInProgress from '../components/work_in-progress/WorkInProgress';
 import WalletScreen from '../views/content/tab-screen/wallet-screen';
+import SetupYourWallet from '../views/content/stack-screen/setup-your-wallet';
 
 /**
  * Auth stack Screens
@@ -42,37 +43,37 @@ export const AuthScreens: AuthScreenConfig[] = [
     {
         name: 'WelcomeScreen',
         component: WelcomeScreen,
-        options: { animation: 'simple_push' },
+        options: { animation: 'fade' },
     },
     {
         name: 'LoginScreen',
         component: LoginScreen,
-        options: { animation: 'simple_push' },
+        options: { animation: 'fade' },
     },
     {
         name: 'ForgotScreen',
         component: ForgotScreen,
-        options: { animation: 'simple_push' },
+        options: { animation: 'fade' },
     },
     {
         name: 'RegisterScreen',
         component: RegisterScreen,
-        options: { animation: 'simple_push' },
+        options: { animation: 'fade' },
     },
     {
         name: 'ThankYouScreen',
         component: ThankYouScreen,
-        options: { animation: 'simple_push' },
+        options: { animation: 'fade' },
     },
     {
         name: 'ChangePasswordScreen',
         component: ChangePasswordScreen,
-        options: { animation: 'simple_push' },
+        options: { animation: 'fade' },
     },
     {
         name: 'SetNewPasswordScreen',
         component: SetNewPasswordScreen,
-        options: { animation: 'simple_push' },
+        options: { animation: 'fade' },
     },
 ];
 
@@ -83,19 +84,23 @@ export const MainScreens: MainScreenConfig[] = [
     {
         name: 'BottomNavigation',
         component: BottomNavigation,
-        options: { animation: 'simple_push' },
+        options: { animation: 'fade' },
     },
     {
         name: 'WorkInProgress',
         component: WorkInProgress,
-        options: { animation: 'simple_push' },
+        options: { animation: 'fade' },
+    },
+    {
+        name: 'SetupYourWallet',
+        component: SetupYourWallet,
+        options: { animation: 'fade' },
     },
 ];
 
 /**
  * Bottom navigation
  */
-
 export const BottomTabScreens: BottomScreenType[] = [
     {
         name: 'HomeScreen',

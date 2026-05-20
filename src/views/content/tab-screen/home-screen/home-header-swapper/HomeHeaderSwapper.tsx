@@ -42,7 +42,7 @@ const HomeHeaderSwapper: React.FC<HomeHeaderSwapperProps> = ({
     };
 
     const onNavigationScreen = () => {
-        navigate('WalletScreen');
+        navigate(IsWalletActive ? 'WalletScreen' : 'SetupYourWallet');
     };
 
     return (
