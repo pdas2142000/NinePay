@@ -13,7 +13,7 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
         position: 'absolute',
         width: '100%',
         height: '100%',
-        backgroundColor: 'rgba(0,0,0,0.15)',
+        backgroundColor: colors.np_black + '1F',
         paddingHorizontal: ms(16),
         paddingVertical: ms(9),
     },
@@ -149,5 +149,22 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
         borderRadius: ms(100),
         alignItems: 'center',
         justifyContent: 'center',
+    },
+    np_wallet_not_active: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    np_wallet_create_info: {
+        flexGrow: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_center: {
+        textAlign: 'center',
+        lineHeight: ms(25),
+    },
+    np_start_btn: {
+        marginTop: ms(10),
     },
 });

@@ -27,8 +27,14 @@ import NotificaltionIcon from '@svgs/bell.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
 import RightIcon from '@svgs/right.svg';
 
+interface HomeHeaderSwapperProps {
+    IsWalletActive: boolean;
+}
+
 /**Main Export */
-const HomeHeaderSwapper: React.FC = () => {
+const HomeHeaderSwapper: React.FC<HomeHeaderSwapperProps> = ({
+    IsWalletActive,
+}) => {
     const [showAmount, setShowAmount] = useState<boolean>(true);
     const { arrowAnimatedStyle } = useWelcomeViewmodel();
     const toggleAmount = () => {
@@ -48,42 +54,142 @@ const HomeHeaderSwapper: React.FC = () => {
                 }}
             />
             <View style={styles.np_swapper_box}>
-                <AnimateView
-                    delay={200}
-                    duration={500}
-                    translateY={20}
-                    opacityValue={1}
-                >
-                    <View style={styles.np_swapper_content}>
-                        <View style={styles.np_swapper_header}>
-                            <View style={styles.np_swapper_header_left}>
-                                <RupeeIcon
-                                    {...IconProps(26)}
-                                    fill={colors.np_white}
-                                />
-                                <Text style={styles.np_swapper_header_text}>
-                                    {showAmount ? '10,000' : '*****'}
+                {IsWalletActive ? (
+                    <>
+                        <AnimateView
+                            delay={200}
+                            duration={500}
+                            translateY={20}
+                            opacityValue={1}
+                        >
+                            <View style={styles.np_swapper_content}>
+                                <View style={styles.np_swapper_header}>
+                                    <View style={styles.np_swapper_header_left}>
+                                        <RupeeIcon
+                                            {...IconProps(26)}
+                                            fill={colors.np_white}
+                                        />
+                                        <Text
+                                            style={
+                                                styles.np_swapper_header_text
+                                            }
+                                        >
+                                            {showAmount ? '10,000' : '*****'}
+                                        </Text>
+                                    </View>
+                                    <TouchableOpacity
+                                        activeOpacity={0.8}
+                                        style={styles.np_btn_box}
+                                        onPress={toggleAmount}
+                                    >
+                                        {showAmount ? (
+                                            <ViewSlashIcon
+                                                {...IconProps(18)}
+                                                fill={colors.np_white}
+                                            />
+                                        ) : (
+                                            <ViewIcon
+                                                {...IconProps(16)}
+                                                fill={colors.np_white}
+                                            />
+                                        )}
+                                    </TouchableOpacity>
+                                </View>
+                                <View style={styles.np_swapper_header_icon_box}>
+                                    <TouchableOpacity
+                                        activeOpacity={0.8}
+                                        style={styles.np_btn_box}
+                                    >
+                                        <LanguageIcon
+                                            {...IconProps(16)}
+                                            fill={colors.np_white}
+                                        />
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        activeOpacity={0.8}
+                                        style={styles.np_btn_box}
+                                    >
+                                        <NotificaltionIcon
+                                            {...IconProps(16)}
+                                            fill={colors.np_white}
+                                        />
+                                    </TouchableOpacity>
+                                </View>
+                            </View>
+                        </AnimateView>
+
+                        <AnimateView
+                            delay={350}
+                            duration={500}
+                            translateY={20}
+                            opacityValue={1}
+                        >
+                            <View style={styles.np_user_info_container}>
+                                <View style={styles.np_reserved_container}>
+                                    <ReservedIcon
+                                        {...IconProps(12)}
+                                        fill={colors.np_white}
+                                    />
+                                    <Text style={styles.np_reserved_text}>
+                                        Include Reserved Amount
+                                    </Text>
+                                </View>
+                                <View style={styles.np_line_box} />
+                                <View style={styles.np_status_container}>
+                                    <Pulse
+                                        {...{
+                                            size: 6,
+                                            color: colors.np_green_light,
+                                            duration: 1500,
+                                        }}
+                                    />
+                                    <Text style={styles.np_status_text}>
+                                        Retailler
+                                    </Text>
+                                </View>
+                            </View>
+                        </AnimateView>
+                        <AnimateView
+                            delay={500}
+                            duration={500}
+                            translateY={25}
+                            opacityValue={1}
+                        >
+                            <View style={styles.np_text_container}>
+                                <Text style={styles.np_info_text}>
+                                    Easy Cash Access with{'\n'}NinePay UPI
                                 </Text>
                             </View>
+                        </AnimateView>
+                        <AnimateView
+                            delay={650}
+                            duration={500}
+                            translateY={30}
+                            opacityValue={1}
+                            initialScale={0.9}
+                        >
                             <TouchableOpacity
-                                activeOpacity={0.8}
-                                style={styles.np_btn_box}
-                                onPress={toggleAmount}
+                                activeOpacity={0.6}
+                                style={styles.np_btn}
+                                onPress={onNavigationScreen}
                             >
-                                {showAmount ? (
-                                    <ViewSlashIcon
-                                        {...IconProps(18)}
-                                        fill={colors.np_white}
-                                    />
-                                ) : (
-                                    <ViewIcon
-                                        {...IconProps(16)}
-                                        fill={colors.np_white}
-                                    />
-                                )}
+                                <Text style={styles.np_btn_text}>
+                                    Recharge Wallet
+                                </Text>
+                                <View style={styles.np_btn_icon}>
+                                    <Animated.View style={arrowAnimatedStyle}>
+                                        <RightIcon
+                                            {...IconProps(ms(18))}
+                                            fill={colors.np_white}
+                                        />
+                                    </Animated.View>
+                                </View>
                             </TouchableOpacity>
-                        </View>
-                        <View style={styles.np_swapper_header_icon_box}>
+                        </AnimateView>
+                    </>
+                ) : (
+                    <>
+                        <View style={styles.np_wallet_not_active}>
                             <TouchableOpacity
                                 activeOpacity={0.8}
                                 style={styles.np_btn_box}
@@ -103,73 +209,44 @@ const HomeHeaderSwapper: React.FC = () => {
                                 />
                             </TouchableOpacity>
                         </View>
-                    </View>
-                </AnimateView>
-
-                <AnimateView
-                    delay={350}
-                    duration={500}
-                    translateY={20}
-                    opacityValue={1}
-                >
-                    <View style={styles.np_user_info_container}>
-                        <View style={styles.np_reserved_container}>
-                            <ReservedIcon
-                                {...IconProps(12)}
-                                fill={colors.np_white}
-                            />
-                            <Text style={styles.np_reserved_text}>
-                                Include Reserved Amount
+                        <View style={styles.np_wallet_create_info}>
+                            <Text
+                                style={[styles.np_info_text, styles.np_center]}
+                            >
+                                Set Up Your Wallet to Send and{'\n'}Receive
+                                Money.
                             </Text>
+                            <AnimateView
+                                delay={650}
+                                duration={500}
+                                translateY={30}
+                                opacityValue={1}
+                                initialScale={0.9}
+                                style={styles.np_start_btn}
+                            >
+                                <TouchableOpacity
+                                    activeOpacity={0.6}
+                                    style={styles.np_btn}
+                                    onPress={onNavigationScreen}
+                                >
+                                    <Text style={styles.np_btn_text}>
+                                        Set Up Your Wallet
+                                    </Text>
+                                    <View style={styles.np_btn_icon}>
+                                        <Animated.View
+                                            style={arrowAnimatedStyle}
+                                        >
+                                            <RightIcon
+                                                {...IconProps(ms(18))}
+                                                fill={colors.np_white}
+                                            />
+                                        </Animated.View>
+                                    </View>
+                                </TouchableOpacity>
+                            </AnimateView>
                         </View>
-                        <View style={styles.np_line_box} />
-                        <View style={styles.np_status_container}>
-                            <Pulse
-                                {...{
-                                    size: 6,
-                                    color: colors.np_green_light,
-                                    duration: 1500,
-                                }}
-                            />
-                            <Text style={styles.np_status_text}>Retailler</Text>
-                        </View>
-                    </View>
-                </AnimateView>
-                <AnimateView
-                    delay={500}
-                    duration={500}
-                    translateY={25}
-                    opacityValue={1}
-                >
-                    <View style={styles.np_text_container}>
-                        <Text style={styles.np_info_text}>
-                            Easy Cash Access with{'\n'}NinePay UPI
-                        </Text>
-                    </View>
-                </AnimateView>
-                <AnimateView
-                    delay={650}
-                    duration={500}
-                    translateY={30}
-                    opacityValue={1}
-                    initialScale={0.9}
-                >
-                    <TouchableOpacity
-                        activeOpacity={0.6}
-                        style={styles.np_btn}
-                        onPress={onNavigationScreen}
-                    >
-                        <Text style={styles.np_btn_text}>Recharge Wallet</Text>
-                        <View style={styles.np_btn_icon}>
-                            <Animated.View style={arrowAnimatedStyle}>
-                                <RightIcon
-                                    {...IconProps(ms(18))}
-                                    fill={colors.np_white}
-                                />
-                            </Animated.View>
-                        </View>
-                    </TouchableOpacity>
-                </AnimateView>
+                    </>
+                )}
             </View>
         </View>
     );

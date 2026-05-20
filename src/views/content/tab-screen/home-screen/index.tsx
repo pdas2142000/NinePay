@@ -1,6 +1,6 @@
 /**React Imports */
 import { StatusBar, View } from 'react-native';
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useRef } from 'react';
 
 /**Local Import */
 import { HomeScreenStyles as styles } from './styles';
@@ -17,21 +17,15 @@ import AnimateView from '../../../../components/animate-view/AnimateView';
 
 /**Liabarys */
 import { useFocusEffect } from '@react-navigation/native';
-import Animated, {
-    useAnimatedScrollHandler,
-    useAnimatedStyle,
-    useSharedValue,
-    withTiming,
-} from 'react-native-reanimated';
-import { runOnJS } from 'react-native-worklets';
+import Animated from 'react-native-reanimated';
+import { useAnimatedHeader } from '../../../../hooks/useAnimatedHeader';
 
 /**Main export */
 const HomeScreen: React.FC = () => {
-    const [ScrollValue, setScrollValue] = useState<number>(0);
+    const { scrollValue, onScroll, headerAnimatedStyle } = useAnimatedHeader();
 
     const scrollRef = useRef<Animated.ScrollView>(null);
-    const showHeader = useSharedValue(0);
-    const translateY = useSharedValue(-20);
+    const IsWalletActive = false;
 
     useFocusEffect(
         useCallback(() => {
@@ -45,52 +39,21 @@ const HomeScreen: React.FC = () => {
         }, []),
     );
 
-    const handleScrollPosition = (y: number) => {
-        setScrollValue(y);
-    };
-
-    const onScroll = useAnimatedScrollHandler({
-        onScroll: (event) => {
-            const currentY = event.contentOffset.y;
-
-            runOnJS(handleScrollPosition)(currentY);
-
-            const shouldShowHeader = currentY > 50;
-
-            showHeader.value = withTiming(shouldShowHeader ? 1 : 0, {
-                duration: 250,
-            });
-
-            translateY.value = withTiming(shouldShowHeader ? 0 : -20, {
-                duration: 250,
-            });
-        },
-    });
-
-    const headerAnimatedStyle = useAnimatedStyle(() => {
-        return {
-            opacity: showHeader.value,
-            transform: [
-                {
-                    translateY: translateY.value,
-                },
-            ],
-        };
-    });
-
     return (
         <View style={styles.np_container}>
             <StatusBar
                 translucent={false}
-                barStyle="light-content"
-                backgroundColor={colors.np_primary_dark}
+                barStyle={scrollValue > 148 ? 'dark-content' : 'light-content'}
+                backgroundColor={
+                    scrollValue > 148 ? colors.np_white : colors.np_primary_dark
+                }
             />
             <Animated.View
                 style={[styles.np_header_container, headerAnimatedStyle]}
             >
                 <HomeHeader
                     {...{
-                        ScrollValue,
+                        scrollValue,
                     }}
                 />
             </Animated.View>
@@ -108,7 +71,11 @@ const HomeScreen: React.FC = () => {
                     opacityValue={1}
                     initialScale={0.98}
                 >
-                    <HomeHeaderSwapper />
+                    <HomeHeaderSwapper
+                        {...{
+                            IsWalletActive,
+                        }}
+                    />
                 </AnimateView>
                 <View style={styles.np_inner_container}>
                     {/* Banking Services */}

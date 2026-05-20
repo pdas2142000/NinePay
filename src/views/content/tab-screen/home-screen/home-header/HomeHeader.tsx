@@ -13,17 +13,18 @@ import ImageBox from '../../../../../components/image-box/ImageBox';
 /**Svgs */
 import SupportIcon from '@svgs/support.svg';
 import BellIcon from '@svgs/bell.svg';
+import LanguageIcon from '@svgs/language.svg';
 
 interface HomeHeaderProps {
-    ScrollValue: number;
+    scrollValue: number;
 }
 
 /**Main Export */
-const HomeHeader: React.FC<HomeHeaderProps> = ({ ScrollValue }) => {
+const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollValue }) => {
     const onNavigation = () => {
         navigate('WorkInProgress');
     };
-    const shouldChangeBG = ScrollValue > 148 ? true : false;
+    const shouldChangeBG = scrollValue > 148 ? true : false;
     return (
         <>
             {/* Header */}
@@ -48,9 +49,25 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ ScrollValue }) => {
                         <Text style={{ color: colors.np_orange }}>PRATIK</Text>
                     </Text>
                 </View>
-
                 {/* Right */}
                 <View style={styles.np_header_right_box}>
+                    <TouchableOpacity
+                        onPress={onNavigation}
+                        activeOpacity={0.8}
+                        style={[
+                            styles.np_btn_box,
+                            shouldChangeBG && styles.bp_bg_update_icon_box,
+                        ]}
+                    >
+                        <LanguageIcon
+                            {...IconProps(18)}
+                            fill={
+                                shouldChangeBG
+                                    ? colors.np_primary
+                                    : colors.np_white
+                            }
+                        />
+                    </TouchableOpacity>
                     <TouchableOpacity
                         onPress={onNavigation}
                         activeOpacity={0.8}
