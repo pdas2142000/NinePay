@@ -136,7 +136,10 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                         onChange(formattedText);
                                         return;
                                     }
-                                    if (name === 'pan_number') {
+                                    if (
+                                        name === 'pan_number' ||
+                                        name === 'ifsc_code'
+                                    ) {
                                         const formattedText =
                                             text.toUpperCase();
                                         onChange(formattedText);

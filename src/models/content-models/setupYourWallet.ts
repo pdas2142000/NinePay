@@ -1,6 +1,11 @@
 import { Control } from 'react-hook-form';
 import { KeyboardTypeOptions } from 'react-native';
 
+export interface ReviewWalletItem {
+    label: string;
+    value: string;
+}
+
 export interface SetupYourWalletFormValue {
     business_name: string;
     business_address: string;

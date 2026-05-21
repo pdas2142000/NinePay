@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, ms, spacing } from '../../../../theme';
+import { colors, fonts, ms, spacing } from '../../../../theme';
 
 export const SetupYourWalletStyles = StyleSheet.create({
     np_container: {
@@ -15,5 +15,26 @@ export const SetupYourWalletStyles = StyleSheet.create({
     },
     np_form_container: {
         marginVertical: ms(20),
+    },
+    np_preview_container: {
+        padding: ms(12),
+        gap: ms(10),
+    },
+    np_preview_content: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    np_preview_title: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(14),
+        textAlign: 'left',
+    },
+    np_preview_text: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_500,
+        fontSize: ms(14),
+        textAlign: 'right',
     },
 });
