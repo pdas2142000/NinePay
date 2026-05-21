@@ -22,7 +22,7 @@ const SetupYourWallet: React.FC = () => {
                     <AnimateView translateY={-20} duration={450} delay={100}>
                         <Header
                             {...{
-                                title: 'Set up your wallet',
+                                title: 'Setup your wallet',
                                 subText:
                                     'Complete the form below to request activation of your wallet account.',
                             }}

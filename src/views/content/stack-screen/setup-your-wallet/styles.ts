@@ -14,6 +14,6 @@ export const SetupYourWalletStyles = StyleSheet.create({
         paddingHorizontal: spacing.md,
     },
     np_form_container: {
-        marginTop: ms(20),
+        marginVertical: ms(20),
     },
 });
