@@ -26,7 +26,7 @@ export const getLocationByPincode = async (pincode: string) => {
 export const registerUserPersonalDetails = async (
     data: ProfileDetailsFormValues,
 ) => {
-    const response = await API.post('/api/v1/users', data);
+    const response = await API.post('onboard/api/v1/users', data);
     return response.data;
 };
 
@@ -43,7 +43,7 @@ export const documentUpload = async (
     documentType: string,
 ) => {
     const response = await API.post(
-        `/api/v1/kyc/${userId}/documents?documentType=${documentType}`,
+        `onboard/api/v1/kyc/${userId}/documents?documentType=${documentType}`,
         formData,
         {
             headers: {
@@ -63,7 +63,7 @@ export const documentUpload = async (
 export const userDocuments = async (
     userId: string,
 ): Promise<UserDocumentsResponse> => {
-    const response = await API.get(`/api/v1/kyc/${userId}`);
+    const response = await API.get(`onboard/api/v1/kyc/${userId}`);
     return response.data;
 };
 
@@ -75,7 +75,7 @@ export const userDocuments = async (
 export const userInformation = async (
     userId: string,
 ): Promise<UserReviewResponse> => {
-    const response = await API.get(`/api/v1/users/${userId}`);
+    const response = await API.get(`onboard/api/v1/users/${userId}`);
     return response.data;
 };
 
@@ -85,7 +85,9 @@ export const userInformation = async (
  * @returns
  */
 export const userSingleDocument = async (id: string): Promise<Blob> => {
-    const response = await API.get(`/api/v1/kyc/document/${id}/presigned-url`);
+    const response = await API.get(
+        `onboard/api/v1/kyc/document/${id}/presigned-url`,
+    );
     return response.data;
 };
 
@@ -95,32 +97,41 @@ export const userSingleDocument = async (id: string): Promise<Blob> => {
  * @returns
  */
 export const agreeDeclaration = async (id: string) => {
-    const response = await API.post(`/api/v1/users/${id}/agree-declaration`);
+    const response = await API.post(
+        `onboard/api/v1/users/${id}/agree-declaration`,
+    );
     return response.data;
 };
 
-
 /**
  * login user
- * @param data 
- * @returns 
+ * @param data
+ * @returns
  */
 export const loginUser = async (data: LoginFormValues) => {
-    const response = await API.post('/api/v1/users', data);
+    const response = await API.post('onboard/api/v1/users', data);
     return response.data;
 };
 
 /**
  * forget password
- * @param data 
- * @returns 
+ * @param data
+ * @returns
  */
 export const ForgetPasswordUser = async (data: ForgotPayload) => {
-    const response = await API.post('/api/v1/forget-password/otp', data);
+    const response = await API.post('onboard/api/v1/forget-password/otp', data);
     return response.data;
 };
 
+/**
+ * set new password
+ * @param data
+ * @returns
+ */
 export const SetNewPassword = async (data: SetNewPasswordPayload) => {
-    const response = await API.post('/api/v1/forget-password/confirm', data);
+    const response = await API.post(
+        'onboard/api/v1/forget-password/confirm',
+        data,
+    );
     return response.data;
 };
