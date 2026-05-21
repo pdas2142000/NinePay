@@ -9,9 +9,16 @@ import SetupYourWalletForm from './SetupYourWalletForm';
 /**Components */
 import AnimateView from '../../../../components/animate-view/AnimateView';
 import Header from '../../../../components/header/Header';
+import WalletDocument from './WalletDocument';
+import useSetupYourWallet from '../../../../viewmodels/content-viewmodels/useSetupYourWallet';
 
 /**Main Export */
 const SetupYourWallet: React.FC = () => {
+    const walletHook = useSetupYourWallet();
+
+    const { isWalletFormFill, headerContent } = walletHook;
+
+    console.log('isWalletFormFill', isWalletFormFill);
     return (
         <View style={styles.np_container}>
             <ScrollView
@@ -19,16 +26,32 @@ const SetupYourWallet: React.FC = () => {
                 contentContainerStyle={styles.np_scroll_view}
             >
                 <View style={styles.np_content}>
-                    <AnimateView translateY={-20} duration={450} delay={100}>
-                        <Header
-                            {...{
-                                title: 'Setup your wallet',
-                                subText:
-                                    'Complete the form below to request activation of your wallet account.',
-                            }}
-                        />
+                    <AnimateView
+                        {...{
+                            translateY: -20,
+                            duration: 450,
+                            delay: 100,
+                        }}
+                    >
+                        <Header {...headerContent} />
                     </AnimateView>
-                    <SetupYourWalletForm />
+                    {isWalletFormFill ? (
+                        <AnimateView
+                            {...{
+                                delay: 250,
+                            }}
+                        >
+                            <WalletDocument />
+                        </AnimateView>
+                    ) : (
+                        <AnimateView
+                            {...{
+                                delay: 250,
+                            }}
+                        >
+                            <SetupYourWalletForm {...walletHook} />
+                        </AnimateView>
+                    )}
                 </View>
             </ScrollView>
         </View>

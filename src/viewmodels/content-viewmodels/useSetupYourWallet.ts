@@ -5,16 +5,18 @@ import {
 } from '../../models/content-models/setupYourWallet';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { SetupYourWalletSchema } from '../../components/forms/core/form-schemas/setupYourWalletSchema';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const useSetupYourWallet = () => {
     const [showWalletModal, setShowWalletModal] = useState<boolean>(false);
     const [walletData, setWalletData] = useState<ReviewWalletItem[]>();
+    const [isWalletFormFill, setIsWalletFormFill] = useState<boolean>(false);
 
-    const { control, handleSubmit } = useForm<SetupYourWalletFormValue>({
-        resolver: yupResolver(SetupYourWalletSchema), // form validation
-        mode: 'onChange', // form validation
-    });
+    const { control, handleSubmit, setValue } =
+        useForm<SetupYourWalletFormValue>({
+            resolver: yupResolver(SetupYourWalletSchema), // form validation
+            mode: 'onChange', // form validation
+        });
 
     const ReviewWalletData = (data: SetupYourWalletFormValue) => [
         {
@@ -91,19 +93,60 @@ const useSetupYourWallet = () => {
         },
     ];
 
+    const onWalletModalClose = () => {
+        setShowWalletModal(false);
+    };
+
     const openModal = (data: SetupYourWalletFormValue) => {
         setWalletData(ReviewWalletData(data));
         setShowWalletModal(true);
     };
 
     const onSubmit = async (data: SetupYourWalletFormValue) => {
-        openModal(data);
-        console.log('object', data);
+        try {
+            setIsWalletFormFill(true);
+
+            console.log('Final Submit:', data);
+
+            // API CALL HERE
+
+            setShowWalletModal(false);
+        } catch (error) {
+            console.log('Submit Error:', error);
+        }
     };
 
-    const onWalletModalClose = () => {
-        setShowWalletModal(false);
-    };
+    useEffect(() => {
+        setValue('business_name', 'sdasdfasdf');
+        setValue('aadhaar_number', '859674596545');
+        setValue('account_name', 'afasdfasd');
+        // setValue('account_number', 'setValue');
+        setValue('bank_name', 'dfasdfasd');
+        setValue('branch_address', 'dfasdfasd');
+        setValue('branch_city', 'dfasdfasd');
+        setValue('ifsc_code', 'sbin0000002');
+        setValue('branch_name', 'sadfasdf');
+        setValue('pan_number', 'jhgfs5478g');
+        setValue('city', 'fasdsfs');
+        setValue('district', 'fasdsfs');
+        setValue('state', 'fasdsfs');
+        setValue('business_registration_number', 'sadfasd');
+        setValue('business_type', 'sadfasd');
+        setValue('business_type', 'sadfasd');
+        setValue('business_address', 'sadfasd');
+    }, [setValue]);
+
+    const headerContent = isWalletFormFill
+        ? {
+              title: 'Upload wallet documents',
+              subText:
+                  'Upload the required documents to complete your wallet activation request.',
+          }
+        : {
+              title: 'Setup your wallet',
+              subText:
+                  'Complete the form below to request activation of your wallet account.',
+          };
 
     return {
         control,
@@ -113,6 +156,9 @@ const useSetupYourWallet = () => {
         setShowWalletModal,
         onWalletModalClose,
         walletData,
+        isWalletFormFill,
+        headerContent,
+        openModal,
     };
 };
 export default useSetupYourWallet;

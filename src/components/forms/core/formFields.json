@@ -529,5 +529,71 @@
                 "valid": "Branch address contains invalid characters"
             }
         }
+    },
+    "Wallet_Document": {
+        "cancelled_cheque": {
+            "label": "Cancelled Cheque*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Cancelled cheque image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "shop_photo": {
+            "label": "Shop Photo*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Shop photo is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "trade_license": {
+            "label": "Trade License*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Trade license image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "bank_certificate": {
+            "label": "Bank Certificate",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Bank certificate image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "udyam_or_msme": {
+            "label": "Udyam or MSME",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Udyam or MSME image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "shop_establishment_certificate": {
+            "label": "Shop Establishment Certificate*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Shop establishment certificate image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "cin_registration": {
+            "label": "CIN Registration*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "CIN registration image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "other_document": {
+            "label": "Other Document*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Other document image is required",
+                "size": "File size must be less than 10MB"
+            }
+        }
     }
 }

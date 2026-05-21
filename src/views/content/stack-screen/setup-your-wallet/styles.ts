@@ -16,9 +16,15 @@ export const SetupYourWalletStyles = StyleSheet.create({
     np_form_container: {
         marginVertical: ms(20),
     },
+    np_form_content: {
+        gap: ms(10),
+    },
     np_preview_container: {
         padding: ms(12),
         gap: ms(10),
+    },
+    np_btn_container: {
+        marginTop: ms(10),
     },
     np_preview_content: {
         flexDirection: 'row',
