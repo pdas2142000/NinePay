@@ -24,7 +24,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollValue }) => {
     const onNavigation = () => {
         navigate('WorkInProgress');
     };
-    const shouldChangeBG = scrollValue > 148 ? true : false;
+    const shouldChangeBG = scrollValue > 185 ? true : false;
     return (
         <>
             {/* Header */}

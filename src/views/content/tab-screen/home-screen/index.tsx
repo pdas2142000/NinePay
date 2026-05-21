@@ -25,7 +25,7 @@ const HomeScreen: React.FC = () => {
     const { scrollValue, onScroll, headerAnimatedStyle } = useAnimatedHeader();
 
     const scrollRef = useRef<Animated.ScrollView>(null);
-    const IsWalletActive = false;
+    const IsWalletActive = true;
 
     useFocusEffect(
         useCallback(() => {
@@ -43,9 +43,9 @@ const HomeScreen: React.FC = () => {
         <View style={styles.np_container}>
             <StatusBar
                 translucent={false}
-                barStyle={scrollValue > 148 ? 'dark-content' : 'light-content'}
+                barStyle={scrollValue > 185 ? 'dark-content' : 'light-content'}
                 backgroundColor={
-                    scrollValue > 148 ? colors.np_white : colors.np_primary_dark
+                    scrollValue > 185 ? colors.np_white : colors.np_primary_dark
                 }
             />
             <Animated.View

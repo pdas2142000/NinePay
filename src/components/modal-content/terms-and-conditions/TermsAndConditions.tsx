@@ -34,8 +34,7 @@ const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
     const { mutate, isPending } = useAgreeDeclaration(user?.userId ?? '');
     const { showToast } = useToast();
 
-    const pdfUrl = `${config.API_URL}/api/v1/users/${user?.userId}/declaration/preview`;
-    // const pdfUrl = `https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf`;
+    const pdfUrl = `${config.API_URL}onboard/api/v1/users/${user?.userId}/declaration/preview`;
 
     const onNavigationScreen = useCallback(
         (title?: string, subtext?: string) => {

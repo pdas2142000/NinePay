@@ -1,12 +1,28 @@
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import React from 'react';
 import { WalletScreenStyles as styles } from './styles';
-import WorkInProgress from '../../../../components/work_in-progress/WorkInProgress';
+import WalletInfoCard from './wallet-info-card/WalletInfoCard';
+import AnimateView from '../../../../components/animate-view/AnimateView';
 
 const WalletScreen: React.FC = () => {
     return (
         <View style={styles.np_container}>
-            <WorkInProgress />
+            <ScrollView
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={styles.np_scroll_view}
+            >
+                <View style={styles.np_content}>
+                    <AnimateView
+                        {...{
+                            translateY: -20,
+                            duration: 450,
+                            delay: 100,
+                        }}
+                    >
+                        <WalletInfoCard />
+                    </AnimateView>
+                </View>
+            </ScrollView>
         </View>
     );
 };

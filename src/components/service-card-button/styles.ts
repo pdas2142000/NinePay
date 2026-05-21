@@ -29,7 +29,7 @@ export const ServiceCardStyles = StyleSheet.create({
         gap: ms(5),
     },
     np_action_text: {
-        fontSize: ms(9),
+        fontSize: ms(10),
         fontFamily: fonts.Font_600,
         color: colors.np_text,
         textAlign: 'center',
