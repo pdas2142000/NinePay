@@ -284,5 +284,250 @@
                 "valid": "Password must contain uppercase, lowercase, number and special character"
             }
         }
+    },
+    "Setup_Wallet": {
+        "business_name": {
+            "label": "Business Name*",
+            "placeholder": "enter business name",
+            "validation": {
+                "min": 2,
+                "max": 255,
+                "regex": "^[a-zA-Z0-9&.,'()\\-\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter your business name",
+                "min": "Business name must be at least 2 characters long",
+                "max": "Business name cannot exceed 255 characters",
+                "valid": "Business name contains invalid characters"
+            }
+        },
+        "business_address": {
+            "label": "Business Address*",
+            "placeholder": "enter your business address",
+            "validation": {
+                "min": 5,
+                "max": 255,
+                "regex": "^[a-zA-Z0-9&.,'/()#\\-\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter your business address",
+                "min": "Business address must be at least 5 characters long",
+                "max": "Business address cannot exceed 255 characters",
+                "valid": "Business address contains invalid characters"
+            }
+        },
+        "business_type": {
+            "label": "Business Type*",
+            "placeholder": "enter business type",
+            "validation": {
+                "min": 2,
+                "max": 100,
+                "regex": "^[a-zA-Z&()\\-\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter your business type",
+                "min": "Business type must be at least 2 characters long",
+                "max": "Business type cannot exceed 100 characters",
+                "valid": "Business type contains invalid characters"
+            }
+        },
+        "business_registration_number": {
+            "label": "Business Registration Number*",
+            "placeholder": "enter business registration number",
+            "validation": {
+                "min": 5,
+                "max": 50,
+                "regex": "^[a-zA-Z0-9\\-/]+$"
+            },
+            "errors": {
+                "required": "Please enter your business registration number",
+                "min": "Registration number must be at least 5 characters long",
+                "max": "Registration number cannot exceed 50 characters",
+                "valid": "Registration number contains invalid characters"
+            }
+        },
+        "gstin": {
+            "label": "GST No.",
+            "placeholder": "enter GST number",
+            "validation": {
+                "max": 15
+            },
+            "errors": {
+                "required": "Address is required",
+                "valid": "Enter a valid GST number",
+                "max": "GST must be less than 15 characters"
+            }
+        },
+        "district": {
+            "label": "District*",
+            "placeholder": "enter district",
+            "validation": {
+                "min": 3,
+                "max": 100
+            },
+            "errors": {
+                "required": "District is required",
+                "min": "District must be at least 3 characters",
+                "max": "District must be less than 100 characters",
+                "valid": "District must contain only alphabets"
+            }
+        },
+        "state": {
+            "label": "State*",
+            "placeholder": "enter state",
+            "validation": {
+                "min": 3,
+                "max": 100
+            },
+            "errors": {
+                "required": "State is required",
+                "min": "State must be at least 3 characters",
+                "max": "State must be less than 100 characters",
+                "valid": "State must contain only alphabets"
+            }
+        },
+        "city": {
+            "label": "City*",
+            "placeholder": "enter city",
+            "validation": {
+                "min": 3,
+                "max": 100
+            },
+            "errors": {
+                "required": "City is required",
+                "min": "City must be at least 3 characters",
+                "max": "City must be less than 100 characters",
+                "valid": "City must contain only alphabets"
+            }
+        },
+        "pan_number": {
+            "label": "PAN Number*",
+            "placeholder": "e.g. ABCDE1234F",
+            "validation": {
+                "max": 10
+            },
+            "errors": {
+                "required": "PAN number is required",
+                "valid": "Enter a valid PAN number",
+                "max": "PAN must be exactly 10 characters"
+            }
+        },
+        "aadhaar_number": {
+            "label": "Aadhaar Number*",
+            "placeholder": "e.g. 123456789012",
+            "validation": {
+                "max": 12
+            },
+            "errors": {
+                "required": "Aadhaar number is required",
+                "valid": "Enter a valid 12-digit Aadhaar number",
+                "max": "Aadhaar must be exactly 12 characters"
+            }
+        },
+        "account_name": {
+            "label": "Account Name*",
+            "placeholder": "enter account holder name",
+            "validation": {
+                "min": 2,
+                "max": 100,
+                "regex": "^[a-zA-Z.\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter the account holder name",
+                "min": "Account name must be at least 2 characters long",
+                "max": "Account name cannot exceed 100 characters",
+                "valid": "Account name can contain only letters and spaces"
+            }
+        },
+        "account_number": {
+            "label": "Account Number*",
+            "placeholder": "enter bank account number",
+            "validation": {
+                "min": 8,
+                "max": 20,
+                "regex": "^[0-9]+$"
+            },
+            "errors": {
+                "required": "Please enter your account number",
+                "min": "Account number must be at least 8 digits",
+                "max": "Account number cannot exceed 20 digits",
+                "valid": "Account number must contain only numbers"
+            }
+        },
+        "bank_name": {
+            "label": "Bank Name*",
+            "placeholder": "enter bank name",
+            "validation": {
+                "min": 2,
+                "max": 100,
+                "regex": "^[a-zA-Z&.\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter your bank name",
+                "min": "Bank name must be at least 2 characters long",
+                "max": "Bank name cannot exceed 100 characters",
+                "valid": "Bank name contains invalid characters"
+            }
+        },
+        "ifsc_code": {
+            "label": "IFSC Code*",
+            "placeholder": "enter IFSC code",
+            "validation": {
+                "min": 11,
+                "max": 11,
+                "regex": "^[A-Z]{4}0[A-Z0-9]{6}$"
+            },
+            "errors": {
+                "required": "Please enter the IFSC code",
+                "min": "IFSC code must be 11 characters",
+                "max": "IFSC code must be 11 characters",
+                "valid": "Please enter a valid IFSC code"
+            }
+        },
+        "branch_name": {
+            "label": "Branch Name*",
+            "placeholder": "enter branch name",
+            "validation": {
+                "min": 2,
+                "max": 100,
+                "regex": "^[a-zA-Z0-9&.,()\\-/\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter the branch name",
+                "min": "Branch name must be at least 2 characters long",
+                "max": "Branch name cannot exceed 100 characters",
+                "valid": "Branch name contains invalid characters"
+            }
+        },
+        "branch_city": {
+            "label": "Branch City*",
+            "placeholder": "enter branch city",
+            "validation": {
+                "min": 2,
+                "max": 100,
+                "regex": "^[a-zA-Z.\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter the branch city",
+                "min": "Branch city must be at least 2 characters long",
+                "max": "Branch city cannot exceed 100 characters",
+                "valid": "Branch city can contain only letters and spaces"
+            }
+        },
+        "branch_address": {
+            "label": "Branch Address*",
+            "placeholder": "enter branch address",
+            "validation": {
+                "min": 5,
+                "max": 255,
+                "regex": "^[a-zA-Z0-9&.,'/()#\\-\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter the branch address",
+                "min": "Branch address must be at least 5 characters long",
+                "max": "Branch address cannot exceed 255 characters",
+                "valid": "Branch address contains invalid characters"
+            }
+        }
     }
 }

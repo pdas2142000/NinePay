@@ -1,12 +1,10 @@
-import { Dimensions, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '../../../../../theme';
-
-const { height } = Dimensions.get('window');
 
 export const HomeHeaderSwapperStyles = StyleSheet.create({
     np_container: {
         width: '100%',
-        height: height * 0.31,
+        height: ms(230),
         position: 'relative',
     },
     np_swapper_box: {
@@ -154,6 +152,7 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
+        marginTop: ms(8),
     },
     np_wallet_create_info: {
         flexGrow: 1,
@@ -165,7 +164,7 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
         lineHeight: ms(25),
     },
     np_start_btn: {
-        // marginTop: ms(10),
+        marginTop: ms(15),
     },
     np_btn_container: {
         flexDirection: 'row',
