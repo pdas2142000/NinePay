@@ -25,4 +25,7 @@ export const WorkInProgressStyles = StyleSheet.create({
         textAlign: 'center',
         lineHeight: ms(20),
     },
+    np_button_container: {
+        width: '100%',
+    },
 });

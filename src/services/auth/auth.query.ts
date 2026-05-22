@@ -1,10 +1,28 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { agreeDeclaration, documentUpload, ForgetPasswordUser, getLocationByPincode, registerUserPersonalDetails, SetNewPassword, userDocuments, userInformation, userSingleDocument } from './auth.api';
-import { UserDocumentsResponse, UserReviewResponse } from '../../models/auth-models/documentReview.model';
-import { UploadDocumentPayload, UseUploadDocumentsProps } from '../../models/auth-models/uploadDocument.model';
+import {
+    agreeDeclaration,
+    documentUpload,
+    ForgetPasswordUser,
+    getLocationByPincode,
+    loginUser,
+    registerUserPersonalDetails,
+    SetNewPassword,
+    userDocuments,
+    userInformation,
+    userSingleDocument,
+} from './auth.api';
+import {
+    UserDocumentsResponse,
+    UserReviewResponse,
+} from '../../models/auth-models/documentReview.model';
+import {
+    UploadDocumentPayload,
+    UseUploadDocumentsProps,
+} from '../../models/auth-models/uploadDocument.model';
 import { ProfileDetailsFormValues } from '../../models/auth-models/profileDetails.model';
 import { ForgotPayload } from '../../models/auth-models/forgot.model';
 import { SetNewPasswordPayload } from '../../models/auth-models/setNewPassword.model';
+import { LoginFormValues } from '../../models/auth-models/login.model';
 
 /**
  * get location by pincode
@@ -92,7 +110,6 @@ export const useAgreeDeclaration = (userId: string) => {
     });
 };
 
-
 /**
  * forget password
  * @returns
@@ -110,5 +127,15 @@ export const useForgetPasswordQuery = () => {
 export const useSetNewPasswordQuery = () => {
     return useMutation({
         mutationFn: (data: SetNewPasswordPayload) => SetNewPassword(data),
+    });
+};
+
+/**
+ * Login user
+ * @returns
+ */
+export const useLoginUserQuery = () => {
+    return useMutation({
+        mutationFn: (data: LoginFormValues) => loginUser(data),
     });
 };

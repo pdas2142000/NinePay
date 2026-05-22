@@ -19,7 +19,7 @@ import {
     useLocation,
     useRegisterUserPersonalDetails,
 } from '../../services/auth/auth.query';
-import { navigate } from '../../navigation/navigationService';
+import { replace } from '../../navigation/navigationService';
 
 /**Main Export */
 const useProfileDetailsViewModel = ({
@@ -99,7 +99,7 @@ const useProfileDetailsViewModel = ({
      * Navigation
      */
     const onNavigationScreen = useCallback(() => {
-        navigate('LoginScreen');
+        replace('LoginScreen');
         clearUser();
     }, [clearUser]);
 

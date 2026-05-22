@@ -34,6 +34,7 @@ const LoginForm: React.FC = () => {
         onSubmit, // login submit function
         navigateForgot, // navigate to forgot password screen
         onModalClose, // close OTP modal handler
+        isPending, // login mutation loading state
     } = useLoginViewModel();
 
     return (
@@ -77,8 +78,8 @@ const LoginForm: React.FC = () => {
                     {...{
                         title: 'Login',
                         onPress: handleSubmit(onSubmit),
-                        loading: false,
-                        disabled: false,
+                        loading: isPending,
+                        disabled: isPending,
                     }}
                 />
             </AnimateView>

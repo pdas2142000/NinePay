@@ -16,11 +16,15 @@ import { navigate } from '../../navigation/navigationService';
 
 /**Types */
 import { LoginFormValues } from '../../models/auth-models/login.model';
+import { useLoginUserQuery } from '../../services/auth/auth.query';
+import { useToast } from '../../context/toast-context/ToastContext';
 
 /**Main Export */
 const useLoginViewModel = () => {
     const [remember, setRemember] = useState<boolean>(false); // remember state
     const [otpModal, setOtpModal] = useState<boolean>(false); // otp modal state
+
+    const { showToast } = useToast();
 
     /**
      * Form hook
@@ -31,6 +35,8 @@ const useLoginViewModel = () => {
             mode: 'onChange', // form validation
         },
     );
+
+    const { mutate, isPending } = useLoginUserQuery(); // login user mutation
 
     /**
      * Watch phone number
@@ -70,25 +76,52 @@ const useLoginViewModel = () => {
      * Handle form submit
      */
     const onSubmit = async (data: LoginFormValues) => {
-        try {
-            if (remember) {
-                await saveRememberLogin({
-                    userId: data.userId,
-                    password: data.password,
-                    remember: true,
-                });
-            } else {
-                await removeRememberLogin();
-            }
-            if (isFourcedPassword) {
-                navigate('ChangePasswordScreen', {
-                    phoneNumber: data.userId,
-                    isFourcedPassword,
-                });
-            } else setOtpModal(true); // set otp modal state
-        } catch (error) {
-            console.log(error); // log error
-        }
+        const payload: any = {
+            username: data.userId,
+            password: data.password,
+        };
+        mutate(payload, {
+            onSuccess: (res) => {
+                showToast(
+                    'success',
+                    `${
+                        res?.status === 'FORCE_PASSWORD_CHANGE'
+                            ? 'Password change required. Please change your password.'
+                            : 'Login successful. Please proceed to OTP verification.'
+                    }`,
+                );
+                if (res?.status === 'FORCE_PASSWORD_CHANGE') {
+                    navigate('ChangePasswordScreen', {
+                        phoneNumber: data.userId,
+                        isFourcedPassword,
+                    });
+                } else {
+                    setOtpModal(true);
+                }
+            },
+            onError: (error) => {
+                console.log(error);
+            },
+        });
+        // try {
+        //     if (remember) {
+        //         await saveRememberLogin({
+        //             userId: data.userId,
+        //             password: data.password,
+        //             remember: true,
+        //         });
+        //     } else {
+        //         await removeRememberLogin();
+        //     }
+        //     if (isFourcedPassword) {
+        //         navigate('ChangePasswordScreen', {
+        //             phoneNumber: data.userId,
+        //             isFourcedPassword,
+        //         });
+        //     } else setOtpModal(true); // set otp modal state
+        // } catch (error) {
+        //     console.log(error); // log error
+        // }
     };
 
     /**
@@ -106,8 +139,8 @@ const useLoginViewModel = () => {
     };
 
     useEffect(() => {
-        setValue('userId', '7207055501');
-        setValue('password', 'Pdas2142000@');
+        setValue('userId', 'R4355OD8094');
+        setValue('password', 'Nine@80d2f22aZ');
     }, [setValue, phoneNumber]);
 
     return {
@@ -122,6 +155,7 @@ const useLoginViewModel = () => {
         navigateForgot,
         isFourcedPassword,
         onModalClose,
+        isPending,
     };
 };
 

@@ -109,7 +109,7 @@ export const agreeDeclaration = async (id: string) => {
  * @returns
  */
 export const loginUser = async (data: LoginFormValues) => {
-    const response = await API.post('onboard/api/v1/users', data);
+    const response = await API.post('onboard/api/v1/auth/login', data);
     return response.data;
 };
 
