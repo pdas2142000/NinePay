@@ -8,7 +8,6 @@ import WelcomeScreen from '../views/onboarding/welcome-screen';
 import SetNewPasswordScreen from '../views/auth/set-new-password-screen';
 import ThankYouScreen from '../components/thank-you-screen';
 import ServicesScreen from '../views/content/tab-screen/services-screen';
-import SearchScreen from '../views/content/tab-screen/search-screen';
 import ProfileScreen from '../views/content/tab-screen/profile-screen';
 
 /**Types*/
@@ -35,6 +34,7 @@ import ProfileActiveIcon from '@svgs/user-active.svg';
 import WorkInProgress from '../components/work_in-progress/WorkInProgress';
 import WalletScreen from '../views/content/tab-screen/wallet-screen';
 import SetupYourWallet from '../views/content/stack-screen/setup-your-wallet';
+import HistoryScreen from '../views/content/tab-screen/history-screen';
 
 /**
  * Auth stack Screens
@@ -127,7 +127,7 @@ export const BottomTabScreens: BottomScreenType[] = [
     },
     {
         name: 'HistoryScreen',
-        component: SearchScreen,
+        component: HistoryScreen,
         label: 'History',
         Icon: HistoryIcon,
         ActiveIcon: HistoryActiveIcon,
