@@ -19,6 +19,8 @@ import { navigationRef } from './src/navigation/navigationService';
 import { ToastProvider } from './src/context/toast-context/ToastContext';
 import { AuthProvider } from './src/context/auth-context/AuthContext';
 import { linking } from './src/navigation/linking';
+import { StatusBar } from 'react-native';
+import { colors } from './src/theme';
 
 /**
  * App Entry Point
@@ -41,6 +43,11 @@ const App = () => {
         <>
             <GestureHandlerRootView style={{ flex: 1 }}>
                 <SafeAreaProvider>
+                    <StatusBar
+                        barStyle="light-content"
+                        backgroundColor={colors.np_primary_dark}
+                        translucent={false}
+                    />
                     <QueryClientProvider client={queryClient}>
                         {IsConnected ? (
                             <>

@@ -1,6 +1,6 @@
 /**React Imports */
 import { StatusBar, View } from 'react-native';
-import React, { useCallback, useRef } from 'react';
+import React, { useRef } from 'react';
 
 /**Local Import */
 import { HomeScreenStyles as styles } from './styles';
@@ -16,9 +16,9 @@ import { colors } from '../../../../theme';
 import AnimateView from '../../../../components/animate-view/AnimateView';
 
 /**Liabarys */
-import { useFocusEffect } from '@react-navigation/native';
 import Animated from 'react-native-reanimated';
 import { useAnimatedHeader } from '../../../../hooks/useAnimatedHeader';
+import useScrollToTopOnFocus from '../../../../hooks/useScrollToTopOnFocus';
 
 /**Main export */
 const HomeScreen: React.FC = () => {
@@ -26,18 +26,7 @@ const HomeScreen: React.FC = () => {
 
     const scrollRef = useRef<Animated.ScrollView>(null);
     const IsWalletActive = true;
-
-    useFocusEffect(
-        useCallback(() => {
-            StatusBar.setBarStyle('light-content');
-            StatusBar.setBackgroundColor(colors.np_primary);
-
-            scrollRef.current?.scrollTo({
-                y: 0,
-                animated: true,
-            });
-        }, []),
-    );
+    useScrollToTopOnFocus(scrollRef);
 
     return (
         <View style={styles.np_container}>

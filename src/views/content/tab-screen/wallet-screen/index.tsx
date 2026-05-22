@@ -1,6 +1,6 @@
 /**React Imports */
-import { ScrollView, View } from 'react-native';
-import React from 'react';
+import { View } from 'react-native';
+import React, { useRef } from 'react';
 
 /**Local Import */
 import { WalletScreenStyles as styles } from './styles';
@@ -11,12 +11,18 @@ import Transactions from './transactions/Transactions';
 /**Components */
 import AnimateView from '../../../../components/animate-view/AnimateView';
 import AppFooter from '../../../../components/app-footer/AppFooter';
+import Animated from 'react-native-reanimated';
+import useScrollToTopOnFocus from '../../../../hooks/useScrollToTopOnFocus';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
+    const scrollRef = useRef<Animated.ScrollView>(null);
+
+    useScrollToTopOnFocus(scrollRef);
     return (
         <View style={styles.np_container}>
-            <ScrollView
+            <Animated.ScrollView
+                ref={scrollRef}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.np_scroll_view}
             >
@@ -39,7 +45,7 @@ const WalletScreen: React.FC = () => {
                     {/* App Footer */}
                     <AppFooter />
                 </View>
-            </ScrollView>
+            </Animated.ScrollView>
         </View>
     );
 };

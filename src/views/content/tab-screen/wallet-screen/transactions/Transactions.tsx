@@ -30,7 +30,7 @@ const Transactions: React.FC = () => {
                             initialScale={0.96}
                             scale={1}
                             duration={450}
-                            delay={index * 80} // stagger animation
+                            delay={index * 100} // stagger animation
                         >
                             <List
                                 {...{
