@@ -4,6 +4,8 @@ import { View, Text, TouchableOpacity } from 'react-native';
 /**Local Import */
 import { WalletInfoCardStyle as styles } from './WalletInfoCardStyle';
 import { colors, IconProps, ms } from '../../../../../theme';
+import useWalletViewModel from '../../../../../viewmodels/content-viewmodels/useWalletViewModel';
+import { formatWithCommas } from '../../../../../utils/formatWithCommas';
 
 /**Icons */
 import MoneyIcon from '@svgs/shield-check.svg';
@@ -14,8 +16,6 @@ import RupeeIcon from '@svgs/rupee.svg';
 /**Components */
 import AnimateView from '../../../../../components/animate-view/AnimateView';
 import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
-import Pulse from '../../../../../components/pluse/Pluse';
-import useWalletViewModel from '../../../../../viewmodels/content-viewmodels/useWalletViewModel';
 
 /**Main Export */
 const WalletInfoCard: React.FC = () => {
@@ -71,14 +71,15 @@ const WalletInfoCard: React.FC = () => {
                     <View style={styles.np_wallet_card_amount_box}>
                         <RupeeIcon {...IconProps(25)} fill={colors.np_text} />
                         <Text style={styles.np_wallet_card_amount}>
-                            {isBalanceVisible ? '10,000' : '*****'}
+                            {isBalanceVisible
+                                ? formatWithCommas(10000)
+                                : '*****'}
                         </Text>
                     </View>
                 </AnimateView>
                 <View style={styles.np_reserved_amount_box}>
-                    <Pulse size={7} color={colors.np_orange} />
                     <Text style={styles.np_reserved_amount_text}>
-                        Reserved amount: 2000/-
+                        Reserved amount: {formatWithCommas(2000)}/-
                     </Text>
                 </View>
                 <AnimateView

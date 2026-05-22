@@ -26,6 +26,7 @@ import LanguageIcon from '@svgs/language.svg';
 import NotificaltionIcon from '@svgs/bell.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
 import RightIcon from '@svgs/right.svg';
+import { formatWithCommas } from '../../../../../utils/formatWithCommas';
 
 interface HomeHeaderSwapperProps {
     IsWalletActive: boolean;
@@ -74,7 +75,9 @@ const HomeHeaderSwapper: React.FC<HomeHeaderSwapperProps> = ({
                                                 styles.np_swapper_header_text
                                             }
                                         >
-                                            {showAmount ? '10,000' : '*****'}
+                                            {showAmount
+                                                ? formatWithCommas(10000)
+                                                : '*****'}
                                         </Text>
                                     </View>
                                     <TouchableOpacity

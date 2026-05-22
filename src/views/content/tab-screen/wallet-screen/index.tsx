@@ -8,6 +8,7 @@ import WalletInfoCard from './wallet-info-card/WalletInfoCard';
 
 /**Components */
 import AnimateView from '../../../../components/animate-view/AnimateView';
+import ServiceCard from './service-cards/ServiceCard';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
@@ -27,7 +28,7 @@ const WalletScreen: React.FC = () => {
                     >
                         <WalletInfoCard />
                     </AnimateView>
-                    
+                    <ServiceCard />
                 </View>
             </ScrollView>
         </View>

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, spacing } from '../../../../theme';
+import { colors, fonts, ms, spacing } from '../../../../theme';
 
 export const WalletScreenStyles = StyleSheet.create({
     np_container: {
@@ -12,5 +12,74 @@ export const WalletScreenStyles = StyleSheet.create({
     np_content: {
         flex: 1,
         paddingHorizontal: spacing.md,
+    },
+    np_services_box: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        marginTop: spacing.md,
+    },
+    np_box: {
+        backgroundColor: colors.np_white,
+        borderRadius: ms(20),
+        borderWidth: 1,
+        borderColor: colors.np_text + '26',
+        width: '48%',
+        paddingHorizontal: ms(16),
+        paddingTop: ms(16),
+        paddingBottom: ms(10),
+        gap: ms(10),
+    },
+    np_icon_box: {
+        width: ms(30),
+        height: ms(30),
+        borderRadius: ms(7),
+        backgroundColor: colors.np_primary + '1A',
+        borderWidth: ms(1),
+        borderColor: colors.np_primary + '26',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_payout_box: {
+        backgroundColor: colors.np_green + '1A',
+        borderColor: colors.np_green + '26',
+    },
+    np_reserved_amount_box: {
+        backgroundColor: colors.np_primary + '1A',
+        borderRadius: ms(100),
+        borderWidth: ms(1),
+        borderColor: colors.np_primary + '26',
+        paddingVertical: ms(5),
+        paddingHorizontal: ms(10),
+        gap: ms(10),
+        alignSelf: 'center',
+        display: 'flex',
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginLeft: ms(-1),
+    },
+    np_reserved_amount_text: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(11),
+    },
+    np_payout_text_box: {
+        backgroundColor: colors.np_green + '1A',
+        borderColor: colors.np_green + '26',
+    },
+    np_payout_text: {
+        color: colors.np_green,
+    },
+    np_amount_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(2),
+        alignSelf: 'flex-start',
+        marginTop: -ms(5),
+    },
+    np_service_amount: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(20),
     },
 });
