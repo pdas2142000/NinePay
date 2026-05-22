@@ -5,6 +5,7 @@ import React from 'react';
 /**Local Import */
 import { WalletScreenStyles as styles } from '../styles';
 import { colors, IconProps } from '../../../../../theme';
+import { formatWithCommas } from '../../../../../utils/formatWithCommas';
 
 /**Icons*/
 import PayoutBalance from '@svgs/payout-balance.svg';
@@ -13,61 +14,133 @@ import RupeeIcon from '@svgs/rupee.svg';
 
 /**Components */
 import Pulse from '../../../../../components/pluse/Pluse';
-import { formatWithCommas } from '../../../../../utils/formatWithCommas';
+import AnimateView from '../../../../../components/animate-view/AnimateView';
 
 const ServiceCard: React.FC = () => {
     return (
         <View style={styles.np_services_box}>
-            <View style={styles.np_box}>
-                <View style={styles.np_icon_box}>
-                    <ServiceBalance
-                        {...IconProps(17)}
-                        fill={colors.np_primary}
-                    />
-                </View>
-                <View style={styles.np_reserved_amount_box}>
-                    <Pulse size={7} color={colors.np_primary} />
-                    <Text style={styles.np_reserved_amount_text}>
-                        Service balance
-                    </Text>
-                </View>
-                <View style={styles.np_amount_box}>
-                    <RupeeIcon {...IconProps(15)} fill={colors.np_text} />
-                    <Text style={styles.np_service_amount}>
-                        {formatWithCommas(8000)}
-                    </Text>
-                </View>
-            </View>
-            <View style={styles.np_box}>
-                <View style={[styles.np_icon_box, styles.np_payout_box]}>
-                    <PayoutBalance
-                        {...IconProps(16)}
-                        fill={colors.np_green + 'CC'}
-                    />
-                </View>
-                <View
-                    style={[
-                        styles.np_reserved_amount_box,
-                        styles.np_payout_text_box,
-                    ]}
+            <AnimateView
+                {...{
+                    translateY: 20,
+                    translateX: -15,
+                    duration: 500,
+                    delay: 200,
+                    initialScale: 0.94,
+                    style: styles.np_box,
+                }}
+            >
+                <AnimateView
+                    {...{
+                        scale: 1,
+                        initialScale: 0.7,
+                        duration: 400,
+                        delay: 420,
+                    }}
                 >
-                    <Pulse size={7} color={colors.np_green} />
-                    <Text
+                    <View style={styles.np_icon_box}>
+                        <ServiceBalance
+                            {...IconProps(17)}
+                            fill={colors.np_primary}
+                        />
+                    </View>
+                </AnimateView>
+                {/* Title */}
+                <AnimateView
+                    {...{
+                        translateY: 10,
+                        duration: 400,
+                        delay: 500,
+                    }}
+                >
+                    <View style={styles.np_reserved_amount_box}>
+                        <Pulse size={7} color={colors.np_primary} />
+                        <Text style={styles.np_reserved_amount_text}>
+                            Service balance
+                        </Text>
+                    </View>
+                </AnimateView>
+                {/* Amount */}
+                <AnimateView
+                    {...{
+                        translateY: 10,
+                        duration: 400,
+                        delay: 580,
+                    }}
+                >
+                    <View style={styles.np_amount_box}>
+                        <RupeeIcon {...IconProps(15)} fill={colors.np_text} />
+                        <Text style={styles.np_service_amount}>
+                            {formatWithCommas(8000)}
+                        </Text>
+                    </View>
+                </AnimateView>
+            </AnimateView>
+            <AnimateView
+                {...{
+                    translateY: 20,
+                    translateX: -15,
+                    duration: 500,
+                    delay: 200,
+                    initialScale: 0.94,
+                    style: styles.np_box,
+                }}
+            >
+                <AnimateView
+                    {...{
+                        scale: 1,
+                        initialScale: 0.7,
+                        duration: 400,
+                        delay: 500,
+                    }}
+                >
+                    <View style={[styles.np_icon_box, styles.np_payout_box]}>
+                        <PayoutBalance
+                            {...IconProps(16)}
+                            fill={colors.np_green + 'CC'}
+                        />
+                    </View>
+                </AnimateView>
+                {/* Title */}
+                <AnimateView
+                    {...{
+                        translateY: 10,
+                        duration: 400,
+                        delay: 580,
+                    }}
+                >
+                    <View
                         style={[
-                            styles.np_reserved_amount_text,
-                            styles.np_payout_text,
+                            styles.np_reserved_amount_box,
+                            styles.np_payout_text_box,
                         ]}
                     >
-                        Payout balance
-                    </Text>
-                </View>
-                <View style={styles.np_amount_box}>
-                    <RupeeIcon {...IconProps(15)} fill={colors.np_text} />
-                    <Text style={styles.np_service_amount}>
-                        {formatWithCommas(5000)}
-                    </Text>
-                </View>
-            </View>
+                        <Pulse size={7} color={colors.np_green} />
+                        <Text
+                            style={[
+                                styles.np_reserved_amount_text,
+                                styles.np_payout_text,
+                            ]}
+                        >
+                            Payout balance
+                        </Text>
+                    </View>
+                </AnimateView>
+                {/* Amount */}
+                <AnimateView
+                    {...{
+                        translateY: 10,
+                        duration: 400,
+                        delay: 660,
+                    }}
+                >
+                    <View style={styles.np_amount_box}>
+                        <RupeeIcon {...IconProps(15)} fill={colors.np_text} />
+                        <Text style={styles.np_service_amount}>
+                            {formatWithCommas(5000)}
+                        </Text>
+                    </View>
+                </AnimateView>
+            </AnimateView>
         </View>
     );
 };

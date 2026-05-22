@@ -30,9 +30,9 @@ export const WalletScreenStyles = StyleSheet.create({
         gap: ms(10),
     },
     np_icon_box: {
-        width: ms(30),
-        height: ms(30),
-        borderRadius: ms(7),
+        width: ms(40),
+        height: ms(40),
+        borderRadius: ms(12),
         backgroundColor: colors.np_primary + '1A',
         borderWidth: ms(1),
         borderColor: colors.np_primary + '26',
