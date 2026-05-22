@@ -5,10 +5,12 @@ import React from 'react';
 /**Local Import */
 import { WalletScreenStyles as styles } from './styles';
 import WalletInfoCard from './wallet-info-card/WalletInfoCard';
+import ServiceCard from './service-cards/ServiceCard';
+import Transactions from './transactions/Transactions';
 
 /**Components */
 import AnimateView from '../../../../components/animate-view/AnimateView';
-import ServiceCard from './service-cards/ServiceCard';
+import AppFooter from '../../../../components/app-footer/AppFooter';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
@@ -28,7 +30,14 @@ const WalletScreen: React.FC = () => {
                     >
                         <WalletInfoCard />
                     </AnimateView>
+                    {/* Services Cards */}
                     <ServiceCard />
+
+                    {/* Transactions */}
+                    <Transactions />
+
+                    {/* App Footer */}
+                    <AppFooter />
                 </View>
             </ScrollView>
         </View>

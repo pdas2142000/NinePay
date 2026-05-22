@@ -12,6 +12,7 @@ export const WalletScreenStyles = StyleSheet.create({
     np_content: {
         flex: 1,
         paddingHorizontal: spacing.md,
+        paddingBottom: ms(40),
     },
     np_services_box: {
         flexDirection: 'row',
@@ -81,5 +82,35 @@ export const WalletScreenStyles = StyleSheet.create({
         color: colors.np_text,
         fontFamily: fonts.Font_600,
         fontSize: ms(20),
+    },
+    np_transactions_list_container: {
+        gap: ms(15),
+    },
+    np_transactions_header: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: ms(15),
+    },
+    np_box_title: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(14),
+    },
+    np_box_button: {
+        gap: ms(3),
+        backgroundColor: colors.np_primary + '0D',
+        borderRadius: ms(100),
+        paddingVertical: ms(4),
+        paddingHorizontal: ms(8),
+        flexDirection: 'row',
+        alignItems: 'center',
+        borderWidth: ms(0.8),
+        borderColor: colors.np_primary + '0D',
+    },
+    np_box_text: {
+        fontFamily: fonts.Font_600,
+        fontSize: ms(10),
+        color: colors.np_primary,
     },
 });
