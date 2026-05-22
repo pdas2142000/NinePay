@@ -35,7 +35,7 @@
 
             <data
             android:scheme="https"
-            android:host="ninepay.in" />
+            android:host="ninepay-deeplinking.vercel.app" />
         </intent-filter>
       </activity>
     </application>

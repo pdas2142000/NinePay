@@ -2,13 +2,18 @@ import { LinkingOptions } from '@react-navigation/native';
 import { RootStackParamList } from './navigationService';
 
 export const linking: LinkingOptions<RootStackParamList> = {
-    prefixes: ['https://ninepay.in'],
+    prefixes: ['https://ninepay-deeplinking.vercel.app/'],
     config: {
         screens: {
-            LoginScreen: 'Login',
+            LoginScreen: 'login',
+            BottomNavigation: {
+                screens: {
+                    WalletScreen: 'wallet',
+                    ProfileScreen: 'profile',
+                    HistoryScreen: 'history',
+                    ServicesScreen: 'services',
+                },
+            },
         },
     },
 };
-
-// https://ninepay.in/.well-known/assetlinks.json // Asset Link in website
-
