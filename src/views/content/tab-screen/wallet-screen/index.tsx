@@ -1,9 +1,15 @@
+/**React Imports */
 import { ScrollView, View } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { WalletScreenStyles as styles } from './styles';
 import WalletInfoCard from './wallet-info-card/WalletInfoCard';
+
+/**Components */
 import AnimateView from '../../../../components/animate-view/AnimateView';
 
+/**Main Export */
 const WalletScreen: React.FC = () => {
     return (
         <View style={styles.np_container}>
@@ -21,6 +27,7 @@ const WalletScreen: React.FC = () => {
                     >
                         <WalletInfoCard />
                     </AnimateView>
+                    
                 </View>
             </ScrollView>
         </View>

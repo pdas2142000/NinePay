@@ -20,19 +20,6 @@ export const HomeWalletCardStyles = StyleSheet.create({
         borderColor: colors.np_text + '26',
         marginTop: ms(25),
     },
-    np_wallet_card_shadow: {
-        // Android
-        elevation: 5,
-
-        // iOS
-        shadowColor: colors.np_black,
-        shadowOffset: {
-            width: 0,
-            height: 2,
-        },
-        shadowOpacity: 0.15,
-        shadowRadius: 6,
-    },
 
     np_card_header_box: {
         alignItems: 'center',

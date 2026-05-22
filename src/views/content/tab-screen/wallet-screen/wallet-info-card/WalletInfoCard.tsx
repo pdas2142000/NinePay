@@ -1,6 +1,5 @@
 /**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
-import React, { useCallback, useState } from 'react';
 
 /**Local Import */
 import { WalletInfoCardStyle as styles } from './WalletInfoCardStyle';
@@ -11,23 +10,17 @@ import MoneyIcon from '@svgs/shield-check.svg';
 import ViewIcon from '@svgs/view.svg';
 import ViewSlashIcon from '@svgs/view_slash.svg';
 import RupeeIcon from '@svgs/rupee.svg';
-import AepsIcon from '@svgs/aeps.svg';
-import DmtIcon from '@svgs/dmt.svg';
-import AddIcon from '@svgs/add.svg';
-import TransferIcon from '@svgs/transfer.svg';
 
 /**Components */
 import AnimateView from '../../../../../components/animate-view/AnimateView';
 import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
 import Pulse from '../../../../../components/pluse/Pluse';
+import useWalletViewModel from '../../../../../viewmodels/content-viewmodels/useWalletViewModel';
 
 /**Main Export */
 const WalletInfoCard: React.FC = () => {
-    const [isBalanceVisible, setIsBalanceVisible] = useState<boolean>(true);
-
-    const handleToggleBalance = useCallback(() => {
-        setIsBalanceVisible((prev) => !prev);
-    }, []);
+    const { isBalanceVisible, handleToggleBalance, services } =
+        useWalletViewModel();
 
     return (
         <View style={[styles.np_wallet_card_container]}>
@@ -108,30 +101,3 @@ const WalletInfoCard: React.FC = () => {
 };
 
 export default WalletInfoCard;
-
-const services = [
-    {
-        id: 3,
-        title: 'Add',
-        icon: AddIcon,
-        size: 21,
-    },
-    {
-        id: 4,
-        title: 'Transfer',
-        icon: TransferIcon,
-        size: 19,
-    },
-    {
-        id: 1,
-        title: 'AEPS',
-        icon: AepsIcon,
-        size: 20,
-    },
-    {
-        id: 2,
-        title: 'DMT',
-        icon: DmtIcon,
-        size: 19,
-    },
-];
