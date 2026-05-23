@@ -17,6 +17,8 @@ import OtpScreen from '../otp-screen';
 const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
     phoneNumber,
     isFourcedPassword,
+    session,
+    username,
 }) => {
     /**
      * Screen business logic from ChangePasswordViewModel
@@ -28,9 +30,12 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
         otpModal, // OTP modal visibility state
         setOtpModal, // update OTP modal state
         onModalClose, // close OTP modal handler
+        isPending,
     } = useChangePasswordViewModel({
         phoneNumber,
         isFourcedPassword, // flag indicating forced password change flow
+        session,
+        username,
     });
 
     return (
@@ -44,8 +49,8 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
                 {...{
                     title: 'Submit',
                     onPress: handleSubmit(onSubmit),
-                    loading: false,
-                    disabled: false,
+                    loading: isPending,
+                    disabled: isPending,
                 }}
             />
             <ActionModal

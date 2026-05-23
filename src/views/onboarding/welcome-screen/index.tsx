@@ -74,7 +74,7 @@ const WelcomeScreen: React.FC = () => {
                                 <View style={styles.np_btn_icon}>
                                     <Animated.View style={arrowAnimatedStyle}>
                                         <RightIcon
-                                            {...IconProps(ms(22))}
+                                            {...IconProps(ms(20))}
                                             fill={colors.np_white}
                                         />
                                     </Animated.View>

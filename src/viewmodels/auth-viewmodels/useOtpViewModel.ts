@@ -9,8 +9,14 @@ import {
     OtpFormValues,
     OtpScreenProps,
 } from '../../models/auth-models/otp.model';
+import { useOtpVerificationQuery } from '../../services/auth/auth.query';
+import { handleApiError } from '../../utils/handleApiError';
 
-const useOtpViewModel = ({ phoneNumber, setOtpModal }: OtpScreenProps) => {
+const useOtpViewModel = ({
+    phoneNumber,
+    setOtpModal,
+    loginData,
+}: OtpScreenProps) => {
     /**
      * Form Hook
      */
@@ -18,6 +24,8 @@ const useOtpViewModel = ({ phoneNumber, setOtpModal }: OtpScreenProps) => {
         resolver: yupResolver(OtpSchema),
         mode: 'onChange',
     });
+
+    const { mutate, isPending } = useOtpVerificationQuery();
 
     /**
      * States
@@ -63,13 +71,29 @@ const useOtpViewModel = ({ phoneNumber, setOtpModal }: OtpScreenProps) => {
      * Submit Handler
      */
     const onSubmit = (data: OtpFormValues) => {
-        const token = '12345';
-        showToast('success', 'Login successfully');
-        login({
-            Token: token || null,
-            user: data || null,
+        const payload = {
+            otp: data.otp,
+            session: loginData?.session || '',
+            username: loginData?.username || '',
+        };
+        mutate(payload, {
+            onSuccess: (res) => {
+                showToast('success', 'OTP verified successfully');
+                const token = res?.refreshToken;
+                login({
+                    Token: token || null,
+                    user: res || null,
+                });
+                setOtpModal(false);
+            },
+            onError: (error) => {
+                handleApiError(
+                    error,
+                    showToast,
+                    'OTP verification failed. Please try again.',
+                );
+            },
         });
-        setOtpModal(false);
     };
 
     /**
@@ -87,6 +111,7 @@ const useOtpViewModel = ({ phoneNumber, setOtpModal }: OtpScreenProps) => {
         handleSubmit,
         onSubmit,
         handleResendOtp,
+        isPending,
     };
 };
 

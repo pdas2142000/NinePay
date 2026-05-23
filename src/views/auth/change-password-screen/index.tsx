@@ -13,7 +13,13 @@ import { ChangePasswordScreenProps } from '../../../models/auth-models/changePas
 const ChangePasswordScreen: React.FC<ChangePasswordScreenProps> = ({
     route,
 }) => {
-    const { phoneNumber, isForgetPassword, isFourcedPassword } = route.params;
+    const {
+        phoneNumber,
+        isForgetPassword,
+        isFourcedPassword,
+        session,
+        username,
+    } = route.params;
 
     return (
         <AuthLayout
@@ -28,6 +34,8 @@ const ChangePasswordScreen: React.FC<ChangePasswordScreenProps> = ({
                     phoneNumber,
                     isForgetPassword,
                     isFourcedPassword,
+                    session,
+                    username,
                 }}
             />
         </AuthLayout>

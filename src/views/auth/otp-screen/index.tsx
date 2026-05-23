@@ -18,6 +18,7 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
     phoneNumber,
     setOtpModal,
     isFourcedPassword,
+    loginData,
 }) => {
     /**
      * OTP ViewModel
@@ -30,9 +31,11 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
         handleSubmit, // form submit handler
         onSubmit, // otp submit function
         handleResendOtp, // resend otp handler
+        isPending,
     } = useOtpViewModel({
         phoneNumber,
         setOtpModal,
+        loginData,
     });
 
     return (
@@ -92,8 +95,8 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
                     {...{
                         title: 'Verify OTP',
                         onPress: handleSubmit(onSubmit),
-                        loading: false,
-                        disabled: false,
+                        loading: isPending,
+                        disabled: isPending,
                     }}
                 />
             </AnimateView>

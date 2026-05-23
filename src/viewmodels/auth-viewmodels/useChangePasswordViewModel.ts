@@ -13,13 +13,19 @@ import {
     ChangePasswordFormProps,
     ChangePasswordFormValues,
 } from '../../models/auth-models/changePassword.model';
+import { useForcePasswordChangeQuery } from '../../services/auth/auth.query';
+import { useToast } from '../../context/toast-context/ToastContext';
 
 /**Main Export */
 const useChangePasswordViewModel = ({
     phoneNumber,
     isFourcedPassword,
+    session,
+    username,
 }: ChangePasswordFormProps) => {
     const [otpModal, setOtpModal] = useState<boolean>(false); // otp modal state
+    const { showToast } = useToast();
+    const { mutate, isPending } = useForcePasswordChangeQuery();
 
     /**
      * Form hook
@@ -34,8 +40,20 @@ const useChangePasswordViewModel = ({
      * @param data
      */
     const onSubmit = (data: ChangePasswordFormValues) => {
-        console.log('object', data);
-        setOtpModal(true);
+        const payload = {
+            session: session || '',
+            newPassword: data.password,
+            username: username || '',
+        };
+        mutate(payload, {
+            onSuccess: () => {
+                showToast('success', 'Password changed successfully.');
+                setOtpModal(true);
+            },
+            onError: (error) => {
+                console.log('Change Password Error:', error);
+            },
+        });
     };
 
     /**
@@ -54,6 +72,7 @@ const useChangePasswordViewModel = ({
         onModalClose,
         phoneNumber,
         isFourcedPassword,
+        isPending,
     };
 };
 

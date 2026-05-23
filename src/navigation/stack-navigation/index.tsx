@@ -27,9 +27,11 @@ const AppNavigation: React.FC = () => {
                 {Token ? (
                     <>
                         <MainStack />
+                        {/* <AuthStack /> */}
                     </>
                 ) : (
                     <>
+                        {/* <MainStack /> */}
                         <AuthStack />
                     </>
                 )}

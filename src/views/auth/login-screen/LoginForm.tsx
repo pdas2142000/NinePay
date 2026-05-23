@@ -35,6 +35,7 @@ const LoginForm: React.FC = () => {
         navigateForgot, // navigate to forgot password screen
         onModalClose, // close OTP modal handler
         isPending, // login mutation loading state
+        loginData, // login response data
     } = useLoginViewModel();
 
     return (
@@ -97,6 +98,7 @@ const LoginForm: React.FC = () => {
                         phoneNumber,
                         isFourcedPassword,
                         setOtpModal,
+                        loginData,
                     }}
                 />
             </ActionModal>

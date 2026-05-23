@@ -11,8 +11,32 @@ export const handleApiError = (
     defaultMessage = 'Something went wrong',
 ) => {
     if (axios.isAxiosError(error)) {
-        showToast('error', error?.response?.data?.message || defaultMessage);
-        return;
+        const responseData = error?.response?.data;
+
+        // First Priority → validationErrors object
+        if (
+            responseData?.validationErrors &&
+            typeof responseData.validationErrors === 'object'
+        ) {
+            const firstError = Object.values(
+                responseData.validationErrors,
+            )[0] as string;
+
+            showToast('error', firstError);
+            return;
+        }
+
+        // Second Priority → message
+        if (responseData?.message) {
+            showToast('error', responseData.message);
+            return;
+        }
+
+        // Third Priority → axios message
+        if (error.message) {
+            showToast('error', error.message);
+            return;
+        }
     }
 
     showToast('error', defaultMessage);

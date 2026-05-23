@@ -2,9 +2,11 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import {
     agreeDeclaration,
     documentUpload,
+    ForcePasswordChange,
     ForgetPasswordUser,
     getLocationByPincode,
     loginUser,
+    OtpVerification,
     registerUserPersonalDetails,
     SetNewPassword,
     userDocuments,
@@ -23,6 +25,7 @@ import { ProfileDetailsFormValues } from '../../models/auth-models/profileDetail
 import { ForgotPayload } from '../../models/auth-models/forgot.model';
 import { SetNewPasswordPayload } from '../../models/auth-models/setNewPassword.model';
 import { LoginFormValues } from '../../models/auth-models/login.model';
+import { ChangePasswordPayloadProps } from '../../models/auth-models/changePassword.model';
 
 /**
  * get location by pincode
@@ -137,5 +140,23 @@ export const useSetNewPasswordQuery = () => {
 export const useLoginUserQuery = () => {
     return useMutation({
         mutationFn: (data: LoginFormValues) => loginUser(data),
+    });
+};
+
+/**
+ * Login user
+ * @returns
+ */
+export const useForcePasswordChangeQuery = () => {
+    return useMutation({
+        mutationFn: (data: ChangePasswordPayloadProps) =>
+            ForcePasswordChange(data),
+    });
+};
+
+
+export const useOtpVerificationQuery = () => {
+    return useMutation({
+        mutationFn: (data: any) => OtpVerification(data),
     });
 };

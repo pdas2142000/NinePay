@@ -4,6 +4,8 @@ import { KeyboardTypeOptions } from 'react-native';
 export type ChangePasswordFormProps = {
     phoneNumber: string | undefined;
     isFourcedPassword?: boolean;
+    session?: string;
+    username?: string;
 };
 
 export interface ChangePasswordFormValues {
@@ -35,6 +37,14 @@ export interface ChangePasswordScreenProps {
             phoneNumber?: string;
             isForgetPassword?: boolean;
             isFourcedPassword?: boolean;
+            session?: string;
+            username?: string;
         };
     };
+}
+
+export interface ChangePasswordPayloadProps {
+    session: string;
+    newPassword: string;
+    username: string;
 }

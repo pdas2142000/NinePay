@@ -13,16 +13,20 @@ import {
     saveRememberLogin,
 } from '../../storage/remember.storage';
 import { navigate } from '../../navigation/navigationService';
-
-/**Types */
 import { LoginFormValues } from '../../models/auth-models/login.model';
 import { useLoginUserQuery } from '../../services/auth/auth.query';
 import { useToast } from '../../context/toast-context/ToastContext';
+import { handleApiError } from '../../utils/handleApiError';
 
 /**Main Export */
 const useLoginViewModel = () => {
     const [remember, setRemember] = useState<boolean>(false); // remember state
     const [otpModal, setOtpModal] = useState<boolean>(false); // otp modal state
+    const [isFourcedPassword, setIsFourcedPassword] = useState<boolean>(false);
+    const [loginData, setLoginData] = useState<{
+        session: string;
+        username: string;
+    } | null>(null);
 
     const { showToast } = useToast();
 
@@ -68,11 +72,6 @@ const useLoginViewModel = () => {
     }, [loadRememberedData]);
 
     /**
-     * Forced password if user login frist time
-     */
-    const isFourcedPassword = false;
-
-    /**
      * Handle form submit
      */
     const onSubmit = async (data: LoginFormValues) => {
@@ -80,48 +79,61 @@ const useLoginViewModel = () => {
             username: data.userId,
             password: data.password,
         };
+
         mutate(payload, {
-            onSuccess: (res) => {
-                showToast(
-                    'success',
-                    `${
-                        res?.status === 'FORCE_PASSWORD_CHANGE'
+            onSuccess: async (res) => {
+                try {
+                    /**
+                     * Remember login
+                     */
+                    if (remember) {
+                        await saveRememberLogin({
+                            userId: data.userId,
+                            password: data.password,
+                            remember: true,
+                        });
+                    } else {
+                        await removeRememberLogin();
+                    }
+
+                    /**
+                     * Forced password change
+                     */
+                    const forcedPassword =
+                        res?.status === 'FORCE_PASSWORD_CHANGE';
+
+                    setIsFourcedPassword(forcedPassword);
+
+                    showToast(
+                        'success',
+                        forcedPassword
                             ? 'Password change required. Please change your password.'
-                            : 'Login successful. Please proceed to OTP verification.'
-                    }`,
-                );
-                if (res?.status === 'FORCE_PASSWORD_CHANGE') {
-                    navigate('ChangePasswordScreen', {
-                        phoneNumber: data.userId,
-                        isFourcedPassword,
-                    });
-                } else {
-                    setOtpModal(true);
+                            : 'Login successful. Please proceed to OTP verification.',
+                    );
+
+                    if (forcedPassword) {
+                        navigate('ChangePasswordScreen', {
+                            phoneNumber: data.userId,
+                            isFourcedPassword: forcedPassword,
+                            session: res?.session,
+                            username: res?.username,
+                        });
+                    } else {
+                        setLoginData({
+                            session: res?.session,
+                            username: res?.username,
+                        });
+                        setOtpModal(true);
+                    }
+                } catch (error) {
+                    console.log('Remember login error:', error);
                 }
             },
             onError: (error) => {
                 console.log(error);
+                handleApiError(error, showToast, 'Something went wrong.');
             },
         });
-        // try {
-        //     if (remember) {
-        //         await saveRememberLogin({
-        //             userId: data.userId,
-        //             password: data.password,
-        //             remember: true,
-        //         });
-        //     } else {
-        //         await removeRememberLogin();
-        //     }
-        //     if (isFourcedPassword) {
-        //         navigate('ChangePasswordScreen', {
-        //             phoneNumber: data.userId,
-        //             isFourcedPassword,
-        //         });
-        //     } else setOtpModal(true); // set otp modal state
-        // } catch (error) {
-        //     console.log(error); // log error
-        // }
     };
 
     /**
@@ -138,9 +150,13 @@ const useLoginViewModel = () => {
         setOtpModal(false); // set otp modal state
     };
 
+    /**
+     * Set default value for testing purpose, remove this in production
+     */
     useEffect(() => {
         setValue('userId', 'R4355OD8094');
-        setValue('password', 'Nine@80d2f22aZ');
+        setValue('password', 'Pratik2000@');
+        // setValue('password', 'Nine@80d2f22aZ');
     }, [setValue, phoneNumber]);
 
     return {
@@ -156,6 +172,7 @@ const useLoginViewModel = () => {
         isFourcedPassword,
         onModalClose,
         isPending,
+        loginData,
     };
 };
 

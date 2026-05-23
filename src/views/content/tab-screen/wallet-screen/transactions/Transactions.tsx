@@ -9,6 +9,7 @@ import { WalletScreenStyles as styles } from '../styles';
 import List from '../../../../../components/common/list/List';
 import ListHeader from '../../../../../components/common/list-header/ListHeader';
 import AnimateView from '../../../../../components/animate-view/AnimateView';
+import { navigate } from '../../../../../navigation/navigationService';
 
 /**Main Export */
 const Transactions: React.FC = () => {
@@ -17,7 +18,9 @@ const Transactions: React.FC = () => {
             <ListHeader
                 {...{
                     title: 'Recent Transactions',
-                    onPress: () => {},
+                    onPress: () => {
+                        navigate('TransactionHistoryScreen');
+                    },
                 }}
             />
             <View style={styles.np_transactions_list_container}>

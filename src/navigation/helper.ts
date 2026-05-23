@@ -35,6 +35,7 @@ import WorkInProgress from '../components/work_in-progress/WorkInProgress';
 import WalletScreen from '../views/content/tab-screen/wallet-screen';
 import SetupYourWallet from '../views/content/stack-screen/setup-your-wallet';
 import HistoryScreen from '../views/content/tab-screen/history-screen';
+import TransactionHistoryScreen from '../views/content/stack-screen/transaction-history-screen';
 
 /**
  * Auth stack Screens
@@ -94,6 +95,11 @@ export const MainScreens: MainScreenConfig[] = [
     {
         name: 'SetupYourWallet',
         component: SetupYourWallet,
+        options: { animation: 'fade' },
+    },
+    {
+        name: 'TransactionHistoryScreen',
+        component: TransactionHistoryScreen,
         options: { animation: 'fade' },
     },
 ];

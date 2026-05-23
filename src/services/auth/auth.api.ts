@@ -7,6 +7,7 @@ import {
 } from '../../models/auth-models/documentReview.model';
 import { ProfileDetailsFormValues } from '../../models/auth-models/profileDetails.model';
 import { API, locationApi } from '../../services/config/api';
+import { ChangePasswordPayloadProps } from '../../models/auth-models/changePassword.model';
 
 /**
  * get location by pincode
@@ -133,5 +134,25 @@ export const SetNewPassword = async (data: SetNewPasswordPayload) => {
         'onboard/api/v1/forget-password/confirm',
         data,
     );
+    return response.data;
+};
+
+/**
+ * force password change
+ * @param data
+ * @returns
+ */
+export const ForcePasswordChange = async (data: ChangePasswordPayloadProps) => {
+    const response = await API.post('onboard/api/v1/auth/set-password', data);
+    return response.data;
+};
+
+/**
+ * OTP verification
+ * @param data
+ * @returns
+ */
+export const OtpVerification = async (data: any) => {
+    const response = await API.post('onboard/api/v1/auth/verify-otp', data);
     return response.data;
 };

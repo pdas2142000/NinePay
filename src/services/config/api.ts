@@ -3,7 +3,7 @@ import { config } from '../../config/config';
 
 export const API = axios.create({
     baseURL: config.API_URL,
-    timeout: 10000,
+    timeout: 30000,
     headers: { 'Content-Type': 'application/json' },
 });
 

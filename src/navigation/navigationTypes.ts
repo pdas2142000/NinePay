@@ -27,6 +27,7 @@ export type ContentStackParamList = {
     BottomNavigation: undefined;
     WorkInProgress: undefined;
     SetupYourWallet: undefined;
+    TransactionHistoryScreen: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();
