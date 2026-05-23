@@ -15,6 +15,7 @@ import RupeeIcon from '@svgs/rupee.svg';
 /**Components */
 import Pulse from '../../../../../components/pluse/Pluse';
 import AnimateView from '../../../../../components/animate-view/AnimateView';
+import LottieView from 'lottie-react-native';
 
 const ServiceCard: React.FC = () => {
     return (
@@ -140,6 +141,14 @@ const ServiceCard: React.FC = () => {
                         </Text>
                     </View>
                 </AnimateView>
+                <View style={styles.np_celebration_box}>
+                    <LottieView
+                        source={require('../../../../../assets/animation/celebration3.json')}
+                        autoPlay
+                        loop
+                        style={styles.np_celebration}
+                    />
+                </View>
             </AnimateView>
         </View>
     );

@@ -29,6 +29,8 @@ export const WalletScreenStyles = StyleSheet.create({
         paddingTop: ms(16),
         paddingBottom: ms(10),
         gap: ms(10),
+        position: 'relative',
+        overflow: 'hidden',
     },
     np_icon_box: {
         width: ms(40),
@@ -112,5 +114,16 @@ export const WalletScreenStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         fontSize: ms(10),
         color: colors.np_primary,
+    },
+    np_celebration_box: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+    },
+    np_celebration: {
+        width: '100%',
+        height: '100%',
     },
 });

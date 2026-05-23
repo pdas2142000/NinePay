@@ -27,7 +27,7 @@ export const openCamera = async () => {
 /**
  * open gallery and ask for permission and return image
  * @returns
- */
+ */ 
 export const openGallery = async () => {
     const hasPermission = await requestGalleryPermission();
 
