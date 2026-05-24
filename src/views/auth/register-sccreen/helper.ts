@@ -4,7 +4,10 @@ import PhoneCallIcon from '@svgs/register/phone-call.svg';
 import EmailIcon from '@svgs/register/email.svg';
 
 /*Types*/
-import { DocumentDataType, UploadDocumentType } from '../../../models/auth-models/documentReview.model';
+import {
+    DocumentDataType,
+    UploadDocumentType,
+} from '../../../models/auth-models/documentReview.model';
 
 interface RoleType {
     id: string;

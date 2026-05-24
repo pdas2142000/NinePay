@@ -5,18 +5,24 @@ import {
 } from '../../models/content-models/setupYourWallet';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { SetupYourWalletSchema } from '../../components/forms/core/form-schemas/setupYourWalletSchema';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const useSetupYourWallet = () => {
     const [showWalletModal, setShowWalletModal] = useState<boolean>(false);
     const [walletData, setWalletData] = useState<ReviewWalletItem[]>();
     const [isWalletFormFill, setIsWalletFormFill] = useState<boolean>(false);
 
-    const { control, handleSubmit } = useForm<SetupYourWalletFormValue>({
-        resolver: yupResolver(SetupYourWalletSchema), // form validation
-        mode: 'onChange', // form validation
-    });
+    const { control, handleSubmit, setValue } =
+        useForm<SetupYourWalletFormValue>({
+            resolver: yupResolver(SetupYourWalletSchema), // form validation
+            mode: 'onChange', // form validation
+        });
 
+    /**
+     * This function is used to format the form data into a format suitable for review in the modal.
+     * @param data
+     * @returns
+     */
     const ReviewWalletData = (data: SetupYourWalletFormValue) => [
         {
             label: 'Business Name',
@@ -92,15 +98,26 @@ const useSetupYourWallet = () => {
         },
     ];
 
+    /**
+     * This function is used to close the wallet review modal.
+     */
     const onWalletModalClose = () => {
         setShowWalletModal(false);
     };
 
+    /**
+     * This function is used to open the wallet review modal with the formatted data.
+     * @param data
+     */
     const openModal = (data: SetupYourWalletFormValue) => {
         setWalletData(ReviewWalletData(data));
         setShowWalletModal(true);
     };
 
+    /**
+     * This function is used to handle the final submission of the wallet setup form. It can be used to make an API call to submit the data to the server.
+     * @param data
+     */
     const onSubmit = async (data: SetupYourWalletFormValue) => {
         try {
             setIsWalletFormFill(true);
@@ -115,26 +132,29 @@ const useSetupYourWallet = () => {
         }
     };
 
-    // useEffect(() => {
-    //     setValue('business_name', 'sdasdfasdf');
-    //     setValue('aadhaar_number', '859674596545');
-    //     setValue('account_name', 'afasdfasd');
-    //     setValue('account_number', 'setValue');
-    //     setValue('bank_name', 'dfasdfasd');
-    //     setValue('branch_address', 'dfasdfasd');
-    //     setValue('branch_city', 'dfasdfasd');
-    //     setValue('ifsc_code', 'sbin0000002');
-    //     setValue('branch_name', 'sadfasdf');
-    //     setValue('pan_number', 'jhgfs5478g');
-    //     setValue('city', 'fasdsfs');
-    //     setValue('district', 'fasdsfs');
-    //     setValue('state', 'fasdsfs');
-    //     setValue('business_registration_number', 'sadfasd');
-    //     setValue('business_type', 'sadfasd');
-    //     setValue('business_type', 'sadfasd');
-    //     setValue('business_address', 'sadfasd');
-    // }, [setValue]);
+    useEffect(() => {
+        setValue('business_name', 'sdasdfasdf');
+        setValue('aadhaar_number', '859674596545');
+        setValue('account_name', 'afasdfasd');
+        setValue('account_number', '65656565656565656565');
+        setValue('bank_name', 'dfasdfasd');
+        setValue('branch_address', 'dfasdfasd');
+        setValue('branch_city', 'dfasdfasd');
+        setValue('ifsc_code', 'sbin0000002');
+        setValue('branch_name', 'sadfasdf');
+        setValue('pan_number', 'jhgfs5478g');
+        setValue('city', 'fasdsfs');
+        setValue('district', 'fasdsfs');
+        setValue('state', 'fasdsfs');
+        setValue('business_registration_number', 'sadfasd');
+        setValue('business_type', 'sadfasd');
+        setValue('business_type', 'sadfasd');
+        setValue('business_address', 'sadfasd');
+    }, [setValue]);
 
+    /**
+     * This is the header content for the wallet setup screen. It changes based on whether the wallet form is filled or not.
+     */
     const headerContent = isWalletFormFill
         ? {
               title: 'Upload wallet documents',
@@ -147,6 +167,9 @@ const useSetupYourWallet = () => {
                   'Complete the form below to request activation of your wallet account.',
           };
 
+    /**
+     * This is the return statement of the hook. It returns all the necessary data and functions to be used in the wallet setup screen.
+     */
     return {
         control,
         handleSubmit,

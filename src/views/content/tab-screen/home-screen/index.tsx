@@ -25,7 +25,7 @@ const HomeScreen: React.FC = () => {
     const { scrollValue, onScroll, headerAnimatedStyle } = useAnimatedHeader();
 
     const scrollRef = useRef<Animated.ScrollView>(null);
-    const IsWalletActive = true;
+    const IsWalletActive = false;
     useScrollToTopOnFocus(scrollRef);
 
     return (

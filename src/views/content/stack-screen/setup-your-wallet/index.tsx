@@ -26,15 +26,8 @@ const SetupYourWallet: React.FC = () => {
                 contentContainerStyle={styles.np_scroll_view}
             >
                 <View style={styles.np_content}>
-                    <AnimateView
-                        {...{
-                            translateY: -20,
-                            duration: 450,
-                            delay: 100,
-                        }}
-                    >
-                        <Header {...headerContent} />
-                    </AnimateView>
+                    
+                    <Header {...headerContent} />
                     {isWalletFormFill ? (
                         <AnimateView
                             {...{

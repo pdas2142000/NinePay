@@ -29,12 +29,24 @@ const SetupYourWalletForm: React.FC<any> = ({
         <View style={styles.np_form_container}>
             {BusinessDetailsBuilder(control).map((item, index) => {
                 if (item.type === 'text') {
-                    return <InputForm key={index} {...item} />;
+                    return (
+                        <AnimateView
+                            key={index}
+                            translateY={20}
+                            opacityValue={1}
+                            initialScale={0.96}
+                            scale={1}
+                            duration={450}
+                            delay={index * 80} // stagger animation
+                        >
+                            <InputForm {...item} />
+                        </AnimateView>
+                    );
                 }
             })}
             <AnimateView
                 {...{
-                    delay: 550,
+                    delay: 250,
                     initialScale: 0.9,
                 }}
             >
