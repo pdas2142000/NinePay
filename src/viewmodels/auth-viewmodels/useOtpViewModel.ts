@@ -9,7 +9,10 @@ import {
     OtpFormValues,
     OtpScreenProps,
 } from '../../models/auth-models/otp.model';
-import { useOtpVerificationQuery } from '../../services/auth/auth.query';
+import {
+    useLoginUserQuery,
+    useOtpVerificationQuery,
+} from '../../services/auth/auth.query';
 import { handleApiError } from '../../utils/handleApiError';
 
 const useOtpViewModel = ({
@@ -26,6 +29,8 @@ const useOtpViewModel = ({
     });
 
     const { mutate, isPending } = useOtpVerificationQuery();
+    const { mutate: ResendOtp, isPending: isResendPending } =
+        useLoginUserQuery();
 
     /**
      * States
@@ -59,12 +64,30 @@ const useOtpViewModel = ({
      */
     const handleResendOtp = () => {
         console.log('Resend OTP');
+        const payload: any = {
+            username: loginData?.username || '',
+            password: loginData?.password || '',
+        };
 
-        /**
-         * Reset Timer
-         */
-        setTimer(60);
-        setIsResendDisabled(true);
+        ResendOtp(payload, {
+            onSuccess: () => {
+                // const token = res?.refreshToken;
+                // login({
+                //     Token: token || null,
+                //     user: res || null,
+                // });
+                showToast('success', 'Resend OTP successful');
+                setTimer(60);
+                setIsResendDisabled(true);
+            },
+            onError: (error) => {
+                handleApiError(
+                    error,
+                    showToast,
+                    'Resend OTP failed. Please try again.',
+                );
+            },
+        });
     };
 
     /**
@@ -77,7 +100,7 @@ const useOtpViewModel = ({
             username: loginData?.username || '',
         };
         mutate(payload, {
-            onSuccess: (res) => {
+            onSuccess:(res) => {
                 showToast('success', 'OTP verified successfully');
                 const token = res?.refreshToken;
                 login({
@@ -112,6 +135,7 @@ const useOtpViewModel = ({
         onSubmit,
         handleResendOtp,
         isPending,
+        isResendPending,
     };
 };
 

@@ -17,8 +17,8 @@ import { Control } from 'react-hook-form';
 export const BusinessDetailsBuilder = (
     control: Control<SetupYourWalletFormValue>,
 ): BusinessDetailsBuilderItem[] => {
-    return [
-        {
+    return [ 
+        { 
             name: 'business_name',
             parent: 'Setup_Wallet',
             type: 'text',

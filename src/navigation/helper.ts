@@ -36,6 +36,7 @@ import WalletScreen from '../views/content/tab-screen/wallet-screen';
 import SetupYourWallet from '../views/content/stack-screen/setup-your-wallet';
 import HistoryScreen from '../views/content/tab-screen/history-screen';
 import TransactionHistoryScreen from '../views/content/stack-screen/transaction-history-screen';
+import OtpConsent from '../views/auth/otp-consent';
 
 /**
  * Auth stack Screens
@@ -74,6 +75,11 @@ export const AuthScreens: AuthScreenConfig[] = [
     {
         name: 'SetNewPasswordScreen',
         component: SetNewPasswordScreen,
+        options: { animation: 'fade' },
+    },
+    {
+        name: 'OtpConsent',
+        component: OtpConsent,
         options: { animation: 'fade' },
     },
 ];

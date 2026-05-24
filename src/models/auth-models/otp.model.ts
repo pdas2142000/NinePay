@@ -5,6 +5,7 @@ export interface OtpScreenProps {
     loginData?: {
         session: string;
         username: string;
+        password: string;
     } | null;
 }
 

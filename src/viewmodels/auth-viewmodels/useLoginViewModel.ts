@@ -26,6 +26,7 @@ const useLoginViewModel = () => {
     const [loginData, setLoginData] = useState<{
         session: string;
         username: string;
+        password: string;
     } | null>(null);
 
     const { showToast } = useToast();
@@ -119,11 +120,13 @@ const useLoginViewModel = () => {
                             username: res?.username,
                         });
                     } else {
-                        setLoginData({
-                            session: res?.session,
-                            username: res?.username,
-                        });
-                        setOtpModal(true);
+                        // setLoginData({
+                        //     session: res?.session,
+                        //     username: res?.username,
+                        //     password: data.password,
+                        // });
+                        // setOtpModal(true);
+                        navigate('OtpConsent');
                     }
                 } catch (error) {
                     console.log('Remember login error:', error);
@@ -173,6 +176,7 @@ const useLoginViewModel = () => {
         onModalClose,
         isPending,
         loginData,
+        setLoginData,
     };
 };
 

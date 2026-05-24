@@ -32,6 +32,7 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
         onSubmit, // otp submit function
         handleResendOtp, // resend otp handler
         isPending,
+        isResendPending,
     } = useOtpViewModel({
         phoneNumber,
         setOtpModal,
@@ -83,7 +84,9 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
                                 onPress={handleResendOtp}
                             >
                                 <Text style={styles.np_resend_text_link}>
-                                    Resend OTP
+                                    {isResendPending
+                                        ? 'Loading...'
+                                        : 'Resend OTP'}
                                 </Text>
                             </TouchableOpacity>
                         )}

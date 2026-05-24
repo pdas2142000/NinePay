@@ -60,9 +60,9 @@ export const InputForm: React.FC<CustomInputProps> = ({
 
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
-
+ 
     return (
-        <Controller
+        <Controller 
             name={name}
             control={control}
             render={({

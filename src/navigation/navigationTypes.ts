@@ -22,6 +22,7 @@ export type AuthStackParamList = {
     };
     ChangePasswordScreen: undefined;
     SetNewPasswordScreen: undefined;
+    OtpConsent: undefined;
 };
 export type ContentStackParamList = {
     BottomNavigation: undefined;
