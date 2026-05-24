@@ -5,12 +5,20 @@ import {
 } from '../../models/content-models/setupYourWallet';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { SetupYourWalletSchema } from '../../components/forms/core/form-schemas/setupYourWalletSchema';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import {
+    getCurrentLocation,
+    requestLocationPermission,
+} from '../../services/media/location.service';
 
 const useSetupYourWallet = () => {
     const [showWalletModal, setShowWalletModal] = useState<boolean>(false);
     const [walletData, setWalletData] = useState<ReviewWalletItem[]>();
     const [isWalletFormFill, setIsWalletFormFill] = useState<boolean>(false);
+    const [GetLocation, setGetLocation] = useState<{
+        latitude: number;
+        longitude: number;
+    }>();
 
     const { control, handleSubmit, setValue } =
         useForm<SetupYourWalletFormValue>({
@@ -168,6 +176,81 @@ const useSetupYourWallet = () => {
           };
 
     /**
+     * This function is used to fetch the user's current location. It first requests the necessary permissions and then gets the location data. The location data can be used to auto-fill the address fields in the wallet setup form.
+     * @returns
+     */
+    const fetchLocation = useCallback(async () => {
+        try {
+            const hasPermission = await requestLocationPermission();
+
+            if (!hasPermission) {
+                return;
+            }
+
+            const location = await getCurrentLocation();
+
+            setGetLocation((prev) => {
+                // prevent unnecessary rerender
+                if (
+                    prev?.latitude === location?.latitude &&
+                    prev?.longitude === location?.longitude
+                ) {
+                    return prev;
+                }
+
+                return location as {
+                    latitude: number;
+                    longitude: number;
+                };
+            });
+        } catch (error) {
+            console.log(error);
+        }
+    }, []);
+
+    const getCurrentAddress = async (latitude: number, longitude: number) => {
+        try {
+            const response = await fetch(
+                // `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`,
+                `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`,
+            );
+
+            const data = await response.json();
+            console.log('nominatim response', data);
+
+            return {
+                fullAddress: data?.display_name,
+                area: data?.address?.suburb,
+                city: data?.address?.city,
+                state: data?.address?.state,
+                country: data?.address?.country,
+                pincode: data?.address?.postcode,
+            };
+        } catch (error) {
+            console.log(error);
+
+            return null;
+        }
+    };
+
+    useEffect(() => {
+        const fetchAddress = async () => {
+            if (!GetLocation?.latitude || !GetLocation?.longitude) {
+                return;
+            }
+
+            const response = await getCurrentAddress(
+                GetLocation.latitude,
+                GetLocation.longitude,
+            );
+
+            console.log('address', response);
+        };
+
+        fetchAddress();
+    }, [GetLocation]);
+
+    /**
      * This is the return statement of the hook. It returns all the necessary data and functions to be used in the wallet setup screen.
      */
     return {
@@ -181,6 +264,7 @@ const useSetupYourWallet = () => {
         isWalletFormFill,
         headerContent,
         openModal,
+        fetchLocation,
     };
 };
 export default useSetupYourWallet;
