@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import { runOnJS } from 'react-native-worklets';
 import {
     useAnimatedScrollHandler,
     useAnimatedStyle,
@@ -7,31 +5,27 @@ import {
     withTiming,
 } from 'react-native-reanimated';
 
-type UseAnimatedHeaderProps = {
+interface UseAnimatedHeaderProps {
     threshold?: number;
     duration?: number;
     initialTranslateY?: number;
-};
+}
 
 export const useAnimatedHeader = ({
-    threshold = 50,
+    threshold = 185,
     duration = 250,
     initialTranslateY = -20,
 }: UseAnimatedHeaderProps = {}) => {
-    const [scrollValue, setScrollValue] = useState<number>(0);
+    const scrollY = useSharedValue(0);
 
     const showHeader = useSharedValue(0);
     const translateY = useSharedValue(initialTranslateY);
-
-    const handleScrollPosition = (y: number) => {
-        setScrollValue(y);
-    };
 
     const onScroll = useAnimatedScrollHandler({
         onScroll: (event) => {
             const currentY = event.contentOffset.y;
 
-            runOnJS(handleScrollPosition)(currentY);
+            scrollY.value = currentY;
 
             const shouldShowHeader = currentY > threshold;
 
@@ -41,7 +35,9 @@ export const useAnimatedHeader = ({
 
             translateY.value = withTiming(
                 shouldShowHeader ? 0 : initialTranslateY,
-                { duration },
+                {
+                    duration,
+                },
             );
         },
     });
@@ -58,9 +54,8 @@ export const useAnimatedHeader = ({
     });
 
     return {
-        scrollValue,
+        scrollY,
         onScroll,
         headerAnimatedStyle,
-        showHeader,
     };
 };

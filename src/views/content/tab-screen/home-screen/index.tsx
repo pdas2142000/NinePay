@@ -1,6 +1,6 @@
 /**React Imports */
 import { StatusBar, View } from 'react-native';
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 /**Local Import */
 import { HomeScreenStyles as styles } from './styles';
@@ -16,35 +16,53 @@ import { colors } from '../../../../theme';
 import AnimateView from '../../../../components/animate-view/AnimateView';
 
 /**Liabarys */
-import Animated from 'react-native-reanimated';
+import Animated, { useAnimatedReaction } from 'react-native-reanimated';
 import { useAnimatedHeader } from '../../../../hooks/useAnimatedHeader';
-import useScrollToTopOnFocus from '../../../../hooks/useScrollToTopOnFocus';
+import { runOnJS } from 'react-native-worklets';
 
 /**Main export */
 const HomeScreen: React.FC = () => {
-    const { scrollValue, onScroll, headerAnimatedStyle } = useAnimatedHeader();
+    const { scrollY, onScroll, headerAnimatedStyle } = useAnimatedHeader();
 
-    const scrollRef = useRef<Animated.ScrollView>(null);
+    const updateStatusBar = (isDark: boolean) => {
+        StatusBar.setBarStyle(isDark ? 'dark-content' : 'light-content', true);
+
+        StatusBar.setBackgroundColor(
+            isDark ? colors.np_white : colors.np_primary_dark,
+            true,
+        );
+    };
+
     const IsWalletActive = false;
-    useScrollToTopOnFocus(scrollRef);
+    const scrollRef = useRef<Animated.ScrollView>(null);
+
+    /**
+     * Default StatusBar
+     */
+    useEffect(() => {
+        StatusBar.setBarStyle('light-content');
+        StatusBar.setBackgroundColor(colors.np_primary_dark);
+    }, []);
+
+    /**
+     * Update StatusBar only when threshold changes
+     */
+    useAnimatedReaction(
+        () => scrollY.value > 185,
+        (isDark, prev) => {
+            if (isDark !== prev) {
+                runOnJS(updateStatusBar)(isDark);
+            }
+        },
+    );
 
     return (
         <View style={styles.np_container}>
-            <StatusBar
-                translucent={false}
-                barStyle={scrollValue > 185 ? 'dark-content' : 'light-content'}
-                backgroundColor={
-                    scrollValue > 185 ? colors.np_white : colors.np_primary_dark
-                }
-            />
+            <StatusBar translucent={false} />
             <Animated.View
                 style={[styles.np_header_container, headerAnimatedStyle]}
             >
-                <HomeHeader
-                    {...{
-                        scrollValue,
-                    }}
-                />
+                <HomeHeader scrollY={scrollY} />
             </Animated.View>
             <Animated.ScrollView
                 ref={scrollRef}
