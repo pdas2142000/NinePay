@@ -1,6 +1,6 @@
 /**React Imports */
 import { StatusBar, View } from 'react-native';
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useRef } from 'react';
 
 /**Local Import */
 import { HomeScreenStyles as styles } from './styles';
@@ -19,6 +19,7 @@ import AnimateView from '../../../../components/animate-view/AnimateView';
 import Animated, { useAnimatedReaction } from 'react-native-reanimated';
 import { useAnimatedHeader } from '../../../../hooks/useAnimatedHeader';
 import { runOnJS } from 'react-native-worklets';
+import { useFocusEffect } from '@react-navigation/native';
 
 /**Main export */
 const HomeScreen: React.FC = () => {
@@ -37,12 +38,23 @@ const HomeScreen: React.FC = () => {
     const scrollRef = useRef<Animated.ScrollView>(null);
 
     /**
-     * Default StatusBar
+     * Always scroll to top when screen focused
      */
-    useEffect(() => {
-        StatusBar.setBarStyle('light-content');
-        StatusBar.setBackgroundColor(colors.np_primary_dark);
-    }, []);
+    useFocusEffect(
+        useCallback(() => {
+            scrollRef.current?.scrollTo({
+                y: 0,
+                animated: false,
+            });
+
+            scrollY.value = 0;
+
+            StatusBar.setBarStyle('light-content');
+            StatusBar.setBackgroundColor(colors.np_primary_dark);
+
+            return () => {};
+        }, [scrollRef, scrollY]),
+    );
 
     /**
      * Update StatusBar only when threshold changes

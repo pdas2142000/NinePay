@@ -15,6 +15,7 @@ export const AccountMenuData = [
         isLine: true,
         screen: '',
         navIcon: true,
+        type: 'profile',
     },
     {
         id: 2,
@@ -24,6 +25,7 @@ export const AccountMenuData = [
         isLine: false,
         screen: 'NotificationScreen',
         navIcon: true,
+        type: 'notification',
     },
 ];
 
@@ -36,6 +38,7 @@ export const SupportData = [
         isLine: true,
         screen: '',
         navIcon: true,
+        type: 'help',
     },
     {
         id: 2,
@@ -45,6 +48,7 @@ export const SupportData = [
         isLine: false,
         screen: '',
         navIcon: true,
+        type: 'contact',
     },
 ];
 
@@ -58,6 +62,7 @@ export const DangerZoneData = [
         screen: '',
         navIcon: false,
         isDenger: true,
+        type: 'logout',
     },
     {
         id: 2,
@@ -68,5 +73,6 @@ export const DangerZoneData = [
         screen: '',
         navIcon: false,
         isDenger: true,
+        type: 'delete',
     },
 ];

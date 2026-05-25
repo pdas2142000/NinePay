@@ -8,9 +8,25 @@ type ProfileMenuProps = {
     Data: any;
     title: string;
     isDenger?: boolean;
+    setModalType?: any;
+    setIsModalVisible?: any;
 };
 
-const ProfileMenu: React.FC<ProfileMenuProps> = ({ Data, title, isDenger }) => {
+const ProfileMenu: React.FC<ProfileMenuProps> = ({
+    Data,
+    title,
+    isDenger,
+    setModalType,
+    setIsModalVisible,
+}) => {
+    const onButtonClick = (type: string) => {
+        if (isDenger) {
+            setModalType(type);
+            setIsModalVisible(true);
+        } else {
+            console.log('object');
+        }
+    };
     return (
         <View style={[styles.np_profile_details, isDenger && styles.np_denger]}>
             <Text
@@ -29,7 +45,7 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({ Data, title, isDenger }) => {
                         <TouchableOpacity
                             style={styles.np_profile_btn}
                             activeOpacity={0.5}
-                            // onPress={() => navigate(item?.screen)}
+                            onPress={() => onButtonClick(item?.type)}
                         >
                             <View style={styles.np_profile_btn_container}>
                                 <Icon

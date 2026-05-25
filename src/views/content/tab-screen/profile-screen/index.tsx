@@ -1,5 +1,11 @@
-import { ImageBackground, ScrollView, Text, View } from 'react-native';
-import React from 'react';
+import {
+    ImageBackground,
+    ScrollView,
+    Text,
+    TouchableOpacity,
+    View,
+} from 'react-native';
+import React, { useState } from 'react';
 import { ProfileScreenStyles as styles } from './styles';
 import ProfileMenu from './profile-menu/ProfileMenu';
 import { AccountMenuData, DangerZoneData, SupportData } from './helper';
@@ -8,8 +14,14 @@ import UserShopIcon from '@svgs/user_shop.svg';
 import UserIdIcon from '@svgs/id-badge.svg';
 import { colors, IconProps } from '../../../../theme';
 import Pulse from '../../../../components/pluse/Pluse';
+import ActionModal from '../../../../components/action-modal/ActionModal';
+import { useAuth } from '../../../../context/auth-context/AuthContext';
 
 const ProfileScreen: React.FC = () => {
+    const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
+    const [modalType, setModalType] = useState<string>('');
+
+    const { logout } = useAuth();
     return (
         <View style={styles.np_container}>
             <ScrollView
@@ -95,12 +107,74 @@ const ProfileScreen: React.FC = () => {
                             {...{
                                 Data: DangerZoneData,
                                 title: 'Danger Zone',
-                                isDenger:true
+                                isDenger: true,
+                                setModalType,
+                                setIsModalVisible,
                             }}
                         />
                     </View>
                 </View>
             </ScrollView>
+            <ActionModal
+                {...{
+                    isModalVisible: isModalVisible,
+                    setIsModalVisible: setIsModalVisible,
+                    header:
+                        modalType === 'logout'
+                            ? 'Logout Account'
+                            : 'Delete Account',
+                    onCloseModal: () => setIsModalVisible(false),
+                    isModalCenter: false,
+                }}
+            >
+                <View style={styles.modalContent}>
+                    <Text style={styles.modalTitle}>
+                        {modalType === 'logout'
+                            ? 'Are you sure you want to sign out?'
+                            : 'Are you sure you want to delete your account?'}
+                    </Text>
+
+                    <Text style={styles.modalDescription}>
+                        {modalType === 'logout'
+                            ? 'You will be signed out of your account and can sign in again anytime to continue using the app.'
+                            : 'Deleting your account will permanently remove all your information and you won’t be able to recover it later.'}
+                    </Text>
+
+                    <View style={styles.modalButtonContainer}>
+                        <TouchableOpacity
+                            style={styles.cancelButton}
+                            onPress={() => setIsModalVisible(false)}
+                        >
+                            <Text style={styles.cancelButtonText}>Cancel</Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                            style={[
+                                styles.actionButton,
+                                {
+                                    backgroundColor:
+                                        modalType === 'logout'
+                                            ? colors.np_primary
+                                            : colors.np_error,
+                                },
+                            ]}
+                            onPress={() => {
+                                if (modalType === 'logout') {
+                                    logout();
+                                } else {
+                                    logout();
+                                }
+                            }}
+                        >
+                            <Text style={styles.actionButtonText}>
+                                {modalType === 'logout'
+                                    ? 'Log Out'
+                                    : 'Delete Account'}
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </ActionModal>
         </View>
     );
 };

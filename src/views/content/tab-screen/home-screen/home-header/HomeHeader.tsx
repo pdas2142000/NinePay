@@ -1,5 +1,5 @@
 /**React Imports */
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, Pressable } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
@@ -90,7 +90,10 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
             style={[styles.np_header_container, animatedHeaderStyle]}
         >
             {/* Left */}
-            <View style={styles.np_header_left_box}>
+            <Pressable
+                style={styles.np_header_left_box}
+                onPress={() => navigate('ProfileScreen')}
+            >
                 <View style={styles.np_image_box}>
                     <ImageBox source={require('@images/man.jpg')} />
                 </View>
@@ -107,7 +110,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
                         PRATIK
                     </Animated.Text>
                 </Animated.Text>
-            </View>
+            </Pressable>
 
             {/* Right */}
             <View style={styles.np_header_right_box}>
