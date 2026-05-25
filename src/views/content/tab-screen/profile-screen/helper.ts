@@ -1,30 +1,29 @@
 import { ms } from '../../../../theme';
-import BellIcon from '@svgs/bell.svg';
+import BellIcon from '@svgs/bell-notification.svg';
+import ProfileDetailsIcon from '@svgs/user-gear.svg';
+import HelpCenterIcon from '@svgs/user-headset.svg';
+import ContactUsIcon from '@svgs/phone-call.svg';
+import LogoutIcon from '@svgs/logout.svg';
+import TrashIcon from '@svgs/trash.svg';
 
 export const AccountMenuData = [
     {
         id: 1,
-        menu: 'Manage Profile',
+        menu: 'Profile Details',
         size: ms(15),
-        icon: BellIcon,
+        icon: ProfileDetailsIcon,
         isLine: true,
         screen: '',
+        navIcon: true,
     },
     {
         id: 2,
         menu: 'Notifications',
         size: ms(14),
         icon: BellIcon,
-        isLine: true,
-        screen: 'NotificationScreen',
-    },
-    {
-        id: 3,
-        menu: 'Password & Security',
-        size: ms(18),
-        icon: BellIcon,
         isLine: false,
-        screen: '',
+        screen: 'NotificationScreen',
+        navIcon: true,
     },
 ];
 
@@ -32,17 +31,42 @@ export const SupportData = [
     {
         id: 1,
         menu: 'Help Center',
-        size: ms(15),
-        icon: BellIcon,
+        size: ms(16),
+        icon: HelpCenterIcon,
         isLine: true,
         screen: '',
+        navIcon: true,
     },
     {
         id: 2,
         menu: 'Contact Us',
-        size: ms(14),
-        icon: BellIcon,
+        size: ms(13),
+        icon: ContactUsIcon,
         isLine: false,
         screen: '',
+        navIcon: true,
+    },
+];
+
+export const DangerZoneData = [
+    {
+        id: 1,
+        menu: 'Logout',
+        size: ms(15),
+        icon: LogoutIcon,
+        isLine: true,
+        screen: '',
+        navIcon: false,
+        isDenger: true,
+    },
+    {
+        id: 2,
+        menu: 'Delete Account',
+        size: ms(15),
+        icon: TrashIcon,
+        isLine: false,
+        screen: '',
+        navIcon: false,
+        isDenger: true,
     },
 ];

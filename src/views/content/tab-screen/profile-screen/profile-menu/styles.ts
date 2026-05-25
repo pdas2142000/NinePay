@@ -2,50 +2,57 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '../../../../../theme';
 
 export const ProfileMenuStyles = StyleSheet.create({
-    mw_profile_details: {
+    np_profile_details: {
         width: '100%',
         backgroundColor: colors.np_white,
-        elevation: 3,
-        shadowColor: colors.np_primary + '59',
         borderRadius: ms(15),
-        padding: ms(8),
+        borderWidth: ms(1),
+        borderColor: colors.np_text + '26',
     },
-    mw_profile_details_text: {
-        fontSize: ms(15),
-        fontFamily: fonts.Font_700,
-        color: colors.np_primary + '59',
+    np_profile_details_text: {
+        fontSize: ms(13),
+        fontFamily: fonts.Font_600,
+        color: colors.np_primary,
+        paddingHorizontal: ms(10),
+        paddingTop: ms(5),
     },
-    mw_profile_btn: {
-        marginTop: ms(5),
-        paddingHorizontal: ms(8),
-        paddingVertical: ms(10),
+    np_profile_btn: {
+        paddingHorizontal: ms(10),
+        paddingVertical: ms(12),
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
     },
-    mw_profile_btn_container: {
+    np_profile_btn_container: {
         flexDirection: 'row',
         alignItems: 'center',
         gap: ms(10),
     },
-    mw_profile_btn_text: {
-        fontSize: ms(14),
-        fontFamily: fonts.Font_700,
-        color: colors.np_primary,
+    np_profile_btn_text: {
+        fontSize: ms(13),
+        fontFamily: fonts.Font_600,
+        color: colors.np_text,
     },
-    mw_direction_box: {
+    np_direction_box: {
         width: ms(22),
-        aspectRatio: ms(1),
+        height: ms(22),
         borderRadius: ms(100),
-        backgroundColor: '#e9e9e9',
-        borderColor: colors.np_gray + '17',
         alignItems: 'center',
         justifyContent: 'center',
     },
-    mw_profile_line: {
-        width: '97%',
+    np_profile_line: {
+        width: '100%',
         height: ms(1),
-        backgroundColor: colors.np_gray + '12',
+        backgroundColor: colors.np_text + '14',
         alignSelf: 'center',
+    },
+    np_denger_text: {
+        color: colors.np_error,
+    },
+    np_denger: {
+        borderColor: colors.np_error + '26',
+    },
+    np_denger_line: {
+        backgroundColor: colors.np_error + '14',
     },
 });

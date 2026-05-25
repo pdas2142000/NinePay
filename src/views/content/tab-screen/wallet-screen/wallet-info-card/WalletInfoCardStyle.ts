@@ -16,7 +16,7 @@ export const WalletInfoCardStyle = StyleSheet.create({
         backgroundColor: colors.np_white,
         borderRadius: ms(20),
         padding: ms(16),
-        borderWidth: ms(0.8),
+        borderWidth: ms(1),
         borderColor: colors.np_text + '26',
         marginTop: ms(16),
     },

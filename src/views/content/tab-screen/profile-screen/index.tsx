@@ -1,43 +1,84 @@
-import { Text, TouchableOpacity, View } from 'react-native';
+import { ImageBackground, ScrollView, Text, View } from 'react-native';
 import React from 'react';
 import { ProfileScreenStyles as styles } from './styles';
-import LeftIcon from '@svgs/left.svg';
-import { colors, IconProps } from '../../../../theme';
-import { goBack } from '../../../../navigation/navigationService';
 import ProfileMenu from './profile-menu/ProfileMenu';
-import { AccountMenuData, SupportData } from './helper';
+import { AccountMenuData, DangerZoneData, SupportData } from './helper';
 import ImageBox from '../../../../components/image-box/ImageBox';
+import UserShopIcon from '@svgs/user_shop.svg';
+import UserIdIcon from '@svgs/id-badge.svg';
+import { colors, IconProps } from '../../../../theme';
+import Pulse from '../../../../components/pluse/Pluse';
 
 const ProfileScreen: React.FC = () => {
     return (
         <View style={styles.np_container}>
-            <View style={styles.mw_container}>
-                <View style={styles.mw_content}>
-                    <TouchableOpacity
-                        style={styles.mw_back_button}
-                        onPress={() => goBack()}
-                    >
-                        <LeftIcon {...IconProps(18)} fill={colors.np_primary} />
-                    </TouchableOpacity>
-                    <View style={styles.mw_profile_info_container}>
-                        <View style={styles.mw_profile_banner}>
-                            <View style={styles.mw_profile_image}>
-                                <ImageBox
-                                    {...{
-                                        source: require('@images/man.jpg'),
-                                        resizeMode: 'cover',
-                                    }}
-                                />
+            <ScrollView
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={styles.np_scroll_view_container}
+            >
+                <View style={styles.np_content}>
+                    <Text style={styles.np_title}>Profile</Text>
+                    <View style={styles.np_profile_banner}>
+                        <ImageBackground
+                            source={require('@images/profile_bg.png')} // your image path
+                            resizeMode="stretch"
+                            style={styles.np_profile_banner_image}
+                        >
+                            <View style={styles.np_banner_top}>
+                                <View style={styles.np_profile_image}>
+                                    <ImageBox
+                                        {...{
+                                            source: require('@images/man.jpg'),
+                                            resizeMode: 'cover',
+                                        }}
+                                    />
+                                </View>
+                                <View style={styles.np_profile_info_container}>
+                                    <Text style={styles.np_profile_name}>
+                                        Pratik kumar das
+                                    </Text>
+                                    <Text style={styles.np_profile_email}>
+                                        Pdas2142000@gmail.com
+                                    </Text>
+                                </View>
                             </View>
-                            <View style={styles.mw_profile_info}>
-                                <Text style={styles.mw_profile_name}>
-                                    Pratik
-                                </Text>
-                                <Text style={styles.mw_profile_email}>
-                                    pdas2142000@gmail.com
-                                </Text>
+                            <View style={styles.np_banner_bottom}>
+                                <View style={styles.np_shop_info_wrapper}>
+                                    <View style={styles.np_shop_info_container}>
+                                        <UserShopIcon
+                                            {...IconProps(13)}
+                                            fill={colors.np_white}
+                                        />
+                                        <Text style={styles.np_shop_name}>
+                                            Sunrise Super Shop
+                                        </Text>
+                                    </View>
+                                    <View style={styles.np_shop_info_container}>
+                                        <UserIdIcon
+                                            {...IconProps(13)}
+                                            fill={colors.np_white}
+                                        />
+                                        <Text style={styles.np_shop_name}>
+                                            SHP1000002
+                                        </Text>
+                                    </View>
+                                </View>
+                                <View style={styles.np_status_container}>
+                                    <Pulse
+                                        {...{
+                                            size: 6,
+                                            color: colors.np_green_light,
+                                            duration: 1500,
+                                        }}
+                                    />
+                                    <Text style={styles.np_status_text}>
+                                        Retailler
+                                    </Text>
+                                </View>
                             </View>
-                        </View>
+                        </ImageBackground>
+                    </View>
+                    <View style={styles.np_menu_container}>
                         <ProfileMenu
                             {...{
                                 Data: AccountMenuData,
@@ -50,9 +91,16 @@ const ProfileScreen: React.FC = () => {
                                 title: 'Support',
                             }}
                         />
+                        <ProfileMenu
+                            {...{
+                                Data: DangerZoneData,
+                                title: 'Danger Zone',
+                                isDenger:true
+                            }}
+                        />
                     </View>
                 </View>
-            </View>
+            </ScrollView>
         </View>
     );
 };
