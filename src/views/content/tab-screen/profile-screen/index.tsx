@@ -16,6 +16,7 @@ import { colors, IconProps } from '../../../../theme';
 import Pulse from '../../../../components/pluse/Pluse';
 import ActionModal from '../../../../components/action-modal/ActionModal';
 import { useAuth } from '../../../../context/auth-context/AuthContext';
+import AnimateView from '../../../../components/animate-view/AnimateView';
 
 const ProfileScreen: React.FC = () => {
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
@@ -29,89 +30,164 @@ const ProfileScreen: React.FC = () => {
                 contentContainerStyle={styles.np_scroll_view_container}
             >
                 <View style={styles.np_content}>
-                    <Text style={styles.np_title}>Profile</Text>
-                    <View style={styles.np_profile_banner}>
+                    <AnimateView delay={0} duration={500} translateY={-15}>
+                        <Text style={styles.np_title}>Profile</Text>
+                    </AnimateView>
+                    <AnimateView
+                        delay={120}
+                        duration={650}
+                        translateY={25}
+                        initialScale={0.94}
+                        style={styles.np_profile_banner}
+                    >
                         <ImageBackground
-                            source={require('@images/profile_bg.png')} // your image path
+                            source={require('@images/profile_bg.png')}
                             resizeMode="stretch"
                             style={styles.np_profile_banner_image}
                         >
                             <View style={styles.np_banner_top}>
-                                <View style={styles.np_profile_image}>
-                                    <ImageBox
-                                        {...{
-                                            source: require('@images/man.jpg'),
-                                            resizeMode: 'cover',
-                                        }}
-                                    />
-                                </View>
-                                <View style={styles.np_profile_info_container}>
-                                    <Text style={styles.np_profile_name}>
-                                        Pratik kumar das
-                                    </Text>
-                                    <Text style={styles.np_profile_email}>
-                                        Pdas2142000@gmail.com
-                                    </Text>
-                                </View>
-                            </View>
-                            <View style={styles.np_banner_bottom}>
-                                <View style={styles.np_shop_info_wrapper}>
-                                    <View style={styles.np_shop_info_container}>
-                                        <UserShopIcon
-                                            {...IconProps(13)}
-                                            fill={colors.np_white}
+                                <AnimateView
+                                    delay={250}
+                                    duration={500}
+                                    scale={1}
+                                    initialScale={0.7}
+                                >
+                                    <View style={styles.np_profile_image}>
+                                        <ImageBox
+                                            {...{
+                                                source: require('@images/man.jpg'),
+                                                resizeMode: 'cover',
+                                            }}
                                         />
-                                        <Text style={styles.np_shop_name}>
-                                            Sunrise Super Shop
+                                    </View>
+                                </AnimateView>
+                                <AnimateView
+                                    delay={320}
+                                    duration={500}
+                                    translateX={20}
+                                >
+                                    <View
+                                        style={styles.np_profile_info_container}
+                                    >
+                                        <Text style={styles.np_profile_name}>
+                                            Pratik kumar das
+                                        </Text>
+                                        <Text style={styles.np_profile_email}>
+                                            Pdas2142000@gmail.com
                                         </Text>
                                     </View>
-                                    <View style={styles.np_shop_info_container}>
-                                        <UserIdIcon
-                                            {...IconProps(13)}
-                                            fill={colors.np_white}
+                                </AnimateView>
+                            </View>
+                            <AnimateView
+                                delay={420}
+                                duration={500}
+                                translateY={15}
+                                style={styles.np_banner_bottom}
+                            >
+                                <AnimateView
+                                    delay={520}
+                                    duration={450}
+                                    translateX={-15}
+                                >
+                                    <View style={styles.np_shop_info_wrapper}>
+                                        <AnimateView
+                                            delay={620}
+                                            duration={400}
+                                            translateY={10}
+                                        >
+                                            <View
+                                                style={
+                                                    styles.np_shop_info_container
+                                                }
+                                            >
+                                                <UserShopIcon
+                                                    {...IconProps(13)}
+                                                    fill={colors.np_white}
+                                                />
+
+                                                <Text
+                                                    style={styles.np_shop_name}
+                                                >
+                                                    Sunrise Super Shop
+                                                </Text>
+                                            </View>
+                                        </AnimateView>
+
+                                        <AnimateView
+                                            delay={720}
+                                            duration={400}
+                                            translateY={10}
+                                        >
+                                            <View
+                                                style={
+                                                    styles.np_shop_info_container
+                                                }
+                                            >
+                                                <UserIdIcon
+                                                    {...IconProps(13)}
+                                                    fill={colors.np_white}
+                                                />
+
+                                                <Text
+                                                    style={styles.np_shop_name}
+                                                >
+                                                    SHP1000002
+                                                </Text>
+                                            </View>
+                                        </AnimateView>
+                                    </View>
+                                </AnimateView>
+
+                                {/* STATUS */}
+                                <AnimateView
+                                    delay={820}
+                                    duration={450}
+                                    translateX={15}
+                                    initialScale={0.9}
+                                >
+                                    <View style={styles.np_status_container}>
+                                        <Pulse
+                                            size={6}
+                                            color={colors.np_green_light}
+                                            duration={1500}
                                         />
-                                        <Text style={styles.np_shop_name}>
-                                            SHP1000002
+
+                                        <Text style={styles.np_status_text}>
+                                            Retailer
                                         </Text>
                                     </View>
-                                </View>
-                                <View style={styles.np_status_container}>
-                                    <Pulse
-                                        {...{
-                                            size: 6,
-                                            color: colors.np_green_light,
-                                            duration: 1500,
-                                        }}
-                                    />
-                                    <Text style={styles.np_status_text}>
-                                        Retailler
-                                    </Text>
-                                </View>
-                            </View>
+                                </AnimateView>
+                            </AnimateView>
                         </ImageBackground>
-                    </View>
+                    </AnimateView>
                     <View style={styles.np_menu_container}>
-                        <ProfileMenu
-                            {...{
-                                Data: AccountMenuData,
-                                title: 'Account',
-                            }}
-                        />
-                        <ProfileMenu
-                            {...{
-                                Data: SupportData,
-                                title: 'Support',
-                            }}
-                        />
-                        <ProfileMenu
-                            {...{
-                                Data: DangerZoneData,
-                                title: 'Danger Zone',
-                                isDenger: true,
-                                setModalType,
-                                setIsModalVisible,
-                            }}
-                        />
+                        <AnimateView delay={500} duration={550} translateY={20}>
+                            <ProfileMenu
+                                {...{
+                                    Data: AccountMenuData,
+                                    title: 'Account',
+                                }}
+                            />
+                        </AnimateView>
+                        <AnimateView delay={650} duration={550} translateY={20}>
+                            <ProfileMenu
+                                {...{
+                                    Data: SupportData,
+                                    title: 'Support',
+                                }}
+                            />
+                        </AnimateView>
+                        <AnimateView delay={800} duration={550} translateY={20}>
+                            <ProfileMenu
+                                {...{
+                                    Data: DangerZoneData,
+                                    title: 'Danger Zone',
+                                    isDenger: true,
+                                    setModalType,
+                                    setIsModalVisible,
+                                }}
+                            />
+                        </AnimateView>
                     </View>
                 </View>
             </ScrollView>
@@ -127,76 +203,84 @@ const ProfileScreen: React.FC = () => {
                     isModalCenter: false,
                 }}
             >
-                <View style={styles.modalContent}>
-                    <Text style={styles.modalTitle}>
-                        {modalType === 'logout'
-                            ? 'Are you sure you want to sign out?'
-                            : 'Are you sure you want to delete your account?'}
-                    </Text>
-
-                    <Text style={styles.modalDescription}>
-                        {modalType === 'logout'
-                            ? 'You will be signed out of your account and can sign in again anytime to continue using the app.'
-                            : 'Deleting your account will permanently remove all your information and you won’t be able to recover it later.'}
-                    </Text>
-
-                    <View style={styles.modalButtonContainer}>
-                        <TouchableOpacity
-                            style={styles.cancelButton}
-                            onPress={() => setIsModalVisible(false)}
-                        >
-                            <Text style={styles.cancelButtonText}>Cancel</Text>
-                        </TouchableOpacity>
-
-                        <TouchableOpacity
-                            style={[
-                                styles.actionButton,
-                                {
-                                    backgroundColor:
-                                        modalType === 'logout'
-                                            ? colors.np_primary
-                                            : colors.np_error,
-                                },
-                            ]}
-                            onPress={() => {
-                                if (modalType === 'logout') {
-                                    logout();
-                                } else {
-                                    logout();
-                                }
-                            }}
-                        >
-                            <Text style={styles.actionButtonText}>
+                <AnimateView
+                    delay={0}
+                    duration={350}
+                    translateY={40}
+                    initialScale={0.92}
+                    scale={1}
+                >
+                    <View style={styles.modalContent}>
+                        <AnimateView delay={100} duration={350} translateY={15}>
+                            <Text style={styles.modalTitle}>
                                 {modalType === 'logout'
-                                    ? 'Log Out'
-                                    : 'Delete Account'}
+                                    ? 'Are you sure you want to logout?'
+                                    : 'Are you sure you want to delete your account?'}
                             </Text>
-                        </TouchableOpacity>
+                        </AnimateView>
+
+                        <AnimateView delay={200} duration={400} translateY={15}>
+                            <Text style={styles.modalDescription}>
+                                {modalType === 'logout'
+                                    ? 'You will be signed out of your account and can sign in again anytime to continue using the app.'
+                                    : 'Deleting your account will permanently remove all your information and you won’t be able to recover it later.'}
+                            </Text>
+                        </AnimateView>
+                        <AnimateView delay={300} duration={450} translateY={20}>
+                            <View style={styles.modalButtonContainer}>
+                                <AnimateView
+                                    delay={350}
+                                    duration={350}
+                                    translateX={-15}
+                                    style={{ flex: 1 }}
+                                >
+                                    <TouchableOpacity
+                                        style={styles.cancelButton}
+                                        onPress={() => setIsModalVisible(false)}
+                                    >
+                                        <Text style={styles.cancelButtonText}>
+                                            Cancel
+                                        </Text>
+                                    </TouchableOpacity>
+                                </AnimateView>
+                                <AnimateView
+                                    delay={420}
+                                    duration={350}
+                                    translateX={15}
+                                    style={{ flex: 1 }}
+                                >
+                                    <TouchableOpacity
+                                        style={[
+                                            styles.actionButton,
+                                            {
+                                                backgroundColor:
+                                                    modalType === 'logout'
+                                                        ? colors.np_primary
+                                                        : colors.np_error,
+                                            },
+                                        ]}
+                                        onPress={() => {
+                                            if (modalType === 'logout') {
+                                                logout();
+                                            } else {
+                                                logout();
+                                            }
+                                        }}
+                                    >
+                                        <Text style={styles.actionButtonText}>
+                                            {modalType === 'logout'
+                                                ? 'Log Out'
+                                                : 'Delete Account'}
+                                        </Text>
+                                    </TouchableOpacity>
+                                </AnimateView>
+                            </View>
+                        </AnimateView>
                     </View>
-                </View>
+                </AnimateView>
             </ActionModal>
         </View>
     );
 };
 
 export default ProfileScreen;
-
-// https://cdn.pixabay.com/photo/2016/11/21/12/42/beard-1845166_1280.jpg
-
-// GENERAL
-// - Profile Details
-// - Shop Details
-// - Notification
-// - Language
-
-// SUPPORT
-// - Help & Support
-// - FAQ
-// - Contact Us
-// - Privacy Policy
-// - Terms & Conditions
-// - About App
-
-// DANGER ZONE
-// - Logout
-// - Delete Account

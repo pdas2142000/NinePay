@@ -27,11 +27,6 @@ export const ProfileScreenStyles = StyleSheet.create({
         marginTop: ms(16),
         overflow: 'hidden',
         backgroundColor: colors.np_primary,
-        elevation: 8, // for Android shadow
-        shadowColor: colors.np_black, // for iOS shadow
-        shadowOffset: { width: 0, height: 2 }, // for iOS shadow
-        shadowOpacity: 0.25, // for iOS shadow
-        shadowRadius: 3.84, // for iOS shadow
     },
     np_profile_banner_image: {
         flex: 1,
