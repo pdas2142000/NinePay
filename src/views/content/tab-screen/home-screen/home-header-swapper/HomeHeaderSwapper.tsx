@@ -67,7 +67,7 @@ const HomeHeaderSwapper: React.FC<HomeHeaderSwapperProps> = ({
                                 <View style={styles.np_swapper_header}>
                                     <View style={styles.np_swapper_header_left}>
                                         <RupeeIcon
-                                            {...IconProps(26)}
+                                            {...IconProps(21)}
                                             fill={colors.np_white}
                                         />
                                         <Text

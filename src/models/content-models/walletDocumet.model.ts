@@ -10,4 +10,7 @@ export interface WalletDocumentBuilderItem {
     type?: string;
     isDataUpload?: boolean;
     isPeviewImage?: boolean;
+    docType: string;
+    isOptional?: boolean;
+    isPreviewImage: boolean;
 }

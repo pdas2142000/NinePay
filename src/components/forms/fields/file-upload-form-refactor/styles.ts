@@ -67,6 +67,10 @@ export const FileUploadFormstyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    np_uploaded_image: {
+        width: '100%',
+        height: '100%',
+    },
     np_image_info_box: {
         gap: ms(5),
         flexShrink: 1,

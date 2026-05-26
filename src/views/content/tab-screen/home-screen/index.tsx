@@ -34,7 +34,7 @@ const HomeScreen: React.FC = () => {
         );
     };
 
-    const IsWalletActive = true;
+    const IsWalletActive = false;
     const scrollRef = useRef<Animated.ScrollView>(null);
 
     /**

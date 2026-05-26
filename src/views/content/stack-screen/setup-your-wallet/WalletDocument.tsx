@@ -10,7 +10,37 @@ import { WalletDocumentBuilder } from '../../../../components/forms/core/form-bu
 import { FileUploadForm } from '../../../../components/forms/fields/file-upload-form-refactor/FileUploadFormRefactor';
 
 const WalletDocument: React.FC = () => {
-    const { control } = useWalletViewModels();
+    const {
+        control,
+        // watch,
+        uploadSingleDocument,
+        uploadingDocument,
+        uploadedDocuments,
+    } = useWalletViewModels();
+
+    const documents = WalletDocumentBuilder(control);
+
+    // watch all form values
+    // const formValues = watch();
+    const isPreviousUploaded = (index: number) => {
+        const currentItem = documents[index];
+
+        // optional field always enabled
+        if (currentItem?.isOptional) {
+            return true;
+        }
+        if (index === 0) {
+            return true;
+        }
+
+        const previousField = documents[index - 1]?.name;
+
+        return !!uploadedDocuments?.[previousField];
+    };
+
+    const isAllRequiredDocumentsUploaded = documents
+        .filter((item) => !item.isOptional)
+        .every((item) => uploadedDocuments?.[item.name]);
 
     return (
         <View style={styles.np_form_container}>
@@ -18,16 +48,37 @@ const WalletDocument: React.FC = () => {
                 {WalletDocumentBuilder(control).map((item, index) => {
                     if (item.type === 'file') {
                         return (
-                            <FileUploadForm key={index} {...item}>
+                            <FileUploadForm
+                                key={index}
+                                {...item}
+                                disabled={!isPreviousUploaded(index)}
+                                isUploaded={uploadedDocuments?.[item.name]}
+                            >
                                 <View style={styles.np_btn_container}>
                                     <StatusButton
                                         {...{
-                                            onPress: () => {},
-                                            Color: colors.np_orange + '12',
-                                            textColor: colors.np_orange,
-                                            text: 'Upload',
-                                            loading: false,
-                                            isDesabled: false,
+                                            onPress: () =>
+                                                uploadSingleDocument(
+                                                    item.name,
+                                                    item.docType,
+                                                ),
+                                            Color: uploadedDocuments?.[
+                                                item.name
+                                            ]
+                                                ? colors.np_green + '12'
+                                                : colors.np_orange + '12',
+                                            textColor: uploadedDocuments?.[
+                                                item.name
+                                            ]
+                                                ? colors.np_green
+                                                : colors.np_orange,
+                                            text: uploadedDocuments?.[item.name]
+                                                ? 'Uploaded'
+                                                : 'Upload',
+                                            loading:
+                                                uploadingDocument === item.name,
+                                            isDesabled:
+                                                uploadingDocument !== null,
                                         }}
                                     />
                                 </View>
@@ -44,10 +95,10 @@ const WalletDocument: React.FC = () => {
             >
                 <Button
                     {...{
-                        title: 'Submit',
+                        title: 'Next',
                         onPress: () => {},
                         loading: false,
-                        disabled: false,
+                        disabled: !isAllRequiredDocumentsUploaded,
                     }}
                 />
             </AnimateView>

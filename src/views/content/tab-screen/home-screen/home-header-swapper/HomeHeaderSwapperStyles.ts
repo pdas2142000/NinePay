@@ -33,7 +33,7 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
     },
     np_swapper_header_text: {
         color: colors.np_white,
-        fontSize: ms(35),
+        fontSize: ms(32),
         fontFamily: fonts.Font_600,
         marginTop: ms(-2),
     },

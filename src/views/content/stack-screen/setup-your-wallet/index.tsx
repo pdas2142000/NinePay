@@ -1,6 +1,6 @@
 /**React Imports */
 import { View, ScrollView } from 'react-native';
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 
 /**Local Import */
 import { SetupYourWalletStyles as styles } from './styles';
@@ -18,6 +18,7 @@ const SetupYourWallet: React.FC = () => {
     const walletHook = useSetupYourWallet();
 
     const { isWalletFormFill, headerContent, fetchLocation } = walletHook;
+    const scrollRef = useRef<ScrollView>(null);
 
     useFocusEffect(
         useCallback(() => {
@@ -25,9 +26,17 @@ const SetupYourWallet: React.FC = () => {
         }, [fetchLocation]),
     );
 
+    useEffect(() => {
+        scrollRef.current?.scrollTo({
+            y: 0,
+            animated: false,
+        });
+    }, [isWalletFormFill]);
+
     return (
         <View style={styles.np_container}>
             <ScrollView
+                ref={scrollRef}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.np_scroll_view}
             >

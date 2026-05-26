@@ -1,5 +1,5 @@
 /**React Imports */
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity, Image } from 'react-native';
 import React, { useState } from 'react';
 
 /*Local Import*/
@@ -11,10 +11,10 @@ import { colors, IconProps } from '../../../../theme';
 import { Controller } from 'react-hook-form';
 
 /*Icons*/
-import EyeIcon from '@svgs/eye.svg';
-// import LockIcon from '@svgs/lock.svg';
+// import EyeIcon from '@svgs/eye.svg';
+import LockIcon from '@svgs/lock.svg';
 import UploadIcon from '@svgs/register/cloud.svg';
-import PictureIcon from '@svgs/register/picture.svg';
+// import PictureIcon from '@svgs/register/picture.svg';
 import EditIcon from '@svgs/register/pencil.svg';
 import TrashIcon from '@svgs/register/trash.svg';
 
@@ -36,6 +36,9 @@ interface FileUploadFormProps {
     children?: React.ReactNode;
     previewImage?: any;
     imageMode?: any;
+    disabled?: boolean;
+    isOptional?: boolean;
+    isUploaded?: boolean;
 }
 
 /** Main export*/
@@ -47,6 +50,9 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     children,
     previewImage,
     imageMode,
+    disabled,
+    isOptional,
+    isUploaded,
 }) => {
     const [ShowPreviewModal, setShowPreviewModal] = useState<boolean>(false);
     const [ModalType, setModalType] = useState<string>('');
@@ -73,7 +79,15 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     const handleCamera = async (onChange: (value: any) => void) => {
         try {
             const image = await openCamera();
+
+            // user cancelled
+            if (!image) {
+                return;
+            }
+
+            // replace previous image
             onChange(image);
+
             setShowPreviewModal(false);
         } catch (error) {
             console.log(error);
@@ -83,7 +97,15 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     const handleGallery = async (onChange: (value: any) => void) => {
         try {
             const image = await openGallery();
+
+            // user cancelled
+            if (!image) {
+                return;
+            }
+
+            // replace old image only after success
             onChange(image);
+
             setShowPreviewModal(false);
         } catch (error) {
             console.log(error);
@@ -105,7 +127,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         {FieldName?.label}
                                     </Text>
                                 ) : null}
-                                <View style={styles.np_lable_icon_box}>
+                                {/* <View style={styles.np_lable_icon_box}>
                                     <TouchableOpacity
                                         activeOpacity={0.8}
                                         style={styles.np_preview_box}
@@ -116,13 +138,14 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                             fill={colors.np_secondary + 'B3'}
                                         />
                                     </TouchableOpacity>
-                                </View>
+                                </View> */}
                             </View>
                             {/* input box */}
                             <View
                                 style={[
                                     styles.np_input_box,
                                     {
+                                        opacity: disabled ? 0.5 : 1,
                                         borderColor: error
                                             ? colors.np_error
                                             : colors.np_text + '1A',
@@ -137,12 +160,25 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                     <TouchableOpacity
                                         activeOpacity={0.8}
                                         style={styles.np_image_box}
-                                        onPress={() => onModalOpen('upload')}
+                                        onPress={() => {
+                                            if (!disabled) {
+                                                onModalOpen('upload');
+                                            }
+                                        }}
                                     >
                                         {value ? (
-                                            <PictureIcon
-                                                {...IconProps(25)}
-                                                fill={colors.np_primary}
+                                            // <PictureIcon
+                                            //     {...IconProps(25)}
+                                            //     fill={colors.np_primary}
+                                            // />
+                                            <Image
+                                                source={{
+                                                    uri:
+                                                        value?.path ||
+                                                        value?.uri,
+                                                }}
+                                                style={styles.np_uploaded_image}
+                                                resizeMode="cover"
                                             />
                                         ) : (
                                             <UploadIcon
@@ -154,9 +190,11 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                     <View style={styles.np_image_info_box}>
                                         <TouchableOpacity
                                             activeOpacity={0.8}
-                                            onPress={() =>
-                                                onModalOpen('upload')
-                                            }
+                                            onPress={() => {
+                                                if (!disabled) {
+                                                    onModalOpen('upload');
+                                                }
+                                            }}
                                         >
                                             <Text
                                                 style={[
@@ -231,9 +269,11 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         <TouchableOpacity
                                             activeOpacity={0.8}
                                             style={styles.np_preview_box}
-                                            onPress={() =>
-                                                onModalOpen('upload')
-                                            }
+                                            onPress={() => {
+                                                if (!disabled) {
+                                                    onModalOpen('upload');
+                                                }
+                                            }}
                                         >
                                             <EditIcon
                                                 {...IconProps(15)}
@@ -242,26 +282,30 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                                 }
                                             />
                                         </TouchableOpacity>
-                                        <TouchableOpacity
-                                            activeOpacity={0.8}
-                                            style={[
-                                                styles.np_preview_box,
-                                                {
-                                                    backgroundColor:
-                                                        colors.np_error + '12',
-                                                    borderColor:
-                                                        colors.np_error + '12',
-                                                },
-                                            ]}
-                                            onPress={() => {
-                                                onChange(null);
-                                            }}
-                                        >
-                                            <TrashIcon
-                                                {...IconProps(15)}
-                                                fill={colors.np_error}
-                                            />
-                                        </TouchableOpacity>
+                                        {!isUploaded && (
+                                            <TouchableOpacity
+                                                activeOpacity={0.8}
+                                                style={[
+                                                    styles.np_preview_box,
+                                                    {
+                                                        backgroundColor:
+                                                            colors.np_error +
+                                                            '12',
+                                                        borderColor:
+                                                            colors.np_error +
+                                                            '12',
+                                                    },
+                                                ]}
+                                                onPress={() => {
+                                                    onChange(null);
+                                                }}
+                                            >
+                                                <TrashIcon
+                                                    {...IconProps(15)}
+                                                    fill={colors.np_error}
+                                                />
+                                            </TouchableOpacity>
+                                        )}
                                     </View>
                                 )}
                             </View>
@@ -272,20 +316,22 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                 </Text>
                             )}
                             {children}
-                            {/* <View style={styles.np_desable_box}>
-                                <View style={styles.np_lock_box}>
-                                    <LockIcon
-                                        {...IconProps(22)}
-                                        fill={colors.np_primary}
-                                    />
+                            {disabled && !isOptional && (
+                                <View style={styles.np_desable_box}>
+                                    <View style={styles.np_lock_box}>
+                                        <LockIcon
+                                            {...IconProps(22)}
+                                            fill={colors.np_primary}
+                                        />
+                                    </View>
+                                    <View style={styles.np_desable_text_box}>
+                                        <Text style={styles.np_desable_text}>
+                                            Please complete the upload{'\n'}
+                                            fields above.
+                                        </Text>
+                                    </View>
                                 </View>
-                                <View style={styles.np_desable_text_box}>
-                                    <Text style={styles.np_desable_text}>
-                                        Please complete the upload{'\n'}
-                                        fields above.
-                                    </Text>
-                                </View>
-                            </View> */}
+                            )}
                         </View>
 
                         {/* modal */}
