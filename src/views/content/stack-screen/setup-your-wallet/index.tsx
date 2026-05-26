@@ -6,7 +6,7 @@ import React from 'react';
 import { SetupYourWalletStyles as styles } from './styles';
 import SetupYourWalletForm from './SetupYourWalletForm';
 import WalletDocument from './WalletDocument';
-import useSetupYourWallet from '../../../../viewmodels/content-viewmodels/useSetupYourWallet';
+import useSetupYourWalletViewModels from '../../../../viewmodels/content-viewmodels/useSetupYourWalletViewModels';
 
 /**Components */
 import Header from '../../../../components/header/Header';
@@ -14,7 +14,7 @@ import AnimateView from '../../../../components/animate-view/AnimateView';
 
 /**Main Export */
 const SetupYourWallet: React.FC = () => {
-    const walletHook = useSetupYourWallet();
+    const walletHook = useSetupYourWalletViewModels();
 
     const { isWalletFormFill, headerContent, gstin, scrollRef } = walletHook;
 

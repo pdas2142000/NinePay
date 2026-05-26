@@ -19,7 +19,7 @@ import {
 } from '../../services/media/location.service';
 
 /**Main Export */
-const useSetupYourWallet = () => {
+const useSetupYourWalletViewModels = () => {
     const [showWalletModal, setShowWalletModal] = useState<boolean>(false);
     const [walletData, setWalletData] = useState<ReviewWalletItem[]>();
     const [isWalletFormFill, setIsWalletFormFill] = useState<boolean>(false);
@@ -321,4 +321,4 @@ const useSetupYourWallet = () => {
         scrollRef,
     };
 };
-export default useSetupYourWallet;
+export default useSetupYourWalletViewModels;
