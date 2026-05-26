@@ -1,6 +1,6 @@
 /**React Imports */
 import { StatusBar, View } from 'react-native';
-import React, { useCallback, useRef } from 'react';
+import React from 'react';
 
 /**Local Import */
 import { HomeScreenStyles as styles } from './styles';
@@ -10,63 +10,23 @@ import PopularServices from './popular-services/PopularServices';
 import AppFooter from '../../../../components/app-footer/AppFooter';
 import HomeHeaderSwapper from './home-header-swapper/HomeHeaderSwapper';
 import HomeHeader from './home-header/HomeHeader';
-import { colors } from '../../../../theme';
 
 /**Components */
 import AnimateView from '../../../../components/animate-view/AnimateView';
 
 /**Liabarys */
-import Animated, { useAnimatedReaction } from 'react-native-reanimated';
-import { useAnimatedHeader } from '../../../../hooks/useAnimatedHeader';
-import { runOnJS } from 'react-native-worklets';
-import { useFocusEffect } from '@react-navigation/native';
+import Animated from 'react-native-reanimated';
+import useHomeViewModels from '../../../../viewmodels/content-viewmodels/home/useHomeViewModels';
 
 /**Main export */
 const HomeScreen: React.FC = () => {
-    const { scrollY, onScroll, headerAnimatedStyle } = useAnimatedHeader();
-
-    const updateStatusBar = (isDark: boolean) => {
-        StatusBar.setBarStyle(isDark ? 'dark-content' : 'light-content', true);
-
-        StatusBar.setBackgroundColor(
-            isDark ? colors.np_white : colors.np_primary_dark,
-            true,
-        );
-    };
-
-    const IsWalletActive = false;
-    const scrollRef = useRef<Animated.ScrollView>(null);
-
-    /**
-     * Always scroll to top when screen focused
-     */
-    useFocusEffect(
-        useCallback(() => {
-            scrollRef.current?.scrollTo({
-                y: 0,
-                animated: false,
-            });
-
-            scrollY.value = 0;
-
-            StatusBar.setBarStyle('light-content');
-            StatusBar.setBackgroundColor(colors.np_primary_dark);
-
-            return () => {};
-        }, [scrollRef, scrollY]),
-    );
-
-    /**
-     * Update StatusBar only when threshold changes
-     */
-    useAnimatedReaction(
-        () => scrollY.value > 185,
-        (isDark, prev) => {
-            if (isDark !== prev) {
-                runOnJS(updateStatusBar)(isDark);
-            }
-        },
-    );
+    const {
+        scrollY,
+        onScroll,
+        headerAnimatedStyle,
+        scrollRef,
+        WalletStatus,
+    } = useHomeViewModels();
 
     return (
         <View style={styles.np_container}>
@@ -92,7 +52,7 @@ const HomeScreen: React.FC = () => {
                 >
                     <HomeHeaderSwapper
                         {...{
-                            IsWalletActive,
+                            WalletStatus,
                         }}
                     />
                 </AnimateView>

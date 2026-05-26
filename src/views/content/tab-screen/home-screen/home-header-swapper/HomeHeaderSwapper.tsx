@@ -28,13 +28,13 @@ import ReservedIcon from '@svgs/reserved-balance.svg';
 import RightIcon from '@svgs/right.svg';
 import { formatWithCommas } from '../../../../../utils/formatWithCommas';
 
-interface HomeHeaderSwapperProps {
-    IsWalletActive: boolean;
+export interface HomeHeaderSwapperProps {
+    WalletStatus: 'PENDING' | 'DOCUMENT_SUBMITED' | 'UNDER_REVIEW' | 'APPROVED';
 }
 
 /**Main Export */
 const HomeHeaderSwapper: React.FC<HomeHeaderSwapperProps> = ({
-    IsWalletActive,
+    WalletStatus,
 }) => {
     const [showAmount, setShowAmount] = useState<boolean>(true);
     const { arrowAnimatedStyle } = useWelcomeViewmodel();
@@ -43,7 +43,9 @@ const HomeHeaderSwapper: React.FC<HomeHeaderSwapperProps> = ({
     };
 
     const onNavigationScreen = () => {
-        navigate(IsWalletActive ? 'WalletScreen' : 'SetupYourWallet');
+        navigate(
+            WalletStatus === 'APPROVED' ? 'WalletScreen' : 'SetupYourWallet',
+        );
     };
 
     return (
@@ -55,7 +57,7 @@ const HomeHeaderSwapper: React.FC<HomeHeaderSwapperProps> = ({
                 }}
             />
             <View style={styles.np_swapper_box}>
-                {IsWalletActive ? (
+                {WalletStatus === 'APPROVED' ? (
                     <>
                         <AnimateView
                             delay={200}
