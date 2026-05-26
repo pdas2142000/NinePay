@@ -52,7 +52,7 @@ const SetupYourWalletForm: React.FC<any> = ({
             >
                 <Button
                     {...{
-                        title: 'Submit',
+                        title: 'Preview',
                         onPress: handleSubmit(openModal),
                         loading: false,
                         disabled: false,

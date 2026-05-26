@@ -8,6 +8,7 @@ import StatusButton from '../../../../components/status-button/StatusButton';
 import { colors } from '../../../../theme';
 import { WalletDocumentBuilder } from '../../../../components/forms/core/form-builders/walletDocumentBuilder';
 import { FileUploadForm } from '../../../../components/forms/fields/file-upload-form-refactor/FileUploadFormRefactor';
+import { replace } from '../../../../navigation/navigationService';
 
 interface WalletDocumentProps {
     gstin?: string | null | undefined;
@@ -16,7 +17,6 @@ interface WalletDocumentProps {
 const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
     const {
         control,
-        // watch,
         uploadSingleDocument,
         uploadingDocument,
         uploadedDocuments,
@@ -24,8 +24,6 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
 
     const documents = WalletDocumentBuilder(control, gstin);
 
-    // watch all form values
-    // const formValues = watch();
     const isPreviousUploaded = (index: number) => {
         const currentItem = documents[index];
         // optional field always enabled
@@ -44,6 +42,15 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
     const isAllRequiredDocumentsUploaded = documents
         .filter((item) => !item.isOptional)
         .every((item) => uploadedDocuments?.[item.name]);
+
+    const onNavigation = () => {
+        replace('ThankYouScreen', {
+            title: 'Your Wallet Setup Request Has Been Submitted',
+            subtext:
+                'Your documents are under review. Your wallet will be activated after verification',
+            isHome: true,
+        });
+    };
 
     return (
         <View style={styles.np_form_container}>
@@ -99,7 +106,7 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
                 <Button
                     {...{
                         title: 'Next',
-                        onPress: () => {},
+                        onPress: onNavigation,
                         loading: false,
                         disabled: !isAllRequiredDocumentsUploaded,
                     }}

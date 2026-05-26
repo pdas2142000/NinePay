@@ -19,17 +19,22 @@ interface ThankYouScreenProps {
         params: {
             title: string;
             subtext: string;
+            isHome?: boolean;
         };
     };
 }
 
 /*Main Export*/
 const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
-    const { title, subtext } = route.params || {};
+    const { title, subtext, isHome } = route.params || {};
 
     const onNavigationScreen = useCallback(() => {
-        replace('LoginScreen');
-    }, []);
+        if (isHome) {
+            replace('BottomNavigation');
+        } else {
+            replace('LoginScreen');
+        }
+    }, [isHome]);
 
     return (
         <View style={styles.np_container}>
@@ -54,7 +59,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
             <AnimateView delay={500} initialScale={0.9}>
                 <Button
                     {...{
-                        title: 'Go to Login',
+                        title: isHome ? 'Go to Home' : 'Go to Login',
                         onPress: onNavigationScreen,
                         loading: false,
                         disabled: false,

@@ -108,6 +108,11 @@ export const MainScreens: MainScreenConfig[] = [
         component: TransactionHistoryScreen,
         options: { animation: 'fade' },
     },
+    {
+        name: 'ThankYouScreen',
+        component: ThankYouScreen,
+        options: { animation: 'fade' },
+    },
 ];
 
 /**

@@ -19,6 +19,7 @@ export type AuthStackParamList = {
     ThankYouScreen: {
         title?: string;
         subtext?: string;
+        isHome?: boolean;
     };
     ChangePasswordScreen: undefined;
     SetNewPasswordScreen: undefined;
@@ -29,6 +30,11 @@ export type ContentStackParamList = {
     WorkInProgress: undefined;
     SetupYourWallet: undefined;
     TransactionHistoryScreen: undefined;
+    ThankYouScreen: {
+        title?: string;
+        subtext?: string;
+        isHome?: boolean;
+    };
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();
