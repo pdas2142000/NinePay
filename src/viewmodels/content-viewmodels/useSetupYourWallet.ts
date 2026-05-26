@@ -1,16 +1,24 @@
+/*React Imports*/
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+/*Liabary*/
 import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { ScrollView } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+
+/*Local Import*/
 import {
     ReviewWalletItem,
     SetupYourWalletFormValue,
 } from '../../models/content-models/setupYourWallet';
-import { yupResolver } from '@hookform/resolvers/yup';
 import { SetupYourWalletSchema } from '../../components/forms/core/form-schemas/setupYourWalletSchema';
-import { useCallback, useEffect, useState } from 'react';
 import {
     getCurrentLocation,
     requestLocationPermission,
 } from '../../services/media/location.service';
 
+/**Main Export */
 const useSetupYourWallet = () => {
     const [showWalletModal, setShowWalletModal] = useState<boolean>(false);
     const [walletData, setWalletData] = useState<ReviewWalletItem[]>();
@@ -20,11 +28,35 @@ const useSetupYourWallet = () => {
         longitude: number;
     }>();
 
+    /**
+     * This function is used to get the reference of the scroll view.
+     */
+    const scrollRef = useRef<ScrollView>(null);
+
+    /**
+     * This function is used to get the form data from the form.
+     * @returns
+     */
     const { control, handleSubmit, setValue, watch } =
         useForm<SetupYourWalletFormValue>({
             resolver: yupResolver(SetupYourWalletSchema), // form validation
             mode: 'onChange', // form validation
         });
+
+    /**
+     * This function is used to get the value of the gstin field from the form.
+     */
+    const gstin = watch('gstin');
+
+    /**
+     * This function is used to scroll to the top of the screen when the wallet form is filled.
+     */
+    useEffect(() => {
+        scrollRef.current?.scrollTo({
+            y: 0,
+            animated: false,
+        });
+    }, [isWalletFormFill]);
 
     /**
      * This function is used to format the form data into a format suitable for review in the modal.
@@ -209,6 +241,21 @@ const useSetupYourWallet = () => {
         }
     }, []);
 
+    /**
+     * This effect is used to fetch the user's current location when the component mounts.
+     */
+    useFocusEffect(
+        useCallback(() => {
+            fetchLocation();
+        }, [fetchLocation]),
+    );
+
+    /**
+     * This function is used to get the current address based on the latitude and longitude.
+     * @param latitude
+     * @param longitude
+     * @returns
+     */
     const getCurrentAddress = async (latitude: number, longitude: number) => {
         try {
             const response = await fetch(
@@ -234,6 +281,9 @@ const useSetupYourWallet = () => {
         }
     };
 
+    /**
+     * This effect is used to get the current address based on the latitude and longitude.
+     */
     useEffect(() => {
         const fetchAddress = async () => {
             if (!GetLocation?.latitude || !GetLocation?.longitude) {
@@ -267,6 +317,8 @@ const useSetupYourWallet = () => {
         openModal,
         fetchLocation,
         watch,
+        gstin,
+        scrollRef,
     };
 };
 export default useSetupYourWallet;

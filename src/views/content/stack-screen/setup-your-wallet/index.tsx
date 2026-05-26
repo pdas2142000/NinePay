@@ -1,39 +1,22 @@
 /**React Imports */
 import { View, ScrollView } from 'react-native';
-import React, { useCallback, useEffect, useRef } from 'react';
+import React from 'react';
 
 /**Local Import */
 import { SetupYourWalletStyles as styles } from './styles';
 import SetupYourWalletForm from './SetupYourWalletForm';
-
-/**Components */
-import AnimateView from '../../../../components/animate-view/AnimateView';
-import Header from '../../../../components/header/Header';
 import WalletDocument from './WalletDocument';
 import useSetupYourWallet from '../../../../viewmodels/content-viewmodels/useSetupYourWallet';
-import { useFocusEffect } from '@react-navigation/native';
+
+/**Components */
+import Header from '../../../../components/header/Header';
+import AnimateView from '../../../../components/animate-view/AnimateView';
 
 /**Main Export */
 const SetupYourWallet: React.FC = () => {
     const walletHook = useSetupYourWallet();
 
-    const { isWalletFormFill, headerContent, fetchLocation, watch } =
-        walletHook;
-    const scrollRef = useRef<ScrollView>(null);
-    const gstin = watch('gstin');
-
-    useFocusEffect(
-        useCallback(() => {
-            fetchLocation();
-        }, [fetchLocation]),
-    );
-
-    useEffect(() => {
-        scrollRef.current?.scrollTo({
-            y: 0,
-            animated: false,
-        });
-    }, [isWalletFormFill]);
+    const { isWalletFormFill, headerContent, gstin, scrollRef } = walletHook;
 
     return (
         <View style={styles.np_container}>

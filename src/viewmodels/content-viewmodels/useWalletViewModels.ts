@@ -1,10 +1,18 @@
+/**React Imports */
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { useToast } from '../../context/toast-context/ToastContext';
-import { yupResolver } from '@hookform/resolvers/yup';
-import { WalletDocumentSchema } from '../../components/forms/core/form-schemas/walletDocumentSchema';
 
-const useWalletViewModels = () => {
+/**Liabary */
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+
+/**Local Import */
+import { useToast } from '../../context/toast-context/ToastContext';
+import { WalletDocumentSchema } from '../../components/forms/core/form-schemas/walletDocumentSchema';
+import { WalletDocumentBuilder } from '../../components/forms/core/form-builders/walletDocumentBuilder';
+import { replace } from '../../navigation/navigationService';
+
+/**Main Export */
+const useWalletViewModels = (gstin?: string | null | undefined) => {
     const [uploadingDocument, setUploadingDocument] = useState<string | null>(
         null,
     );
@@ -12,12 +20,25 @@ const useWalletViewModels = () => {
         Record<string, boolean>
     >({});
 
+    /**
+     * Form Handler
+     */
     const { control, watch, getValues, trigger } = useForm<any>({
         resolver: yupResolver(WalletDocumentSchema),
         mode: 'onChange',
     });
+
+    /**
+     * Toast
+     */
     const { showToast } = useToast();
 
+    /**
+     * Upload Single Document Handler
+     * @param fieldName
+     * @param docType
+     * @returns
+     */
     const uploadSingleDocument = async (fieldName: string, docType: string) => {
         try {
             // trigger field validation
@@ -65,6 +86,49 @@ const useWalletViewModels = () => {
             setUploadingDocument(null);
         }
     };
+
+    /**
+     * Wallet Documents
+     */
+    const documents = WalletDocumentBuilder(control, gstin);
+
+    /**
+     * Check if previous field is uploaded
+     * @param index
+     * @returns
+     */
+    const isPreviousUploaded = (index: number) => {
+        const currentItem = documents[index];
+        // optional field always enabled
+        if (currentItem?.isOptional) {
+            return true;
+        }
+        if (index === 0) {
+            return true;
+        }
+        const previousField = documents[index - 1]?.name;
+        return !!uploadedDocuments?.[previousField];
+    };
+
+    /**
+     * Check if all required documents are uploaded
+     */
+    const isAllRequiredDocumentsUploaded = documents
+        .filter((item) => !item.isOptional)
+        .every((item) => uploadedDocuments?.[item.name]);
+
+    /**
+     * On Navigation
+     */
+    const onNavigation = () => {
+        replace('ThankYouScreen', {
+            title: 'Your Wallet Setup Request Has Been Submitted',
+            subtext:
+                'Your documents are under review. Your wallet will be activated after verification',
+            isHome: true,
+        });
+    };
+
     /**
      * Return
      */
@@ -74,6 +138,10 @@ const useWalletViewModels = () => {
         uploadSingleDocument,
         uploadingDocument,
         uploadedDocuments,
+        documents,
+        isPreviousUploaded,
+        isAllRequiredDocumentsUploaded,
+        onNavigation,
     };
 };
 

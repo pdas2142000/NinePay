@@ -23,8 +23,6 @@ const SetupYourWalletForm: React.FC<any> = ({
     onWalletModalClose,
     walletData,
 }) => {
-    // console.log('walletData', walletData);
-
     return (
         <View style={styles.np_form_container}>
             {BusinessDetailsBuilder(control).map((item, index) => {

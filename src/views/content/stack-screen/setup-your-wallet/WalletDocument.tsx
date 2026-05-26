@@ -1,56 +1,34 @@
-import { View } from 'react-native';
+/**React Imports */
 import React from 'react';
+import { View } from 'react-native';
+
+/**Local Import */
 import { SetupYourWalletStyles as styles } from './styles';
 import useWalletViewModels from '../../../../viewmodels/content-viewmodels/useWalletViewModels';
+import { colors } from '../../../../theme';
+import { FileUploadForm } from '../../../../components/forms/fields/file-upload-form-refactor/FileUploadFormRefactor';
+
+/**Components */
 import AnimateView from '../../../../components/animate-view/AnimateView';
 import Button from '../../../../components/button/Button';
 import StatusButton from '../../../../components/status-button/StatusButton';
-import { colors } from '../../../../theme';
-import { WalletDocumentBuilder } from '../../../../components/forms/core/form-builders/walletDocumentBuilder';
-import { FileUploadForm } from '../../../../components/forms/fields/file-upload-form-refactor/FileUploadFormRefactor';
-import { replace } from '../../../../navigation/navigationService';
 
+/**Types */
 interface WalletDocumentProps {
     gstin?: string | null | undefined;
 }
 
+/**Main Export */
 const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
     const {
-        control,
         uploadSingleDocument,
         uploadingDocument,
         uploadedDocuments,
-    } = useWalletViewModels();
-
-    const documents = WalletDocumentBuilder(control, gstin);
-
-    const isPreviousUploaded = (index: number) => {
-        const currentItem = documents[index];
-        // optional field always enabled
-        if (currentItem?.isOptional) {
-            return true;
-        }
-        if (index === 0) {
-            return true;
-        }
-
-        const previousField = documents[index - 1]?.name;
-
-        return !!uploadedDocuments?.[previousField];
-    };
-
-    const isAllRequiredDocumentsUploaded = documents
-        .filter((item) => !item.isOptional)
-        .every((item) => uploadedDocuments?.[item.name]);
-
-    const onNavigation = () => {
-        replace('ThankYouScreen', {
-            title: 'Your Wallet Setup Request Has Been Submitted',
-            subtext:
-                'Your documents are under review. Your wallet will be activated after verification',
-            isHome: true,
-        });
-    };
+        documents,
+        isPreviousUploaded,
+        isAllRequiredDocumentsUploaded,
+        onNavigation,
+    } = useWalletViewModels(gstin);
 
     return (
         <View style={styles.np_form_container}>
