@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '../../../../../theme';
 
-export const HomeHeaderSwapperStyles = StyleSheet.create({
+export const HomeBannerStyles = StyleSheet.create({
     np_container: {
         width: '100%',
         height: ms(230),
@@ -11,7 +11,7 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
         position: 'absolute',
         width: '100%',
         height: '100%',
-        backgroundColor: colors.np_black + '1F',
+        backgroundColor: colors.np_black + '4D',
         paddingHorizontal: ms(16),
         paddingVertical: ms(12),
     },
@@ -29,7 +29,6 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
     np_swapper_header_left: {
         flexDirection: 'row',
         alignItems: 'center',
-        // gap: ms(5),
     },
     np_swapper_header_text: {
         color: colors.np_white,
@@ -120,7 +119,6 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         fontSize: ms(18),
     },
-
     np_btn: {
         borderRadius: ms(100),
         paddingVertical: ms(4),
@@ -170,7 +168,49 @@ export const HomeHeaderSwapperStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        // backgroundColor: 'red',
         marginTop: ms(15),
+    },
+
+    //test gesture
+
+    np_arrow_container: {
+        position: 'absolute',
+        width: '100%',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        top: '45%',
+        paddingHorizontal: ms(10),
+    },
+
+    np_arrow_btn: {
+        width: ms(36),
+        height: ms(36),
+        borderRadius: ms(18),
+        backgroundColor: '#00000055',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+
+    np_indicator_container: {
+        position: 'absolute',
+        bottom: ms(10),
+        width: '100%',
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        left: ms(20),
+    },
+
+    np_indicator: {
+        width: ms(7),
+        height: ms(7),
+        borderRadius: ms(100),
+        backgroundColor: colors.np_white + '26',
+        marginHorizontal: ms(2),
+    },
+
+    np_active_indicator: {
+        width: ms(13),
+        backgroundColor: colors.np_white,
     },
 });

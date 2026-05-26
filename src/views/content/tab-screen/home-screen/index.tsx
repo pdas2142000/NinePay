@@ -8,7 +8,6 @@ import BankingServices from './banking-services/BankingServices';
 import RechargeAndBillService from './recharge-and-bill-service/RechargeAndBillService';
 import PopularServices from './popular-services/PopularServices';
 import AppFooter from '../../../../components/app-footer/AppFooter';
-import HomeHeaderSwapper from './home-header-swapper/HomeHeaderSwapper';
 import HomeHeader from './home-header/HomeHeader';
 
 /**Components */
@@ -17,16 +16,12 @@ import AnimateView from '../../../../components/animate-view/AnimateView';
 /**Liabarys */
 import Animated from 'react-native-reanimated';
 import useHomeViewModels from '../../../../viewmodels/content-viewmodels/home/useHomeViewModels';
+import HomeBanner from './home-banner/HomeBanner';
 
 /**Main export */
 const HomeScreen: React.FC = () => {
-    const {
-        scrollY,
-        onScroll,
-        headerAnimatedStyle,
-        scrollRef,
-        WalletStatus,
-    } = useHomeViewModels();
+    const { scrollY, onScroll, headerAnimatedStyle, scrollRef, WalletStatus } =
+        useHomeViewModels();
 
     return (
         <View style={styles.np_container}>
@@ -50,7 +45,7 @@ const HomeScreen: React.FC = () => {
                     opacityValue={1}
                     initialScale={0.98}
                 >
-                    <HomeHeaderSwapper
+                    <HomeBanner
                         {...{
                             WalletStatus,
                         }}
