@@ -20,7 +20,7 @@ const useSetupYourWallet = () => {
         longitude: number;
     }>();
 
-    const { control, handleSubmit, setValue } =
+    const { control, handleSubmit, setValue, watch } =
         useForm<SetupYourWalletFormValue>({
             resolver: yupResolver(SetupYourWalletSchema), // form validation
             mode: 'onChange', // form validation
@@ -152,6 +152,7 @@ const useSetupYourWallet = () => {
         setValue('branch_name', 'sadfasdf');
         setValue('pan_number', 'jhgfs5478g');
         setValue('city', 'fasdsfs');
+        // setValue('gstin', '27ABCDE1234F1Z5');
         setValue('district', 'fasdsfs');
         setValue('state', 'fasdsfs');
         setValue('business_registration_number', 'sadfasd');
@@ -265,6 +266,7 @@ const useSetupYourWallet = () => {
         headerContent,
         openModal,
         fetchLocation,
+        watch,
     };
 };
 export default useSetupYourWallet;

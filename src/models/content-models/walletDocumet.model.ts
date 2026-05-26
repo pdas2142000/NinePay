@@ -13,4 +13,5 @@ export interface WalletDocumentBuilderItem {
     docType: string;
     isOptional?: boolean;
     isPreviewImage: boolean;
+    isEnabled?: boolean;
 }

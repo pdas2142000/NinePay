@@ -83,7 +83,7 @@ const SetupYourWalletForm: React.FC<any> = ({
                                         {item.label || 'Label'}
                                     </Text>
                                     <Text style={styles.np_preview_text}>
-                                        {item.value || 'Value'}.
+                                        {item.value || 'Value'}
                                     </Text>
                                 </View>
                             );

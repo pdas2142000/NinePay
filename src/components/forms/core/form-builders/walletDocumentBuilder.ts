@@ -3,6 +3,7 @@ import { WalletDocumentBuilderItem } from '../../../../models/content-models/wal
 
 export const WalletDocumentBuilder = (
     control: Control<any>,
+    gstin?: string | undefined | null,
 ): WalletDocumentBuilderItem[] => {
     return [
         {
@@ -54,6 +55,34 @@ export const WalletDocumentBuilder = (
             isPreviewImage: false,
         },
         {
+            name: 'shop_establishment_certificate',
+            parent: 'Wallet_Document',
+            type: 'file',
+            label: true,
+            placeholder: true,
+            control: control,
+            isDataUpload: false,
+            isPeviewImage: true,
+            docType: 'SHOP_ESTABLISHMENT_CERTIFICATE',
+            isPreviewImage: false,
+        },
+        ...(gstin
+            ? [
+                  {
+                      name: 'gst_certificate',
+                      parent: 'Wallet_Document',
+                      type: 'file',
+                      label: true,
+                      placeholder: true,
+                      control: control,
+                      isDataUpload: false,
+                      isPeviewImage: true,
+                      docType: 'GST_CERTIFICATE',
+                      isPreviewImage: false,
+                  },
+              ]
+            : []),
+        {
             name: 'udyam_or_msme',
             parent: 'Wallet_Document',
             type: 'file',
@@ -64,18 +93,6 @@ export const WalletDocumentBuilder = (
             isPeviewImage: true,
             docType: 'UDYAM_OR_MSME',
             isOptional: true,
-            isPreviewImage: false,
-        },
-        {
-            name: 'shop_establishment_certificate',
-            parent: 'Wallet_Document',
-            type: 'file',
-            label: true,
-            placeholder: true,
-            control: control,
-            isDataUpload: false,
-            isPeviewImage: true,
-            docType: 'SHOP_ESTABLISHMENT_CERTIFICATE',
             isPreviewImage: false,
         },
         {

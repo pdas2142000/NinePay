@@ -9,7 +9,11 @@ import { colors } from '../../../../theme';
 import { WalletDocumentBuilder } from '../../../../components/forms/core/form-builders/walletDocumentBuilder';
 import { FileUploadForm } from '../../../../components/forms/fields/file-upload-form-refactor/FileUploadFormRefactor';
 
-const WalletDocument: React.FC = () => {
+interface WalletDocumentProps {
+    gstin?: string | null | undefined;
+}
+
+const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
     const {
         control,
         // watch,
@@ -18,13 +22,12 @@ const WalletDocument: React.FC = () => {
         uploadedDocuments,
     } = useWalletViewModels();
 
-    const documents = WalletDocumentBuilder(control);
+    const documents = WalletDocumentBuilder(control, gstin);
 
     // watch all form values
     // const formValues = watch();
     const isPreviousUploaded = (index: number) => {
         const currentItem = documents[index];
-
         // optional field always enabled
         if (currentItem?.isOptional) {
             return true;
@@ -45,7 +48,7 @@ const WalletDocument: React.FC = () => {
     return (
         <View style={styles.np_form_container}>
             <View style={styles.np_form_content}>
-                {WalletDocumentBuilder(control).map((item, index) => {
+                {documents.map((item, index) => {
                     if (item.type === 'file') {
                         return (
                             <FileUploadForm

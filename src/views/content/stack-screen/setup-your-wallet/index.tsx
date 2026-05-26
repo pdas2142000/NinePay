@@ -17,8 +17,10 @@ import { useFocusEffect } from '@react-navigation/native';
 const SetupYourWallet: React.FC = () => {
     const walletHook = useSetupYourWallet();
 
-    const { isWalletFormFill, headerContent, fetchLocation } = walletHook;
+    const { isWalletFormFill, headerContent, fetchLocation, watch } =
+        walletHook;
     const scrollRef = useRef<ScrollView>(null);
+    const gstin = watch('gstin');
 
     useFocusEffect(
         useCallback(() => {
@@ -48,7 +50,7 @@ const SetupYourWallet: React.FC = () => {
                                 delay: 250,
                             }}
                         >
-                            <WalletDocument />
+                            <WalletDocument gstin={gstin} />
                         </AnimateView>
                     ) : (
                         <AnimateView

@@ -563,6 +563,14 @@
                 "size": "File size must be less than 10MB"
             }
         },
+        "gst_certificate": {
+            "label": "GST Certificate*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "GST certificate image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
         "udyam_or_msme": {
             "label": "Udyam or MSME",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
@@ -580,7 +588,7 @@
             }
         },
         "cin_registration": {
-            "label": "CIN Registration*",
+            "label": "CIN Registration",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "CIN registration image is required",
@@ -588,7 +596,7 @@
             }
         },
         "other_document": {
-            "label": "Other Document*",
+            "label": "Other Document",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "Other document image is required",

@@ -39,6 +39,10 @@ export const WalletDocumentSchema = yup.object().shape({
         Formfields.Wallet_Document.udyam_or_msme.errors.required,
         Formfields.Wallet_Document.udyam_or_msme.errors.size,
     ),
+    gst_certificate: fileValidation(
+        Formfields.Wallet_Document.gst_certificate.errors.required,
+        Formfields.Wallet_Document.gst_certificate.errors.size,
+    ),
     shop_establishment_certificate: fileValidation(
         Formfields.Wallet_Document.shop_establishment_certificate.errors
             .required,
