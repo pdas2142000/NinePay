@@ -5,19 +5,15 @@ import React from 'react';
 /**Local Import */
 import { HomeBannerStyles as styles } from './HomeBannerStyles';
 import { colors, IconProps } from '../../../../../theme';
-import useWelcomeViewmodel from '../../../../../viewmodels/startup-viewmodels/useWelcomeViewmodel';
 import { navigate } from '../../../../../navigation/navigationService';
 
 /**Components */
 import AnimateView from '../../../../../components/animate-view/AnimateView';
 
-/**Liabarys */
-import Animated from 'react-native-reanimated';
-
 /**Icons */
 import LanguageIcon from '@svgs/language.svg';
 import NotificaltionIcon from '@svgs/bell.svg';
-import RightIcon from '@svgs/right.svg';
+import WalletIcon from '@svgs/wallet.svg';
 
 interface PendingWalletContentProps {
     shouldAnimate: boolean;
@@ -27,7 +23,6 @@ interface PendingWalletContentProps {
 const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
     shouldAnimate,
 }) => {
-    const { arrowAnimatedStyle } = useWelcomeViewmodel();
     const onNavigationScreen = () => {
         navigate('SetupYourWallet');
     };
@@ -46,7 +41,7 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
             </View>
             <View style={styles.np_wallet_create_info}>
                 <Text style={[styles.np_info_text, styles.np_center]}>
-                    Set Up Your Wallet to Send and{'\n'}Receive Money.
+                    Create your wallet to{'\n'}get started.
                 </Text>
                 <AnimateView
                     delay={shouldAnimate ? 650 : 0}
@@ -61,16 +56,12 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                         style={styles.np_btn}
                         onPress={onNavigationScreen}
                     >
-                        <Text style={styles.np_btn_text}>
-                            Set Up Your Wallet
-                        </Text>
+                        <Text style={styles.np_btn_text}>Create Wallet</Text>
                         <View style={styles.np_btn_icon}>
-                            <Animated.View style={arrowAnimatedStyle}>
-                                <RightIcon
-                                    {...IconProps(18)}
-                                    fill={colors.np_white}
-                                />
-                            </Animated.View>
+                            <WalletIcon
+                                {...IconProps(18)}
+                                fill={colors.np_white}
+                            />
                         </View>
                     </TouchableOpacity>
                 </AnimateView>

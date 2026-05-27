@@ -60,18 +60,18 @@ const useHomeBannerViewModels = () => {
             id: 1,
             source: require('@images/banner.png'),
         },
-        {
-            id: 2,
-            source: require('@images/banner_1.jpg'),
-        },
-        {
-            id: 3,
-            source: require('@images/banner_2.jpg'),
-        },
-        {
-            id: 4,
-            source: require('@images/banner_3.jpg'),
-        },
+        // {
+        //     id: 2,
+        //     source: require('@images/banner_1.jpg'),
+        // },
+        // {
+        //     id: 3,
+        //     source: require('@images/banner_2.jpg'),
+        // },
+        // {
+        //     id: 4,
+        //     source: require('@images/banner_3.jpg'),
+        // },
     ];
 
     /**

@@ -29,10 +29,11 @@ export const HomeBannerStyles = StyleSheet.create({
     np_swapper_header_left: {
         flexDirection: 'row',
         alignItems: 'center',
+        marginBottom: ms(5),
     },
     np_swapper_header_text: {
         color: colors.np_white,
-        fontSize: ms(32),
+        fontSize: ms(28),
         fontFamily: fonts.Font_600,
         marginTop: ms(-2),
     },
@@ -117,12 +118,12 @@ export const HomeBannerStyles = StyleSheet.create({
     np_info_text: {
         color: colors.np_white,
         fontFamily: fonts.Font_600,
-        fontSize: ms(18),
+        fontSize: ms(16),
     },
     np_btn: {
         borderRadius: ms(100),
-        paddingVertical: ms(4),
-        paddingHorizontal: ms(5),
+        paddingVertical: ms(3),
+        paddingHorizontal: ms(10),
         alignSelf: 'flex-start',
         flexDirection: 'row',
         alignItems: 'center',
@@ -154,21 +155,21 @@ export const HomeBannerStyles = StyleSheet.create({
     },
     np_wallet_create_info: {
         flexGrow: 1,
-        alignItems: 'center',
+        alignItems: 'flex-start',
         justifyContent: 'center',
     },
     np_center: {
-        textAlign: 'center',
-        lineHeight: ms(25),
+        textAlign: 'left',
+        // lineHeight: ms(25),
     },
     np_start_btn: {
-        marginTop: ms(15),
+        marginTop: ms(20),
     },
     np_btn_container: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        marginTop: ms(15),
+        marginBottom: ms(15),
     },
 
     //test gesture
