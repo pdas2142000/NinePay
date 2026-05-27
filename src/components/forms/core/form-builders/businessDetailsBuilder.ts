@@ -14,8 +14,9 @@ import {
 import { Control } from 'react-hook-form';
 
 /**Main Export */
-export const BusinessDetailsBuilder = (
+export const BusinessAddressDetailsBuilder = (
     control: Control<SetupYourWalletFormValue>,
+    isActive: boolean,
 ): BusinessDetailsBuilderItem[] => {
     return [
         {
@@ -62,17 +63,21 @@ export const BusinessDetailsBuilder = (
             Icon: PasswordIcon,
             size: 18,
         },
-        {
-            name: 'gstin',
-            parent: 'Setup_Wallet',
-            type: 'text',
-            label: true,
-            control: control,
-            placeholder: true,
-            keyboardType: 'default' as KeyboardTypeOptions,
-            Icon: PasswordIcon,
-            size: 18,
-        },
+        ...(isActive === true
+            ? [
+                  {
+                      name: 'gstin',
+                      parent: 'Setup_Wallet',
+                      type: 'text',
+                      label: true,
+                      control: control,
+                      placeholder: true,
+                      keyboardType: 'default' as KeyboardTypeOptions,
+                      Icon: PasswordIcon,
+                      size: 18,
+                  },
+              ]
+            : []),
         {
             name: 'district',
             parent: 'Setup_Wallet',
@@ -106,6 +111,12 @@ export const BusinessDetailsBuilder = (
             Icon: PasswordIcon,
             size: 18,
         },
+    ];
+};
+export const BusinessAccountDetailsBuilder = (
+    control: Control<SetupYourWalletFormValue>,
+): BusinessDetailsBuilderItem[] => {
+    return [
         {
             name: 'bank_name',
             parent: 'Setup_Wallet',

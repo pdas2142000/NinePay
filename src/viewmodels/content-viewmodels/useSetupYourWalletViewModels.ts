@@ -27,6 +27,8 @@ const useSetupYourWalletViewModels = () => {
         latitude: number;
         longitude: number;
     }>();
+    const [currentAddress, setCurrentAddress] = useState<string>('');
+    const [isAddressLoading, setIsAddressLoading] = useState<boolean>(false);
 
     /**
      * This function is used to get the reference of the scroll view.
@@ -199,8 +201,31 @@ const useSetupYourWalletViewModels = () => {
           };
 
     /**
-     * This function is used to fetch the user's current location. It first requests the necessary permissions and then gets the location data. The location data can be used to auto-fill the address fields in the wallet setup form.
-     * @returns
+     * Get Current Address From Latitude & Longitude
+     */
+    const getCurrentAddress = async (latitude: number, longitude: number) => {
+        const response = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`,
+            {
+                method: 'GET',
+                headers: {
+                    Accept: 'application/json',
+                    'User-Agent': 'MyReactNativeApp/1.0',
+                },
+            },
+        );
+
+        if (!response.ok) {
+            throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        return data?.display_name || '';
+    };
+
+    /**
+     * Fetch User Current Location + Address
      */
     const fetchLocation = useCallback(async () => {
         try {
@@ -210,91 +235,56 @@ const useSetupYourWalletViewModels = () => {
                 return;
             }
 
+            setIsAddressLoading(true);
+
             const location = await getCurrentLocation();
 
-            setGetLocation((prev) => {
-                // prevent unnecessary rerender
-                if (
-                    prev?.latitude === location?.latitude &&
-                    prev?.longitude === location?.longitude
-                ) {
-                    return prev;
-                }
+            if (!location) {
+                return;
+            }
 
-                return location as {
-                    latitude: number;
-                    longitude: number;
-                };
+            /**
+             * Prevent unnecessary rerender
+             */
+            if (
+                GetLocation?.latitude === location?.latitude &&
+                GetLocation?.longitude === location?.longitude
+            ) {
+                return;
+            }
+
+            /**
+             * Save Location
+             */
+            setGetLocation({
+                latitude: location.latitude,
+                longitude: location.longitude,
             });
+
+            /**
+             * Fetch Address
+             */
+            const address = await getCurrentAddress(
+                location.latitude,
+                location.longitude,
+            );
+
+            setCurrentAddress(address);
         } catch (error) {
-            console.log(error);
+            console.log('Location Error:', error);
+        } finally {
+            setIsAddressLoading(false);
         }
-    }, []);
+    }, [GetLocation]);
 
     /**
-     * This effect is used to fetch the user's current location when the component mounts.
+     * Fetch Location On Screen Focus
      */
     useFocusEffect(
         useCallback(() => {
             fetchLocation();
         }, [fetchLocation]),
     );
-
-    /**
-     * This function is used to get the current address based on the latitude and longitude.
-     * @param latitude
-     * @param longitude
-     * @returns
-     */
-    const getCurrentAddress = async (latitude: number, longitude: number) => {
-        try {
-            const response = await fetch(
-                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`,
-                {
-                    method: 'GET',
-                    headers: {
-                        Accept: 'application/json',
-                        'User-Agent': 'MyReactNativeApp/1.0',
-                    },
-                },
-            );
-
-            if (!response.ok) {
-                console.log('HTTP Error:', response.status);
-                return null;
-            }
-
-            const data = await response.json();
-
-            console.log('Address Response:', data);
-
-            // Nominatim returns display_name
-            return data?.display_name || null;
-        } catch (error) {
-            console.log('Error getting address:', error);
-            return null;
-        }
-    };
-
-    /**
-     * This effect is used to get the current address based on the latitude and longitude.
-     */
-    useEffect(() => {
-        const fetchAddress = async () => {
-            if (!GetLocation?.latitude || !GetLocation?.longitude) {
-                return;
-            }
-
-            const response = await getCurrentAddress(
-                GetLocation.latitude,
-                GetLocation.longitude,
-            );
-
-            console.log('address', response);
-        };
-
-        fetchAddress();
-    }, [GetLocation]);
 
     /**
      * This is the return statement of the hook. It returns all the necessary data and functions to be used in the wallet setup screen.
@@ -310,10 +300,11 @@ const useSetupYourWalletViewModels = () => {
         isWalletFormFill,
         headerContent,
         openModal,
-        fetchLocation,
         watch,
         gstin,
         scrollRef,
+        isAddressLoading,
+        currentAddress,
     };
 };
 export default useSetupYourWalletViewModels;

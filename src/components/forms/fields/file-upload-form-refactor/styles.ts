@@ -139,7 +139,7 @@ export const FileUploadFormstyles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: colors.np_black + '33',
+        backgroundColor: colors.np_text + '26',
         zIndex: 10,
         alignItems: 'center',
         justifyContent: 'center',

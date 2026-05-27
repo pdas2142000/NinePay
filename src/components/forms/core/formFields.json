@@ -347,7 +347,7 @@
             }
         },
         "gstin": {
-            "label": "GST No.",
+            "label": "GST No.*",
             "placeholder": "enter GST number",
             "validation": {
                 "max": 15

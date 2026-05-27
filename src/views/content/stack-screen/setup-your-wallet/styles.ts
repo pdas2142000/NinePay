@@ -16,6 +16,44 @@ export const SetupYourWalletStyles = StyleSheet.create({
     np_form_container: {
         marginVertical: ms(20),
     },
+    np_info_container: {
+        flexDirection: 'row',
+        gap: ms(8),
+        marginBottom: ms(20),
+    },
+    np_toggle_container: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        borderWidth: ms(1),
+        borderColor: colors.np_text + '26',
+        borderRadius: ms(12),
+        padding: ms(10),
+        marginBottom: ms(16),
+    },
+    np_loading_address: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(10),
+    },
+    np_toggle_text: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(14),
+        flexShrink: 1,
+        lineHeight: ms(17),
+    },
+    np_input_title: {
+        marginBottom: ms(10),
+        color: colors.np_orange,
+    },
+    np_input_container: {
+        borderWidth: ms(1),
+        borderColor: colors.np_text + '26',
+        borderRadius: ms(12),
+        padding: ms(10),
+        marginTop: ms(10),
+    },
     np_form_content: {
         gap: ms(16),
     },
