@@ -76,9 +76,12 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             ? 'Choose Upload Option '
             : 'Edit Document';
 
-    const handleCamera = async (onChange: (value: any) => void) => {
+    const handleCamera = async (
+        onChange: (value: any) => void,
+        shopPhotoFiledName?: string,
+    ) => {
         try {
-            const image = await openCamera();
+            const image = await openCamera(shopPhotoFiledName === 'shop_photo');
 
             // user cancelled
             if (!image) {
@@ -161,7 +164,12 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         activeOpacity={0.8}
                                         style={styles.np_image_box}
                                         onPress={() => {
-                                            if (!disabled) {
+                                            if (disabled) {
+                                                return;
+                                            }
+                                            if (name === 'shop_photo') {
+                                                handleCamera(onChange, name);
+                                            } else {
                                                 onModalOpen('upload');
                                             }
                                         }}
@@ -191,7 +199,12 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         <TouchableOpacity
                                             activeOpacity={0.8}
                                             onPress={() => {
-                                                if (!disabled) {
+                                                if (disabled) {
+                                                    return;
+                                                }
+                                                if (name === 'shop_photo') {
+                                                    handleCamera(onChange);
+                                                } else {
                                                     onModalOpen('upload');
                                                 }
                                             }}

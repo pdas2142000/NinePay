@@ -30,11 +30,6 @@ export const WalletDocumentSchema = yup.object().shape({
         Formfields.Wallet_Document.trade_license.errors.size,
     ),
 
-    bank_certificate: fileValidation(
-        Formfields.Wallet_Document.bank_certificate.errors.required,
-        Formfields.Wallet_Document.bank_certificate.errors.size,
-    ),
-
     udyam_or_msme: fileValidation(
         Formfields.Wallet_Document.udyam_or_msme.errors.required,
         Formfields.Wallet_Document.udyam_or_msme.errors.size,
@@ -47,10 +42,6 @@ export const WalletDocumentSchema = yup.object().shape({
         Formfields.Wallet_Document.shop_establishment_certificate.errors
             .required,
         Formfields.Wallet_Document.shop_establishment_certificate.errors.size,
-    ),
-    cin_registration: fileValidation(
-        Formfields.Wallet_Document.cin_registration.errors.required,
-        Formfields.Wallet_Document.cin_registration.errors.size,
     ),
     other_document: fileValidation(
         Formfields.Wallet_Document.other_document.errors.required,

@@ -10,20 +10,18 @@ export interface SetupYourWalletFormValue {
     business_name: string;
     business_address: string;
     business_type: string;
-    business_registration_number: string;
+    trade_license_number: string;
     gstin?: string | null;
     district: string;
     state: string;
     city: string;
-    pan_number: string;
-    aadhaar_number: string;
-    account_number: string;
+    bank_account_number: string;
     bank_name: string;
     ifsc_code: string;
-    branch_name: string;
-    branch_city: string;
-    branch_address: string;
-    account_name: string;
+    bank_branch_name: string;
+    bank_branch_city: string;
+    bank_branch_address: string;
+    bank_account_name: string;
 }
 
 interface BaseField {

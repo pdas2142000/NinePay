@@ -77,8 +77,8 @@ const useSetupYourWalletViewModels = () => {
             value: data?.business_type || '---',
         },
         {
-            label: 'Business Registration Number',
-            value: data?.business_registration_number || '---',
+            label: 'Trade License Number',
+            value: data?.trade_license_number || '---',
         },
         ...(data?.gstin
             ? [
@@ -101,40 +101,32 @@ const useSetupYourWalletViewModels = () => {
             value: data?.city || '---',
         },
         {
-            label: 'PAN Number',
-            value: data?.pan_number || '---',
-        },
-        {
-            label: 'Aadhaar Number',
-            value: data?.aadhaar_number || '---',
-        },
-        {
-            label: 'Account Name',
-            value: data?.account_name || '---',
-        },
-        {
-            label: 'Account Number',
-            value: data?.account_number || '---',
-        },
-        {
             label: 'Bank Name',
             value: data?.bank_name || '---',
+        },
+        {
+            label: 'Bank Account Name',
+            value: data?.bank_account_name || '---',
+        },
+        {
+            label: 'Bank Account Number',
+            value: data?.bank_account_name || '---',
         },
         {
             label: 'IFSC Code',
             value: data?.ifsc_code || '---',
         },
         {
-            label: 'Branch Name',
-            value: data?.branch_name || '---',
+            label: 'Bank Branch Name',
+            value: data?.bank_branch_name || '---',
         },
         {
-            label: 'Branch City',
-            value: data?.branch_city || '---',
+            label: 'Bank Branch City',
+            value: data?.bank_branch_city || '---',
         },
         {
-            label: 'Branch Address',
-            value: data?.branch_address || '---',
+            label: 'Bank Branch Address',
+            value: data?.bank_account_name || '---',
         },
     ];
 
@@ -174,20 +166,18 @@ const useSetupYourWalletViewModels = () => {
 
     useEffect(() => {
         setValue('business_name', 'sdasdfasdf');
-        setValue('aadhaar_number', '859674596545');
-        setValue('account_name', 'afasdfasd');
-        setValue('account_number', '65656565656565656565');
+        setValue('bank_account_name', 'afasdfasd');
+        setValue('bank_account_number', '65656565656565656565');
         setValue('bank_name', 'dfasdfasd');
-        setValue('branch_address', 'dfasdfasd');
-        setValue('branch_city', 'dfasdfasd');
+        setValue('bank_branch_address', 'dfasdfasd');
+        setValue('bank_branch_city', 'dfasdfasd');
         setValue('ifsc_code', 'sbin0000002');
-        setValue('branch_name', 'sadfasdf');
-        setValue('pan_number', 'jhgfs5478g');
+        setValue('bank_branch_name', 'sadfasdf');
         setValue('city', 'fasdsfs');
         // setValue('gstin', '27ABCDE1234F1Z5');
         setValue('district', 'fasdsfs');
         setValue('state', 'fasdsfs');
-        setValue('business_registration_number', 'sadfasd');
+        setValue('trade_license_number', 'TL2026KOL4589');
         setValue('business_type', 'sadfasd');
         setValue('business_type', 'sadfasd');
         setValue('business_address', 'sadfasd');

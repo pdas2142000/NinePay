@@ -331,16 +331,16 @@
                 "valid": "Business type contains invalid characters"
             }
         },
-        "business_registration_number": {
-            "label": "Business Registration Number*",
-            "placeholder": "enter business registration number",
+        "trade_license_number": {
+            "label": "Trade License Number*",
+            "placeholder": "enter trade license number",
             "validation": {
                 "min": 5,
                 "max": 50,
                 "regex": "^[a-zA-Z0-9\\-/]+$"
             },
             "errors": {
-                "required": "Please enter your business registration number",
+                "required": "Please enter your trade license number",
                 "min": "Registration number must be at least 5 characters long",
                 "max": "Registration number cannot exceed 50 characters",
                 "valid": "Registration number contains invalid characters"
@@ -400,32 +400,8 @@
                 "valid": "City must contain only alphabets"
             }
         },
-        "pan_number": {
-            "label": "PAN Number*",
-            "placeholder": "e.g. ABCDE1234F",
-            "validation": {
-                "max": 10
-            },
-            "errors": {
-                "required": "PAN number is required",
-                "valid": "Enter a valid PAN number",
-                "max": "PAN must be exactly 10 characters"
-            }
-        },
-        "aadhaar_number": {
-            "label": "Aadhaar Number*",
-            "placeholder": "e.g. 123456789012",
-            "validation": {
-                "max": 12
-            },
-            "errors": {
-                "required": "Aadhaar number is required",
-                "valid": "Enter a valid 12-digit Aadhaar number",
-                "max": "Aadhaar must be exactly 12 characters"
-            }
-        },
-        "account_name": {
-            "label": "Account Name*",
+        "bank_account_name": {
+            "label": "Bank Account Name*",
             "placeholder": "enter account holder name",
             "validation": {
                 "min": 2,
@@ -439,8 +415,8 @@
                 "valid": "Account name can contain only letters and spaces"
             }
         },
-        "account_number": {
-            "label": "Account Number*",
+        "bank_account_number": {
+            "label": "Bank Account Number*",
             "placeholder": "enter bank account number",
             "validation": {
                 "min": 8,
@@ -484,8 +460,8 @@
                 "valid": "Please enter a valid IFSC code"
             }
         },
-        "branch_name": {
-            "label": "Branch Name*",
+        "bank_branch_name": {
+            "label": "Bank Branch Name*",
             "placeholder": "enter branch name",
             "validation": {
                 "min": 2,
@@ -499,8 +475,8 @@
                 "valid": "Branch name contains invalid characters"
             }
         },
-        "branch_city": {
-            "label": "Branch City*",
+        "bank_branch_city": {
+            "label": "Bank Branch City*",
             "placeholder": "enter branch city",
             "validation": {
                 "min": 2,
@@ -514,8 +490,8 @@
                 "valid": "Branch city can contain only letters and spaces"
             }
         },
-        "branch_address": {
-            "label": "Branch Address*",
+        "bank_branch_address": {
+            "label": "Bank Branch Address*",
             "placeholder": "enter branch address",
             "validation": {
                 "min": 5,
@@ -555,14 +531,6 @@
                 "size": "File size must be less than 10MB"
             }
         },
-        "bank_certificate": {
-            "label": "Bank Certificate",
-            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
-            "errors": {
-                "required": "Bank certificate image is required",
-                "size": "File size must be less than 10MB"
-            }
-        },
         "gst_certificate": {
             "label": "GST Certificate*",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
@@ -584,14 +552,6 @@
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "Shop establishment certificate image is required",
-                "size": "File size must be less than 10MB"
-            }
-        },
-        "cin_registration": {
-            "label": "CIN Registration",
-            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
-            "errors": {
-                "required": "CIN registration image is required",
                 "size": "File size must be less than 10MB"
             }
         },

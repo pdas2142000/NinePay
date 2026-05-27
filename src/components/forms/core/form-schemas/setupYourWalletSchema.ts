@@ -52,27 +52,7 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
                 Formfields.Setup_Wallet.business_type.validation.max,
                 Formfields.Setup_Wallet.business_type.errors.max,
             ),
-        business_registration_number: yup
-            .string()
-            .required(
-                Formfields.Setup_Wallet.business_registration_number.errors
-                    .required,
-            )
-            .matches(
-                /^[a-zA-Z0-9/-]+$/,
-                Formfields.Setup_Wallet.business_registration_number.errors
-                    .valid,
-            )
-            .min(
-                Formfields.Setup_Wallet.business_registration_number.validation
-                    .min,
-                Formfields.Setup_Wallet.business_registration_number.errors.min,
-            )
-            .max(
-                Formfields.Setup_Wallet.business_registration_number.validation
-                    .max,
-                Formfields.Setup_Wallet.business_registration_number.errors.max,
-            ),
+
         gstin: yup
             .string()
             .trim()
@@ -131,56 +111,48 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
                 Formfields.Setup_Wallet.city.validation.max,
                 Formfields.Setup_Wallet.city.errors.max,
             ),
-        pan_number: yup
-            .string()
-            .required(Formfields.Setup_Wallet.pan_number.errors.required)
-            .transform((value) => value?.toUpperCase().replace(/\s/g, ''))
-            .matches(
-                new RegExp(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/),
-                Formfields.Setup_Wallet.pan_number.errors.valid,
-            )
-            .length(
-                Formfields.Setup_Wallet.pan_number.validation.max,
-                Formfields.Setup_Wallet.pan_number.errors.max,
-            ),
-        aadhaar_number: yup
-            .string()
-            .required(Formfields.Setup_Wallet.aadhaar_number.errors.required)
-            .matches(
-                new RegExp(/^[0-9]{12}$/),
-                Formfields.Setup_Wallet.aadhaar_number.errors.valid,
-            )
-            .length(
-                Formfields.Setup_Wallet.aadhaar_number.validation.max,
-                Formfields.Setup_Wallet.aadhaar_number.errors.max,
-            ),
-        account_name: yup
+
+        bank_account_name: yup
             .string()
             .trim()
-            .required(Formfields.Setup_Wallet.account_name.errors.required)
+            .required(Formfields.Setup_Wallet.bank_account_name.errors.required)
             .matches(
                 new RegExp(/^[a-zA-Z.\s]+$/),
-                Formfields.Setup_Wallet.account_name.errors.valid,
+                Formfields.Setup_Wallet.bank_account_name.errors.valid,
             )
             .min(
-                Formfields.Setup_Wallet.account_name.validation.min,
-                Formfields.Setup_Wallet.account_name.errors.min,
+                Formfields.Setup_Wallet.bank_account_name.validation.min,
+                Formfields.Setup_Wallet.bank_account_name.errors.min,
             )
             .max(
-                Formfields.Setup_Wallet.account_name.validation.max,
-                Formfields.Setup_Wallet.account_name.errors.max,
+                Formfields.Setup_Wallet.bank_account_name.validation.max,
+                Formfields.Setup_Wallet.bank_account_name.errors.max,
             ),
-        account_number: yup
+        bank_account_number: yup
             .string()
-            .required(Formfields.Setup_Wallet.account_number.errors.required)
+            .required(
+                Formfields.Setup_Wallet.bank_account_number.errors.required,
+            )
             .matches(
                 new RegExp(/^[0-9]{8,20}$/),
-                Formfields.Setup_Wallet.account_number.errors.valid,
+                Formfields.Setup_Wallet.bank_account_number.errors.valid,
             )
             .length(
-                Formfields.Setup_Wallet.account_number.validation.max,
-                Formfields.Setup_Wallet.account_number.errors.max,
+                Formfields.Setup_Wallet.bank_account_number.validation.max,
+                Formfields.Setup_Wallet.bank_account_number.errors.max,
             ),
+
+        trade_license_number: yup
+            .string()
+            .required(
+                Formfields.Setup_Wallet.trade_license_number.errors.required,
+            )
+            .matches(
+                /^[A-Z0-9/-]{6,20}$/,
+                Formfields.Setup_Wallet.trade_license_number.errors.valid,
+            )
+            .min(6, Formfields.Setup_Wallet.trade_license_number.errors.min)
+            .max(20, Formfields.Setup_Wallet.trade_license_number.errors.max),
         bank_name: yup
             .string()
             .trim()
@@ -209,52 +181,54 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
                 Formfields.Setup_Wallet.ifsc_code.validation.max,
                 Formfields.Setup_Wallet.ifsc_code.errors.max,
             ),
-        branch_name: yup
+        bank_branch_name: yup
             .string()
             .trim()
-            .required(Formfields.Setup_Wallet.branch_name.errors.required)
+            .required(Formfields.Setup_Wallet.bank_branch_name.errors.required)
             .matches(
                 new RegExp(/^[a-zA-Z0-9&.,()/-\s]+$/),
-                Formfields.Setup_Wallet.branch_name.errors.valid,
+                Formfields.Setup_Wallet.bank_branch_name.errors.valid,
             )
             .min(
-                Formfields.Setup_Wallet.branch_name.validation.min,
-                Formfields.Setup_Wallet.branch_name.errors.min,
+                Formfields.Setup_Wallet.bank_branch_name.validation.min,
+                Formfields.Setup_Wallet.bank_branch_name.errors.min,
             )
             .max(
-                Formfields.Setup_Wallet.branch_name.validation.max,
-                Formfields.Setup_Wallet.branch_name.errors.max,
+                Formfields.Setup_Wallet.bank_branch_name.validation.max,
+                Formfields.Setup_Wallet.bank_branch_name.errors.max,
             ),
-        branch_city: yup
+        bank_branch_city: yup
             .string()
             .trim()
-            .required(Formfields.Setup_Wallet.branch_city.errors.required)
+            .required(Formfields.Setup_Wallet.bank_branch_city.errors.required)
             .matches(
                 new RegExp(/^[a-zA-Z\s]+$/),
-                Formfields.Setup_Wallet.branch_city.errors.valid,
+                Formfields.Setup_Wallet.bank_branch_city.errors.valid,
             )
             .min(
-                Formfields.Setup_Wallet.branch_city.validation.min,
-                Formfields.Setup_Wallet.branch_city.errors.min,
+                Formfields.Setup_Wallet.bank_branch_city.validation.min,
+                Formfields.Setup_Wallet.bank_branch_city.errors.min,
             )
             .max(
-                Formfields.Setup_Wallet.branch_city.validation.max,
-                Formfields.Setup_Wallet.branch_city.errors.max,
+                Formfields.Setup_Wallet.bank_branch_city.validation.max,
+                Formfields.Setup_Wallet.bank_branch_city.errors.max,
             ),
-        branch_address: yup
+        bank_branch_address: yup
             .string()
             .trim()
-            .required(Formfields.Setup_Wallet.branch_address.errors.required)
+            .required(
+                Formfields.Setup_Wallet.bank_branch_address.errors.required,
+            )
             .matches(
                 new RegExp(/^[a-zA-Z0-9&.,'()/\s-]+$/),
-                Formfields.Setup_Wallet.branch_address.errors.valid,
+                Formfields.Setup_Wallet.bank_branch_address.errors.valid,
             )
             .min(
-                Formfields.Setup_Wallet.branch_address.validation.min,
-                Formfields.Setup_Wallet.branch_address.errors.min,
+                Formfields.Setup_Wallet.bank_branch_address.validation.min,
+                Formfields.Setup_Wallet.bank_branch_address.errors.min,
             )
             .max(
-                Formfields.Setup_Wallet.branch_address.validation.max,
-                Formfields.Setup_Wallet.branch_address.errors.max,
+                Formfields.Setup_Wallet.bank_branch_address.validation.max,
+                Formfields.Setup_Wallet.bank_branch_address.errors.max,
             ),
     });

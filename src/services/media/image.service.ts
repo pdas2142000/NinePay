@@ -8,7 +8,7 @@ import {
  * open camera and ask for permission and return image
  * @returns
  */
-export const openCamera = async () => {
+export const openCamera = async (isBackCamera?: boolean) => {
     const hasPermission = await requestCameraPermission();
 
     if (!hasPermission) {
@@ -21,13 +21,15 @@ export const openCamera = async () => {
         cropping: true,
         compressImageQuality: 0.6,
         mediaType: 'photo',
+        useFrontCamera: isBackCamera ? false : true,
+        forceJpg: true,
     });
 };
 
 /**
  * open gallery and ask for permission and return image
  * @returns
- */ 
+ */
 export const openGallery = async () => {
     const hasPermission = await requestGalleryPermission();
 
