@@ -11,7 +11,7 @@ export const HomeBannerStyles = StyleSheet.create({
         position: 'absolute',
         width: '100%',
         height: '100%',
-        backgroundColor: colors.np_black + '4D',
+        backgroundColor: colors.np_black + '33',
         paddingHorizontal: ms(16),
         paddingVertical: ms(12),
     },

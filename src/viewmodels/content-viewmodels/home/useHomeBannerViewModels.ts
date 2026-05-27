@@ -19,6 +19,26 @@ const useHomeBannerViewModels = () => {
     const [currentIndex, setCurrentIndex] = useState<number>(0);
 
     /**
+     * STATE: First banner load flag
+     * Prevents auto sliding on first load.
+     */
+    const [isFirstBannerLoad, setIsFirstBannerLoad] = useState(true);
+
+    /**
+     * EFFECT: First banner load handler
+     * Auto slides banner on first load.
+     */
+    useEffect(() => {
+        if (currentIndex === 0 && isFirstBannerLoad) {
+            const timer = setTimeout(() => {
+                setIsFirstBannerLoad(false);
+            }, 5000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [currentIndex, isFirstBannerLoad]);
+
+    /**
      * REF: Auto-slide interval handler
      * Stores interval ID so we can clear/reset auto sliding.
      * Uses ReturnType<typeof setInterval> for RN + Web compatibility.
@@ -155,6 +175,7 @@ const useHomeBannerViewModels = () => {
         fadeAnimatedStyle, // animated style for UI
         panGesture, // swipe gesture handler
         BannerImage, // image list for rendering
+        isFirstBannerLoad, // flag for first banner load
     };
 };
 

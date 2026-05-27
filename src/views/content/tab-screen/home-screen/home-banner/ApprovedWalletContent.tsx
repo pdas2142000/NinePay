@@ -25,13 +25,12 @@ import NotificaltionIcon from '@svgs/bell.svg';
 import RightIcon from '@svgs/right.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
 
-/**Types */
-type ApprovedWalletContentProps = {
-    WalletStatus: 'PENDING' | 'DOCUMENT_SUBMITED' | 'UNDER_REVIEW' | 'APPROVED';
-};
+interface ApprovedWalletContentProps {
+    shouldAnimate: boolean;
+}
 
 const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
-    WalletStatus,
+    shouldAnimate,
 }) => {
     const [showAmount, setShowAmount] = useState<boolean>(true);
     const { arrowAnimatedStyle } = useWelcomeViewmodel();
@@ -40,16 +39,14 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
     };
 
     const onNavigationScreen = () => {
-        navigate(
-            WalletStatus === 'APPROVED' ? 'WalletScreen' : 'SetupYourWallet',
-        );
+        navigate('WalletScreen');
     };
     return (
         <>
             <AnimateView
-                delay={200}
-                duration={500}
-                translateY={20}
+                delay={shouldAnimate ? 200 : 0}
+                duration={shouldAnimate ? 500 : 0}
+                translateY={shouldAnimate ? 20 : 0}
                 opacityValue={1}
             >
                 <View style={styles.np_swapper_content}>
@@ -104,9 +101,9 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                 </View>
             </AnimateView>
             <AnimateView
-                delay={350}
-                duration={500}
-                translateY={20}
+                delay={shouldAnimate ? 350 : 0}
+                duration={shouldAnimate ? 500 : 0}
+                translateY={shouldAnimate ? 20 : 0}
                 opacityValue={1}
                 style={{ marginTop: ms(10) }}
             >
@@ -118,9 +115,9 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                 </View>
             </AnimateView>
             <AnimateView
-                delay={500}
-                duration={500}
-                translateY={25}
+                delay={shouldAnimate ? 500 : 0}
+                duration={shouldAnimate ? 500 : 0}
+                translateY={shouldAnimate ? 25 : 0}
                 opacityValue={1}
             >
                 <View style={styles.np_text_container}>
@@ -130,11 +127,11 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                 </View>
             </AnimateView>
             <AnimateView
-                delay={650}
-                duration={500}
-                translateY={30}
+                delay={shouldAnimate ? 650 : 0}
+                duration={shouldAnimate ? 500 : 0}
+                translateY={shouldAnimate ? 30 : 0}
                 opacityValue={1}
-                initialScale={0.9}
+                initialScale={shouldAnimate ? 0.9 : 1}
                 style={styles.np_btn_container}
             >
                 <TouchableOpacity

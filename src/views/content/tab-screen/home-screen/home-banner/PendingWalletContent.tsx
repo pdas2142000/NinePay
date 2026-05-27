@@ -19,20 +19,17 @@ import LanguageIcon from '@svgs/language.svg';
 import NotificaltionIcon from '@svgs/bell.svg';
 import RightIcon from '@svgs/right.svg';
 
-/**Types */
 interface PendingWalletContentProps {
-    WalletStatus: 'PENDING' | 'DOCUMENT_SUBMITED' | 'UNDER_REVIEW' | 'APPROVED';
+    shouldAnimate: boolean;
 }
 
 /**Main Export */
 const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
-    WalletStatus,
+    shouldAnimate,
 }) => {
     const { arrowAnimatedStyle } = useWelcomeViewmodel();
     const onNavigationScreen = () => {
-        navigate(
-            WalletStatus === 'APPROVED' ? 'WalletScreen' : 'SetupYourWallet',
-        );
+        navigate('SetupYourWallet');
     };
     return (
         <>
@@ -52,11 +49,11 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                     Set Up Your Wallet to Send and{'\n'}Receive Money.
                 </Text>
                 <AnimateView
-                    delay={650}
-                    duration={500}
-                    translateY={30}
+                    delay={shouldAnimate ? 650 : 0}
+                    duration={shouldAnimate ? 500 : 0}
+                    translateY={shouldAnimate ? 30 : 0}
                     opacityValue={1}
-                    initialScale={0.9}
+                    initialScale={shouldAnimate ? 0.9 : 1}
                     style={styles.np_start_btn}
                 >
                     <TouchableOpacity

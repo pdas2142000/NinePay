@@ -4,6 +4,7 @@ import React from 'react';
 
 /**Local Import */
 import { HomeBannerStyles as styles } from './HomeBannerStyles';
+import useHomeBannerViewModels from '../../../../../viewmodels/content-viewmodels/home/useHomeBannerViewModels';
 
 /**Components */
 import ImageBox from '../../../../../components/image-box/ImageBox';
@@ -12,8 +13,8 @@ import ImageBox from '../../../../../components/image-box/ImageBox';
 import ApprovedWalletContent from './ApprovedWalletContent';
 import PendingWalletContent from './PendingWalletContent';
 
+/**Liabarys */
 import Animated from 'react-native-reanimated';
-import useHomeBannerViewModels from '../../../../../viewmodels/content-viewmodels/home/useHomeBannerViewModels';
 import { GestureDetector } from 'react-native-gesture-handler';
 
 export interface HomeHeaderSwapperProps {
@@ -22,8 +23,13 @@ export interface HomeHeaderSwapperProps {
 
 /**Main Export */
 const HomeBanner: React.FC<HomeHeaderSwapperProps> = ({ WalletStatus }) => {
-    const { currentIndex, BannerImage, panGesture, fadeAnimatedStyle } =
-        useHomeBannerViewModels();
+    const {
+        currentIndex,
+        BannerImage,
+        panGesture,
+        fadeAnimatedStyle,
+        isFirstBannerLoad,
+    } = useHomeBannerViewModels();
 
     return (
         <GestureDetector gesture={panGesture}>
@@ -42,18 +48,22 @@ const HomeBanner: React.FC<HomeHeaderSwapperProps> = ({ WalletStatus }) => {
 
                 {/* Overlay */}
                 <View style={styles.np_swapper_box}>
-                    {WalletStatus === 'APPROVED' ? (
-                        <ApprovedWalletContent
-                            {...{
-                                WalletStatus,
-                            }}
-                        />
-                    ) : (
-                        <PendingWalletContent
-                            {...{
-                                WalletStatus,
-                            }}
-                        />
+                    {BannerImage[currentIndex].id === 1 && (
+                        <>
+                            {WalletStatus === 'APPROVED' ? (
+                                <ApprovedWalletContent
+                                    {...{
+                                        shouldAnimate: isFirstBannerLoad,
+                                    }}
+                                />
+                            ) : (
+                                <PendingWalletContent
+                                    {...{
+                                        shouldAnimate: isFirstBannerLoad,
+                                    }}
+                                />
+                            )}
+                        </>
                     )}
 
                     {/* Indicators */}
