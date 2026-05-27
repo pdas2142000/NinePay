@@ -259,24 +259,29 @@ const useSetupYourWalletViewModels = () => {
     const getCurrentAddress = async (latitude: number, longitude: number) => {
         try {
             const response = await fetch(
-                // `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`,
-                `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`,
+                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`,
+                {
+                    method: 'GET',
+                    headers: {
+                        Accept: 'application/json',
+                        'User-Agent': 'MyReactNativeApp/1.0',
+                    },
+                },
             );
 
+            if (!response.ok) {
+                console.log('HTTP Error:', response.status);
+                return null;
+            }
+
             const data = await response.json();
-            console.log('nominatim response', data);
 
-            return {
-                fullAddress: data?.display_name,
-                area: data?.address?.suburb,
-                city: data?.address?.city,
-                state: data?.address?.state,
-                country: data?.address?.country,
-                pincode: data?.address?.postcode,
-            };
+            console.log('Address Response:', data);
+
+            // Nominatim returns display_name
+            return data?.display_name || null;
         } catch (error) {
-            console.log(error);
-
+            console.log('Error getting address:', error);
             return null;
         }
     };

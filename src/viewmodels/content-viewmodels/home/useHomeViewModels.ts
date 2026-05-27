@@ -22,7 +22,7 @@ const useHomeViewModels = () => {
 
     const scrollRef = useRef<Animated.ScrollView>(null);
 
-    const WalletStatus: WalletStatusType = 'APPROVED';
+    const WalletStatus: WalletStatusType = 'PENDING';
 
     /**
      * Update StatusBar
