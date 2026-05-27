@@ -39,7 +39,7 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
 
         setTimeout(() => {
             hideToast();
-        }, 3000);
+        }, 1700);
     };
 
     return (

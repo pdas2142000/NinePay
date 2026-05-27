@@ -1,6 +1,6 @@
 /**React Imports */
 import React, { useEffect } from 'react';
-import { Modal, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 /*Local Import*/
 import { useToast } from '../../context/toast-context/ToastContext';
@@ -102,36 +102,33 @@ const AppToast = () => {
     };
 
     return (
-        <Modal
-            transparent
-            visible={toast.visible}
-            animationType="fade"
-            statusBarTranslucent
-        >
-            <View pointerEvents="box-none" style={styles.np_toast_container}>
-                <Animated.View style={[styles.np_toast_box, animatedStyle]}>
-                    <View style={styles.np_toast_content}>
-                        {getToastIcon()}
-                        <Text
-                            style={[
-                                styles.np_text,
-                                { color: getToastTextColor() },
-                            ]}
-                        >
-                            {toast.message}
-                        </Text>
-                    </View>
-
-                    <TouchableOpacity
-                        style={styles.np_toast_close}
-                        onPress={hideToast}
-                        activeOpacity={0.8}
+        // <Modal
+        //     transparent
+        //     visible={toast.visible}
+        //     animationType="fade"
+        //     statusBarTranslucent
+        // >
+        // </Modal>
+        <View pointerEvents="box-none" style={styles.np_toast_container}>
+            <Animated.View style={[styles.np_toast_box, animatedStyle]}>
+                <View style={styles.np_toast_content}>
+                    {getToastIcon()}
+                    <Text
+                        style={[styles.np_text, { color: getToastTextColor() }]}
                     >
-                        <CrossIcon {...IconProps(20)} fill={colors.np_white} />
-                    </TouchableOpacity>
-                </Animated.View>
-            </View>
-        </Modal>
+                        {toast.message}
+                    </Text>
+                </View>
+
+                <TouchableOpacity
+                    style={styles.np_toast_close}
+                    onPress={hideToast}
+                    activeOpacity={0.8}
+                >
+                    <CrossIcon {...IconProps(20)} fill={colors.np_white} />
+                </TouchableOpacity>
+            </Animated.View>
+        </View>
     );
 };
 

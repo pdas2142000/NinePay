@@ -120,13 +120,13 @@ const useLoginViewModel = () => {
                             username: res?.username,
                         });
                     } else {
-                        // setLoginData({
-                        //     session: res?.session,
-                        //     username: res?.username,
-                        //     password: data.password,
-                        // });
-                        // setOtpModal(true);
-                        navigate('OtpConsent');
+                        setLoginData({
+                            session: res?.session,
+                            username: res?.username,
+                            password: data.password,
+                        });
+                        setOtpModal(true);
+                        // navigate('OtpConsent');
                     }
                 } catch (error) {
                     console.log('Remember login error:', error);

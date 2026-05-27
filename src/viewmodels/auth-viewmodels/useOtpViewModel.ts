@@ -15,6 +15,11 @@ import {
 } from '../../services/auth/auth.query';
 import { handleApiError } from '../../utils/handleApiError';
 
+import {
+    startSmsHandling,
+    retrieveVerificationCode,
+} from '@eabdullazyanov/react-native-sms-user-consent';
+
 const useOtpViewModel = ({
     phoneNumber,
     setOtpModal,
@@ -23,7 +28,7 @@ const useOtpViewModel = ({
     /**
      * Form Hook
      */
-    const { control, handleSubmit } = useForm<OtpFormValues>({
+    const { control, handleSubmit, setValue } = useForm<OtpFormValues>({
         resolver: yupResolver(OtpSchema),
         mode: 'onChange',
     });
@@ -100,7 +105,7 @@ const useOtpViewModel = ({
             username: loginData?.username || '',
         };
         mutate(payload, {
-            onSuccess:(res) => {
+            onSuccess: (res) => {
                 showToast('success', 'OTP verified successfully');
                 const token = res?.refreshToken;
                 login({
@@ -125,6 +130,46 @@ const useOtpViewModel = ({
     const maskedNumber = useMemo(() => {
         return maskPhoneNumber(phoneNumber);
     }, [phoneNumber]);
+
+    useEffect(() => {
+        /**
+         * Start SMS Consent Listener
+         */
+        const stopListening = startSmsHandling((event) => {
+            console.log('SMS EVENT:', event);
+
+            /**
+             * Full SMS
+             */
+            const sms = event?.sms || '';
+
+            if (sms) {
+                console.log('FULL SMS:', sms);
+
+                /**
+                 * Remove spaces
+                 * Example:
+                 * 518 386 -> 518386
+                 */
+                const cleanedSms = sms.replace(/\s/g, '');
+
+                /**
+                 * Extract OTP
+                 */
+                const extractedOtp = retrieveVerificationCode(cleanedSms, 6);
+
+                console.log('EXTRACTED OTP:', extractedOtp);
+
+                if (extractedOtp) {
+                    setValue('otp', extractedOtp);
+                }
+            }
+        });
+
+        return () => {
+            stopListening();
+        };
+    }, [setValue]);
 
     return {
         control,
