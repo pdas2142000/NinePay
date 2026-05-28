@@ -26,7 +26,6 @@ const LoginForm: React.FC = () => {
         control, // react-hook-form control
         remember, // remember me checkbox state
         otpModal, // OTP modal visibility state
-        phoneNumber, // entered phone number
         isFourcedPassword, // forced password change flag
         setRemember, // update remember me state
         setOtpModal, // update OTP modal state
@@ -35,10 +34,9 @@ const LoginForm: React.FC = () => {
         navigateForgot, // navigate to forgot password screen
         onModalClose, // close OTP modal handler
         isPending, // login mutation loading state
-        loginData, // login response data
     } = useLoginViewModel();
 
-    return (
+    return ( 
         <View>
             {LoginBuilder(control).map((item, index) => {
                 if (item.type === 'text' || item.type === 'password') {
@@ -95,10 +93,8 @@ const LoginForm: React.FC = () => {
             >
                 <OtpScreen
                     {...{
-                        phoneNumber,
                         isFourcedPassword,
                         setOtpModal,
-                        loginData,
                     }}
                 />
             </ActionModal>

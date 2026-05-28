@@ -1,10 +1,11 @@
+/**React Imports */
 import { useEffect, useMemo, useState } from 'react';
+
+/**Local Imports */
 import { maskPhoneNumber } from '../../utils/maskPhone';
 import { useAuth } from '../../context/auth-context/AuthContext';
 import { useToast } from '../../context/toast-context/ToastContext';
-import { yupResolver } from '@hookform/resolvers/yup';
 import { OtpSchema } from '../../components/forms/core';
-import { useForm } from 'react-hook-form';
 import {
     OtpFormValues,
     OtpScreenProps,
@@ -14,17 +15,18 @@ import {
     useOtpVerificationQuery,
 } from '../../services/auth/auth.query';
 import { handleApiError } from '../../utils/handleApiError';
+import { useAuthOtpContext } from '../../context/auth-otp-context/AuthOtpContext';
 
+/** Liabary*/
+import { yupResolver } from '@hookform/resolvers/yup';
+import { useForm } from 'react-hook-form';
 import {
     startSmsHandling,
     retrieveVerificationCode,
 } from '@eabdullazyanov/react-native-sms-user-consent';
 
-const useOtpViewModel = ({
-    phoneNumber,
-    setOtpModal,
-    loginData,
-}: OtpScreenProps) => {
+/**Main Export */
+const useOtpViewModel = ({ setOtpModal }: OtpScreenProps) => {
     /**
      * Form Hook
      */
@@ -36,6 +38,7 @@ const useOtpViewModel = ({
     const { mutate, isPending } = useOtpVerificationQuery();
     const { mutate: ResendOtp, isPending: isResendPending } =
         useLoginUserQuery();
+    const { authData, setAuthData, clearAuthData } = useAuthOtpContext();
 
     /**
      * States
@@ -68,19 +71,17 @@ const useOtpViewModel = ({
      * Resend OTP
      */
     const handleResendOtp = () => {
-        console.log('Resend OTP');
         const payload: any = {
-            username: loginData?.username || '',
-            password: loginData?.password || '',
+            username: authData?.username,
+            password: authData?.password,
         };
 
         ResendOtp(payload, {
-            onSuccess: () => {
-                // const token = res?.refreshToken;
-                // login({
-                //     Token: token || null,
-                //     user: res || null,
-                // });
+            onSuccess: (res) => {
+                setAuthData((prev) => ({
+                    ...prev,
+                    sessionId: res.session,
+                }));
                 showToast('success', 'Resend OTP successful');
                 setTimer(60);
                 setIsResendDisabled(true);
@@ -101,18 +102,19 @@ const useOtpViewModel = ({
     const onSubmit = (data: OtpFormValues) => {
         const payload = {
             otp: data.otp,
-            session: loginData?.session || '',
-            username: loginData?.username || '',
+            session: authData?.sessionId,
+            username: authData?.username,
         };
         mutate(payload, {
             onSuccess: (res) => {
-                showToast('success', 'OTP verified successfully');
                 const token = res?.refreshToken;
                 login({
                     Token: token || null,
                     user: res || null,
                 });
+                showToast('success', 'OTP verified successfully');
                 setOtpModal(false);
+                clearAuthData();
             },
             onError: (error) => {
                 handleApiError(
@@ -128,24 +130,20 @@ const useOtpViewModel = ({
      * Masked Phone Number
      */
     const maskedNumber = useMemo(() => {
-        return maskPhoneNumber(phoneNumber);
-    }, [phoneNumber]);
+        return maskPhoneNumber(authData?.phoneNumber);
+    }, [authData?.phoneNumber]);
 
     useEffect(() => {
         /**
          * Start SMS Consent Listener
          */
         const stopListening = startSmsHandling((event) => {
-            console.log('SMS EVENT:', event);
-
             /**
              * Full SMS
              */
             const sms = event?.sms || '';
 
             if (sms) {
-                console.log('FULL SMS:', sms);
-
                 /**
                  * Remove spaces
                  * Example:
@@ -157,8 +155,6 @@ const useOtpViewModel = ({
                  * Extract OTP
                  */
                 const extractedOtp = retrieveVerificationCode(cleanedSms, 6);
-
-                console.log('EXTRACTED OTP:', extractedOtp);
 
                 if (extractedOtp) {
                     setValue('otp', extractedOtp);

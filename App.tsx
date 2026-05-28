@@ -21,6 +21,7 @@ import { AuthProvider } from './src/context/auth-context/AuthContext';
 import { linking } from './src/navigation/linking';
 import { StatusBar } from 'react-native';
 import { colors } from './src/theme';
+import { AuthOtpProvider } from './src/context/auth-otp-context/AuthOtpContext';
 
 /**
  * App Entry Point
@@ -60,7 +61,9 @@ const App = () => {
                                     >
                                         <UserProfileProvider>
                                             <AuthProvider>
-                                                <AppNavigation />
+                                                <AuthOtpProvider>
+                                                    <AppNavigation />
+                                                </AuthOtpProvider>
                                             </AuthProvider>
                                         </UserProfileProvider>
                                     </NavigationContainer>

@@ -17,19 +17,15 @@ import { LoginFormValues } from '../../models/auth-models/login.model';
 import { useLoginUserQuery } from '../../services/auth/auth.query';
 import { useToast } from '../../context/toast-context/ToastContext';
 import { handleApiError } from '../../utils/handleApiError';
+import { useAuthOtpContext } from '../../context/auth-otp-context/AuthOtpContext';
 
 /**Main Export */
 const useLoginViewModel = () => {
     const [remember, setRemember] = useState<boolean>(false); // remember state
     const [otpModal, setOtpModal] = useState<boolean>(false); // otp modal state
     const [isFourcedPassword, setIsFourcedPassword] = useState<boolean>(false);
-    const [loginData, setLoginData] = useState<{
-        session: string;
-        username: string;
-        password: string;
-    } | null>(null);
-
     const { showToast } = useToast();
+    const { setAuthData } = useAuthOtpContext();
 
     /**
      * Form hook
@@ -83,6 +79,12 @@ const useLoginViewModel = () => {
 
         mutate(payload, {
             onSuccess: async (res) => {
+                setAuthData({
+                    username: res?.username,
+                    sessionId: res?.session,
+                    phoneNumber: res?.username,
+                    password: data?.password,
+                });
                 try {
                     /**
                      * Remember login
@@ -120,11 +122,6 @@ const useLoginViewModel = () => {
                             username: res?.username,
                         });
                     } else {
-                        setLoginData({
-                            session: res?.session,
-                            username: res?.username,
-                            password: data.password,
-                        });
                         setOtpModal(true);
                         // navigate('OtpConsent');
                     }
@@ -153,7 +150,7 @@ const useLoginViewModel = () => {
         setOtpModal(false); // set otp modal state
     };
 
-    /**
+    /** 
      * Set default value for testing purpose, remove this in production
      */
     useEffect(() => {
@@ -175,8 +172,6 @@ const useLoginViewModel = () => {
         isFourcedPassword,
         onModalClose,
         isPending,
-        loginData,
-        setLoginData,
     };
 };
 
