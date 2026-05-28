@@ -11,56 +11,26 @@ import { goBack } from '../../navigation/navigationService';
 
 /**Icons */
 import LeftIcon from '@svgs/left.svg';
-import AnimateView from '../animate-view/AnimateView';
 
 /**Types */
 interface HeaderProps {
     title: string;
-    subText?: string;
+    children?: any;
 }
 
 /**Main Export */
-const Header: React.FC<HeaderProps> = ({ title, subText }) => {
+const Header: React.FC<HeaderProps> = ({ title, children }) => {
     return (
         <View style={styles.np_screen_header_box}>
-            <AnimateView
-                {...{
-                    translateX: -20,
-                    duration: 400,
-                    delay: 150,
-                }}
+            <TouchableOpacity
+                onPress={() => goBack()}
+                style={styles.np_icon_box}
             >
-                <TouchableOpacity
-                    onPress={() => goBack()}
-                    style={styles.np_icon_box}
-                >
-                    <LeftIcon {...IconProps(23)} fill={colors.np_primary} />
-                </TouchableOpacity>
-            </AnimateView>
+                <LeftIcon {...IconProps(23)} fill={colors.np_primary} />
+            </TouchableOpacity>
             <View style={styles.np_screen_header_text_box}>
-                <AnimateView
-                    {...{
-                        translateY: 10,
-                        duration: 450,
-                        delay: 250,
-                    }}
-                >
-                    <Text style={styles.np_screen_header_text}>{title}</Text>
-                </AnimateView>
-
-                {subText && (
-                    <AnimateView
-                        {...{
-                            translateY: 10,
-                            duration: 450,
-                            delay: 250,
-                        }}
-                    >
-                        <Text style={styles.np_screen_header_sub_text}>
-                            {subText}
-                        </Text>
-                    </AnimateView>
-                )}
+                <Text style={styles.np_screen_header_text}>{title}</Text>
+                {children}
             </View>
         </View>
     );

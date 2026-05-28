@@ -1,5 +1,5 @@
 /*React Imports*/
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 /*Liabary*/
 import { useForm } from 'react-hook-form';
@@ -188,17 +188,19 @@ const useSetupYourWalletViewModels = () => {
     /**
      * This is the header content for the wallet setup screen. It changes based on whether the wallet form is filled or not.
      */
-    const headerContent = isWalletFormFill
-        ? {
-              title: 'Upload wallet documents',
-              subText:
-                  'Upload the required documents to complete your wallet activation request.',
-          }
-        : {
-              title: 'Setup your wallet',
-              subText:
-                  'Complete the form below to request activation of your wallet account.',
-          };
+    const headerContent = useMemo(
+        () =>
+            isWalletFormFill
+                ? {
+                      title: 'Upload Wallet Documents',
+                      type: 'UPLOAD_WALLET_DOCUMENTS',
+                  }
+                : {
+                      title: 'Setup Your Wallet',
+                      type: 'SETUP_YOUR_WALLET',
+                  },
+        [isWalletFormFill],
+    );
 
     /**
      * Get Current Address From Latitude & Longitude

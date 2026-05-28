@@ -13,13 +13,24 @@ export const SetupYourWalletStyles = StyleSheet.create({
         flex: 1,
         paddingHorizontal: spacing.md,
     },
+    np_info_header: {
+        marginTop: ms(15),
+    },
+    np_page_info_text: {
+        color: colors.np_text + '80',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(14),
+    },
     np_form_container: {
         marginVertical: ms(20),
+    },
+    np_note_container: {
+        marginBottom: ms(20),
+        gap: ms(10),
     },
     np_info_container: {
         flexDirection: 'row',
         gap: ms(8),
-        marginBottom: ms(20),
     },
     np_toggle_container: {
         flexDirection: 'row',

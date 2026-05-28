@@ -14,7 +14,12 @@ export const FileUploadFormstyles = StyleSheet.create({
     np_lable_box: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
+        gap: ms(5),
+    },
+    np_optional_text: {
+        fontFamily: fonts.Font_600,
+        fontSize: ms(10),
+        color: colors.np_text,
     },
     np_lable_text: {
         color: colors.np_text,

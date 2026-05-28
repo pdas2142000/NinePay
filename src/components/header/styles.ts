@@ -3,11 +3,18 @@ import { colors, fonts, ms } from '../../theme';
 
 export const HeaderStyles = StyleSheet.create({
     np_screen_header_box: {
-        marginTop: ms(15),
+        paddingHorizontal: ms(13),
+        backgroundColor: colors.np_white,
+        elevation: 5,
+        shadowColor: colors.np_black + '80',
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingVertical: ms(12),
+        gap: ms(10),
     },
     np_icon_box: {
-        width: ms(35),
-        height: ms(35),
+        width: ms(32),
+        height: ms(32),
         borderRadius: ms(100),
         backgroundColor: colors.np_primary + '0D',
         alignItems: 'center',
@@ -16,12 +23,15 @@ export const HeaderStyles = StyleSheet.create({
         borderColor: colors.np_primary + '0D',
     },
     np_screen_header_text_box: {
-        marginTop: ms(7),
+        // backgroundColor: 'red',
+        flex: 1,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
     },
     np_screen_header_text: {
         color: colors.np_text,
         fontFamily: fonts.Font_600,
-        fontSize: ms(18),
+        fontSize: ms(17),
     },
     np_screen_header_sub_text: {
         color: colors.np_text + '80',

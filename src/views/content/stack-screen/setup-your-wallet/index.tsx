@@ -1,5 +1,5 @@
 /**React Imports */
-import { View, ScrollView } from 'react-native';
+import { View, ScrollView, Text } from 'react-native';
 import React from 'react';
 
 /**Local Import */
@@ -20,13 +20,26 @@ const SetupYourWallet: React.FC = () => {
 
     return (
         <View style={styles.np_container}>
+            <Header {...headerContent} />
             <ScrollView
                 ref={scrollRef}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.np_scroll_view}
             >
                 <View style={styles.np_content}>
-                    <Header {...headerContent} />
+                    <View style={styles.np_info_header} >
+                        {headerContent.type === 'SETUP_YOUR_WALLET' ? (
+                            <Text style={styles.np_page_info_text}>
+                                Complete the form below to request activation of
+                                your wallet account.
+                            </Text>
+                        ) : (
+                            <Text style={styles.np_page_info_text}>
+                                Upload the required documents to complete your
+                                wallet activation request.
+                            </Text>
+                        )}
+                    </View>
                     {isWalletFormFill ? (
                         <AnimateView
                             {...{

@@ -37,17 +37,31 @@ const SetupYourWalletForm: React.FC<any> = ({
 
     return (
         <View style={styles.np_form_container}>
-            <View style={styles.np_info_container}>
-                <InfoIcon {...IconProps(13)} fill={colors.np_primary} />
-                <Text
-                    style={[
-                        styles.np_toggle_text,
-                        { marginTop: ms(-2), lineHeight: ms(17) },
-                    ]}
-                >
-                    All fields marked with (*) are mandatory and must be
-                    completed.
-                </Text>
+            <View style={styles.np_note_container}>
+                <View style={styles.np_info_container}>
+                    <InfoIcon {...IconProps(13)} fill={colors.np_primary} />
+                    <Text
+                        style={[
+                            styles.np_toggle_text,
+                            { marginTop: ms(-2), lineHeight: ms(17) },
+                        ]}
+                    >
+                        All fields marked with (*) are mandatory and must be
+                        completed.
+                    </Text>
+                </View>
+                <View style={styles.np_info_container}>
+                    <InfoIcon {...IconProps(13)} fill={colors.np_primary} />
+                    <Text
+                        style={[
+                            styles.np_toggle_text,
+                            { marginTop: ms(-2), lineHeight: ms(17) },
+                        ]}
+                    >
+                        Please make sure the address below matches your shop’s
+                        current location.
+                    </Text>
+                </View>
             </View>
             <View style={styles.np_toggle_container}>
                 <Text style={styles.np_toggle_text}>

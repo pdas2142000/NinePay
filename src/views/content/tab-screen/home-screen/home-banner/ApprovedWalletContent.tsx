@@ -52,17 +52,6 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                 >
                     <View style={styles.np_swapper_content}>
                         <View style={styles.np_swapper_header}>
-                            {/* <View style={styles.np_swapper_header_left}>
-                                <RupeeIcon
-                                    {...IconProps(21)}
-                                    fill={colors.np_white}
-                                />
-                                <Text style={styles.np_swapper_header_text}>
-                                    {showAmount
-                                        ? formatWithCommas(10000)
-                                        : '*****'}
-                                </Text>
-                            </View> */}
                             <TouchableOpacity
                                 activeOpacity={0.8}
                                 style={styles.np_btn_box}
@@ -86,23 +75,6 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                         </View>
                     </View>
                 </AnimateView>
-                {/* <AnimateView
-                    delay={shouldAnimate ? 350 : 0}
-                    duration={shouldAnimate ? 500 : 0}
-                    translateY={shouldAnimate ? 20 : 0}
-                    opacityValue={1}
-                    style={{ marginTop: ms(10) }}
-                >
-                    <View style={styles.np_reserved_container}>
-                        <ReservedIcon
-                            {...IconProps(14)}
-                            fill={colors.np_white}
-                        />
-                        <Text style={styles.np_reserved_text}>
-                            Include Reserved Amount
-                        </Text>
-                    </View>
-                </AnimateView> */}
             </View>
             <AnimateView
                 delay={shouldAnimate ? 500 : 0}
@@ -113,11 +85,6 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                     marginBottom: ms(30),
                 }}
             >
-                {/* <View style={styles.np_text_container}>
-                    <Text style={styles.np_info_text}>
-                        Easy Cash Access with{'\n'}NinePay UPI
-                    </Text>
-                </View> */}
                 <View
                     style={{
                         flexDirection: 'row',
@@ -126,7 +93,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                     }}
                 >
                     <View style={styles.np_swapper_header_left}>
-                        <RupeeIcon {...IconProps(21)} fill={colors.np_white} />
+                        <RupeeIcon {...IconProps(19)} fill={colors.np_white} />
                         <Text style={styles.np_swapper_header_text}>
                             {showAmount ? formatWithCommas(10000) : '*****'}
                         </Text>

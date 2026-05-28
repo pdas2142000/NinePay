@@ -126,22 +126,17 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                             {/* lable */}
                             <View style={styles.np_lable_box}>
                                 {label ? (
-                                    <Text style={styles.np_lable_text}>
-                                        {FieldName?.label}
-                                    </Text>
+                                    <>
+                                        <Text style={styles.np_lable_text}>
+                                            {FieldName?.label}
+                                        </Text>
+                                        <Text style={styles.np_optional_text}>
+                                            {isOptional
+                                                ? '(Optional)'
+                                                : '(Required)'}
+                                        </Text>
+                                    </>
                                 ) : null}
-                                {/* <View style={styles.np_lable_icon_box}>
-                                    <TouchableOpacity
-                                        activeOpacity={0.8}
-                                        style={styles.np_preview_box}
-                                        onPress={() => onModalOpen('preview')}
-                                    >
-                                        <EyeIcon
-                                            {...IconProps(18)}
-                                            fill={colors.np_secondary + 'B3'}
-                                        />
-                                    </TouchableOpacity>
-                                </View> */}
                             </View>
                             {/* input box */}
                             <View

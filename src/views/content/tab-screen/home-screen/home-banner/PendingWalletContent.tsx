@@ -30,11 +30,11 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
         <>
             <View style={styles.np_wallet_not_active}>
                 <TouchableOpacity activeOpacity={0.8} style={styles.np_btn_box}>
-                    <LanguageIcon {...IconProps(16)} fill={colors.np_white} />
+                    <LanguageIcon {...IconProps(18)} fill={colors.np_white} />
                 </TouchableOpacity>
                 <TouchableOpacity activeOpacity={0.8} style={styles.np_btn_box}>
                     <NotificaltionIcon
-                        {...IconProps(16)}
+                        {...IconProps(18)}
                         fill={colors.np_white}
                     />
                 </TouchableOpacity>
@@ -59,7 +59,7 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                         <Text style={styles.np_btn_text}>Create Wallet</Text>
                         <View style={styles.np_btn_icon}>
                             <WalletIcon
-                                {...IconProps(18)}
+                                {...IconProps(16)}
                                 fill={colors.np_white}
                             />
                         </View>

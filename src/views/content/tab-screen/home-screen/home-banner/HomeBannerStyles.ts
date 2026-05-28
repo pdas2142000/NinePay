@@ -33,7 +33,7 @@ export const HomeBannerStyles = StyleSheet.create({
     },
     np_swapper_header_text: {
         color: colors.np_white,
-        fontSize: ms(28),
+        fontSize: ms(25),
         fontFamily: fonts.Font_600,
         marginTop: ms(-2),
     },
