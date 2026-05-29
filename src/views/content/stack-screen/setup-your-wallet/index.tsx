@@ -29,7 +29,7 @@ const SetupYourWallet: React.FC = () => {
             {...{
                 screenName:
                     headerContent?.type === 'SETUP_YOUR_WALLET'
-                        ? 'Setup Your Wallet'
+                        ? 'Set Up Your Wallet'
                         : 'Upload Documents',
                 onScroll: onScroll,
                 scrollY: scrollY,

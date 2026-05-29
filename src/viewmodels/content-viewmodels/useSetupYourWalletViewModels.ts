@@ -50,8 +50,11 @@ const useSetupYourWalletViewModels = () => {
      */
     const { control, handleSubmit, setValue, watch } =
         useForm<SetupYourWalletFormValue>({
-            resolver: yupResolver(SetupYourWalletSchema), // form validation
+            resolver: yupResolver(SetupYourWalletSchema),
             mode: 'onChange', // form validation
+            context: {
+                isActive, // context data
+            },
         });
 
     /**
@@ -154,8 +157,14 @@ const useSetupYourWalletViewModels = () => {
      */
     const openModal = (data: SetupYourWalletFormValue) => {
         setWalletData(ReviewWalletData(data));
-        setShowWalletModal(true);
         setIsGstModal(false);
+
+        /**
+         * This timeout is used to wait for the modal to open before scrolling to the top of the screen.
+         */
+        setTimeout(() => {
+            setShowWalletModal(true);
+        }, 200);
     };
 
     /**

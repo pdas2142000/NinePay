@@ -40,7 +40,7 @@ export const SetupYourWalletStyles = StyleSheet.create({
         borderColor: colors.np_text + '26',
         borderRadius: ms(12),
         padding: ms(10),
-        marginBottom: ms(16),
+        // marginBottom: ms(16),
     },
     np_loading_address: {
         flexDirection: 'row',

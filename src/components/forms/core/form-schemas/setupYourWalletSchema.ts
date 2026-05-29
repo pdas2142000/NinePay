@@ -57,15 +57,21 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
             .string()
             .trim()
             .nullable()
-            .notRequired()
             .transform((value) => (value === '' ? null : value))
-            .matches(/^(|[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][A-Z0-9]{3})$/, {
-                message: Formfields.Setup_Wallet.gstin.errors.valid,
-            })
-            .max(
-                Formfields.Setup_Wallet.gstin.validation.max,
-                Formfields.Setup_Wallet.gstin.errors.max,
-            ),
+            .when('$isActive', {
+                is: true,
+                then: (schema) =>
+                    schema
+                        .required(Formfields.Setup_Wallet.gstin.errors.required)
+                        .matches(/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][A-Z0-9]{3}$/, {
+                            message: Formfields.Setup_Wallet.gstin.errors.valid,
+                        })
+                        .max(
+                            Formfields.Setup_Wallet.gstin.validation.max,
+                            Formfields.Setup_Wallet.gstin.errors.max,
+                        ),
+                otherwise: (schema) => schema.notRequired(),
+            }),
         district: yup
             .string()
             .required(Formfields.Setup_Wallet.district.errors.required)

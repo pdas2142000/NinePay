@@ -8,12 +8,12 @@ import { InputForm } from '../../../../components/forms/fields';
 import {
     BusinessAccountDetailsBuilder,
     BusinessAddressDetailsBuilder,
+    BusinessGstBuilder,
 } from '../../../../components/forms/core/form-builders/businessDetailsBuilder';
 
 /**Components */
 import Button from '../../../../components/button/Button';
 import ActionModal from '../../../../components/action-modal/ActionModal';
-import AnimateView from '../../../../components/animate-view/AnimateView';
 import ToggleSwitch from '../../../../components/toggle-switch/ToggleSwitch';
 import { colors, IconProps, ms } from '../../../../theme';
 
@@ -67,20 +67,6 @@ const SetupYourWalletForm: React.FC<any> = ({
                 </View>
             </View>
             <View style={styles.np_toggle_container}>
-                <Text style={styles.np_toggle_text}>
-                    Do you have a GST registration?
-                </Text>
-                <ToggleSwitch
-                    {...{
-                        isActive: isActive,
-                        onToggle: setIsActive,
-                        nagativeText: 'No',
-                        positiveText: 'Yes',
-                        toggleColor: colors.np_primary,
-                    }}
-                />
-            </View>
-            <View style={styles.np_toggle_container}>
                 {isAddressLoading ? (
                     <View style={styles.np_loading_address}>
                         <ActivityIndicator
@@ -110,25 +96,11 @@ const SetupYourWalletForm: React.FC<any> = ({
                 <Text style={[styles.np_toggle_text, styles.np_input_title]}>
                     Business Address Details:
                 </Text>
-                {BusinessAddressDetailsBuilder(control, isActive).map(
-                    (item, index) => {
-                        if (item.type === 'text') {
-                            return (
-                                <AnimateView
-                                    key={index}
-                                    translateY={20}
-                                    opacityValue={1}
-                                    initialScale={0.96}
-                                    scale={1}
-                                    duration={450}
-                                    delay={index * 80} // stagger animation
-                                >
-                                    <InputForm {...item} />
-                                </AnimateView>
-                            );
-                        }
-                    },
-                )}
+                {BusinessAddressDetailsBuilder(control).map((item, index) => {
+                    if (item.type === 'text') {
+                        return <InputForm {...item} key={index} />;
+                    }
+                })}
             </View>
             <View style={styles.np_input_container}>
                 <Text style={[styles.np_toggle_text, styles.np_input_title]}>
@@ -136,38 +108,19 @@ const SetupYourWalletForm: React.FC<any> = ({
                 </Text>
                 {BusinessAccountDetailsBuilder(control).map((item, index) => {
                     if (item.type === 'text') {
-                        return (
-                            <AnimateView
-                                key={index}
-                                translateY={20}
-                                opacityValue={1}
-                                initialScale={0.96}
-                                scale={1}
-                                duration={450}
-                                delay={index * 80} // stagger animation
-                            >
-                                <InputForm {...item} />
-                            </AnimateView>
-                        );
+                        return <InputForm {...item} key={index} />;
                     }
                 })}
             </View>
-            <AnimateView
+
+            <Button
                 {...{
-                    delay: 250,
-                    initialScale: 0.9,
+                    title: 'Preview',
+                    onPress: () => setIsGstModal(true),
+                    loading: false,
+                    disabled: !isCorrectAddress,
                 }}
-            >
-                <Button
-                    {...{
-                        title: 'Preview',
-                        // onPress: handleSubmit(openModal),
-                        onPress: () => setIsGstModal(true),
-                        loading: false,
-                        disabled: !isCorrectAddress,
-                    }}
-                />
-            </AnimateView>
+            />
             <ActionModal
                 {...{
                     isModalVisible: showWalletModal,
@@ -217,15 +170,36 @@ const SetupYourWalletForm: React.FC<any> = ({
                     isModalCenter: true,
                 }}
             >
-                <Text>helo</Text>
-                <Button
-                    {...{
-                        title: 'Preview',
-                        onPress: handleSubmit(openModal),
-                        loading: false,
-                        disabled: !isCorrectAddress,
-                    }}
-                />
+                <View style={styles.np_preview_container}>
+                    <View style={styles.np_toggle_container}>
+                        <Text style={styles.np_toggle_text}>
+                            Do you have a GST registration?
+                        </Text>
+                        <ToggleSwitch
+                            {...{
+                                isActive: isActive,
+                                onToggle: setIsActive,
+                                nagativeText: 'No',
+                                positiveText: 'Yes',
+                                toggleColor: colors.np_primary,
+                            }}
+                        />
+                    </View>
+                    {isActive &&
+                        BusinessGstBuilder(control).map((item, index) => {
+                            if (item.type === 'text') {
+                                return <InputForm {...item} key={index} />;
+                            }
+                        })}
+                    <Button
+                        {...{
+                            title: 'Preview',
+                            onPress: handleSubmit(openModal),
+                            loading: false,
+                            disabled: !isCorrectAddress,
+                        }}
+                    />
+                </View>
             </ActionModal>
         </View>
     );
