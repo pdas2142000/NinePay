@@ -16,10 +16,14 @@ import StatusButton from '../../../../components/status-button/StatusButton';
 /**Types */
 interface WalletDocumentProps {
     gstin?: string | null | undefined;
+    WalletSubmissionId?: any;
 }
 
 /**Main Export */
-const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
+const WalletDocument: React.FC<WalletDocumentProps> = ({
+    gstin,
+    WalletSubmissionId,
+}) => {
     const {
         uploadSingleDocument,
         uploadingDocument,
@@ -28,8 +32,8 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
         isPreviousUploaded,
         isAllRequiredDocumentsUploaded,
         onNavigation,
-        resetUploadedDocument
-    } = useWalletViewModels(gstin);
+        resetUploadedDocument,
+    } = useWalletViewModels(gstin, WalletSubmissionId);
 
     return (
         <View style={styles.np_form_container}>
@@ -42,7 +46,9 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
                                 {...item}
                                 disabled={!isPreviousUploaded(index)}
                                 isUploaded={uploadedDocuments?.[item.name]}
-                                onResetUpload={() => resetUploadedDocument(item.name)}
+                                onResetUpload={() =>
+                                    resetUploadedDocument(item.name)
+                                }
                             >
                                 <View style={styles.np_btn_container}>
                                     <StatusButton

@@ -37,6 +37,7 @@ const SetupYourWalletForm: React.FC<any> = ({
     setIsGstModal,
     isCorrectAddress,
     setIsCorrectAddress,
+    isPending,
 }) => {
     return (
         <View style={styles.np_form_container}>
@@ -115,7 +116,7 @@ const SetupYourWalletForm: React.FC<any> = ({
 
             <Button
                 {...{
-                    title: 'Preview',
+                    title: 'Next',
                     onPress: () => setIsGstModal(true),
                     loading: false,
                     disabled: !isCorrectAddress,
@@ -155,7 +156,7 @@ const SetupYourWalletForm: React.FC<any> = ({
                         {...{
                             title: 'Submit',
                             onPress: handleSubmit(onSubmit),
-                            loading: false,
+                            loading: isPending,
                             disabled: false,
                         }}
                     />

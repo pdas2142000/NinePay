@@ -12,8 +12,19 @@ export const handleApiError = (
 ) => {
     if (axios.isAxiosError(error)) {
         const responseData = error?.response?.data;
+        const statusCode = error?.response?.status;
 
-        // First Priority → validationErrors object
+        /**
+         * Handle Internal Server Error
+         */
+        if (statusCode === 500) {
+            showToast('error', 'Server error. Please try again later.');
+            return;
+        }
+
+        /**
+         * First Priority → validationErrors object
+         */
         if (
             responseData?.validationErrors &&
             typeof responseData.validationErrors === 'object'
@@ -26,18 +37,25 @@ export const handleApiError = (
             return;
         }
 
-        // Second Priority → message
+        /**
+         * Second Priority → API message
+         */
         if (responseData?.message) {
             showToast('error', responseData.message);
             return;
         }
 
-        // Third Priority → axios message
+        /**
+         * Third Priority → Axios error message
+         */
         if (error.message) {
             showToast('error', error.message);
             return;
         }
     }
 
+    /**
+     * Fallback error
+     */
     showToast('error', defaultMessage);
 };

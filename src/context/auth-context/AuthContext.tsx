@@ -30,7 +30,7 @@ type AuthContextType = {
 
     login: (data: LoginPayload) => Promise<void>;
     logout: () => Promise<void>;
-    extractUser: DecodedUser | null;
+    extractUserData: () => DecodedUser | null;
 };
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -42,30 +42,35 @@ type Props = {
 export const AuthProvider: React.FC<Props> = ({ children }) => {
     const [token, setToken] = useState<string | null>(null);
     const [user, setUser] = useState<any>(null);
-    const [extractUser, setExtractUser] = useState<DecodedUser | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
-    const decodeUser = (idToken: string): DecodedUser => {
-        const decoded = jwtDecode<any>(idToken);
+    const extractUserData = (): DecodedUser | null => {
+        if (!user?.idToken) {
+            return null;
+        }
 
-        return {
-            'cognito:groups': decoded['cognito:groups'],
-            'custom:user_id': decoded['custom:user_id'],
-            'cognito:username': decoded['cognito:username'],
+        try {
+            const decoded = jwtDecode<DecodedUser>(user.idToken);
 
-            name: decoded.name,
-            phone_number: decoded.phone_number,
-            email: decoded.email,
-        };
+            return {
+                'cognito:groups': decoded['cognito:groups'],
+                'custom:user_id': decoded['custom:user_id'],
+                'cognito:username': decoded['cognito:username'],
+                name: decoded.name,
+                phone_number: decoded.phone_number,
+                email: decoded.email,
+            };
+        } catch (error) {
+            console.log('Token decode error:', error);
+            return null;
+        }
     };
 
     const login = async (data: LoginPayload) => {
-        const decodedUser = decodeUser(data.user.idToken);
         setToken(data.token);
         setUser(data.user);
-        setExtractUser(decodedUser);
         setApiToken(data.token);
-        
+
         await SetAuthUser(data.token, data.user);
     };
 
@@ -103,7 +108,7 @@ export const AuthProvider: React.FC<Props> = ({ children }) => {
                 isLoading,
                 login,
                 logout,
-                extractUser,
+                extractUserData,
             }}
         >
             {children}

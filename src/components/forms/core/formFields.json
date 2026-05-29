@@ -400,6 +400,17 @@
                 "valid": "City must contain only alphabets"
             }
         },
+        "pincode": {
+            "label": "Pincode*",
+            "placeholder": "enter 6-digit pincode(e.g. 700100)",
+            "validation": {
+                "max": 6
+            },
+            "errors": {
+                "required": "Pincode is required",
+                "valid": "Enter a valid 6-digit pincode"
+            }
+        },
         "bank_account_name": {
             "label": "Bank Account Name*",
             "placeholder": "enter account holder name",

@@ -37,21 +37,6 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
                 Formfields.Setup_Wallet.business_address.validation.max,
                 Formfields.Setup_Wallet.business_address.errors.max,
             ),
-        business_type: yup
-            .string()
-            .required(Formfields.Setup_Wallet.business_type.errors.required)
-            .matches(
-                /^[a-zA-Z&()-\s]+$/,
-                Formfields.Setup_Wallet.business_type.errors.valid,
-            )
-            .min(
-                Formfields.Setup_Wallet.business_type.validation.min,
-                Formfields.Setup_Wallet.business_type.errors.min,
-            )
-            .max(
-                Formfields.Setup_Wallet.business_type.validation.max,
-                Formfields.Setup_Wallet.business_type.errors.max,
-            ),
 
         gstin: yup
             .string()
@@ -72,6 +57,17 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
                         ),
                 otherwise: (schema) => schema.notRequired(),
             }),
+        pincode: yup
+            .string()
+            .required(Formfields.Setup_Wallet.pincode.errors.required)
+            .matches(
+                new RegExp(/^[1-9]\d{5}$/),
+                Formfields.Setup_Wallet.pincode.errors.valid,
+            )
+            .max(
+                Formfields.Setup_Wallet.pincode.validation.max,
+                Formfields.Setup_Wallet.pincode.errors,
+            ),
         district: yup
             .string()
             .required(Formfields.Setup_Wallet.district.errors.required)
@@ -140,13 +136,11 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
                 Formfields.Setup_Wallet.bank_account_number.errors.required,
             )
             .matches(
-                new RegExp(/^[0-9]{8,20}$/),
+                /^[0-9]{8,20}$/,
                 Formfields.Setup_Wallet.bank_account_number.errors.valid,
             )
-            .length(
-                Formfields.Setup_Wallet.bank_account_number.validation.max,
-                Formfields.Setup_Wallet.bank_account_number.errors.max,
-            ),
+            .min(8, Formfields.Setup_Wallet.bank_account_number.errors.min)
+            .max(20, Formfields.Setup_Wallet.bank_account_number.errors.max),
 
         trade_license_number: yup
             .string()

@@ -22,6 +22,7 @@ const SetupYourWallet: React.FC = () => {
         scrollRef,
         onScroll,
         scrollY,
+        WalletSubmissionId,
     } = walletHook;
 
     return (
@@ -57,7 +58,12 @@ const SetupYourWallet: React.FC = () => {
                             delay: 250,
                         }}
                     >
-                        <WalletDocument gstin={gstin} />
+                        <WalletDocument
+                            {...{
+                                WalletSubmissionId,
+                                gstin,
+                            }}
+                        />
                     </AnimateView>
                 ) : (
                     <AnimateView

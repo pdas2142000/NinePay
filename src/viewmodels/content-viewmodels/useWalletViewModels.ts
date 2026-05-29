@@ -10,15 +10,25 @@ import { useToast } from '../../context/toast-context/ToastContext';
 import { WalletDocumentSchema } from '../../components/forms/core/form-schemas/walletDocumentSchema';
 import { WalletDocumentBuilder } from '../../components/forms/core/form-builders/walletDocumentBuilder';
 import { replace } from '../../navigation/navigationService';
+import { useAuth } from '../../context/auth-context/AuthContext';
+import { useSetUpWalletDocuments } from '../../services/content/setup-wallet/setupWallet.query';
+import { handleApiError } from '../../utils/handleApiError';
 
 /**Main Export */
-const useWalletViewModels = (gstin?: string | null | undefined) => {
+const useWalletViewModels = (
+    gstin?: string | null | undefined,
+    WalletSubmissionId?: string,
+) => {
     const [uploadingDocument, setUploadingDocument] = useState<string | null>(
         null,
     );
     const [uploadedDocuments, setUploadedDocuments] = useState<
         Record<string, boolean>
     >({});
+
+    const { extractUserData } = useAuth();
+
+    const { mutate: UploadWalletDocument } = useSetUpWalletDocuments();
 
     /**
      * Form Handler
@@ -50,34 +60,43 @@ const useWalletViewModels = (gstin?: string | null | undefined) => {
 
             const file = getValues(fieldName);
 
-            console.log('object', file);
-
             setUploadingDocument(fieldName);
 
             const formData = new FormData();
 
-            formData.append('document_type', docType);
+            formData.append('documentTypes', docType);
 
-            formData.append('file', {
+            formData.append('files', {
                 uri: file.path || file.uri,
                 type: file.mime,
                 name: file.filename || 'document.jpg',
-            });
+            } as any);
 
             /**
              * API CALL
              */
 
-            // await uploadWalletDocument(formData);
+            await UploadWalletDocument(
+                {
+                    data: formData,
+                    userId: extractUserData()?.['custom:user_id'] || '',
+                    walletSubmissionId: WalletSubmissionId || '',
+                },
+                {
+                    onSuccess: () => {
+                        setUploadedDocuments((prev) => ({
+                            ...prev,
+                            [fieldName]: true,
+                        }));
+                        showToast('success', 'Document uploaded successfully');
+                    },
+                    onError: (err) => {
+                        handleApiError(err, showToast);
+                    },
+                },
+            );
 
             await new Promise<void>((resolve) => setTimeout(resolve, 2000));
-
-            setUploadedDocuments((prev) => ({
-                ...prev,
-                [fieldName]: true,
-            }));
-
-            showToast('success', 'Document uploaded successfully');
         } catch (error) {
             console.log(error);
 
@@ -131,7 +150,7 @@ const useWalletViewModels = (gstin?: string | null | undefined) => {
 
     /**
      * Reset Uploaded Document
-     * @param fieldName 
+     * @param fieldName
      */
     const resetUploadedDocument = (fieldName: string) => {
         setUploadedDocuments((prev) => ({
@@ -153,7 +172,7 @@ const useWalletViewModels = (gstin?: string | null | undefined) => {
         isPreviousUploaded,
         isAllRequiredDocumentsUploaded,
         onNavigation,
-        resetUploadedDocument
+        resetUploadedDocument,
     };
 };
 

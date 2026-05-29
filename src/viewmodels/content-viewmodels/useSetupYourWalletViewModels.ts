@@ -10,6 +10,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import {
     ReviewWalletItem,
     SetupYourWalletFormValue,
+    WalletSetupRequestPayload,
 } from '../../models/content-models/setupYourWallet';
 import { SetupYourWalletSchema } from '../../components/forms/core/form-schemas/setupYourWalletSchema';
 import {
@@ -18,6 +19,10 @@ import {
 } from '../../services/media/location.service';
 import useScrollHandler from '../../hooks/useScrollHandler';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
+import { useSetUpWalletMutation } from '../../services/content/setup-wallet/setupWallet.query';
+import { useAuth } from '../../context/auth-context/AuthContext';
+import { useToast } from '../../context/toast-context/ToastContext';
+import { handleApiError } from '../../utils/handleApiError';
 
 /**Main Export */
 const useSetupYourWalletViewModels = () => {
@@ -33,6 +38,14 @@ const useSetupYourWalletViewModels = () => {
     const [isActive, setIsActive] = useState<boolean>(false);
     const [isGstModal, setIsGstModal] = useState<boolean>(false);
     const [isCorrectAddress, setIsCorrectAddress] = useState<boolean>(false);
+    const [WalletSubmissionId, setWalletSubmissionId] = useState<any>('');
+
+    const { extractUserData } = useAuth();
+    const { showToast } = useToast();
+    const userId = extractUserData()?.['custom:user_id'] || '';
+    const { mutate: setUpWalletMutate, isPending } = useSetUpWalletMutation({
+        userId,
+    });
 
     /**
      * This function is used to get the scroll position of the screen.
@@ -48,7 +61,7 @@ const useSetupYourWalletViewModels = () => {
      * This function is used to get the form data from the form.
      * @returns
      */
-    const { control, handleSubmit, watch } =
+    const { control, handleSubmit, watch, setValue } =
         useForm<SetupYourWalletFormValue>({
             resolver: yupResolver(SetupYourWalletSchema),
             mode: 'onChange', // form validation
@@ -87,10 +100,6 @@ const useSetupYourWalletViewModels = () => {
             value: data?.business_address || '---',
         },
         {
-            label: 'Business Type',
-            value: data?.business_type || '---',
-        },
-        {
             label: 'Trade License Number',
             value: data?.trade_license_number || '---',
         },
@@ -102,6 +111,10 @@ const useSetupYourWalletViewModels = () => {
                   },
               ]
             : []),
+        {
+            label: 'Pincode',
+            value: data?.pincode || '---',
+        },
         {
             label: 'District',
             value: data?.district || '---',
@@ -177,36 +190,74 @@ const useSetupYourWalletViewModels = () => {
      */
     const onSubmit = async (data: SetupYourWalletFormValue) => {
         try {
-            setIsWalletFormFill(true);
+            const payload: WalletSetupRequestPayload = {
+                userId: userId,
+                bankDetails: {
+                    userId: userId,
+                    accountHolderName: data?.bank_account_name || '',
+                    bankName: data?.bank_name || '',
+                    accountNumber: data?.bank_account_number || '',
+                    ifscCode: data?.ifsc_code || '',
+                    branchName: data?.bank_branch_name || '',
+                    branchCity: data?.bank_branch_city || '',
+                    branchAddress: data?.bank_branch_address || '',
+                },
+                businessDetails: {
+                    userId: userId,
+                    businessName: data?.business_name || '',
+                    businessAddress: data?.business_address || '',
+                    businessType: 'BUSINESS_TYPE',
+                    businessRegistrationNumber:
+                        data?.trade_license_number || '',
+                    ...(data?.gstin && { gstNumber: data?.gstin }),
+                    district: data?.district || '',
+                    pincode: data?.pincode || '',
+                    state: data?.state || '',
+                    city: data?.city || '',
+                    latitude: GetLocation?.latitude || 0,
+                    longitude: GetLocation?.longitude || 0,
+                    isGstRegistered: isActive,
+                },
+            };
 
-            console.log('Final Submit:', data);
+            setUpWalletMutate(payload, {
+                onSuccess: (res) => {
+                    if (res?.status === 'DETAILS_SUBMITTED') {
+                        showToast('success', 'Details submitted successfully');
+                        setIsWalletFormFill(true);
+                        setWalletSubmissionId(res?.walletSubmissionId);
+                    }
+                },
+                onError: (error) => {
+                    handleApiError(error, showToast);
+                },
+            });
+
+            console.log('Final Submit:', payload);
 
             // API CALL HERE
-
-            setShowWalletModal(false);
         } catch (error) {
             console.log('Submit Error:', error);
         }
     };
 
-    // useEffect(() => {
-    //     setValue('business_name', 'sdasdfasdf');
-    //     setValue('bank_account_name', 'afasdfasd');
-    //     setValue('bank_account_number', '65656565656565656565');
-    //     setValue('bank_name', 'dfasdfasd');
-    //     setValue('bank_branch_address', 'dfasdfasd');
-    //     setValue('bank_branch_city', 'dfasdfasd');
-    //     setValue('ifsc_code', 'sbin0000002');
-    //     setValue('bank_branch_name', 'sadfasdf');
-    //     setValue('city', 'fasdsfs');
-    //     // setValue('gstin', '27ABCDE1234F1Z5');
-    //     setValue('district', 'fasdsfs');
-    //     setValue('state', 'fasdsfs');
-    //     setValue('trade_license_number', 'TL2026KOL4589');
-    //     setValue('business_type', 'sadfasd');
-    //     setValue('business_type', 'sadfasd');
-    //     setValue('business_address', 'sadfasd');
-    // }, [setValue]);
+    useEffect(() => {
+        setValue('business_name', 'Das Enterprise');
+        setValue('bank_account_name', 'Pratik Kumar Das');
+        setValue('bank_account_number', '123456789012');
+        setValue('bank_name', 'State Bank of India');
+        setValue('bank_branch_address', 'Park Street Branch');
+        setValue('bank_branch_city', 'Kolkata');
+        setValue('ifsc_code', 'SBIN0000002');
+        setValue('bank_branch_name', 'Park Street');
+        setValue('city', 'Kolkata');
+        // setValue('gstin', '27ABCDE1234F1Z5');
+        setValue('district', 'Kolkata');
+        setValue('state', 'West Bengal');
+        setValue('trade_license_number', 'TL2026KOL4589');
+        setValue('pincode', '700032');
+        setValue('business_address', '12 Park Street, Kolkata, West Bengal');
+    }, [setValue]);
 
     /**
      * This is the header content for the wallet setup screen. It changes based on whether the wallet form is filled or not.
@@ -338,6 +389,8 @@ const useSetupYourWalletViewModels = () => {
         setIsCorrectAddress,
         scrollY,
         onScroll,
+        isPending,
+        WalletSubmissionId,
     };
 };
 export default useSetupYourWalletViewModels;

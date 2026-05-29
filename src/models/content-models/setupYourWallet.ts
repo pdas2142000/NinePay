@@ -9,12 +9,12 @@ export interface ReviewWalletItem {
 export interface SetupYourWalletFormValue {
     business_name: string;
     business_address: string;
-    business_type: string;
     trade_license_number: string;
     gstin?: string | null;
     district: string;
     state: string;
     city: string;
+    pincode: string;
     bank_account_number: string;
     bank_name: string;
     ifsc_code: string;
@@ -37,3 +37,36 @@ interface BaseField {
     length?: number;
 }
 export type BusinessDetailsBuilderItem = BaseField;
+
+export type WalletSetupRequestPayload = {
+    userId: string;
+    bankDetails: BankDetails;
+    businessDetails: BusinessDetails;
+};
+
+interface BankDetails {
+    userId: string;
+    accountHolderName: string;
+    bankName: string;
+    accountNumber: string;
+    ifscCode: string;
+    branchName: string;
+    branchCity: string;
+    branchAddress: string;
+}
+
+interface BusinessDetails {
+    userId: string;
+    businessName: string;
+    businessAddress: string;
+    businessType: string;
+    businessRegistrationNumber: string;
+    gstNumber?: string;
+    state: string;
+    pincode: string;
+    district: string;
+    city: string;
+    latitude: number;
+    longitude: number;
+    isGstRegistered: boolean;
+}

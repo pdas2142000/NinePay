@@ -41,7 +41,7 @@ export const BusinessAddressDetailsBuilder = (
             size: 18,
         },
         {
-            name: 'business_type',
+            name: 'trade_license_number',
             parent: 'Setup_Wallet',
             type: 'text',
             label: true,
@@ -52,15 +52,16 @@ export const BusinessAddressDetailsBuilder = (
             size: 18,
         },
         {
-            name: 'trade_license_number',
+            name: 'pincode',
             parent: 'Setup_Wallet',
             type: 'text',
             label: true,
-            control: control,
             placeholder: true,
-            keyboardType: 'default' as KeyboardTypeOptions,
+            control: control,
             Icon: PasswordIcon,
             size: 18,
+            keyboardType: 'number-pad',
+            length: 6,
         },
         {
             name: 'district',
