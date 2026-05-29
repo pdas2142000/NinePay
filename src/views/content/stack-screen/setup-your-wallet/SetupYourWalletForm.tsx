@@ -1,6 +1,6 @@
 /**React Imports */
 import { ActivityIndicator, Text, View } from 'react-native';
-import React, { useState } from 'react';
+import React from 'react';
 
 /**Local Import */
 import { SetupYourWalletStyles as styles } from './styles';
@@ -31,10 +31,13 @@ const SetupYourWalletForm: React.FC<any> = ({
     walletData,
     isAddressLoading,
     currentAddress,
+    isActive,
+    setIsActive,
+    isGstModal,
+    setIsGstModal,
+    isCorrectAddress,
+    setIsCorrectAddress,
 }) => {
-    const [isActive, setIsActive] = useState(false);
-    const [isCorrectAddress, setIsCorrectAddress] = useState(false);
-
     return (
         <View style={styles.np_form_container}>
             <View style={styles.np_note_container}>
@@ -158,7 +161,8 @@ const SetupYourWalletForm: React.FC<any> = ({
                 <Button
                     {...{
                         title: 'Preview',
-                        onPress: handleSubmit(openModal),
+                        // onPress: handleSubmit(openModal),
+                        onPress: () => setIsGstModal(true),
                         loading: false,
                         disabled: !isCorrectAddress,
                     }}
@@ -203,6 +207,25 @@ const SetupYourWalletForm: React.FC<any> = ({
                         }}
                     />
                 </View>
+            </ActionModal>
+            <ActionModal
+                {...{
+                    isModalVisible: isGstModal,
+                    setIsModalVisible: setIsGstModal,
+                    header: 'GST Information',
+                    onCloseModal: () => setIsGstModal(false),
+                    isModalCenter: true,
+                }}
+            >
+                <Text>helo</Text>
+                <Button
+                    {...{
+                        title: 'Preview',
+                        onPress: handleSubmit(openModal),
+                        loading: false,
+                        disabled: !isCorrectAddress,
+                    }}
+                />
             </ActionModal>
         </View>
     );

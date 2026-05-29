@@ -11,28 +11,60 @@ import { goBack } from '../../navigation/navigationService';
 
 /**Icons */
 import LeftIcon from '@svgs/left.svg';
+import Animated, {
+    Extrapolation,
+    interpolate,
+    useAnimatedStyle,
+} from 'react-native-reanimated';
 
 /**Types */
 interface HeaderProps {
-    title: string;
-    children?: any;
+    title?: string;
+    children?: React.ReactNode;
+    isScreenBack?: boolean;
+    screenHeaderScrollValue?: any;
 }
 
 /**Main Export */
-const Header: React.FC<HeaderProps> = ({ title, children }) => {
+const Header: React.FC<HeaderProps> = ({
+    title,
+    children,
+    isScreenBack,
+    screenHeaderScrollValue,
+}) => {
+    const animatedStyle = useAnimatedStyle(() => {
+        return {
+            shadowOpacity: interpolate(
+                screenHeaderScrollValue?.value ?? 0,
+                [0, 20],
+                [0, 0.2],
+                Extrapolation?.CLAMP,
+            ),
+
+            elevation: interpolate(
+                screenHeaderScrollValue?.value ?? 0,
+                [0, 20],
+                [0, 8],
+                Extrapolation?.CLAMP,
+            ),
+        };
+    });
+    
     return (
-        <View style={styles.np_screen_header_box}>
-            <TouchableOpacity
-                onPress={() => goBack()}
-                style={styles.np_icon_box}
-            >
-                <LeftIcon {...IconProps(23)} fill={colors.np_primary} />
-            </TouchableOpacity>
+        <Animated.View style={[styles.np_screen_header_box, animatedStyle]}>
+            {isScreenBack && (
+                <TouchableOpacity
+                    onPress={() => goBack()}
+                    style={styles.np_icon_box}
+                >
+                    <LeftIcon {...IconProps(23)} fill={colors.np_primary} />
+                </TouchableOpacity>
+            )}
             <View style={styles.np_screen_header_text_box}>
                 <Text style={styles.np_screen_header_text}>{title}</Text>
                 {children}
             </View>
-        </View>
+        </Animated.View>
     );
 };
 

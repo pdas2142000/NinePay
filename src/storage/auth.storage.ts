@@ -1,33 +1,40 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Keychain from 'react-native-keychain';
 
-export const SetAuthToken = async (token: string | null, user: any) => {
+const AUTH_KEY = 'AUTH_DATA';
+
+export const SetAuthUser = async (token: string, user: any) => {
     try {
-        const tokenString = JSON.stringify(token);
-        await AsyncStorage.setItem('authToken', tokenString);
-        await AsyncStorage.setItem('authUser', JSON.stringify(user));
-    } catch (err) {
-        console.log(err);
+        await Keychain.setGenericPassword(
+            AUTH_KEY,
+            JSON.stringify({
+                token,
+                user,
+            }),
+        );
+    } catch (error) {
+        console.log('SetAuthUser Error', error);
     }
 };
 
-export const GetUserData = async () => {
+export const GetAuthUser = async () => {
     try {
-        const token = await AsyncStorage.getItem('authToken');
-        const user = await AsyncStorage.getItem('authUser');
-        return {
-            token: token,
-            user: user != null ? JSON.parse(user) : null,
-        };
-    } catch (err) {
-        console.log(err);
+        const credentials = await Keychain.getGenericPassword();
+
+        if (credentials) {
+            return JSON.parse(credentials.password);
+        }
+
+        return null;
+    } catch (error) {
+        console.log('GetAuthUser Error', error);
+        return null;
     }
 };
 
 export const RemoveAuthUser = async () => {
     try {
-        await AsyncStorage.removeItem('authToken');
-        await AsyncStorage.removeItem('authUser');
-    } catch (err) {
-        console.log(err);
+        await Keychain.resetGenericPassword();
+    } catch (error) {
+        console.log('RemoveAuthUser Error', error);
     }
 };

@@ -1,5 +1,5 @@
 /** React */
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 /** Screens */
 import SplashScreen from '../../views/onboarding/splash-screen';
@@ -10,21 +10,21 @@ import { AuthStack, MainStack } from './StackNavigation';
 import { useAuth } from '../../context/auth-context/AuthContext';
 
 const AppNavigation: React.FC = () => {
-    const { Token } = useAuth();
+    const { token, isLoading } = useAuth();
 
-    const [Loading, SetLoading] = useState<boolean>(true);
-    useEffect(() => {
-        setTimeout(() => {
-            SetLoading(false);
-        }, 1500);
-    }, []);
+    // const [Loading, SetLoading] = useState<boolean>(true);
+    // useEffect(() => {
+    //     setTimeout(() => {
+    //         SetLoading(false);
+    //     }, 1500);
+    // }, []);
 
-    if (Loading) {
+    if (isLoading) {
         return <SplashScreen />;
     } else {
         return (
             <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
-                {Token ? (
+                {token ? (
                     <>
                         <MainStack />
                     </>

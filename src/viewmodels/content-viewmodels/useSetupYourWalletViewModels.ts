@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 /*Liabary*/
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { ScrollView } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
 /*Local Import*/
@@ -17,6 +16,8 @@ import {
     getCurrentLocation,
     requestLocationPermission,
 } from '../../services/media/location.service';
+import useScrollHandler from '../../hooks/useScrollHandler';
+import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
 
 /**Main Export */
 const useSetupYourWalletViewModels = () => {
@@ -29,11 +30,19 @@ const useSetupYourWalletViewModels = () => {
     }>();
     const [currentAddress, setCurrentAddress] = useState<string>('');
     const [isAddressLoading, setIsAddressLoading] = useState<boolean>(false);
+    const [isActive, setIsActive] = useState<boolean>(false);
+    const [isGstModal, setIsGstModal] = useState<boolean>(false);
+    const [isCorrectAddress, setIsCorrectAddress] = useState<boolean>(false);
+
+    /**
+     * This function is used to get the scroll position of the screen.
+     */
+    const { scrollY, onScroll } = useScrollHandler();
 
     /**
      * This function is used to get the reference of the scroll view.
      */
-    const scrollRef = useRef<ScrollView>(null);
+    const scrollRef = useRef<AnimatedScrollView | null>(null);
 
     /**
      * This function is used to get the form data from the form.
@@ -146,6 +155,7 @@ const useSetupYourWalletViewModels = () => {
     const openModal = (data: SetupYourWalletFormValue) => {
         setWalletData(ReviewWalletData(data));
         setShowWalletModal(true);
+        setIsGstModal(false);
     };
 
     /**
@@ -194,10 +204,12 @@ const useSetupYourWalletViewModels = () => {
                 ? {
                       title: 'Upload Wallet Documents',
                       type: 'UPLOAD_WALLET_DOCUMENTS',
+                      isScreenBack: true,
                   }
                 : {
                       title: 'Setup Your Wallet',
                       type: 'SETUP_YOUR_WALLET',
+                      isScreenBack: true,
                   },
         [isWalletFormFill],
     );
@@ -307,6 +319,14 @@ const useSetupYourWalletViewModels = () => {
         scrollRef,
         isAddressLoading,
         currentAddress,
+        isActive,
+        setIsActive,
+        isGstModal,
+        setIsGstModal,
+        isCorrectAddress,
+        setIsCorrectAddress,
+        scrollY,
+        onScroll,
     };
 };
 export default useSetupYourWalletViewModels;

@@ -5,12 +5,17 @@ export const HeaderStyles = StyleSheet.create({
     np_screen_header_box: {
         paddingHorizontal: ms(13),
         backgroundColor: colors.np_white,
-        elevation: 5,
         shadowColor: colors.np_black + '80',
+        shadowOffset: {
+            width: 0,
+            height: 2,
+        },
+        shadowRadius: 4,
         flexDirection: 'row',
         alignItems: 'center',
         paddingVertical: ms(12),
         gap: ms(10),
+        zIndex: 9999,
     },
     np_icon_box: {
         width: ms(32),

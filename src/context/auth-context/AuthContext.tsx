@@ -1,17 +1,23 @@
-/** React Imports */
-import { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+
 import {
-    GetUserData,
+    GetAuthUser,
     RemoveAuthUser,
-    SetAuthToken,
+    SetAuthUser,
 } from '../../storage/auth.storage';
 
-/** Local Imports */
-type AuthContextType = {
-    Token: string | null;
+type LoginPayload = {
+    token: string;
     user: any;
-    login: (data: any) => void;
-    logout: () => void;
+};
+
+type AuthContextType = {
+    token: string | null;
+    user: any;
+    isLoading: boolean;
+
+    login: (data: LoginPayload) => Promise<void>;
+    logout: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -19,45 +25,66 @@ const AuthContext = createContext<AuthContextType | null>(null);
 type Props = {
     children: React.ReactNode;
 };
-/** Main Export */
-export const AuthProvider: React.FC<Props> = ({ children }) => {
-    const [Token, setToken] = useState(null);
-    const [user, setUser] = useState(null);
 
-    const login = (data: any) => {
-        setToken(data.Token);
+export const AuthProvider: React.FC<Props> = ({ children }) => {
+    const [token, setToken] = useState<string | null>(null);
+    const [user, setUser] = useState<any>(null);
+
+    const [isLoading, setIsLoading] = useState(true);
+
+    const login = async (data: LoginPayload) => {
+        setToken(data.token);
         setUser(data.user);
-        SetAuthToken(data.Token, data.user);
+
+        await SetAuthUser(data.token, data.user);
     };
 
-    const logout = () => {
+    const logout = async () => {
         setToken(null);
         setUser(null);
-        RemoveAuthUser();
+
+        await RemoveAuthUser();
+    };
+
+    const restoreUser = async () => {
+        try {
+            const data = await GetAuthUser();
+
+            if (data) {
+                setToken(data.token);
+                setUser(data.user);
+            }
+        } catch (error) {
+            console.log(error);
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     useEffect(() => {
-        GetUserData().then((storedToken) => {
-            setToken(
-                storedToken?.token ? JSON.parse(storedToken?.token) : null,
-            );
-            setUser(storedToken?.user || null);
-        });
+        restoreUser();
     }, []);
 
     return (
-        <AuthContext.Provider value={{ Token, user, login, logout }}>
+        <AuthContext.Provider
+            value={{
+                token,
+                user,
+                isLoading,
+                login,
+                logout,
+            }}
+        >
             {children}
         </AuthContext.Provider>
     );
 };
 
-/** Main Export */
 export const useAuth = () => {
     const context = useContext(AuthContext);
 
     if (!context) {
-        throw new Error('useAuth must be used within an AuthProvideo');
+        throw new Error('useAuth must be used inside AuthProvider');
     }
 
     return context;

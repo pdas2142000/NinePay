@@ -109,7 +109,7 @@ const useOtpViewModel = ({ setOtpModal }: OtpScreenProps) => {
             onSuccess: (res) => {
                 const token = res?.refreshToken;
                 login({
-                    Token: token || null,
+                    token: token || null,
                     user: res || null,
                 });
                 showToast('success', 'OTP verified successfully');
