@@ -17,6 +17,7 @@ interface ActionModalProps {
     children: React.ReactNode;
     onCloseModal?: () => void;
     isModalCenter?: boolean;
+    isShowCloseButton?: boolean;
 }
 
 /*Main export*/
@@ -27,6 +28,7 @@ const ActionModal: React.FC<ActionModalProps> = ({
     children,
     onCloseModal,
     isModalCenter = false,
+    isShowCloseButton = true,
 }) => {
     return (
         <Modal
@@ -51,15 +53,17 @@ const ActionModal: React.FC<ActionModalProps> = ({
                         <Text style={styles.np_modal_header_text}>
                             {header} {''}
                         </Text>
-                        <TouchableOpacity
-                            onPress={onCloseModal}
-                            style={styles.np_modal_header_close}
-                        >
-                            <CrossIcon
-                                {...IconProps(17)}
-                                fill={colors.np_text + '80'}
-                            />
-                        </TouchableOpacity>
+                        {isShowCloseButton && (
+                            <TouchableOpacity
+                                onPress={onCloseModal}
+                                style={styles.np_modal_header_close}
+                            >
+                                <CrossIcon
+                                    {...IconProps(17)}
+                                    fill={colors.np_text + '80'}
+                                />
+                            </TouchableOpacity>
+                        )}
                     </View>
                     <ScrollView
                         showsVerticalScrollIndicator={false}

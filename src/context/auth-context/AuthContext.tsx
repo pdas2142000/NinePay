@@ -5,6 +5,7 @@ import {
     RemoveAuthUser,
     SetAuthUser,
 } from '../../storage/auth.storage';
+import { jwtDecode } from 'jwt-decode';
 
 type LoginPayload = {
     token: string;
@@ -26,15 +27,43 @@ type Props = {
     children: React.ReactNode;
 };
 
+export type DecodedUser = {
+    'cognito:groups': string[];
+    'custom:user_id': string;
+    'cognito:username': string;
+
+    name: string;
+    phone_number: string;
+    email: string;
+};
+
 export const AuthProvider: React.FC<Props> = ({ children }) => {
     const [token, setToken] = useState<string | null>(null);
     const [user, setUser] = useState<any>(null);
-
+    const [extractUser, setExtractUser] = useState<DecodedUser | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
+    const decodeUser = (idToken: string): DecodedUser => {
+        const decoded = jwtDecode<any>(idToken);
+
+        return {
+            'cognito:groups': decoded['cognito:groups'],
+            'custom:user_id': decoded['custom:user_id'],
+            'cognito:username': decoded['cognito:username'],
+
+            name: decoded.name,
+            phone_number: decoded.phone_number,
+            email: decoded.email,
+        };
+    };
+
+    console.log('decodeUser', extractUser);
+
     const login = async (data: LoginPayload) => {
+        const decodedUser = decodeUser(data.user.idToken);
         setToken(data.token);
         setUser(data.user);
+        setExtractUser(decodedUser);
 
         await SetAuthUser(data.token, data.user);
     };

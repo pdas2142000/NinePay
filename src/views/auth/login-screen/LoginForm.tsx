@@ -89,6 +89,7 @@ const LoginForm: React.FC = () => {
                     header: 'Verifay OTP',
                     onCloseModal: onModalClose,
                     isModalCenter: false,
+                    isShowCloseButton: false,
                 }}
             >
                 <OtpScreen

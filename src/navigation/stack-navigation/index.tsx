@@ -12,26 +12,15 @@ import { useAuth } from '../../context/auth-context/AuthContext';
 const AppNavigation: React.FC = () => {
     const { token, isLoading } = useAuth();
 
-    // const [Loading, SetLoading] = useState<boolean>(true);
-    // useEffect(() => {
-    //     setTimeout(() => {
-    //         SetLoading(false);
-    //     }, 1500);
-    // }, []);
-
     if (isLoading) {
         return <SplashScreen />;
     } else {
         return (
             <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
                 {token ? (
-                    <>
-                        <MainStack />
-                    </>
+                    <MainStack key="main-stack" />
                 ) : (
-                    <>
-                        <AuthStack />
-                    </>
+                    <AuthStack key="auth-stack" />
                 )}
             </SafeAreaView>
         );
