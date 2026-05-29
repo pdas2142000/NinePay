@@ -142,6 +142,10 @@ const useSetupYourWalletViewModels = () => {
             label: 'Bank Branch Address',
             value: data?.bank_account_name || '---',
         },
+        {
+            label: 'Shop Address',
+            value: currentAddress,
+        },
     ];
 
     /**

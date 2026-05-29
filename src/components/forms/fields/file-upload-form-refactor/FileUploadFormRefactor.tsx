@@ -39,6 +39,7 @@ interface FileUploadFormProps {
     disabled?: boolean;
     isOptional?: boolean;
     isUploaded?: boolean;
+    onResetUpload?: () => void;
 }
 
 /** Main export*/
@@ -53,6 +54,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     disabled,
     isOptional,
     isUploaded,
+    onResetUpload,
 }) => {
     const [ShowPreviewModal, setShowPreviewModal] = useState<boolean>(false);
     const [ModalType, setModalType] = useState<string>('');
@@ -91,6 +93,9 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             // replace previous image
             onChange(image);
 
+            /** reset upload */
+            onResetUpload?.();
+
             setShowPreviewModal(false);
         } catch (error) {
             console.log(error);
@@ -108,6 +113,9 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
 
             // replace old image only after success
             onChange(image);
+
+            /** reset upload */
+            onResetUpload?.();
 
             setShowPreviewModal(false);
         } catch (error) {

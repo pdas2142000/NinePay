@@ -130,6 +130,17 @@ const useWalletViewModels = (gstin?: string | null | undefined) => {
     };
 
     /**
+     * Reset Uploaded Document
+     * @param fieldName 
+     */
+    const resetUploadedDocument = (fieldName: string) => {
+        setUploadedDocuments((prev) => ({
+            ...prev,
+            [fieldName]: false,
+        }));
+    };
+
+    /**
      * Return
      */
     return {
@@ -142,6 +153,7 @@ const useWalletViewModels = (gstin?: string | null | undefined) => {
         isPreviousUploaded,
         isAllRequiredDocumentsUploaded,
         onNavigation,
+        resetUploadedDocument
     };
 };
 

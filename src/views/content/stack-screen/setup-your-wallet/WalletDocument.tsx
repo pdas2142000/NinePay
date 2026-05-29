@@ -28,6 +28,7 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
         isPreviousUploaded,
         isAllRequiredDocumentsUploaded,
         onNavigation,
+        resetUploadedDocument
     } = useWalletViewModels(gstin);
 
     return (
@@ -41,6 +42,7 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
                                 {...item}
                                 disabled={!isPreviousUploaded(index)}
                                 isUploaded={uploadedDocuments?.[item.name]}
+                                onResetUpload={() => resetUploadedDocument(item.name)}
                             >
                                 <View style={styles.np_btn_container}>
                                     <StatusButton
@@ -66,7 +68,8 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({ gstin }) => {
                                             loading:
                                                 uploadingDocument === item.name,
                                             isDesabled:
-                                                uploadingDocument !== null,
+                                                uploadingDocument !== null ||
+                                                uploadedDocuments?.[item.name],
                                         }}
                                     />
                                 </View>

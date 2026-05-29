@@ -77,7 +77,6 @@ export const SetupYourWalletStyles = StyleSheet.create({
     },
     np_preview_content: {
         flexDirection: 'row',
-        alignItems: 'center',
         justifyContent: 'space-between',
     },
     np_preview_title: {
@@ -91,5 +90,6 @@ export const SetupYourWalletStyles = StyleSheet.create({
         fontFamily: fonts.Font_500,
         fontSize: ms(14),
         textAlign: 'right',
+        flexShrink: 1,
     },
 });
