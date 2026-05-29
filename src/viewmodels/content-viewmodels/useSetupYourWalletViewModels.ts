@@ -204,12 +204,10 @@ const useSetupYourWalletViewModels = () => {
                 ? {
                       title: 'Upload Wallet Documents',
                       type: 'UPLOAD_WALLET_DOCUMENTS',
-                      isScreenBack: true,
                   }
                 : {
                       title: 'Setup Your Wallet',
                       type: 'SETUP_YOUR_WALLET',
-                      isScreenBack: true,
                   },
         [isWalletFormFill],
     );
