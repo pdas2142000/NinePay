@@ -1,38 +1,48 @@
-import {
-    ImageBackground,
-    ScrollView,
-    Text,
-    TouchableOpacity,
-    View,
-} from 'react-native';
-import React, { useState } from 'react';
+/**React Imports */
+import { ImageBackground, Text, TouchableOpacity, View } from 'react-native';
+import React from 'react';
+
+/*Local Import*/
 import { ProfileScreenStyles as styles } from './styles';
 import ProfileMenu from './profile-menu/ProfileMenu';
 import { AccountMenuData, DangerZoneData, SupportData } from './helper';
-import ImageBox from '../../../../components/image-box/ImageBox';
-import UserShopIcon from '@svgs/user_shop.svg';
-import UserIdIcon from '@svgs/id-badge.svg';
 import { colors, IconProps } from '../../../../theme';
-import Pulse from '../../../../components/pluse/Pluse';
-import ActionModal from '../../../../components/action-modal/ActionModal';
-import { useAuth } from '../../../../context/auth-context/AuthContext';
 import AnimateView from '../../../../components/animate-view/AnimateView';
 
-const ProfileScreen: React.FC = () => {
-    const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
-    const [modalType, setModalType] = useState<string>('');
+/**Components */
+import ImageBox from '../../../../components/image-box/ImageBox';
+import Pulse from '../../../../components/pluse/Pluse';
+import ActionModal from '../../../../components/action-modal/ActionModal';
+import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 
-    const { logout } = useAuth();
+/**Icons */
+import UserShopIcon from '@svgs/user_shop.svg';
+import UserIdIcon from '@svgs/id-badge.svg';
+import useProfileViewModels from '../../../../viewmodels/content-viewmodels/useProfileViewModels';
+
+/**Main Export*/
+const ProfileScreen: React.FC = () => {
+    const {
+        isModalVisible,
+        logout,
+        modalType,
+        setModalType,
+        setIsModalVisible,
+        scrollY,
+        onScroll,
+        scrollRef,
+    } = useProfileViewModels();
     return (
-        <View style={styles.np_container}>
-            <ScrollView
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={styles.np_scroll_view_container}
+        <>
+            <ContentLayout
+                {...{
+                    screenName: 'Profile',
+                    onScroll: onScroll,
+                    scrollY: scrollY,
+                    scrollRef: scrollRef,
+                }}
             >
                 <View style={styles.np_content}>
-                    <AnimateView delay={0} duration={500} translateY={-15}>
-                        <Text style={styles.np_title}>Profile</Text>
-                    </AnimateView>
                     <AnimateView
                         delay={120}
                         duration={650}
@@ -190,7 +200,7 @@ const ProfileScreen: React.FC = () => {
                         </AnimateView>
                     </View>
                 </View>
-            </ScrollView>
+            </ContentLayout>
             <ActionModal
                 {...{
                     isModalVisible: isModalVisible,
@@ -279,7 +289,7 @@ const ProfileScreen: React.FC = () => {
                     </View>
                 </AnimateView>
             </ActionModal>
-        </View>
+        </>
     );
 };
 

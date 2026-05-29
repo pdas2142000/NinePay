@@ -1,9 +1,11 @@
-import {
+import { useRef } from 'react';
+import Animated, {
     useAnimatedScrollHandler,
     useSharedValue,
 } from 'react-native-reanimated';
 
 const useScrollHandler = () => {
+    const scrollRef = useRef<Animated.ScrollView>(null);
     const scrollY = useSharedValue(0);
 
     const onScroll = useAnimatedScrollHandler({
@@ -15,6 +17,7 @@ const useScrollHandler = () => {
     return {
         scrollY,
         onScroll,
+        scrollRef,
     };
 };
 

@@ -13,14 +13,14 @@ import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/compo
 import Header from '../../header/Header';
 
 interface ContentLayoutProps {
-    scrollRef?: RefObject<AnimatedScrollView | null>;
-    onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
+    scrollRef: RefObject<AnimatedScrollView | null>;
+    onScroll: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
     homeHeaderAnimStyle?: any;
-    scrollY?: SharedValue<number>;
+    scrollY: SharedValue<number>;
     isHomeHeader?: boolean;
     children: React.ReactNode;
     isScreenBack?: boolean;
-    screenName?: string;
+    screenName: string;
     containerStyle?: StyleProp<ViewStyle>;
     scrollStyle?: StyleProp<ViewStyle>;
     contentStyle?: StyleProp<ViewStyle>;

@@ -2,29 +2,15 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '../../../../theme';
 
 export const ProfileScreenStyles = StyleSheet.create({
-    np_container: {
-        flex: 1,
-        backgroundColor: colors.np_background,
-    },
-    np_scroll_view_container: {
-        flexGrow: 1,
-        paddingBottom: ms(50),
-    },
     np_content: {
         flex: 1,
         paddingHorizontal: ms(16),
-    },
-    np_title: {
-        fontSize: ms(18),
-        fontFamily: fonts.Font_600,
-        color: colors.np_text,
-        marginTop: ms(16),
     },
     np_profile_banner: {
         width: '100%',
         height: ms(160),
         borderRadius: ms(15),
-        marginTop: ms(16),
+        marginTop: ms(14),
         overflow: 'hidden',
         backgroundColor: colors.np_primary,
     },
