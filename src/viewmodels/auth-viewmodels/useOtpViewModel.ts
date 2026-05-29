@@ -109,7 +109,7 @@ const useOtpViewModel = ({ setOtpModal }: OtpScreenProps) => {
         };
         mutate(payload, {
             onSuccess: (res) => {
-                const token = res?.refreshToken;
+                const token = res?.accessToken;
                 login({
                     token: token || null,
                     user: res || null,

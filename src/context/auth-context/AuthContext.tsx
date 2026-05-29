@@ -6,25 +6,11 @@ import {
     SetAuthUser,
 } from '../../storage/auth.storage';
 import { jwtDecode } from 'jwt-decode';
+import { setApiToken } from '../../services/config/api';
 
 type LoginPayload = {
     token: string;
     user: any;
-};
-
-type AuthContextType = {
-    token: string | null;
-    user: any;
-    isLoading: boolean;
-
-    login: (data: LoginPayload) => Promise<void>;
-    logout: () => Promise<void>;
-};
-
-const AuthContext = createContext<AuthContextType | null>(null);
-
-type Props = {
-    children: React.ReactNode;
 };
 
 export type DecodedUser = {
@@ -35,6 +21,22 @@ export type DecodedUser = {
     name: string;
     phone_number: string;
     email: string;
+};
+
+type AuthContextType = {
+    token: string | null;
+    user: any;
+    isLoading: boolean;
+
+    login: (data: LoginPayload) => Promise<void>;
+    logout: () => Promise<void>;
+    extractUser: DecodedUser | null;
+};
+
+const AuthContext = createContext<AuthContextType | null>(null);
+
+type Props = {
+    children: React.ReactNode;
 };
 
 export const AuthProvider: React.FC<Props> = ({ children }) => {
@@ -57,14 +59,13 @@ export const AuthProvider: React.FC<Props> = ({ children }) => {
         };
     };
 
-    console.log('decodeUser', extractUser);
-
     const login = async (data: LoginPayload) => {
         const decodedUser = decodeUser(data.user.idToken);
         setToken(data.token);
         setUser(data.user);
         setExtractUser(decodedUser);
-
+        setApiToken(data.token);
+        
         await SetAuthUser(data.token, data.user);
     };
 
@@ -102,6 +103,7 @@ export const AuthProvider: React.FC<Props> = ({ children }) => {
                 isLoading,
                 login,
                 logout,
+                extractUser,
             }}
         >
             {children}

@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, { InternalAxiosRequestConfig } from 'axios';
 import { config } from '../../config/config';
 
 export const API = axios.create({
@@ -14,3 +14,36 @@ export const locationApi = axios.create({
         'Content-Type': 'application/json',
     },
 });
+
+/**
+ * Store token
+ */
+let accessToken: string | null = null;
+
+/**
+ * Set token function
+ */
+export const setApiToken = (token: string | null) => {
+    accessToken = token;
+};
+
+/**
+ * Request Interceptor
+ */
+API.interceptors.request.use(
+    async (
+        request: InternalAxiosRequestConfig,
+    ): Promise<InternalAxiosRequestConfig> => {
+        /**
+         * Add Authorization Header
+         */
+        if (accessToken) {
+            request.headers.Authorization = `Bearer ${accessToken}`;
+        }
+
+        return request;
+    },
+    async (error) => {
+        return Promise.reject(error);
+    },
+);

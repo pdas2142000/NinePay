@@ -48,7 +48,7 @@ const useSetupYourWalletViewModels = () => {
      * This function is used to get the form data from the form.
      * @returns
      */
-    const { control, handleSubmit, setValue, watch } =
+    const { control, handleSubmit, watch } =
         useForm<SetupYourWalletFormValue>({
             resolver: yupResolver(SetupYourWalletSchema),
             mode: 'onChange', // form validation
@@ -189,24 +189,24 @@ const useSetupYourWalletViewModels = () => {
         }
     };
 
-    useEffect(() => {
-        setValue('business_name', 'sdasdfasdf');
-        setValue('bank_account_name', 'afasdfasd');
-        setValue('bank_account_number', '65656565656565656565');
-        setValue('bank_name', 'dfasdfasd');
-        setValue('bank_branch_address', 'dfasdfasd');
-        setValue('bank_branch_city', 'dfasdfasd');
-        setValue('ifsc_code', 'sbin0000002');
-        setValue('bank_branch_name', 'sadfasdf');
-        setValue('city', 'fasdsfs');
-        // setValue('gstin', '27ABCDE1234F1Z5');
-        setValue('district', 'fasdsfs');
-        setValue('state', 'fasdsfs');
-        setValue('trade_license_number', 'TL2026KOL4589');
-        setValue('business_type', 'sadfasd');
-        setValue('business_type', 'sadfasd');
-        setValue('business_address', 'sadfasd');
-    }, [setValue]);
+    // useEffect(() => {
+    //     setValue('business_name', 'sdasdfasdf');
+    //     setValue('bank_account_name', 'afasdfasd');
+    //     setValue('bank_account_number', '65656565656565656565');
+    //     setValue('bank_name', 'dfasdfasd');
+    //     setValue('bank_branch_address', 'dfasdfasd');
+    //     setValue('bank_branch_city', 'dfasdfasd');
+    //     setValue('ifsc_code', 'sbin0000002');
+    //     setValue('bank_branch_name', 'sadfasdf');
+    //     setValue('city', 'fasdsfs');
+    //     // setValue('gstin', '27ABCDE1234F1Z5');
+    //     setValue('district', 'fasdsfs');
+    //     setValue('state', 'fasdsfs');
+    //     setValue('trade_license_number', 'TL2026KOL4589');
+    //     setValue('business_type', 'sadfasd');
+    //     setValue('business_type', 'sadfasd');
+    //     setValue('business_address', 'sadfasd');
+    // }, [setValue]);
 
     /**
      * This is the header content for the wallet setup screen. It changes based on whether the wallet form is filled or not.
