@@ -86,7 +86,7 @@ export const WalletScreenStyles = StyleSheet.create({
         fontSize: ms(20),
     },
     np_transactions_list_container: {
-        gap: ms(15),
+        gap: ms(10),
     },
     np_transactions_header: {
         flexDirection: 'row',

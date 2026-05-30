@@ -24,7 +24,7 @@ const Transactions: React.FC = () => {
                 }}
             />
             <View style={styles.np_transactions_list_container}>
-                {TransactionsData?.map((item, index) => {
+                {TransactionsData?.slice(0, 5)?.map((item, index) => {
                     return (
                         <AnimateView
                             key={index}
@@ -60,7 +60,7 @@ type TransactionItem = {
     status?: 'PENDING' | 'FAILED' | 'SUCCESS' | 'DEBITED' | 'CREDETED';
 };
 
-const TransactionsData: TransactionItem[] = [
+export const TransactionsData: TransactionItem[] = [
     {
         id: 1,
         title: 'AEPS',
@@ -114,5 +114,95 @@ const TransactionsData: TransactionItem[] = [
         date: '21st May',
         time: '10:00 AM',
         status: 'PENDING',
+    },
+    {
+        id: 7,
+        title: 'AEPS',
+        description: 'TXN ID: 741852963',
+        amount: 1200,
+        date: '20th May',
+        time: '09:30 AM',
+        status: 'CREDETED',
+    },
+    {
+        id: 8,
+        title: 'DMT',
+        description: 'TXN ID: 852963741',
+        amount: 2500,
+        date: '20th May',
+        time: '11:15 AM',
+        status: 'DEBITED',
+    },
+    {
+        id: 9,
+        title: 'Recharge',
+        description: 'TXN ID: 963741852',
+        amount: 399,
+        date: '20th May',
+        time: '01:45 PM',
+        status: 'CREDETED',
+    },
+    {
+        id: 10,
+        title: 'Refund',
+        description: 'TXN ID: 159753486',
+        amount: 1800,
+        date: '19th May',
+        time: '03:20 PM',
+        status: 'PENDING',
+    },
+    {
+        id: 11,
+        title: 'AEPS',
+        description: 'TXN ID: 357951486',
+        amount: 3000,
+        date: '19th May',
+        time: '04:00 PM',
+        status: 'CREDETED',
+    },
+    {
+        id: 12,
+        title: 'DMT',
+        description: 'TXN ID: 486159753',
+        amount: 2200,
+        date: '18th May',
+        time: '10:10 AM',
+        status: 'FAILED',
+    },
+    {
+        id: 13,
+        title: 'Recharge',
+        description: 'TXN ID: 753486159',
+        amount: 249,
+        date: '18th May',
+        time: '12:25 PM',
+        status: 'DEBITED',
+    },
+    {
+        id: 14,
+        title: 'Refund',
+        description: 'TXN ID: 951357486',
+        amount: 950,
+        date: '18th May',
+        time: '05:30 PM',
+        status: 'CREDETED',
+    },
+    {
+        id: 15,
+        title: 'AEPS',
+        description: 'TXN ID: 258369147',
+        amount: 5000,
+        date: '17th May',
+        time: '09:00 AM',
+        status: 'PENDING',
+    },
+    {
+        id: 16,
+        title: 'DMT',
+        description: 'TXN ID: 147258369',
+        amount: 1750,
+        date: '17th May',
+        time: '02:40 PM',
+        status: 'CREDETED',
     },
 ];

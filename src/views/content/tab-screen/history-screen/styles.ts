@@ -1,16 +1,12 @@
 import { StyleSheet } from 'react-native';
-import { colors, ms } from '../../../../theme';
+import { ms } from '../../../../theme';
 
 export const HistoryScreenStyles = StyleSheet.create({
     np_text: {},
-    np_button: {
-        width: ms(30),
-        height: ms(30),
-        borderRadius: ms(8),
-        backgroundColor: colors.np_text + '0D',
-        borderWidth: ms(1),
-        borderColor: colors.np_text + '0D',
-        alignItems: 'center',
-        justifyContent: 'center',
+    np_transactions_list_container: {
+        flex: 1,
+        marginTop: ms(20),
+        paddingHorizontal: ms(16),
+        gap: ms(10),
     },
 });
