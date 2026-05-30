@@ -15,10 +15,7 @@ const HistoryScreen: React.FC = () => {
                 scrollRef: scrollRef,
             }}
         >
-            {/* <SearchBox
-                placeholder="Search payments & transactions..."
-                onSearch={setSearchText}
-            /> */}
+            
             <View>
                 <Text style={styles.np_text}>helo</Text>
             </View>

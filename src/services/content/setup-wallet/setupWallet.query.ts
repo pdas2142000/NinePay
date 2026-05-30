@@ -1,29 +1,33 @@
 import { useMutation } from '@tanstack/react-query';
 import { setUpWallet, setUpWalletDocument } from './setupWallet.api';
-import { WalletSetupRequestPayload } from '../../../models/content-models/setupYourWallet';
+import {
+    SetUpWalletMutationParams,
+    useSetUpWalletDocumentsProps,
+} from '../../../models/content-models/walletDocumet.model';
 
 /**
  * set up wallet
  * @param param0
  * @returns
  */
-export const useSetUpWalletMutation = ({ userId }: any) => {
+export const useSetUpWalletMutation = () => {
     return useMutation({
-        mutationFn: (data: WalletSetupRequestPayload) =>
-            setUpWallet(data, userId),
+        mutationFn: ({ payload, userId }: SetUpWalletMutationParams) =>
+            setUpWallet(payload, userId),
     });
 };
 
+/**
+ *
+ * @returns
+ */
 export const useSetUpWalletDocuments = () => {
     return useMutation({
         mutationFn: ({
             data,
             userId,
             walletSubmissionId,
-        }: {
-            data: FormData;
-            userId: string;
-            walletSubmissionId: string;
-        }) => setUpWalletDocument(data, userId, walletSubmissionId),
+        }: useSetUpWalletDocumentsProps) =>
+            setUpWalletDocument(data, userId, walletSubmissionId),
     });
 };

@@ -17,6 +17,14 @@ export const setUpWallet = async (
     );
     return response.data;
 };
+
+/**
+ * Upload wallet document(s) for a wallet submission.
+ * @param data
+ * @param userId
+ * @param walletSubmissionId
+ * @returns
+ */
 export const setUpWalletDocument = async (
     data: FormData,
     userId: string,

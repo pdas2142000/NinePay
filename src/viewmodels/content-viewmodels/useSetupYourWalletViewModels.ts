@@ -43,9 +43,7 @@ const useSetupYourWalletViewModels = () => {
     const { extractUserData } = useAuth();
     const { showToast } = useToast();
     const userId = extractUserData()?.['custom:user_id'] || '';
-    const { mutate: setUpWalletMutate, isPending } = useSetUpWalletMutation({
-        userId,
-    });
+    const { mutate: setUpWalletMutate, isPending } = useSetUpWalletMutation();
 
     /**
      * This function is used to get the scroll position of the screen.
@@ -220,18 +218,24 @@ const useSetupYourWalletViewModels = () => {
                 },
             };
 
-            setUpWalletMutate(payload, {
-                onSuccess: (res) => {
-                    if (res?.status === 'DETAILS_SUBMITTED') {
-                        showToast('success', 'Details submitted successfully');
-                        setIsWalletFormFill(true);
-                        setWalletSubmissionId(res?.walletSubmissionId);
-                    }
+            setUpWalletMutate(
+                { payload, userId },
+                {
+                    onSuccess: (res) => {
+                        if (res?.status === 'DETAILS_SUBMITTED') {
+                            showToast(
+                                'success',
+                                'Details submitted successfully',
+                            );
+                            setIsWalletFormFill(true);
+                            setWalletSubmissionId(res?.walletSubmissionId);
+                        }
+                    },
+                    onError: (error) => {
+                        handleApiError(error, showToast);
+                    },
                 },
-                onError: (error) => {
-                    handleApiError(error, showToast);
-                },
-            });
+            );
 
             console.log('Final Submit:', payload);
 

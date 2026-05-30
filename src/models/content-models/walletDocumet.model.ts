@@ -1,4 +1,5 @@
 import { Control } from 'react-hook-form';
+import { WalletSetupRequestPayload } from './setupYourWallet';
 
 export interface WalletDocumentBuilderItem {
     name: string;
@@ -15,3 +16,13 @@ export interface WalletDocumentBuilderItem {
     isPreviewImage: boolean;
     isEnabled?: boolean;
 }
+export type SetUpWalletMutationParams = {
+    payload: WalletSetupRequestPayload;
+    userId: string;
+};
+
+export type useSetUpWalletDocumentsProps = {
+    data: FormData;
+    userId: string;
+    walletSubmissionId: string;
+};
