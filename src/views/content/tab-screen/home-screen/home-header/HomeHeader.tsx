@@ -39,8 +39,8 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
         return {
             backgroundColor: interpolateColor(
                 scrollY.value,
-                [185, 220],
-                [colors.np_primary_dark, colors.np_white],
+                [50, 160],
+                [colors.np_white, colors.np_white],
             ),
         };
     });
@@ -52,7 +52,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
         return {
             color: interpolateColor(
                 scrollY.value,
-                [0, 185],
+                [0, 10],
                 [colors.np_white, colors.np_primary],
             ),
         };
@@ -65,7 +65,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
         return {
             backgroundColor: interpolateColor(
                 scrollY.value,
-                [0, 185],
+                [0, 10],
                 ['rgba(255,255,255,0.15)', '#F4F4F4'],
             ),
         };
@@ -79,8 +79,8 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
         return {
             fill: interpolateColor(
                 scrollY.value,
-                [0, 185],
-                [colors.np_white, colors.np_primary],
+                [0, 10],
+                [colors.np_primary, colors.np_primary],
             ),
         };
     });

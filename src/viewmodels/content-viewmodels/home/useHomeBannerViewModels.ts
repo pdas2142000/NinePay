@@ -58,19 +58,19 @@ const useHomeBannerViewModels = () => {
     const BannerImage = [
         {
             id: 1,
-            source: require('@images/banner.png'),
+            source: require('@images/banner.webp'),
         },
         {
             id: 2,
-            source: require('@images/banner_1.jpg'),
+            source: 'https://img.magnific.com/free-vector/modern-black-friday-holiday-sale-offer-banner-get-30-percent-price-drop-vector_1017-47794.jpg?semt=ais_hybrid&w=740&q=80',
         },
         {
             id: 3,
-            source: require('@images/banner_2.jpg'),
+            source: 'https://img.magnific.com/free-vector/special-offer-modern-sale-banner-template_1017-20667.jpg?semt=ais_hybrid&w=740&q=80',
         },
         {
             id: 4,
-            source: require('@images/banner_3.jpg'),
+            source: 'https://static.vecteezy.com/system/resources/thumbnails/002/826/179/small_2x/grand-opening-background-free-vector.jpg',
         },
     ];
 

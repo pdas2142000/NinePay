@@ -39,7 +39,7 @@ const WelcomeScreen: React.FC = () => {
                         }}
                     >
                         <Image
-                            source={require('@images/stater_screen.png')}
+                            source={require('@images/stater_screen.webp')}
                             style={styles.np_image}
                         />
                     </AnimateView>

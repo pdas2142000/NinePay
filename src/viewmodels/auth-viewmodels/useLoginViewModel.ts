@@ -150,7 +150,7 @@ const useLoginViewModel = () => {
         setOtpModal(false); // set otp modal state
     };
 
-    /** 
+    /**
      * Set default value for testing purpose, remove this in production
      */
     useEffect(() => {
@@ -158,6 +158,12 @@ const useLoginViewModel = () => {
         setValue('password', 'Pratik2000@');
         // setValue('password', 'Nine@80d2f22aZ');
     }, [setValue, phoneNumber]);
+    
+    // useEffect(() => {
+    //     setValue('userId', 'R6987WB5546');
+    //     // setValue('password', 'Pratik2000@');
+    //     setValue('password', 'Sudipta@123');
+    // }, [setValue, phoneNumber]);
 
     return {
         control,

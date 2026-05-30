@@ -12,7 +12,7 @@ interface UseAnimatedHeaderProps {
 }
 
 export const useAnimatedHeader = ({
-    threshold = 185,
+    threshold = 40,
     duration = 250,
     initialTranslateY = -20,
 }: UseAnimatedHeaderProps = {}) => {

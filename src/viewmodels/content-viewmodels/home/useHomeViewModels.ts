@@ -10,10 +10,10 @@ import { colors } from '../../../theme';
 import Animated, { useAnimatedReaction } from 'react-native-reanimated';
 import { useFocusEffect } from '@react-navigation/native';
 import { runOnJS } from 'react-native-worklets';
-import { WalletStatusType } from '../../../models/content-models/home-model/home.model';
 import { useWalletStatus } from '../../../services/content/home-service/home.query';
 import { useAuth } from '../../../context/auth-context/AuthContext';
 import { usePullToRefresh } from '../../../hooks/usePullToRefresh';
+import { WalletStatusType } from '../../../models/content-models/home-model/home.model';
 
 const useHomeViewModels = () => {
     const { extractUserData } = useAuth();
@@ -51,13 +51,9 @@ const useHomeViewModels = () => {
                 y: 0,
                 animated: false,
             });
-
             scrollY.value = 0;
-
             StatusBar.setBarStyle('light-content');
-
             StatusBar.setBackgroundColor(colors.np_primary_dark);
-
             return () => {};
         }, [scrollY]),
     );
@@ -66,7 +62,7 @@ const useHomeViewModels = () => {
      * Animated status bar reaction
      */
     useAnimatedReaction(
-        () => scrollY.value > 185,
+        () => scrollY.value > 50,
         (isDark, prev) => {
             if (isDark !== prev) {
                 runOnJS(updateStatusBar)(isDark);

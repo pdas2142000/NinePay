@@ -122,7 +122,7 @@ export const ProfileDetailsBuilder = (
             control: control,
             Icon: DistrictIcon,
             size: 18,
-            isDisabled: true,
+            isDisabled: false,
         },
         {
             name: 'state',
@@ -133,7 +133,7 @@ export const ProfileDetailsBuilder = (
             control: control,
             Icon: StateIcon,
             size: 15,
-            isDisabled: true,
+            isDisabled: false,
         },
         {
             name: 'full_address',
