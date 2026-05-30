@@ -5,15 +5,15 @@ import { StatusBar } from 'react-native';
 /*Local Import*/
 import { useAnimatedHeader } from '../../../hooks/useAnimatedHeader';
 import { colors } from '../../../theme';
+import { useWalletStatus } from '../../../services/content/home-service/home.query';
+import { useAuth } from '../../../context/auth-context/AuthContext';
+import { usePullToRefresh } from '../../../hooks/usePullToRefresh';
+import { WalletStatusType } from '../../../models/content-models/home-model/home.model';
 
 /**Liabary */
 import Animated, { useAnimatedReaction } from 'react-native-reanimated';
 import { useFocusEffect } from '@react-navigation/native';
 import { runOnJS } from 'react-native-worklets';
-import { useWalletStatus } from '../../../services/content/home-service/home.query';
-import { useAuth } from '../../../context/auth-context/AuthContext';
-import { usePullToRefresh } from '../../../hooks/usePullToRefresh';
-import { WalletStatusType } from '../../../models/content-models/home-model/home.model';
 
 const useHomeViewModels = () => {
     const { extractUserData } = useAuth();
@@ -28,7 +28,7 @@ const useHomeViewModels = () => {
     const { refreshing, onRefresh } = usePullToRefresh([refreshWalletStatus]);
 
     const scrollRef = useRef<Animated.ScrollView>(null);
-    const WalletStatus: WalletStatusType = 'APPROVED';
+    const WalletStatus: WalletStatusType = 'PENDING';
 
     /**
      * Update StatusBar

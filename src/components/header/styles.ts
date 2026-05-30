@@ -15,8 +15,11 @@ export const HeaderStyles = StyleSheet.create({
     np_screen_header_inner_box: {
         height: ms(52),
         width: '100%',
+        flexDirection: 'row',
+        alignItems: 'center',
         backgroundColor: colors.np_white,
         paddingHorizontal: ms(13),
+        gap: ms(10),
     },
     np_icon_box: {
         width: ms(32),

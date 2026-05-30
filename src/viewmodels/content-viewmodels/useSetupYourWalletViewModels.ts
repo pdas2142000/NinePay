@@ -218,6 +218,8 @@ const useSetupYourWalletViewModels = () => {
                 },
             };
 
+            setIsWalletFormFill(true);
+
             setUpWalletMutate(
                 { payload, userId },
                 {
@@ -236,10 +238,6 @@ const useSetupYourWalletViewModels = () => {
                     },
                 },
             );
-
-            console.log('Final Submit:', payload);
-
-            // API CALL HERE
         } catch (error) {
             console.log('Submit Error:', error);
         }
@@ -362,9 +360,12 @@ const useSetupYourWalletViewModels = () => {
      */
     useFocusEffect(
         useCallback(() => {
-            if (WalletSubmissionId) return;
-            fetchLocation();
-        }, [fetchLocation, WalletSubmissionId]),
+            const shouldFetchLocation = !currentAddress && !WalletSubmissionId;
+
+            if (shouldFetchLocation) {
+                fetchLocation();
+            }
+        }, [fetchLocation, WalletSubmissionId, currentAddress]),
     );
 
     /**

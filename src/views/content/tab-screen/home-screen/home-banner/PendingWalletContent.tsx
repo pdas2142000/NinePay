@@ -56,7 +56,7 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                         style={styles.np_btn}
                         onPress={onNavigationScreen}
                     >
-                        <Text style={styles.np_btn_text}>Create Wallet</Text>
+                        <Text style={styles.np_btn_text}>Activate Wallet</Text>
                         <View style={styles.np_btn_icon}>
                             <WalletIcon
                                 {...IconProps(16)}

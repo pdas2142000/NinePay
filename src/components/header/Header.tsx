@@ -68,7 +68,9 @@ const Header: React.FC<HeaderProps> = ({
                     {children}
                 </View>
             </View>
-            <View style={styles.np_bottom_content} >{bottomContent}</View>
+            {bottomContent && (
+                <View style={styles.np_bottom_content}>{bottomContent}</View>
+            )}
         </Animated.View>
     );
 };
