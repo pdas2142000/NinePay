@@ -10,19 +10,25 @@ import { colors } from '../../../theme';
 import Animated, { useAnimatedReaction } from 'react-native-reanimated';
 import { useFocusEffect } from '@react-navigation/native';
 import { runOnJS } from 'react-native-worklets';
-
-type WalletStatusType =
-    | 'PENDING'
-    | 'DOCUMENT_SUBMITED'
-    | 'UNDER_REVIEW'
-    | 'APPROVED';
+import { WalletStatusType } from '../../../models/content-models/home-model/home.model';
+import { useWalletStatus } from '../../../services/content/home-service/home.query';
+import { useAuth } from '../../../context/auth-context/AuthContext';
+import { usePullToRefresh } from '../../../hooks/usePullToRefresh';
 
 const useHomeViewModels = () => {
+    const { extractUserData } = useAuth();
+
+    const userId = extractUserData()?.['custom:user_id'] || '';
+
     const { scrollY, onScroll, headerAnimatedStyle } = useAnimatedHeader();
+    const { data: walletStatus, refetch: refreshWalletStatus } =
+        useWalletStatus(userId);
+    console.log('object', walletStatus);
+
+    const { refreshing, onRefresh } = usePullToRefresh([refreshWalletStatus]);
 
     const scrollRef = useRef<Animated.ScrollView>(null);
-
-    const WalletStatus: WalletStatusType = 'PENDING';
+    const WalletStatus: WalletStatusType = 'APPROVED';
 
     /**
      * Update StatusBar
@@ -77,6 +83,8 @@ const useHomeViewModels = () => {
         headerAnimatedStyle,
         scrollRef,
         WalletStatus,
+        onRefresh,
+        refreshing,
     };
 };
 

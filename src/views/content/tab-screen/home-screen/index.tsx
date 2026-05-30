@@ -19,8 +19,15 @@ import ContentLayout from '../../../../components/layout/content-layout/ContentL
 
 /**Main export */
 const HomeScreen: React.FC = () => {
-    const { scrollY, onScroll, headerAnimatedStyle, scrollRef, WalletStatus } =
-        useHomeViewModels();
+    const {
+        scrollY,
+        onScroll,
+        headerAnimatedStyle,
+        scrollRef,
+        WalletStatus,
+        refreshing,
+        onRefresh, 
+    } = useHomeViewModels();
 
     return (
         <ContentLayout
@@ -30,6 +37,9 @@ const HomeScreen: React.FC = () => {
                 homeHeaderAnimStyle: headerAnimatedStyle,
                 scrollY,
                 isHomeHeader: true,
+                refreshing: refreshing,
+                onRefresh: onRefresh,
+                enableRefresh: true,
             }}
         >
             <AnimateView

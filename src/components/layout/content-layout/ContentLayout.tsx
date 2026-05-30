@@ -1,6 +1,7 @@
 import {
     NativeScrollEvent,
     NativeSyntheticEvent,
+    RefreshControl,
     StyleProp,
     View,
     ViewStyle,
@@ -11,6 +12,7 @@ import Animated, { SharedValue, useSharedValue } from 'react-native-reanimated';
 import HomeHeader from '../../../views/content/tab-screen/home-screen/home-header/HomeHeader';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
 import Header from '../../header/Header';
+import { colors } from '../../../theme';
 
 interface ContentLayoutProps {
     scrollRef: RefObject<AnimatedScrollView | null>;
@@ -20,11 +22,15 @@ interface ContentLayoutProps {
     isHomeHeader?: boolean;
     children: React.ReactNode;
     isScreenBack?: boolean;
-    screenName: string;
+    screenName?: string;
     containerStyle?: StyleProp<ViewStyle>;
     scrollStyle?: StyleProp<ViewStyle>;
     contentStyle?: StyleProp<ViewStyle>;
     headerChildren?: React.ReactNode;
+
+    refreshing?: boolean;
+    onRefresh?: () => void;
+    enableRefresh?: boolean;
 }
 
 const ContentLayout: React.FC<ContentLayoutProps> = ({
@@ -40,6 +46,9 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     scrollStyle,
     contentStyle,
     headerChildren,
+    refreshing = false,
+    onRefresh,
+    enableRefresh = false,
 }) => {
     const defaultScrollY = useSharedValue(0);
     return (
@@ -62,18 +71,27 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                 </Header>
             )}
             <Animated.ScrollView
-                {...{
-                    ref: scrollRef,
-                    showsVerticalScrollIndicator: false,
-                    scrollEventThrottle: 16,
-                    onScroll,
-                    style: scrollStyle,
-                    contentContainerStyle: [
-                        styles.np_scroll_content,
-                        contentStyle,
-                    ],
-                    keyboardShouldPersistTaps: 'always',
-                }}
+                ref={scrollRef}
+                showsVerticalScrollIndicator={false}
+                scrollEventThrottle={16}
+                onScroll={onScroll}
+                style={scrollStyle}
+                contentContainerStyle={[styles.np_scroll_content, contentStyle]}
+                keyboardShouldPersistTaps="always"
+                refreshControl={
+                    enableRefresh ? (
+                        <RefreshControl
+                            refreshing={refreshing}
+                            onRefresh={onRefresh}
+                            colors={[
+                                colors.np_secondary,
+                                colors.np_orange,
+                                colors.np_black,
+                            ]}
+                            tintColor={colors.np_primary}
+                        />
+                    ) : undefined
+                }
             >
                 {children}
             </Animated.ScrollView>
