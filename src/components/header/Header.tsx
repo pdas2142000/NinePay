@@ -23,6 +23,7 @@ interface HeaderProps {
     children?: React.ReactNode;
     isScreenBack?: boolean;
     screenHeaderScrollValue?: any;
+    bottomContent?: React.ReactNode;
 }
 
 /**Main Export */
@@ -31,6 +32,7 @@ const Header: React.FC<HeaderProps> = ({
     children,
     isScreenBack,
     screenHeaderScrollValue,
+    bottomContent,
 }) => {
     const animatedStyle = useAnimatedStyle(() => {
         return {
@@ -49,21 +51,24 @@ const Header: React.FC<HeaderProps> = ({
             ),
         };
     });
-    
+
     return (
         <Animated.View style={[styles.np_screen_header_box, animatedStyle]}>
-            {isScreenBack && (
-                <TouchableOpacity
-                    onPress={() => goBack()}
-                    style={styles.np_icon_box}
-                >
-                    <LeftIcon {...IconProps(23)} fill={colors.np_primary} />
-                </TouchableOpacity>
-            )}
-            <View style={styles.np_screen_header_text_box}>
-                <Text style={styles.np_screen_header_text}>{title}</Text>
-                {children}
+            <View style={styles.np_screen_header_inner_box}>
+                {isScreenBack && (
+                    <TouchableOpacity
+                        onPress={() => goBack()}
+                        style={styles.np_icon_box}
+                    >
+                        <LeftIcon {...IconProps(23)} fill={colors.np_primary} />
+                    </TouchableOpacity>
+                )}
+                <View style={styles.np_screen_header_text_box}>
+                    <Text style={styles.np_screen_header_text}>{title}</Text>
+                    {children}
+                </View>
             </View>
+            <View style={styles.np_bottom_content} >{bottomContent}</View>
         </Animated.View>
     );
 };

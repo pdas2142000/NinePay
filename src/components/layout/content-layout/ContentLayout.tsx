@@ -31,6 +31,7 @@ interface ContentLayoutProps {
     refreshing?: boolean;
     onRefresh?: () => void;
     enableRefresh?: boolean;
+    headerBottomContent?: React.ReactNode;
 }
 
 const ContentLayout: React.FC<ContentLayoutProps> = ({
@@ -49,6 +50,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     refreshing = false,
     onRefresh,
     enableRefresh = false,
+    headerBottomContent,
 }) => {
     const defaultScrollY = useSharedValue(0);
     return (
@@ -65,6 +67,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                         title: screenName,
                         isScreenBack,
                         screenHeaderScrollValue: scrollY ?? defaultScrollY,
+                        bottomContent: headerBottomContent,
                     }}
                 >
                     {headerChildren}
