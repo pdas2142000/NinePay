@@ -72,6 +72,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                         styles.np_scroll_content,
                         contentStyle,
                     ],
+                    keyboardShouldPersistTaps: 'always',
                 }}
             >
                 {children}

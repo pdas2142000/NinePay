@@ -358,8 +358,9 @@ const useSetupYourWalletViewModels = () => {
      */
     useFocusEffect(
         useCallback(() => {
+            if (WalletSubmissionId) return;
             fetchLocation();
-        }, [fetchLocation]),
+        }, [fetchLocation, WalletSubmissionId]),
     );
 
     /**

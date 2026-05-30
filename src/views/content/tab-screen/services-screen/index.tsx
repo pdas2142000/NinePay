@@ -6,7 +6,7 @@ import WorkInProgress from '../../../../components/work_in-progress/WorkInProgre
 import useScrollHandler from '../../../../hooks/useScrollHandler';
 
 const ServicesScreen: React.FC = () => {
-    const { scrollY, onScroll } = useScrollHandler();
+    const { scrollY, onScroll, scrollRef } = useScrollHandler();
 
     return (
         <ContentLayout
@@ -14,6 +14,7 @@ const ServicesScreen: React.FC = () => {
                 screenName: 'Services',
                 onScroll: onScroll,
                 scrollY: scrollY,
+                scrollRef: scrollRef,
             }}
         >
             <View style={styles.np_container}>
