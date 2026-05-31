@@ -1,11 +1,16 @@
+/**React Imports */
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import React from 'react';
-import { colors, ms } from '../../theme';
 
+/**Local Import */
+import { colors, ms } from '../../../theme';
+
+/**Types */
 interface IconButtonProps {
     children: React.ReactNode;
 }
 
+/**Main Export */
 const IconButton: React.FC<IconButtonProps> = ({ children, ...props }) => {
     return (
         <TouchableOpacity

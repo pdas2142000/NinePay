@@ -1,8 +1,15 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React, { useEffect } from 'react';
+
+/**Local Import */
 import { AppFooterStyles as styles } from './styles';
+import { colors, IconProps } from '../../../theme';
+
+/**Icons */
 import HeartIcon from '@svgs/heart.svg';
-import { colors, IconProps } from '../../theme';
+
+/**Liabary */
 import Animated, {
     Easing,
     useAnimatedStyle,

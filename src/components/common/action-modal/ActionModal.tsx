@@ -4,7 +4,7 @@ import React from 'react';
 
 /*Local Import*/
 import { ActionModalStyles as styles } from './styles';
-import { colors, IconProps } from '../../theme';
+import { colors, IconProps } from '../../../theme';
 
 /*Icons*/
 import CrossIcon from '@svgs/cross.svg';

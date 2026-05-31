@@ -4,7 +4,7 @@ import React from 'react';
 
 /*Local Import*/
 import { ButtonStyles as styles } from './styles';
-import { colors } from '../../theme';
+import { colors } from '../../../theme';
 
 /** Liabary*/
 import LinearGradient from 'react-native-linear-gradient';

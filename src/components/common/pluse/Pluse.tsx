@@ -1,5 +1,8 @@
+/**React Imports */
 import React, { useEffect } from 'react';
 import { ViewStyle } from 'react-native';
+
+/**Liabary */
 import Animated, {
     Easing,
     useAnimatedStyle,
@@ -7,8 +10,11 @@ import Animated, {
     withRepeat,
     withTiming,
 } from 'react-native-reanimated';
-import { colors } from '../../theme';
 
+/**Local Import */
+import { colors } from '../../../theme';
+
+/**Types */
 type PulseProps = {
     size?: number;
     color?: string;

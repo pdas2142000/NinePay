@@ -3,9 +3,9 @@ import React, { useEffect } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 /*Local Import*/
-import { useToast } from '../../context/toast-context/ToastContext';
+import { useToast } from '../../../context/toast-context/ToastContext';
 import { AppToastStyles as styles } from './styles';
-import { colors, IconProps } from '../../theme';
+import { colors, IconProps } from '../../../theme';
 
 /*Icons*/
 import SuccessIcon from '@svgs/toast_success.svg';
@@ -13,6 +13,7 @@ import ErrorIcon from '@svgs/error_cross.svg';
 import InfoIcon from '@svgs/info.svg';
 import CrossIcon from '@svgs/cross.svg';
 
+/*Liabary*/
 import Animated, {
     useSharedValue,
     useAnimatedStyle,

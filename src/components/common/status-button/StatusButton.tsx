@@ -4,7 +4,7 @@ import React from 'react';
 
 /*Local Import*/
 import { StatusButtonStyles as styles } from './styles';
-import { ms } from '../../theme';
+import { ms } from '../../../theme';
 
 /**Types*/
 interface StatusButtonProps {

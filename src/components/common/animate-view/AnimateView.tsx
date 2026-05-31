@@ -1,5 +1,8 @@
+/**React Imports */
 import React, { memo, useCallback } from 'react';
 import { StyleProp, ViewStyle } from 'react-native';
+
+/**Liabary*/
 import Animated, {
     useSharedValue,
     useAnimatedStyle,
@@ -7,9 +10,9 @@ import Animated, {
     withDelay,
     Easing,
 } from 'react-native-reanimated';
-
 import { useFocusEffect } from '@react-navigation/native';
 
+/**Types */
 interface AnimateViewProps {
     children: React.ReactNode;
     delay?: number;

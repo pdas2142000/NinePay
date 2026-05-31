@@ -1,13 +1,19 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { ListStyles as styles } from './styles';
-import RupeeIcon from '@svgs/rupee.svg';
 import { colors, IconProps } from '../../../theme';
+import { formatWithCommas } from '../../../utils/formatWithCommas';
+
+/**Icons */
+import RupeeIcon from '@svgs/rupee.svg';
 import ArrowUpIcon from '@svgs/arrow-up.svg';
 import PendingIcon from '@svgs/pending.svg';
 import FailedIcon from '@svgs/circle-cross.svg';
-import { formatWithCommas } from '../../../utils/formatWithCommas';
 
+/**Types */
 interface ListProps {
     Data?: {
         id: number;
@@ -20,6 +26,7 @@ interface ListProps {
     };
 }
 
+/**Main export */
 const List: React.FC<ListProps> = ({ Data }) => {
     const status = Data?.status;
 

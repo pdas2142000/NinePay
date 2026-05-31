@@ -4,13 +4,15 @@ import React from 'react';
 
 /**Local Import */
 import { HeaderStyles as styles } from './styles';
-import { colors, IconProps } from '../../theme';
+import { colors, IconProps } from '../../../theme';
 
 /**Services */
-import { goBack } from '../../navigation/navigationService';
+import { goBack } from '../../../navigation/navigationService';
 
 /**Icons */
 import LeftIcon from '@svgs/left.svg';
+
+/**Liabary */
 import Animated, {
     Extrapolation,
     interpolate,

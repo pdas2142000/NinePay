@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { colors, IconProps } from '../../theme';
+import { colors, IconProps } from '../../../theme';
 import { ServiceCardStyles as styles } from './styles';
 
 /***Types */

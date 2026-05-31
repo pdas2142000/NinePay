@@ -4,6 +4,7 @@ import { Text, TouchableOpacity } from 'react-native';
 
 /**Local Import */
 import { ToggleSwitchStyles as styles } from './styles';
+import { colors } from '../../../theme';
 
 /**Liabary */
 import Animated, {
@@ -12,7 +13,6 @@ import Animated, {
     useSharedValue,
     withTiming,
 } from 'react-native-reanimated';
-import { colors } from '../../theme';
 
 /**Types */
 interface ToggleSwitchProps {

@@ -11,7 +11,7 @@ import LottieView from 'lottie-react-native';
 /** Components */
 import Button from '../button/Button';
 import AnimateView from '../animate-view/AnimateView';
-import { replace } from '../../navigation/navigationService';
+import { replace } from '../../../navigation/navigationService';
 
 /**Types */
 interface ThankYouScreenProps {

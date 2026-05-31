@@ -30,7 +30,6 @@ const WorkInProgress: React.FC = () => {
                     />
                 </View>
             </AnimateView>
-
             {/* Text */}
             <AnimateView delay={300} translateY={40} duration={700}>
                 <Text style={styles.np_text}>

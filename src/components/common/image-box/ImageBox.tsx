@@ -7,9 +7,9 @@ import FastImage from 'react-native-fast-image';
 
 /*Local Import*/
 import { ImageBoxStyles as styles } from './styles';
-import { colors, ms } from '../../theme';
+import { colors, ms } from '../../../theme';
 
-/*Types*/ 
+/*Types*/
 interface ImageBoxProps {
     source?: any;
     fallbackSource?: any;

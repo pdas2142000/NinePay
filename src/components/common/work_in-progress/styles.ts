@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms, spacing } from '../../theme';
+import { colors, fonts, ms, spacing } from '../../../theme';
 
 export const WorkInProgressStyles = StyleSheet.create({
     np_container: {
