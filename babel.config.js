@@ -8,8 +8,11 @@ module.exports = {
                 alias: {
                     '@assets': './src/assets',
                     '@images': './src/assets/images',
+                    '@anim': './src/assets/animation',
                     '@svgs': './src/assets/svgs',
-                    '@comp:': './src/components/common',
+                    '@comp': './src/components/common',
+                    '@layout': './src/components/layout',
+                    '@hooks': './src/hooks',
                 },
             },
         ],

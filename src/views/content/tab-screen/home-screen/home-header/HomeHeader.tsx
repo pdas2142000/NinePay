@@ -8,42 +8,28 @@ import { colors, IconProps } from '../../../../../theme';
 import { navigate } from '../../../../../navigation/navigationService';
 
 /**Components */
-import ImageBox from '../../../../../components/image-box/ImageBox';
+import ImageBox from '@comp/image-box/ImageBox';
 
-/**Svgs */
+/**Icons*/
 import SupportIcon from '@svgs/support.svg';
 import BellIcon from '@svgs/bell.svg';
 import LanguageIcon from '@svgs/language.svg';
+
+/**Liabary*/
 import Animated, {
     interpolateColor,
-    useAnimatedProps,
     useAnimatedStyle,
 } from 'react-native-reanimated';
 
 interface HomeHeaderProps {
     scrollY: any;
 }
-const AnimatedLanguageIcon = Animated.createAnimatedComponent(LanguageIcon);
-const AnimatedBellIcon = Animated.createAnimatedComponent(BellIcon);
-const AnimatedSupportIcon = Animated.createAnimatedComponent(SupportIcon);
+
 /**Main Export */
 const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
     const onNavigation = () => {
         navigate('WorkInProgress');
     };
-
-    /**
-     * Header Background Animation
-     */
-    const animatedHeaderStyle = useAnimatedStyle(() => {
-        return {
-            backgroundColor: interpolateColor(
-                scrollY.value,
-                [50, 160],
-                [colors.np_white, colors.np_white],
-            ),
-        };
-    });
 
     /**
      * Text Color Animation
@@ -58,37 +44,8 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
         };
     });
 
-    /**
-     * Icon Box Background Animation
-     */
-    const animatedIconBoxStyle = useAnimatedStyle(() => {
-        return {
-            backgroundColor: interpolateColor(
-                scrollY.value,
-                [0, 10],
-                ['rgba(255,255,255,0.15)', '#F4F4F4'],
-            ),
-        };
-    });
-
-    /**
-     * Icon Color Animation
-     */
-
-    const animatedIconStyle = useAnimatedProps(() => {
-        return {
-            fill: interpolateColor(
-                scrollY.value,
-                [0, 10],
-                [colors.np_primary, colors.np_primary],
-            ),
-        };
-    });
-
     return (
-        <Animated.View
-            style={[styles.np_header_container, animatedHeaderStyle]}
-        >
+        <Animated.View style={[styles.np_header_container]}>
             {/* Left */}
             <Pressable
                 style={styles.np_header_left_box}
@@ -97,7 +54,6 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
                 <View style={styles.np_image_box}>
                     <ImageBox source={require('@images/man.jpg')} />
                 </View>
-
                 <Animated.Text
                     style={[styles.np_header_name, animatedTextStyle]}
                 >
@@ -111,53 +67,28 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
                     </Animated.Text>
                 </Animated.Text>
             </Pressable>
-
-            {/* Right */}
             <View style={styles.np_header_right_box}>
-                {/* Language */}
-                <Animated.View
-                    style={[styles.np_btn_box, animatedIconBoxStyle]}
+                <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={onNavigation}
+                    style={[styles.np_btn_box]}
                 >
-                    <TouchableOpacity
-                        activeOpacity={0.8}
-                        onPress={onNavigation}
-                    >
-                        <AnimatedLanguageIcon
-                            {...IconProps(18)}
-                            animatedProps={animatedIconStyle}
-                        />
-                    </TouchableOpacity>
-                </Animated.View>
-
-                {/* Support */}
-                <Animated.View
-                    style={[styles.np_btn_box, animatedIconBoxStyle]}
+                    <LanguageIcon {...IconProps(18)} fill={colors.np_primary} />
+                </TouchableOpacity>
+                <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={onNavigation}
+                    style={[styles.np_btn_box]}
                 >
-                    <TouchableOpacity
-                        activeOpacity={0.8}
-                        onPress={onNavigation}
-                    >
-                        <AnimatedSupportIcon
-                            {...IconProps(18)}
-                            animatedProps={animatedIconStyle}
-                        />
-                    </TouchableOpacity>
-                </Animated.View>
-
-                {/* Bell */}
-                <Animated.View
-                    style={[styles.np_btn_box, animatedIconBoxStyle]}
+                    <SupportIcon {...IconProps(18)} fill={colors.np_primary} />
+                </TouchableOpacity>
+                <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={onNavigation}
+                    style={[styles.np_btn_box]}
                 >
-                    <TouchableOpacity
-                        activeOpacity={0.8}
-                        onPress={onNavigation}
-                    >
-                        <AnimatedBellIcon
-                            {...IconProps(18)}
-                            animatedProps={animatedIconStyle}
-                        />
-                    </TouchableOpacity>
-                </Animated.View>
+                    <BellIcon {...IconProps(18)} fill={colors.np_primary} />
+                </TouchableOpacity>
             </View>
         </Animated.View>
     );
