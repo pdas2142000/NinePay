@@ -42,7 +42,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
                 <AnimateView delay={100} initialScale={0.7} scale={1}>
                     <View style={styles.np_anim_box}>
                         <LottieView
-                            source={require('../../assets/animation/check.json')}
+                            source={require('../../../assets/animation/check.json')}
                             autoPlay
                             loop
                             style={styles.np_animation}

@@ -14,8 +14,8 @@ import ViewSlashIcon from '@svgs/view_slash.svg';
 import RupeeIcon from '@svgs/rupee.svg';
 
 /**Components */
-import AnimateView from '../../../../../components/animate-view/AnimateView';
-import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
+import AnimateView from '../../../../../components/common/animate-view/AnimateView';
+import ServiceCardButton from '../../../../../components/common/service-card-button/ServiceCardButton';
 
 /**Main Export */
 const WalletInfoCard: React.FC = () => {

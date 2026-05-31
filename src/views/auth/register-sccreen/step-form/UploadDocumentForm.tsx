@@ -10,8 +10,8 @@ import useUploadDocumentViewModel from '../../../../viewmodels/auth-viewmodels/u
 import { UploadDocumentFormProps } from '../../../../models/auth-models/uploadDocument.model';
 
 /**Components */
-import StatusButton from '../../../../components/status-button/StatusButton';
-import Button from '../../../../components/button/Button';
+import StatusButton from '../../../../components/common/status-button/StatusButton';
+import Button from '../../../../components/common/button/Button';
 
 /*Main export*/
 const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({

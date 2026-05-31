@@ -5,9 +5,9 @@ import ContentLayout from '../../../../components/layout/content-layout/ContentL
 import useHistoryScreenViewModel from '../../../../viewmodels/content-viewmodels/history/useHistoryScreenViewModel';
 import FilterIcon from '@svgs/filter.svg';
 import { colors, IconProps } from '../../../../theme';
-import IconButton from '../../../../components/icon-button/IconButton';
-import ToggleButton from '../../../../components/toggle-button/ToggleButton';
-import AnimateView from '../../../../components/animate-view/AnimateView';
+import IconButton from '../../../../components/common/icon-button/IconButton';
+import ToggleButton from '../../../../components/common/toggle-button/ToggleButton';
+import AnimateView from '../../../../components/common/animate-view/AnimateView';
 import List from '../../../../components/common/list/List';
 import { TransactionsData } from '../wallet-screen/transactions/Transactions';
 

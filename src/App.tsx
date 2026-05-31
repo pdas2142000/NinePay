@@ -12,7 +12,7 @@ import NetInfo from '@react-native-community/netinfo';
 import NetworkErrorScreen from '../src/views/onboarding/network-error-screen';
 import AppNavigation from '../src/navigation/stack-navigation';
 import { UserProfileProvider } from '../src/context/user-profile-context/UserProfileContext';
-import AppToast from '../src/components/app-toast/AppToast';
+import AppToast from '../src/components/common/app-toast/AppToast';
 import { navigationRef } from '../src/navigation/navigationService';
 
 /**Context */

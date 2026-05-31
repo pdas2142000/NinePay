@@ -6,7 +6,7 @@ import RegisterScreen from '../views/auth/register-sccreen';
 import HomeScreen from '../views/content/tab-screen/home-screen';
 import WelcomeScreen from '../views/onboarding/welcome-screen';
 import SetNewPasswordScreen from '../views/auth/set-new-password-screen';
-import ThankYouScreen from '../components/thank-you-screen';
+import ThankYouScreen from '../components/common/thank-you-screen';
 import ServicesScreen from '../views/content/tab-screen/services-screen';
 import ProfileScreen from '../views/content/tab-screen/profile-screen';
 
@@ -31,7 +31,7 @@ import HistoryIcon from '@svgs/history.svg';
 import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
-import WorkInProgress from '../components/work_in-progress/WorkInProgress';
+import WorkInProgress from '../components/common/work_in-progress/WorkInProgress';
 import WalletScreen from '../views/content/tab-screen/wallet-screen';
 import SetupYourWallet from '../views/content/stack-screen/setup-your-wallet';
 import HistoryScreen from '../views/content/tab-screen/history-screen';

@@ -9,7 +9,7 @@ import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { CustomTabstyles as styles } from './styles';
 
 /**Component */
-import AnimateView from '../../../components/animate-view/AnimateView';
+import AnimateView from '../../../components/common/animate-view/AnimateView';
 import { colors, fonts, IconProps } from '../../../theme';
 import { BottomTabScreens } from '../../helper';
 

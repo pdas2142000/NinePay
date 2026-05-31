@@ -13,7 +13,7 @@ import LinearGradient from 'react-native-linear-gradient';
 /*Icons*/
 import RightIcon from '@svgs/right.svg';
 import Animated from 'react-native-reanimated';
-import AnimateView from '../../../components/animate-view/AnimateView';
+import AnimateView from '../../../components/common/animate-view/AnimateView';
 
 /*Main export*/
 const WelcomeScreen: React.FC = () => {

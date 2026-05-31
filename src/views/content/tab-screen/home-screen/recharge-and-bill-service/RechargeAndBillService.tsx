@@ -4,7 +4,7 @@ import React from 'react';
 
 /**Local Import */
 import { RechargeAndBillServiceStyles as styles } from './RechargeAndBillServiceStyles';
-import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
+import ServiceCardButton from '../../../../../components/common/service-card-button/ServiceCardButton';
 
 /**Icons */
 import { RechargeAndBillServiceData } from '../helper';

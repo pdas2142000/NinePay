@@ -14,11 +14,11 @@ import {
 } from '../../../../models/auth-models/documentReview.model';
 
 /**Components */
-import ImageBox from '../../../../components/image-box/ImageBox';
-import ActionModal from '../../../../components/action-modal/ActionModal';
+import ImageBox from '../../../../components/common/image-box/ImageBox';
+import ActionModal from '../../../../components/common/action-modal/ActionModal';
 import PreviewImageBox from '../../../../components/modal-content/preview-image-box/PreviewImageBox';
-import Button from '../../../../components/button/Button';
-import StatusButton from '../../../../components/status-button/StatusButton';
+import Button from '../../../../components/common/button/Button';
+import StatusButton from '../../../../components/common/status-button/StatusButton';
 
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';

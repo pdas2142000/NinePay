@@ -19,7 +19,7 @@ import EditIcon from '@svgs/register/pencil.svg';
 import TrashIcon from '@svgs/register/trash.svg';
 
 /*Components*/
-import ActionModal from '../../../action-modal/ActionModal';
+import ActionModal from '../../../common/action-modal/ActionModal';
 import PreviewImageBox from '../../../modal-content/preview-image-box/PreviewImageBox';
 import {
     openCamera,

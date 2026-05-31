@@ -3,7 +3,7 @@ import React from 'react';
 import { colors, IconProps } from '../../../../../theme';
 import { ProfileMenuStyles as styles } from './styles';
 import RightIcon from '@svgs/angle-right.svg';
-import AnimateView from '../../../../../components/animate-view/AnimateView';
+import AnimateView from '../../../../../components/common/animate-view/AnimateView';
 
 type ProfileMenuProps = {
     Data: any;

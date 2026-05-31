@@ -12,9 +12,9 @@ import {
 } from '../../../../components/forms/core/form-builders/businessDetailsBuilder';
 
 /**Components */
-import Button from '../../../../components/button/Button';
-import ActionModal from '../../../../components/action-modal/ActionModal';
-import ToggleSwitch from '../../../../components/toggle-switch/ToggleSwitch';
+import Button from '../../../../components/common/button/Button';
+import ActionModal from '../../../../components/common/action-modal/ActionModal';
+import ToggleSwitch from '../../../../components/common/toggle-switch/ToggleSwitch';
 import { colors, IconProps, ms } from '../../../../theme';
 
 import InfoIcon from '@svgs/info.svg';

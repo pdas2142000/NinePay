@@ -11,7 +11,7 @@ import { ProfileDetailsProps } from '../../../../models/auth-models/profileDetai
 /**Components */
 import DropdownForm from '../../../../components/forms/fields/dropdown-form/DropdownForm';
 import { InputForm } from '../../../../components/forms/fields';
-import Button from '../../../../components/button/Button';
+import Button from '../../../../components/common/button/Button';
 
 /** Main export*/
 const ProfileDetailsForm: React.FC<ProfileDetailsProps> = ({

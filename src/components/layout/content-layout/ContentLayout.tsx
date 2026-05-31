@@ -1,3 +1,4 @@
+/**React Imports */
 import {
     NativeScrollEvent,
     NativeSyntheticEvent,
@@ -7,12 +8,18 @@ import {
     ViewStyle,
 } from 'react-native';
 import React, { RefObject } from 'react';
-import { ContentLayoutStyles as styles } from './styles';
-import Animated, { SharedValue, useSharedValue } from 'react-native-reanimated';
-import HomeHeader from '../../../views/content/tab-screen/home-screen/home-header/HomeHeader';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
-import Header from '../../header/Header';
+
+/*Local Import*/
+import { ContentLayoutStyles as styles } from './styles';
 import { colors } from '../../../theme';
+
+/**Liabary*/
+import Animated, { SharedValue, useSharedValue } from 'react-native-reanimated';
+
+/**Components */
+import HomeHeader from '../../../views/content/tab-screen/home-screen/home-header/HomeHeader';
+import Header from '../../common/header/Header';
 
 interface ContentLayoutProps {
     scrollRef: RefObject<AnimatedScrollView | null>;
@@ -27,7 +34,6 @@ interface ContentLayoutProps {
     scrollStyle?: StyleProp<ViewStyle>;
     contentStyle?: StyleProp<ViewStyle>;
     headerChildren?: React.ReactNode;
-
     refreshing?: boolean;
     onRefresh?: () => void;
     enableRefresh?: boolean;

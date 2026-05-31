@@ -8,7 +8,7 @@ import { colors } from '../../../theme';
 
 /** Liabary*/
 import LottieView from 'lottie-react-native';
-import Button from '../../../components/button/Button';
+import Button from '../../../components/common/button/Button';
 
 /*Main export*/
 const NetworkErrorScreen: React.FC = () => {

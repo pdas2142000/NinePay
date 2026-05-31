@@ -23,7 +23,7 @@ const WorkInProgress: React.FC = () => {
             >
                 <View style={styles.np_animation_box}>
                     <LottieView
-                        source={require('../../assets/animation/work_in_progress.json')}
+                        source={require('../../../assets/animation/work_in_progress.json')}
                         autoPlay
                         loop
                         style={styles.np_animation}

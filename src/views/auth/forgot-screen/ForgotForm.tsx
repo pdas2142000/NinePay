@@ -8,7 +8,7 @@ import { InputForm } from '../../../components/forms/fields';
 import useForgotViewModel from '../../../viewmodels/auth-viewmodels/useForgotViewModel';
 
 /**Components */
-import Button from '../../../components/button/Button';
+import Button from '../../../components/common/button/Button';
 
 /*Main export*/
 const ForgotForm: React.FC = () => {

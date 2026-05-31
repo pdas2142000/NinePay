@@ -9,8 +9,8 @@ import ServiceCard from './service-cards/ServiceCard';
 import Transactions from './transactions/Transactions';
 
 /**Components */
-import AnimateView from '../../../../components/animate-view/AnimateView';
-import AppFooter from '../../../../components/app-footer/AppFooter';
+import AnimateView from '../../../../components/common/animate-view/AnimateView';
+import AppFooter from '../../../../components/common/app-footer/AppFooter';
 import Animated from 'react-native-reanimated';
 import useScrollToTopOnFocus from '../../../../hooks/useScrollToTopOnFocus';
 

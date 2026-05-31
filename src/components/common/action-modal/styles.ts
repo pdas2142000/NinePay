@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, haddingFonts, ms } from '../../theme';
+import { colors, haddingFonts, ms } from '../../../theme';
 import { Dimensions } from 'react-native';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');

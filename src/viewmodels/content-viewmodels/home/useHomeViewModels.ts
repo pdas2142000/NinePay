@@ -11,9 +11,8 @@ import { usePullToRefresh } from '../../../hooks/usePullToRefresh';
 import { WalletStatusType } from '../../../models/content-models/home-model/home.model';
 
 /**Liabary */
-import Animated, { useAnimatedReaction } from 'react-native-reanimated';
+import Animated from 'react-native-reanimated';
 import { useFocusEffect } from '@react-navigation/native';
-import { runOnJS } from 'react-native-worklets';
 
 const useHomeViewModels = () => {
     const { extractUserData } = useAuth();
@@ -33,14 +32,14 @@ const useHomeViewModels = () => {
     /**
      * Update StatusBar
      */
-    const updateStatusBar = useCallback((isDark: boolean) => {
-        StatusBar.setBarStyle(isDark ? 'dark-content' : 'light-content', true);
+    // const updateStatusBar = useCallback((isDark: boolean) => {
+    //     StatusBar.setBarStyle(isDark ? 'dark-content' : 'light-content', true);
 
-        StatusBar.setBackgroundColor(
-            isDark ? colors.np_white : colors.np_primary_dark,
-            true,
-        );
-    }, []);
+    //     StatusBar.setBackgroundColor(
+    //         isDark ? colors.np_white : colors.np_primary_dark,
+    //         true,
+    //     );
+    // }, []);
 
     /**
      * Reset scroll when screen focused
@@ -61,14 +60,14 @@ const useHomeViewModels = () => {
     /**
      * Animated status bar reaction
      */
-    useAnimatedReaction(
-        () => scrollY.value > 50,
-        (isDark, prev) => {
-            if (isDark !== prev) {
-                runOnJS(updateStatusBar)(isDark);
-            }
-        },
-    );
+    // useAnimatedReaction(
+    //     () => scrollY.value > 50,
+    //     (isDark, prev) => {
+    //         if (isDark !== prev) {
+    //             runOnJS(updateStatusBar)(isDark);
+    //         }
+    //     },
+    // );
 
     /**
      * Return

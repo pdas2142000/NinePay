@@ -12,10 +12,10 @@ import useLoginViewModel from '../../../viewmodels/auth-viewmodels/useLoginViewM
 import CheckIcon from '@svgs/check.svg';
 
 /**Components */
-import Button from '../../../components/button/Button';
-import ActionModal from '../../../components/action-modal/ActionModal';
+import Button from '../../../components/common/button/Button';
+import ActionModal from '../../../components/common/action-modal/ActionModal';
 import OtpScreen from '../otp-screen';
-import AnimateView from '../../../components/animate-view/AnimateView';
+import AnimateView from '../../../components/common/animate-view/AnimateView';
 
 /*Main export*/
 const LoginForm: React.FC = () => {
@@ -36,7 +36,7 @@ const LoginForm: React.FC = () => {
         isPending, // login mutation loading state
     } = useLoginViewModel();
 
-    return ( 
+    return (
         <View>
             {LoginBuilder(control).map((item, index) => {
                 if (item.type === 'text' || item.type === 'password') {

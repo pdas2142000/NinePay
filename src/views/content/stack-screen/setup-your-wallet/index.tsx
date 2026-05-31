@@ -9,7 +9,7 @@ import WalletDocument from './WalletDocument';
 import useSetupYourWalletViewModels from '../../../../viewmodels/content-viewmodels/useSetupYourWalletViewModels';
 
 /**Components */
-import AnimateView from '../../../../components/animate-view/AnimateView';
+import AnimateView from '../../../../components/common/animate-view/AnimateView';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 
 /**Main Export */

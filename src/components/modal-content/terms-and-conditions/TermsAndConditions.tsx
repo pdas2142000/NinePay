@@ -15,7 +15,7 @@ import { replace } from '../../../navigation/navigationService';
 import CheckIcon from '@svgs/check.svg';
 
 /*Components*/
-import Button from '../../button/Button';
+import Button from '../../common/button/Button';
 
 /*Liabary*/
 import Pdf from 'react-native-pdf';

@@ -7,7 +7,7 @@ import { HomeBannerStyles as styles } from './HomeBannerStyles';
 import useHomeBannerViewModels from '../../../../../viewmodels/content-viewmodels/home/useHomeBannerViewModels';
 
 /**Components */
-import ImageBox from '../../../../../components/image-box/ImageBox';
+import ImageBox from '../../../../../components/common/image-box/ImageBox';
 
 /**Icons */
 import ApprovedWalletContent from './ApprovedWalletContent';

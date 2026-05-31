@@ -8,7 +8,7 @@ import { colors, IconProps } from '../../../../../theme';
 import { navigate } from '../../../../../navigation/navigationService';
 
 /**Components */
-import ImageBox from '@comp/image-box/ImageBox';
+import ImageBox from '../../../../../components/common/image-box/ImageBox';
 
 /**Icons*/
 import SupportIcon from '@svgs/support.svg';

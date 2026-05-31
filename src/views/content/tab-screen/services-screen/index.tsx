@@ -2,7 +2,7 @@ import { View } from 'react-native';
 import React from 'react';
 import { ServicesScreenStyles as styles } from './styles';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
-import WorkInProgress from '../../../../components/work_in-progress/WorkInProgress';
+import WorkInProgress from '../../../../components/common/work_in-progress/WorkInProgress';
 import useScrollHandler from '../../../../hooks/useScrollHandler';
 
 const ServicesScreen: React.FC = () => {

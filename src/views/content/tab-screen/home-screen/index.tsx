@@ -7,10 +7,10 @@ import { HomeScreenStyles as styles } from './styles';
 import BankingServices from './banking-services/BankingServices';
 import RechargeAndBillService from './recharge-and-bill-service/RechargeAndBillService';
 import PopularServices from './popular-services/PopularServices';
-import AppFooter from '../../../../components/app-footer/AppFooter';
+import AppFooter from '../../../../components/common/app-footer/AppFooter';
 
 /**Components */
-import AnimateView from '../../../../components/animate-view/AnimateView';
+import AnimateView from '../../../../components/common/animate-view/AnimateView';
 
 /**Liabarys */
 import useHomeViewModels from '../../../../viewmodels/content-viewmodels/home/useHomeViewModels';
@@ -26,7 +26,7 @@ const HomeScreen: React.FC = () => {
         scrollRef,
         WalletStatus,
         refreshing,
-        onRefresh, 
+        onRefresh,
     } = useHomeViewModels();
 
     return (

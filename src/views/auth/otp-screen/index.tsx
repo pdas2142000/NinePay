@@ -9,7 +9,7 @@ import { OtpScreenProps } from '../../../models/auth-models/otp.model';
 
 /**Components */
 import { InputForm } from '../../../components/forms/fields';
-import Button from '../../../components/button/Button';
+import Button from '../../../components/common/button/Button';
 import useOtpViewModel from '../../../viewmodels/auth-viewmodels/useOtpViewModel';
 
 /**Main export*/

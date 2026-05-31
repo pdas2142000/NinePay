@@ -12,7 +12,7 @@ import useSetNewPasswordViewModel from '../../../viewmodels/auth-viewmodels/useS
 import { SetNewPasswordFormProps } from '../../../models/auth-models/setNewPassword.model';
 
 /**Components */
-import Button from '../../../components/button/Button';
+import Button from '../../../components/common/button/Button';
 
 /**Main Export */
 const SetNewPasswordForm: React.FC<SetNewPasswordFormProps> = ({

@@ -4,7 +4,7 @@ import React from 'react';
 
 /**Local Import */
 import { BankingServicesStyles as styles } from './BankingServicesStyles';
-import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
+import ServiceCardButton from '../../../../../components/common/service-card-button/ServiceCardButton';
 import { ms } from '../../../../../theme';
 import { servicesRowOne, servicesRowTwo } from '../helper';
 

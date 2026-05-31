@@ -10,8 +10,8 @@ import { navigate } from '../../../../../navigation/navigationService';
 import useWelcomeViewmodel from '../../../../../viewmodels/startup-viewmodels/useWelcomeViewmodel';
 
 /**Components */
-import Pulse from '../../../../../components/pluse/Pluse';
-import AnimateView from '../../../../../components/animate-view/AnimateView';
+import Pulse from '../../../../../components/common/pluse/Pluse';
+import AnimateView from '../../../../../components/common/animate-view/AnimateView';
 
 /**Liabary */
 import Animated from 'react-native-reanimated';

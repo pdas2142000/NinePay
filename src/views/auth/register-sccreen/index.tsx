@@ -11,7 +11,7 @@ import HeaderInfo from './register-header/HeaderInfo';
 import UploadDocumentForm from './step-form/UploadDocumentForm';
 import DocumentReview from './step-form/DocumentReview';
 import ProfileDetailsForm from './step-form/ProfileDetailsForm';
-import AnimateView from '../../../components/animate-view/AnimateView';
+import AnimateView from '../../../components/common/animate-view/AnimateView';
 import useRegisterViewModel from '../../../viewmodels/auth-viewmodels/useRegisterViewModel';
 
 /*Main export*/

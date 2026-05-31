@@ -4,7 +4,7 @@ import React from 'react';
 
 /**Local Import */
 import { PopularServicesStyles as styles } from './PopularServicesStyles';
-import ServiceCardButton from '../../../../../components/service-card-button/ServiceCardButton';
+import ServiceCardButton from '../../../../../components/common/service-card-button/ServiceCardButton';
 import { PopularServicesData } from '../helper';
 
 /**Main Export */

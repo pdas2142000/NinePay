@@ -7,12 +7,12 @@ import { ProfileScreenStyles as styles } from './styles';
 import ProfileMenu from './profile-menu/ProfileMenu';
 import { AccountMenuData, DangerZoneData, SupportData } from './helper';
 import { colors, IconProps } from '../../../../theme';
-import AnimateView from '../../../../components/animate-view/AnimateView';
+import AnimateView from '../../../../components/common/animate-view/AnimateView';
 
 /**Components */
-import ImageBox from '../../../../components/image-box/ImageBox';
-import Pulse from '../../../../components/pluse/Pluse';
-import ActionModal from '../../../../components/action-modal/ActionModal';
+import ImageBox from '../../../../components/common/image-box/ImageBox';
+import Pulse from '../../../../components/common/pluse/Pluse';
+import ActionModal from '../../../../components/common/action-modal/ActionModal';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 
 /**Icons */

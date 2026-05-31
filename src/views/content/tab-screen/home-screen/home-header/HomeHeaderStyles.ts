@@ -8,7 +8,7 @@ export const HomeHeaderStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        backgroundColor: colors.np_primary_dark,
+        backgroundColor: colors.np_white,
 
         // base shadow (only default state)
         shadowColor: colors.np_black,
@@ -52,11 +52,11 @@ export const HomeHeaderStyles = StyleSheet.create({
         width: ms(30),
         height: ms(30),
         borderRadius: ms(8),
-        backgroundColor: colors.np_white + '26',
+        backgroundColor: colors.np_primary + '0D',
         alignItems: 'center',
         justifyContent: 'center',
         borderWidth: ms(0.8),
-        borderColor: colors.np_white + '80',
+        borderColor: colors.np_primary + '0D',
     },
     np_bg_update: {
         backgroundColor: colors.np_white,

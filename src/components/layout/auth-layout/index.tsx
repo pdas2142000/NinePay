@@ -13,7 +13,7 @@ import {
 /** Icons */
 import LeftIcon from '@svgs/left.svg';
 import { colors, IconProps } from '../../../theme';
-import AnimateView from '../../animate-view/AnimateView';
+import AnimateView from '../../common/animate-view/AnimateView';
 
 /*Types*/
 interface AuthLayoutProps {

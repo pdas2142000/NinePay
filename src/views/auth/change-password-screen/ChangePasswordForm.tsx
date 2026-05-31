@@ -9,8 +9,8 @@ import { ChangePasswordFormProps } from '../../../models/auth-models/changePassw
 
 /**Components */
 import { InputForm } from '../../../components/forms/fields';
-import Button from '../../../components/button/Button';
-import ActionModal from '../../../components/action-modal/ActionModal';
+import Button from '../../../components/common/button/Button';
+import ActionModal from '../../../components/common/action-modal/ActionModal';
 import OtpScreen from '../otp-screen';
 
 /*Main export*/

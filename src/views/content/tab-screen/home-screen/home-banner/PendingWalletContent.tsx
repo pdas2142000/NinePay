@@ -8,7 +8,7 @@ import { colors, IconProps } from '../../../../../theme';
 import { navigate } from '../../../../../navigation/navigationService';
 
 /**Components */
-import AnimateView from '../../../../../components/animate-view/AnimateView';
+import AnimateView from '../../../../../components/common/animate-view/AnimateView';
 
 /**Icons */
 import LanguageIcon from '@svgs/language.svg';

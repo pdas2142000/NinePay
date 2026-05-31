@@ -13,8 +13,8 @@ import ServiceBalance from '@svgs/service-balance.svg';
 import RupeeIcon from '@svgs/rupee.svg';
 
 /**Components */
-import Pulse from '../../../../../components/pluse/Pluse';
-import AnimateView from '../../../../../components/animate-view/AnimateView';
+import Pulse from '../../../../../components/common/pluse/Pluse';
+import AnimateView from '../../../../../components/common/animate-view/AnimateView';
 import LottieView from 'lottie-react-native';
 
 const ServiceCard: React.FC = () => {

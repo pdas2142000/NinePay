@@ -16,7 +16,7 @@ import { ProfileDetailsFormValues } from '../../../../models/auth-models/profile
 import DownIcon from '@svgs/down.svg';
 
 /**Components */
-import ActionModal from '../../../action-modal/ActionModal';
+import ActionModal from '../../../common/action-modal/ActionModal';
 
 interface DropdownItem {
     id: string;
