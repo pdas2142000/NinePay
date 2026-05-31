@@ -9,19 +9,19 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import NetInfo from '@react-native-community/netinfo';
 
 /** Local Imports */
-import NetworkErrorScreen from './src/views/onboarding/network-error-screen';
-import AppNavigation from './src/navigation/stack-navigation';
-import { UserProfileProvider } from './src/context/user-profile-context/UserProfileContext';
-import AppToast from './src/components/app-toast/AppToast';
-import { navigationRef } from './src/navigation/navigationService';
+import NetworkErrorScreen from '../src/views/onboarding/network-error-screen';
+import AppNavigation from '../src/navigation/stack-navigation';
+import { UserProfileProvider } from '../src/context/user-profile-context/UserProfileContext';
+import AppToast from '../src/components/app-toast/AppToast';
+import { navigationRef } from '../src/navigation/navigationService';
 
 /**Context */
-import { ToastProvider } from './src/context/toast-context/ToastContext';
-import { AuthProvider } from './src/context/auth-context/AuthContext';
-import { linking } from './src/navigation/linking';
+import { ToastProvider } from '../src/context/toast-context/ToastContext';
+import { AuthProvider } from '../src/context/auth-context/AuthContext';
+import { linking } from '../src/navigation/linking';
 import { StatusBar } from 'react-native';
-import { colors } from './src/theme';
-import { AuthOtpProvider } from './src/context/auth-otp-context/AuthOtpContext';
+import { colors } from '../src/theme';
+import { AuthOtpProvider } from '../src/context/auth-otp-context/AuthOtpContext';
 
 /**
  * App Entry Point

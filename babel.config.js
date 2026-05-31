@@ -9,6 +9,7 @@ module.exports = {
                     '@assets': './src/assets',
                     '@images': './src/assets/images',
                     '@svgs': './src/assets/svgs',
+                    '@comp:': './src/components/common',
                 },
             },
         ],

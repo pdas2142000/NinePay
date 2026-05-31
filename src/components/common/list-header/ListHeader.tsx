@@ -8,7 +8,7 @@ import { colors, IconProps } from '../../../theme';
 
 /**Icons */
 import RightIcon from '@svgs/angle-right.svg';
-import AnimateView from '../../animate-view/AnimateView';
+import AnimateView from '@comp/animate-view/AnimateView';
 
 /**Types */
 interface ListHeaderProps {
