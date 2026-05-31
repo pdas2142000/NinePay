@@ -1,5 +1,6 @@
 package com.ninepay
 
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
@@ -17,23 +18,41 @@ class ImageTimestampModule(
 
     override fun getName() = "ImageTimestamp"
 
-    @ReactMethod
+   @ReactMethod
     fun addTimestamp(
         imagePath: String,
         promise: Promise
     ) {
         try {
-            val bitmap =
-                BitmapFactory.decodeFile(imagePath)
+            // 1. CLEAN THE PATH: Remove "file://" prefix if it exists
+            val cleanPath = imagePath.replace("file://", "")
+
+            // 2. Decode the file using the cleaned raw path
+            val originalBitmap = BitmapFactory.decodeFile(cleanPath)
+
+            if (originalBitmap == null) {
+                promise.reject(
+                    "BITMAP_ERROR",
+                    "Unable to decode image at path: $cleanPath"
+                )
+                return
+            }
+
+            // ... Your remaining code stays exactly the same ...
+            val bitmap = originalBitmap.copy(
+                Bitmap.Config.ARGB_8888,
+                true
+            )
 
             val canvas = Canvas(bitmap)
 
             val paint = Paint().apply {
                 color = Color.WHITE
-                textSize = 40f
+                textSize = bitmap.width * 0.04f
                 isAntiAlias = true
+
                 setShadowLayer(
-                    5f,
+                    8f,
                     2f,
                     2f,
                     Color.BLACK
@@ -60,17 +79,22 @@ class ImageTimestampModule(
 
             FileOutputStream(outputFile).use {
                 bitmap.compress(
-                    android.graphics.Bitmap.CompressFormat.JPEG,
-                    90,
+                    Bitmap.CompressFormat.JPEG,
+                    95,
                     it
                 )
             }
 
-            promise.resolve(outputFile.absolutePath)
+            // 3. RECOMMENDATION: Pre-prepend 'file://' here so React Native <Image> component reads it seamlessly
+            promise.resolve("file://${outputFile.absolutePath}")
+
         } catch (e: Exception) {
+            e.printStackTrace()
+
             promise.reject(
                 "TIMESTAMP_ERROR",
-                e.message
+                e.message,
+                e
             )
         }
     }

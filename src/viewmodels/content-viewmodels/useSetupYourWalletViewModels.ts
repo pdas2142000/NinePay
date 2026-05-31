@@ -218,8 +218,6 @@ const useSetupYourWalletViewModels = () => {
                 },
             };
 
-            setIsWalletFormFill(true);
-
             setUpWalletMutate(
                 { payload, userId },
                 {

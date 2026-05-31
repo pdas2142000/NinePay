@@ -1,5 +1,11 @@
 /**React Imports */
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import {
+    View,
+    Text,
+    TouchableOpacity,
+    Image,
+    NativeModules,
+} from 'react-native';
 import React, { useState } from 'react';
 
 /*Local Import*/
@@ -26,6 +32,8 @@ import {
     openGallery,
 } from '../../../../services/media/image.service';
 import { formatFileSize } from '../../../../utils/formatFileSize';
+
+const { ImageTimestamp } = NativeModules;
 
 /*Types*/
 interface FileUploadFormProps {
@@ -89,9 +97,29 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             if (!image) {
                 return;
             }
+            let finalImage = { ...image };
 
+            // Check if this component instance is processing 'shop_photo'
+            if (name === 'shop_photo') {
+                try {
+                    // Apply native timestamp onto the image path
+                    const stampedPath = await ImageTimestamp.addTimestamp(
+                        image.path,
+                    );
+
+                    // Update the path variables inside the image object
+                    finalImage.path = stampedPath;
+                } catch (timestampError) {
+                    console.log(
+                        'Failed to apply timestamp, fallback to raw image:',
+                        timestampError,
+                    );
+                    // Fallback to original image if native module throws an unexpected error
+                    finalImage = image;
+                }
+            }
             // replace previous image
-            onChange(image);
+            onChange(finalImage);
 
             /** reset upload */
             onResetUpload?.();
