@@ -7,6 +7,5 @@ export const HistoryScreenStyles = StyleSheet.create({
         flex: 1,
         marginTop: ms(20),
         paddingHorizontal: ms(16),
-        gap: ms(10),
     },
 });

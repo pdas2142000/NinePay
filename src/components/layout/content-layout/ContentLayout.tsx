@@ -38,6 +38,7 @@ interface ContentLayoutProps {
     onRefresh?: () => void;
     enableRefresh?: boolean;
     headerBottomContent?: React.ReactNode;
+    isScrollWhenLoading?: boolean;
 }
 
 const ContentLayout: React.FC<ContentLayoutProps> = ({
@@ -57,6 +58,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     onRefresh,
     enableRefresh = false,
     headerBottomContent,
+    isScrollWhenLoading,
 }) => {
     const defaultScrollY = useSharedValue(0);
     return (
@@ -87,6 +89,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                 style={scrollStyle}
                 contentContainerStyle={[styles.np_scroll_content, contentStyle]}
                 keyboardShouldPersistTaps="always"
+                scrollEnabled={!isScrollWhenLoading}
                 refreshControl={
                     enableRefresh ? (
                         <RefreshControl

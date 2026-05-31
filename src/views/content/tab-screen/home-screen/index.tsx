@@ -16,6 +16,7 @@ import AnimateView from '../../../../components/common/animate-view/AnimateView'
 import useHomeViewModels from '../../../../viewmodels/content-viewmodels/home/useHomeViewModels';
 import HomeBanner from './home-banner/HomeBanner';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
+import { HomeSkeleton } from './HomeSkeleton';
 
 /**Main export */
 const HomeScreen: React.FC = () => {
@@ -29,6 +30,8 @@ const HomeScreen: React.FC = () => {
         onRefresh,
     } = useHomeViewModels();
 
+    const isLoading = false;
+
     return (
         <ContentLayout
             {...{
@@ -40,54 +43,61 @@ const HomeScreen: React.FC = () => {
                 refreshing: refreshing,
                 onRefresh: onRefresh,
                 enableRefresh: true,
+                isScrollWhenLoading: isLoading,
             }}
         >
-            <AnimateView
-                delay={100}
-                duration={500}
-                translateY={-20}
-                opacityValue={1}
-                initialScale={0.98}
-            >
-                <HomeBanner
-                    {...{
-                        WalletStatus,
-                    }}
-                />
-            </AnimateView>
-            <View style={styles.np_inner_container}>
-                {/* Banking Services */}
-                <AnimateView
-                    {...{
-                        delay: 250,
-                        duration: 500,
-                        translateY: 25,
-                    }}
-                >
-                    <BankingServices />
-                </AnimateView>
+            {isLoading ? (
+                <HomeSkeleton />
+            ) : (
+                <>
+                    <AnimateView
+                        delay={100}
+                        duration={500}
+                        translateY={-20}
+                        opacityValue={1}
+                        initialScale={0.98}
+                    >
+                        <HomeBanner
+                            {...{
+                                WalletStatus,
+                            }}
+                        />
+                    </AnimateView>
+                    <View style={styles.np_inner_container}>
+                        {/* Banking Services */}
+                        <AnimateView
+                            {...{
+                                delay: 250,
+                                duration: 500,
+                                translateY: 25,
+                            }}
+                        >
+                            <BankingServices />
+                        </AnimateView>
 
-                {/* Recharge & Bill Services */}
-                <AnimateView
-                    {...{
-                        delay: 300,
-                        duration: 500,
-                        translateY: 25,
-                    }}
-                >
-                    <RechargeAndBillService />
-                </AnimateView>
-                <AnimateView
-                    {...{
-                        delay: 450,
-                        duration: 500,
-                        translateY: 25,
-                    }}
-                >
-                    <PopularServices />
-                </AnimateView>
-                <AppFooter />
-            </View>
+                        {/* Recharge & Bill Services */}
+                        <AnimateView
+                            {...{
+                                delay: 300,
+                                duration: 500,
+                                translateY: 25,
+                            }}
+                        >
+                            <RechargeAndBillService />
+                        </AnimateView>
+                        <AnimateView
+                            {...{
+                                delay: 450,
+                                duration: 500,
+                                translateY: 25,
+                            }}
+                        >
+                            <PopularServices />
+                        </AnimateView>
+                        <AppFooter />
+                    </View>
+                </>
+            )}
         </ContentLayout>
     );
 };

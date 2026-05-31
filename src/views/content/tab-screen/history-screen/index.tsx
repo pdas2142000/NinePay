@@ -7,13 +7,16 @@ import FilterIcon from '@svgs/filter.svg';
 import { colors, IconProps } from '../../../../theme';
 import IconButton from '../../../../components/common/icon-button/IconButton';
 import ToggleButton from '../../../../components/common/toggle-button/ToggleButton';
-import AnimateView from '../../../../components/common/animate-view/AnimateView';
 import List from '../../../../components/common/list/List';
 import { TransactionsData } from '../wallet-screen/transactions/Transactions';
+import { AnimatedFlatList } from '../../../../components/common/animated-list/AnimatedList';
+import HistorySkeleton from './history-skeleton/HistorySkeleton';
 
 const HistoryScreen: React.FC = () => {
     const { scrollY, onScroll, scrollRef, selectedType, setSelectedType } =
         useHistoryScreenViewModel();
+
+    const isLoading = true;
     return (
         <ContentLayout
             {...{
@@ -22,6 +25,7 @@ const HistoryScreen: React.FC = () => {
                 scrollY: scrollY,
                 scrollRef: scrollRef,
                 enableRefresh: true,
+                isScrollWhenLoading: isLoading,
                 headerChildren: (
                     <IconButton
                         {...{
@@ -48,27 +52,20 @@ const HistoryScreen: React.FC = () => {
                 ),
             }}
         >
-            <View style={styles.np_transactions_list_container} >
-                {TransactionsData?.map((item, index) => {
-                    return (
-                        <AnimateView
-                            key={index}
-                            translateY={20}
-                            opacityValue={1}
-                            initialScale={0.96}
-                            scale={1}
-                            duration={450}
-                            delay={index * 100} // stagger animation
-                        >
-                            <List
-                                {...{
-                                    Data: item,
-                                }}
-                            />
-                        </AnimateView>
-                    );
-                })}
-            </View>
+            {isLoading ? (
+                <HistorySkeleton />
+            ) : (
+                <View style={styles.np_transactions_list_container}>
+                    <AnimatedFlatList
+                        data={TransactionsData}
+                        keyExtractor={(item) => item.id.toString()}
+                        showsVerticalScrollIndicator={false}
+                        renderItem={({ item }) => <List Data={item} />}
+                        scrollEnabled={false}
+                        itemSpacing={15}
+                    />
+                </View>
+            )}
         </ContentLayout>
     );
 };

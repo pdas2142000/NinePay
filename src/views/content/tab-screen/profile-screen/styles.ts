@@ -5,6 +5,7 @@ export const ProfileScreenStyles = StyleSheet.create({
     np_content: {
         flex: 1,
         paddingHorizontal: ms(16),
+        paddingBottom: ms(15),
     },
     np_profile_banner: {
         width: '100%',
@@ -91,6 +92,7 @@ export const ProfileScreenStyles = StyleSheet.create({
     np_menu_container: {
         marginTop: ms(30),
         gap: ms(16),
+        flexGrow: 1,
     },
 
     modalContent: {

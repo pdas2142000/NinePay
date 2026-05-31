@@ -13,38 +13,46 @@ import AnimateView from '../../../../components/common/animate-view/AnimateView'
 import AppFooter from '../../../../components/common/app-footer/AppFooter';
 import Animated from 'react-native-reanimated';
 import useScrollToTopOnFocus from '../../../../hooks/useScrollToTopOnFocus';
+import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
     const scrollRef = useRef<Animated.ScrollView>(null);
 
     useScrollToTopOnFocus(scrollRef);
+
+    const isLoading = false;
     return (
         <View style={styles.np_container}>
             <Animated.ScrollView
                 ref={scrollRef}
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.np_scroll_view}
+                scrollEnabled={!isLoading}
             >
-                <View style={styles.np_content}>
-                    <AnimateView
-                        {...{
-                            translateY: -20,
-                            duration: 450,
-                            delay: 100,
-                        }}
-                    >
-                        <WalletInfoCard />
-                    </AnimateView>
-                    {/* Services Cards */}
-                    <ServiceCard />
+                {isLoading ? (
+                    <WalletSkeleton />
+                ) : (
+                    <View style={styles.np_content}>
+                        <AnimateView
+                            {...{
+                                translateY: -20,
+                                duration: 450,
+                                delay: 100,
+                            }}
+                        >
+                            <WalletInfoCard />
+                        </AnimateView>
+                        {/* Services Cards */}
+                        <ServiceCard />
 
-                    {/* Transactions */}
-                    <Transactions />
+                        {/* Transactions */}
+                        <Transactions />
 
-                    {/* App Footer */}
-                    <AppFooter />
-                </View>
+                        {/* App Footer */}
+                        <AppFooter />
+                    </View>
+                )}
             </Animated.ScrollView>
         </View>
     );
