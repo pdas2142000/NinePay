@@ -4,6 +4,7 @@ import { colors, IconProps } from '../../../../../theme';
 import { ProfileMenuStyles as styles } from './styles';
 import RightIcon from '@svgs/angle-right.svg';
 import AnimateView from '../../../../../components/common/animate-view/AnimateView';
+import { navigate } from '../../../../../navigation/navigationService';
 
 type ProfileMenuProps = {
     Data: any;
@@ -20,12 +21,16 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
     setModalType,
     setIsModalVisible,
 }) => {
-    const onButtonClick = (type: string) => {
+    const onButtonClick = (type: string, nav: any) => {
         if (isDenger) {
             setModalType(type);
             setIsModalVisible(true);
         } else {
-            console.log('object');
+            if (nav) {
+                navigate(nav);
+            } else {
+                console.log('Navigation route is empty');
+            }
         }
     };
     return (
@@ -48,7 +53,9 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
                         <TouchableOpacity
                             style={styles.np_profile_btn}
                             activeOpacity={0.5}
-                            onPress={() => onButtonClick(item?.type)}
+                            onPress={() =>
+                                onButtonClick(item?.type, item?.screenName)
+                            }
                         >
                             <View style={styles.np_profile_btn_container}>
                                 <Icon

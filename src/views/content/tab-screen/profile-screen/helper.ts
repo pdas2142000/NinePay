@@ -3,8 +3,6 @@ import BellIcon from '@svgs/bell-notification.svg';
 import ProfileDetailsIcon from '@svgs/user-gear.svg';
 import HelpCenterIcon from '@svgs/user-headset.svg';
 import ContactUsIcon from '@svgs/phone-call.svg';
-import LogoutIcon from '@svgs/logout.svg';
-import TrashIcon from '@svgs/trash.svg';
 
 export const AccountMenuData = [
     {
@@ -16,6 +14,7 @@ export const AccountMenuData = [
         screen: '',
         navIcon: true,
         type: 'profile',
+        screenName: '',
     },
     {
         id: 2,
@@ -26,6 +25,7 @@ export const AccountMenuData = [
         screen: 'NotificationScreen',
         navIcon: true,
         type: 'notification',
+        screenName: '',
     },
 ];
 
@@ -39,6 +39,7 @@ export const SupportData = [
         screen: '',
         navIcon: true,
         type: 'help',
+        screenName: 'HelpCenter',
     },
     {
         id: 2,
@@ -49,30 +50,6 @@ export const SupportData = [
         screen: '',
         navIcon: true,
         type: 'contact',
-    },
-];
-
-export const DangerZoneData = [
-    {
-        id: 1,
-        menu: 'Logout',
-        size: ms(15),
-        icon: LogoutIcon,
-        isLine: true,
-        screen: '',
-        navIcon: false,
-        isDenger: true,
-        type: 'logout',
-    },
-    {
-        id: 2,
-        menu: 'Delete Account',
-        size: ms(15),
-        icon: TrashIcon,
-        isLine: false,
-        screen: '',
-        navIcon: false,
-        isDenger: true,
-        type: 'delete',
+        screenName: '',
     },
 ];

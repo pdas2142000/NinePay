@@ -37,6 +37,7 @@ import SetupYourWallet from '../views/content/stack-screen/setup-your-wallet';
 import HistoryScreen from '../views/content/tab-screen/history-screen';
 import TransactionHistoryScreen from '../views/content/stack-screen/transaction-history-screen';
 import OtpConsent from '../views/auth/otp-consent';
+import HelpCenter from '../views/content/stack-screen/help-center';
 
 /**
  * Auth stack Screens
@@ -111,6 +112,11 @@ export const MainScreens: MainScreenConfig[] = [
     {
         name: 'ThankYouScreen',
         component: ThankYouScreen,
+        options: { animation: 'fade' },
+    },
+    {
+        name: 'HelpCenter',
+        component: HelpCenter,
         options: { animation: 'fade' },
     },
 ];

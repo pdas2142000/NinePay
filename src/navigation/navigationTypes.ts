@@ -35,6 +35,7 @@ export type ContentStackParamList = {
         subtext?: string;
         isHome?: boolean;
     };
+    HelpCenter: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();
