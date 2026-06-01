@@ -9,6 +9,8 @@ import useForgotViewModel from '../../../viewmodels/auth-viewmodels/useForgotVie
 
 /**Components */
 import Button from '../../../components/common/button/Button';
+import ActionModal from '../../../components/common/action-modal/ActionModal';
+import OtpScreen from '../otp-screen';
 
 /*Main export*/
 const ForgotForm: React.FC = () => {
@@ -20,6 +22,9 @@ const ForgotForm: React.FC = () => {
         handleSubmit, // form submit handler
         onSubmit, // forgot password submit function
         isPending, // API loading state
+        otpModal,
+        setOtpModal,
+        onModalClose,
     } = useForgotViewModel();
 
     return (
@@ -37,6 +42,23 @@ const ForgotForm: React.FC = () => {
                     disabled: isPending,
                 }}
             />
+            <ActionModal
+                {...{
+                    isModalVisible: otpModal,
+                    setIsModalVisible: setOtpModal,
+                    header: 'Verify OTP',
+                    onCloseModal: onModalClose,
+                    isModalCenter: false,
+                    isShowCloseButton: false,
+                }}
+            >
+                <OtpScreen
+                    {...{
+                        setOtpModal,
+                        isForgotPassword: true,
+                    }}
+                />
+            </ActionModal>
         </View>
     );
 };

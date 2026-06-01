@@ -57,7 +57,7 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
                 {...{
                     isModalVisible: otpModal,
                     setIsModalVisible: setOtpModal,
-                    header: 'Verifay OTP',
+                    header: 'Verify OTP',
                     onCloseModal: onModalClose,
                     isModalCenter: false,
                     isShowCloseButton: false,
