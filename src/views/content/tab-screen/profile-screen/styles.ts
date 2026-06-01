@@ -87,7 +87,8 @@ export const ProfileScreenStyles = StyleSheet.create({
     np_status_text: {
         color: colors.np_white,
         fontFamily: fonts.Font_600,
-        fontSize: ms(10),
+        fontSize: ms(11),
+        textTransform: 'capitalize',
     },
     np_menu_container: {
         marginTop: ms(30),

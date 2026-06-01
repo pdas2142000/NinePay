@@ -32,8 +32,10 @@ const ProfileScreen: React.FC = () => {
         scrollY,
         onScroll,
         scrollRef,
+        userData,
     } = useProfileViewModels();
     const isLoading = false;
+
     return (
         <>
             <ContentLayout
@@ -90,12 +92,12 @@ const ProfileScreen: React.FC = () => {
                                             <Text
                                                 style={styles.np_profile_name}
                                             >
-                                                Pratik kumar das
+                                                {userData.userName || ''}
                                             </Text>
                                             <Text
                                                 style={styles.np_profile_email}
                                             >
-                                                Pdas2142000@gmail.com
+                                                {userData.userEmail || ''}
                                             </Text>
                                         </View>
                                     </AnimateView>
@@ -159,7 +161,8 @@ const ProfileScreen: React.FC = () => {
                                                             styles.np_shop_name
                                                         }
                                                     >
-                                                        SHP1000002
+                                                        {userData.userDisplayId ||
+                                                            ''}
                                                     </Text>
                                                 </View>
                                             </AnimateView>
@@ -183,7 +186,8 @@ const ProfileScreen: React.FC = () => {
                                             />
 
                                             <Text style={styles.np_status_text}>
-                                                Retailer
+                                                {userData.userRole?.toLocaleLowerCase() ||
+                                                    '--'}
                                             </Text>
                                         </View>
                                     </AnimateView>
@@ -216,17 +220,24 @@ const ProfileScreen: React.FC = () => {
                                 />
                             </AnimateView>
                         </View>
-                        <StatusButton
-                            {...{
-                                onPress: () => {
-                                    setModalType('logout');
-                                    setIsModalVisible(true);
-                                },
-                                Color: colors.np_error + '12',
-                                textColor: colors.np_error,
-                                text: 'Log Out',
-                            }}
-                        />
+                        <AnimateView
+                            delay={800}
+                            duration={550}
+                            translateY={25}
+                            initialScale={0.9}
+                        >
+                            <StatusButton
+                                {...{
+                                    onPress: () => {
+                                        setModalType('logout');
+                                        setIsModalVisible(true);
+                                    },
+                                    Color: colors.np_error + '12',
+                                    textColor: colors.np_error,
+                                    text: 'Log Out',
+                                }}
+                            />
+                        </AnimateView>
                     </View>
                 )}
             </ContentLayout>

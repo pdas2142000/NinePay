@@ -9,6 +9,16 @@ const useProfileViewModels = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
 
     const { logout } = useAuth();
+    const { extractUserData } = useAuth();
+
+    const userData = {
+        userName: extractUserData()?.name || '',
+        userEmail: extractUserData()?.email || '',
+        userDisplayId: extractUserData()?.['cognito:username'] || null,
+        userRole: extractUserData()?.['cognito:groups']
+            ? extractUserData()?.['cognito:groups'][0]
+            : '',
+    };
 
     return {
         isModalVisible,
@@ -19,6 +29,7 @@ const useProfileViewModels = () => {
         onScroll,
         scrollRef,
         logout,
+        userData,
     };
 };
 
