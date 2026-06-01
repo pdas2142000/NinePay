@@ -21,3 +21,7 @@ export interface HelpCenterBuilderItem {
     size?: number;
     options: DropdownItem[];
 }
+
+export interface IssueDetailsFormProps {
+    setIsAttachmentShow: React.Dispatch<React.SetStateAction<boolean>>;
+}

@@ -4,9 +4,16 @@ import { HelpCenterStyles as styles } from './styles';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import useHelpCenterViewModal from '../../../../viewmodels/content-viewmodels/help-center/useHelpCenterViewModal';
 import IssueDetailsForm from './IssueDetailsForm';
+import AttachmentForm from './AttachmentForm';
 
 const HelpCenter: React.FC = () => {
-    const { onScroll, scrollRef, scrollY } = useHelpCenterViewModal();
+    const {
+        onScroll,
+        scrollRef,
+        scrollY,
+        isAttachmentShow,
+        setIsAttachmentShow,
+    } = useHelpCenterViewModal();
     return (
         <ContentLayout
             {...{
@@ -22,15 +29,25 @@ const HelpCenter: React.FC = () => {
             <>
                 <View style={styles.np_header_box}>
                     <Text style={styles.np_text_header}>
-                        Tell Us About Your Issue
+                        {isAttachmentShow
+                            ? 'Add Supporting Evidence (Optional)'
+                            : 'Tell Us About Your Issue'}
                     </Text>
                     <Text style={styles.np_text_sub_header}>
-                        Select a category and subcategory, then briefly describe
-                        your issue
+                        {isAttachmentShow
+                            ? 'Upload photos, videos, or audio to help explain your issue.'
+                            : 'Select a category and subcategory, then briefly describe your issue.'}
                     </Text>
                 </View>
-
-                <IssueDetailsForm />
+                {isAttachmentShow ? (
+                    <AttachmentForm />
+                ) : (
+                    <IssueDetailsForm
+                        {...{
+                            setIsAttachmentShow,
+                        }}
+                    />
+                )}
             </>
         </ContentLayout>
     );
