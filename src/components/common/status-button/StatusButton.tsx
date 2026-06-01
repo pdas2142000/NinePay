@@ -1,10 +1,10 @@
 /**React Imports */
-import { ActivityIndicator, Text, TouchableOpacity } from 'react-native';
+import { Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
 import { StatusButtonStyles as styles } from './styles';
-import { ms } from '../../../theme';
+import Spinner from '../spinner/Spinner';
 
 /**Types*/
 interface StatusButtonProps {
@@ -39,7 +39,7 @@ const StatusButton: React.FC<StatusButtonProps> = ({
             disabled={isDesabled}
         >
             {loading ? (
-                <ActivityIndicator size={ms(20)} color={textColor} />
+                <Spinner />
             ) : (
                 <Text style={[styles.np_back_text, { color: textColor }]}>
                     {text || 'Back'}

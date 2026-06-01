@@ -1,22 +1,30 @@
+/**React Imports */
 import { View } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { HistoryScreenStyles as styles } from './styles';
-import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import useHistoryScreenViewModel from '../../../../viewmodels/content-viewmodels/history/useHistoryScreenViewModel';
-import FilterIcon from '@svgs/filter.svg';
 import { colors, IconProps } from '../../../../theme';
-import IconButton from '../../../../components/common/icon-button/IconButton';
-import ToggleButton from '../../../../components/common/toggle-button/ToggleButton';
-import List from '../../../../components/common/list/List';
 import { TransactionsData } from '../wallet-screen/transactions/Transactions';
-import { AnimatedFlatList } from '../../../../components/common/animated-list/AnimatedList';
 import HistorySkeleton from './history-skeleton/HistorySkeleton';
 
+/**Components */
+import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
+import { AnimatedFlatList } from '../../../../components/common/animated-list/AnimatedList';
+import List from '../../../../components/common/list/List';
+import IconButton from '../../../../components/common/icon-button/IconButton';
+import ToggleButton from '../../../../components/common/toggle-button/ToggleButton';
+
+/**Icons */
+import FilterIcon from '@svgs/filter.svg';
+
+/**Main Export */
 const HistoryScreen: React.FC = () => {
     const { scrollY, onScroll, scrollRef, selectedType, setSelectedType } =
         useHistoryScreenViewModel();
 
-    const isLoading = true;
+    const isLoading = false;
     return (
         <ContentLayout
             {...{
@@ -50,6 +58,7 @@ const HistoryScreen: React.FC = () => {
                         onChange={setSelectedType}
                     />
                 ),
+                contentStyle: styles.np_content_container,
             }}
         >
             {isLoading ? (

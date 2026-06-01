@@ -1,5 +1,5 @@
 /**React Imports */
-import { Text, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
@@ -8,6 +8,7 @@ import { colors } from '../../../theme';
 
 /** Liabary*/
 import LinearGradient from 'react-native-linear-gradient';
+import Spinner from '../spinner/Spinner';
 
 /*Types*/
 interface ButtonProps {
@@ -39,7 +40,10 @@ const Button: React.FC<ButtonProps> = ({
                 style={styles.np_button}
             >
                 {loading ? (
-                    <ActivityIndicator color={colors.np_white} />
+                    <Spinner
+                        color={colors.np_orange}
+                        backgroundColor={colors.np_white}
+                    />
                 ) : (
                     <Text style={styles.np_text}>{title}</Text>
                 )}
