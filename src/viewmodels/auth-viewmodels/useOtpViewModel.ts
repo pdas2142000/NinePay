@@ -26,7 +26,7 @@ import {
 } from '@eabdullazyanov/react-native-sms-user-consent';
 
 /**Main Export */
-const useOtpViewModel = ({ setOtpModal,isForgotPassword }: OtpScreenProps) => {
+const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
     /**
      * Form Hook
      */
@@ -109,8 +109,7 @@ const useOtpViewModel = ({ setOtpModal,isForgotPassword }: OtpScreenProps) => {
         };
         mutate(payload, {
             onSuccess: (res) => {
-                if(isForgotPassword){
-                    
+                if (isForgotPassword) {
                 }
                 const token = res?.accessToken;
                 login({
@@ -118,7 +117,6 @@ const useOtpViewModel = ({ setOtpModal,isForgotPassword }: OtpScreenProps) => {
                     user: res || null,
                 });
                 showToast('success', 'OTP verified successfully');
-                setOtpModal(false);
                 clearAuthData();
             },
             onError: (error) => {

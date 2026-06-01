@@ -7,11 +7,6 @@ import { useForm } from 'react-hook-form';
 
 /**Local Import*/
 import { LoginSchema } from '../../components/forms/core';
-import {
-    getRememberLogin,
-    removeRememberLogin,
-    saveRememberLogin,
-} from '../../storage/remember.storage';
 import { navigate } from '../../navigation/navigationService';
 import { LoginFormValues } from '../../models/auth-models/login.model';
 import { useLoginUserQuery } from '../../services/auth/auth.query';
@@ -45,30 +40,6 @@ const useLoginViewModel = () => {
     const phoneNumber = watch('userId');
 
     /**
-     * Load remembered data
-     */
-    const loadRememberedData = useCallback(async () => {
-        try {
-            const data = await getRememberLogin();
-
-            if (data?.remember) {
-                setValue('userId', data.userId);
-                setValue('password', data.password);
-                setRemember(true);
-            }
-        } catch (error) {
-            console.log('loadRememberedData Error:', error);
-        }
-    }, [setValue]);
-
-    /**
-     * Load data only once
-     */
-    useEffect(() => {
-        loadRememberedData();
-    }, [loadRememberedData]);
-
-    /**
      * Handle form submit
      */
     const onSubmit = async (data: LoginFormValues) => {
@@ -86,19 +57,6 @@ const useLoginViewModel = () => {
                     password: data?.password,
                 });
                 try {
-                    /**
-                     * Remember login
-                     */
-                    if (remember) {
-                        await saveRememberLogin({
-                            userId: data.userId,
-                            password: data.password,
-                            remember: true,
-                        });
-                    } else {
-                        await removeRememberLogin();
-                    }
-
                     /**
                      * Forced password change
                      */
@@ -156,7 +114,6 @@ const useLoginViewModel = () => {
     useEffect(() => {
         setValue('userId', 'R4355OD8094');
         setValue('password', 'Pratik2000@');
-        // setValue('password', 'Nine@80d2f22aZ');
     }, [setValue, phoneNumber]);
 
     // useEffect(() => {

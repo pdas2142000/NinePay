@@ -2,11 +2,8 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '../../../theme';
 
 export const LoginScreenStyles = StyleSheet.create({
-    np_row: {
-        marginTop: ms(10),
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
+    np_forget_box: {
+        alignItems: 'flex-end',
     },
     np_remember_container: {
         flexDirection: 'row',

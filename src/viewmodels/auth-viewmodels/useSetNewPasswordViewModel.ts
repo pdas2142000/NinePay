@@ -3,7 +3,10 @@ import { useCallback, useEffect, useState } from 'react';
 
 /** Local Import */
 import { handleApiError } from '../../utils/handleApiError';
-import { useSetNewPasswordQuery } from '../../services/auth/auth.query';
+import {
+    useForgetPasswordQuery,
+    useSetNewPasswordQuery,
+} from '../../services/auth/auth.query';
 import { SetNewPasswordSchema } from '../../components/forms/core/form-schemas/setNewPasswordSchema';
 import { useToast } from '../../context/toast-context/ToastContext';
 
@@ -47,6 +50,7 @@ const useSetNewPasswordViewModel = ({
      * API Mutation
      */
     const { mutate, isPending } = useSetNewPasswordQuery();
+    const { mutate: ResendOtp } = useForgetPasswordQuery();
 
     /**
      * Navigation
@@ -80,19 +84,19 @@ const useSetNewPasswordViewModel = ({
      * Resend OTP
      */
     const handleResendOtp = () => {
-        // const values = getValues();
-        // const payload: SetNewPasswordPayload = {
-        //     newPassword: values.password || '',
-        //     otp: values.otp || '',
-        //     usernameOrMobile: phoneNumber,
-        // };
-
-        /**
-         * Call Resend OTP API Here
-         */
-
-        setTimer(60);
-        setIsResendDisabled(true);
+        const payload: any = {
+            usernameOrMobile: phoneNumber,
+        };
+        ResendOtp(payload, {
+            onSuccess: () => {
+                showToast('success', 'OTP resent successfully');
+                setTimer(60);
+                setIsResendDisabled(true);
+            },
+            onError: (error) => {
+                handleApiError(error, showToast);
+            },
+        });
     };
 
     /**

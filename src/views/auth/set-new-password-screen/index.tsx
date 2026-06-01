@@ -13,7 +13,7 @@ import { SetNewPasswordScreenProps } from '../../../models/auth-models/setNewPas
 
 /**Main Export */
 const SetNewPasswordScreen: React.FC<SetNewPasswordScreenProps> = ({
-    route,
+    route, 
 }) => {
     const { phoneNumber } = route.params || {};
     const maskedNumber = useMemo(() => {

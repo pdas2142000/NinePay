@@ -31,7 +31,7 @@ const SetNewPasswordForm: React.FC<SetNewPasswordFormProps> = ({
         isPending, // API loading state
     } = useSetNewPasswordViewModel({
         phoneNumber,
-    });
+    }); 
 
     return (
         <View>

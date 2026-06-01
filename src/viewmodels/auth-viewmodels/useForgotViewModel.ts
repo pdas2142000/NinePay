@@ -1,5 +1,5 @@
 /**React Imports */
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 
 /**Local Import */
 import { handleApiError } from '../../utils/handleApiError';
@@ -16,20 +16,21 @@ import {
     ForgetFormValues,
     ForgotPayload,
 } from '../../models/auth-models/forgot.model';
+import { navigate } from '../../navigation/navigationService';
 // import { navigate } from '../../navigation/navigationService';
 
 /**Main Export */
 const useForgotViewModel = () => {
     const { showToast } = useToast();
-    const [otpModal, setOtpModal] = useState<boolean>(false);
 
     /**
      * Form Hook
      */
-    const { control, handleSubmit, setValue } = useForm<ForgetFormValues>({
-        resolver: yupResolver(ForgotSchema),
-        mode: 'onChange',
-    });
+    const { control, handleSubmit, setValue, watch } =
+        useForm<ForgetFormValues>({
+            resolver: yupResolver(ForgotSchema),
+            mode: 'onChange',
+        });
 
     /**
      * API Mutation
@@ -39,20 +40,16 @@ const useForgotViewModel = () => {
     /**
      * Watch Phone Number
      */
-    // const phoneNumber = watch('userId');
+    const phoneNumber = watch('userId');
 
     // /**
     //  * Navigate Screen
     //  */
-    // const onScreenNavigation = useCallback(() => {
-    //     navigate('SetNewPasswordScreen', {
-    //         phoneNumber,
-    //     });
-    // }, [phoneNumber]);
-
-    const onModalClose = () => {
-        setOtpModal(false); // set otp modal state
-    };
+    const onScreenNavigation = useCallback(() => {
+        navigate('SetNewPasswordScreen', {
+            phoneNumber,
+        });
+    }, [phoneNumber]);
 
     /**
      * Submit Handler
@@ -66,10 +63,9 @@ const useForgotViewModel = () => {
          * API Call
          */
         mutate(payload, {
-            onSuccess: (res) => {
-                console.log('object', res);
+            onSuccess: () => {
                 showToast('success', 'OTP sent successfully');
-                setOtpModal(true);
+                onScreenNavigation();
             },
             onError: (error) => {
                 handleApiError(error, showToast);
@@ -85,9 +81,6 @@ const useForgotViewModel = () => {
         isPending,
         handleSubmit,
         onSubmit,
-        otpModal,
-        setOtpModal,
-        onModalClose,
     };
 };
 
