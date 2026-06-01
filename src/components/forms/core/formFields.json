@@ -574,5 +574,34 @@
                 "size": "File size must be less than 10MB"
             }
         }
+    },
+    "Help_Center": {
+        "category": {
+            "label": "Category",
+            "placeholder": "Select a category",
+            "errors": {
+                "required": "Please enter your category"
+            }
+        },
+        "sub_category": {
+            "label": "Sub-category",
+            "placeholder": "Select a sub-category",
+            "errors": {
+                "required": "Please enter your sub-category"
+            }
+        },
+        "description": {
+            "label": "Description*",
+            "placeholder": "Describe your issue in detail",
+            "validation": {
+                "min": 10,
+                "max": 1000
+            },
+            "errors": {
+                "required": "Please enter a description of your issue",
+                "min": "Description must be at least 10 characters long",
+                "max": "Description cannot exceed 1000 characters"
+            }
+        }
     }
 }

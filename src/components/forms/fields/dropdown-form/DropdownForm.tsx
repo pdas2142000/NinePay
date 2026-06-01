@@ -3,14 +3,13 @@ import { View, Text, Pressable } from 'react-native';
 import React, { useState } from 'react';
 
 /** Liabary*/
-import { Control, Controller } from 'react-hook-form';
+import { Control, Controller, FieldValues, Path } from 'react-hook-form';
 
 /*Local Import*/
 import { DropdownFormStyles as styles } from './styles';
 import { colors, IconProps, ms } from '../../../../theme';
 import Formfields from '../../core/formFields.json';
 import DropdownContent from '../../../modal-content/dropdown-content/DropdownContent';
-import { ProfileDetailsFormValues } from '../../../../models/auth-models/profileDetails.model';
 
 /*Icons*/
 import DownIcon from '@svgs/down.svg';
@@ -23,9 +22,9 @@ interface DropdownItem {
     value: string;
 }
 
-interface DropdownFormProps {
-    name: keyof ProfileDetailsFormValues;
-    control: Control<ProfileDetailsFormValues>;
+interface DropdownFormProps<T extends FieldValues> {
+    name: Path<T>;
+    control: Control<T>;
     parent?: string;
     label?: boolean;
     options: DropdownItem[];
@@ -33,14 +32,14 @@ interface DropdownFormProps {
 }
 
 /*Main export*/
-const DropdownForm: React.FC<DropdownFormProps> = ({
+const DropdownForm = <T extends FieldValues>({
     name,
     control,
     parent,
     label,
     options,
     Icon,
-}) => {
+}: DropdownFormProps<T>) => {
     const [ShowRoleModal, setShowRoleModal] = useState<boolean>(false);
 
     const Fields: Record<string, any> = Formfields;
@@ -55,6 +54,7 @@ const DropdownForm: React.FC<DropdownFormProps> = ({
             control={control}
             render={({ field: { onChange, value }, fieldState: { error } }) => {
                 const selectedValue = options.find((item) => item.id === value);
+                console.log('object', selectedValue);
                 return (
                     <>
                         <View style={styles.np_dropdown_form}>
@@ -80,10 +80,12 @@ const DropdownForm: React.FC<DropdownFormProps> = ({
                                 onPress={openRoleModal}
                             >
                                 <View style={styles.np_dropdown_content}>
-                                    <Icon
-                                        {...IconProps(ms(15))}
-                                        fill={colors.np_text + 'CC'}
-                                    />
+                                    {Icon && (
+                                        <Icon
+                                            {...IconProps(ms(15))}
+                                            fill={colors.np_text + 'CC'}
+                                        />
+                                    )}
                                     <View style={styles.np_text_box}>
                                         {selectedValue?.value ? (
                                             <Text style={styles.np_text}>
@@ -100,7 +102,8 @@ const DropdownForm: React.FC<DropdownFormProps> = ({
                                                     },
                                                 ]}
                                             >
-                                                select role
+                                                {FieldName?.placeholder ||
+                                                    'select role'}
                                             </Text>
                                         )}
                                     </View>
@@ -132,10 +135,7 @@ const DropdownForm: React.FC<DropdownFormProps> = ({
                                 {...{
                                     onChange,
                                     setShowRoleModal,
-                                    selectItem:
-                                        typeof value === 'object'
-                                            ? value
-                                            : undefined,
+                                    selectItem: selectedValue,
                                     options,
                                 }}
                             />

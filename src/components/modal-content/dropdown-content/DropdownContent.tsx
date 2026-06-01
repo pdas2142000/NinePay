@@ -13,7 +13,7 @@ interface DropdownContentProps {
     onChange: (id: string) => void;
     setShowRoleModal: React.Dispatch<React.SetStateAction<boolean>>;
     selectItem?: DropdownItem;
-    options: DropdownItem[];
+    options?: DropdownItem[];
 }
 const DropdownContent: React.FC<DropdownContentProps> = ({
     onChange,
@@ -30,6 +30,7 @@ const DropdownContent: React.FC<DropdownContentProps> = ({
         <View style={styles.np_dropdown_content}>
             {options?.map((item, index) => {
                 const isActive = selectItem?.id === item?.id;
+
                 return (
                     <TouchableOpacity
                         key={item?.id || index}

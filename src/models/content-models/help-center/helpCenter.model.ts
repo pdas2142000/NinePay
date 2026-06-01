@@ -1,0 +1,23 @@
+import { Control } from 'react-hook-form';
+
+export interface IssueDetailsFormValues {
+    category: string;
+    sub_category: string;
+    description: string;
+}
+
+interface DropdownItem {
+    id: string;
+    value: string;
+}
+export interface HelpCenterBuilderItem {
+    name: any;
+    parent: string;
+    type: 'dropdown' | 'textarea';
+    label: boolean;
+    placeholder: boolean;
+    control: Control<IssueDetailsFormValues>;
+    Icon?: any;
+    size?: number;
+    options: DropdownItem[];
+}
