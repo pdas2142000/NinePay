@@ -39,9 +39,10 @@ export const InputFormStyles = StyleSheet.create({
         resizeMode: 'contain',
     },
     np_textarea: {
-        height: ms(100),
+        height: ms(180),
         textAlignVertical: 'top',
         borderRadius: ms(15),
+        paddingHorizontal: ms(5),
     },
     np_input_field: {
         paddingRight: ms(10),

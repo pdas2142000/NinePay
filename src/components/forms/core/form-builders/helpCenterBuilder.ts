@@ -1,13 +1,15 @@
 import { Control } from 'react-hook-form';
 import CategoryIcon from '@svgs/category.svg';
-import { Role } from '../../../../views/auth/register-sccreen/helper';
 import {
+    DropdownItem,
     HelpCenterBuilderItem,
     IssueDetailsFormValues,
 } from '../../../../models/content-models/help-center/helpCenter.model';
+import { HelpCenterCategoryOptions } from '../../../../views/content/stack-screen/help-center/helper';
 
 export const HelpCenterBuilder = (
     control: Control<IssueDetailsFormValues>,
+    subCategoryOptions: DropdownItem[],
 ): HelpCenterBuilderItem[] => {
     return [
         {
@@ -19,7 +21,7 @@ export const HelpCenterBuilder = (
             control: control,
             Icon: CategoryIcon,
             size: 17,
-            options: Role,
+            options: HelpCenterCategoryOptions,
         },
         {
             name: 'sub_category',
@@ -30,7 +32,7 @@ export const HelpCenterBuilder = (
             control: control,
             Icon: CategoryIcon,
             size: 1,
-            options: Role,
+            options: subCategoryOptions,
         },
         {
             name: 'description',

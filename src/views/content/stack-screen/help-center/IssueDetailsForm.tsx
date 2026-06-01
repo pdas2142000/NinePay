@@ -8,11 +8,11 @@ import Button from '../../../../components/common/button/Button';
 import { HelpCenterStyles as styles } from './styles';
 
 const IssueDetailsForm: React.FC = () => {
-    const { control, handleSubmit } = useIssueDetailsForm();
+    const { control, handleSubmit, subCategoryOptions } = useIssueDetailsForm();
     return (
         <>
             <View style={styles.np_form_container}>
-                {HelpCenterBuilder(control).map((item, index) => {
+                {HelpCenterBuilder(control,subCategoryOptions).map((item, index) => {
                     if (item.type === 'textarea') {
                         return <InputForm key={index} {...item} />;
                     } else if (item.type === 'dropdown') {

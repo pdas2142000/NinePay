@@ -584,7 +584,7 @@
             }
         },
         "sub_category": {
-            "label": "Sub-category",
+            "label": "Sub-Category",
             "placeholder": "Select a sub-category",
             "errors": {
                 "required": "Please enter your sub-category"

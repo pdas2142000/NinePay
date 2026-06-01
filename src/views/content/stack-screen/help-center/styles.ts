@@ -21,5 +21,6 @@ export const HelpCenterStyles = StyleSheet.create({
     },
     np_form_container: {
         flexGrow: 1,
+        marginTop: ms(15),
     },
 });

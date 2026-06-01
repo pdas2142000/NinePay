@@ -6,7 +6,7 @@ export interface IssueDetailsFormValues {
     description: string;
 }
 
-interface DropdownItem {
+export interface DropdownItem {
     id: string;
     value: string;
 }
