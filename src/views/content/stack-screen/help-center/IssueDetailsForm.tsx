@@ -1,13 +1,19 @@
+/**React Imports */
 import { View } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import useIssueDetailsForm from '../../../../viewmodels/content-viewmodels/help-center/useIssueDetailsForm';
-import { HelpCenterBuilder } from '../../../../components/forms/core/form-builders/helpCenterBuilder';
-import { InputForm } from '../../../../components/forms/fields';
-import DropdownForm from '../../../../components/forms/fields/dropdown-form/DropdownForm';
-import Button from '../../../../components/common/button/Button';
 import { HelpCenterStyles as styles } from './styles';
 import { IssueDetailsFormProps } from '../../../../models/content-models/help-center/helpCenter.model';
+import { HelpCenterBuilder } from '../../../../components/forms/core/form-builders/helpCenterBuilder';
 
+/**Components */
+import Button from '../../../../components/common/button/Button';
+import { InputForm } from '../../../../components/forms/fields';
+import DropdownForm from '../../../../components/forms/fields/dropdown-form/DropdownForm';
+
+/** Main Export */
 const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
     setIsAttachmentShow,
 }) => {

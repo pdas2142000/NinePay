@@ -1,11 +1,17 @@
+/**React Imports */
 import { Text, View } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { HelpCenterStyles as styles } from './styles';
-import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import useHelpCenterViewModal from '../../../../viewmodels/content-viewmodels/help-center/useHelpCenterViewModal';
 import IssueDetailsForm from './IssueDetailsForm';
 import AttachmentForm from './AttachmentForm';
 
+/**Components */
+import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
+
+/**Main Export */
 const HelpCenter: React.FC = () => {
     const {
         onScroll,

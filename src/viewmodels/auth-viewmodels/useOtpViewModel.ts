@@ -1,5 +1,5 @@
 /**React Imports */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 /**Local Imports */
 import { maskPhoneNumber } from '../../utils/maskPhone';
@@ -45,8 +45,6 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
      */
     const [timer, setTimer] = useState<number>(60);
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
-
-    const stopListeningRef = useRef<(() => void) | null>(null);
 
     /**
      * Context
@@ -136,50 +134,43 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
         return maskPhoneNumber(authData?.phoneNumber);
     }, [authData?.phoneNumber]);
 
-    const initializeSmsListener = useCallback(() => {
-        /**
-         * Cleanup old listener
-         */
-        if (stopListeningRef.current) {
-            stopListeningRef.current();
-            stopListeningRef.current = null;
-        }
-
-        /**
-         * Small delay is IMPORTANT
-         * for restarting consent flow
-         */
-        setTimeout(() => {
-            stopListeningRef.current = startSmsHandling((event) => {
-                console.log('SMS EVENT:', event);
-
-                const sms = event?.sms || '';
-
-                if (sms) {
-                    const cleanedSms = sms.replace(/\s/g, '');
-
-                    const extractedOtp = retrieveVerificationCode(
-                        cleanedSms,
-                        6,
-                    );
-
-                    console.log('OTP:', extractedOtp);
-
-                    if (extractedOtp) {
-                        setValue('otp', extractedOtp);
-                    }
-                }
-            });
-        }, 300);
-    }, [setValue]);
-
     useEffect(() => {
-        initializeSmsListener();
+        /**
+         * Start SMS Consent Listener
+         */
+        const stopListening = startSmsHandling((event) => {
+            console.log('SMS EVENT:', event);
+
+            /**
+             * Full SMS
+             */
+            const sms = event?.sms || '';
+
+            if (sms) {
+                /**
+                 * Remove spaces
+                 * Example:
+                 * 518 386 -> 518386
+                 */
+                const cleanedSms = sms.replace(/\s/g, '');
+
+                /**
+                 * Extract OTP
+                 */
+                const extractedOtp = retrieveVerificationCode(cleanedSms, 6);
+
+                console.log('EXTRACTED OTP:', extractedOtp);
+
+                if (extractedOtp) {
+                    setValue('otp', extractedOtp);
+                }
+            }
+        });
 
         return () => {
-            stopListeningRef.current?.();
+            stopListening();
         };
-    }, [initializeSmsListener]);
+    }, [setValue]);
 
     return {
         control,

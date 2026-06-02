@@ -1,9 +1,15 @@
+/**React Imports */
 import { View } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { HelpCenterStyles as styles } from './styles';
-import Button from '../../../../components/common/button/Button';
 import UploadsFileds from './UploadsFileds';
 
+/**Components */
+import Button from '../../../../components/common/button/Button';
+
+/** Main Export */
 const AttachmentForm: React.FC = () => {
     return (
         <>
