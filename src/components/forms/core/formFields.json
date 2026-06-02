@@ -625,6 +625,13 @@
             "errors": {
                 "required": "Please select a payment mode"
             }
+        },
+        "choose_bank": {
+            "label": "Choose Bank",
+            "placeholder": "Select a bank",
+            "errors": {
+                "required": "Please select a bank"
+            }
         }
     }
 }

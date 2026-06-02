@@ -21,6 +21,7 @@ const useWalletViewModel = () => {
             screenName: 'WalletFunds',
             param: {
                 headerName: 'Add Money',
+                type: 'ADD_MONEY',
             },
         },
         {
@@ -31,6 +32,7 @@ const useWalletViewModel = () => {
             screenName: 'WalletFunds',
             param: {
                 headerName: 'Withdraw',
+                type: 'WITHDRAW',
             },
         },
         {

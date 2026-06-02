@@ -25,6 +25,7 @@ const WalletFunds: React.FC = () => {
         QUICK_AMOUNTS,
         handleAmountSelect,
         selectedAmount,
+        type,
     } = useWalletFundsViewModel();
 
     return (
@@ -48,15 +49,25 @@ const WalletFunds: React.FC = () => {
                             />
                             <Text style={styles.np_amount_value}>250.00</Text>
                         </Text>
-                        <Text style={styles.np_description}>
-                            Send your wallet balance{'\n'}
-                            to your bank account.
-                        </Text>
+                        {type === 'ADD_MONEY' ? (
+                            <Text style={styles.np_description}>
+                                Send your wallet balance{'\n'}
+                                to your bank account.
+                            </Text>
+                        ) : (
+                            <Text style={styles.np_description}>
+                                Transfer money to your{'\n'}
+                                your bank account.
+                            </Text>
+                        )}
                     </View>
                     <View style={styles.np_banner_right}>
                         <ImageBox
                             {...{
-                                source: require('@images/add-money.png'),
+                                source:
+                                    type === 'ADD_MONEY'
+                                        ? require('@images/add-money.png')
+                                        : require('@images/send-money.png'),
                                 resizeMode: 'stretch',
                             }}
                         />
@@ -70,40 +81,49 @@ const WalletFunds: React.FC = () => {
                     }}
                 />
                 <View style={styles.np_formContainer}>
-                    {AddMoneyBuilder(control).map((item, index) => {
-                        if (item.type === 'text') {
-                            return (
-                                <View key={item.name ?? `text-${index}`}>
-                                    <ListHeader
-                                        title="Enter Amount"
-                                        isRightView={false}
-                                    />
-                                    <InputForm {...item} />
-                                </View>
-                            );
-                        }
-                        if (item.type === 'dropdown') {
-                            return (
-                                <View
-                                    style={styles.np_dropdown_box}
-                                    key={item.name ?? `dropdown-${index}`}
-                                >
-                                    <ListHeader
-                                        title="Payment Method"
-                                        isRightView={false}
-                                    />
-                                    <DropdownForm {...item} />
-                                </View>
-                            );
-                        }
-                        return null;
-                    })}
+                    {AddMoneyBuilder(control as any, type).map(
+                        (item, index) => {
+                            if (item.type === 'text') {
+                                return (
+                                    <View key={item.name ?? `text-${index}`}>
+                                        <ListHeader
+                                            title="Enter Amount"
+                                            isRightView={false}
+                                        />
+                                        <InputForm {...item} />
+                                    </View>
+                                );
+                            }
+                            if (item.type === 'dropdown') {
+                                return (
+                                    <View
+                                        style={styles.np_dropdown_box}
+                                        key={item.name ?? `dropdown-${index}`}
+                                    >
+                                        <ListHeader
+                                            title={
+                                                type === 'ADD_MONEY'
+                                                    ? 'Payment Method'
+                                                    : 'Select Bank'
+                                            }
+                                            isRightView={false}
+                                        />
+                                        <DropdownForm {...item} />
+                                    </View>
+                                );
+                            }
+                            return null;
+                        },
+                    )}
                 </View>
 
                 <View style={styles.np_bottom_space}>
                     <Button
                         {...{
-                            title: 'Add Money to Wallet',
+                            title:
+                                type === 'ADD_MONEY'
+                                    ? 'Add Money to Wallet'
+                                    : 'Withdraw Money',
                             onPress: onSubmit,
                             loading: false,
                             disabled: false,

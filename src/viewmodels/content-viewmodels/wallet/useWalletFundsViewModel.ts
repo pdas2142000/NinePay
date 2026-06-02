@@ -1,13 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Animated, {
     useAnimatedScrollHandler,
     useSharedValue,
 } from 'react-native-reanimated';
 import { useRoute } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
-import { formValue } from '../../../components/forms/core/form-builders/AddMoneyBuilder';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { AddMoneySchema } from '../../../components/forms/core/form-schemas/addMoneySchema';
+import { getAddMoneySchema } from '../../../components/forms/core/form-schemas/addMoneySchema';
 import BoltIcon from '@svgs/wallet/bolt.svg';
 import RocketLunchIcon from '@svgs/wallet/rocket-lunch.svg';
 import StarIcon from '@svgs/wallet/star.svg';
@@ -68,12 +67,14 @@ const useWalletFundsViewModel = () => {
     const scrollRef = useRef<Animated.ScrollView>(null);
     const scrollY = useSharedValue(0);
     const route = useRoute<any>();
-    const { headerName } = route?.params || {};
+    const { headerName, type } = route?.params || {};
 
     const [selectedAmount, setSelectedAmount] = useState('custom');
 
-    const { control, handleSubmit, watch, setValue } = useForm<formValue>({
-        resolver: yupResolver(AddMoneySchema), // form validation
+    const schema = useMemo(() => getAddMoneySchema(type), [type]);
+
+    const { control, handleSubmit, watch, setValue } = useForm<any>({
+        resolver: yupResolver(schema), // form validation
         mode: 'onChange', // form validation
     });
 
@@ -84,11 +85,10 @@ const useWalletFundsViewModel = () => {
     });
 
     const onSubmit = handleSubmit((data) => {
-        console.log(data);
+        console.log('handleSubmit', data);
     });
 
     const amount = watch('amount');
-    console.log('amount', amount);
 
     useEffect(() => {
         const matchedAmount = QUICK_AMOUNTS.find(
@@ -121,6 +121,7 @@ const useWalletFundsViewModel = () => {
         selectedAmount,
         handleAmountSelect,
         QUICK_AMOUNTS,
+        type,
     };
 };
 
