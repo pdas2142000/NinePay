@@ -14,10 +14,15 @@ import AnimateView from '../animate-view/AnimateView';
 interface ListHeaderProps {
     title?: string;
     onPress?: () => void;
+    isRightView?: boolean;
 }
 
 /**Main Export */
-const ListHeader: React.FC<ListHeaderProps> = ({ title, onPress }) => {
+const ListHeader: React.FC<ListHeaderProps> = ({
+    title,
+    onPress,
+    isRightView,
+}) => {
     return (
         <View style={styles.np_transactions_header}>
             <AnimateView
@@ -32,22 +37,27 @@ const ListHeader: React.FC<ListHeaderProps> = ({ title, onPress }) => {
                     {title || 'Recent Transactions'}
                 </Text>
             </AnimateView>
-            <AnimateView
-                {...{
-                    translateX: 20,
-                    opacityValue: 1,
-                    duration: 450,
-                    delay: 200,
-                }}
-            >
-                <TouchableOpacity
-                    style={styles.np_box_button}
-                    onPress={onPress}
+            {isRightView && (
+                <AnimateView
+                    {...{
+                        translateX: 20,
+                        opacityValue: 1,
+                        duration: 450,
+                        delay: 200,
+                    }}
                 >
-                    <Text style={styles.np_box_text}>See all</Text>
-                    <RightIcon {...IconProps(15)} fill={colors.np_primary} />
-                </TouchableOpacity>
-            </AnimateView>
+                    <TouchableOpacity
+                        style={styles.np_box_button}
+                        onPress={onPress}
+                    >
+                        <Text style={styles.np_box_text}>See all</Text>
+                        <RightIcon
+                            {...IconProps(15)}
+                            fill={colors.np_primary}
+                        />
+                    </TouchableOpacity>
+                </AnimateView>
+            )}
         </View>
     );
 };

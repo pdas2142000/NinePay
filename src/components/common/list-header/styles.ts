@@ -12,7 +12,7 @@ export const ListHeaderStyles = StyleSheet.create({
     np_box_title: {
         color: colors.np_text,
         fontFamily: fonts.Font_600,
-        fontSize: ms(14),
+        fontSize: ms(15),
     },
     np_box_button: {
         gap: ms(3),

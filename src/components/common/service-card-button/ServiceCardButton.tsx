@@ -5,6 +5,10 @@ import React from 'react';
 /**Local Import */
 import { colors, IconProps } from '../../../theme';
 import { ServiceCardStyles as styles } from './styles';
+import {
+    navigate,
+    RootStackParamList,
+} from '../../../navigation/navigationService';
 
 /***Types */
 interface ServiceCardButtonProps {
@@ -13,11 +17,23 @@ interface ServiceCardButtonProps {
         title: string;
         icon: any;
         size: number;
+        screenName?: keyof RootStackParamList;
+        param?: {
+            [key: string]: any;
+        };
     }[];
 }
 
 /**Main Export */
 const ServiceCardButton: React.FC<ServiceCardButtonProps> = ({ data }) => {
+    const NavigateToScreen = (
+        screenName?: keyof RootStackParamList,
+        params?: Record<string, any>,
+    ) => {
+        if (screenName) {
+            navigate(screenName, params);
+        }
+    };
     return (
         <View style={styles.np_container}>
             {data.map((item) => {
@@ -28,6 +44,9 @@ const ServiceCardButton: React.FC<ServiceCardButtonProps> = ({ data }) => {
                         key={item.id}
                         activeOpacity={0.5}
                         style={styles.np_action_card}
+                        onPress={() =>
+                            NavigateToScreen(item?.screenName, item?.param)
+                        }
                     >
                         <Icon
                             {...IconProps(item.size)}

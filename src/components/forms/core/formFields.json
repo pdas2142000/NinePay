@@ -603,5 +603,28 @@
                 "max": "Description cannot exceed 1000 characters"
             }
         }
+    },
+    "transfer": {
+        "amount": {
+            "label": "Amount*",
+            "placeholder": "Enter amount",
+            "validation": {
+                "min": 10,
+                "max": 100000
+            },
+            "errors": {
+                "required": "Please enter the amount",
+                "min": "Amount must be at least ₹10",
+                "max": "Amount cannot exceed ₹1,00,000",
+                "valid": "Amount must contain only numbers"
+            }
+        },
+        "payment_mode": {
+            "label": "Payment Mode",
+            "placeholder": "Select a payment mode",
+            "errors": {
+                "required": "Please select a payment mode"
+            }
+        }
     }
 }

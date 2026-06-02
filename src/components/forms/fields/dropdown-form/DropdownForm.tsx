@@ -126,7 +126,7 @@ const DropdownForm = <T extends FieldValues>({
                             {...{
                                 isModalVisible: ShowRoleModal,
                                 setIsModalVisible: setShowRoleModal,
-                                header: 'Select Role',
+                                header: FieldName.label,
                                 onCloseModal: onModalClose,
                                 isModalCenter: false,
                             }}
