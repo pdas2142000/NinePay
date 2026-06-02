@@ -8,8 +8,8 @@ import { colors, IconProps } from '../../../../../theme';
 import { formatWithCommas } from '../../../../../utils/formatWithCommas';
 
 /**Icons*/
-import PayoutBalance from '@svgs/payout-balance.svg';
-import ServiceBalance from '@svgs/service-balance.svg';
+import PayoutBalance from '@svgs/wallet/payout-balance.svg';
+import ServiceBalance from '@svgs/wallet/service-balance.svg';
 import RupeeIcon from '@svgs/rupee.svg';
 
 /**Components */

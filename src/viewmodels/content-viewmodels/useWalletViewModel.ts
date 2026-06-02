@@ -1,8 +1,8 @@
 import { useCallback, useState } from 'react';
-import AepsIcon from '@svgs/aeps.svg';
-import DmtIcon from '@svgs/dmt.svg';
-import AddIcon from '@svgs/add.svg';
-import TransferIcon from '@svgs/transfer.svg';
+import MoneyTransferIcon from '@svgs/wallet/money-transfer.svg';
+import AddIcon from '@svgs/wallet/add.svg';
+import WithdrawIcon from '@svgs/wallet/withdraw.svg';
+import SelfTransferIcon from '@svgs/wallet/self-transfer.svg';
 import { Service } from '../../models/content-models/walletModels';
 
 const useWalletViewModel = () => {
@@ -15,27 +15,27 @@ const useWalletViewModel = () => {
     const services: Service[] = [
         {
             id: 3,
-            title: 'Add',
+            title: 'Add Money',
             icon: AddIcon,
-            size: 21,
-        },
-        {
-            id: 4,
-            title: 'Transfer',
-            icon: TransferIcon,
-            size: 19,
-        },
-        {
-            id: 1,
-            title: 'AEPS',
-            icon: AepsIcon,
             size: 20,
         },
         {
-            id: 2,
-            title: 'DMT',
-            icon: DmtIcon,
+            id: 4,
+            title: 'Withdraw',
+            icon: WithdrawIcon,
+            size: 20,
+        },
+        {
+            id: 1,
+            title: 'Self Transfer',
+            icon: SelfTransferIcon,
             size: 19,
+        },
+        {
+            id: 2,
+            title: 'Money Transfer',
+            icon: MoneyTransferIcon,
+            size: 20,
         },
     ];
 
