@@ -20,26 +20,14 @@ const useHomeViewModels = () => {
     const userId = extractUserData()?.['custom:user_id'] || '';
 
     const { scrollY, onScroll, headerAnimatedStyle } = useAnimatedHeader();
-    const { data: walletStatus, refetch: refreshWalletStatus } =
+    const { data: walletStatusData, refetch: refreshWalletStatus } =
         useWalletStatus(userId);
-    console.log('object', walletStatus);
 
     const { refreshing, onRefresh } = usePullToRefresh([refreshWalletStatus]);
 
     const scrollRef = useRef<Animated.ScrollView>(null);
-    const WalletStatus: WalletStatusType = 'PENDING';
-
-    /**
-     * Update StatusBar
-     */
-    // const updateStatusBar = useCallback((isDark: boolean) => {
-    //     StatusBar.setBarStyle(isDark ? 'dark-content' : 'light-content', true);
-
-    //     StatusBar.setBackgroundColor(
-    //         isDark ? colors.np_white : colors.np_primary_dark,
-    //         true,
-    //     );
-    // }, []);
+    const WalletStatus: WalletStatusType | undefined =
+        walletStatusData?.walletUserStatus;
 
     /**
      * Reset scroll when screen focused
@@ -56,18 +44,6 @@ const useHomeViewModels = () => {
             return () => {};
         }, [scrollY]),
     );
-
-    /**
-     * Animated status bar reaction
-     */
-    // useAnimatedReaction(
-    //     () => scrollY.value > 50,
-    //     (isDark, prev) => {
-    //         if (isDark !== prev) {
-    //             runOnJS(updateStatusBar)(isDark);
-    //         }
-    //     },
-    // );
 
     /**
      * Return

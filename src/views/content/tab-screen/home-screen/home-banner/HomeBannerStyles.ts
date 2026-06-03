@@ -161,6 +161,7 @@ export const HomeBannerStyles = StyleSheet.create({
     np_center: {
         textAlign: 'left',
         // lineHeight: ms(25),
+        marginTop: ms(8),
     },
     np_start_btn: {
         marginTop: ms(20),

@@ -39,7 +39,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
     };
 
     const onNavigationScreen = () => {
-        navigate('WalletScreen');
+        navigate('WalletFunds', { headerName: 'Add Money', type: 'ADD_MONEY' });
     };
     return (
         <>
@@ -136,7 +136,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                     style={styles.np_btn}
                     onPress={onNavigationScreen}
                 >
-                    <Text style={styles.np_btn_text}>Recharge Wallet</Text>
+                    <Text style={styles.np_btn_text}>Add Money</Text>
                     <View style={styles.np_btn_icon}>
                         <Animated.View style={arrowAnimatedStyle}>
                             <RightIcon
