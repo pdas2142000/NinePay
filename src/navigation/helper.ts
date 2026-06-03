@@ -39,6 +39,7 @@ import TransactionHistoryScreen from '../views/content/stack-screen/transaction-
 import OtpConsent from '../views/auth/otp-consent';
 import HelpCenter from '../views/content/stack-screen/help-center';
 import WalletFunds from '../views/content/stack-screen/wallet-stack';
+import AddMoneyOptions from '../views/content/stack-screen/wallet-stack/add-mony-options';
 
 /**
  * Auth stack Screens
@@ -123,6 +124,11 @@ export const MainScreens: MainScreenConfig[] = [
     {
         name: 'WalletFunds',
         component: WalletFunds,
+        options: { animation: 'fade' },
+    },
+    {
+        name: 'AddMoneyOptions',
+        component: AddMoneyOptions,
         options: { animation: 'fade' },
     },
 ];

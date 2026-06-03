@@ -21,11 +21,7 @@ const useWalletViewModel = () => {
             title: 'Add Money',
             icon: AddIcon,
             size: 20,
-            screenName: 'WalletFunds',
-            param: {
-                headerName: 'Add Money',
-                type: 'ADD_MONEY',
-            },
+            screenName: 'AddMoneyOptions',
         },
         {
             id: 4,

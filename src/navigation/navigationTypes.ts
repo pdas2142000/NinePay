@@ -37,6 +37,7 @@ export type ContentStackParamList = {
     };
     HelpCenter: undefined;
     WalletFunds: undefined;
+    AddMoneyOptions: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();
