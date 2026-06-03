@@ -1,6 +1,6 @@
 /**React Imports */
 import { View } from 'react-native';
-import React, { useRef } from 'react';
+import React from 'react';
 
 /**Local Import */
 import { WalletScreenStyles as styles } from './styles';
@@ -11,26 +11,35 @@ import Transactions from './transactions/Transactions';
 /**Components */
 import AnimateView from '../../../../components/common/animate-view/AnimateView';
 import AppFooter from '../../../../components/common/app-footer/AppFooter';
-import Animated from 'react-native-reanimated';
-import useScrollToTopOnFocus from '../../../../hooks/useScrollToTopOnFocus';
 import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
+import useWalletInfoViewModel from '../../../../viewmodels/content-viewmodels/wallet/useWalletInfoViewModel';
+import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
-    const scrollRef = useRef<Animated.ScrollView>(null);
+    const {
+        WalletLoading,
+        scrollRef,
+        walletStatusData,
+        onScroll,
+        scrollY,
+        refreshWalletStatus,
+    } = useWalletInfoViewModel();
 
-    useScrollToTopOnFocus(scrollRef);
-
-    const isLoading = false;
     return (
-        <View style={styles.np_container}>
-            <Animated.ScrollView
-                ref={scrollRef}
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={styles.np_scroll_view}
-                scrollEnabled={!isLoading}
-            >
-                {isLoading ? (
+        <ContentLayout
+            {...{
+                onScroll: onScroll,
+                scrollY: scrollY,
+                scrollRef: scrollRef,
+                isScrollWhenLoading: WalletLoading,
+                hideHeader: true,
+                enableRefresh: true,
+                onRefresh: refreshWalletStatus,
+            }}
+        >
+            <View style={styles.np_container}>
+                {WalletLoading ? (
                     <WalletSkeleton />
                 ) : (
                     <View style={styles.np_content}>
@@ -41,10 +50,18 @@ const WalletScreen: React.FC = () => {
                                 delay: 100,
                             }}
                         >
-                            <WalletInfoCard />
+                            <WalletInfoCard
+                                {...{
+                                    walletStatusData,
+                                }}
+                            />
                         </AnimateView>
                         {/* Services Cards */}
-                        <ServiceCard />
+                        <ServiceCard
+                            {...{
+                                walletStatusData,
+                            }}
+                        />
 
                         {/* Transactions */}
                         <Transactions />
@@ -53,8 +70,8 @@ const WalletScreen: React.FC = () => {
                         <AppFooter />
                     </View>
                 )}
-            </Animated.ScrollView>
-        </View>
+            </View>
+        </ContentLayout>
     );
 };
 

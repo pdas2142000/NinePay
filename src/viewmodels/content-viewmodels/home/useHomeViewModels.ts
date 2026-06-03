@@ -3,12 +3,12 @@ import { useCallback, useRef } from 'react';
 import { StatusBar } from 'react-native';
 
 /*Local Import*/
-import { useAnimatedHeader } from '../../../hooks/useAnimatedHeader';
 import { colors } from '../../../theme';
 import { useWalletStatus } from '../../../services/content/home-service/home.query';
 import { useAuth } from '../../../context/auth-context/AuthContext';
-import { usePullToRefresh } from '../../../hooks/usePullToRefresh';
 import { WalletStatusType } from '../../../models/content-models/home-model/home.model';
+import { useAnimatedHeader } from '../../../hooks/useAnimatedHeader';
+import { usePullToRefresh } from '../../../hooks/usePullToRefresh';
 
 /**Liabary */
 import Animated from 'react-native-reanimated';

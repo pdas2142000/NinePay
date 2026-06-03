@@ -21,6 +21,7 @@ const Transactions: React.FC = () => {
                     onPress: () => {
                         navigate('TransactionHistoryScreen');
                     },
+                    isRightView: true,
                 }}
             />
             <View style={styles.np_transactions_list_container}>

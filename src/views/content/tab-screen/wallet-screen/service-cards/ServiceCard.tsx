@@ -17,7 +17,14 @@ import Pulse from '../../../../../components/common/pluse/Pluse';
 import AnimateView from '../../../../../components/common/animate-view/AnimateView';
 import LottieView from 'lottie-react-native';
 
-const ServiceCard: React.FC = () => {
+/**Types */
+import { WalletDetailsResponse } from '../../../../../models/content-models/home-model/home.model';
+
+interface ServiceCardProps {
+    walletStatusData?: WalletDetailsResponse;
+}
+
+const ServiceCard: React.FC<ServiceCardProps> = ({ walletStatusData }) => {
     return (
         <View style={styles.np_services_box}>
             <AnimateView
@@ -53,10 +60,15 @@ const ServiceCard: React.FC = () => {
                         delay: 500,
                     }}
                 >
-                    <View style={styles.np_reserved_amount_box}>
+                    <View
+                        style={[
+                            styles.np_reserved_amount_box,
+                            styles.np_payin_left,
+                        ]}
+                    >
                         <Pulse size={7} color={colors.np_primary} />
                         <Text style={styles.np_reserved_amount_text}>
-                            Service balance
+                            Payin balance
                         </Text>
                     </View>
                 </AnimateView>
@@ -69,9 +81,14 @@ const ServiceCard: React.FC = () => {
                     }}
                 >
                     <View style={styles.np_amount_box}>
-                        <RupeeIcon {...IconProps(15)} fill={colors.np_text} />
+                        <RupeeIcon {...IconProps(14)} fill={colors.np_text} />
                         <Text style={styles.np_service_amount}>
-                            {formatWithCommas(8000)}
+                            {formatWithCommas(
+                                Number(
+                                    walletStatusData?.payInAvailableBalance ??
+                                        0,
+                                ),
+                            )}
                         </Text>
                     </View>
                 </AnimateView>
@@ -135,20 +152,27 @@ const ServiceCard: React.FC = () => {
                     }}
                 >
                     <View style={styles.np_amount_box}>
-                        <RupeeIcon {...IconProps(15)} fill={colors.np_text} />
+                        <RupeeIcon {...IconProps(14)} fill={colors.np_text} />
                         <Text style={styles.np_service_amount}>
-                            {formatWithCommas(5000)}
+                            {formatWithCommas(
+                                Number(
+                                    walletStatusData?.payOutAvailableBalance ??
+                                        0,
+                                ),
+                            )}
                         </Text>
                     </View>
                 </AnimateView>
-                <View style={styles.np_celebration_box}>
-                    <LottieView
-                        source={require('../../../../../assets/animation/celebration3.json')}
-                        autoPlay
-                        loop
-                        style={styles.np_celebration}
-                    />
-                </View>
+                {Number(walletStatusData?.payOutAvailableBalance ?? 0) > 0 && (
+                    <View style={styles.np_celebration_box}>
+                        <LottieView
+                            source={require('../../../../../assets/animation/celebration3.json')}
+                            autoPlay
+                            loop
+                            style={styles.np_celebration}
+                        />
+                    </View>
+                )}
             </AnimateView>
         </View>
     );

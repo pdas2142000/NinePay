@@ -39,6 +39,7 @@ interface ContentLayoutProps {
     enableRefresh?: boolean;
     headerBottomContent?: React.ReactNode;
     isScrollWhenLoading?: boolean;
+    hideHeader?: boolean;
 }
 
 const ContentLayout: React.FC<ContentLayoutProps> = ({
@@ -59,28 +60,31 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     enableRefresh = false,
     headerBottomContent,
     isScrollWhenLoading,
+    hideHeader,
 }) => {
     const defaultScrollY = useSharedValue(0);
     return (
         <View style={[styles.np_container, containerStyle]}>
-            {isHomeHeader ? (
-                <Animated.View
-                    style={[styles.np_header_container, homeHeaderAnimStyle]}
-                >
-                    <HomeHeader scrollY={scrollY ?? defaultScrollY} />
-                </Animated.View>
-            ) : (
-                <Header
-                    {...{
-                        title: screenName,
-                        isScreenBack,
-                        screenHeaderScrollValue: scrollY ?? defaultScrollY,
-                        bottomContent: headerBottomContent,
-                    }}
-                >
-                    {headerChildren}
-                </Header>
-            )}
+            {!hideHeader &&
+                (isHomeHeader ? (
+                    <Animated.View
+                        style={[
+                            styles.np_header_container,
+                            homeHeaderAnimStyle,
+                        ]}
+                    >
+                        <HomeHeader scrollY={scrollY ?? defaultScrollY} />
+                    </Animated.View>
+                ) : (
+                    <Header
+                        title={screenName}
+                        isScreenBack={isScreenBack}
+                        screenHeaderScrollValue={scrollY ?? defaultScrollY}
+                        bottomContent={headerBottomContent}
+                    >
+                        {headerChildren}
+                    </Header>
+                ))}
             <Animated.ScrollView
                 ref={scrollRef}
                 showsVerticalScrollIndicator={false}

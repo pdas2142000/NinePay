@@ -4,15 +4,10 @@ import { colors, fonts, ms, spacing } from '../../../../theme';
 export const WalletScreenStyles = StyleSheet.create({
     np_container: {
         flex: 1,
-        backgroundColor: colors.np_background,
-    },
-    np_scroll_view: {
-        flexGrow: 1,
     },
     np_content: {
         flex: 1,
         paddingHorizontal: spacing.md,
-        paddingBottom: ms(40),
     },
     np_services_box: {
         flexDirection: 'row',
@@ -61,6 +56,9 @@ export const WalletScreenStyles = StyleSheet.create({
         justifyContent: 'center',
         marginLeft: ms(-1),
     },
+    np_payin_left: {
+        marginLeft: ms(-10),
+    },
     np_reserved_amount_text: {
         color: colors.np_primary,
         fontFamily: fonts.Font_600,
@@ -76,14 +74,14 @@ export const WalletScreenStyles = StyleSheet.create({
     np_amount_box: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: ms(2),
         alignSelf: 'flex-start',
-        marginTop: -ms(5),
+        marginTop: -ms(4),
     },
     np_service_amount: {
         color: colors.np_text,
         fontFamily: fonts.Font_600,
-        fontSize: ms(20),
+        fontSize: ms(18),
+        marginTop: -ms(3),
     },
     np_transactions_list_container: {
         gap: ms(10),
