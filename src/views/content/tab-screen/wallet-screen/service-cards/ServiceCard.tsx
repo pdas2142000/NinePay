@@ -16,15 +16,10 @@ import RupeeIcon from '@svgs/rupee.svg';
 import Pulse from '../../../../../components/common/pluse/Pluse';
 import AnimateView from '../../../../../components/common/animate-view/AnimateView';
 import LottieView from 'lottie-react-native';
+import { useWallet } from '../../../../../context/wallet-context/WalletContext';
 
-/**Types */
-import { WalletDetailsResponse } from '../../../../../models/content-models/home-model/home.model';
-
-interface ServiceCardProps {
-    walletStatusData?: WalletDetailsResponse;
-}
-
-const ServiceCard: React.FC<ServiceCardProps> = ({ walletStatusData }) => {
+const ServiceCard: React.FC = () => {
+    const { walletDetails } = useWallet();
     return (
         <View style={styles.np_services_box}>
             <AnimateView
@@ -85,8 +80,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ walletStatusData }) => {
                         <Text style={styles.np_service_amount}>
                             {formatWithCommas(
                                 Number(
-                                    walletStatusData?.payInAvailableBalance ??
-                                        0,
+                                    walletDetails?.payInAvailableBalance ?? 0,
                                 ),
                             )}
                         </Text>
@@ -156,14 +150,13 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ walletStatusData }) => {
                         <Text style={styles.np_service_amount}>
                             {formatWithCommas(
                                 Number(
-                                    walletStatusData?.payOutAvailableBalance ??
-                                        0,
+                                    walletDetails?.payOutAvailableBalance ?? 0,
                                 ),
                             )}
                         </Text>
                     </View>
                 </AnimateView>
-                {Number(walletStatusData?.payOutAvailableBalance ?? 0) > 0 && (
+                {Number(walletDetails?.payOutAvailableBalance ?? 0) > 0 && (
                     <View style={styles.np_celebration_box}>
                         <LottieView
                             source={require('../../../../../assets/animation/celebration3.json')}

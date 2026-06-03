@@ -1,33 +1,45 @@
 /*React Imports*/
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { StatusBar } from 'react-native';
 
 /*Local Import*/
 import { colors } from '../../../theme';
 import { useWalletStatus } from '../../../services/content/home-service/home.query';
 import { useAuth } from '../../../context/auth-context/AuthContext';
-import { WalletStatusType } from '../../../models/content-models/home-model/home.model';
 import { useAnimatedHeader } from '../../../hooks/useAnimatedHeader';
 import { usePullToRefresh } from '../../../hooks/usePullToRefresh';
 
 /**Liabary */
 import Animated from 'react-native-reanimated';
 import { useFocusEffect } from '@react-navigation/native';
+import { useWallet } from '../../../context/wallet-context/WalletContext';
+import combineLoading from '../../../utils/combineLoading';
 
 const useHomeViewModels = () => {
     const { extractUserData } = useAuth();
+    const { setWalletDetails } = useWallet();
 
     const userId = extractUserData()?.['custom:user_id'] || '';
 
     const { scrollY, onScroll, headerAnimatedStyle } = useAnimatedHeader();
-    const { data: walletStatusData, refetch: refreshWalletStatus } =
-        useWalletStatus(userId);
+
+    const {
+        data: walletStatusData,
+        refetch: refreshWalletStatus,
+        isLoading: dashboardWalletLoading,
+    } = useWalletStatus(userId);
+
+    const DashboardLoading = combineLoading(dashboardWalletLoading);
 
     const { refreshing, onRefresh } = usePullToRefresh([refreshWalletStatus]);
 
     const scrollRef = useRef<Animated.ScrollView>(null);
-    const WalletStatus: WalletStatusType | undefined =
-        walletStatusData?.walletUserStatus;
+
+    useEffect(() => {
+        if (walletStatusData) {
+            setWalletDetails(walletStatusData);
+        }
+    }, [walletStatusData, setWalletDetails]);
 
     /**
      * Reset scroll when screen focused
@@ -53,9 +65,9 @@ const useHomeViewModels = () => {
         onScroll,
         headerAnimatedStyle,
         scrollRef,
-        WalletStatus,
         onRefresh,
         refreshing,
+        DashboardLoading,
     };
 };
 

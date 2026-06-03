@@ -9,6 +9,7 @@ import {
     withTiming,
 } from 'react-native-reanimated';
 import { runOnJS } from 'react-native-worklets';
+import { useWallet } from '../../../context/wallet-context/WalletContext';
 
 /**Main Export */
 const useHomeBannerViewModels = () => {
@@ -23,6 +24,8 @@ const useHomeBannerViewModels = () => {
      * Prevents auto sliding on first load.
      */
     const [isFirstBannerLoad, setIsFirstBannerLoad] = useState(true);
+
+    const { walletDetails } = useWallet();
 
     /**
      * EFFECT: First banner load handler
@@ -176,6 +179,7 @@ const useHomeBannerViewModels = () => {
         panGesture, // swipe gesture handler
         BannerImage, // image list for rendering
         isFirstBannerLoad, // flag for first banner load
+        walletDetails,
     };
 };
 

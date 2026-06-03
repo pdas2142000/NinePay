@@ -16,17 +16,10 @@ import RupeeIcon from '@svgs/rupee.svg';
 /**Components */
 import AnimateView from '../../../../../components/common/animate-view/AnimateView';
 import ServiceCardButton from '../../../../../components/common/service-card-button/ServiceCardButton';
-import { WalletDetailsResponse } from '../../../../../models/content-models/home-model/home.model';
-
-interface WalletInfoCardProps {
-    walletStatusData?: WalletDetailsResponse;
-}
 
 /**Main Export */
-const WalletInfoCard: React.FC<WalletInfoCardProps> = ({
-    walletStatusData,
-}) => {
-    const { isBalanceVisible, handleToggleBalance, services } =
+const WalletInfoCard: React.FC = () => {
+    const { isBalanceVisible, handleToggleBalance, services,walletDetails } =
         useWalletViewModel();
 
     return (
@@ -80,7 +73,7 @@ const WalletInfoCard: React.FC<WalletInfoCardProps> = ({
                         <Text style={styles.np_wallet_card_amount}>
                             {isBalanceVisible
                                 ? Number(
-                                      walletStatusData?.payInAvailableBalance ??
+                                      walletDetails?.payInAvailableBalance ??
                                           0,
                                   )
                                       .toFixed(2)
@@ -89,12 +82,12 @@ const WalletInfoCard: React.FC<WalletInfoCardProps> = ({
                         </Text>
                     </View>
                 </AnimateView>
-                {Number(walletStatusData?.payInLockedBalance ?? 0) > 0 && (
+                {Number(walletDetails?.payInLockedBalance ?? 0) > 0 && (
                     <View style={styles.np_reserved_amount_box}>
                         <Text style={styles.np_reserved_amount_text}>
                             Reserved amount:{' '}
                             {formatWithCommas(
-                                Number(walletStatusData?.payInLockedBalance),
+                                Number(walletDetails?.payInLockedBalance),
                             )}
                             /-
                         </Text>

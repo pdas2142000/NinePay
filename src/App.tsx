@@ -22,6 +22,7 @@ import { linking } from '../src/navigation/linking';
 import { StatusBar } from 'react-native';
 import { colors } from '../src/theme';
 import { AuthOtpProvider } from '../src/context/auth-otp-context/AuthOtpContext';
+import { WalletProvider } from './context/wallet-context/WalletContext';
 
 /**
  * App Entry Point
@@ -62,7 +63,9 @@ const App = () => {
                                         <UserProfileProvider>
                                             <AuthProvider>
                                                 <AuthOtpProvider>
-                                                    <AppNavigation />
+                                                    <WalletProvider>
+                                                        <AppNavigation />
+                                                    </WalletProvider>
                                                 </AuthOtpProvider>
                                             </AuthProvider>
                                         </UserProfileProvider>

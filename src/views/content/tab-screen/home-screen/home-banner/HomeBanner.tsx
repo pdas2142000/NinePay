@@ -17,23 +17,15 @@ import PendingWalletContent from './PendingWalletContent';
 import Animated from 'react-native-reanimated';
 import { GestureDetector } from 'react-native-gesture-handler';
 
-export interface HomeHeaderSwapperProps {
-    WalletStatus:
-        | undefined
-        | 'PENDING'
-        | 'DOCUMENT_SUBMITED'
-        | 'UNDER_REVIEW'
-        | 'APPROVED';
-}
-
 /**Main Export */
-const HomeBanner: React.FC<HomeHeaderSwapperProps> = ({ WalletStatus }) => {
+const HomeBanner: React.FC = () => {
     const {
         currentIndex,
         BannerImage,
         panGesture,
         fadeAnimatedStyle,
         isFirstBannerLoad,
+        walletDetails,
     } = useHomeBannerViewModels();
 
     return (
@@ -55,7 +47,7 @@ const HomeBanner: React.FC<HomeHeaderSwapperProps> = ({ WalletStatus }) => {
                 <View style={styles.np_swapper_box}>
                     {BannerImage[currentIndex].id === 1 && (
                         <>
-                            {WalletStatus === 'APPROVED' ? (
+                            {walletDetails?.walletUserStatus === 'APPROVED' ? (
                                 <ApprovedWalletContent
                                     {...{
                                         shouldAnimate: isFirstBannerLoad,
@@ -65,7 +57,8 @@ const HomeBanner: React.FC<HomeHeaderSwapperProps> = ({ WalletStatus }) => {
                                 <PendingWalletContent
                                     {...{
                                         shouldAnimate: isFirstBannerLoad,
-                                        WalletStatus: WalletStatus,
+                                        WalletStatus:
+                                            walletDetails?.walletUserStatus,
                                     }}
                                 />
                             )}

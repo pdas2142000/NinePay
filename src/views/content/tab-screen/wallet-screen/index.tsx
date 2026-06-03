@@ -17,14 +17,8 @@ import ContentLayout from '../../../../components/layout/content-layout/ContentL
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
-    const {
-        WalletLoading,
-        scrollRef,
-        walletStatusData,
-        onScroll,
-        scrollY,
-        refreshWalletStatus,
-    } = useWalletInfoViewModel();
+    const { WalletLoading, scrollRef, onScroll, scrollY, refreshWalletStatus } =
+        useWalletInfoViewModel();
 
     return (
         <ContentLayout
@@ -50,18 +44,10 @@ const WalletScreen: React.FC = () => {
                                 delay: 100,
                             }}
                         >
-                            <WalletInfoCard
-                                {...{
-                                    walletStatusData,
-                                }}
-                            />
+                            <WalletInfoCard />
                         </AnimateView>
                         {/* Services Cards */}
-                        <ServiceCard
-                            {...{
-                                walletStatusData,
-                            }}
-                        />
+                        <ServiceCard/>
 
                         {/* Transactions */}
                         <Transactions />

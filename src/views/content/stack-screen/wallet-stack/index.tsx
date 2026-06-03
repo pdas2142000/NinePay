@@ -3,8 +3,6 @@ import React from 'react';
 import { WalletFundsStyles as styles } from './styles';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import useWalletFundsViewModel from '../../../../viewmodels/content-viewmodels/wallet/useWalletFundsViewModel';
-import ImageBox from '../../../../components/common/image-box/ImageBox';
-import RuppeIcon from '@svgs/rupee.svg';
 import { colors, IconProps } from '../../../../theme';
 import QuickWithdraw from './QuickWithdraw';
 import { AddMoneyBuilder } from '../../../../components/forms/core/form-builders';
@@ -13,6 +11,7 @@ import DropdownForm from '../../../../components/forms/fields/dropdown-form/Drop
 import ListHeader from '../../../../components/common/list-header/ListHeader';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
 import Button from '../../../../components/common/button/Button';
+import WalletBanner from '../../../../components/common/wallet-banner/WalletBanner';
 
 const WalletFunds: React.FC = () => {
     const {
@@ -39,40 +38,18 @@ const WalletFunds: React.FC = () => {
             }}
         >
             <View style={styles.np_container}>
-                <View style={styles.np_header_banner}>
-                    <View style={styles.np_banner_left}>
-                        <Text style={styles.np_title}>Current Balance</Text>
-                        <Text style={styles.np_amount}>
-                            <RuppeIcon
-                                {...IconProps(18)}
-                                fill={colors.np_primary}
-                            />
-                            <Text style={styles.np_amount_value}>250.00</Text>
-                        </Text>
-                        {type === 'ADD_MONEY' ? (
-                            <Text style={styles.np_description}>
-                                Send your wallet balance{'\n'}
-                                to your bank account.
-                            </Text>
-                        ) : (
-                            <Text style={styles.np_description}>
-                                Transfer money to your{'\n'}
-                                your bank account.
-                            </Text>
-                        )}
-                    </View>
-                    <View style={styles.np_banner_right}>
-                        <ImageBox
-                            {...{
-                                source:
-                                    type === 'ADD_MONEY'
-                                        ? require('@images/add-money.png')
-                                        : require('@images/send-money.png'),
-                                resizeMode: 'stretch',
-                            }}
-                        />
-                    </View>
-                </View>
+                <WalletBanner
+                    {...{
+                        imageUri:
+                            type === 'ADD_MONEY'
+                                ? require('@images/add-money.png')
+                                : require('@images/send-money.png'),
+                        title:
+                            type === 'ADD_MONEY'
+                                ? `Send your wallet balance\nto your bank account.`
+                                : `Transfer money to your\nyour bank account.`,
+                    }}
+                />
                 <QuickWithdraw
                     {...{
                         QUICK_AMOUNTS,

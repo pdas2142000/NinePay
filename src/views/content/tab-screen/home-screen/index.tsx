@@ -25,12 +25,10 @@ const HomeScreen: React.FC = () => {
         onScroll,
         headerAnimatedStyle,
         scrollRef,
-        WalletStatus,
         refreshing,
         onRefresh,
+        DashboardLoading,
     } = useHomeViewModels();
-
-    const isLoading = false;
 
     return (
         <ContentLayout
@@ -43,10 +41,10 @@ const HomeScreen: React.FC = () => {
                 refreshing: refreshing,
                 onRefresh: onRefresh,
                 enableRefresh: true,
-                isScrollWhenLoading: isLoading,
+                isScrollWhenLoading: DashboardLoading,
             }}
         >
-            {isLoading ? (
+            {DashboardLoading ? (
                 <HomeSkeleton />
             ) : (
                 <>
@@ -57,11 +55,7 @@ const HomeScreen: React.FC = () => {
                         opacityValue={1}
                         initialScale={0.98}
                     >
-                        <HomeBanner
-                            {...{
-                                WalletStatus,
-                            }}
-                        />
+                        <HomeBanner />
                     </AnimateView>
                     <View style={styles.np_inner_container}>
                         {/* Banking Services */}

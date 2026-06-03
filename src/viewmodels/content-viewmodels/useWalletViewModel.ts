@@ -4,6 +4,7 @@ import AddIcon from '@svgs/wallet/add.svg';
 import WithdrawIcon from '@svgs/wallet/withdraw.svg';
 import SelfTransferIcon from '@svgs/wallet/self-transfer.svg';
 import { Service } from '../../models/content-models/walletModels';
+import { useWallet } from '../../context/wallet-context/WalletContext';
 
 const useWalletViewModel = () => {
     const [isBalanceVisible, setIsBalanceVisible] = useState<boolean>(true);
@@ -11,6 +12,8 @@ const useWalletViewModel = () => {
     const handleToggleBalance = useCallback(() => {
         setIsBalanceVisible((prev) => !prev);
     }, []);
+
+    const { walletDetails } = useWallet();
 
     const services: Service[] = [
         {
@@ -53,6 +56,7 @@ const useWalletViewModel = () => {
         isBalanceVisible,
         handleToggleBalance,
         services,
+        walletDetails,
     };
 };
 

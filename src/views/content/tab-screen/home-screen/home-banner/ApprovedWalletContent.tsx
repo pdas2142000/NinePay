@@ -24,6 +24,7 @@ import LanguageIcon from '@svgs/language.svg';
 import NotificaltionIcon from '@svgs/bell.svg';
 import RightIcon from '@svgs/right.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
+import { useWallet } from '../../../../../context/wallet-context/WalletContext';
 
 interface ApprovedWalletContentProps {
     shouldAnimate: boolean;
@@ -32,6 +33,8 @@ interface ApprovedWalletContentProps {
 const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
     shouldAnimate,
 }) => {
+    const { walletDetails } = useWallet();
+
     const [showAmount, setShowAmount] = useState<boolean>(true);
     const { arrowAnimatedStyle } = useWelcomeViewmodel();
     const toggleAmount = () => {
@@ -95,7 +98,11 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                     <View style={styles.np_swapper_header_left}>
                         <RupeeIcon {...IconProps(19)} fill={colors.np_white} />
                         <Text style={styles.np_swapper_header_text}>
-                            {showAmount ? formatWithCommas(10000) : '*****'}
+                            {showAmount
+                                ? formatWithCommas(
+                                      walletDetails?.payInTotalBalance ?? 0,
+                                  )
+                                : '*****'}
                         </Text>
                     </View>
                     <TouchableOpacity
