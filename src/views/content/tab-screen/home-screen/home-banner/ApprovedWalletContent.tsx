@@ -42,7 +42,10 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
     };
 
     const onNavigationScreen = () => {
-        navigate('WalletFunds', { headerName: 'Add Money', type: 'ADD_MONEY' });
+        navigate('WalletFundsScreen', {
+            headerName: 'Add Money',
+            type: 'ADD_MONEY',
+        });
     };
     return (
         <>

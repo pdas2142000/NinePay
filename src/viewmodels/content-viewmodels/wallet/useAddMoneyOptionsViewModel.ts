@@ -2,6 +2,7 @@ import { useState } from 'react';
 import useScrollHandler from '../../../hooks/useScrollHandler';
 import AddMoneyOnlineIcon from '@svgs/wallet/add-money.svg';
 import DepositeIcon from '@svgs/dmt.svg';
+import { navigate } from '../../../navigation/navigationService';
 
 type WalletOption = {
     id: string;
@@ -33,15 +34,20 @@ const useAddMOneyOptionsViewModel = () => {
         {
             id: 'online',
             title: 'Add Money Online',
-            description: 'info',
+            description: 'How it works',
             Icon: AddMoneyOnlineIcon,
             onPress: () => openModal('online', 'Add Money Online'),
-            optionClick: () => {},
+            optionClick: () => {
+                navigate('WalletFundsScreen', {
+                    headerName: 'Add Money',
+                    type: 'ADD_MONEY',
+                });
+            },
         },
         {
             id: 'cash',
             title: 'Deposit Cash & Add to Wallet',
-            description: 'info',
+            description: 'How it works',
             Icon: DepositeIcon,
             onPress: () => openModal('deposit', 'Deposit Cash & Add to Wallet'),
             optionClick: () => {},

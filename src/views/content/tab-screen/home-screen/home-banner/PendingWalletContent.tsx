@@ -31,7 +31,7 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
     WalletStatus,
 }) => {
     const onNavigationScreen = () => {
-        navigate('SetupYourWallet');
+        navigate('SetupYourWalletScreen');
     };
     return (
         <>

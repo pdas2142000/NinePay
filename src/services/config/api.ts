@@ -6,6 +6,11 @@ export const API = axios.create({
     timeout: 30000,
     headers: { 'Content-Type': 'application/json' },
 });
+export const API_URL_CONTENT = axios.create({
+    baseURL: config.API_CONTENT_URL,
+    timeout: 30000,
+    headers: { 'Content-Type': 'application/json' },
+});
 
 export const locationApi = axios.create({
     baseURL: config?.LOCATION_URL,

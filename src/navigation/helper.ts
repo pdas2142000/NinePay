@@ -33,13 +33,13 @@ import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
 import WorkInProgress from '../components/common/work_in-progress/WorkInProgress';
 import WalletScreen from '../views/content/tab-screen/wallet-screen';
-import SetupYourWallet from '../views/content/stack-screen/setup-your-wallet';
+import SetupYourWalletScreen from '../views/content/stack-screen/setup-your-wallet-screen';
 import HistoryScreen from '../views/content/tab-screen/history-screen';
 import TransactionHistoryScreen from '../views/content/stack-screen/transaction-history-screen';
 import OtpConsent from '../views/auth/otp-consent';
-import HelpCenter from '../views/content/stack-screen/help-center';
-import WalletFunds from '../views/content/stack-screen/wallet-stack';
-import AddMoneyOptions from '../views/content/stack-screen/wallet-stack/add-mony-options';
+import HelpCenterScreen from '../views/content/stack-screen/help-center-screen';
+import WalletFundsScreen from '../views/content/stack-screen/wallet-stack/wallet-fund-screen';
+import AddMoneyOptionsScreen from '../views/content/stack-screen/wallet-stack/add-mony-options-screen';
 
 /**
  * Auth stack Screens
@@ -102,8 +102,8 @@ export const MainScreens: MainScreenConfig[] = [
         options: { animation: 'fade' },
     },
     {
-        name: 'SetupYourWallet',
-        component: SetupYourWallet,
+        name: 'SetupYourWalletScreen',
+        component: SetupYourWalletScreen,
         options: { animation: 'fade' },
     },
     {
@@ -117,18 +117,18 @@ export const MainScreens: MainScreenConfig[] = [
         options: { animation: 'fade' },
     },
     {
-        name: 'HelpCenter',
-        component: HelpCenter,
+        name: 'HelpCenterScreen',
+        component: HelpCenterScreen,
         options: { animation: 'fade' },
     },
     {
-        name: 'WalletFunds',
-        component: WalletFunds,
+        name: 'WalletFundsScreen',
+        component: WalletFundsScreen,
         options: { animation: 'fade' },
     },
     {
-        name: 'AddMoneyOptions',
-        component: AddMoneyOptions,
+        name: 'AddMoneyOptionsScreen',
+        component: AddMoneyOptionsScreen,
         options: { animation: 'fade' },
     },
 ];

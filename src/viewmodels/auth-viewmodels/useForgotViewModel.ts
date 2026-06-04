@@ -1,5 +1,5 @@
 /**React Imports */
-import { useCallback, useEffect } from 'react';
+import { useCallback } from 'react';
 
 /**Local Import */
 import { handleApiError } from '../../utils/handleApiError';
@@ -26,11 +26,10 @@ const useForgotViewModel = () => {
     /**
      * Form Hook
      */
-    const { control, handleSubmit, setValue, watch } =
-        useForm<ForgetFormValues>({
-            resolver: yupResolver(ForgotSchema),
-            mode: 'onChange',
-        });
+    const { control, handleSubmit, watch } = useForm<ForgetFormValues>({
+        resolver: yupResolver(ForgotSchema),
+        mode: 'onChange',
+    });
 
     /**
      * API Mutation
@@ -72,9 +71,6 @@ const useForgotViewModel = () => {
             },
         });
     };
-    useEffect(() => {
-        setValue('userId', 'R4355OD8094');
-    }, [setValue]);
 
     return {
         control,

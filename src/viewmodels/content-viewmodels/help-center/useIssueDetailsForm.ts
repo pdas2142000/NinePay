@@ -8,7 +8,7 @@ import {
     IssueDetailsFormProps,
     IssueDetailsFormValues,
 } from '../../../models/content-models/help-center/helpCenter.model';
-import { HelpCenterSubCategoryOptions } from '../../../views/content/stack-screen/help-center/helper';
+import { HelpCenterSubCategoryOptions } from '../../../views/content/stack-screen/help-center-screen/helper';
 
 /** Main Export */
 const useIssueDetailsForm = ({

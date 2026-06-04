@@ -2,8 +2,8 @@ import { View, Text, Pressable } from 'react-native';
 import React from 'react';
 import { WalletFundsStyles as styles } from './styles';
 
-import { colors, IconProps } from '../../../../theme';
-import ListHeader from '../../../../components/common/list-header/ListHeader';
+import { colors, IconProps } from '../../../../../theme';
+import ListHeader from '../../../../../components/common/list-header/ListHeader';
 interface QuickAmount {
     id: string;
     amount?: number;

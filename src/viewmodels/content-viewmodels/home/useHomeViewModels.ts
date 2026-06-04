@@ -27,6 +27,7 @@ const useHomeViewModels = () => {
         data: walletStatusData,
         refetch: refreshWalletStatus,
         isLoading: dashboardWalletLoading,
+        isError: dashboardError,
     } = useWalletStatus(userId);
 
     const DashboardLoading = combineLoading(dashboardWalletLoading);
@@ -68,6 +69,7 @@ const useHomeViewModels = () => {
         onRefresh,
         refreshing,
         DashboardLoading,
+        isError: dashboardError,
     };
 };
 

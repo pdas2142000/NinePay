@@ -68,7 +68,6 @@ const HomeScreen: React.FC = () => {
                         >
                             <BankingServices />
                         </AnimateView>
-
                         {/* Recharge & Bill Services */}
                         <AnimateView
                             {...{

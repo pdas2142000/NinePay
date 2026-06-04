@@ -21,14 +21,14 @@ const useWalletViewModel = () => {
             title: 'Add Money',
             icon: AddIcon,
             size: 20,
-            screenName: 'AddMoneyOptions',
+            screenName: 'AddMoneyOptionsScreen',
         },
         {
             id: 4,
             title: 'Withdraw',
             icon: WithdrawIcon,
             size: 20,
-            screenName: 'WalletFunds',
+            screenName: 'WalletFundsScreen',
             param: {
                 headerName: 'Withdraw',
                 type: 'WITHDRAW',

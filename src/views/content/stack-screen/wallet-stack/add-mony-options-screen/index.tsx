@@ -11,7 +11,7 @@ import ActionModal from '../../../../../components/common/action-modal/ActionMod
 import OnlineInfo from './OnlineInfo';
 import DepositeBankInfo from './DepositeBankInfo';
 
-const AddMoneyOptions = () => {
+const AddMoneyOptionsScreen: React.FC = () => {
     const {
         onScroll,
         scrollRef,
@@ -116,4 +116,4 @@ const AddMoneyOptions = () => {
     );
 };
 
-export default AddMoneyOptions;
+export default AddMoneyOptionsScreen;

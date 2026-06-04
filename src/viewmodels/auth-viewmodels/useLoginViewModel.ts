@@ -1,5 +1,5 @@
 /**React Imports */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 /** Liabary*/
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -25,12 +25,10 @@ const useLoginViewModel = () => {
     /**
      * Form hook
      */
-    const { control, handleSubmit, watch, setValue } = useForm<LoginFormValues>(
-        {
-            resolver: yupResolver(LoginSchema), // form validation
-            mode: 'onChange', // form validation
-        },
-    );
+    const { control, handleSubmit, watch } = useForm<LoginFormValues>({
+        resolver: yupResolver(LoginSchema), // form validation
+        mode: 'onChange', // form validation
+    });
 
     const { mutate, isPending } = useLoginUserQuery(); // login user mutation
 
@@ -111,10 +109,10 @@ const useLoginViewModel = () => {
     /**
      * Set default value for testing purpose, remove this in production
      */
-    useEffect(() => {
-        setValue('userId', 'R4355OD8094');
-        setValue('password', 'Pratik2000@');
-    }, [setValue, phoneNumber]);
+    // useEffect(() => {
+    //     setValue('userId', 'R4355OD8094');
+    //     setValue('password', 'Pratik2000@');
+    // }, [setValue, phoneNumber]);
 
     // useEffect(() => {
     //     setValue('userId', 'R6987WB5546');

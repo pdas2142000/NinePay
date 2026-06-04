@@ -1,19 +1,19 @@
 import { View, Text } from 'react-native';
 import React from 'react';
 import { WalletFundsStyles as styles } from './styles';
-import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
-import useWalletFundsViewModel from '../../../../viewmodels/content-viewmodels/wallet/useWalletFundsViewModel';
-import { colors, IconProps } from '../../../../theme';
+import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
+import useWalletFundsViewModel from '../../../../../viewmodels/content-viewmodels/wallet/useWalletFundsViewModel';
+import { colors, IconProps } from '../../../../../theme';
 import QuickWithdraw from './QuickWithdraw';
-import { AddMoneyBuilder } from '../../../../components/forms/core/form-builders';
-import { InputForm } from '../../../../components/forms/fields';
-import DropdownForm from '../../../../components/forms/fields/dropdown-form/DropdownForm';
-import ListHeader from '../../../../components/common/list-header/ListHeader';
+import { AddMoneyBuilder } from '../../../../../components/forms/core/form-builders';
+import { InputForm } from '../../../../../components/forms/fields';
+import DropdownForm from '../../../../../components/forms/fields/dropdown-form/DropdownForm';
+import ListHeader from '../../../../../components/common/list-header/ListHeader';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
-import Button from '../../../../components/common/button/Button';
-import WalletBanner from '../../../../components/common/wallet-banner/WalletBanner';
+import Button from '../../../../../components/common/button/Button';
+import WalletBanner from '../../../../../components/common/wallet-banner/WalletBanner';
 
-const WalletFunds: React.FC = () => {
+const WalletFundsScreen: React.FC = () => {
     const {
         scrollY,
         onScroll,
@@ -46,8 +46,8 @@ const WalletFunds: React.FC = () => {
                                 : require('@images/send-money.png'),
                         title:
                             type === 'ADD_MONEY'
-                                ? `Send your wallet balance\nto your bank account.`
-                                : `Transfer money to your\nyour bank account.`,
+                                ? `Instantly add money\nto your wallet.`
+                                : `Send your wallet balance\nto your bank account.`,
                     }}
                 />
                 <QuickWithdraw
@@ -121,4 +121,4 @@ const WalletFunds: React.FC = () => {
     );
 };
 
-export default WalletFunds;
+export default WalletFundsScreen;

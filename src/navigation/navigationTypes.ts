@@ -28,16 +28,16 @@ export type AuthStackParamList = {
 export type ContentStackParamList = {
     BottomNavigation: undefined;
     WorkInProgress: undefined;
-    SetupYourWallet: undefined;
+    SetupYourWalletScreen: undefined;
     TransactionHistoryScreen: undefined;
     ThankYouScreen: {
         title?: string;
         subtext?: string;
         isHome?: boolean;
     };
-    HelpCenter: undefined;
-    WalletFunds: undefined;
-    AddMoneyOptions: undefined;
+    HelpCenterScreen: undefined;
+    WalletFundsScreen: undefined;
+    AddMoneyOptionsScreen: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();

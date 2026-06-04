@@ -12,7 +12,7 @@ import AttachmentForm from './AttachmentForm';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 
 /**Main Export */
-const HelpCenter: React.FC = () => {
+const HelpCenterScreen: React.FC = () => {
     const {
         onScroll,
         scrollRef,
@@ -59,4 +59,4 @@ const HelpCenter: React.FC = () => {
     );
 };
 
-export default HelpCenter;
+export default HelpCenterScreen;

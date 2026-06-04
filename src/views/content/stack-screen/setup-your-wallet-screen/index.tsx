@@ -13,7 +13,7 @@ import AnimateView from '../../../../components/common/animate-view/AnimateView'
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 
 /**Main Export */
-const SetupYourWallet: React.FC = () => {
+const SetupYourWalletScreen: React.FC = () => {
     const walletHook = useSetupYourWalletViewModels();
     const {
         isWalletFormFill,
@@ -79,4 +79,4 @@ const SetupYourWallet: React.FC = () => {
     );
 };
 
-export default SetupYourWallet;
+export default SetupYourWalletScreen;

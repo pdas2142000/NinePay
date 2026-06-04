@@ -20,4 +20,13 @@ export const HomeScreenStyles = StyleSheet.create({
         right: 0,
         zIndex: 1000,
     },
+    errorContainer: {
+        padding: 16,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    errorText: {
+        color: 'red',
+        fontSize: 14,
+    },
 });

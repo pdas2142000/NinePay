@@ -39,7 +39,7 @@ export const SupportData = [
         screen: '',
         navIcon: true,
         type: 'help',
-        screenName: 'HelpCenter',
+        screenName: 'HelpCenterScreen',
     },
     {
         id: 2,
