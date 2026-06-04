@@ -20,10 +20,10 @@ import { useAuthOtpContext } from '../../context/auth-otp-context/AuthOtpContext
 /** Liabary*/
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
-// import {
-//     startSmsHandling,
-//     retrieveVerificationCode,
-// } from '@eabdullazyanov/react-native-sms-user-consent';
+import {
+    startSmsHandling,
+    retrieveVerificationCode,
+} from '@eabdullazyanov/react-native-sms-user-consent';
 
 /**Main Export */
 const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
@@ -134,43 +134,43 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
         return maskPhoneNumber(authData?.phoneNumber);
     }, [authData?.phoneNumber]);
 
-    // useEffect(() => {
-    //     /**
-    //      * Start SMS Consent Listener
-    //      */
-    //     const stopListening = startSmsHandling((event) => {
-    //         console.log('SMS EVENT:', event);
+    useEffect(() => {
+        /**
+         * Start SMS Consent Listener
+         */
+        const stopListening = startSmsHandling((event) => {
+            console.log('SMS EVENT:', event);
 
-    //         /**
-    //          * Full SMS
-    //          */
-    //         const sms = event?.sms || '';
+            /**
+             * Full SMS
+             */
+            const sms = event?.sms || '';
 
-    //         if (sms) {
-    //             /**
-    //              * Remove spaces
-    //              * Example:
-    //              * 518 386 -> 518386
-    //              */
-    //             const cleanedSms = sms.replace(/\s/g, '');
+            if (sms) {
+                /**
+                 * Remove spaces
+                 * Example:
+                 * 518 386 -> 518386
+                 */
+                const cleanedSms = sms.replace(/\s/g, '');
 
-    //             /**
-    //              * Extract OTP
-    //              */
-    //             const extractedOtp = retrieveVerificationCode(cleanedSms, 6);
+                /**
+                 * Extract OTP
+                 */
+                const extractedOtp = retrieveVerificationCode(cleanedSms, 6);
 
-    //             console.log('EXTRACTED OTP:', extractedOtp);
+                console.log('EXTRACTED OTP:', extractedOtp);
 
-    //             if (extractedOtp) {
-    //                 setValue('otp', extractedOtp);
-    //             }
-    //         }
-    //     });
+                if (extractedOtp) {
+                    setValue('otp', extractedOtp);
+                }
+            }
+        });
 
-    //     return () => {
-    //         stopListening();
-    //     };
-    // }, [setValue]);
+        return () => {
+            stopListening();
+        };
+    }, [setValue]);
 
     return {
         control,

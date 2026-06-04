@@ -40,6 +40,7 @@ import OtpConsent from '../views/auth/otp-consent';
 import HelpCenterScreen from '../views/content/stack-screen/help-center-screen';
 import WalletFundsScreen from '../views/content/stack-screen/wallet-stack/wallet-fund-screen';
 import AddMoneyOptionsScreen from '../views/content/stack-screen/wallet-stack/add-mony-options-screen';
+import DepositCashAddToWalletScreen from '../views/content/stack-screen/wallet-stack/deposit-cash-add-wallet-screen';
 
 /**
  * Auth stack Screens
@@ -129,6 +130,11 @@ export const MainScreens: MainScreenConfig[] = [
     {
         name: 'AddMoneyOptionsScreen',
         component: AddMoneyOptionsScreen,
+        options: { animation: 'fade' },
+    },
+    {
+        name: 'DepositCashAddToWalletScreen',
+        component: DepositCashAddToWalletScreen,
         options: { animation: 'fade' },
     },
 ];

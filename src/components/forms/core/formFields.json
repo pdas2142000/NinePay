@@ -633,5 +633,63 @@
                 "required": "Please select a bank"
             }
         }
+    },
+    "menual_add_money": {
+        "deposit_mode": {
+            "label": "Deposit Mode",
+            "placeholder": "Select a deposit mode",
+            "errors": {
+                "required": "Please select a deposit mode"
+            }
+        },
+        "transaction_date": {
+            "label": "Transaction Date",
+            "placeholder": "Select a transaction date",
+            "errors": {
+                "required": "Please select a transaction date"
+            }
+        },
+        "transaction_id": {
+            "label": "Transaction ID",
+            "placeholder": "Enter transaction ID",
+            "validation": {
+                "min": 2,
+                "max": 1000
+            },
+            "errors": {
+                "required": "Please enter the transaction ID",
+                "min": "Transaction ID must be at least 2 characters long",
+                "max": "Transaction ID cannot exceed 1000 characters",
+                "valid": "Transaction ID contains invalid characters"
+            }
+        },
+        "note": {
+            "label": "Note",
+            "placeholder": "Enter the note",
+            "validation": {
+                "min": 2,
+                "max": 1000
+            },
+            "errors": {
+                "required": "Please enter the note",
+                "min": "Note must be at least 2 characters long",
+                "max": "Note cannot exceed 1000 characters",
+                "valid": "Note contains invalid characters"
+            }
+        },
+        "amount": {
+            "label": "Amount*",
+            "placeholder": "Enter amount",
+            "validation": {
+                "min": 10,
+                "max": 100000
+            },
+            "errors": {
+                "required": "Please enter the amount",
+                "min": "Amount must be at least ₹10",
+                "max": "Amount cannot exceed ₹1,00,000",
+                "valid": "Amount must contain only numbers"
+            }
+        }
     }
 }

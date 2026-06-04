@@ -38,6 +38,7 @@ export type ContentStackParamList = {
     HelpCenterScreen: undefined;
     WalletFundsScreen: undefined;
     AddMoneyOptionsScreen: undefined;
+    DepositCashAddToWalletScreen: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();

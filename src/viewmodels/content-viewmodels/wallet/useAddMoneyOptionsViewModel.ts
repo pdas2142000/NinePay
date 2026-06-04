@@ -50,7 +50,9 @@ const useAddMOneyOptionsViewModel = () => {
             description: 'How it works',
             Icon: DepositeIcon,
             onPress: () => openModal('deposit', 'Deposit Cash & Add to Wallet'),
-            optionClick: () => {},
+            optionClick: () => {
+                navigate('DepositCashAddToWalletScreen');
+            },
         },
     ];
 
