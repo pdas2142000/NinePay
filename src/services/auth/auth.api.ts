@@ -33,7 +33,7 @@ export const registerUserPersonalDetails = async (
 };
 
 /**
- * upload documents
+ * upload documents 
  * @param formData
  * @param userId
  * @param documentType
