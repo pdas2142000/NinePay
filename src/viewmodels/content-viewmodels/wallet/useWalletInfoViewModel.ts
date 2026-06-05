@@ -9,7 +9,9 @@ import { useWallet } from '../../../context/wallet-context/WalletContext';
 const useWalletInfoViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
 
-    const { setWalletDetails } = useWallet();
+    const { setWalletDetails, walletDetails } = useWallet();
+
+    const isWalletApproved = walletDetails?.walletUserStatus === 'APPROVED';
 
     useScrollToTopOnFocus(scrollRef);
 
@@ -36,6 +38,8 @@ const useWalletInfoViewModel = () => {
         scrollY,
         onScroll,
         refreshWalletStatus,
+        walletDetails,
+        isWalletApproved
     };
 };
 

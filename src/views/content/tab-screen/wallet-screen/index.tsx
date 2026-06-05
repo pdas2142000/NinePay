@@ -14,11 +14,19 @@ import AppFooter from '../../../../components/common/app-footer/AppFooter';
 import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
 import useWalletInfoViewModel from '../../../../viewmodels/content-viewmodels/wallet/useWalletInfoViewModel';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
+import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
-    const { WalletLoading, scrollRef, onScroll, scrollY, refreshWalletStatus } =
-        useWalletInfoViewModel();
+    const {
+        WalletLoading,
+        scrollRef,
+        onScroll,
+        scrollY,
+        refreshWalletStatus,
+        walletDetails,
+        isWalletApproved,
+    } = useWalletInfoViewModel();
 
     return (
         <ContentLayout
@@ -35,7 +43,7 @@ const WalletScreen: React.FC = () => {
             <View style={styles.np_container}>
                 {WalletLoading ? (
                     <WalletSkeleton />
-                ) : (
+                ) : isWalletApproved ? (
                     <View style={styles.np_content}>
                         <AnimateView
                             {...{
@@ -47,7 +55,7 @@ const WalletScreen: React.FC = () => {
                             <WalletInfoCard />
                         </AnimateView>
                         {/* Services Cards */}
-                        <ServiceCard/>
+                        <ServiceCard />
 
                         {/* Transactions */}
                         <Transactions />
@@ -55,6 +63,10 @@ const WalletScreen: React.FC = () => {
                         {/* App Footer */}
                         <AppFooter />
                     </View>
+                ) : (
+                    <WalletActiveRequest
+                        status={walletDetails?.walletUserStatus}
+                    />
                 )}
             </View>
         </ContentLayout>

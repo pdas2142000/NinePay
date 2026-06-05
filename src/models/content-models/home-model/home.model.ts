@@ -1,6 +1,6 @@
 export type WalletStatusType =
     | 'PENDING'
-    | 'DOCUMENT_SUBMITED'
+    | 'DETAILS_SUBMITED'
     | 'UNDER_REVIEW'
     | 'APPROVED';
 

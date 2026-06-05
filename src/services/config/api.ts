@@ -38,7 +38,8 @@ export const setApiToken = (token: string | null) => {
 };
 
 /**
- * Request Interceptor
+ * REQUEST INTERCEPTOR
+ * Add Bearer access token automatically to every API request
  */
 API.interceptors.request.use(
     async (
@@ -59,6 +60,10 @@ API.interceptors.request.use(
 
 /**
  * RESPONSE INTERCEPTOR
+ * - Detect expired access token (401 + TOKEN_EXPIRED)
+ * - Call refresh token API
+ * - Update accessToken + idToken in storage
+ * - Retry original request with new token
  */
 API.interceptors.response.use(
     (response) => response,

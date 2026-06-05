@@ -35,6 +35,7 @@ export const ActionModalStyles = StyleSheet.create({
         backgroundColor: colors.np_white,
         elevation: 3,
         shadowColor: colors.np_black + '4D',
+        zIndex: 9999,
     },
     np_modal_header_text: {
         fontSize: ms(15),
