@@ -16,6 +16,9 @@ export interface RechargeWalletformValue {
     transaction_id: string;
     note?: string | undefined;
 }
+export interface DepositSlipformValue {
+    file: string;
+}
 
 interface RechargeWalletBuilderItem {
     name: keyof RechargeWalletformValue;
@@ -28,6 +31,16 @@ interface RechargeWalletBuilderItem {
     size?: number;
     options: DropdownItem[];
     dateType?: PickerType;
+}
+interface DepositSlipBuilderItem {
+    name: keyof DepositSlipformValue;
+    parent: string;
+    type: string;
+    label: boolean;
+    placeholder: boolean;
+    control: Control<DepositSlipformValue>;
+    Icon?: any;
+    size?: number;
 }
 
 export const RechargeWalletBuilder = (
@@ -93,6 +106,20 @@ export const AmountBuilder = (
             Icon: UserIdIcon,
             size: 18,
             options: [],
+        },
+    ];
+};
+export const DepositSlipBuilder = (
+    control: Control<DepositSlipformValue>,
+): DepositSlipBuilderItem[] => {
+    return [
+        {
+            name: 'file',
+            parent: 'menual_deposit_slip',
+            type: 'amount',
+            label: true,
+            control: control,
+            placeholder: true,
         },
     ];
 };

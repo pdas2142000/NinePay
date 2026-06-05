@@ -52,3 +52,9 @@ export const RechargeWalletSchema = yup.object().shape({
         )
         .nullable(),
 });
+
+export const DepositSlipSchema = yup.object().shape({
+    file: yup
+        .object()
+        .required(Formfields.menual_deposit_slip.file.errors.required),
+});

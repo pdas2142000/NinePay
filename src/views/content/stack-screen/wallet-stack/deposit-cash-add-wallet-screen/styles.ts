@@ -12,4 +12,7 @@ export const DepositCashAddToWalletScreenStyles = StyleSheet.create({
     np_form_content: {
         marginTop: ms(20),
     },
+    np_slip_form: {
+        padding: ms(16),
+    },
 });

@@ -691,5 +691,15 @@
                 "valid": "Amount must contain only numbers"
             }
         }
+    },
+    "menual_deposit_slip": {
+        "file": {
+            "label": "Tap to Upload Deposit Slip*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 5MB",
+            "errors": {
+                "required": "Deposit Slip image is required",
+                "size": "File size must be less than 10MB"
+            }
+        }
     }
 }

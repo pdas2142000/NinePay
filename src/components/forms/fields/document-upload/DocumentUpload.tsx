@@ -1,0 +1,153 @@
+import { View, Text, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import { DocumentUploadFormstyles as styles } from './styles';
+import { Controller } from 'react-hook-form';
+import {
+    openCamera,
+    openGallery,
+} from '../../../../services/media/image.service';
+import Formfields from '../../core/formFields.json';
+import UploadIcon from '@svgs/upload.svg';
+import { colors, IconProps } from '../../../../theme';
+import ActionModal from '../../../../components/common/action-modal/ActionModal';
+import ImageBox from '../../../../components/common/image-box/ImageBox';
+
+interface DocumentUploadProps {
+    parent?: string;
+    name: string;
+    control: any;
+    Icon?: any;
+    size?: any;
+}
+
+const DocumentUpload: React.FC<DocumentUploadProps> = ({
+    parent,
+    name,
+    control,
+    Icon,
+    size,
+}) => {
+    const Fields: Record<string, any> = Formfields;
+    const FieldName = parent ? Fields[parent][name] : Fields[name];
+
+    const [showModal, setShowModal] = useState<boolean>(false);
+
+    const handleCamera = async (onChange: (value: any) => void) => {
+        try {
+            const image = await openCamera();
+            onChange(image);
+            setShowModal(false);
+        } catch (error) {
+            console.log(error);
+        }
+    };
+
+    const handleGallery = async (onChange: (value: any) => void) => {
+        try {
+            const image = await openGallery();
+            onChange(image);
+            setShowModal(false);
+        } catch (error) {
+            console.log(error);
+        }
+    };
+
+    return (
+        <Controller
+            name={name}
+            control={control}
+            render={({ field: { onChange, value }, fieldState: { error } }) => {
+                return (
+                    <>
+                        <View>
+                            <TouchableOpacity
+                                activeOpacity={0.8}
+                                style={[
+                                    styles.uploadBox,
+                                    error && styles.np_error_container,
+                                ]}
+                                onPress={() => setShowModal(true)}
+                            >
+                                {value ? (
+                                    <View style={styles.np_imageContainer}>
+                                        <ImageBox
+                                            {...{
+                                                source: value?.path,
+                                            }}
+                                        />
+                                    </View>
+                                ) : (
+                                    <>
+                                        <View style={styles.iconContainer}>
+                                            {Icon ? (
+                                                <Icon
+                                                    {...IconProps(size)}
+                                                    fill={colors.np_primary}
+                                                />
+                                            ) : (
+                                                <UploadIcon
+                                                    fill={colors.np_primary}
+                                                    {...IconProps(25)}
+                                                />
+                                            )}
+                                        </View>
+                                        <Text style={styles.uploadText}>
+                                            {FieldName?.label}
+                                        </Text>
+                                        <Text style={styles.fileInfo}>
+                                            {FieldName.placeholder}
+                                        </Text>
+                                    </>
+                                )}
+                            </TouchableOpacity>
+                            {error && (
+                                <Text style={styles.np_error}>
+                                    {' '}
+                                    {error.message}{' '}
+                                </Text>
+                            )}
+                        </View>
+                        <ActionModal
+                            {...{
+                                isModalVisible: showModal,
+                                setIsModalVisible: setShowModal,
+                                header: 'Choose Option',
+                                onCloseModal: () => setShowModal(false),
+                                isModalCenter: false,
+                            }}
+                        >
+                            <View style={styles.np_modal_content}>
+                                <View style={styles.np_button_box}>
+                                    <TouchableOpacity
+                                        activeOpacity={0.8}
+                                        style={styles.np_button}
+                                        onPress={() => {
+                                            handleGallery(onChange);
+                                        }}
+                                    >
+                                        <Text style={styles.np_button_text}>
+                                            Choose From Gallery
+                                        </Text>
+                                    </TouchableOpacity>
+                                    <TouchableOpacity
+                                        activeOpacity={0.8}
+                                        style={styles.np_button}
+                                        onPress={() => {
+                                            handleCamera(onChange);
+                                        }}
+                                    >
+                                        <Text style={styles.np_button_text}>
+                                            Take Photo
+                                        </Text>
+                                    </TouchableOpacity>
+                                </View>
+                            </View>
+                        </ActionModal>
+                    </>
+                );
+            }}
+        />
+    );
+};
+
+export default DocumentUpload;
