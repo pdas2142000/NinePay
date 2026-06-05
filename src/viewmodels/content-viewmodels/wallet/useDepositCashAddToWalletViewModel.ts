@@ -6,15 +6,20 @@ import { RechargeWalletformValue } from '../../../components/forms/core/form-bui
 
 const useDepositCashAddToWalletViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
-    const { control } = useForm<RechargeWalletformValue>({
+    const { control, handleSubmit } = useForm<RechargeWalletformValue>({
         mode: 'onChange',
         resolver: yupResolver(RechargeWalletSchema) as any,
+    });
+
+    const onSubmit = handleSubmit((data) => {
+        console.log('object', data);
     });
     return {
         scrollY,
         onScroll,
         scrollRef,
         control,
+        onSubmit,
     };
 };
 

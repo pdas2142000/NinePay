@@ -15,6 +15,7 @@ interface CustomDatePickerProps {
     visible: boolean;
     type?: PickerType;
     value: DatePickerValue;
+    headerText?: string;
     onChange: (value: DatePickerValue) => void;
     onClose: () => void;
     setVisible: Dispatch<SetStateAction<boolean>>;
@@ -34,6 +35,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
     visible,
     type = 'single',
     value,
+    headerText,
     onChange,
     onClose,
     setVisible,
@@ -45,8 +47,8 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
          * SINGLE DATE
          */
         if (type === 'single') {
-            if (value.date) {
-                marked[value.date] = {
+            if (value?.date) {
+                marked[value?.date] = {
                     selected: true,
                     selectedColor: colors.np_primary,
                 };
@@ -58,7 +60,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
         /**
          * RANGE DATE
          */
-        const { startDate, endDate } = value;
+        const { startDate, endDate } = value || {};
 
         if (!startDate) return {};
 
@@ -122,7 +124,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
         /**
          * RANGE DATE
          */
-        const { startDate, endDate } = value;
+        const { startDate, endDate } = value || {};
 
         if (!startDate || endDate) {
             onChange({
@@ -153,7 +155,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
             {...{
                 isModalVisible: visible,
                 setIsModalVisible: setVisible,
-                header: 'Select Date',
+                header: headerText,
                 onCloseModal: onClose,
                 isModalCenter: true,
             }}

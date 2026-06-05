@@ -54,7 +54,6 @@ const DropdownForm = <T extends FieldValues>({
             control={control}
             render={({ field: { onChange, value }, fieldState: { error } }) => {
                 const selectedValue = options.find((item) => item.id === value);
-                console.log('object', selectedValue);
                 return (
                     <>
                         <View style={styles.np_dropdown_form}>

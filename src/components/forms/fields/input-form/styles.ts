@@ -48,7 +48,6 @@ export const InputFormStyles = StyleSheet.create({
         paddingRight: ms(10),
         fontSize: isTab ? ms(14) : ms(14),
         fontFamily: fonts.Font_500,
-        letterSpacing: ms(0.5),
         flex: 1,
         color: colors.np_text,
     },

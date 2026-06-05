@@ -4,11 +4,18 @@ import { DepositCashAddToWalletScreenStyles as styles } from './styles';
 import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
 import useDepositCashAddToWalletViewModel from '../../../../../viewmodels/content-viewmodels/wallet/useDepositCashAddToWalletViewModel';
 import WalletBanner from '../../../../../components/common/wallet-banner/WalletBanner';
-import { AmountBuilder } from '../../../../../components/forms/core/form-builders';
+import {
+    AmountBuilder,
+    RechargeWalletBuilder,
+} from '../../../../../components/forms/core/form-builders';
 import AmountInputForm from '../../../../../components/forms/fields/amount-input-form/AmountInputForm';
+import DropdownForm from '../../../../../components/forms/fields/dropdown-form/DropdownForm';
+import DateInputForm from '../../../../../components/forms/fields/date-input-form/DateInputForm';
+import { InputForm } from '../../../../../components/forms/fields';
+import Button from '../../../../../components/common/button/Button';
 
 const DepositCashAddToWalletScreen: React.FC = () => {
-    const { onScroll, scrollRef, scrollY, control } =
+    const { onScroll, scrollRef, scrollY, control, onSubmit } =
         useDepositCashAddToWalletViewModel();
 
     return (
@@ -35,7 +42,31 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                             return <AmountInputForm key={index} {...item} />;
                         }
                     })}
+                    <View style={styles.np_form_content}>
+                        {RechargeWalletBuilder(control).map((item, index) => {
+                            if (item.type === 'dropdown') {
+                                return <DropdownForm key={index} {...item} />;
+                            }
+                            if (item.type === 'date') {
+                                return <DateInputForm key={index} {...item} />;
+                            }
+                            if (
+                                item.type === 'text' ||
+                                item.type === 'textarea'
+                            ) {
+                                return <InputForm key={index} {...item} />;
+                            }
+                        })}
+                    </View>
                 </View>
+                <Button
+                    {...{
+                        title: 'Submit',
+                        onPress: onSubmit,
+                        loading: false,
+                        disabled: false,
+                    }}
+                />
             </View>
         </ContentLayout>
     );

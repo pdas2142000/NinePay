@@ -3,7 +3,6 @@ import { colors, fonts, ms } from '../../../../../theme';
 
 export const AddMoneyOptionsStyles = StyleSheet.create({
     np_container: {
-        flex: 1,
         paddingHorizontal: ms(16),
     },
     np_wrapper: {},

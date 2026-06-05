@@ -664,8 +664,8 @@
             }
         },
         "note": {
-            "label": "Note",
-            "placeholder": "Enter the note",
+            "label": "Remarks",
+            "placeholder": "Enter the remarks",
             "validation": {
                 "min": 2,
                 "max": 1000

@@ -1,5 +1,8 @@
 import UserIdIcon from '@svgs/user-id.svg';
 import { Control } from 'react-hook-form';
+import DateIcon from '@svgs/date.svg';
+import ModeIcon from '@svgs//wallet/mode.svg';
+import { PickerType } from 'src/components/common/custom-date-picker/CustomDatePicker';
 
 interface DropdownItem {
     id: string;
@@ -23,7 +26,8 @@ interface RechargeWalletBuilderItem {
     control: Control<RechargeWalletformValue>;
     Icon?: any;
     size?: number;
-    options?: DropdownItem[];
+    options: DropdownItem[];
+    dateType?: PickerType;
 }
 
 export const RechargeWalletBuilder = (
@@ -37,7 +41,7 @@ export const RechargeWalletBuilder = (
             label: true,
             placeholder: true,
             control: control,
-            Icon: UserIdIcon,
+            Icon: ModeIcon,
             size: 18,
             options: mode,
         },
@@ -48,8 +52,10 @@ export const RechargeWalletBuilder = (
             label: true,
             control: control,
             placeholder: true,
-            Icon: UserIdIcon,
+            Icon: DateIcon,
             size: 18,
+            options: [],
+            dateType: 'single',
         },
         {
             name: 'transaction_id',
@@ -60,16 +66,16 @@ export const RechargeWalletBuilder = (
             placeholder: true,
             Icon: UserIdIcon,
             size: 18,
+            options: [],
         },
         {
             name: 'note',
             parent: 'menual_add_money',
-            type: 'text',
+            type: 'textarea',
             label: true,
             control: control,
             placeholder: true,
-            Icon: UserIdIcon,
-            size: 18,
+            options: [],
         },
     ];
 };
@@ -86,6 +92,7 @@ export const AmountBuilder = (
             placeholder: true,
             Icon: UserIdIcon,
             size: 18,
+            options: [],
         },
     ];
 };

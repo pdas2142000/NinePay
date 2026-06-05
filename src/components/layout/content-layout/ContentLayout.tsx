@@ -59,7 +59,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     onRefresh,
     enableRefresh = false,
     headerBottomContent,
-    isScrollWhenLoading,
+    isScrollWhenLoading = false,
     hideHeader,
 }) => {
     const defaultScrollY = useSharedValue(0);

@@ -25,5 +25,6 @@ export const AmountInputFormStyles = StyleSheet.create({
     np_error: {
         borderColor: colors.np_error + '80',
         borderStyle: 'dashed',
+        backgroundColor: colors.np_error + '12',
     },
 });
