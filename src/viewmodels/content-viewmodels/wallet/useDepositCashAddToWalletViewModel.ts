@@ -35,11 +35,17 @@ const useDepositCashAddToWalletViewModel = () => {
             resolver: yupResolver(DepositSlipSchema) as any,
         });
 
+    /**
+     * Handle form submit for details form
+     */
     const onSubmit = handleSubmit((data) => {
         console.log('object', data);
         setShowModal(true);
     });
 
+    /**
+     * Handle form submit for deposit slip
+     */
     const onSlipSubmit = slipHandleSubmit((data) => {
         console.log('object', data);
     });

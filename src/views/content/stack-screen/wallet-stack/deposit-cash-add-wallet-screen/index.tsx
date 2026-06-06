@@ -1,14 +1,19 @@
+/**React Imports */
 import { View } from 'react-native';
 import React from 'react';
+
+/*Local Import*/
 import { DepositCashAddToWalletScreenStyles as styles } from './styles';
-import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
-import useDepositCashAddToWalletViewModel from '../../../../../viewmodels/content-viewmodels/wallet/useDepositCashAddToWalletViewModel';
-import WalletBanner from '../../../../../components/common/wallet-banner/WalletBanner';
 import {
     AmountBuilder,
     DepositSlipBuilder,
     RechargeWalletBuilder,
 } from '../../../../../components/forms/core/form-builders';
+import useDepositCashAddToWalletViewModel from '../../../../../viewmodels/content-viewmodels/wallet/useDepositCashAddToWalletViewModel';
+
+/**Components */
+import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
+import WalletBanner from '../../../../../components/common/wallet-banner/WalletBanner';
 import AmountInputForm from '../../../../../components/forms/fields/amount-input-form/AmountInputForm';
 import DropdownForm from '../../../../../components/forms/fields/dropdown-form/DropdownForm';
 import DateInputForm from '../../../../../components/forms/fields/date-input-form/DateInputForm';
@@ -21,7 +26,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
     const {
         onScroll,
         scrollRef,
-        scrollY,
+        scrollY, 
         control,
         onSubmit,
         setShowModal,

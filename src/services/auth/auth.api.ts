@@ -164,6 +164,5 @@ export const ForcePasswordChange = async (data: ChangePasswordPayloadProps) => {
  */
 export const OtpVerification = async (data: any) => {
     const response = await API.post('onboard/api/v1/auth/verify-otp', data);
-    // const response = await API.post('api/v1/auth/verify-otp', data);
     return response.data;
 };
