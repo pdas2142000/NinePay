@@ -20,7 +20,7 @@ interface PendingWalletContentProps {
     WalletStatus:
         | undefined
         | 'PENDING'
-        | 'DOCUMENT_SUBMITED'
+        | 'DETAILS_SUBMITED'
         | 'UNDER_REVIEW'
         | 'APPROVED';
 }
@@ -76,7 +76,7 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                         </TouchableOpacity>
                     </AnimateView>
                 </View>
-            ) : WalletStatus === 'DOCUMENT_SUBMITED' ? (
+            ) : WalletStatus === 'DETAILS_SUBMITED' ? (
                 <View style={styles.np_wallet_create_info}>
                     <Text style={[styles.np_info_text, styles.np_center]}>
                         Documents Required

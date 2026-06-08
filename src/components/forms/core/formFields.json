@@ -353,7 +353,7 @@
                 "max": 15
             },
             "errors": {
-                "required": "Address is required",
+                "required": "GST is required",
                 "valid": "Enter a valid GST number",
                 "max": "GST must be less than 15 characters"
             }
