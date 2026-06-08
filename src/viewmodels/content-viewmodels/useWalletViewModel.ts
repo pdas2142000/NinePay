@@ -1,11 +1,17 @@
+/**React Imports */
 import { useCallback, useState } from 'react';
+
+/**Icon */
 import MoneyTransferIcon from '@svgs/wallet/money-transfer.svg';
 import AddIcon from '@svgs/wallet/add.svg';
 import WithdrawIcon from '@svgs/wallet/withdraw.svg';
 import SelfTransferIcon from '@svgs/wallet/self-transfer.svg';
+
+/**Local Import */
 import { Service } from '../../models/content-models/walletModels';
 import { useWallet } from '../../context/wallet-context/WalletContext';
 
+/**Main Export */
 const useWalletViewModel = () => {
     const [isBalanceVisible, setIsBalanceVisible] = useState<boolean>(true);
 

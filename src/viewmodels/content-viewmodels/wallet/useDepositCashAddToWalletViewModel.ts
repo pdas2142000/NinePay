@@ -1,6 +1,12 @@
+/** React Imports */
+import { useState } from 'react';
+
+/** Liabary*/
 import { useForm } from 'react-hook-form';
-import useScrollHandler from '../../../hooks/useScrollHandler';
 import { yupResolver } from '@hookform/resolvers/yup';
+
+/**Local Import */
+import useScrollHandler from '../../../hooks/useScrollHandler';
 import {
     DepositSlipSchema,
     RechargeWalletSchema,
@@ -9,12 +15,26 @@ import {
     DepositSlipformValue,
     RechargeWalletformValue,
 } from '../../../components/forms/core/form-builders/rechargeWalletBuilder';
-import { useState } from 'react';
+// import { useDepositMoneyDetailsMutation } from '../../../services/content/wallet/wallet.query';
+// import { useAuth } from '../../../context/auth-context/AuthContext';
+// import {
+//     DepositMoneyPayload,
+//     PaymentMode,
+// } from '../../../models/content-models/wallet/wallet.model';
+// import { useToast } from '../../../context/toast-context/ToastContext';
+// import { handleApiError } from '../../../utils/handleApiError';
 
+/**Main Export */
 const useDepositCashAddToWalletViewModel = () => {
     const [showModal, setShowModal] = useState<boolean>(false);
 
+    // const { userId, user } = useAuth();
+    // const { showToast } = useToast();
+
+    // console.log('object', user);
+
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+    // const { mutate, isPending } = useDepositMoneyDetailsMutation();
 
     /**
      * form control and validation using react-hook-form and yup
@@ -39,8 +59,32 @@ const useDepositCashAddToWalletViewModel = () => {
      * Handle form submit for details form
      */
     const onSubmit = handleSubmit((data) => {
-        console.log('object', data);
         setShowModal(true);
+        console.log('object', data);
+        // if (!userId) {
+        //     return;
+        // }
+        // const payload: DepositMoneyPayload = {
+        //     amount: Number(data.amount),
+        //     paymentMode: data.deposit_mode as PaymentMode,
+        //     transactionId: data.transaction_id,
+        //     remarks: data.note || '',
+        //     paymentDate: data?.transaction_date?.date ?? '',
+        // };
+
+        // mutate(
+        //     { data: payload, userId },
+        //     {
+        //         onSuccess: (res) => {
+        //             console.log('response', res);
+        //             setShowModal(true);
+        //             showToast('success', 'Details submitted successfully');
+        //         },
+        //         onError: (err) => {
+        //             handleApiError(err, showToast);
+        //         },
+        //     },
+        // );
     });
 
     /**
@@ -60,6 +104,7 @@ const useDepositCashAddToWalletViewModel = () => {
         setShowModal,
         onSlipSubmit,
         slipControl,
+        isPending: false,
     };
 };
 

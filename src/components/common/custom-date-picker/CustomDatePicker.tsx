@@ -1,6 +1,14 @@
+/**React Imports */
 import React, { Dispatch, SetStateAction, useMemo } from 'react';
+
+/**Liabary */
 import { Calendar } from 'react-native-calendars';
+import dayjs from 'dayjs';
+
+/**Local Import */
 import { colors, fonts, ms } from '../../../theme';
+
+/**Components */
 import ActionModal from '../../../components/common/action-modal/ActionModal';
 
 export type PickerType = 'single' | 'range';
@@ -21,16 +29,6 @@ interface CustomDatePickerProps {
     setVisible: Dispatch<SetStateAction<boolean>>;
 }
 
-const formatDate = (date: Date) => {
-    return (
-        date.getFullYear() +
-        '-' +
-        String(date.getMonth() + 1).padStart(2, '0') +
-        '-' +
-        String(date.getDate()).padStart(2, '0')
-    );
-};
-
 const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
     visible,
     type = 'single',
@@ -48,7 +46,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
          */
         if (type === 'single') {
             if (value?.date) {
-                marked[value?.date] = {
+                marked[dayjs(value.date).format('YYYY-MM-DD')] = {
                     selected: true,
                     selectedColor: colors.np_primary,
                 };
@@ -60,7 +58,13 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
         /**
          * RANGE DATE
          */
-        const { startDate, endDate } = value || {};
+        const startDate = value?.startDate
+            ? dayjs(value.startDate).format('YYYY-MM-DD')
+            : '';
+
+        const endDate = value?.endDate
+            ? dayjs(value.endDate).format('YYYY-MM-DD')
+            : '';
 
         if (!startDate) return {};
 
@@ -79,7 +83,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
         const end = new Date(endDate);
 
         while (current <= end) {
-            const date = formatDate(current);
+            const date = dayjs(current).format('YYYY-MM-DD');
 
             if (date === startDate) {
                 marked[date] = {
@@ -107,7 +111,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
     }, [value, type]);
 
     const handleDayPress = (day: any) => {
-        const selectedDate = day.dateString;
+        const selectedDate = dayjs(day.dateString).toISOString();
 
         /**
          * SINGLE DATE
@@ -131,14 +135,16 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
                 startDate: selectedDate,
                 endDate: '',
             });
+
             return;
         }
 
-        if (new Date(selectedDate) < new Date(startDate)) {
+        if (dayjs(selectedDate).isBefore(dayjs(startDate))) {
             onChange({
                 startDate: selectedDate,
                 endDate: '',
             });
+
             return;
         }
 
@@ -152,41 +158,33 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
 
     return (
         <ActionModal
-            {...{
-                isModalVisible: visible,
-                setIsModalVisible: setVisible,
-                header: headerText,
-                onCloseModal: onClose,
-                isModalCenter: true,
-            }}
+            isModalVisible={visible}
+            setIsModalVisible={setVisible}
+            header={headerText}
+            onCloseModal={onClose}
+            isModalCenter
         >
             <Calendar
                 markingType={type === 'range' ? 'period' : undefined}
                 markedDates={markedDates}
                 onDayPress={handleDayPress}
                 theme={{
-                    // Day numbers
                     textDayFontSize: ms(15),
                     textDayFontFamily: fonts.Font_500,
                     dayTextColor: colors.np_text,
 
-                    // Month title
                     textMonthFontSize: ms(16),
                     textMonthFontFamily: fonts.Font_600,
                     monthTextColor: colors.np_text,
 
-                    // Previous / Next arrow color
                     arrowColor: colors.np_primary,
 
-                    // Week names (Sun, Mon...)
                     textSectionTitleColor: colors.np_text + '80',
                     textDayHeaderFontSize: ms(14),
                     textDayHeaderFontFamily: fonts.Font_500,
 
-                    // Disabled dates
                     textDisabledColor: colors.np_text + '1A',
 
-                    // Today
                     todayTextColor: colors.np_orange,
                 }}
             />

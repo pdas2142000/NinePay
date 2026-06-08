@@ -20,11 +20,10 @@ export const makeRequest = async <TResponse = unknown, TRequest = unknown>({
             url: `/${service}${url}`,
             data,
             headers: {
-                ...(data instanceof FormData
-                    ? {
-                          'Content-Type': 'multipart/form-data',
-                      }
-                    : {}),
+                'Content-Type':
+                    data instanceof FormData
+                        ? 'multipart/form-data'
+                        : 'application/json',
 
                 ...headers,
             },

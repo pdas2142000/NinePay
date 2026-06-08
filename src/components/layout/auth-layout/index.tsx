@@ -1,5 +1,13 @@
 /**React Imports */
-import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
+import {
+    View,
+    Text,
+    ScrollView,
+    Image,
+    TouchableOpacity,
+    KeyboardAvoidingView,
+    Platform,
+} from 'react-native';
 import React from 'react';
 
 /*Local Import*/
@@ -37,10 +45,14 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     screenName,
 }) => {
     return (
-        <View style={styles.np_container}>
+        <KeyboardAvoidingView
+            style={styles.np_container}
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
             <ScrollView
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={{ flexGrow: 1 }}
+                keyboardShouldPersistTaps="handled"
             >
                 <View style={styles.np_content}>
                     <View style={{ flexGrow: 1 }}>
@@ -109,7 +121,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                     </View>
                 </View>
             </ScrollView>
-        </View>
+        </KeyboardAvoidingView>
     );
 };
 

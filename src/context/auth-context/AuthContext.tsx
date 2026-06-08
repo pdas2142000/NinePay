@@ -27,6 +27,7 @@ type AuthContextType = {
     token: string | null;
     user: any;
     isLoading: boolean;
+    userId: string | null;
 
     login: (data: LoginPayload) => Promise<void>;
     logout: () => Promise<void>;
@@ -100,6 +101,8 @@ export const AuthProvider: React.FC<Props> = ({ children }) => {
         restoreUser();
     }, []);
 
+    const userId = extractUserData()?.['custom:user_id'] || '';
+
     return (
         <AuthContext.Provider
             value={{
@@ -109,6 +112,7 @@ export const AuthProvider: React.FC<Props> = ({ children }) => {
                 login,
                 logout,
                 extractUserData,
+                userId,
             }}
         >
             {children}

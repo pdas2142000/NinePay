@@ -12,7 +12,9 @@ interface DropdownItem {
 export interface RechargeWalletformValue {
     amount: string;
     deposit_mode: string;
-    transaction_date: string;
+    transaction_date: {
+        date: string;
+    };
     transaction_id: string;
     note?: string | undefined;
 }
