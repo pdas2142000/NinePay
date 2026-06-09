@@ -33,8 +33,6 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
 }) => {
     const [showModal, setShowModal] = useState<boolean>(false);
 
-    console.log('object', fieldValue);
-
     return (
         <>
             <View style={styles.np_attachment_container}>

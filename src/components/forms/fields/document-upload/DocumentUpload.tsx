@@ -213,7 +213,6 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
                                 <VoiceRecordContent
                                     ref={voiceRecordRef}
                                     onChange={(audio) => {
-                                        console.log('received', audio);
                                         onChange(audio);
                                         setTimeout(() => {
                                             setShowModal(false);

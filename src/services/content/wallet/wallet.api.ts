@@ -5,7 +5,6 @@ export const DepositMenuallyDetails = async (
     data: DepositMoneyPayload,
     userId: string,
 ) => {
-    console.log('request body', data);
     await makeRequest({
         service: 'wallet',
         method: 'post',
