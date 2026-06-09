@@ -5,6 +5,7 @@ import { colors, IconProps } from '../../../../theme';
 import EyeIcon from '@svgs/eye.svg';
 import ActionModal from '../../../../components/common/action-modal/ActionModal';
 import PlayerContent from '../../../../components/modal-content/player-content/PlayerContent';
+import VideoPlayerContent from '../../../../components/modal-content/video-player-content/VideoPlayerContent';
 
 interface UploadsFiledsProps {
     headerTitle: string;
@@ -31,7 +32,7 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
 }) => {
     const [showModal, setShowModal] = useState<boolean>(false);
 
-    console.log('object', fieldValue?.fieldValue?.fileUri);
+    console.log('object', fieldValue);
 
     return (
         <>
@@ -67,22 +68,25 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
                     {/* Upload Area */}
                     {children}
                     {/* Actions */}
-                        <TouchableOpacity
-                            style={styles.uploadButton}
-                            onPress={onPress}
-                            activeOpacity={0.8}
-                        >
-                            <Text style={styles.uploadButtonText}>
-                                {buttonText || 'Upload Image'}
-                            </Text>
-                        </TouchableOpacity>
+                    <TouchableOpacity
+                        style={styles.uploadButton}
+                        onPress={onPress}
+                        activeOpacity={0.8}
+                    >
+                        <Text style={styles.uploadButtonText}>
+                            {buttonText || 'Upload Image'}
+                        </Text>
+                    </TouchableOpacity>
                 </View>
             </View>
             <ActionModal
                 {...{
                     isModalVisible: showModal,
                     setIsModalVisible: setShowModal,
-                    header: fieldValue?.fieldValue?.filename ?? '--',
+                    header:
+                        fieldValue?.fieldValue?.filename ||
+                        fieldValue?.fieldValue?.name ||
+                        '--',
                     isModalCenter: true,
                     isShowCloseButton: true,
                     onCloseModal: () => setShowModal(false),
@@ -93,6 +97,12 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
                         <PlayerContent
                             {...{
                                 url: fieldValue?.fieldValue?.fileUri ?? '',
+                            }}
+                        />
+                    ) : fieldValue?.fieldName === 'video' ? (
+                        <VideoPlayerContent
+                            {...{
+                                url: fieldValue?.fieldValue?.uri ?? '',
                             }}
                         />
                     ) : null}
