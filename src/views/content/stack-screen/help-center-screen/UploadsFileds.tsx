@@ -1,30 +1,36 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { HelpCenterStyles as styles } from './styles';
+import { colors, IconProps } from '../../../../theme';
 
 interface UploadsFiledsProps {
     headerTitle: string;
     headerSubText: string;
     onPress: () => void;
-    inputPlaceholder: string;
-    placeHolderSubText: string;
     buttonText?: string;
+    children: React.ReactNode;
+    HeaderIcon?: any;
+    HeaderIconSize?: number;
 }
 
 const UploadsFileds: React.FC<UploadsFiledsProps> = ({
     headerTitle,
     headerSubText,
     onPress,
-    inputPlaceholder,
-    placeHolderSubText,
     buttonText,
+    children,
+    HeaderIcon,
+    HeaderIconSize = 20,
 }) => {
     return (
         <View style={styles.container}>
             {/* Header */}
             <View style={styles.header}>
                 <View style={styles.iconContainer}>
-                    <Text>Icon</Text>
+                    <HeaderIcon
+                        {...IconProps(HeaderIconSize)}
+                        fill={colors.np_primary}
+                    />
                 </View>
                 <View style={styles.headerTextContainer}>
                     <Text style={styles.title}>{headerTitle}</Text>
@@ -33,10 +39,7 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
             </View>
             <View style={styles.form}>
                 {/* Upload Area */}
-                <TouchableOpacity activeOpacity={0.8} style={styles.uploadBox}>
-                    <Text style={styles.uploadText}>{inputPlaceholder}</Text>
-                    <Text style={styles.fileInfo}>{placeHolderSubText}</Text>
-                </TouchableOpacity>
+                {children}
                 {/* Actions */}
                 <View style={styles.footer}>
                     <TouchableOpacity

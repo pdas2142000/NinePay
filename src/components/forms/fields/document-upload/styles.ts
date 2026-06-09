@@ -3,7 +3,7 @@ import { colors, fonts, isTab, ms } from '../../../../theme';
 
 export const DocumentUploadFormstyles = StyleSheet.create({
     uploadBox: {
-        paddingVertical: ms(15),
+        padding: ms(12),
         borderWidth: ms(1),
         borderStyle: 'dashed',
         borderColor: colors.np_primary + '1A',
@@ -51,9 +51,37 @@ export const DocumentUploadFormstyles = StyleSheet.create({
         fontFamily: fonts.Font_500,
     },
     np_imageContainer: {
-        width: ms(120),
-        height: ms(120),
+        width: ms(60),
+        height: ms(60),
         borderRadius: ms(12),
+        overflow: 'hidden',
+    },
+    np_info_cintainer: {
+        flexShrink: 1,
+    },
+    np_content_view_wrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(10),
+        alignSelf: 'flex-start',
+        flexShrink: 1,
+    },
+    np_file_name: {
+        color: colors.np_text,
+        fontSize: ms(12),
+        fontFamily: fonts.Font_600,
+    },
+    np_file_size: {
+        color: colors.np_text + '80',
+        fontSize: ms(12),
+        fontFamily: fonts.Font_500,
+    },
+    np_other_docs: {
+        width: '100%',
+        height: '100%',
+        backgroundColor: colors.np_white,
+        alignItems: 'center',
+        justifyContent: 'center',
         overflow: 'hidden',
     },
 });

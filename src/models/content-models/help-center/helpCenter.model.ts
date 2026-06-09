@@ -25,3 +25,18 @@ export interface HelpCenterBuilderItem {
 export interface IssueDetailsFormProps {
     setIsAttachmentShow: React.Dispatch<React.SetStateAction<boolean>>;
 }
+
+export interface HelpCenterAttachementBuilderItem {
+    name: any;
+    parent: string;
+    type: string;
+    label: boolean;
+    placeholder: boolean;
+    control: Control<IssueDetailsFormValues>;
+    Icon?: any;
+    size?: number;
+    header: string;
+    subHeader: string;
+    headerIcon?: any;
+    headerIconSize?: number | undefined;
+}

@@ -8,45 +8,41 @@ import UploadsFileds from './UploadsFileds';
 
 /**Components */
 import Button from '../../../../components/common/button/Button';
+import { HelpCenterAttachementBuilder } from '../../../../components/forms/core/form-builders/helpCenterBuilder';
+import { useForm } from 'react-hook-form';
+import DocumentUpload from '../../../../components/forms/fields/document-upload/DocumentUpload';
 
 /** Main Export */
 const AttachmentForm: React.FC = () => {
+    const { control, handleSubmit } = useForm();
+    const onSubmit = handleSubmit((data) => {
+        console.log('data', data);
+    });
     return (
         <>
             <View style={[styles.np_form_container, styles.np_atachment_box]}>
-                <UploadsFileds
-                    {...{
-                        headerTitle: 'Upload Photos',
-                        headerSubText: 'Add photos to help explain your issue.',
-                        onPress: () => {},
-                        inputPlaceholder: 'Tap to upload photos',
-                        placeHolderSubText:
-                            'Supported formats: JPG, PNG. Max size: 5MB.',
-                        buttonText: 'Upload Photos',
-                    }}
-                />
-                <UploadsFileds
-                    {...{
-                        headerTitle: 'Upload Videos',
-                        headerSubText: 'Add videos to help explain your issue.',
-                        onPress: () => {},
-                        inputPlaceholder: 'Tap to upload videos',
-                        placeHolderSubText:
-                            'Supported formats: MP4, MOV. Max size: 50MB.',
-                        buttonText: 'Upload Video',
-                    }}
-                />
-                <UploadsFileds
-                    {...{
-                        headerTitle: 'Voice Recording',
-                        headerSubText: 'Add a voice recording about the issue.',
-                        onPress: () => {},
-                        inputPlaceholder: 'Tap to record or upload audio',
-                        placeHolderSubText:
-                            'Maximum recording length: 2 minutes',
-                        buttonText: 'Upload Audio',
-                    }}
-                />
+                {HelpCenterAttachementBuilder(control).map((item, index) => {
+                    const HeaderIcon = item?.headerIcon;
+                    const HeaderIconSize = item?.headerIconSize;
+
+                    if (item.type === 'file' || item.type === 'recoding') {
+                        return (
+                            <UploadsFileds
+                                key={index}
+                                {...{
+                                    headerTitle: item?.header,
+                                    headerSubText: item?.subHeader,
+                                    onPress: onSubmit,
+                                    buttonText: 'Upload',
+                                    HeaderIcon,
+                                    HeaderIconSize,
+                                }}
+                            >
+                                <DocumentUpload {...item} />
+                            </UploadsFileds>
+                        );
+                    }
+                })}
             </View>
             <Button
                 {...{

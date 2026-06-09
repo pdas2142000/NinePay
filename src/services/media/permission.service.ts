@@ -1,5 +1,9 @@
 import { Alert, Linking, PermissionsAndroid, Platform } from 'react-native';
 
+/**
+ * request camera permission
+ * @returns
+ */
 export const requestCameraPermission = async (): Promise<boolean> => {
     try {
         if (Platform.OS !== 'android') {
@@ -48,6 +52,10 @@ export const requestCameraPermission = async (): Promise<boolean> => {
     }
 };
 
+/**
+ * request gallery permission
+ * @returns
+ */
 export const requestGalleryPermission = async (): Promise<boolean> => {
     try {
         if (Platform.OS !== 'android') {
@@ -111,6 +119,34 @@ export const requestGalleryPermission = async (): Promise<boolean> => {
         return false;
     } catch (err) {
         console.log('Permission Error =>', err);
+        return false;
+    }
+};
+
+/**
+ * request audio permission
+ * @returns
+ */
+export const requestAudioPermission = async (): Promise<boolean> => {
+    if (Platform.OS === 'ios') {
+        return true;
+    }
+
+    try {
+        const granted = await PermissionsAndroid.request(
+            PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+            {
+                title: 'Microphone Permission',
+                message:
+                    'This app needs access to your microphone to record voice notes.',
+                buttonNeutral: 'Ask Me Later',
+                buttonNegative: 'Cancel',
+                buttonPositive: 'OK',
+            },
+        );
+        return granted === PermissionsAndroid.RESULTS.GRANTED;
+    } catch (err) {
+        console.warn(err);
         return false;
     }
 };

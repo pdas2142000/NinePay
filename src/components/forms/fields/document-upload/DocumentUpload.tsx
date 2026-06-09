@@ -11,6 +11,11 @@ import UploadIcon from '@svgs/upload.svg';
 import { colors, IconProps } from '../../../../theme';
 import ActionModal from '../../../../components/common/action-modal/ActionModal';
 import ImageBox from '../../../../components/common/image-box/ImageBox';
+import { formatFileSize } from '../../../../utils/formatFileSize';
+import { pickDocument } from '../../../../services/media/document.service';
+import { types } from '@react-native-documents/picker';
+import AnimatedLottie from '../../../../components/common/animated-lottie/AnimatedLottie';
+import VoiceRecordContent from '../../../../components/modal-content/voice-record-content/VoiceRecordContent';
 
 interface DocumentUploadProps {
     parent?: string;
@@ -31,6 +36,7 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
     const FieldName = parent ? Fields[parent][name] : Fields[name];
 
     const [showModal, setShowModal] = useState<boolean>(false);
+    const [modalType, setModalType] = useState<string | null>(null);
 
     const handleCamera = async (onChange: (value: any) => void) => {
         try {
@@ -52,11 +58,38 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
         }
     };
 
+    const handleVideo = async (onChange: (value: any) => void) => {
+        const file = await pickDocument({
+            type: [types.video],
+        });
+        if (file) {
+            onChange(file);
+        }
+    };
+
+    const openModal = (type: string) => {
+        setModalType(type);
+        setShowModal(true);
+    };
+
+    const handleUploadClick = (onChange: (value: any) => void) => {
+        if (name === 'video') {
+            handleVideo(onChange);
+        } else if (name === 'audio') {
+            openModal('audio');
+        } else openModal('photo');
+    };
+
     return (
         <Controller
             name={name}
             control={control}
             render={({ field: { onChange, value }, fieldState: { error } }) => {
+                const fileName = value?.filename || value?.name || '';
+                const fileSize = formatFileSize(value?.size) || '';
+
+                console.log('object', value);
+
                 return (
                     <>
                         <View>
@@ -66,15 +99,39 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
                                     styles.uploadBox,
                                     error && styles.np_error_container,
                                 ]}
-                                onPress={() => setShowModal(true)}
+                                onPress={() => handleUploadClick(onChange)}
                             >
                                 {value ? (
-                                    <View style={styles.np_imageContainer}>
-                                        <ImageBox
-                                            {...{
-                                                source: value?.path,
-                                            }}
-                                        />
+                                    <View
+                                        style={styles.np_content_view_wrapper}
+                                    >
+                                        <View style={styles.np_imageContainer}>
+                                            {name === 'photo' ? (
+                                                <ImageBox
+                                                    {...{
+                                                        source: value?.path,
+                                                    }}
+                                                />
+                                            ) : (
+                                                <View
+                                                    style={styles.np_other_docs}
+                                                >
+                                                    <AnimatedLottie
+                                                        {...{
+                                                            source: require('../../../../assets/animation/play.json'),
+                                                        }}
+                                                    />
+                                                </View>
+                                            )}
+                                        </View>
+                                        <View style={styles.np_info_cintainer}>
+                                            <Text style={styles.np_file_name}>
+                                                {fileName}
+                                            </Text>
+                                            <Text style={styles.np_file_size}>
+                                                {fileSize}
+                                            </Text>
+                                        </View>
                                     </View>
                                 ) : (
                                     <>
@@ -111,37 +168,53 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
                             {...{
                                 isModalVisible: showModal,
                                 setIsModalVisible: setShowModal,
-                                header: 'Choose Option',
+                                header:
+                                    modalType === 'photo'
+                                        ? 'Choose Option'
+                                        : 'Record voice note',
                                 onCloseModal: () => setShowModal(false),
-                                isModalCenter: false,
+                                isModalCenter:
+                                    modalType === 'photo' ? false : true,
                             }}
                         >
-                            <View style={styles.np_modal_content}>
-                                <View style={styles.np_button_box}>
-                                    <TouchableOpacity
-                                        activeOpacity={0.8}
-                                        style={styles.np_button}
-                                        onPress={() => {
-                                            handleGallery(onChange);
-                                        }}
-                                    >
-                                        <Text style={styles.np_button_text}>
-                                            Choose From Gallery
-                                        </Text>
-                                    </TouchableOpacity>
-                                    <TouchableOpacity
-                                        activeOpacity={0.8}
-                                        style={styles.np_button}
-                                        onPress={() => {
-                                            handleCamera(onChange);
-                                        }}
-                                    >
-                                        <Text style={styles.np_button_text}>
-                                            Take Photo
-                                        </Text>
-                                    </TouchableOpacity>
+                            {modalType === 'photo' ? (
+                                <View style={styles.np_modal_content}>
+                                    <View style={styles.np_button_box}>
+                                        <TouchableOpacity
+                                            activeOpacity={0.8}
+                                            style={styles.np_button}
+                                            onPress={() => {
+                                                handleGallery(onChange);
+                                            }}
+                                        >
+                                            <Text style={styles.np_button_text}>
+                                                Choose From Gallery
+                                            </Text>
+                                        </TouchableOpacity>
+                                        <TouchableOpacity
+                                            activeOpacity={0.8}
+                                            style={styles.np_button}
+                                            onPress={() => {
+                                                handleCamera(onChange);
+                                            }}
+                                        >
+                                            <Text style={styles.np_button_text}>
+                                                Take Photo
+                                            </Text>
+                                        </TouchableOpacity>
+                                    </View>
                                 </View>
-                            </View>
+                            ) : (
+                                <VoiceRecordContent
+                                    onChange={(audio) => {
+                                        console.log('received', audio);
+                                        onChange(audio);
+                                        setTimeout(() => {
+                                            setShowModal(false);
+                                        }, 500);
+                                    }}
+                                />
+                            )}
                         </ActionModal>
                     </>
                 );

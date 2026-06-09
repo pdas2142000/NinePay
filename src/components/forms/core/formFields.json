@@ -701,5 +701,31 @@
                 "size": "File size must be less than 10MB"
             }
         }
+    },
+    "help_center_attachments": {
+        "photo": {
+            "label": "Tap to Upload Photo",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 5MB",
+            "errors": {
+                "required": "Photo is required",
+                "size": "File size must be less than 5MB"
+            }
+        },
+        "video": {
+            "label": "Tap to Upload Video",
+            "placeholder": " Supported formats: MP4, MOV Max size 5MB",
+            "errors": {
+                "required": "Video is required",
+                "size": "File size must be less than 5MB"
+            }
+        },
+        "audio": {
+            "label": "Tap to Record Audio",
+            "placeholder": "Maximum recording time 2 minutes",
+            "errors": {
+                "required": "Photo is required",
+                "size": "File size must be less than 5MB"
+            }
+        }
     }
 }

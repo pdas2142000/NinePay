@@ -19,7 +19,7 @@ import { navigationRef } from '../src/navigation/navigationService';
 import { ToastProvider } from '../src/context/toast-context/ToastContext';
 import { AuthProvider } from '../src/context/auth-context/AuthContext';
 import { linking } from '../src/navigation/linking';
-import { StatusBar } from 'react-native';
+import { LogBox, StatusBar } from 'react-native';
 import { colors } from '../src/theme';
 import { AuthOtpProvider } from '../src/context/auth-otp-context/AuthOtpContext';
 import { WalletProvider } from './context/wallet-context/WalletContext';
@@ -41,6 +41,7 @@ const App = () => {
     }, []);
 
     const queryClient = new QueryClient();
+    LogBox.ignoreAllLogs();
     return (
         <>
             <GestureHandlerRootView style={{ flex: 1 }}>
