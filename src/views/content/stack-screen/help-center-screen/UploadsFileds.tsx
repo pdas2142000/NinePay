@@ -4,6 +4,7 @@ import { HelpCenterStyles as styles } from './styles';
 import { colors, IconProps } from '../../../../theme';
 import EyeIcon from '@svgs/eye.svg';
 import ActionModal from '../../../../components/common/action-modal/ActionModal';
+import PlayerContent from '../../../../components/modal-content/player-content/PlayerContent';
 
 interface UploadsFiledsProps {
     headerTitle: string;
@@ -29,6 +30,8 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
     fieldValue,
 }) => {
     const [showModal, setShowModal] = useState<boolean>(false);
+
+    console.log('object', fieldValue?.fieldValue?.fileUri);
 
     return (
         <>
@@ -64,7 +67,6 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
                     {/* Upload Area */}
                     {children}
                     {/* Actions */}
-                    <View style={styles.footer}>
                         <TouchableOpacity
                             style={styles.uploadButton}
                             onPress={onPress}
@@ -74,7 +76,6 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
                                 {buttonText || 'Upload Image'}
                             </Text>
                         </TouchableOpacity>
-                    </View>
                 </View>
             </View>
             <ActionModal
@@ -88,7 +89,13 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
                 }}
             >
                 <View style={styles.np_modal_content}>
-                    <Text>helo</Text>
+                    {fieldValue?.fieldName === 'audio' ? (
+                        <PlayerContent
+                            {...{
+                                url: fieldValue?.fieldValue?.fileUri ?? '',
+                            }}
+                        />
+                    ) : null}
                 </View>
             </ActionModal>
         </>

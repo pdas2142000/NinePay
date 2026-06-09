@@ -107,25 +107,22 @@ export const HelpCenterStyles = StyleSheet.create({
         fontFamily: fonts.Font_400,
         color: colors.np_text + '80',
     },
-    footer: {
-        flexDirection: 'row',
-        justifyContent: 'flex-end',
-        marginTop: ms(14),
-    },
+
     uploadButton: {
+        marginTop: ms(14),
         paddingHorizontal: ms(20),
         height: ms(40),
         borderRadius: ms(100),
-        backgroundColor: colors.np_white,
+        backgroundColor: colors.np_orange + '0D',
         borderWidth: ms(1),
-        borderColor: colors.np_text + '26',
+        borderColor: colors.np_orange + '0D',
         justifyContent: 'center',
         alignItems: 'center',
     },
     uploadButtonText: {
         fontSize: ms(14),
         fontFamily: fonts.Font_600,
-        color: colors.np_text,
+        color: colors.np_orange,
     },
     np_modal_content: {
         padding: ms(16),

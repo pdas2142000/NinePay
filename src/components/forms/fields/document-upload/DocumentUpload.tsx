@@ -1,5 +1,5 @@
 import { View, Text, TouchableOpacity } from 'react-native';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { DocumentUploadFormstyles as styles } from './styles';
 import { Controller } from 'react-hook-form';
 import {
@@ -15,7 +15,9 @@ import { formatFileSize } from '../../../../utils/formatFileSize';
 import { pickDocument } from '../../../../services/media/document.service';
 import { types } from '@react-native-documents/picker';
 import AnimatedLottie from '../../../../components/common/animated-lottie/AnimatedLottie';
-import VoiceRecordContent from '../../../../components/modal-content/voice-record-content/VoiceRecordContent';
+import VoiceRecordContent, {
+    VoiceRecordRef,
+} from '../../../../components/modal-content/voice-record-content/VoiceRecordContent';
 
 interface DocumentUploadProps {
     parent?: string;
@@ -37,6 +39,8 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
 
     const [showModal, setShowModal] = useState<boolean>(false);
     const [modalType, setModalType] = useState<string | null>(null);
+
+    const voiceRecordRef = useRef<VoiceRecordRef>(null);
 
     const handleCamera = async (onChange: (value: any) => void) => {
         try {
@@ -170,7 +174,10 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
                                     modalType === 'photo'
                                         ? 'Choose Option'
                                         : 'Record voice note',
-                                onCloseModal: () => setShowModal(false),
+                                onCloseModal: () => {
+                                    voiceRecordRef.current?.stopRecording();
+                                    setShowModal(false);
+                                },
                                 isModalCenter:
                                     modalType === 'photo' ? false : true,
                             }}
@@ -204,6 +211,7 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
                                 </View>
                             ) : (
                                 <VoiceRecordContent
+                                    ref={voiceRecordRef}
                                     onChange={(audio) => {
                                         console.log('received', audio);
                                         onChange(audio);

@@ -19,7 +19,7 @@ type AudioInfo = {
 export const useVoiceRecord = ({
     onChange,
 }: {
-    onChange: (value: AudioInfo) => void;
+    onChange?: (value: AudioInfo) => void;
 }) => {
     const [audioPath, setAudioPath] = useState('');
     const [recording, setRecording] = useState(false);
@@ -66,7 +66,10 @@ export const useVoiceRecord = ({
                     size,
                     extension,
                 };
-                onChange(audioInfo as any);
+
+                if (onChange) {
+                    onChange(audioInfo);
+                }
             } catch (e) {
                 console.log(
                     '❌ Failed to read binary file size, logging basic details instead:',
@@ -99,6 +102,6 @@ export const useVoiceRecord = ({
         handleStop,
         handlePlay,
         handlePause,
-        audioPath
+        audioPath,
     };
 };
