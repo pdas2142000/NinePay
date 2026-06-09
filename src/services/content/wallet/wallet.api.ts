@@ -2,6 +2,7 @@ import { makeRequest } from '../../../components/common/make-request/MakeRequest
 import {
     DepositMoneyPayload,
     DepositMoneyResponse,
+    DocumentResponse,
 } from '../../../models/content-models/wallet/wallet.model';
 
 export const DepositMenuallyDetails = async (
@@ -16,4 +17,18 @@ export const DepositMenuallyDetails = async (
     });
 };
 
-export const DepositSlip = () => {};
+export const DepositSlip = (
+    data: any,
+    requestId: string,
+    docType: string,
+): Promise<DocumentResponse> => {
+    return makeRequest<DocumentResponse>({
+        service: 'wallet',
+        method: 'post',
+        url: `/api/v1/users/wallet/receipt/${requestId}`,
+        data,
+        params: {
+            documentTypes: docType,
+        },
+    });
+};

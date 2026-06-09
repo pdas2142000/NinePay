@@ -29,3 +29,9 @@ export interface DepositMoneyResponse {
     transactionId: string;
     status: string;
 }
+
+export type DocumentResponse = {
+    receipt: boolean;
+    fileName: string;
+    rechargeRequestId: string;
+};

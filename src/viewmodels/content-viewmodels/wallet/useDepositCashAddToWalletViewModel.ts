@@ -15,7 +15,10 @@ import {
     DepositSlipformValue,
     RechargeWalletformValue,
 } from '../../../components/forms/core/form-builders/rechargeWalletBuilder';
-import { useDepositMoneyDetailsMutation } from '../../../services/content/wallet/wallet.query';
+import {
+    useDepositMoneyDetailsMutation,
+    useDepositRecipt,
+} from '../../../services/content/wallet/wallet.query';
 import { useAuth } from '../../../context/auth-context/AuthContext';
 import {
     DepositMoneyPayload,
@@ -23,18 +26,20 @@ import {
 } from '../../../models/content-models/wallet/wallet.model';
 import { useToast } from '../../../context/toast-context/ToastContext';
 import { handleApiError } from '../../../utils/handleApiError';
+import { navigate } from '../../../navigation/navigationService';
 
 /**Main Export */
 const useDepositCashAddToWalletViewModel = () => {
     const [showModal, setShowModal] = useState<boolean>(false);
     const [walletRechargeId, setWalletRechargeId] = useState<string | null>('');
-    console.log('walletRechargeId', walletRechargeId);
 
     const { userId } = useAuth();
     const { showToast } = useToast();
 
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
-    const { mutate, isPending } = useDepositMoneyDetailsMutation();
+    const { mutate, isPending, reset } = useDepositMoneyDetailsMutation();
+    const { mutate: DepositRecieptMutate, isPending: DepositRecieptPending } =
+        useDepositRecipt();
 
     /**
      * form control and validation using react-hook-form and yup
@@ -83,7 +88,7 @@ const useDepositCashAddToWalletViewModel = () => {
                     showToast('success', 'Details submitted successfully');
                 },
                 onError: (err) => {
-                    handleApiError(err, showToast);
+                    handleApiError(err, showToast, err?.message);
                 },
             },
         );
@@ -92,8 +97,44 @@ const useDepositCashAddToWalletViewModel = () => {
     /**
      * Handle form submit for deposit slip
      */
-    const onSlipSubmit = slipHandleSubmit((data) => {
-        console.log('object', data);
+    const onSlipSubmit = slipHandleSubmit((data: any) => {
+        const file = data?.file;
+
+        if (!file) {
+            return;
+        }
+        const formData = new FormData();
+
+        formData.append('files', {
+            uri: file.path,
+            type: file.mime,
+            name: file.filename,
+        } as any);
+
+        DepositRecieptMutate(
+            {
+                data: formData,
+                requestId: walletRechargeId,
+                docType: 'RECHARGE_RECEIPT',
+            },
+            {
+                onSuccess: (res) => {
+                    showToast('success', 'Deposit Slip uploaded successfully');
+                    reset();
+                    setTimeout(() => {
+                        navigate('ThankYouScreen', {
+                            title: 'Request Submitted',
+                            subtext: `Thanks! We’ve received your add money request. Your reference ID is "${res?.rechargeRequestId}".Please keep this for future reference.`,
+                            screenName: 'WalletScreen',
+                        });
+                        setShowModal(false);
+                    }, 1000);
+                },
+                onError: (err) => {
+                    handleApiError(err, showToast, err?.message);
+                },
+            },
+        );
     });
 
     return {
@@ -107,6 +148,7 @@ const useDepositCashAddToWalletViewModel = () => {
         onSlipSubmit,
         slipControl,
         isPending,
+        DepositRecieptPending,
     };
 };
 

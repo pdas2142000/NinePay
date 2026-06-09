@@ -12,6 +12,7 @@ import LottieView from 'lottie-react-native';
 import Button from '../button/Button';
 import AnimateView from '../animate-view/AnimateView';
 import { replace } from '../../../navigation/navigationService';
+import { StackActions, useNavigation } from '@react-navigation/native';
 
 /**Types */
 interface ThankYouScreenProps {
@@ -20,21 +21,36 @@ interface ThankYouScreenProps {
             title: string;
             subtext: string;
             isHome?: boolean;
+            screenName?: string;
         };
     };
 }
 
 /*Main Export*/
 const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
-    const { title, subtext, isHome } = route.params || {};
+    const { title, subtext, isHome, screenName } = route.params || {};
+
+    const Navigation = useNavigation();
 
     const onNavigationScreen = useCallback(() => {
         if (isHome) {
             replace('BottomNavigation');
+        } else if (screenName === 'WalletScreen') {
+            Navigation.dispatch(
+                StackActions.replace('BottomNavigation', {
+                    screen: 'WalletScreen',
+                }),
+            );
         } else {
             replace('LoginScreen');
         }
-    }, [isHome]);
+    }, [isHome, screenName, Navigation]);
+
+    const buttonName = isHome
+        ? 'Go to Home'
+        : screenName === 'WalletScreen'
+        ? 'Go to Wallet'
+        : 'Go to Login';
 
     return (
         <View style={styles.np_container}>
@@ -59,7 +75,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
             <AnimateView delay={500} initialScale={0.9}>
                 <Button
                     {...{
-                        title: isHome ? 'Go to Home' : 'Go to Login',
+                        title: buttonName,
                         onPress: onNavigationScreen,
                         loading: false,
                         disabled: false,

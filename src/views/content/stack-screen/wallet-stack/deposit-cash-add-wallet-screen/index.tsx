@@ -34,6 +34,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
         onSlipSubmit,
         slipControl,
         isPending,
+        DepositRecieptPending,
     } = useDepositCashAddToWalletViewModel();
 
     return (
@@ -123,8 +124,8 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                         {...{
                             title: 'Upload',
                             onPress: onSlipSubmit,
-                            loading: false,
-                            disabled: false,
+                            loading: DepositRecieptPending,
+                            disabled: DepositRecieptPending,
                         }}
                     />
                 </View>
