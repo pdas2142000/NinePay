@@ -14,4 +14,11 @@ export const VideoPlayerContentStyles = StyleSheet.create({
         width: '100%',
         height: '100%',
     },
+    np_loader_box: {
+        height: SCREEN_HEIGHT * 0.6,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: colors.np_black,
+        borderRadius: ms(12),
+    },
 });

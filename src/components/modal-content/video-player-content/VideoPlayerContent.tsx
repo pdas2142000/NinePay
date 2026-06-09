@@ -1,8 +1,10 @@
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { VideoPlayerContentStyles as styles } from './styles';
 import Video from 'react-native-video';
 import ReactNativeBlobUtil from 'react-native-blob-util';
+import Spinner from '../../../components/common/spinner/Spinner';
+import { colors } from '../../../theme';
 
 interface VideoPlayerContentProps {
     url: string;
@@ -61,14 +63,11 @@ const VideoPlayerContent: React.FC<VideoPlayerContentProps> = ({ url }) => {
 
     if (loading) {
         return (
-            <View
-                style={{
-                    height: 250,
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                }}
-            >
-                <ActivityIndicator size="large" />
+            <View style={styles.np_loader_box}>
+                <Spinner
+                    color={colors.np_orange}
+                    backgroundColor={colors.np_white}
+                />
             </View>
         );
     }

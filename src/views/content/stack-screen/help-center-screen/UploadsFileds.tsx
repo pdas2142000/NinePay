@@ -6,6 +6,7 @@ import EyeIcon from '@svgs/eye.svg';
 import ActionModal from '../../../../components/common/action-modal/ActionModal';
 import PlayerContent from '../../../../components/modal-content/player-content/PlayerContent';
 import VideoPlayerContent from '../../../../components/modal-content/video-player-content/VideoPlayerContent';
+import ImageContent from '../../../../components/modal-content/image-content/ImageContent';
 
 interface UploadsFiledsProps {
     headerTitle: string;
@@ -105,7 +106,13 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
                                 url: fieldValue?.fieldValue?.uri ?? '',
                             }}
                         />
-                    ) : null}
+                    ) : (
+                        <ImageContent
+                            {...{
+                                url: fieldValue?.fieldValue?.path ?? '',
+                            }}
+                        />
+                    )}
                 </View>
             </ActionModal>
         </>
