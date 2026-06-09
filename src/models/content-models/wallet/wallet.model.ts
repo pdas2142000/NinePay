@@ -18,3 +18,14 @@ export type DepositMoneyMutationPayload = {
     data: DepositMoneyPayload;
     userId: string;
 };
+
+export interface DepositMoneyResponse {
+    walletRechargeId: string;
+    rechargeRequestId: string;
+    userId: string;
+    walletId: string;
+    amount: number;
+    paymentMode: string;
+    transactionId: string;
+    status: string;
+}

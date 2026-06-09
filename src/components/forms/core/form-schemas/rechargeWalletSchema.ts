@@ -41,7 +41,7 @@ export const RechargeWalletSchema = yup.object().shape({
         .required(Formfields.menual_add_money.transaction_date.errors.required),
     note: yup
         .string()
-        .notRequired()
+        .required(Formfields.menual_add_money.note.errors.required)
         .min(
             Formfields.menual_add_money.note.validation.min,
             Formfields.menual_add_money.note.errors.min,
@@ -49,8 +49,7 @@ export const RechargeWalletSchema = yup.object().shape({
         .max(
             Formfields.menual_add_money.note.validation.max,
             Formfields.menual_add_money.note.errors.max,
-        )
-        .nullable(),
+        ),
 });
 
 export const DepositSlipSchema = yup.object().shape({

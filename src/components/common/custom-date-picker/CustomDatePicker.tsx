@@ -165,6 +165,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({
             isModalCenter
         >
             <Calendar
+                maxDate={dayjs().format('YYYY-MM-DD')}
                 markingType={type === 'range' ? 'period' : undefined}
                 markedDates={markedDates}
                 onDayPress={handleDayPress}

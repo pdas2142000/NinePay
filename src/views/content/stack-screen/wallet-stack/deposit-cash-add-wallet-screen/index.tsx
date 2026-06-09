@@ -115,7 +115,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
             >
                 <View style={styles.np_slip_form}>
                     {DepositSlipBuilder(slipControl).map((item, index) => {
-                        if (item.type === 'amount') {
+                        if (item.type === 'file') {
                             return <DocumentUpload key={index} {...item} />;
                         }
                     })}

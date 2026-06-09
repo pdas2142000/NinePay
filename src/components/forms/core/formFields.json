@@ -667,12 +667,12 @@
             "label": "Remarks",
             "placeholder": "Enter the remarks",
             "validation": {
-                "min": 2,
+                "min": 10,
                 "max": 1000
             },
             "errors": {
                 "required": "Please enter the note",
-                "min": "Note must be at least 2 characters long",
+                "min": "Note must be at least 10 characters long",
                 "max": "Note cannot exceed 1000 characters",
                 "valid": "Note contains invalid characters"
             }

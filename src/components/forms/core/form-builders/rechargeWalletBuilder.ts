@@ -16,7 +16,7 @@ export interface RechargeWalletformValue {
         date: string;
     };
     transaction_id: string;
-    note?: string | undefined;
+    note: string;
 }
 export interface DepositSlipformValue {
     file: string;
@@ -118,7 +118,7 @@ export const DepositSlipBuilder = (
         {
             name: 'file',
             parent: 'menual_deposit_slip',
-            type: 'amount',
+            type: 'file',
             label: true,
             control: control,
             placeholder: true,
@@ -127,10 +127,11 @@ export const DepositSlipBuilder = (
 };
 
 const mode: DropdownItem[] = [
-    { id: 'CASH_DEPOSIT', value: 'Cash Deposit' },
-    { id: 'CHEQUE_DEPOSIT', value: 'Cheque Deposit' },
-    { id: 'NEFT', value: 'NEFT' },
-    { id: 'RTGS', value: 'RTGS' },
     { id: 'UPI', value: 'UPI' },
-    { id: 'BANK_TRANSFER', value: 'Bank Transfer' },
+    { id: 'RTGS', value: 'RTGS' },
+    { id: 'NEFT', value: 'NEFT' },
+    { id: 'CHEQUE', value: 'Cheque Deposit' },
+    { id: 'CHEQUE_DEPOSIT', value: 'Cheque Deposit' },
+    { id: 'BANK_ACCOUNT', value: 'Bank Account' },
+    { id: 'CDM', value: 'CDM' },
 ];

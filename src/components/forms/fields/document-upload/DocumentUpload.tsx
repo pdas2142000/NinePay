@@ -108,7 +108,8 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
                                         style={styles.np_content_view_wrapper}
                                     >
                                         <View style={styles.np_imageContainer}>
-                                            {name === 'photo' ? (
+                                            {name === 'photo' ||
+                                            name === 'file' ? (
                                                 <ImageBox
                                                     {...{
                                                         source: value?.path,
