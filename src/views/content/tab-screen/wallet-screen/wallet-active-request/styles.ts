@@ -6,10 +6,10 @@ export const WalletActiveRequestStyles = StyleSheet.create({
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
+        paddingHorizontal: ms(16),
     },
     np_description_box: {
         marginTop: ms(10),
-        paddingHorizontal: ms(16),
         gap: ms(5),
     },
     np_title: {
@@ -28,6 +28,6 @@ export const WalletActiveRequestStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         color: colors.np_primary,
         textAlign: 'center',
-        lineHeight: ms(16),
+        lineHeight: ms(20),
     },
 });

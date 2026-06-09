@@ -20,6 +20,7 @@ import Animated, {
     interpolateColor,
     useAnimatedStyle,
 } from 'react-native-reanimated';
+import { useAuth } from '../../../../../context/auth-context/AuthContext';
 
 interface HomeHeaderProps {
     scrollY: any;
@@ -44,6 +45,10 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
         };
     });
 
+    const { extractUserData } = useAuth();
+    const username = extractUserData()?.name;
+    const firstName = username?.trim().split(/\s+/)[0] || '';
+
     return (
         <Animated.View style={[styles.np_header_container]}>
             {/* Left */}
@@ -52,7 +57,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
                 onPress={() => navigate('ProfileScreen')}
             >
                 <View style={styles.np_image_box}>
-                    <ImageBox source={require('@images/man.jpg')} />
+                    <ImageBox source={require('@images/user.png')} />
                 </View>
                 <Animated.Text
                     style={[styles.np_header_name, animatedTextStyle]}
@@ -63,7 +68,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
                             color: colors.np_orange,
                         }}
                     >
-                        PRATIK
+                        {firstName} {''}
                     </Animated.Text>
                 </Animated.Text>
             </Pressable>

@@ -28,22 +28,27 @@ export const HelpCenterStyles = StyleSheet.create({
     },
 
     //upload fileds styles
-    container: {
+    np_attachment_container: {
         backgroundColor: colors.np_white,
         borderRadius: ms(16),
         overflow: 'hidden',
-        // elevation: 5,
-        // shadowColor: colors.np_text + '99',
         borderWidth: ms(1),
         borderColor: colors.np_text + '1A',
     },
     header: {
         flexDirection: 'row',
         alignItems: 'center',
-        padding: 16,
+        justifyContent: 'space-between',
+        padding: ms(10),
         backgroundColor: colors.np_white,
         elevation: 2,
         shadowColor: colors.np_text + '80',
+    },
+    np_header_left_Container: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(10),
+        flexShrink: 1,
     },
     iconContainer: {
         width: ms(40),
@@ -54,7 +59,16 @@ export const HelpCenterStyles = StyleSheet.create({
         borderColor: colors.np_primary + '1A',
         justifyContent: 'center',
         alignItems: 'center',
-        marginRight: ms(12),
+    },
+    np_view_container: {
+        width: ms(40),
+        height: ms(40),
+        borderRadius: ms(10),
+        backgroundColor: colors.np_primary + '08',
+        borderWidth: ms(1),
+        borderColor: colors.np_primary + '1A',
+        justifyContent: 'center',
+        alignItems: 'center',
     },
     headerTextContainer: {
         flexShrink: 1,
@@ -65,7 +79,7 @@ export const HelpCenterStyles = StyleSheet.create({
         color: colors.np_text,
     },
     subtitle: {
-        fontSize: ms(13),
+        fontSize: ms(12),
         fontFamily: fonts.Font_500,
         color: colors.np_text + '80',
     },
@@ -80,7 +94,7 @@ export const HelpCenterStyles = StyleSheet.create({
         backgroundColor: colors.np_primary + '08',
     },
     form: {
-        padding: ms(16),
+        padding: ms(10),
     },
     uploadText: {
         fontSize: ms(14),
@@ -97,7 +111,6 @@ export const HelpCenterStyles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'flex-end',
         marginTop: ms(14),
-        gap: ms(10),
     },
     uploadButton: {
         paddingHorizontal: ms(20),
@@ -113,5 +126,8 @@ export const HelpCenterStyles = StyleSheet.create({
         fontSize: ms(14),
         fontFamily: fonts.Font_600,
         color: colors.np_text,
+    },
+    np_modal_content: {
+        padding: ms(16),
     },
 });

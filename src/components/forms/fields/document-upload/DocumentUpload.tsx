@@ -88,8 +88,6 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
                 const fileName = value?.filename || value?.name || '';
                 const fileSize = formatFileSize(value?.size) || '';
 
-                console.log('object', value);
-
                 return (
                     <>
                         <View>

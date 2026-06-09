@@ -47,7 +47,7 @@ const VoiceRecordContent: React.FC<VoiceRecordContentProps> = ({
                     >
                         {audioPath
                             ? 'Successfully recorded your voice.'
-                            : `Start recording and explain\nthe issue briefly`}
+                            : `Start recording and explain\nthe issue briefly.`}
                     </Text>
                 )}
             </View>

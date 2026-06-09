@@ -36,6 +36,7 @@ export const ActionModalStyles = StyleSheet.create({
         elevation: 3,
         shadowColor: colors.np_black + '4D',
         zIndex: 9999,
+        flexShrink: 1,
     },
     np_modal_header_text: {
         fontSize: ms(15),
@@ -43,6 +44,7 @@ export const ActionModalStyles = StyleSheet.create({
         color: colors.np_text,
         paddingVertical: ms(5),
         textTransform: 'capitalize',
+        flexShrink: 1,
     },
     np_modal_header_close: {
         width: ms(25),

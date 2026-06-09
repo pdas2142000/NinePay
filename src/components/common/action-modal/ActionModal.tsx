@@ -50,7 +50,11 @@ const ActionModal: React.FC<ActionModalProps> = ({
                     ]}
                 >
                     <View style={styles.np_modal_header}>
-                        <Text style={styles.np_modal_header_text}>
+                        <Text
+                            style={styles.np_modal_header_text}
+                            numberOfLines={1}
+                            ellipsizeMode="middle"
+                        >
                             {header} {''}
                         </Text>
                         {isShowCloseButton && (

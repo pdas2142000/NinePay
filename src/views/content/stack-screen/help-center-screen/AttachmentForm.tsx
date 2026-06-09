@@ -14,9 +14,9 @@ import DocumentUpload from '../../../../components/forms/fields/document-upload/
 
 /** Main Export */
 const AttachmentForm: React.FC = () => {
-    const { control, handleSubmit } = useForm();
-    const onSubmit = handleSubmit((data) => {
-        console.log('data', data);
+    const { control, handleSubmit, watch } = useForm();
+    const onSubmit = handleSubmit(() => {
+        console.log('data');
     });
     return (
         <>
@@ -24,6 +24,11 @@ const AttachmentForm: React.FC = () => {
                 {HelpCenterAttachementBuilder(control).map((item, index) => {
                     const HeaderIcon = item?.headerIcon;
                     const HeaderIconSize = item?.headerIconSize;
+                    const fieldValue = watch(item.name);
+                    const selectedValue = {
+                        fieldValue,
+                        fieldName: item?.name,
+                    };
 
                     if (item.type === 'file' || item.type === 'recoding') {
                         return (
@@ -36,6 +41,8 @@ const AttachmentForm: React.FC = () => {
                                     buttonText: 'Upload',
                                     HeaderIcon,
                                     HeaderIconSize,
+                                    showViewButton: !!fieldValue,
+                                    fieldValue: selectedValue,
                                 }}
                             >
                                 <DocumentUpload {...item} />

@@ -51,16 +51,16 @@ const WalletActiveRequest: React.FC<WalletActiveRequestProps> = ({
                 <Text style={styles.np_title}>{title}</Text>
                 <Text style={styles.description}>{description}</Text>
             </View>
-            <Button
-                {...{
-                    title: 'Active your wallet',
-                    onPress: () => {
+            {(status === 'PENDING' || status === 'DETAILS_SUBMITED') && (
+                <Button
+                    title="Active your wallet"
+                    onPress={() => {
                         navigate('SetupYourWalletScreen');
-                    },
-                    loading: false,
-                    disabled: false,
-                }}
-            />
+                    }}
+                    loading={false}
+                    disabled={false}
+                />
+            )}
         </View>
     );
 };

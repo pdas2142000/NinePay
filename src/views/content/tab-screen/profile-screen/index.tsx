@@ -73,7 +73,7 @@ const ProfileScreen: React.FC = () => {
                                         <View style={styles.np_profile_image}>
                                             <ImageBox
                                                 {...{
-                                                    source: require('@images/man.jpg'),
+                                                    source: require('@images/user.png'),
                                                     resizeMode: 'cover',
                                                 }}
                                             />

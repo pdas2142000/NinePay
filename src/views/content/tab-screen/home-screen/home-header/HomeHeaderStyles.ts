@@ -46,6 +46,7 @@ export const HomeHeaderStyles = StyleSheet.create({
         fontSize: ms(14),
         color: colors.np_white,
         fontFamily: haddingFonts.Font_500,
+        textTransform: 'uppercase',
     },
 
     np_btn_box: {
