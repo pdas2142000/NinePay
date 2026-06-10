@@ -20,7 +20,7 @@ interface PendingWalletContentProps {
     WalletStatus:
         | undefined
         | 'PENDING'
-        | 'DETAILS_SUBMITED'
+        | 'DETAILS_SUBMITTED'
         | 'UNDER_REVIEW'
         | 'APPROVED';
 }
@@ -46,7 +46,8 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                     />
                 </TouchableOpacity>
             </View>
-            {WalletStatus === 'PENDING' ? (
+            {WalletStatus === 'PENDING' ||
+            WalletStatus === 'DETAILS_SUBMITTED' ? (
                 <View style={styles.np_wallet_create_info}>
                     <Text style={[styles.np_info_text, styles.np_center]}>
                         Create your wallet to{'\n'}get started.
@@ -76,16 +77,6 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                         </TouchableOpacity>
                     </AnimateView>
                 </View>
-            ) : WalletStatus === 'DETAILS_SUBMITED' ? (
-                <View style={styles.np_wallet_create_info}>
-                    <Text style={[styles.np_info_text, styles.np_center]}>
-                        Documents Required
-                    </Text>
-                    <Text style={[styles.np_info_text, styles.np_center]}>
-                        Please submit your documents to complete verification
-                        and activate your wallet.
-                    </Text>
-                </View>
             ) : WalletStatus === 'UNDER_REVIEW' ? (
                 <View style={styles.np_wallet_create_info}>
                     <Text style={[styles.np_info_text, styles.np_center]}>
@@ -112,3 +103,28 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
 };
 
 export default PendingWalletContent;
+
+// : WalletStatus === 'DETAILS_SUBMITTED' ? (
+//                 <View style={styles.np_wallet_create_info}>
+//                     <Text style={[styles.np_info_text, styles.np_center]}>
+//                         Documents Required
+//                     </Text>
+//                     <Text style={[styles.np_info_text, styles.np_center]}>
+//                         Please submit your documents to complete verification
+//                         and activate your wallet.
+//                     </Text>
+//                     <TouchableOpacity
+//                         activeOpacity={0.6}
+//                         style={styles.np_btn}
+//                         onPress={onNavigationScreen}
+//                     >
+//                         <Text style={styles.np_btn_text}>Activate Wallet</Text>
+//                         <View style={styles.np_btn_icon}>
+//                             <WalletIcon
+//                                 {...IconProps(16)}
+//                                 fill={colors.np_white}
+//                             />
+//                         </View>
+//                     </TouchableOpacity>
+//                 </View>
+//             )

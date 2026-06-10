@@ -11,8 +11,12 @@ export const setUpWallet = async (
     data: WalletSetupRequestPayload,
     userId: string,
 ) => {
+    // const response = await API.post(
+    //     `api/v1/users/wallet/activation?userId=${userId}`,
+    //     data,
+    // );
     const response = await API.post(
-        `wallet/api/v1/wallet/activation?userId=${userId}`,
+        `wallet/api/v1/users/wallet/activation?userId=${userId}`,
         data,
     );
     return response.data;
@@ -31,7 +35,8 @@ export const setUpWalletDocument = async (
     walletSubmissionId: string,
 ) => {
     const response = await API.post(
-        `wallet/api/v1/wallet/${userId}/${walletSubmissionId}`,
+        `wallet/api/v1/users/wallet/${userId}/${walletSubmissionId}`,
+        // `api/v1/users/wallet/${userId}/${walletSubmissionId}`,
         data,
         {
             headers: {

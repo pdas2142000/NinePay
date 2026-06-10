@@ -241,8 +241,8 @@ const useSetupYourWalletViewModels = () => {
     };
 
     // useEffect(() => {
-    //     setValue('business_name', 'Das Enterprise');
-    //     setValue('bank_account_name', 'Pratik Kumar Das');
+    //     setValue('business_name', 'Manbodh Enterprise Pvt. Ltd.');
+    //     setValue('bank_account_name', 'Manbodh Vikram');
     //     setValue('bank_account_number', '123456789012');
     //     setValue('bank_name', 'State Bank of India');
     //     setValue('bank_branch_address', 'Park Street Branch');
@@ -254,7 +254,7 @@ const useSetupYourWalletViewModels = () => {
     //     setValue('district', 'Kolkata');
     //     setValue('state', 'West Bengal');
     //     setValue('trade_license_number', 'TL2026KOL4589');
-    //     setValue('pincode', '700032');
+    //     setValue('pincode', '700038');
     //     setValue('business_address', '12 Park Street, Kolkata, West Bengal');
     // }, [setValue]);
 

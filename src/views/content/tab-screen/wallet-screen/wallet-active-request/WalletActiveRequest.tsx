@@ -18,11 +18,11 @@ const STATUS_CONFIG = {
         animation: require('../../../../../assets/animation/active-wallet.json'),
     },
 
-    DETAILS_SUBMITED: {
-        title: 'Documents Required',
+    DETAILS_SUBMITTED: {
+        title: 'Activate Your Wallet',
         description:
-            'Upload your documents to complete verification and continue activating your wallet.',
-        animation: require('../../../../../assets/animation/upload-document.json'),
+            'Your wallet is not active yet. Complete the wallet activation process to access wallet features and services.',
+        animation: require('../../../../../assets/animation/active-wallet.json'),
     },
 
     UNDER_REVIEW: {
@@ -51,7 +51,7 @@ const WalletActiveRequest: React.FC<WalletActiveRequestProps> = ({
                 <Text style={styles.np_title}>{title}</Text>
                 <Text style={styles.description}>{description}</Text>
             </View>
-            {(status === 'PENDING' || status === 'DETAILS_SUBMITED') && (
+            {(status === 'PENDING' || status === 'DETAILS_SUBMITTED') && (
                 <Button
                     title="Active your wallet"
                     onPress={() => {

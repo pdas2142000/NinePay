@@ -27,13 +27,13 @@ export const getLocationByPincode = async (pincode: string) => {
 export const registerUserPersonalDetails = async (
     data: ProfileDetailsFormValues,
 ) => {
-    const response = await API.post('onboard/api/v1/users', data);
-    // const response = await API.post('api/v1/users', data);
+    // const response = await API.post('onboard/api/v1/users', data);
+    const response = await API.post('api/v1/users', data);
     return response.data;
 };
 
 /**
- * upload documents 
+ * upload documents
  * @param formData
  * @param userId
  * @param documentType
@@ -164,5 +164,6 @@ export const ForcePasswordChange = async (data: ChangePasswordPayloadProps) => {
  */
 export const OtpVerification = async (data: any) => {
     const response = await API.post('onboard/api/v1/auth/verify-otp', data);
+    // const response = await API.post('api/v1/auth/verify-otp', data);
     return response.data;
 };

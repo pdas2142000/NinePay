@@ -62,6 +62,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                                 style={styles.np_image}
                             />
                         </AnimateView>
+
                         <AnimateView
                             delay={250}
                             style={styles.np_title_container}
