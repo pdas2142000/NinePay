@@ -10,51 +10,46 @@ import { formatWithCommas } from '../../../utils/formatWithCommas';
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
 import ArrowUpIcon from '@svgs/arrow-up.svg';
-import PendingIcon from '@svgs/pending.svg';
-import FailedIcon from '@svgs/circle-cross.svg';
+// import PendingIcon from '@svgs/pending.svg';
+// import FailedIcon from '@svgs/circle-cross.svg';
+import { TransactionHistoryItem } from '../../../models/content-models/history/history.modal';
+import { dateFormatter, timeFormatter } from '../../../utils/dateFormat';
 
 /**Types */
 interface ListProps {
-    Data?: {
-        id: number;
-        title: string;
-        description: string;
-        amount: number;
-        date: string;
-        time: string;
-        status?: 'PENDING' | 'FAILED' | 'SUCCESS' | 'DEBITED' | 'CREDETED';
-    };
+    Data: TransactionHistoryItem;
 }
 
 /**Main export */
 const List: React.FC<ListProps> = ({ Data }) => {
-    const status = Data?.status;
+    const status = Data?.txnType;
 
     const transform =
-        status === 'CREDETED'
+        status === 'CREDIT'
             ? [{ rotate: '-135deg' }]
-            : status === 'DEBITED'
+            : status === 'DEBIT'
             ? [{ rotate: '45deg' }]
             : [{ rotate: '0deg' }];
     const iconColor =
-        status === 'DEBITED'
+        status === 'DEBIT'
             ? colors.np_error
-            : status === 'CREDETED'
+            : status === 'CREDIT'
             ? colors.np_green
-            : status === 'FAILED'
-            ? colors.np_error
-            : status === 'PENDING'
-            ? colors.np_orange
             : colors.np_text;
+    // : status === 'FAILED'
+    // ? colors.np_error
+    // : status === 'PENDING'
+    // ? colors.np_orange
+    // : colors.np_text;
 
-    const Icon =
-        status === 'PENDING'
-            ? PendingIcon
-            : status === 'FAILED'
-            ? FailedIcon
-            : ArrowUpIcon;
+    // const Icon =
+    //     status === 'PENDING'
+    //         ? PendingIcon
+    //         : status === 'FAILED'
+    //         ? FailedIcon
+    //         : ArrowUpIcon;
 
-    const iconSize = status === 'CREDETED' || status === 'DEBITED' ? 23 : 21;
+    const iconSize = status === 'CREDIT' || status === 'DEBIT' ? 23 : 21;
 
     return (
         <View style={styles.np_container}>
@@ -68,7 +63,7 @@ const List: React.FC<ListProps> = ({ Data }) => {
                             },
                         ]}
                     >
-                        {(status === 'DEBITED' || status === 'CREDETED') && (
+                        {(status === 'DEBIT' || status === 'CREDIT') && (
                             <View
                                 style={[
                                     styles.np_icon_dot,
@@ -77,13 +72,21 @@ const List: React.FC<ListProps> = ({ Data }) => {
                             />
                         )}
 
-                        <Icon {...IconProps(iconSize)} fill={iconColor} />
+                        {/* <Icon {...IconProps(iconSize)} fill={iconColor} /> */}
+                        <ArrowUpIcon
+                            {...IconProps(iconSize)}
+                            fill={iconColor}
+                        />
                     </View>
                 </View>
-                <View>
-                    <Text style={styles.np_list_title}>{Data?.title}</Text>
-                    <Text style={styles.np_list_description}>
-                        {Data?.description}
+                <View style={{ flexShrink: 1 }}>
+                    <Text style={styles.np_list_title}>{Data?.walletType}</Text>
+                    <Text
+                        style={styles.np_list_description}
+                        numberOfLines={1}
+                        ellipsizeMode="middle"
+                    >
+                        {Data?.referenceId}
                     </Text>
                 </View>
             </View>
@@ -98,9 +101,13 @@ const List: React.FC<ListProps> = ({ Data }) => {
                 </View>
 
                 <View style={styles.np_issue_box}>
-                    <Text style={styles.np_issue_date_time}>{Data?.date}</Text>
+                    <Text style={styles.np_issue_date_time}>
+                        {dateFormatter(Data?.createdAt)}
+                    </Text>
                     <View style={styles.np_dot} />
-                    <Text style={styles.np_issue_date_time}>{Data?.time}</Text>
+                    <Text style={styles.np_issue_date_time}>
+                        {timeFormatter(Data?.createdAt)}
+                    </Text>
                 </View>
             </View>
         </View>

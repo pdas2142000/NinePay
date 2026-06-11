@@ -19,5 +19,6 @@ export const queryKeys = {
     /**
      * Wallet Related Query Keys
      */
-    walletStatus: (userId: string) => ['wallet_status', userId] as const,
+    walletStatusKey: (userId: string) => ['wallet_status', userId] as const,
+    TransactionHistoryKey: (userId: string,selectedType: string) => ['transaction_history', userId,selectedType] as const,
 };

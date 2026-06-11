@@ -12,11 +12,13 @@ export const ListStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
+        gap: ms(5),
     },
     np_list_left_box: {
-        gap: ms(10),
+        gap: ms(8),
         flexDirection: 'row',
         alignItems: 'center',
+        flexShrink: 1,
     },
     np_list_right_box: {},
     np_list_icon_box: {

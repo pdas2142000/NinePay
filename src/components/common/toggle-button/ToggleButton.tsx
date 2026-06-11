@@ -1,15 +1,16 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import { ToggleButtonStyles as styles } from './styles';
+import { Dispatch, SetStateAction } from 'react';
 
-type ToggleOption<T extends string> = {
+interface ToggleOption<T extends string> {
     label: string;
     value: T;
-};
+}
 
 interface ToggleProps<T extends string> {
     options: ToggleOption<T>[];
     value: T;
-    onChange: (value: T) => void;
+    onChange: Dispatch<SetStateAction<T>>;
 }
 
 const ToggleButton = <T extends string>({
