@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '../../../theme';
 
-export const LogoutContentStyles = StyleSheet.create({
+export const ActionInfoStyles = StyleSheet.create({
     modalContent: {
         padding: ms(16),
     },

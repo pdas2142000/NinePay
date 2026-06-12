@@ -1,20 +1,24 @@
-/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
-
-/*Local Import*/
-import { LogoutContentStyles as styles } from './styles';
+import { ActionInfoStyles as styles } from './styles';
 import AnimateView from '@comp/animate-view/AnimateView';
-import { useAuth } from '../../../context/auth-context/AuthContext';
 import { colors } from '../../../theme';
 
-interface LogoutContentProps {
-    setIsModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
+interface ActionInfoProps {
+    setIsCloseModal: React.Dispatch<React.SetStateAction<boolean>>;
+    onClick: () => void;
+    btnText?: string;
+    title: string;
+    description: string;
 }
 
-const LogoutContent: React.FC<LogoutContentProps> = ({ setIsModalVisible }) => {
-    const { logout } = useAuth();
-
+const ActionInfo: React.FC<ActionInfoProps> = ({
+    setIsCloseModal,
+    onClick,
+    btnText,
+    title,
+    description,
+}) => {
     return (
         <AnimateView
             delay={0}
@@ -26,14 +30,16 @@ const LogoutContent: React.FC<LogoutContentProps> = ({ setIsModalVisible }) => {
             <View style={styles.modalContent}>
                 <AnimateView delay={100} duration={350} translateY={15}>
                     <Text style={styles.modalTitle}>
-                        Are you sure you want to logout?
+                        {/* Are you sure you want to logout? */}
+                        {title}
                     </Text>
                 </AnimateView>
 
                 <AnimateView delay={200} duration={400} translateY={15}>
                     <Text style={styles.modalDescription}>
-                        You will be signed out of your account and can sign in
-                        again anytime to continue using the app.
+                        {/* You will be signed out of your account and can sign in
+                        again anytime to continue using the app. */}
+                        {description}
                     </Text>
                 </AnimateView>
                 <AnimateView delay={300} duration={450} translateY={20}>
@@ -46,7 +52,7 @@ const LogoutContent: React.FC<LogoutContentProps> = ({ setIsModalVisible }) => {
                         >
                             <TouchableOpacity
                                 style={styles.cancelButton}
-                                onPress={() => setIsModalVisible(false)}
+                                onPress={() => setIsCloseModal(false)}
                             >
                                 <Text style={styles.cancelButtonText}>
                                     Cancel
@@ -66,10 +72,10 @@ const LogoutContent: React.FC<LogoutContentProps> = ({ setIsModalVisible }) => {
                                         backgroundColor: colors.np_primary,
                                     },
                                 ]}
-                                onPress={logout}
+                                onPress={onClick}
                             >
                                 <Text style={styles.actionButtonText}>
-                                    Log Out
+                                    {btnText || 'Logout'}
                                 </Text>
                             </TouchableOpacity>
                         </AnimateView>
@@ -80,4 +86,4 @@ const LogoutContent: React.FC<LogoutContentProps> = ({ setIsModalVisible }) => {
     );
 };
 
-export default LogoutContent;
+export default ActionInfo;

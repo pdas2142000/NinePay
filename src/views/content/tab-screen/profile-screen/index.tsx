@@ -10,7 +10,6 @@ import { colors, IconProps } from '../../../../theme';
 import AnimateView from '../../../../components/common/animate-view/AnimateView';
 import useProfileViewModels from '../../../../viewmodels/content-viewmodels/useProfileViewModels';
 import ProfileSkeleton from './profile-skeleton/ProfileSkeleton';
-import LogoutContent from '../../../../components/modal-content/logout-content/LogoutContent';
 
 /**Components */
 import ImageBox from '@comp/image-box/ImageBox';
@@ -22,6 +21,7 @@ import ContentLayout from '../../../../components/layout/content-layout/ContentL
 /**Icons */
 import UserShopIcon from '@svgs/user_shop.svg';
 import UserIdIcon from '@svgs/id-badge.svg';
+import ActionInfo from '@comp/action-info/ActionInfo';
 
 /**Main Export*/
 const ProfileScreen: React.FC = () => {
@@ -37,6 +37,7 @@ const ProfileScreen: React.FC = () => {
         refreshing,
         userProfileData,
         isLoading,
+        logout,
     } = useProfileViewModels();
 
     return (
@@ -263,9 +264,13 @@ const ProfileScreen: React.FC = () => {
                     initialScale={0.92}
                     scale={1}
                 >
-                    <LogoutContent
+                    <ActionInfo
                         {...{
-                            setIsModalVisible,
+                            setIsCloseModal: setIsModalVisible,
+                            onClick: () => logout(),
+                            title: 'Are you sure you want to logout?',
+                            description:
+                                'You will be signed out of your account and can sign in again anytime to continue using the app.',
                         }}
                     />
                 </AnimateView>
