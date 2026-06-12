@@ -32,19 +32,5 @@ export const HistorySkeletonStyles = StyleSheet.create({
     subText: {
         marginTop: 8,
     },
-    header: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        marginBottom: 18,
-    },
-
-    tabContainer: {
-        flexDirection: 'row',
-        backgroundColor: '#F3F3F3',
-        borderRadius: 28,
-        padding: 5,
-        justifyContent: 'space-between',
-        marginBottom: 24,
-    },
+    
 });

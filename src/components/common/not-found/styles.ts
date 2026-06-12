@@ -8,6 +8,7 @@ export const NotFoundStyles = StyleSheet.create({
         justifyContent: 'center',
         padding: ms(16),
         overflow: 'hidden',
+        backgroundColor: colors.np_background,
     },
     np_anim_box: {
         width: ms(200),

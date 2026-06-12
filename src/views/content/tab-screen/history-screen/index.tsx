@@ -51,24 +51,6 @@ const HistoryScreen: React.FC = () => {
      */
     if (isError) return <InternalError />;
 
-    /**
-     * Render Skeleton Screen when the data is loading.
-     */
-    if (transactionHistoryLoading) return <HistorySkeleton />;
-
-    /**
-     * Render Not Found Screen when the data is empty.
-     */
-    if (transactionHistoryData?.data?.length === 0)
-        return (
-            <NotFound
-                {...{
-                    title: 'No transactions found. Your transaction history will appear here once transactions are available',
-                    containerStyle: styles.np_not_found_container,
-                }}
-            />
-        );
-
     return (
         <>
             <ContentLayout
@@ -119,14 +101,25 @@ const HistoryScreen: React.FC = () => {
                 }}
             >
                 <View style={styles.np_transactions_list_container}>
-                    <AnimatedFlatList
-                        data={transactionHistoryData?.data || []}
-                        keyExtractor={(item) => item?.txnId?.toString()}
-                        showsVerticalScrollIndicator={false}
-                        renderItem={({ item }) => <List Data={item} />}
-                        scrollEnabled={false}
-                        itemSpacing={15}
-                    />
+                    {transactionHistoryLoading ? (
+                        <HistorySkeleton />
+                    ) : transactionHistoryData?.data?.length === 0 ? (
+                        <NotFound
+                            {...{
+                                title: 'No transactions found. Your transaction history will appear here once transactions are available',
+                                containerStyle: styles.np_not_found_container,
+                            }}
+                        />
+                    ) : (
+                        <AnimatedFlatList
+                            data={transactionHistoryData?.data || []}
+                            keyExtractor={(item) => item?.txnId?.toString()}
+                            showsVerticalScrollIndicator={false}
+                            renderItem={({ item }) => <List Data={item} />}
+                            scrollEnabled={false}
+                            itemSpacing={15}
+                        />
+                    )}
                 </View>
             </ContentLayout>
             <ActionModal
