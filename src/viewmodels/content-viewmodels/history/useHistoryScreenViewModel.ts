@@ -63,6 +63,7 @@ const useHistoryScreenViewModel = () => {
         (value) => value !== null && value !== '',
     );
 
+
     const clearFilter = () => {
         setFilterData(defaultFilterData);
     };

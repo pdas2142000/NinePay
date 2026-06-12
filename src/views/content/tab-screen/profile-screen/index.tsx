@@ -33,8 +33,11 @@ const ProfileScreen: React.FC = () => {
         onScroll,
         scrollRef,
         userData,
+        onRefresh,
+        refreshing,
+        userProfileData,
+        isLoading,
     } = useProfileViewModels();
-    const isLoading = false;
 
     return (
         <>
@@ -45,6 +48,8 @@ const ProfileScreen: React.FC = () => {
                     scrollY: scrollY,
                     scrollRef: scrollRef,
                     isScrollWhenLoading: isLoading,
+                    refreshing: refreshing,
+                    onRefresh: onRefresh,
                 }}
             >
                 {isLoading ? (
@@ -136,7 +141,8 @@ const ProfileScreen: React.FC = () => {
                                                             styles.np_shop_name
                                                         }
                                                     >
-                                                        Sunrise Super Shop
+                                                        {userProfileData?.businessName ||
+                                                            '--'}
                                                     </Text>
                                                 </View>
                                             </AnimateView>

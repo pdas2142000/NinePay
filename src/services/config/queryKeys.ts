@@ -12,19 +12,24 @@ import { FilterData } from '../../models/content-models/history/history.modal';
  * Note: all the data right now is dummy.
  */
 export const queryKeys = {
-    // profile: () => ['profile'] as const,
-    // wallet: () => ['wallet'] as const,
-    // transactions: () => ['transactions'] as const,
-    // transaction: (id: string) => ['transactions', id] as const,
-    // user: (id: string) => ['user', id] as const,
-
     /**
      * Wallet Related Query Keys
      */
     walletStatusKey: (userId: string) => ['wallet_status', userId] as const,
+
+    /**
+     * Transaction History Related Query Keys
+     * @param userId
+     * @param selectedType
+     * @param filterData
+     * @returns
+     */
     TransactionHistoryKey: (
         userId: string,
         selectedType: string,
         filterData?: FilterData,
     ) => ['transaction_history', userId, selectedType, filterData] as const,
+
+    UserProfileProviderKey: (userId: string) =>
+        ['user_profile', userId] as const,
 };
