@@ -8,10 +8,11 @@ import { colors, IconProps, ms } from '../../../../../theme';
 import { formatWithCommas } from '../../../../../utils/formatWithCommas';
 import { navigate } from '../../../../../navigation/navigationService';
 import useWelcomeViewmodel from '../../../../../viewmodels/startup-viewmodels/useWelcomeViewmodel';
+import { useWallet } from '../../../../../context/wallet-context/WalletContext';
 
 /**Components */
-import Pulse from '../../../../../components/common/pluse/Pluse';
-import AnimateView from '../../../../../components/common/animate-view/AnimateView';
+import AnimateView from '@comp/animate-view/AnimateView';
+import Pulse from '@comp/pluse/Pluse';
 
 /**Liabary */
 import Animated from 'react-native-reanimated';
@@ -24,7 +25,6 @@ import LanguageIcon from '@svgs/language.svg';
 import NotificaltionIcon from '@svgs/bell.svg';
 import RightIcon from '@svgs/right.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
-import { useWallet } from '../../../../../context/wallet-context/WalletContext';
 
 interface ApprovedWalletContentProps {
     shouldAnimate: boolean;
@@ -42,10 +42,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
     };
 
     const onNavigationScreen = () => {
-        navigate('WalletFundsScreen', {
-            headerName: 'Add Money',
-            type: 'ADD_MONEY',
-        });
+        navigate('AddMoneyOptionsScreen');
     };
     return (
         <>
