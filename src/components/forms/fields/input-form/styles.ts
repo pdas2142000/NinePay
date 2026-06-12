@@ -26,7 +26,7 @@ export const InputFormStyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         paddingLeft: ms(10),
-        paddingRight: ms(5),
+        paddingRight: ms(10),
     },
     np_image_box: {
         width: ms(35),

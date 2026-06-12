@@ -1,6 +1,16 @@
+/**Components */
 import { PickerType } from '@comp/custom-date-picker/CustomDatePicker';
+
+/**Liabary */
 import { Control } from 'react-hook-form';
 
+/**Icon */
+import IDIcon from '@svgs/user-id.svg';
+import RupeeIcon from '@svgs/rupee.svg';
+import DateIcon from '@svgs/date.svg';
+import TransactionIcon from '@svgs/transfer.svg';
+
+/*Types */
 interface HistoryFilterBuilderItem {
     name: string;
     parent: string;
@@ -10,6 +20,8 @@ interface HistoryFilterBuilderItem {
     control: Control<any>;
     options: any[];
     dateType?: PickerType;
+    Icon?: any;
+    size?: number;
 }
 
 export const HistoryFilterBuilder = (
@@ -24,6 +36,8 @@ export const HistoryFilterBuilder = (
             placeholder: true,
             control: control,
             options: [],
+            Icon: IDIcon,
+            size: 16,
         },
         {
             name: 'select_amount',
@@ -33,6 +47,8 @@ export const HistoryFilterBuilder = (
             placeholder: true,
             control: control,
             options: amountRanges,
+            Icon: RupeeIcon,
+            size: 10,
         },
         {
             name: 'select_date',
@@ -43,6 +59,8 @@ export const HistoryFilterBuilder = (
             control: control,
             dateType: 'range',
             options: [],
+            Icon: DateIcon,
+            size: 18,
         },
         {
             name: 'txn_status',
@@ -52,6 +70,8 @@ export const HistoryFilterBuilder = (
             placeholder: true,
             control: control,
             options: transactionStatus,
+            Icon: TransactionIcon,
+            size: 15,
         },
         {
             name: 'txn_type',
@@ -61,6 +81,8 @@ export const HistoryFilterBuilder = (
             placeholder: true,
             control: control,
             options: transactionTypes,
+            Icon: TransactionIcon,
+            size: 15,
         },
     ];
 };

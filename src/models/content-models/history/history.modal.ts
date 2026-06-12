@@ -30,3 +30,18 @@ export type TransactionHistoryProps = {
     userId: string | null;
     selectedType: string;
 };
+
+export interface FilterData {
+    minAmount: number | null;
+    maxAmount: number | null;
+    startDate: string | null;
+    endDate: string | null;
+    txnStatus: string | null;
+    txnType: string | null;
+    txnId: string | null;
+}
+
+export interface HistoryFilterContentProps {
+    setFilterData: React.Dispatch<React.SetStateAction<FilterData>>;
+    setFilterModal: React.Dispatch<React.SetStateAction<boolean>>;
+}

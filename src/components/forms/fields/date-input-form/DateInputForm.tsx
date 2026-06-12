@@ -1,13 +1,18 @@
+/**React Imports */
 import { View, Text, Pressable } from 'react-native';
 import React, { useState } from 'react';
+
+/**Liabary */
 import { Controller } from 'react-hook-form';
 import { DateInputFormstyles as styles } from './styles';
 import Formfields from '../../core/formFields.json';
 import { colors, IconProps } from '../../../../theme';
+import { formatDate, formatDateRange } from '../../../../utils/dateFormat';
+
+/**Components */
 import CustomDatePicker, {
     PickerType,
-} from '../../../../components/common/custom-date-picker/CustomDatePicker';
-import { formatDate, formatDateRange } from '../../../../utils/dateFormat';
+} from '@comp/custom-date-picker/CustomDatePicker';
 
 interface DateInputFormProps {
     name: string;
@@ -93,7 +98,7 @@ const DateInputForm: React.FC<DateInputFormProps> = ({
                                               value.startDate,
                                               value.endDate,
                                           )
-                                        : 'Select Date'}
+                                        : FieldName.placeholder}
                                 </Text>
                             </View>
                         </Pressable>

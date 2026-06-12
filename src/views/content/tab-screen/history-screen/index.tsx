@@ -8,18 +8,18 @@ import useHistoryScreenViewModel from '../../../../viewmodels/content-viewmodels
 import { colors, IconProps } from '../../../../theme';
 // import { TransactionsData } from '../wallet-screen/transactions/Transactions';
 import HistorySkeleton from './history-skeleton/HistorySkeleton';
+import HistoryFilterContent from '../../../../components/modal-content/history-filter-content/HistoryFilterContent';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
-import { AnimatedFlatList } from '../../../../components/common/animated-list/AnimatedList';
-import List from '../../../../components/common/list/List';
-import IconButton from '../../../../components/common/icon-button/IconButton';
-import ToggleButton from '../../../../components/common/toggle-button/ToggleButton';
+import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
+import List from '@comp/list/List';
+import IconButton from '@comp/icon-button/IconButton';
+import ToggleButton from '@comp/toggle-button/ToggleButton';
+import ActionModal from '@comp/action-modal/ActionModal';
 
 /**Icons */
 import FilterIcon from '@svgs/filter.svg';
-import ActionModal from '../../../../components/common/action-modal/ActionModal';
-import HistoryFilterContent from '../../../../components/modal-content/history-filter-content/HistoryFilterContent';
 
 /**Main Export */
 const HistoryScreen: React.FC = () => {
@@ -36,6 +36,8 @@ const HistoryScreen: React.FC = () => {
         refreshing,
         filterModal,
         setFilterModal,
+        setFilterData,
+        modalOpen,
     } = useHistoryScreenViewModel();
     return (
         <>
@@ -52,9 +54,7 @@ const HistoryScreen: React.FC = () => {
                     headerChildren: (
                         <IconButton
                             {...{
-                                onPress: () => {
-                                    setFilterModal(true);
-                                },
+                                onPress: modalOpen,
                             }}
                         >
                             <FilterIcon
@@ -92,11 +92,16 @@ const HistoryScreen: React.FC = () => {
                 {...{
                     isModalVisible: filterModal,
                     setIsModalVisible: setFilterModal,
-                    header: 'Filter',
+                    header: 'Filter History',
                     onCloseModal: () => setFilterModal(false),
                 }}
             >
-                <HistoryFilterContent />
+                <HistoryFilterContent
+                    {...{
+                        setFilterData,
+                        setFilterModal,
+                    }}
+                />
             </ActionModal>
         </>
     );

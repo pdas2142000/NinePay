@@ -14,7 +14,7 @@ interface IconButtonProps {
 const IconButton: React.FC<IconButtonProps> = ({ children, ...props }) => {
     return (
         <TouchableOpacity
-            activeOpacity={0.8}
+            // activeOpacity={0.8}
             style={styles.np_button}
             {...props}
         >
