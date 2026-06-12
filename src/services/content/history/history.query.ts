@@ -9,10 +9,11 @@ import { queryKeys } from '../../config/queryKeys';
 export const useTransactionHistory = ({
     userId,
     selectedType,
+    filterData
 }: TransactionHistoryProps) => {
     return useQuery<TransactionHistoryResponse>({
-        queryKey: queryKeys.TransactionHistoryKey(userId ?? '', selectedType),
-        queryFn: () => TransactionHistory(userId!, selectedType),
+        queryKey: queryKeys.TransactionHistoryKey(userId ?? '', selectedType,filterData),
+        queryFn: () => TransactionHistory(userId!, selectedType,filterData),
         enabled: !!userId,
     });
 };

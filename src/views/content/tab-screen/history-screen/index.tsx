@@ -20,6 +20,8 @@ import ActionModal from '@comp/action-modal/ActionModal';
 
 /**Icons */
 import FilterIcon from '@svgs/filter.svg';
+import ClearFilterIcon from '@svgs/clear_filter.svg';
+import NotFound from '@comp/not-found/NotFound';
 
 /**Main Export */
 const HistoryScreen: React.FC = () => {
@@ -38,7 +40,10 @@ const HistoryScreen: React.FC = () => {
         setFilterModal,
         setFilterData,
         modalOpen,
+        clearFilter,
+        hasActiveFilter,
     } = useHistoryScreenViewModel();
+
     return (
         <>
             <ContentLayout
@@ -52,16 +57,31 @@ const HistoryScreen: React.FC = () => {
                     onRefresh: onRefresh,
                     refreshing: refreshing,
                     headerChildren: (
-                        <IconButton
-                            {...{
-                                onPress: modalOpen,
-                            }}
-                        >
-                            <FilterIcon
-                                {...IconProps(17)}
-                                fill={colors.np_primary}
-                            />
-                        </IconButton>
+                        <>
+                            <IconButton
+                                {...{
+                                    onPress: modalOpen,
+                                }}
+                            >
+                                <FilterIcon
+                                    {...IconProps(17)}
+                                    fill={colors.np_primary}
+                                />
+                            </IconButton>
+                            {hasActiveFilter && (
+                                <IconButton
+                                    {...{
+                                        onPress: clearFilter,
+                                        btnStyles: styles.np_filter_button,
+                                    }}
+                                >
+                                    <ClearFilterIcon
+                                        {...IconProps(16)}
+                                        fill={colors.np_error + 'E6'}
+                                    />
+                                </IconButton>
+                            )}
+                        </>
                     ),
                     headerBottomContent: (
                         <ToggleButton
@@ -75,6 +95,13 @@ const HistoryScreen: React.FC = () => {
             >
                 {transactionHistoryLoading ? (
                     <HistorySkeleton />
+                ) : transactionHistoryData?.data?.length === 0 ? (
+                    <NotFound
+                        {...{
+                            title: 'No transactions found. Your transaction history will appear here once transactions are available',
+                            containerStyle: styles.np_not_found_container,
+                        }}
+                    />
                 ) : (
                     <View style={styles.np_transactions_list_container}>
                         <AnimatedFlatList

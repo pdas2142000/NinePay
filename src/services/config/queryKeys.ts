@@ -1,3 +1,5 @@
+import { FilterData } from '../../models/content-models/history/history.modal';
+
 /**
  * This file defines the query keys used in the application for data fetching and caching.
  * Each function returns a unique key for a specific query, which can be used with libraries like React Query or SWR.
@@ -20,5 +22,9 @@ export const queryKeys = {
      * Wallet Related Query Keys
      */
     walletStatusKey: (userId: string) => ['wallet_status', userId] as const,
-    TransactionHistoryKey: (userId: string,selectedType: string) => ['transaction_history', userId,selectedType] as const,
+    TransactionHistoryKey: (
+        userId: string,
+        selectedType: string,
+        filterData?: FilterData,
+    ) => ['transaction_history', userId, selectedType, filterData] as const,
 };

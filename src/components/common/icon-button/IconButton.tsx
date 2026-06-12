@@ -1,5 +1,10 @@
 /**React Imports */
-import { TouchableOpacity, StyleSheet } from 'react-native';
+import {
+    TouchableOpacity,
+    StyleSheet,
+    ViewStyle,
+    StyleProp,
+} from 'react-native';
 import React from 'react';
 
 /**Local Import */
@@ -8,14 +13,19 @@ import { colors, ms } from '../../../theme';
 /**Types */
 interface IconButtonProps {
     children: React.ReactNode;
+    btnStyles?: StyleProp<ViewStyle>;
 }
 
 /**Main Export */
-const IconButton: React.FC<IconButtonProps> = ({ children, ...props }) => {
+const IconButton: React.FC<IconButtonProps> = ({
+    children,
+    btnStyles = styles.np_button_color,
+    ...props
+}) => {
     return (
         <TouchableOpacity
             // activeOpacity={0.8}
-            style={styles.np_button}
+            style={[styles.np_button, btnStyles]}
             {...props}
         >
             {children}
@@ -30,10 +40,12 @@ const styles = StyleSheet.create({
         width: ms(30),
         height: ms(30),
         borderRadius: ms(8),
-        backgroundColor: colors.np_text + '0D',
         borderWidth: ms(1),
-        borderColor: colors.np_text + '0D',
         alignItems: 'center',
         justifyContent: 'center',
+    },
+    np_button_color: {
+        backgroundColor: colors.np_text + '0D',
+        borderColor: colors.np_text + '0D',
     },
 });

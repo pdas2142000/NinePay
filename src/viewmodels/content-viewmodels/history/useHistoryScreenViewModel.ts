@@ -1,3 +1,4 @@
+/** React Imports */
 import { useState } from 'react';
 import useScrollHandler from '../../../hooks/useScrollHandler';
 import {
@@ -9,18 +10,20 @@ import { useAuth } from '../../../context/auth-context/AuthContext';
 import { useTransactionHistory } from '../../../services/content/history/history.query';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
 
+const defaultFilterData: FilterData = {
+    minAmount: null,
+    maxAmount: null,
+    startDate: null,
+    endDate: null,
+    txnStatus: null,
+    txnType: null,
+    txnId: null,
+};
+
 const useHistoryScreenViewModel = () => {
     const [selectedType, setSelectedType] = useState<HistoryType>('PAYIN');
     const [filterModal, setFilterModal] = useState<boolean>(false);
-    const [filterData, setFilterData] = useState<FilterData>({
-        minAmount: null,
-        maxAmount: null,
-        startDate: null,
-        endDate: null,
-        txnStatus: null,
-        txnType: null,
-        txnId: null,
-    });
+    const [filterData, setFilterData] = useState<FilterData>(defaultFilterData);
 
     console.log('filterData', filterData);
 
@@ -31,7 +34,7 @@ const useHistoryScreenViewModel = () => {
         data: transactionHistoryData,
         isLoading: transactionHistoryLoading,
         refetch: refetchTransactionHistory,
-    } = useTransactionHistory({ userId, selectedType });
+    } = useTransactionHistory({ userId, selectedType, filterData });
 
     const { refreshing, onRefresh } = usePullToRefresh([
         refetchTransactionHistory,
@@ -56,6 +59,14 @@ const useHistoryScreenViewModel = () => {
         }));
     };
 
+    const hasActiveFilter = Object.values(filterData).some(
+        (value) => value !== null && value !== '',
+    );
+
+    const clearFilter = () => {
+        setFilterData(defaultFilterData);
+    };
+
     return {
         scrollY,
         onScroll,
@@ -70,7 +81,9 @@ const useHistoryScreenViewModel = () => {
         filterModal,
         setFilterModal,
         setFilterData,
-        modalOpen
+        modalOpen,
+        hasActiveFilter,
+        clearFilter,
     };
 };
 

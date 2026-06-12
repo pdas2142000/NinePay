@@ -26,11 +26,6 @@ export type TransactionHistoryResponse = {
     totalElements: number;
 };
 
-export type TransactionHistoryProps = {
-    userId: string | null;
-    selectedType: string;
-};
-
 export interface FilterData {
     minAmount: number | null;
     maxAmount: number | null;
@@ -40,6 +35,12 @@ export interface FilterData {
     txnType: string | null;
     txnId: string | null;
 }
+
+export type TransactionHistoryProps = {
+    userId: string | null;
+    selectedType: string;
+    filterData: FilterData;
+};
 
 export interface HistoryFilterContentProps {
     setFilterData: React.Dispatch<React.SetStateAction<FilterData>>;

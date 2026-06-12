@@ -52,4 +52,9 @@ export const HeaderStyles = StyleSheet.create({
         paddingHorizontal: ms(12),
         paddingBottom: ms(10),
     },
+    np_screen_header_child: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(8),
+    },
 });
