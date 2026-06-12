@@ -7,11 +7,11 @@ import { usePullToRefresh } from '@hooks/usePullToRefresh';
 
 const useHistoryScreenViewModel = () => {
     const [selectedType, setSelectedType] = useState<HistoryType>('PAYIN');
-    const [showModel, setShowModel] = useState<boolean>(false);
+    const [filterModal, setFilterModal] = useState<boolean>(false);
 
     const { userId } = useAuth();
-
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+
     const {
         data: transactionHistoryData,
         isLoading: transactionHistoryLoading,
@@ -21,8 +21,6 @@ const useHistoryScreenViewModel = () => {
     const { refreshing, onRefresh } = usePullToRefresh([
         refetchTransactionHistory,
     ]);
-
-    console.log('transactionHistoryData', transactionHistoryData?.data);
 
     const TabData: ToggleOption<HistoryType>[] = [
         { label: 'Pay In', value: 'PAYIN' },
@@ -36,12 +34,12 @@ const useHistoryScreenViewModel = () => {
         selectedType,
         setSelectedType,
         TabData,
-        showModel,
-        setShowModel,
         transactionHistoryData,
         transactionHistoryLoading,
         refreshing,
         onRefresh,
+        filterModal,
+        setFilterModal,
     };
 };
 

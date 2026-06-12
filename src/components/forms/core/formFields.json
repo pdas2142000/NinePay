@@ -727,5 +727,42 @@
                 "size": "File size must be less than 5MB"
             }
         }
+    },
+    "history_filter": {
+        "txn_id": {
+            "label": "Transaction ID",
+            "placeholder": "Enter transaction ID",
+            "errors": {
+                "required": "Please enter the transaction ID"
+            }
+        },
+        "select_amount": {
+            "label": "Select Price Range",
+            "placeholder": "Set minimum and maximum amount",
+            "errors": {
+                "required": "Please select an amount"
+            }
+        },
+        "select_date": {
+            "label": "Choose Dates",
+            "placeholder": "Select start and end dates",
+            "errors": {
+                "required": "Please select a date"
+            }
+        },
+        "txn_status": {
+            "label": "Transaction Status",
+            "placeholder": "Select a transaction status",
+            "errors": {
+                "required": "Please select a transaction status"
+            }
+        },
+        "txn_type": {
+            "label": "Transaction Type",
+            "placeholder": "Select a transaction type",
+            "errors": {
+                "required": "Please select a transaction type"
+            }
+        }
     }
 }

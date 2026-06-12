@@ -1,5 +1,5 @@
 /**React Imports */
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
@@ -19,6 +19,7 @@ import ToggleButton from '../../../../components/common/toggle-button/ToggleButt
 /**Icons */
 import FilterIcon from '@svgs/filter.svg';
 import ActionModal from '../../../../components/common/action-modal/ActionModal';
+import HistoryFilterContent from '../../../../components/modal-content/history-filter-content/HistoryFilterContent';
 
 /**Main Export */
 const HistoryScreen: React.FC = () => {
@@ -29,12 +30,12 @@ const HistoryScreen: React.FC = () => {
         selectedType,
         setSelectedType,
         TabData,
-        setShowModel,
-        showModel,
         transactionHistoryData,
         transactionHistoryLoading,
         onRefresh,
         refreshing,
+        filterModal,
+        setFilterModal,
     } = useHistoryScreenViewModel();
     return (
         <>
@@ -52,7 +53,7 @@ const HistoryScreen: React.FC = () => {
                         <IconButton
                             {...{
                                 onPress: () => {
-                                    console.log('filter btn click');
+                                    setFilterModal(true);
                                 },
                             }}
                         >
@@ -89,13 +90,13 @@ const HistoryScreen: React.FC = () => {
             </ContentLayout>
             <ActionModal
                 {...{
-                    isModalVisible: showModel,
-                    setIsModalVisible: setShowModel,
+                    isModalVisible: filterModal,
+                    setIsModalVisible: setFilterModal,
                     header: 'Filter',
-                    onCloseModal: () => setShowModel(false),
+                    onCloseModal: () => setFilterModal(false),
                 }}
             >
-                <Text>helo</Text>
+                <HistoryFilterContent />
             </ActionModal>
         </>
     );
