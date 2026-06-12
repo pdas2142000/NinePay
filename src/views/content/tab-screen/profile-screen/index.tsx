@@ -1,5 +1,5 @@
 /**React Imports */
-import { ImageBackground, Text, TouchableOpacity, View } from 'react-native';
+import { ImageBackground, Text, View } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
@@ -8,25 +8,25 @@ import ProfileMenu from './profile-menu/ProfileMenu';
 import { AccountMenuData, SupportData } from './helper';
 import { colors, IconProps } from '../../../../theme';
 import AnimateView from '../../../../components/common/animate-view/AnimateView';
+import useProfileViewModels from '../../../../viewmodels/content-viewmodels/useProfileViewModels';
+import ProfileSkeleton from './profile-skeleton/ProfileSkeleton';
+import LogoutContent from '../../../../components/modal-content/logout-content/LogoutContent';
 
 /**Components */
-import ImageBox from '../../../../components/common/image-box/ImageBox';
-import Pulse from '../../../../components/common/pluse/Pluse';
-import ActionModal from '../../../../components/common/action-modal/ActionModal';
+import ImageBox from '@comp/image-box/ImageBox';
+import Pulse from '@comp/pluse/Pluse';
+import ActionModal from '@comp/action-modal/ActionModal';
+import StatusButton from '@comp/status-button/StatusButton';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 
 /**Icons */
 import UserShopIcon from '@svgs/user_shop.svg';
 import UserIdIcon from '@svgs/id-badge.svg';
-import useProfileViewModels from '../../../../viewmodels/content-viewmodels/useProfileViewModels';
-import StatusButton from '../../../../components/common/status-button/StatusButton';
-import ProfileSkeleton from './profile-skeleton/ProfileSkeleton';
 
 /**Main Export*/
 const ProfileScreen: React.FC = () => {
     const {
         isModalVisible,
-        logout,
         setIsModalVisible,
         setModalType,
         scrollY,
@@ -257,60 +257,11 @@ const ProfileScreen: React.FC = () => {
                     initialScale={0.92}
                     scale={1}
                 >
-                    <View style={styles.modalContent}>
-                        <AnimateView delay={100} duration={350} translateY={15}>
-                            <Text style={styles.modalTitle}>
-                                Are you sure you want to logout?
-                            </Text>
-                        </AnimateView>
-
-                        <AnimateView delay={200} duration={400} translateY={15}>
-                            <Text style={styles.modalDescription}>
-                                You will be signed out of your account and can
-                                sign in again anytime to continue using the app.
-                            </Text>
-                        </AnimateView>
-                        <AnimateView delay={300} duration={450} translateY={20}>
-                            <View style={styles.modalButtonContainer}>
-                                <AnimateView
-                                    delay={350}
-                                    duration={350}
-                                    translateX={-15}
-                                    style={{ flex: 1 }}
-                                >
-                                    <TouchableOpacity
-                                        style={styles.cancelButton}
-                                        onPress={() => setIsModalVisible(false)}
-                                    >
-                                        <Text style={styles.cancelButtonText}>
-                                            Cancel
-                                        </Text>
-                                    </TouchableOpacity>
-                                </AnimateView>
-                                <AnimateView
-                                    delay={420}
-                                    duration={350}
-                                    translateX={15}
-                                    style={{ flex: 1 }}
-                                >
-                                    <TouchableOpacity
-                                        style={[
-                                            styles.actionButton,
-                                            {
-                                                backgroundColor:
-                                                    colors.np_primary,
-                                            },
-                                        ]}
-                                        onPress={logout}
-                                    >
-                                        <Text style={styles.actionButtonText}>
-                                            Log Out
-                                        </Text>
-                                    </TouchableOpacity>
-                                </AnimateView>
-                            </View>
-                        </AnimateView>
-                    </View>
+                    <LogoutContent
+                        {...{
+                            setIsModalVisible,
+                        }}
+                    />
                 </AnimateView>
             </ActionModal>
         </>
