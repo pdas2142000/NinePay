@@ -369,7 +369,7 @@
                 "required": "District is required",
                 "min": "District must be at least 3 characters",
                 "max": "District must be less than 100 characters",
-                "valid": "District must contain only alphabets"
+                "valid": "District can contain only letters and numbers"
             }
         },
         "state": {

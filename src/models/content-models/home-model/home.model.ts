@@ -16,3 +16,7 @@ export interface WalletDetailsResponse {
     payOutLockedBalance: number;
     payOutTotalBalance: number;
 }
+
+export interface WalletActiveRequestProps {
+    status?: WalletStatusType;
+}

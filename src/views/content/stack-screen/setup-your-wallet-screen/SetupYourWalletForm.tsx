@@ -10,14 +10,14 @@ import {
     BusinessAddressDetailsBuilder,
     BusinessGstBuilder,
 } from '../../../../components/forms/core/form-builders/businessDetailsBuilder';
-
-/**Components */
-import Button from '../../../../components/common/button/Button';
-import ActionModal from '../../../../components/common/action-modal/ActionModal';
-import ToggleSwitch from '../../../../components/common/toggle-switch/ToggleSwitch';
 import { colors, IconProps, ms } from '../../../../theme';
 
+/**Components */
+
 import InfoIcon from '@svgs/info.svg';
+import ToggleSwitch from '@comp/toggle-switch/ToggleSwitch';
+import Button from '@comp/button/Button';
+import ActionModal from '@comp/action-modal/ActionModal';
 
 /**Main Export */
 const SetupYourWalletForm: React.FC<any> = ({

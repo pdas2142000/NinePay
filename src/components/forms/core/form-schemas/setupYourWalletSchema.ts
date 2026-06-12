@@ -72,7 +72,7 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
             .string()
             .required(Formfields.Setup_Wallet.district.errors.required)
             .matches(
-                new RegExp(/^[a-zA-Z\s]+$/),
+                new RegExp(/^[a-zA-Z0-9\s]+$/),
                 Formfields.Setup_Wallet.district.errors.valid,
             )
             .min(

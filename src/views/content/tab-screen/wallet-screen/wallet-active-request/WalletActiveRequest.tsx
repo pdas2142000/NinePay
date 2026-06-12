@@ -1,14 +1,15 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
-import { WalletActiveRequestStyles as styles } from './styles';
-import AnimatedLottie from '../../../../../components/common/animated-lottie/AnimatedLottie';
-import { WalletStatusType } from '../../../../../models/content-models/home-model/home.model';
-import Button from '../../../../../components/common/button/Button';
-import { navigate } from '../../../../../navigation/navigationService';
 
-interface WalletActiveRequestProps {
-    status?: WalletStatusType;
-}
+/**Local Import */
+import { WalletActiveRequestStyles as styles } from './styles';
+import { navigate } from '../../../../../navigation/navigationService';
+import { WalletActiveRequestProps } from '../../../../../models/content-models/home-model/home.model';
+import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
+import Button from '@comp/button/Button';
+
+/**Components */
 
 const STATUS_CONFIG = {
     PENDING: {

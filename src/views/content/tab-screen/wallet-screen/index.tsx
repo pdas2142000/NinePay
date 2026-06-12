@@ -7,14 +7,14 @@ import { WalletScreenStyles as styles } from './styles';
 import WalletInfoCard from './wallet-info-card/WalletInfoCard';
 import ServiceCard from './service-cards/ServiceCard';
 import Transactions from './transactions/Transactions';
+import useWalletInfoViewModel from '../../../../viewmodels/content-viewmodels/wallet/useWalletInfoViewModel';
+import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
+import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
 
 /**Components */
-import AnimateView from '../../../../components/common/animate-view/AnimateView';
-import AppFooter from '../../../../components/common/app-footer/AppFooter';
-import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
-import useWalletInfoViewModel from '../../../../viewmodels/content-viewmodels/wallet/useWalletInfoViewModel';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
-import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
+import AnimateView from '@comp/animate-view/AnimateView';
+import AppFooter from '@comp/app-footer/AppFooter';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
@@ -43,7 +43,7 @@ const WalletScreen: React.FC = () => {
             <View style={styles.np_container}>
                 {WalletLoading ? (
                     <WalletSkeleton />
-                ) : isWalletApproved ? (
+                ) : !isWalletApproved ? (
                     <View style={styles.np_content}>
                         <AnimateView
                             {...{
