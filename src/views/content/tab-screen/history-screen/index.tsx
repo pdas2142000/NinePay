@@ -22,6 +22,7 @@ import ActionModal from '@comp/action-modal/ActionModal';
 import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
 import NotFound from '@comp/not-found/NotFound';
+import InternalError from '@comp/internal-error/InternalError';
 
 /**Main Export */
 const HistoryScreen: React.FC = () => {
@@ -42,7 +43,31 @@ const HistoryScreen: React.FC = () => {
         modalOpen,
         clearFilter,
         hasActiveFilter,
+        isError,
     } = useHistoryScreenViewModel();
+
+    /**
+     * Render Internal Error Screen when there is an error in fetching data from the api.
+     */
+    if (isError) return <InternalError />;
+
+    /**
+     * Render Skeleton Screen when the data is loading.
+     */
+    if (transactionHistoryLoading) return <HistorySkeleton />;
+
+    /**
+     * Render Not Found Screen when the data is empty.
+     */
+    if (transactionHistoryData?.data?.length === 0)
+        return (
+            <NotFound
+                {...{
+                    title: 'No transactions found. Your transaction history will appear here once transactions are available',
+                    containerStyle: styles.np_not_found_container,
+                }}
+            />
+        );
 
     return (
         <>
@@ -93,27 +118,16 @@ const HistoryScreen: React.FC = () => {
                     contentStyle: styles.np_content_container,
                 }}
             >
-                {transactionHistoryLoading ? (
-                    <HistorySkeleton />
-                ) : transactionHistoryData?.data?.length === 0 ? (
-                    <NotFound
-                        {...{
-                            title: 'No transactions found. Your transaction history will appear here once transactions are available',
-                            containerStyle: styles.np_not_found_container,
-                        }}
+                <View style={styles.np_transactions_list_container}>
+                    <AnimatedFlatList
+                        data={transactionHistoryData?.data || []}
+                        keyExtractor={(item) => item?.txnId?.toString()}
+                        showsVerticalScrollIndicator={false}
+                        renderItem={({ item }) => <List Data={item} />}
+                        scrollEnabled={false}
+                        itemSpacing={15}
                     />
-                ) : (
-                    <View style={styles.np_transactions_list_container}>
-                        <AnimatedFlatList
-                            data={transactionHistoryData?.data || []}
-                            keyExtractor={(item) => item?.txnId?.toString()}
-                            showsVerticalScrollIndicator={false}
-                            renderItem={({ item }) => <List Data={item} />}
-                            scrollEnabled={false}
-                            itemSpacing={15}
-                        />
-                    </View>
-                )}
+                </View>
             </ContentLayout>
             <ActionModal
                 {...{

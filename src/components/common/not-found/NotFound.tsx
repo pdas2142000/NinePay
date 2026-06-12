@@ -1,11 +1,11 @@
-import { View, Text } from 'react-native';
+import { View, Text, ViewStyle, StyleProp } from 'react-native';
 import React from 'react';
 import { NotFoundStyles as styles } from './styles';
 import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
 
 interface NotFoundProps {
     title?: string;
-    containerStyle?: any;
+    containerStyle?: StyleProp<ViewStyle>;
 }
 
 const NotFound: React.FC<NotFoundProps> = ({ title, containerStyle }) => {

@@ -25,8 +25,6 @@ const useHistoryScreenViewModel = () => {
     const [filterModal, setFilterModal] = useState<boolean>(false);
     const [filterData, setFilterData] = useState<FilterData>(defaultFilterData);
 
-    console.log('filterData', filterData);
-
     const { userId } = useAuth();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
 
@@ -34,6 +32,7 @@ const useHistoryScreenViewModel = () => {
         data: transactionHistoryData,
         isLoading: transactionHistoryLoading,
         refetch: refetchTransactionHistory,
+        isError: transactionHistoryError,
     } = useTransactionHistory({ userId, selectedType, filterData });
 
     const { refreshing, onRefresh } = usePullToRefresh([
@@ -63,7 +62,6 @@ const useHistoryScreenViewModel = () => {
         (value) => value !== null && value !== '',
     );
 
-
     const clearFilter = () => {
         setFilterData(defaultFilterData);
     };
@@ -85,6 +83,7 @@ const useHistoryScreenViewModel = () => {
         modalOpen,
         hasActiveFilter,
         clearFilter,
+        isError: transactionHistoryError,
     };
 };
 
