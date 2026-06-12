@@ -5,60 +5,28 @@ import React from 'react';
 /**Local Import */
 import { HelpCenterStyles as styles } from './styles';
 import UploadsFileds from './UploadsFileds';
-import { navigate } from '../../../../navigation/navigationService';
-
-/**Liabary */
-import { useForm } from 'react-hook-form';
 
 /**Components */
 import Button from '@comp/button/Button';
 import { HelpCenterAttachementBuilder } from '../../../../components/forms/core/form-builders/helpCenterBuilder';
 import DocumentUpload from '../../../../components/forms/fields/document-upload/DocumentUpload';
+import useAttachmentViewModal from '../../../../viewmodels/content-viewmodels/help-center/useAttachmentViewModal';
+import ActionModal from '@comp/action-modal/ActionModal';
+import ActionInfo from '@comp/action-info/ActionInfo';
 
 /** Main Export */
 const AttachmentForm: React.FC = () => {
-    const { control, handleSubmit, watch, setValue, setError, clearErrors } =
-        useForm();
-    const onSubmit = handleSubmit(() => {
-        console.log('data');
-        clearErrors(['photo', 'video', 'audio']);
-    });
+    const {
+        control,
+        watch,
+        setValue,
+        onNext,
+        onSubmit,
+        clearErrors,
+        setShowModal,
+        showModal,
+    } = useAttachmentViewModal();
 
-    const validateAttachments = () => {
-        const fields = ['photo', 'video', 'audio'];
-
-        let isValid = true;
-
-        fields.forEach((field) => {
-            const value = watch(field);
-
-            if (value && !value?.uploaded) {
-                setError(field as any, {
-                    type: 'manual',
-                    message: 'Please upload the selected file',
-                });
-
-                isValid = false;
-            } else {
-                clearErrors(field as any);
-            }
-        });
-
-        return isValid;
-    };
-
-    const onNext = () => {
-        const valid = validateAttachments();
-
-        if (valid) {
-            navigate('ThankYouScreen', {
-                title: 'Request Submitted',
-                subtext:
-                    'Your request ID is 1234567890. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.',
-                isHome: true,
-            });
-        }
-    };
     return (
         <>
             <View style={[styles.np_form_container, styles.np_atachment_box]}>
@@ -100,11 +68,31 @@ const AttachmentForm: React.FC = () => {
             <Button
                 {...{
                     title: 'Next',
-                    onPress: onNext,
+                    onPress: () => setShowModal(true),
                     loading: false,
                     disabled: false,
                 }}
             />
+
+            <ActionModal
+                {...{
+                    isModalVisible: showModal,
+                    setIsModalVisible: setShowModal,
+                    header: 'Information',
+                    onCloseModal: () => setShowModal(false),
+                }}
+            >
+                <ActionInfo
+                    {...{
+                        btnText: 'Continue',
+                        title: 'Continue without uploading attachments?',
+                        description:
+                            'Attachments are optional. You can submit your request now and upload supporting files later if needed.',
+                        setIsCloseModal: () => setShowModal(false),
+                        onClick: onNext,
+                    }}
+                />
+            </ActionModal>
         </>
     );
 };

@@ -1,25 +1,22 @@
 /**React Imports */
 import { Text, View } from 'react-native';
-import React from 'react';
+import React, { useState } from 'react';
 
 /**Local Import */
 import { HelpCenterStyles as styles } from './styles';
-import useHelpCenterViewModal from '../../../../viewmodels/content-viewmodels/help-center/useHelpCenterViewModal';
 import IssueDetailsForm from './IssueDetailsForm';
 import AttachmentForm from './AttachmentForm';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
+import useScrollHandler from '@hooks/useScrollHandler';
 
 /**Main Export */
 const HelpCenterScreen: React.FC = () => {
-    const {
-        onScroll,
-        scrollRef,
-        scrollY,
-        isAttachmentShow,
-        setIsAttachmentShow,
-    } = useHelpCenterViewModal();
+    const [isAttachmentShow, setIsAttachmentShow] = useState<boolean>(false);
+
+    const { scrollY, onScroll, scrollRef } = useScrollHandler();
+
     return (
         <ContentLayout
             {...{
