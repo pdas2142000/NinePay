@@ -1,16 +1,24 @@
+/**React Imports */
 import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { AddMoneyOptionsStyles as styles } from './styles';
 import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
 import useAddMOneyOptionsViewModel from '../../../../../viewmodels/content-viewmodels/wallet/useAddMoneyOptionsViewModel';
-import WalletBanner from '../../../../../components/common/wallet-banner/WalletBanner';
-import InfoIcon from '@svgs/info.svg';
 import { colors, IconProps } from '../../../../../theme';
-import RightIcon from '@svgs/angle-right.svg';
-import ActionModal from '../../../../../components/common/action-modal/ActionModal';
 import OnlineInfo from './OnlineInfo';
 import DepositeBankInfo from './DepositeBankInfo';
 
+/**Components */
+import WalletBanner from '@comp/wallet-banner/WalletBanner';
+import ActionModal from '@comp/action-modal/ActionModal';
+
+/**Icons */
+import InfoIcon from '@svgs/info.svg';
+import RightIcon from '@svgs/angle-right.svg';
+
+/**Main Export */
 const AddMoneyOptionsScreen: React.FC = () => {
     const {
         onScroll,

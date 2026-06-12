@@ -35,3 +35,8 @@ export type DocumentResponse = {
     fileName: string;
     rechargeRequestId: string;
 };
+
+export interface WalletBannerProps {
+    imageUri?: string;
+    title?: string;
+}

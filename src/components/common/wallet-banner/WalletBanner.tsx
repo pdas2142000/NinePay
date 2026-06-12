@@ -1,20 +1,23 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
-import { WalletBannerStyles as styles } from './styles';
-import ImageBox from '../image-box/ImageBox';
-import RuppeIcon from '@svgs/rupee.svg';
-import { colors, IconProps } from '../../../theme';
-import { useWallet } from '../../../context/wallet-context/WalletContext';
-import { formatWithCommas } from '../../../utils/formatWithCommas';
 
-interface WalletBannerProps {
-    imageUri?: string;
-    title?: string;
-}
+/**Local Import */
+import { WalletBannerStyles as styles } from './styles';
+import { useWallet } from '../../../context/wallet-context/WalletContext';
+import { WalletBannerProps } from '../../../models/content-models/wallet/wallet.model';
+import { colors, IconProps } from '../../../theme';
+import { formatWithCommas } from '../../../utils';
+
+/**Components */
+import ImageBox from '../image-box/ImageBox';
+
+/**Icons */
+import RuppeIcon from '@svgs/rupee.svg';
 
 const WalletBanner: React.FC<WalletBannerProps> = ({ imageUri, title }) => {
     const defaultImage = require('@images/add-money.png');
-    const defaultTitle = `Available balance for\nbank transfer.`;
+    const defaultTitle = `Available balance for\nNinePay services.`;
 
     const { walletDetails } = useWallet();
 
