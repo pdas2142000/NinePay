@@ -1,25 +1,22 @@
+/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
+
+/**Local Import */
 import { HelpCenterStyles as styles } from './styles';
 import { colors, IconProps } from '../../../../theme';
+import { UploadsFiledsProps } from '../../../../models/content-models/help-center/helpCenter.model';
+
+/**Icons */
 import EyeIcon from '@svgs/eye.svg';
-import ActionModal from '../../../../components/common/action-modal/ActionModal';
+
+/**Components */
+import ActionModal from '@comp/action-modal/ActionModal';
 import PlayerContent from '../../../../components/modal-content/player-content/PlayerContent';
 import VideoPlayerContent from '../../../../components/modal-content/video-player-content/VideoPlayerContent';
 import ImageContent from '../../../../components/modal-content/image-content/ImageContent';
 
-interface UploadsFiledsProps {
-    headerTitle: string;
-    headerSubText: string;
-    onPress: () => void;
-    buttonText?: string;
-    children: React.ReactNode;
-    HeaderIcon?: any;
-    HeaderIconSize?: number;
-    showViewButton?: boolean;
-    fieldValue?: any;
-}
-
+/**Main Export */
 const UploadsFileds: React.FC<UploadsFiledsProps> = ({
     headerTitle,
     headerSubText,
@@ -30,6 +27,8 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
     HeaderIconSize = 20,
     showViewButton = false,
     fieldValue,
+    onClear,
+    showActionButtons,
 }) => {
     const [showModal, setShowModal] = useState<boolean>(false);
 
@@ -67,15 +66,36 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
                     {/* Upload Area */}
                     {children}
                     {/* Actions */}
-                    <TouchableOpacity
-                        style={styles.uploadButton}
-                        onPress={onPress}
-                        activeOpacity={0.8}
-                    >
-                        <Text style={styles.uploadButtonText}>
-                            {buttonText || 'Upload Image'}
-                        </Text>
-                    </TouchableOpacity>
+                    {showActionButtons && (
+                        <View style={styles.np_button_container}>
+                            <TouchableOpacity
+                                style={[styles.uploadButton, styles.np_clear]}
+                                onPress={() => {
+                                    onClear?.();
+                                    setShowModal(false);
+                                }}
+                                activeOpacity={0.8}
+                            >
+                                <Text
+                                    style={[
+                                        styles.uploadButtonText,
+                                        { color: colors.np_primary },
+                                    ]}
+                                >
+                                    Clear
+                                </Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity
+                                style={styles.uploadButton}
+                                onPress={onPress}
+                                activeOpacity={0.8}
+                            >
+                                <Text style={styles.uploadButtonText}>
+                                    {buttonText || 'Upload Image'}
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    )}
                 </View>
             </View>
             <ActionModal

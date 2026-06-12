@@ -5,19 +5,60 @@ import React from 'react';
 /**Local Import */
 import { HelpCenterStyles as styles } from './styles';
 import UploadsFileds from './UploadsFileds';
+import { navigate } from '../../../../navigation/navigationService';
+
+/**Liabary */
+import { useForm } from 'react-hook-form';
 
 /**Components */
-import Button from '../../../../components/common/button/Button';
+import Button from '@comp/button/Button';
 import { HelpCenterAttachementBuilder } from '../../../../components/forms/core/form-builders/helpCenterBuilder';
-import { useForm } from 'react-hook-form';
 import DocumentUpload from '../../../../components/forms/fields/document-upload/DocumentUpload';
 
 /** Main Export */
 const AttachmentForm: React.FC = () => {
-    const { control, handleSubmit, watch } = useForm();
+    const { control, handleSubmit, watch, setValue, setError, clearErrors } =
+        useForm();
     const onSubmit = handleSubmit(() => {
         console.log('data');
+        clearErrors(['photo', 'video', 'audio']);
     });
+
+    const validateAttachments = () => {
+        const fields = ['photo', 'video', 'audio'];
+
+        let isValid = true;
+
+        fields.forEach((field) => {
+            const value = watch(field);
+
+            if (value && !value?.uploaded) {
+                setError(field as any, {
+                    type: 'manual',
+                    message: 'Please upload the selected file',
+                });
+
+                isValid = false;
+            } else {
+                clearErrors(field as any);
+            }
+        });
+
+        return isValid;
+    };
+
+    const onNext = () => {
+        const valid = validateAttachments();
+
+        if (valid) {
+            navigate('ThankYouScreen', {
+                title: 'Request Submitted',
+                subtext:
+                    'Your request ID is 1234567890. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.',
+                isHome: true,
+            });
+        }
+    };
     return (
         <>
             <View style={[styles.np_form_container, styles.np_atachment_box]}>
@@ -43,6 +84,11 @@ const AttachmentForm: React.FC = () => {
                                     HeaderIconSize,
                                     showViewButton: !!fieldValue,
                                     fieldValue: selectedValue,
+                                    onClear: () => {
+                                        setValue(item.name, null);
+                                        clearErrors(item.name);
+                                    },
+                                    showActionButtons: !!fieldValue,
                                 }}
                             >
                                 <DocumentUpload {...item} />
@@ -53,8 +99,8 @@ const AttachmentForm: React.FC = () => {
             </View>
             <Button
                 {...{
-                    title: 'Submit',
-                    onPress: () => {},
+                    title: 'Next',
+                    onPress: onNext,
                     loading: false,
                     disabled: false,
                 }}

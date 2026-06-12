@@ -40,3 +40,17 @@ export interface HelpCenterAttachementBuilderItem {
     headerIcon?: any;
     headerIconSize?: number | undefined;
 }
+
+export interface UploadsFiledsProps {
+    headerTitle: string;
+    headerSubText: string;
+    onPress: () => void;
+    buttonText?: string;
+    children: React.ReactNode;
+    HeaderIcon?: any;
+    HeaderIconSize?: number;
+    showViewButton?: boolean;
+    fieldValue?: any;
+    onClear: () => void;
+    showActionButtons: boolean;
+}

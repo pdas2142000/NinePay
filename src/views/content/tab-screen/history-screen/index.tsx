@@ -17,12 +17,12 @@ import List from '@comp/list/List';
 import IconButton from '@comp/icon-button/IconButton';
 import ToggleButton from '@comp/toggle-button/ToggleButton';
 import ActionModal from '@comp/action-modal/ActionModal';
+import NotFound from '@comp/not-found/NotFound';
+import InternalError from '@comp/internal-error/InternalError';
 
 /**Icons */
 import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
-import NotFound from '@comp/not-found/NotFound';
-import InternalError from '@comp/internal-error/InternalError';
 
 /**Main Export */
 const HistoryScreen: React.FC = () => {
