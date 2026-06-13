@@ -65,8 +65,7 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
             >
                 <OtpScreen
                     {...{
-                        phoneNumber,
-                        setOtpModal,
+                        otpModal,
                         isFourcedPassword,
                     }}
                 />

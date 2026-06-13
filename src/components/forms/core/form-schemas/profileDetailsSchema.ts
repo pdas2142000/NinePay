@@ -10,6 +10,7 @@ export const ProfileDetailsSchema: yup.ObjectSchema<ProfileDetailsFormValues> =
     yup.object({
         fullname: yup
             .string()
+            .trim()
             .required(Formfields.Register.fullname.errors.required)
             .matches(
                 new RegExp(/^[a-zA-Z\s]+$/),
@@ -27,6 +28,7 @@ export const ProfileDetailsSchema: yup.ObjectSchema<ProfileDetailsFormValues> =
         email: yup
             .string()
             .required(Formfields.Register.email.errors.required)
+            .trim()
             .matches(
                 new RegExp(
                     /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|org|net|co|edu)$/i,
@@ -54,6 +56,7 @@ export const ProfileDetailsSchema: yup.ObjectSchema<ProfileDetailsFormValues> =
         district: yup
             .string()
             .required(Formfields.Register.district.errors.required)
+            .trim()
             .matches(
                 new RegExp(/^[a-zA-Z0-9]([a-zA-Z0-9]|(\s(?!\s)))*[a-zA-Z0-9]$/),
                 Formfields.Register.district.errors.valid,
@@ -70,6 +73,7 @@ export const ProfileDetailsSchema: yup.ObjectSchema<ProfileDetailsFormValues> =
         state: yup
             .string()
             .required(Formfields.Register.state.errors.required)
+            .trim()
             .matches(
                 new RegExp(/^[a-zA-Z\s]+$/),
                 Formfields.Register.state.errors.valid,
@@ -97,6 +101,7 @@ export const ProfileDetailsSchema: yup.ObjectSchema<ProfileDetailsFormValues> =
         full_address: yup
             .string()
             .required(Formfields.Register.full_address.errors.required)
+            .trim()
             .matches(
                 new RegExp(
                     /^[a-zA-Z0-9][a-zA-Z0-9,\-/.]*(?:\s[a-zA-Z0-9,\-/.]+)*$/,

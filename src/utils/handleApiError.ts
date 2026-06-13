@@ -18,7 +18,7 @@ export const handleApiError = (
          * Handle Internal Server Error
          */
         if (statusCode === 500) {
-            showToast('error', 'Server error. Please try again later.');
+            showToast('error', 'Something went wrong. Please try again.');
             return;
         }
 
@@ -41,7 +41,7 @@ export const handleApiError = (
          * Second Priority → API message
          */
         if (responseData?.message) {
-            showToast('error', responseData.message);
+            showToast('error', 'something went wrong. Please try again.');
             return;
         }
 
@@ -49,7 +49,7 @@ export const handleApiError = (
          * Third Priority → Axios error message
          */
         if (error.message) {
-            showToast('error', error.message);
+            showToast('error', 'something went wrong. Please try again.');
             return;
         }
     }
