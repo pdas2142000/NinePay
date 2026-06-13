@@ -2,7 +2,6 @@ import { StyleSheet } from 'react-native';
 
 export const HistorySkeletonStyles = StyleSheet.create({
     container: {
-        paddingHorizontal: 12,
         paddingVertical: 8,
         backgroundColor: '#FFFFFF',
         flex: 1,
@@ -32,5 +31,4 @@ export const HistorySkeletonStyles = StyleSheet.create({
     subText: {
         marginTop: 8,
     },
-    
 });

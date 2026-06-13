@@ -28,7 +28,7 @@ const Transactions: React.FC = () => {
                 {...{
                     title: 'Recent Transactions',
                     onPress: () => {
-                        navigate('TransactionHistoryScreen');
+                        navigate('HistoryScreen');
                     },
                     isRightView:
                         (transactionHistoryData?.data?.length ?? 0) > 5,
