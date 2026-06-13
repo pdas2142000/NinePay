@@ -21,7 +21,7 @@ import CrossIcon from '@svgs/cross.svg';
 interface ActionModalProps {
     isModalVisible: boolean;
     setIsModalVisible: (visible: boolean) => void;
-    header?: string | undefined;
+    header?: string | null | undefined;
     children: React.ReactNode;
     onCloseModal?: () => void;
     isModalCenter?: boolean;

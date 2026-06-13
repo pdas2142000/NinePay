@@ -1,15 +1,16 @@
-import { Dimensions, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { colors, fonts, haddingFonts, ms } from '../../../theme';
 
 export const TermsAndConditionsStyles = StyleSheet.create({
     np_container: {
         width: '100%',
-        height: Dimensions.get('window').height - ms(180),
+        flex: 1,
         backgroundColor: colors.np_white,
     },
     np_pdf: {
         flex: 1,
         width: '100%',
+        minHeight: ms(400),
     },
     np_heading: {
         fontSize: ms(15),

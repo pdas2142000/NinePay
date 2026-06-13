@@ -241,8 +241,10 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     setIsModalVisible: setIsDocumentReviewModal,
                     header:
                         modalType === 'review'
-                            ? selectedItem?.lable
-                            : 'declaration preview',
+                            ? selectedItem?.lable ?? undefined
+                            : modalType === 'terms'
+                            ? 'declaration preview'
+                            : null,
                     onCloseModal: onModalClose,
                     isModalCenter: true,
                 }}
@@ -264,6 +266,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                                 setIsDocumentReviewModal,
                             }}
                         />
+                        // <Text>helo</Text>
                     )}
                 </View>
             </ActionModal>
