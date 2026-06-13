@@ -38,8 +38,8 @@ export interface FilterData {
 
 export type TransactionHistoryProps = {
     userId: string | null;
-    selectedType: string;
-    filterData: FilterData;
+    selectedType?: string | null | undefined;
+    filterData?: FilterData;
 };
 
 export interface HistoryFilterContentProps {

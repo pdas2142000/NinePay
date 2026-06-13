@@ -9,9 +9,9 @@ import { colors } from '../../../../theme';
 import { FileUploadForm } from '../../../../components/forms/fields/file-upload-form-refactor/FileUploadFormRefactor';
 
 /**Components */
-import AnimateView from '../../../../components/common/animate-view/AnimateView';
-import Button from '../../../../components/common/button/Button';
-import StatusButton from '../../../../components/common/status-button/StatusButton';
+import AnimateView from '@comp/animate-view/AnimateView';
+import Button from '@comp/button/Button';
+import StatusButton from '@comp/status-button/StatusButton';
 
 /**Types */
 interface WalletDocumentProps {

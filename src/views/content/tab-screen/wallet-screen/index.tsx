@@ -43,7 +43,7 @@ const WalletScreen: React.FC = () => {
             <View style={styles.np_container}>
                 {WalletLoading ? (
                     <WalletSkeleton />
-                ) : !isWalletApproved ? (
+                ) : isWalletApproved ? (
                     <View style={styles.np_content}>
                         <AnimateView
                             {...{

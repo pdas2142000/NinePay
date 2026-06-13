@@ -9,7 +9,7 @@ import { IssueDetailsFormProps } from '../../../../models/content-models/help-ce
 import { HelpCenterBuilder } from '../../../../components/forms/core/form-builders/helpCenterBuilder';
 
 /**Components */
-import Button from '../../../../components/common/button/Button';
+import Button from '@comp/button/Button';
 import { InputForm } from '../../../../components/forms/fields';
 import DropdownForm from '../../../../components/forms/fields/dropdown-form/DropdownForm';
 

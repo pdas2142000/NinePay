@@ -6,7 +6,6 @@ export const NotFoundStyles = StyleSheet.create({
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
-        padding: ms(16),
         overflow: 'hidden',
         backgroundColor: colors.np_background,
     },

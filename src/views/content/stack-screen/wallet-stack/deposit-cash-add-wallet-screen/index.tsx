@@ -12,14 +12,14 @@ import {
 import useDepositCashAddToWalletViewModel from '../../../../../viewmodels/content-viewmodels/wallet/useDepositCashAddToWalletViewModel';
 
 /**Components */
+import WalletBanner from '@comp/wallet-banner/WalletBanner';
+import Button from '@comp/button/Button';
+import ActionModal from '@comp/action-modal/ActionModal';
 import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
-import WalletBanner from '../../../../../components/common/wallet-banner/WalletBanner';
 import AmountInputForm from '../../../../../components/forms/fields/amount-input-form/AmountInputForm';
 import DropdownForm from '../../../../../components/forms/fields/dropdown-form/DropdownForm';
 import DateInputForm from '../../../../../components/forms/fields/date-input-form/DateInputForm';
 import { InputForm } from '../../../../../components/forms/fields';
-import Button from '../../../../../components/common/button/Button';
-import ActionModal from '../../../../../components/common/action-modal/ActionModal';
 import DocumentUpload from '../../../../../components/forms/fields/document-upload/DocumentUpload';
 
 const DepositCashAddToWalletScreen: React.FC = () => {

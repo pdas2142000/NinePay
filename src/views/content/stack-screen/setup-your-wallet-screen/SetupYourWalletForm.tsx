@@ -13,11 +13,12 @@ import {
 import { colors, IconProps, ms } from '../../../../theme';
 
 /**Components */
-
-import InfoIcon from '@svgs/info.svg';
 import ToggleSwitch from '@comp/toggle-switch/ToggleSwitch';
 import Button from '@comp/button/Button';
 import ActionModal from '@comp/action-modal/ActionModal';
+
+/**Icons */
+import InfoIcon from '@svgs/info.svg';
 
 /**Main Export */
 const SetupYourWalletForm: React.FC<any> = ({

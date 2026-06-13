@@ -10,42 +10,64 @@ import List from '../../../../../components/common/list/List';
 import ListHeader from '../../../../../components/common/list-header/ListHeader';
 import AnimateView from '../../../../../components/common/animate-view/AnimateView';
 import { navigate } from '../../../../../navigation/navigationService';
+import { useTransactionHistory } from '../../../../../services/content/history/history.query';
+import { useAuth } from '../../../../../context/auth-context/AuthContext';
+import LoaderBox from '@comp/loader-box/LoaderBox';
+import NotFound from '@comp/not-found/NotFound';
 
 /**Main Export */
 const Transactions: React.FC = () => {
+    const { userId } = useAuth();
+    const {
+        data: transactionHistoryData,
+        isLoading: transactionHistoryLoading,
+    } = useTransactionHistory({ userId });
     return (
-        <View>
+        <>
             <ListHeader
                 {...{
                     title: 'Recent Transactions',
                     onPress: () => {
                         navigate('TransactionHistoryScreen');
                     },
-                    isRightView: true,
+                    isRightView:
+                        (transactionHistoryData?.data?.length ?? 0) > 5,
                 }}
             />
-            <View style={styles.np_transactions_list_container}>
-                {TransactionsData?.slice(0, 5)?.map((item, index) => {
-                    return (
-                        <AnimateView
-                            key={index}
-                            translateY={20}
-                            opacityValue={1}
-                            initialScale={0.96}
-                            scale={1}
-                            duration={450}
-                            delay={index * 100} // stagger animation
-                        >
-                            <List
-                                {...{
-                                    Data: item,
-                                }}
-                            />
-                        </AnimateView>
-                    );
-                })}
-            </View>
-        </View>
+            {transactionHistoryLoading ? (
+                <LoaderBox />
+            ) : (transactionHistoryData?.data?.length ?? 0) > 0 ? (
+                <View style={styles.np_transactions_list_container}>
+                    {transactionHistoryData?.data
+                        ?.slice(0, 5)
+                        ?.map((item, index) => {
+                            return (
+                                <AnimateView
+                                    key={index}
+                                    translateY={20}
+                                    opacityValue={1}
+                                    initialScale={0.96}
+                                    scale={1}
+                                    duration={450}
+                                    delay={index * 100} // stagger animation
+                                >
+                                    <List
+                                        {...{
+                                            Data: item,
+                                        }}
+                                    />
+                                </AnimateView>
+                            );
+                        })}
+                </View>
+            ) : (
+                <NotFound
+                    {...{
+                        title: 'No transactions found. Your transaction history will appear here once transactions are available',
+                    }}
+                />
+            )}
+        </>
     );
 };
 

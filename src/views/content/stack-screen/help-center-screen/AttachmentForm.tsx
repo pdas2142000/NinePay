@@ -7,10 +7,10 @@ import { HelpCenterStyles as styles } from './styles';
 import UploadsFileds from './UploadsFileds';
 
 /**Components */
-import Button from '@comp/button/Button';
 import { HelpCenterAttachementBuilder } from '../../../../components/forms/core/form-builders/helpCenterBuilder';
 import DocumentUpload from '../../../../components/forms/fields/document-upload/DocumentUpload';
 import useAttachmentViewModal from '../../../../viewmodels/content-viewmodels/help-center/useAttachmentViewModal';
+import Button from '@comp/button/Button';
 import ActionModal from '@comp/action-modal/ActionModal';
 import ActionInfo from '@comp/action-info/ActionInfo';
 
