@@ -1,9 +1,10 @@
 import * as yup from 'yup';
 import Formfields from '../formFields.json';
 
-export const LoginSchema = yup.object().shape({ 
+export const LoginSchema = yup.object().shape({
     userId: yup
         .string()
+        .trim()
         .required(Formfields.Login.userId.errors.required)
         .matches(
             new RegExp(/^([a-zA-Z0-9]{1,50}|[6-9]\d{9})$/),
@@ -12,6 +13,7 @@ export const LoginSchema = yup.object().shape({
 
     password: yup
         .string()
+        .trim()
         .required(Formfields.Login.password.errors.required)
         .matches(
             new RegExp(
