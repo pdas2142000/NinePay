@@ -68,4 +68,17 @@ export const WelcomeScreenStyles = StyleSheet.create({
         elevation: 3,
         shadowColor: colors.np_black,
     },
+    np_content_container: {
+        flexGrow: 1,
+    },
+    np_footer_box: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_footer_text: {
+        textAlign: 'center',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(13),
+        color: colors.np_white,
+    },
 });

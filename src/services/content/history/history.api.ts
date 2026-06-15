@@ -3,16 +3,21 @@ import {
     FilterData,
     TransactionHistoryResponse,
 } from '../../../models/content-models/history/history.modal';
+import dayjs from 'dayjs';
 
 export const TransactionHistory = async (
     userId: string,
     selectedType: string,
     filterData?: FilterData,
 ): Promise<TransactionHistoryResponse> => {
+    const formatDate = (date: string | Date, format = 'YYYY-MM-DD'): string => {
+        return dayjs(date).format(format);
+    };
+
     return makeRequest<TransactionHistoryResponse>({
         service: 'wallet',
         method: 'get',
-        url: `/api/v1/admin/wallet-ledger/${userId}/details`,
+        url: `/api/v1/users/wallet-ledger/${userId}/details`,
         params: {
             walletType: selectedType,
 
@@ -25,10 +30,10 @@ export const TransactionHistory = async (
                 maxAmount: filterData?.maxAmount,
             }),
             ...(filterData?.startDate && {
-                startDate: filterData?.startDate,
+                startDate: formatDate(filterData?.startDate),
             }),
             ...(filterData?.endDate && {
-                endDate: filterData?.endDate,
+                endDate: formatDate(filterData?.endDate),
             }),
             ...(filterData?.txnStatus && {
                 txnStatus: filterData?.txnStatus,

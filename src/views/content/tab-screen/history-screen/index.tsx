@@ -46,11 +46,6 @@ const HistoryScreen: React.FC = () => {
         isError,
     } = useHistoryScreenViewModel();
 
-    /**
-     * Render Internal Error Screen when there is an error in fetching data from the api.
-     */
-    if (isError) return <InternalError />;
-
     return (
         <>
             <ContentLayout
@@ -101,7 +96,9 @@ const HistoryScreen: React.FC = () => {
                 }}
             >
                 <View style={styles.np_transactions_list_container}>
-                    {transactionHistoryLoading ? (
+                    {isError ? (
+                        <InternalError />
+                    ) : transactionHistoryLoading ? (
                         <HistorySkeleton />
                     ) : transactionHistoryData?.data?.length === 0 ? (
                         <NotFound

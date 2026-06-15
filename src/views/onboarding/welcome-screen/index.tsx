@@ -35,55 +35,65 @@ const WelcomeScreen: React.FC = () => {
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={{ flex: 1 }}
                 >
-                    <AnimateView
-                        {...{
-                            delay: 100,
-                            style: styles.np_image_box,
-                        }}
-                    >
-                        <Image
-                            source={require('@images/stater_screen.webp')}
-                            style={styles.np_image}
-                        />
-                    </AnimateView>
-                    <View style={styles.np_stater_text_container}>
-                        <AnimateView delay={250}>
-                            <Text style={styles.np_stater_header}>
-                                Welcome To NinePay!
-                            </Text>
-                        </AnimateView>
-                        <AnimateView delay={400}>
-                            <Text style={styles.np_stater_text}>
-                                India’s PIN-based fintech super app enabling
-                                partners to earn stable, scalable B2B income
-                                easily.
-                            </Text>
-                        </AnimateView>
+                    <View style={styles.np_content_container}>
                         <AnimateView
                             {...{
-                                delay: 550,
-                                initialScale: 0.85,
-                                scale: 1,
+                                delay: 100,
+                                style: styles.np_image_box,
                             }}
                         >
-                            <TouchableOpacity
-                                activeOpacity={0.8}
-                                style={styles.np_btn}
-                                onPress={onNavigationScreen}
-                            >
-                                <Text style={styles.np_btn_text}>
-                                    Get Started
-                                </Text>
-                                <View style={styles.np_btn_icon}>
-                                    <Animated.View style={arrowAnimatedStyle}>
-                                        <RightIcon
-                                            {...IconProps(ms(20))}
-                                            fill={colors.np_white}
-                                        />
-                                    </Animated.View>
-                                </View>
-                            </TouchableOpacity>
+                            <Image
+                                source={require('@images/stater_screen.webp')}
+                                style={styles.np_image}
+                            />
                         </AnimateView>
+                        <View style={styles.np_stater_text_container}>
+                            <AnimateView delay={250}>
+                                <Text style={styles.np_stater_header}>
+                                    Welcome To NinePay!
+                                </Text>
+                            </AnimateView>
+                            <AnimateView delay={400}>
+                                <Text style={styles.np_stater_text}>
+                                    India’s PIN-based fintech super app enabling
+                                    partners to earn stable, scalable B2B income
+                                    easily.
+                                </Text>
+                            </AnimateView>
+                            <AnimateView
+                                {...{
+                                    delay: 550,
+                                    initialScale: 0.85,
+                                    scale: 1,
+                                }}
+                            >
+                                <TouchableOpacity
+                                    activeOpacity={0.8}
+                                    style={styles.np_btn}
+                                    onPress={onNavigationScreen}
+                                >
+                                    <Text style={styles.np_btn_text}>
+                                        Get Started
+                                    </Text>
+                                    <View style={styles.np_btn_icon}>
+                                        <Animated.View
+                                            style={arrowAnimatedStyle}
+                                        >
+                                            <RightIcon
+                                                {...IconProps(ms(20))}
+                                                fill={colors.np_white}
+                                            />
+                                        </Animated.View>
+                                    </View>
+                                </TouchableOpacity>
+                            </AnimateView>
+                        </View>
+                    </View>
+                    <View style={styles.np_footer_box}>
+                        <Text style={styles.np_footer_text}>
+                            Copyright © 2026 Ninetech Digital Services Pvt. Ltd.{' '}
+                            {'\n'}All Rights Reserved.
+                        </Text>
                     </View>
                 </ScrollView>
             </LinearGradient>

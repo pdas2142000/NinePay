@@ -86,7 +86,7 @@ const List: React.FC<ListProps> = ({ Data }) => {
                         numberOfLines={1}
                         ellipsizeMode="middle"
                     >
-                        {Data?.referenceId}
+                        {Data?.txnCustomId}
                     </Text>
                 </View>
             </View>
