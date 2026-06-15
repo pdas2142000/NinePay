@@ -13,7 +13,7 @@ export const WelcomeScreenStyles = StyleSheet.create({
     },
     np_content: {
         flex: 1,
-        padding: spacing.lg,
+        padding: spacing.md,
     },
     np_image_box: {
         width: '100%',

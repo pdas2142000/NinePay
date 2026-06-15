@@ -31,7 +31,10 @@ const WelcomeScreen: React.FC = () => {
                 end={{ x: 0, y: 1 }}
                 style={styles.np_content}
             >
-                <ScrollView showsVerticalScrollIndicator={false}>
+                <ScrollView
+                    showsVerticalScrollIndicator={false}
+                    contentContainerStyle={{ flex: 1 }}
+                >
                     <AnimateView
                         {...{
                             delay: 100,

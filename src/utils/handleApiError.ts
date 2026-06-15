@@ -23,6 +23,17 @@ export const handleApiError = (
         }
 
         /**
+         * Handle Conflict error
+         */
+        if (statusCode === 409) {
+            showToast(
+                'error',
+                'Mobile number or Email ID already exists. Please try again.',
+            );
+            return;
+        }
+
+        /**
          * First Priority → validationErrors object
          */
         if (
@@ -41,7 +52,7 @@ export const handleApiError = (
          * Second Priority → API message
          */
         if (responseData?.message) {
-            showToast('error', 'something went wrong. Please try again.');
+            showToast('error', responseData?.message);
             return;
         }
 
