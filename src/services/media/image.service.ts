@@ -16,13 +16,20 @@ export const openCamera = async (isBackCamera?: boolean) => {
     }
 
     return await ImagePicker.openCamera({
-        width: 400,
-        height: 400,
-        cropping: true,
-        compressImageQuality: 0.6,
         mediaType: 'photo',
-        useFrontCamera: isBackCamera ? false : true,
+        compressImageQuality: 0.6,
+        useFrontCamera: !isBackCamera,
         forceJpg: true,
+
+        cropping: true,
+
+        // Allow user actions
+        freeStyleCropEnabled: true,
+        enableRotationGesture: true,
+
+        // Keep original aspect ratio initially
+        width: undefined,
+        height: undefined,
     });
 };
 
@@ -38,10 +45,14 @@ export const openGallery = async () => {
     }
 
     return await ImagePicker.openPicker({
-        width: 400,
-        height: 400,
-        cropping: true,
-        compressImageQuality: 0.6,
         mediaType: 'photo',
+        compressImageQuality: 0.6,
+
+        cropping: true,
+        freeStyleCropEnabled: true,
+        enableRotationGesture: true,
+
+        width: undefined,
+        height: undefined,
     });
 };
