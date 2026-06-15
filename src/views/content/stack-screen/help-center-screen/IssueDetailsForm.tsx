@@ -17,9 +17,10 @@ import DropdownForm from '../../../../components/forms/fields/dropdown-form/Drop
 const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
     setIsAttachmentShow,
 }) => {
-    const { control, handleSubmit, subCategoryOptions } = useIssueDetailsForm({
-        setIsAttachmentShow,
-    });
+    const { control, handleSubmit, subCategoryOptions, createTicketPending } =
+        useIssueDetailsForm({
+            setIsAttachmentShow,
+        });
 
     return (
         <>
@@ -38,8 +39,8 @@ const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
                 {...{
                     title: 'Report Issue',
                     onPress: handleSubmit,
-                    loading: false,
-                    disabled: false,
+                    loading: createTicketPending,
+                    disabled: createTicketPending,
                 }}
             />
         </>

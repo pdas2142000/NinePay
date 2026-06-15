@@ -7,8 +7,12 @@ import { HelpCenterSchema } from '../../../components/forms/core/form-schemas';
 import {
     IssueDetailsFormProps,
     IssueDetailsFormValues,
+    TicketPayload,
 } from '../../../models/content-models/help-center/helpCenter.model';
 import { HelpCenterSubCategoryOptions } from '../../../views/content/stack-screen/help-center-screen/helper';
+import { useCreateSupportTicketMutation } from '../../../services/content/help-center/helpCenter.query';
+import { useAuth } from '../../../context/auth-context/AuthContext';
+import { useToast } from '../../../context/toast-context/ToastContext';
 
 /** Main Export */
 const useIssueDetailsForm = ({
@@ -21,6 +25,14 @@ const useIssueDetailsForm = ({
         resolver: yupResolver(HelpCenterSchema), // form validation
         mode: 'onChange', // form validation
     });
+
+    const { extractUserData, userId } = useAuth();
+    const { showToast } = useToast();
+
+    const DisplayId = extractUserData()?.['cognito:username'];
+
+    const { mutate: createTicket, isPending: createTicketPending } =
+        useCreateSupportTicketMutation();
 
     /**
      * Watch category
@@ -41,13 +53,30 @@ const useIssueDetailsForm = ({
      */
     const onSubmit = (data: IssueDetailsFormValues) => {
         console.log(data);
-        setIsAttachmentShow(true);
+        const payload: TicketPayload = {
+            displayId: DisplayId ?? '',
+            category: data?.category,
+            subcategory: data?.sub_category,
+            message: data?.description,
+        };
+
+        if (!userId) return;
+        createTicket(
+            { data: payload, userId },
+            {
+                onSuccess: () => {
+                    setIsAttachmentShow(true);
+                    showToast('success', 'Ticket created successfully.');
+                },
+            },
+        );
     };
 
     return {
         control,
         handleSubmit: handleSubmit(onSubmit),
         subCategoryOptions,
+        createTicketPending,
     };
 };
 

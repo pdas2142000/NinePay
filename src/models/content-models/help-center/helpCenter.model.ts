@@ -54,3 +54,28 @@ export interface UploadsFiledsProps {
     onClear: () => void;
     showActionButtons: boolean;
 }
+
+export type TicketPayload = {
+    displayId: string | undefined;
+    category: string;
+    subcategory: string;
+    message: string;
+};
+
+export type TicketCreateResponse = {
+    ticketId: string;
+    ticketRef: string;
+    userId: string;
+    displayId: string;
+    category: string;
+    subCategory: string;
+    message: string;
+    status: string;
+    createdAt: string;
+    updatedAt: string;
+};
+
+export interface CreateTicketMutationParams {
+    userId: string | undefined;
+    data: TicketPayload;
+}
