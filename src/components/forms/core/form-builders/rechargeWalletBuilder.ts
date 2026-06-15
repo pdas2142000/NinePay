@@ -131,7 +131,6 @@ const mode: DropdownItem[] = [
     { id: 'RTGS', value: 'RTGS' },
     { id: 'NEFT', value: 'NEFT' },
     { id: 'CHEQUE', value: 'Cheque Deposit' },
-    { id: 'CHEQUE_DEPOSIT', value: 'Cheque Deposit' },
     { id: 'BANK_ACCOUNT', value: 'Bank Account' },
     { id: 'CDM', value: 'CDM' },
 ];
