@@ -1,13 +1,5 @@
 /**React Imports */
-import {
-    View,
-    Text,
-    Modal,
-    ScrollView,
-    TouchableOpacity,
-    KeyboardAvoidingView,
-    Platform,
-} from 'react-native';
+import { View, Text, Modal, ScrollView, TouchableOpacity } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
@@ -77,17 +69,14 @@ const ActionModal: React.FC<ActionModalProps> = ({
                             </TouchableOpacity>
                         )}
                     </View>
-                    <KeyboardAvoidingView
-                        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+
+                    <ScrollView
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={{ flexGrow: 1 }}
+                        keyboardShouldPersistTaps="handled"
                     >
-                        <ScrollView
-                            showsVerticalScrollIndicator={false}
-                            contentContainerStyle={{ flexGrow: 1 }}
-                            keyboardShouldPersistTaps="handled"
-                        >
-                            {children}
-                        </ScrollView>
-                    </KeyboardAvoidingView>
+                        {children}
+                    </ScrollView>
                 </View>
             </View>
         </Modal>
