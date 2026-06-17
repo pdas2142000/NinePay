@@ -96,10 +96,10 @@ const HistoryScreen: React.FC = () => {
                 }}
             >
                 <View style={styles.np_transactions_list_container}>
-                    {isError ? (
-                        <InternalError />
-                    ) : transactionHistoryLoading ? (
+                    {transactionHistoryLoading ? (
                         <HistorySkeleton />
+                    ) : isError ? (
+                        <InternalError />
                     ) : transactionHistoryData?.data?.length === 0 ? (
                         <NotFound
                             {...{

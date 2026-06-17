@@ -3,17 +3,13 @@ import {
     FilterData,
     TransactionHistoryResponse,
 } from '../../../models/content-models/history/history.modal';
-import dayjs from 'dayjs';
+import { formatDate } from '../../../utils';
 
 export const TransactionHistory = async (
     userId: string,
     selectedType: string,
     filterData?: FilterData,
 ): Promise<TransactionHistoryResponse> => {
-    const formatDate = (date: string | Date, format = 'YYYY-MM-DD'): string => {
-        return dayjs(date).format(format);
-    };
-
     return makeRequest<TransactionHistoryResponse>({
         service: 'wallet',
         method: 'get',
@@ -30,10 +26,10 @@ export const TransactionHistory = async (
                 maxAmount: filterData?.maxAmount,
             }),
             ...(filterData?.startDate && {
-                startDate: formatDate(filterData?.startDate),
+                startDate: formatDate(filterData?.startDate, 'YYYY-MM-DD'),
             }),
             ...(filterData?.endDate && {
-                endDate: formatDate(filterData?.endDate),
+                endDate: formatDate(filterData?.endDate, 'YYYY-MM-DD'),
             }),
             ...(filterData?.txnStatus && {
                 txnStatus: filterData?.txnStatus,

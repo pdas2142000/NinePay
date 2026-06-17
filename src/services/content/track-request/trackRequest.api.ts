@@ -1,0 +1,39 @@
+import { makeRequest } from '@comp/make-request/MakeRequest';
+import {
+    SupportTicketListResponse,
+    TrackRequestFilterData,
+} from '../../../models/content-models/track-request/trackRequest.model';
+import { formatDate } from '../../../utils';
+
+/**
+ * Fetches support ticket requests for a specific user.
+ *
+ * Supports optional filtering by ticket status, category,
+ * and date range (startDate → endDate).
+ *
+ * @param userId - Unique identifier of the user
+ * @param filterData - Optional filters for ticket search
+ * @returns Promise containing paginated support ticket list response
+ */
+export const getTicketRequest = async (
+    userId: string,
+    filterData: TrackRequestFilterData,
+): Promise<SupportTicketListResponse> => {
+    return makeRequest<SupportTicketListResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/support/${userId}`,
+        params: {
+            ...(filterData?.status && {
+                status: filterData.status,
+            }),
+            ...(filterData?.startDate && {
+                startDate: formatDate(filterData.startDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData?.endDate && {
+                endDate: formatDate(filterData.endDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData?.category && { category: filterData.category }),
+        },
+    });
+};

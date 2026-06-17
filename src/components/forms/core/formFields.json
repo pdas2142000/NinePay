@@ -764,5 +764,28 @@
                 "required": "Please select a transaction type"
             }
         }
+    },
+    "track_request_filter": {
+        "select_date": {
+            "label": "Choose Dates",
+            "placeholder": "Select start and end dates",
+            "errors": {
+                "required": "Please select a date"
+            }
+        },
+        "status": {
+            "label": "Status",
+            "placeholder": "Select status",
+            "errors": {
+                "required": "Please select status"
+            }
+        },
+        "category": {
+            "label": "Category",
+            "placeholder": "Select category",
+            "errors": {
+                "required": "Please select category"
+            }
+        }
     }
 }

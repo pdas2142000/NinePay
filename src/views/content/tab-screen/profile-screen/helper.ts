@@ -3,6 +3,7 @@ import BellIcon from '@svgs/bell-notification.svg';
 import ProfileDetailsIcon from '@svgs/user-gear.svg';
 import HelpCenterIcon from '@svgs/user-headset.svg';
 import ContactUsIcon from '@svgs/phone-call.svg';
+import TicketIcon from '@svgs/help-centre/ticket.svg';
 
 export const AccountMenuData = [
     {
@@ -40,6 +41,17 @@ export const SupportData = [
         navIcon: true,
         type: 'help',
         screenName: 'HelpCenterScreen',
+    },
+    {
+        id: 2,
+        menu: 'Track Requests',
+        size: ms(15),
+        icon: TicketIcon,
+        isLine: true,
+        screen: '',
+        navIcon: true,
+        type: 'track_request',
+        screenName: 'TrackRequestScreen',
     },
     {
         id: 2,

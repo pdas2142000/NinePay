@@ -25,7 +25,7 @@ type PulseProps = {
 const Pulse: React.FC<PulseProps> = ({
     size = 10,
     color = colors.np_green_light,
-    duration = 1000,
+    duration = 1500,
     style,
 }) => {
     const scale = useSharedValue(1);

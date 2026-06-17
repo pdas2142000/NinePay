@@ -1,3 +1,4 @@
+import { TrackRequestFilterData } from '../../models/content-models/track-request/trackRequest.model';
 import { FilterData } from '../../models/content-models/history/history.modal';
 
 /**
@@ -30,6 +31,19 @@ export const queryKeys = {
         filterData?: FilterData,
     ) => ['transaction_history', userId, selectedType, filterData] as const,
 
+    /**
+     * User Profile Related Query Keys
+     * @param userId
+     * @returns
+     */
     UserProfileProviderKey: (userId: string) =>
         ['user_profile', userId] as const,
+
+    /**
+     * Track Request Related Query Keys
+     * @param userId
+     * @returns
+     */
+    TrackRequestKey: (userId: string, filterData?: TrackRequestFilterData) =>
+        ['track_request', userId, filterData] as const,
 };

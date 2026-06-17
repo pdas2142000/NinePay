@@ -18,8 +18,6 @@ const HelpCenterScreen: React.FC = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const [ticketId, setTicketId] = useState<string | null>('');
 
-    console.log('object', ticketId);
-
     return (
         <ContentLayout
             {...{
