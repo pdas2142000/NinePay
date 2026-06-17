@@ -11,7 +11,6 @@ import useLoginViewModel from '../../../viewmodels/auth-viewmodels/useLoginViewM
 import Button from '../../../components/common/button/Button';
 import ActionModal from '../../../components/common/action-modal/ActionModal';
 import OtpScreen from '../otp-screen';
-import AnimateView from '../../../components/common/animate-view/AnimateView';
 
 /*Main export*/
 const LoginForm: React.FC = () => {
@@ -44,17 +43,14 @@ const LoginForm: React.FC = () => {
             >
                 <Text style={styles.np_forgot_text}>Forgot password?</Text>
             </TouchableOpacity>
-
-            <AnimateView delay={550} initialScale={0.9}>
-                <Button
-                    {...{
-                        title: 'Login',
-                        onPress: handleSubmit(onSubmit),
-                        loading: isPending,
-                        disabled: isPending,
-                    }}
-                />
-            </AnimateView>
+            <Button
+                {...{
+                    title: 'Login',
+                    onPress: handleSubmit(onSubmit),
+                    loading: isPending,
+                    disabled: isPending,
+                }}
+            />
             <ActionModal
                 {...{
                     isModalVisible: otpModal,

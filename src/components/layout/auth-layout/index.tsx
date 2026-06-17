@@ -21,7 +21,6 @@ import {
 /** Icons */
 import LeftIcon from '@svgs/left.svg';
 import { colors, IconProps } from '../../../theme';
-import AnimateView from '../../common/animate-view/AnimateView';
 
 /*Types*/
 interface AuthLayoutProps {
@@ -56,52 +55,42 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
             >
                 <View style={styles.np_content}>
                     <View style={{ flexGrow: 1 }}>
-                        <AnimateView delay={100} style={styles.np_image_box}>
+                        <View style={styles.np_image_box}>
                             <Image
                                 source={require('@images/Logo.png')}
                                 style={styles.np_image}
                             />
-                        </AnimateView>
+                        </View>
 
-                        <AnimateView
-                            delay={250}
-                            style={styles.np_title_container}
-                        >
+                        <View style={styles.np_title_container}>
                             <Text style={styles.np_title}>{title}</Text>
                             <Text style={styles.np_sub_text}>{subText}</Text>
-                        </AnimateView>
-                        <AnimateView delay={400} style={styles.np_form_wrapper}>
+                        </View>
+                        <View style={styles.np_form_wrapper}>
                             <>
                                 {children}
 
                                 {isGoback && (
-                                    <AnimateView delay={650}>
-                                        <TouchableOpacity
-                                            activeOpacity={0.8}
-                                            onPress={() => goBack()}
-                                            style={styles.np_goback_container}
-                                        >
-                                            <LeftIcon
-                                                {...IconProps(17)}
-                                                fill={colors.np_text}
-                                            />
+                                    <TouchableOpacity
+                                        activeOpacity={0.8}
+                                        onPress={() => goBack()}
+                                        style={styles.np_goback_container}
+                                    >
+                                        <LeftIcon
+                                            {...IconProps(17)}
+                                            fill={colors.np_text}
+                                        />
 
-                                            <Text style={styles.np_goback_link}>
-                                                Go Back
-                                            </Text>
-                                        </TouchableOpacity>
-                                    </AnimateView>
+                                        <Text style={styles.np_goback_link}>
+                                            Go Back
+                                        </Text>
+                                    </TouchableOpacity>
                                 )}
                             </>
-                        </AnimateView>
+                        </View>
 
                         {!isGoback && (
-                            <AnimateView
-                                {...{
-                                    delay: 650,
-                                    style: styles.np_footer_container,
-                                }}
-                            >
+                            <View style={styles.np_footer_container}>
                                 <Text style={styles.np_text}>
                                     {footerText || ''}
                                 </Text>
@@ -117,7 +106,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                                         {footerLink || ''}
                                     </Text>
                                 </TouchableOpacity>
-                            </AnimateView>
+                            </View>
                         )}
                     </View>
                 </View>
