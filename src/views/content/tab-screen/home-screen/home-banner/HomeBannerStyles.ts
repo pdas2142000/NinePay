@@ -111,6 +111,7 @@ export const HomeBannerStyles = StyleSheet.create({
         color: colors.np_white,
         fontFamily: fonts.Font_600,
         fontSize: ms(10),
+        textTransform: 'capitalize',
     },
     np_text_container: {
         marginTop: ms(10),

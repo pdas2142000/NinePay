@@ -25,6 +25,7 @@ import LanguageIcon from '@svgs/language.svg';
 import NotificaltionIcon from '@svgs/bell.svg';
 import RightIcon from '@svgs/right.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
+import { useAuth } from '../../../../../context/auth-context/AuthContext';
 
 interface ApprovedWalletContentProps {
     shouldAnimate: boolean;
@@ -34,6 +35,11 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
     shouldAnimate,
 }) => {
     const { walletDetails } = useWallet();
+    const { extractUserData } = useAuth();
+
+    const userRole = extractUserData()?.['cognito:groups']
+        ? extractUserData()?.['cognito:groups'][0]
+        : '';
 
     const [showAmount, setShowAmount] = useState<boolean>(true);
     const { arrowAnimatedStyle } = useWelcomeViewmodel();
@@ -161,7 +167,9 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                             duration: 1500,
                         }}
                     />
-                    <Text style={styles.np_status_text}>Retailler</Text>
+                    <Text style={styles.np_status_text}>
+                        {userRole?.toLocaleLowerCase()}
+                    </Text>
                 </View>
             </AnimateView>
         </>
