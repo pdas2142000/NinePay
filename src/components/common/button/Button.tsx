@@ -1,5 +1,5 @@
 /**React Imports */
-import { Text, TouchableOpacity } from 'react-native';
+import { Keyboard, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
@@ -26,10 +26,18 @@ const Button: React.FC<ButtonProps> = ({
     disabled = false,
 }) => {
     const isDisabled = disabled || loading;
+
+    const handlePress = () => {
+        Keyboard.dismiss();
+        setTimeout(() => {
+            onPress?.();
+        }, 100);
+    };
+
     return (
         <TouchableOpacity
             activeOpacity={0.8}
-            onPress={onPress}
+            onPress={handlePress}
             disabled={isDisabled}
             style={[styles.np_button_wrapper, isDisabled && styles.np_disabled]}
         >
