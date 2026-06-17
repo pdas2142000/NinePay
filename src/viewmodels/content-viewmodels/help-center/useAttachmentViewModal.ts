@@ -1,39 +1,101 @@
 import { useForm } from 'react-hook-form';
 import { navigate } from '../../../navigation/navigationService';
 import { useState } from 'react';
+import { useAddAttachments } from '../../../services/content/help-center/helpCenter.query';
 
-const useAttachmentViewModal = () => {
+const useAttachmentViewModal = (ticketId: string | null) => {
     const [showModal, setShowModal] = useState<boolean>(false);
+    const [uploadedTypes, setUploadedTypes] = useState<string[]>([]);
+    const [uploadingField, setUploadingField] = useState<string | null>(null);
 
     const { control, handleSubmit, watch, setValue, setError, clearErrors } =
         useForm();
 
-    const onSubmit = handleSubmit(() => {
-        console.log('data');
-        clearErrors(['photo', 'video', 'audio']);
-    });
+    const { mutate: addAttachments, isPending: addAttachmentsPending } =
+        useAddAttachments();
+
+    const removeUploadedState = (type: string) => {
+        setUploadedTypes((prev) => prev.filter((item) => item !== type));
+
+        clearErrors(type);
+    };
+
+    const onSubmit = (type: string) =>
+        handleSubmit((data: any) => {
+            const selectedFile = data?.[type];
+            if (!selectedFile || !ticketId) return;
+
+            const formData = new FormData();
+
+            formData.append('file', {
+                uri:
+                    selectedFile?.path ||
+                    selectedFile?.uri ||
+                    selectedFile?.fileUri,
+                type: selectedFile?.mime || selectedFile?.type,
+                name: selectedFile?.filename || selectedFile?.name,
+            });
+            addAttachments(
+                {
+                    data: formData,
+                    id: ticketId,
+                    type,
+                },
+                {
+                    onSuccess: () => {
+                        setUploadedTypes((prev) =>
+                            prev.includes(type) ? prev : [...prev, type],
+                        );
+
+                        setValue(type, {
+                            ...selectedFile,
+                            uploaded: true,
+                        });
+
+                        clearErrors([type]);
+                    },
+                },
+            );
+        });
+
+    const handleUpload = async (fieldName: string) => {
+        try {
+            setUploadingField(fieldName);
+
+            await onSubmit(fieldName)(); // your upload function
+        } finally {
+            setUploadingField(null);
+        }
+    };
 
     const validateAttachments = () => {
-        const fields = ['photo', 'video', 'audio'];
+        const fields = ['image', 'video', 'audio'];
 
+        let hasAtLeastOne = false;
         let isValid = true;
 
         fields.forEach((field) => {
             const value = watch(field);
 
-            if (value && !value?.uploaded) {
-                setError(field as any, {
-                    type: 'manual',
-                    message: 'Please upload the selected file',
-                });
+            if (value) {
+                hasAtLeastOne = true;
 
-                isValid = false;
+                if (!value.uploaded) {
+                    setError(field as any, {
+                        type: 'manual',
+                        message: 'Please upload the selected file',
+                    });
+
+                    isValid = false;
+                } else {
+                    clearErrors(field as any);
+                }
             } else {
                 clearErrors(field as any);
             }
         });
 
-        return isValid;
+        return hasAtLeastOne && isValid;
     };
 
     const onNext = () => {
@@ -41,23 +103,40 @@ const useAttachmentViewModal = () => {
 
         if (valid) {
             setShowModal(false);
+
             navigate('ThankYouScreen', {
                 title: 'Request Submitted',
-                subtext:
-                    'Your request ID is 1234567890. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.',
+                subtext: `Your request ID is ${ticketId}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
                 isHome: true,
             });
+        } else {
+            setShowModal(true);
         }
     };
+
+    const NotAttachmentAdded = () => {
+        setShowModal(false);
+        navigate('ThankYouScreen', {
+            title: 'Request Submitted',
+            subtext: `Your request ID is ${ticketId}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
+            isHome: true,
+        });
+    };
+
     return {
         control,
-        onSubmit,
+        onSubmit: handleUpload,
         onNext,
         watch,
         setValue,
         clearErrors,
         showModal,
         setShowModal,
+        addAttachmentsPending,
+        uploadedTypes,
+        removeUploadedState,
+        NotAttachmentAdded,
+        uploadingField,
     };
 };
 

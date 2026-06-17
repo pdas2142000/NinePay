@@ -45,36 +45,45 @@ export const useVoiceRecord = ({
     const handleStop = async () => {
         try {
             const path = await stopRecording();
+
             setAudioPath(path);
             setRecording(false);
+
             const fileUri =
                 Platform.OS === 'android' && !path.startsWith('file://')
                     ? `file://${path}`
                     : path;
+
             const filename = path.split('/').pop() || 'unknown.wav';
-            const extension = filename.split('.').pop() || 'wav';
+            const extension = filename.split('.').pop()?.toLowerCase() || 'wav';
+
+            // Map extension → MIME type
+            const mimeTypes: Record<string, string> = {
+                wav: 'audio/wav',
+                mp3: 'audio/mpeg',
+                m4a: 'audio/mp4',
+                aac: 'audio/aac',
+                ogg: 'audio/ogg',
+                webm: 'audio/webm',
+            };
+
+            const type = mimeTypes[extension] || 'audio/*';
 
             try {
-                // 3. Query the local file system using native fetch to get structural info
                 const response = await fetch(fileUri);
                 const blob = await response.blob();
-                const size = blob.size;
 
                 const audioInfo = {
                     fileUri,
                     filename,
-                    size,
+                    size: blob.size,
                     extension,
+                    type,
                 };
 
-                if (onChange) {
-                    onChange(audioInfo);
-                }
+                onChange?.(audioInfo);
             } catch (e) {
-                console.log(
-                    '❌ Failed to read binary file size, logging basic details instead:',
-                    e,
-                );
+                console.log('❌ Failed to read binary file size:', e);
             }
         } catch (e) {
             console.error('Failed to stop recording:', e);

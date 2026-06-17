@@ -57,7 +57,7 @@ export const HelpCenterAttachementBuilder = (
 ): HelpCenterAttachementBuilderItem[] => {
     return [
         {
-            name: 'photo',
+            name: 'image',
             parent: 'help_center_attachments',
             type: 'file',
             label: true,
@@ -65,8 +65,8 @@ export const HelpCenterAttachementBuilder = (
             control: control,
             Icon: UploadIcon,
             size: 20,
-            header: 'Upload Photos',
-            subHeader: 'Add photos to help explain your issue.',
+            header: 'Upload Image',
+            subHeader: 'Add image to help explain your issue.',
             headerIcon: PhotoIcon,
             headerIconSize: 20,
         },

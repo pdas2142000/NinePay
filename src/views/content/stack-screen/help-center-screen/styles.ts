@@ -121,15 +121,22 @@ export const HelpCenterStyles = StyleSheet.create({
         height: ms(40),
         borderRadius: ms(100),
         backgroundColor: colors.np_orange + '0D',
-        borderWidth: ms(1),
         borderColor: colors.np_orange + '0D',
+        borderWidth: ms(1),
         justifyContent: 'center',
         alignItems: 'center',
         flex: 1,
     },
+    disabledButton: {
+        opacity: 0.6,
+    },
     np_clear: {
         backgroundColor: colors.np_text + '0D',
         borderColor: colors.np_text + '0D',
+    },
+    np_success: {
+        backgroundColor: colors.np_green + '0D',
+        borderColor: colors.np_green + '0D',
     },
     uploadButtonText: {
         fontSize: ms(14),

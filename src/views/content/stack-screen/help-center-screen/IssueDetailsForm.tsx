@@ -16,10 +16,12 @@ import DropdownForm from '../../../../components/forms/fields/dropdown-form/Drop
 /** Main Export */
 const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
     setIsAttachmentShow,
+    setTicketId,
 }) => {
     const { control, handleSubmit, subCategoryOptions, createTicketPending } =
         useIssueDetailsForm({
             setIsAttachmentShow,
+            setTicketId,
         });
 
     return (

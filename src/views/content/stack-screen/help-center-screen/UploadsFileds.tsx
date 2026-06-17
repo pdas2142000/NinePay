@@ -15,6 +15,7 @@ import ActionModal from '@comp/action-modal/ActionModal';
 import PlayerContent from '../../../../components/modal-content/player-content/PlayerContent';
 import VideoPlayerContent from '../../../../components/modal-content/video-player-content/VideoPlayerContent';
 import ImageContent from '../../../../components/modal-content/image-content/ImageContent';
+import Spinner from '@comp/spinner/Spinner';
 
 /**Main Export */
 const UploadsFileds: React.FC<UploadsFiledsProps> = ({
@@ -29,6 +30,9 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
     fieldValue,
     onClear,
     showActionButtons,
+    isBtnLoading,
+    hideClearButton,
+    isUploaded,
 }) => {
     const [showModal, setShowModal] = useState<boolean>(false);
 
@@ -68,31 +72,62 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
                     {/* Actions */}
                     {showActionButtons && (
                         <View style={styles.np_button_container}>
-                            <TouchableOpacity
-                                style={[styles.uploadButton, styles.np_clear]}
-                                onPress={() => {
-                                    onClear?.();
-                                    setShowModal(false);
-                                }}
-                                activeOpacity={0.8}
-                            >
-                                <Text
+                            {!hideClearButton && (
+                                <TouchableOpacity
                                     style={[
-                                        styles.uploadButtonText,
-                                        { color: colors.np_primary },
+                                        styles.uploadButton,
+                                        styles.np_clear,
                                     ]}
+                                    onPress={() => {
+                                        onClear?.();
+                                        setShowModal(false);
+                                    }}
+                                    activeOpacity={0.8}
                                 >
-                                    Clear
-                                </Text>
-                            </TouchableOpacity>
+                                    <Text
+                                        style={[
+                                            styles.uploadButtonText,
+                                            { color: colors.np_primary },
+                                        ]}
+                                    >
+                                        Clear
+                                    </Text>
+                                </TouchableOpacity>
+                            )}
                             <TouchableOpacity
-                                style={styles.uploadButton}
+                                style={[
+                                    styles.uploadButton,
+                                    isBtnLoading && styles.disabledButton,
+                                    isUploaded && styles.np_success,
+                                    (isBtnLoading || isUploaded) && {
+                                        opacity: 0.6,
+                                    },
+                                ]}
                                 onPress={onPress}
                                 activeOpacity={0.8}
+                                disabled={isBtnLoading || isUploaded}
                             >
-                                <Text style={styles.uploadButtonText}>
-                                    {buttonText || 'Upload Image'}
-                                </Text>
+                                {isBtnLoading ? (
+                                    <Spinner
+                                        {...{
+                                            backgroundColor: colors.np_white,
+                                            color: colors.np_primary,
+                                        }}
+                                    />
+                                ) : (
+                                    <Text
+                                        style={[
+                                            styles.uploadButtonText,
+                                            {
+                                                color: isUploaded
+                                                    ? colors.np_green
+                                                    : colors.np_orange,
+                                            },
+                                        ]}
+                                    >
+                                        {buttonText || 'Upload Image'}
+                                    </Text>
+                                )}
                             </TouchableOpacity>
                         </View>
                     )}

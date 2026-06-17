@@ -25,6 +25,7 @@ interface DocumentUploadProps {
     control: any;
     Icon?: any;
     size?: any;
+    clearWhenReupload?: (type: string) => void;
 }
 
 const DocumentUpload: React.FC<DocumentUploadProps> = ({
@@ -33,6 +34,7 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
     control,
     Icon,
     size,
+    clearWhenReupload,
 }) => {
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
@@ -42,10 +44,21 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
 
     const voiceRecordRef = useRef<VoiceRecordRef>(null);
 
+    const resetUploadState = () => {
+        clearWhenReupload?.(name);
+    };
+
     const handleCamera = async (onChange: (value: any) => void) => {
         try {
             const image = await openCamera();
-            onChange(image);
+            if (image) {
+                resetUploadState();
+
+                onChange({
+                    ...image,
+                    uploaded: false,
+                });
+            }
             setShowModal(false);
         } catch (error) {
             console.log(error);
@@ -55,7 +68,14 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
     const handleGallery = async (onChange: (value: any) => void) => {
         try {
             const image = await openGallery();
-            onChange(image);
+            if (image) {
+                resetUploadState();
+
+                onChange({
+                    ...image,
+                    uploaded: false,
+                });
+            }
             setShowModal(false);
         } catch (error) {
             console.log(error);
@@ -63,11 +83,21 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
     };
 
     const handleVideo = async (onChange: (value: any) => void) => {
-        const file = await pickDocument({
-            type: [types.video],
-        });
-        if (file) {
-            onChange(file);
+        try {
+            const file = await pickDocument({
+                type: [types.video],
+            });
+
+            if (file) {
+                resetUploadState();
+
+                onChange({
+                    ...file,
+                    uploaded: false,
+                });
+            }
+        } catch (error) {
+            console.log(error);
         }
     };
 
@@ -108,7 +138,7 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
                                         style={styles.np_content_view_wrapper}
                                     >
                                         <View style={styles.np_imageContainer}>
-                                            {name === 'photo' ||
+                                            {name === 'image' ||
                                             name === 'file' ? (
                                                 <ImageBox
                                                     {...{

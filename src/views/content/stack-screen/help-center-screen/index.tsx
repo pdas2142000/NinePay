@@ -16,6 +16,9 @@ const HelpCenterScreen: React.FC = () => {
     const [isAttachmentShow, setIsAttachmentShow] = useState<boolean>(false);
 
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+    const [ticketId, setTicketId] = useState<string | null>('');
+
+    console.log('object', ticketId);
 
     return (
         <ContentLayout
@@ -43,11 +46,16 @@ const HelpCenterScreen: React.FC = () => {
                     </Text>
                 </View>
                 {isAttachmentShow ? (
-                    <AttachmentForm />
+                    <AttachmentForm 
+                        {...{
+                            ticketId
+                        }}
+                    />
                 ) : (
                     <IssueDetailsForm
                         {...{
                             setIsAttachmentShow,
+                            setTicketId,
                         }}
                     />
                 )}

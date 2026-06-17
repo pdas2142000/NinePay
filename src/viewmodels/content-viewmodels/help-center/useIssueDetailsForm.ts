@@ -17,6 +17,7 @@ import { useToast } from '../../../context/toast-context/ToastContext';
 /** Main Export */
 const useIssueDetailsForm = ({
     setIsAttachmentShow,
+    setTicketId,
 }: IssueDetailsFormProps) => {
     /**
      * form control and validation using react-hook-form and yup
@@ -64,7 +65,9 @@ const useIssueDetailsForm = ({
         createTicket(
             { data: payload, userId },
             {
-                onSuccess: () => {
+                onSuccess: (res) => {
+                    if (!res?.ticketId) return;
+                    setTicketId(res?.ticketId);
                     setIsAttachmentShow(true);
                     showToast('success', 'Ticket created successfully.');
                 },

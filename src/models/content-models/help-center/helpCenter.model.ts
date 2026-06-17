@@ -24,6 +24,7 @@ export interface HelpCenterBuilderItem {
 
 export interface IssueDetailsFormProps {
     setIsAttachmentShow: React.Dispatch<React.SetStateAction<boolean>>;
+    setTicketId: React.Dispatch<React.SetStateAction<string | null>>;
 }
 
 export interface HelpCenterAttachementBuilderItem {
@@ -53,6 +54,9 @@ export interface UploadsFiledsProps {
     fieldValue?: any;
     onClear: () => void;
     showActionButtons: boolean;
+    isBtnLoading?: boolean;
+    hideClearButton?: boolean;
+    isUploaded?: boolean;
 }
 
 export type TicketPayload = {
@@ -78,4 +82,25 @@ export type TicketCreateResponse = {
 export interface CreateTicketMutationParams {
     userId: string | undefined;
     data: TicketPayload;
+}
+
+export interface AddAttachmentProps {
+    data: FormData;
+    id: string | null;
+    type: string;
+}
+
+export interface TicketAttachmentResponse {
+    attachmentId: string;
+    ticketId: string;
+    uploadedBy: string;
+    fileType: string;
+    originalFilename: string;
+    mimeType: string;
+    fileSizeBytes: number;
+    sha256Checksum: string;
+    uploadStatus: string;
+    cdnUrl: string;
+    createdAt: string;
+    ticketStatus: string;
 }

@@ -14,8 +14,12 @@ import Button from '@comp/button/Button';
 import ActionModal from '@comp/action-modal/ActionModal';
 import ActionInfo from '@comp/action-info/ActionInfo';
 
+interface AttachmentFormProps {
+    ticketId: string | null;
+}
+
 /** Main Export */
-const AttachmentForm: React.FC = () => {
+const AttachmentForm: React.FC<AttachmentFormProps> = ({ ticketId }) => {
     const {
         control,
         watch,
@@ -25,7 +29,11 @@ const AttachmentForm: React.FC = () => {
         clearErrors,
         setShowModal,
         showModal,
-    } = useAttachmentViewModal();
+        uploadedTypes,
+        removeUploadedState,
+        NotAttachmentAdded,
+        uploadingField,
+    } = useAttachmentViewModal(ticketId);
 
     return (
         <>
@@ -38,6 +46,7 @@ const AttachmentForm: React.FC = () => {
                         fieldValue,
                         fieldName: item?.name,
                     };
+                    const isUploaded = uploadedTypes.includes(item.name);
 
                     if (item.type === 'file' || item.type === 'recoding') {
                         return (
@@ -46,20 +55,29 @@ const AttachmentForm: React.FC = () => {
                                 {...{
                                     headerTitle: item?.header,
                                     headerSubText: item?.subHeader,
-                                    onPress: onSubmit,
-                                    buttonText: 'Upload',
+                                    onPress: () => onSubmit(item.name),
+                                    buttonText: isUploaded
+                                        ? 'Uploaded'
+                                        : 'Upload',
                                     HeaderIcon,
                                     HeaderIconSize,
                                     showViewButton: !!fieldValue,
                                     fieldValue: selectedValue,
                                     onClear: () => {
+                                        removeUploadedState(item.name);
                                         setValue(item.name, null);
                                         clearErrors(item.name);
                                     },
                                     showActionButtons: !!fieldValue,
+                                    isBtnLoading: uploadingField === item.name,
+                                    hideClearButton: isUploaded,
+                                    isUploaded,
                                 }}
                             >
-                                <DocumentUpload {...item} />
+                                <DocumentUpload
+                                    {...item}
+                                    clearWhenReupload={removeUploadedState}
+                                />
                             </UploadsFileds>
                         );
                     }
@@ -68,7 +86,7 @@ const AttachmentForm: React.FC = () => {
             <Button
                 {...{
                     title: 'Next',
-                    onPress: () => setShowModal(true),
+                    onPress: onNext,
                     loading: false,
                     disabled: false,
                 }}
@@ -89,7 +107,7 @@ const AttachmentForm: React.FC = () => {
                         description:
                             'Attachments are optional. You can submit your request now and upload supporting files later if needed.',
                         setIsCloseModal: () => setShowModal(false),
-                        onClick: onNext,
+                        onClick: NotAttachmentAdded,
                     }}
                 />
             </ActionModal>

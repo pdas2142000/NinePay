@@ -703,11 +703,11 @@
         }
     },
     "help_center_attachments": {
-        "photo": {
-            "label": "Tap to Upload Photo",
+        "image": {
+            "label": "Tap to Upload image",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 5MB",
             "errors": {
-                "required": "Photo is required",
+                "required": "image is required",
                 "size": "File size must be less than 5MB"
             }
         },
