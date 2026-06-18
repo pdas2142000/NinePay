@@ -50,42 +50,42 @@ export const AuthScreens: AuthScreenConfig[] = [
     {
         name: 'WelcomeScreen',
         component: WelcomeScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'LoginScreen',
         component: LoginScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'ForgotScreen',
         component: ForgotScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'RegisterScreen',
         component: RegisterScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'ThankYouScreen',
         component: ThankYouScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'ChangePasswordScreen',
         component: ChangePasswordScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'SetNewPasswordScreen',
         component: SetNewPasswordScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'OtpConsent',
         component: OtpConsent,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
 ];
 
@@ -96,52 +96,52 @@ export const MainScreens: MainScreenConfig[] = [
     {
         name: 'BottomNavigation',
         component: BottomNavigation,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'WorkInProgress',
         component: WorkInProgress,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'SetupYourWalletScreen',
         component: SetupYourWalletScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'TransactionHistoryScreen',
         component: TransactionHistoryScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'ThankYouScreen',
         component: ThankYouScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'HelpCenterScreen',
         component: HelpCenterScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'WalletFundsScreen',
         component: WalletFundsScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'AddMoneyOptionsScreen',
         component: AddMoneyOptionsScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'DepositCashAddToWalletScreen',
         component: DepositCashAddToWalletScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
     {
         name: 'TrackRequestScreen',
         component: TrackRequestScreen,
-        options: { animation: 'fade' },
+        options: { animation: 'simple_push' },
     },
 ];
 
