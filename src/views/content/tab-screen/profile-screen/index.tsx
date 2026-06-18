@@ -164,9 +164,13 @@ const ProfileScreen: React.FC = () => {
                                                     />
 
                                                     <Text
-                                                        style={
-                                                            styles.np_shop_name
-                                                        }
+                                                        style={[
+                                                            styles.np_shop_name,
+                                                            {
+                                                                textTransform:
+                                                                    'uppercase',
+                                                            },
+                                                        ]}
                                                     >
                                                         {userData.userDisplayId ||
                                                             ''}

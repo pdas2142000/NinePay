@@ -8,7 +8,6 @@ const useTrackRequestFilterViewModel = ({
     const { control, handleSubmit, reset } = useForm();
 
     const onSubmit = handleSubmit((data) => {
-        console.log('object', data);
         setFilterData((prev) => ({
             // Keep existing filter values
             ...prev,
