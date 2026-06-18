@@ -94,7 +94,12 @@ const TrackRequestScreen: React.FC = () => {
                         keyExtractor={(item) => item?.ticketId?.toString()}
                         showsVerticalScrollIndicator={false}
                         renderItem={({ item }) => (
-                            <ListItem>
+                            <ListItem
+                                {...{
+                                    screenName: 'TrackRequestSingleScreen',
+                                    id: item?.ticketId,
+                                }}
+                            >
                                 <ListItemData
                                     {...{
                                         item,

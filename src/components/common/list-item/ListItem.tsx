@@ -1,28 +1,26 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { ListItemStyles as styles } from './styles';
-import { navigate } from 'src/navigation/navigationService';
+import { navigate } from '../../../navigation/navigationService';
 
 interface ListItemProps {
     children: React.ReactNode;
     isLeftBoxShow?: boolean;
     screenName?: any;
-    params?: {
-        id: number;
-    };
+    id: string;
 }
 
 const ListItem: React.FC<ListItemProps> = ({
     children,
     isLeftBoxShow = false,
     screenName,
-    params,
+    id,
 }) => {
     return (
         <TouchableOpacity
             style={styles.np_list_box}
             activeOpacity={0.8}
-            onPress={() => navigate(screenName, params)}
+            onPress={() => navigate(screenName, { ticketId: id })}
         >
             {isLeftBoxShow && (
                 <View style={styles.np_list_icon_box}>
