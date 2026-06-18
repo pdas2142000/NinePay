@@ -24,7 +24,7 @@ export interface HelpCenterBuilderItem {
 
 export interface IssueDetailsFormProps {
     setIsAttachmentShow: React.Dispatch<React.SetStateAction<boolean>>;
-    setTicketId: React.Dispatch<React.SetStateAction<string | null>>;
+    setTicketId: React.Dispatch<React.SetStateAction<TicketIdState>>;
 }
 
 export interface HelpCenterAttachementBuilderItem {
@@ -103,4 +103,9 @@ export interface TicketAttachmentResponse {
     cdnUrl: string;
     createdAt: string;
     ticketStatus: string;
+}
+
+export interface TicketIdState {
+    id: string | null;
+    ref: string | null;
 }

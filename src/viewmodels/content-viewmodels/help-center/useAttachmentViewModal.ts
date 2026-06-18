@@ -3,7 +3,10 @@ import { navigate } from '../../../navigation/navigationService';
 import { useState } from 'react';
 import { useAddAttachments } from '../../../services/content/help-center/helpCenter.query';
 
-const useAttachmentViewModal = (ticketId: string | null) => {
+const useAttachmentViewModal = (
+    ticketId: string | null,
+    ticketRef: string | null,
+) => {
     const [showModal, setShowModal] = useState<boolean>(false);
     const [uploadedTypes, setUploadedTypes] = useState<string[]>([]);
     const [uploadingField, setUploadingField] = useState<string | null>(null);
@@ -106,7 +109,7 @@ const useAttachmentViewModal = (ticketId: string | null) => {
 
             navigate('ThankYouScreen', {
                 title: 'Request Submitted',
-                subtext: `Your request ID is ${ticketId}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
+                subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
                 isHome: true,
             });
         } else {
@@ -118,7 +121,7 @@ const useAttachmentViewModal = (ticketId: string | null) => {
         setShowModal(false);
         navigate('ThankYouScreen', {
             title: 'Request Submitted',
-            subtext: `Your request ID is ${ticketId}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
+            subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
             isHome: true,
         });
     };

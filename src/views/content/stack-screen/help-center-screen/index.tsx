@@ -10,13 +10,17 @@ import AttachmentForm from './AttachmentForm';
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import useScrollHandler from '@hooks/useScrollHandler';
+import { TicketIdState } from '../../../../models/content-models/help-center/helpCenter.model';
 
 /**Main Export */
 const HelpCenterScreen: React.FC = () => {
     const [isAttachmentShow, setIsAttachmentShow] = useState<boolean>(false);
 
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
-    const [ticketId, setTicketId] = useState<string | null>('');
+    const [ticketId, setTicketId] = useState<TicketIdState>({
+        id: null,
+        ref: null,
+    });
 
     return (
         <ContentLayout
@@ -44,9 +48,10 @@ const HelpCenterScreen: React.FC = () => {
                     </Text>
                 </View>
                 {isAttachmentShow ? (
-                    <AttachmentForm 
+                    <AttachmentForm
                         {...{
-                            ticketId
+                            ticketId: ticketId?.id,
+                            ticketRef: ticketId?.ref,
                         }}
                     />
                 ) : (

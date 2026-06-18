@@ -13,6 +13,8 @@ import { HelpCenterSubCategoryOptions } from '../../../views/content/stack-scree
 import { useCreateSupportTicketMutation } from '../../../services/content/help-center/helpCenter.query';
 import { useAuth } from '../../../context/auth-context/AuthContext';
 import { useToast } from '../../../context/toast-context/ToastContext';
+import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
+import { queryKeys } from '../../../services/config/queryKeys';
 
 /** Main Export */
 const useIssueDetailsForm = ({
@@ -29,6 +31,7 @@ const useIssueDetailsForm = ({
 
     const { extractUserData, userId } = useAuth();
     const { showToast } = useToast();
+    const { invalidate } = useInvalidateQueries();
 
     const DisplayId = extractUserData()?.['cognito:username'];
 
@@ -65,9 +68,13 @@ const useIssueDetailsForm = ({
         createTicket(
             { data: payload, userId },
             {
-                onSuccess: (res) => {
+                onSuccess: async (res) => {
                     if (!res?.ticketId) return;
-                    setTicketId(res?.ticketId);
+                    setTicketId({
+                        id: res.ticketId,
+                        ref: res.ticketRef,
+                    });
+                    await invalidate(queryKeys.TrackRequestKey(userId));
                     setIsAttachmentShow(true);
                     showToast('success', 'Ticket created successfully.');
                 },

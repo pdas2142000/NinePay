@@ -16,10 +16,14 @@ import ActionInfo from '@comp/action-info/ActionInfo';
 
 interface AttachmentFormProps {
     ticketId: string | null;
+    ticketRef: string | null;
 }
 
 /** Main Export */
-const AttachmentForm: React.FC<AttachmentFormProps> = ({ ticketId }) => {
+const AttachmentForm: React.FC<AttachmentFormProps> = ({
+    ticketId,
+    ticketRef,
+}) => {
     const {
         control,
         watch,
@@ -33,7 +37,7 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({ ticketId }) => {
         removeUploadedState,
         NotAttachmentAdded,
         uploadingField,
-    } = useAttachmentViewModal(ticketId);
+    } = useAttachmentViewModal(ticketId,ticketRef);
 
     return (
         <>
