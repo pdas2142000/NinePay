@@ -15,13 +15,15 @@ import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
 import ActionModal from '@comp/action-modal/ActionModal';
 import TrackRequestFiletrContent from '../../../../components/modal-content/trackRequest-filter-content/TrackRequestFiletrContent';
+import { SupportTicket } from '../../../../models/content-models/track-request/trackRequest.model';
+// import ListItem from '@comp/list-item/ListItem';
 
 const TrackRequestScreen: React.FC = () => {
     const {
         onScroll,
         scrollRef,
         scrollY,
-        trackRequestData,
+        AllTicketsData,
         isLoading,
         getStatusColor,
         isError,
@@ -33,6 +35,9 @@ const TrackRequestScreen: React.FC = () => {
         setFilterModal,
         hasActiveFilter,
         clearFilter,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
     } = useTrackRequestViewModel();
 
     return (
@@ -49,6 +54,9 @@ const TrackRequestScreen: React.FC = () => {
                     refreshing: refreshing,
                     onRefresh: onRefresh,
                     isScrollWhenLoading: isLoading,
+                    onLoadMore: fetchNextPage,
+                    loadingMore: isFetchingNextPage,
+                    hasNextPage: hasNextPage,
                     headerChildren: (
                         <>
                             <IconButton
@@ -83,8 +91,8 @@ const TrackRequestScreen: React.FC = () => {
                 ) : isError ? (
                     <InternalError />
                 ) : (
-                    trackRequestData?.content?.map(
-                        (item: any, index: number) => {
+                    AllTicketsData?.map(
+                        (item: SupportTicket, index: number) => {
                             return (
                                 <View key={index} style={styles.np_content}>
                                     <View style={styles.np_list_left_box}>
@@ -126,6 +134,7 @@ const TrackRequestScreen: React.FC = () => {
                         },
                     )
                 )}
+                {/* <ListItem /> */}
             </ContentLayout>
             <ActionModal
                 {...{

@@ -18,6 +18,7 @@ import { formatDate } from '../../../utils';
 export const getTicketRequest = async (
     userId: string,
     filterData: TrackRequestFilterData,
+    pageParam: number,
 ): Promise<SupportTicketListResponse> => {
     return makeRequest<SupportTicketListResponse>({
         service: 'wallet',
@@ -34,6 +35,8 @@ export const getTicketRequest = async (
                 endDate: formatDate(filterData.endDate, 'YYYY-MM-DD'),
             }),
             ...(filterData?.category && { category: filterData.category }),
+            size: '10',
+            page: pageParam,
         },
     });
 };

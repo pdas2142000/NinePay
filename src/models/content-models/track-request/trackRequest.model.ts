@@ -13,7 +13,7 @@ type Pageable = {
     sort: Sort;
 };
 
-type SupportTicket = {
+export type SupportTicket = {
     ticketId: string;
     ticketRef: string;
     userId: string;

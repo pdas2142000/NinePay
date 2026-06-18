@@ -6,6 +6,7 @@ import {
     StyleProp,
     View,
     ViewStyle,
+    Text,
 } from 'react-native';
 import React, { RefObject } from 'react';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
@@ -20,6 +21,8 @@ import Animated, { SharedValue, useSharedValue } from 'react-native-reanimated';
 /**Components */
 import HomeHeader from '../../../views/content/tab-screen/home-screen/home-header/HomeHeader';
 import Header from '../../common/header/Header';
+import { handleInfiniteScroll } from '../../../utils/infiniteScroll';
+import Spinner from '@comp/spinner/Spinner';
 
 interface ContentLayoutProps {
     scrollRef: RefObject<AnimatedScrollView | null>;
@@ -40,6 +43,10 @@ interface ContentLayoutProps {
     headerBottomContent?: React.ReactNode;
     isScrollWhenLoading?: boolean;
     hideHeader?: boolean;
+
+    onLoadMore?: () => void;
+    loadingMore?: boolean;
+    hasNextPage?: boolean;
 }
 
 const ContentLayout: React.FC<ContentLayoutProps> = ({
@@ -61,6 +68,9 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     headerBottomContent,
     isScrollWhenLoading = false,
     hideHeader,
+    onLoadMore,
+    loadingMore,
+    hasNextPage,
 }) => {
     const defaultScrollY = useSharedValue(0);
     return (
@@ -94,6 +104,14 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                 contentContainerStyle={[styles.np_scroll_content, contentStyle]}
                 keyboardShouldPersistTaps="always"
                 scrollEnabled={!isScrollWhenLoading}
+                onMomentumScrollEnd={({ nativeEvent }) =>
+                    handleInfiniteScroll({
+                        nativeEvent,
+                        hasNextPage,
+                        loadingMore,
+                        onLoadMore,
+                    })
+                }
                 refreshControl={
                     enableRefresh ? (
                         <RefreshControl
@@ -110,6 +128,12 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                 }
             >
                 {children}
+                {loadingMore && (
+                    <View style={styles.np_loader}>
+                        <Spinner />
+                        <Text style={styles.np_loader_text}>Loading...</Text>
+                    </View>
+                )}
             </Animated.ScrollView>
         </View>
     );

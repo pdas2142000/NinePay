@@ -4,7 +4,7 @@ import { colors, fonts, ms } from '../../../../theme';
 export const TrackRequestScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
-        marginTop: ms(10),
+        marginTop: ms(15),
         gap: ms(15),
     },
     np_content: {

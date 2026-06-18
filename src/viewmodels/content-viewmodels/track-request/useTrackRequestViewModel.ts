@@ -13,7 +13,6 @@ const defaultFilterData: TrackRequestFilterData = {
     status: null,
 };
 
-
 const useTrackRequestViewModel = () => {
     const [filterModal, setFilterModal] = useState<boolean>(false);
     const [filterData, setFilterData] =
@@ -26,9 +25,15 @@ const useTrackRequestViewModel = () => {
         isLoading: trackRequestLoading,
         refetch,
         isError,
-    } = useTrackRequest(userId,filterData);
+        hasNextPage,
+        fetchNextPage,
+        isFetchingNextPage,
+    } = useTrackRequest(userId, filterData);
 
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
+
+    const AllTicketsData =
+        trackRequestData?.pages.flatMap((page) => page.content) ?? [];
 
     const getStatusColor = (status: string) => {
         switch (status) {
@@ -67,7 +72,7 @@ const useTrackRequestViewModel = () => {
         scrollY,
         onScroll,
         scrollRef,
-        trackRequestData,
+        AllTicketsData,
         isLoading: trackRequestLoading,
         getStatusColor,
         isError,
@@ -80,6 +85,9 @@ const useTrackRequestViewModel = () => {
         filterData,
         hasActiveFilter,
         clearFilter: () => setFilterData(defaultFilterData),
+        hasNextPage,
+        fetchNextPage,
+        isFetchingNextPage,
     };
 };
 

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, ms } from '../../../theme';
+import { colors, fonts, ms } from '../../../theme';
 
 export const ContentLayoutStyles = StyleSheet.create({
     np_container: {
@@ -20,5 +20,17 @@ export const ContentLayoutStyles = StyleSheet.create({
     np_content: {
         flex: 1,
         backgroundColor: colors.np_background,
+    },
+    np_loader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: ms(10),
+        marginVertical: ms(20),
+    },
+    np_loader_text: {
+        color: colors.np_primary,
+        fontSize: ms(14),
+        fontFamily: fonts.Font_600,
     },
 });
