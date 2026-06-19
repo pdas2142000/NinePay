@@ -24,7 +24,8 @@ export type TimelineItem = {
     id: string;
     title: string;
     description: string;
-    icon: string;
+    Icon: React.ComponentType<any>;
+    size: number;
     active?: boolean;
 };
 
@@ -35,4 +36,9 @@ export interface ProgresRequestProps {
 export interface TimelineItemViewProps {
     item: TimelineItem;
     isLast: boolean;
+}
+
+export interface IssueInfoBoxProps {
+    title: string;
+    value: string;
 }

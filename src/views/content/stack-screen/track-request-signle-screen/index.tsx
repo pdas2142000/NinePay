@@ -7,14 +7,15 @@ import useTrackRequestSingleScreenViewModel from '../../../../viewmodels/content
 import { TrackRequestSingleScreenStyles as styles } from './styles';
 import { colors, IconProps } from '../../../../theme';
 import ListData from './ListData';
-import AttachmentView from '../../../../components/modal-content/attachment-view/AttachmentView';
 import ProgresRequest from './progres-request/ProgresRequest';
+import { IssueInfoBoxProps } from '../../../../models/content-models/track-request/TrackRequestSingle.model';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import ListItem from '@comp/list-item/ListItem';
 import ActionModal from '@comp/action-modal/ActionModal';
 import PluseButton from '@comp/pluse-button/PluseButton';
+import AttachmentView from '../../../../components/modal-content/attachment-view/AttachmentView';
 
 /**Icons */
 import CategoryIcon from '@svgs/category.svg';
@@ -145,11 +146,6 @@ const TrackRequestSingleScreen: React.FC = () => {
 };
 
 export default TrackRequestSingleScreen;
-
-interface IssueInfoBoxProps {
-    title: string;
-    value: string;
-}
 
 const IssueInfoBox: React.FC<IssueInfoBoxProps> = ({ title, value }) => {
     return (

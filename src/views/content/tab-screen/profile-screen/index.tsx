@@ -53,7 +53,7 @@ const ProfileScreen: React.FC = () => {
                     onRefresh: onRefresh,
                 }}
             >
-                {!isLoading ? (
+                {isLoading ? (
                     <ProfileSkeleton />
                 ) : (
                     <View style={styles.np_content}>

@@ -1,3 +1,7 @@
+/**React Imports */
+import { useState } from 'react';
+
+/** Local Imports */
 import useScrollHandler from '@hooks/useScrollHandler';
 import {
     attachmentDataType,
@@ -5,12 +9,19 @@ import {
     RouteParams,
     TimelineItem,
 } from '../../../models/content-models/track-request/TrackRequestSingle.model';
+
+/**Liabary */
 import { useRoute } from '@react-navigation/native';
+
+/**Icons */
 import PhotoIcon from '@svgs/help-centre/photo.svg';
 import VideoIcon from '@svgs/help-centre/video.svg';
 import MicIcon from '@svgs/help-centre/mic.svg';
-import { useState } from 'react';
+import PendingIcon from '@svgs/pending.svg';
+import ProgressIcon from '@svgs/progress.svg';
+import CheckIcon from '@svgs/check-circle.svg';
 
+/**Mian Export */
 const useTrackRequestSingleScreenViewModel = () => {
     const { params } = useRoute<RouteParams>();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -50,27 +61,25 @@ const useTrackRequestSingleScreenViewModel = () => {
             id: '1',
             title: 'Install the app',
             description: 'helo',
-            icon: 'check',
+            Icon: PendingIcon,
+            size:20,
             active: true,
         },
         {
             id: '2',
             title: 'Today: Get full Access',
             description: 'helo',
-            icon: 'unlock',
-            active: true,
+            Icon: ProgressIcon,
+            size:20,
+            active: false,
         },
         {
             id: '3',
             title: 'Day 5: Trial Reminder',
             description: 'helo',
-            icon: 'bell',
-        },
-        {
-            id: '4',
-            title: 'Day 7: Trial Ends',
-            description: 'Your subscription will start on May23',
-            icon: 'star',
+            Icon: CheckIcon,
+            size:20,
+            active: false,
         },
     ];
 

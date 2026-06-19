@@ -51,8 +51,7 @@ export const SupportData = [
         screen: '',
         navIcon: true,
         type: 'track_request',
-        // screenName: 'TrackRequestScreen',
-        screenName: 'TrackRequestSingleScreen',
+        screenName: 'TrackRequestScreen',
     },
     {
         id: 2,
