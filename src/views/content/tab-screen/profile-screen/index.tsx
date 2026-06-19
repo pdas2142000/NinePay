@@ -51,6 +51,7 @@ const ProfileScreen: React.FC = () => {
                     isScrollWhenLoading: isLoading,
                     refreshing: refreshing,
                     onRefresh: onRefresh,
+                    enableRefresh: true,
                 }}
             >
                 {isLoading ? (

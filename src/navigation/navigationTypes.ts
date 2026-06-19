@@ -41,6 +41,7 @@ export type ContentStackParamList = {
     DepositCashAddToWalletScreen: undefined;
     TrackRequestScreen: undefined;
     TrackRequestSingleScreen: undefined;
+    ContactUsScreen: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();

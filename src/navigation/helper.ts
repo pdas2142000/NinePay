@@ -43,6 +43,7 @@ import AddMoneyOptionsScreen from '../views/content/stack-screen/wallet-stack/ad
 import DepositCashAddToWalletScreen from '../views/content/stack-screen/wallet-stack/deposit-cash-add-wallet-screen';
 import TrackRequestScreen from '../views/content/stack-screen/track-request-screen';
 import TrackRequestSingleScreen from '../views/content/stack-screen/track-request-signle-screen';
+import ContactUsScreen from '../views/content/stack-screen/contact-us-screen';
 
 /**
  * Auth stack Screens
@@ -147,6 +148,11 @@ export const MainScreens: MainScreenConfig[] = [
     {
         name: 'TrackRequestSingleScreen',
         component: TrackRequestSingleScreen,
+        options: { animation: 'simple_push' },
+    },
+    {
+        name: 'ContactUsScreen',
+        component: ContactUsScreen,
         options: { animation: 'simple_push' },
     },
 ];

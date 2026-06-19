@@ -62,6 +62,6 @@ export const SupportData = [
         screen: '',
         navIcon: true,
         type: 'contact',
-        screenName: '',
+        screenName: 'ContactUsScreen',
     },
 ];
