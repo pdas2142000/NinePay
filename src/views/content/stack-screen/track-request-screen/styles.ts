@@ -19,6 +19,12 @@ export const TrackRequestScreenStyles = StyleSheet.create({
         justifyContent: 'space-between',
         gap: ms(5),
     },
+    np_list_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        flex: 1,
+    },
     np_list_left_box: {
         flexShrink: 1,
     },

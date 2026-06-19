@@ -34,3 +34,11 @@ export interface userDetailsType {
 
     walletSubmissionId: string | null;
 }
+
+export type ProfileMenuProps = {
+    Data: any;
+    title: string;
+    isDenger?: boolean;
+    setModalType?: any;
+    setIsModalVisible?: any;
+};

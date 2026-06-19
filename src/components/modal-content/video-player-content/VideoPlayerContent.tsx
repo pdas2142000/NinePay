@@ -76,6 +76,8 @@ const VideoPlayerContent: React.FC<VideoPlayerContentProps> = ({ url }) => {
         return null;
     }
 
+    console.log('object', videoUri);
+
     return (
         <View style={styles.np_container}>
             <Video

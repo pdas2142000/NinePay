@@ -15,6 +15,7 @@ import TrackRequestFiletrContent from '../../../../components/modal-content/trac
 import ListItem from '@comp/list-item/ListItem';
 import ListItemData from './listItemData';
 import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
+import { navigate } from '../../../../navigation/navigationService';
 
 const TrackRequestScreen: React.FC = () => {
     const {
@@ -96,8 +97,12 @@ const TrackRequestScreen: React.FC = () => {
                         renderItem={({ item }) => (
                             <ListItem
                                 {...{
-                                    screenName: 'TrackRequestSingleScreen',
-                                    id: item?.ticketId,
+                                    onPress: () => {
+                                        navigate('TrackRequestSingleScreen', {
+                                            id: item?.ticketId,
+                                            ref: item?.ticketRef,
+                                        });
+                                    },
                                 }}
                             >
                                 <ListItemData

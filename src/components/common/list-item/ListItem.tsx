@@ -1,30 +1,40 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+/**React Imports */
+import { View, TouchableOpacity } from 'react-native';
 import React from 'react';
-import { ListItemStyles as styles } from './styles';
-import { navigate } from '../../../navigation/navigationService';
 
+/**Local Import */
+import { ListItemStyles as styles } from './styles';
+import { colors, IconProps } from '../../../theme';
+
+/**Types */
 interface ListItemProps {
     children: React.ReactNode;
     isLeftBoxShow?: boolean;
-    screenName?: any;
-    id: string;
+    onPress?: () => void;
+    isDesable?: boolean;
+    data?: any;
 }
 
+/**Main Export */
 const ListItem: React.FC<ListItemProps> = ({
     children,
     isLeftBoxShow = false,
-    screenName,
-    id,
+    onPress,
+    isDesable = false,
+    data,
 }) => {
+    const Icon = data?.Icon;
+
     return (
         <TouchableOpacity
             style={styles.np_list_box}
             activeOpacity={0.8}
-            onPress={() => navigate(screenName, { ticketId: id })}
+            onPress={onPress}
+            disabled={isDesable}
         >
             {isLeftBoxShow && (
                 <View style={styles.np_list_icon_box}>
-                    <Text>h</Text>
+                    <Icon {...IconProps(data?.size)} fill={colors.np_primary} />
                 </View>
             )}
             {children}

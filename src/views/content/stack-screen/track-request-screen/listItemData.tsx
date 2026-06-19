@@ -15,7 +15,7 @@ const ListItemData: React.FC<listItemDataProps> = ({
     getStatusColor,
 }) => {
     return (
-        <>
+        <View style={styles.np_list_box}>
             <View style={styles.np_list_left_box}>
                 <View style={styles.np_list_left_inner_box}>
                     <Text style={styles.np_list_left_text}>
@@ -36,7 +36,7 @@ const ListItemData: React.FC<listItemDataProps> = ({
                     value: formatText(item?.status),
                 }}
             />
-        </>
+        </View>
     );
 };
 

@@ -7,7 +7,6 @@ import { ProfileScreenStyles as styles } from './styles';
 import ProfileMenu from './profile-menu/ProfileMenu';
 import { AccountMenuData, SupportData } from './helper';
 import { colors, IconProps } from '../../../../theme';
-import AnimateView from '../../../../components/common/animate-view/AnimateView';
 import useProfileViewModels from '../../../../viewmodels/content-viewmodels/useProfileViewModels';
 import ProfileSkeleton from './profile-skeleton/ProfileSkeleton';
 
@@ -16,6 +15,7 @@ import ImageBox from '@comp/image-box/ImageBox';
 import Pulse from '@comp/pluse/Pluse';
 import ActionModal from '@comp/action-modal/ActionModal';
 import StatusButton from '@comp/status-button/StatusButton';
+import AnimateView from '@comp/animate-view/AnimateView';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 
 /**Icons */
@@ -53,202 +53,114 @@ const ProfileScreen: React.FC = () => {
                     onRefresh: onRefresh,
                 }}
             >
-                {isLoading ? (
+                {!isLoading ? (
                     <ProfileSkeleton />
                 ) : (
                     <View style={styles.np_content}>
-                        <AnimateView
-                            delay={120}
-                            duration={650}
-                            translateY={25}
-                            initialScale={0.94}
-                            style={styles.np_profile_banner}
-                        >
+                        <View style={styles.np_profile_banner}>
                             <ImageBackground
                                 source={require('@images/profile_bg.png')}
                                 resizeMode="stretch"
                                 style={styles.np_profile_banner_image}
                             >
                                 <View style={styles.np_banner_top}>
-                                    <AnimateView
-                                        delay={250}
-                                        duration={500}
-                                        scale={1}
-                                        initialScale={0.7}
+                                    <View style={styles.np_profile_image}>
+                                        <ImageBox
+                                            {...{
+                                                source: require('@images/user.png'),
+                                                resizeMode: 'cover',
+                                            }}
+                                        />
+                                    </View>
+                                    <View
+                                        style={styles.np_profile_info_container}
                                     >
-                                        <View style={styles.np_profile_image}>
-                                            <ImageBox
-                                                {...{
-                                                    source: require('@images/user.png'),
-                                                    resizeMode: 'cover',
-                                                }}
-                                            />
-                                        </View>
-                                    </AnimateView>
-                                    <AnimateView
-                                        delay={320}
-                                        duration={500}
-                                        translateX={20}
-                                    >
+                                        <Text style={styles.np_profile_name}>
+                                            {userData.userName || ''}
+                                        </Text>
+                                        <Text style={styles.np_profile_email}>
+                                            {userData.userEmail || ''}
+                                        </Text>
+                                    </View>
+                                </View>
+                                <View style={styles.np_banner_bottom}>
+                                    <View style={styles.np_shop_info_wrapper}>
                                         <View
                                             style={
-                                                styles.np_profile_info_container
+                                                styles.np_shop_info_container
                                             }
                                         >
-                                            <Text
-                                                style={styles.np_profile_name}
-                                            >
-                                                {userData.userName || ''}
-                                            </Text>
-                                            <Text
-                                                style={styles.np_profile_email}
-                                            >
-                                                {userData.userEmail || ''}
-                                            </Text>
-                                        </View>
-                                    </AnimateView>
-                                </View>
-                                <AnimateView
-                                    delay={420}
-                                    duration={500}
-                                    translateY={15}
-                                    style={styles.np_banner_bottom}
-                                >
-                                    <AnimateView
-                                        delay={520}
-                                        duration={450}
-                                        translateX={-15}
-                                    >
-                                        <View
-                                            style={styles.np_shop_info_wrapper}
-                                        >
-                                            <AnimateView
-                                                delay={620}
-                                                duration={400}
-                                                translateY={10}
-                                            >
-                                                <View
-                                                    style={
-                                                        styles.np_shop_info_container
-                                                    }
-                                                >
-                                                    <UserShopIcon
-                                                        {...IconProps(13)}
-                                                        fill={colors.np_white}
-                                                    />
-
-                                                    <Text
-                                                        style={
-                                                            styles.np_shop_name
-                                                        }
-                                                    >
-                                                        {userProfileData?.businessName ||
-                                                            '--'}
-                                                    </Text>
-                                                </View>
-                                            </AnimateView>
-
-                                            <AnimateView
-                                                delay={720}
-                                                duration={400}
-                                                translateY={10}
-                                            >
-                                                <View
-                                                    style={
-                                                        styles.np_shop_info_container
-                                                    }
-                                                >
-                                                    <UserIdIcon
-                                                        {...IconProps(13)}
-                                                        fill={colors.np_white}
-                                                    />
-
-                                                    <Text
-                                                        style={[
-                                                            styles.np_shop_name,
-                                                            {
-                                                                textTransform:
-                                                                    'uppercase',
-                                                            },
-                                                        ]}
-                                                    >
-                                                        {userData.userDisplayId ||
-                                                            ''}
-                                                    </Text>
-                                                </View>
-                                            </AnimateView>
-                                        </View>
-                                    </AnimateView>
-
-                                    {/* STATUS */}
-                                    <AnimateView
-                                        delay={820}
-                                        duration={450}
-                                        translateX={15}
-                                        initialScale={0.9}
-                                    >
-                                        <View
-                                            style={styles.np_status_container}
-                                        >
-                                            <Pulse
-                                                size={6}
-                                                color={colors.np_green_light}
-                                                duration={1500}
+                                            <UserShopIcon
+                                                {...IconProps(13)}
+                                                fill={colors.np_white}
                                             />
-
-                                            <Text style={styles.np_status_text}>
-                                                {userData.userRole?.toLocaleLowerCase() ||
+                                            <Text style={styles.np_shop_name}>
+                                                {userProfileData?.businessName ||
                                                     '--'}
                                             </Text>
                                         </View>
-                                    </AnimateView>
-                                </AnimateView>
+                                        <View
+                                            style={
+                                                styles.np_shop_info_container
+                                            }
+                                        >
+                                            <UserIdIcon
+                                                {...IconProps(13)}
+                                                fill={colors.np_white}
+                                            />
+                                            <Text
+                                                style={[
+                                                    styles.np_shop_name,
+                                                    {
+                                                        textTransform:
+                                                            'uppercase',
+                                                    },
+                                                ]}
+                                            >
+                                                {userData.userDisplayId || ''}
+                                            </Text>
+                                        </View>
+                                    </View>
+                                    {/* STATUS */}
+                                    <View style={styles.np_status_container}>
+                                        <Pulse
+                                            size={6}
+                                            color={colors.np_green_light}
+                                            duration={1500}
+                                        />
+                                        <Text style={styles.np_status_text}>
+                                            {userData.userRole?.toLocaleLowerCase() ||
+                                                '--'}
+                                        </Text>
+                                    </View>
+                                </View>
                             </ImageBackground>
-                        </AnimateView>
-                        <View style={styles.np_menu_container}>
-                            <AnimateView
-                                delay={500}
-                                duration={550}
-                                translateY={20}
-                            >
-                                <ProfileMenu
-                                    {...{
-                                        Data: AccountMenuData,
-                                        title: 'Account',
-                                    }}
-                                />
-                            </AnimateView>
-                            <AnimateView
-                                delay={650}
-                                duration={550}
-                                translateY={20}
-                            >
-                                <ProfileMenu
-                                    {...{
-                                        Data: SupportData,
-                                        title: 'Support',
-                                    }}
-                                />
-                            </AnimateView>
                         </View>
-                        <AnimateView
-                            delay={800}
-                            duration={550}
-                            translateY={25}
-                            initialScale={0.9}
-                        >
-                            <StatusButton
+                        <View style={styles.np_menu_container}>
+                            <ProfileMenu
                                 {...{
-                                    onPress: () => {
-                                        setModalType('logout');
-                                        setIsModalVisible(true);
-                                    },
-                                    Color: colors.np_error + '12',
-                                    textColor: colors.np_error,
-                                    text: 'Log Out',
+                                    Data: AccountMenuData,
+                                    title: 'Account',
                                 }}
                             />
-                        </AnimateView>
+                            <ProfileMenu
+                                {...{
+                                    Data: SupportData,
+                                    title: 'Support',
+                                }}
+                            />
+                        </View>
+                        <StatusButton
+                            {...{
+                                onPress: () => {
+                                    setModalType('logout');
+                                    setIsModalVisible(true);
+                                },
+                                Color: colors.np_error + '12',
+                                textColor: colors.np_error,
+                                text: 'Log Out',
+                            }}
+                        />
                     </View>
                 )}
             </ContentLayout>

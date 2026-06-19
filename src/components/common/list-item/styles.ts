@@ -9,10 +9,9 @@ export const ListItemStyles = StyleSheet.create({
         borderWidth: ms(1),
         borderColor: colors.np_primary + '0D',
         padding: ms(10),
+        gap: ms(10),
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: ms(5),
     },
     np_list_icon_box: {
         width: ms(40),
