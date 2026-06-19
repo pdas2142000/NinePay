@@ -1,6 +1,7 @@
 import { makeRequest } from '@comp/make-request/MakeRequest';
 import {
     SupportTicketListResponse,
+    SingleTicketDetailsResponse,
     TrackRequestFilterData,
 } from '../../../models/content-models/track-request/trackRequest.model';
 import { formatDate } from '../../../utils';
@@ -41,4 +42,12 @@ export const getTicketRequest = async (
     });
 };
 
-
+export const getSingleTicketRequest = async (
+    ticketId: string,
+): Promise<SingleTicketDetailsResponse> => {
+    return makeRequest<SingleTicketDetailsResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/support/ticket/${ticketId}`,
+    });
+};

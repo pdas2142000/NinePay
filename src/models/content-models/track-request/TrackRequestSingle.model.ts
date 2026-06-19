@@ -1,7 +1,7 @@
 import { RouteProp } from '@react-navigation/native';
 
 type TrackRequestSingleRouteParams = {
-    ticketId: string;
+    id: string;
     ref?: string;
 };
 

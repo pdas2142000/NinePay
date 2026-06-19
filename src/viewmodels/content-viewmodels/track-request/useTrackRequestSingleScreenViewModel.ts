@@ -20,6 +20,8 @@ import MicIcon from '@svgs/help-centre/mic.svg';
 import PendingIcon from '@svgs/pending.svg';
 import ProgressIcon from '@svgs/progress.svg';
 import CheckIcon from '@svgs/check-circle.svg';
+import { useSingleTicketDetails } from '../../../services/content/track-request/trackRequest.query';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 
 /**Mian Export */
 const useTrackRequestSingleScreenViewModel = () => {
@@ -31,6 +33,17 @@ const useTrackRequestSingleScreenViewModel = () => {
     const [modalType, setModalType] = useState<AttachmentModalType | null>(
         null,
     );
+
+    console.log('object', params?.id);
+
+    const {
+        data: singleTicketData,
+        isLoading,
+        refetch,
+        isError,
+    } = useSingleTicketDetails(params?.id);
+
+    const { refreshing, onRefresh } = usePullToRefresh([refetch]);
 
     const attachmentData: attachmentDataType[] = [
         {
@@ -62,7 +75,7 @@ const useTrackRequestSingleScreenViewModel = () => {
             title: 'Install the app',
             description: 'helo',
             Icon: PendingIcon,
-            size:20,
+            size: 20,
             active: true,
         },
         {
@@ -70,7 +83,7 @@ const useTrackRequestSingleScreenViewModel = () => {
             title: 'Today: Get full Access',
             description: 'helo',
             Icon: ProgressIcon,
-            size:20,
+            size: 20,
             active: false,
         },
         {
@@ -78,7 +91,7 @@ const useTrackRequestSingleScreenViewModel = () => {
             title: 'Day 5: Trial Reminder',
             description: 'helo',
             Icon: CheckIcon,
-            size:20,
+            size: 20,
             active: false,
         },
     ];
@@ -104,6 +117,11 @@ const useTrackRequestSingleScreenViewModel = () => {
         openModel,
         selectedAttachment,
         ProgressData,
+        isError,
+        isLoading,
+        refreshing,
+        onRefresh,
+        singleTicketData,
     };
 };
 

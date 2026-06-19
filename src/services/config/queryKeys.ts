@@ -46,4 +46,12 @@ export const queryKeys = {
      */
     TrackRequestKey: (userId: string, filterData?: TrackRequestFilterData) =>
         ['track_request', userId, filterData] as const,
+
+    /**
+     * Single Track Request Related Query Keys
+     * @param ticketId 
+     * @returns 
+     */
+    SingleTrackRequestKey: (ticketId: string) =>
+        ['single_track_request', ticketId] as const,
 };

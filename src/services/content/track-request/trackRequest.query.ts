@@ -1,8 +1,17 @@
-import { useInfiniteQuery } from '@tanstack/react-query';
-import { getTicketRequest } from './trackRequest.api';
-import { TrackRequestFilterData } from '../../../models/content-models/track-request/trackRequest.model';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import { getSingleTicketRequest, getTicketRequest } from './trackRequest.api';
+import {
+    SingleTicketDetailsResponse,
+    TrackRequestFilterData,
+} from '../../../models/content-models/track-request/trackRequest.model';
 import { queryKeys } from '../../../services/config/queryKeys';
 
+/**
+ * Fetch support tickets with infinite pagination.
+ * @param userId
+ * @param filterData
+ * @returns
+ */
 export const useTrackRequest = (
     userId: string | null,
     filterData: TrackRequestFilterData,
@@ -19,5 +28,18 @@ export const useTrackRequest = (
 
             return currentPage + 1 < totalPages ? currentPage + 1 : undefined;
         },
+    });
+};
+
+/**
+ *  Fetch details for a single support ticket.
+ * @param ticketId
+ * @returns
+ */
+export const useSingleTicketDetails = (ticketId: string) => {
+    return useQuery<SingleTicketDetailsResponse>({
+        queryKey: queryKeys.SingleTrackRequestKey(ticketId),
+        queryFn: () => getSingleTicketRequest(ticketId),
+        enabled: !!ticketId,
     });
 };

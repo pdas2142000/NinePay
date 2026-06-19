@@ -9,6 +9,7 @@ import { colors, IconProps } from '../../../../theme';
 import ListData from './ListData';
 import ProgresRequest from './progres-request/ProgresRequest';
 import { IssueInfoBoxProps } from '../../../../models/content-models/track-request/TrackRequestSingle.model';
+import SingleDetailsSkeleton from './single-details-skeleton/SingleDetailsSkeleton';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
@@ -16,6 +17,7 @@ import ListItem from '@comp/list-item/ListItem';
 import ActionModal from '@comp/action-modal/ActionModal';
 import PluseButton from '@comp/pluse-button/PluseButton';
 import AttachmentView from '../../../../components/modal-content/attachment-view/AttachmentView';
+import InternalError from '@comp/internal-error/InternalError';
 
 /**Icons */
 import CategoryIcon from '@svgs/category.svg';
@@ -35,7 +37,13 @@ const TrackRequestSingleScreen: React.FC = () => {
         openModel,
         selectedAttachment,
         ProgressData,
+        isError,
+        isLoading,
+        onRefresh,
+        refreshing,
+        // singleTicketData,
     } = useTrackRequestSingleScreenViewModel();
+
     return (
         <>
             <ContentLayout
@@ -46,6 +54,10 @@ const TrackRequestSingleScreen: React.FC = () => {
                     scrollRef: scrollRef,
                     isScreenBack: true,
                     contentStyle: styles.np_container,
+                    onRefresh: onRefresh,
+                    refreshing: refreshing,
+                    enableRefresh: true,
+                    isScrollWhenLoading: isLoading,
                     headerChildren: (
                         <PluseButton
                             {...{
@@ -56,75 +68,81 @@ const TrackRequestSingleScreen: React.FC = () => {
                     ),
                 }}
             >
-                <View style={styles.np_content_wrapper}>
-                    <View style={styles.np_info_container}>
-                        <View style={styles.np_header_box}>
-                            <CategoryIcon
-                                {...IconProps(15)}
-                                fill={colors.np_primary}
-                            />
-                            <Text style={styles.np_header_text}>
-                                Issue Information
-                            </Text>
-                        </View>
-                        <View style={styles.np_wrapper_info_box}>
+                {isLoading ? (
+                    <SingleDetailsSkeleton />
+                ) : isError ? (
+                    <InternalError />
+                ) : (
+                    <View style={styles.np_content_wrapper}>
+                        <View style={styles.np_info_container}>
+                            <View style={styles.np_header_box}>
+                                <CategoryIcon
+                                    {...IconProps(15)}
+                                    fill={colors.np_primary}
+                                />
+                                <Text style={styles.np_header_text}>
+                                    Issue Information
+                                </Text>
+                            </View>
+                            <View style={styles.np_wrapper_info_box}>
+                                <IssueInfoBox
+                                    {...{
+                                        title: 'Category',
+                                        value: 'Wallet',
+                                    }}
+                                />
+                                <IssueInfoBox
+                                    {...{
+                                        title: 'Sub Category',
+                                        value: 'Money Not Received',
+                                    }}
+                                />
+                            </View>
                             <IssueInfoBox
                                 {...{
-                                    title: 'Category',
-                                    value: 'Wallet',
-                                }}
-                            />
-                            <IssueInfoBox
-                                {...{
-                                    title: 'Sub Category',
-                                    value: 'Money Not Received',
+                                    title: 'Description',
+                                    value: 'lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates, quam.',
                                 }}
                             />
                         </View>
-                        <IssueInfoBox
+                        <View style={styles.np_info_container}>
+                            <View style={styles.np_header_box}>
+                                <ClipIcon
+                                    {...IconProps(15)}
+                                    fill={colors.np_primary}
+                                />
+                                <Text style={styles.np_header_text}>
+                                    Attachments
+                                </Text>
+                            </View>
+                            {attachmentData?.map((item, index) => {
+                                return (
+                                    <ListItem
+                                        key={index}
+                                        {...{
+                                            isLeftBoxShow: true,
+                                            data: item,
+                                            onPress: () => {
+                                                openModel(item?.label, item);
+                                            },
+                                        }}
+                                    >
+                                        <ListData
+                                            {...{
+                                                data: item,
+                                            }}
+                                        />
+                                    </ListItem>
+                                );
+                            })}
+                        </View>
+                        <ProgresRequest
                             {...{
-                                title: 'Description',
-                                value: 'lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates, quam.',
+                                ProgressData,
                             }}
                         />
                     </View>
-                    <View style={styles.np_info_container}>
-                        <View style={styles.np_header_box}>
-                            <ClipIcon
-                                {...IconProps(15)}
-                                fill={colors.np_primary}
-                            />
-                            <Text style={styles.np_header_text}>
-                                Attachments
-                            </Text>
-                        </View>
-                        {attachmentData?.map((item, index) => {
-                            return (
-                                <ListItem
-                                    key={index}
-                                    {...{
-                                        isLeftBoxShow: true,
-                                        data: item,
-                                        onPress: () => {
-                                            openModel(item?.label, item);
-                                        },
-                                    }}
-                                >
-                                    <ListData
-                                        {...{
-                                            data: item,
-                                        }}
-                                    />
-                                </ListItem>
-                            );
-                        })}
-                    </View>
-                    <ProgresRequest
-                        {...{
-                            ProgressData,
-                        }}
-                    />
-                </View>
+                )}
             </ContentLayout>
             <ActionModal
                 {...{
