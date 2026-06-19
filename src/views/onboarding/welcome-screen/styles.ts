@@ -17,7 +17,7 @@ export const WelcomeScreenStyles = StyleSheet.create({
     },
     np_image_box: {
         width: '100%',
-        height: height * 0.6,
+        height: height * 0.58,
         marginTop: ms(20),
     },
     np_image: {
@@ -79,6 +79,6 @@ export const WelcomeScreenStyles = StyleSheet.create({
         textAlign: 'center',
         fontFamily: fonts.Font_500,
         fontSize: ms(13),
-        color: colors.np_white,
+        color: colors.np_white + 'D9',
     },
 });

@@ -68,13 +68,13 @@ const WelcomeScreen: React.FC = () => {
                             </Pressable>
                         </View>
                     </View>
-                    <View style={styles.np_footer_box}>
-                        <Text style={styles.np_footer_text}>
-                            Copyright © 2026 Ninetech Digital Services Pvt. Ltd.{' '}
-                            {'\n'}All Rights Reserved.
-                        </Text>
-                    </View>
                 </ScrollView>
+                <View style={styles.np_footer_box}>
+                    <Text style={styles.np_footer_text}>
+                        Copyright © 2026 Ninetech Digital Services Pvt. Ltd.{' '}
+                        {'\n'}All Rights Reserved.
+                    </Text>
+                </View>
             </LinearGradient>
         </View>
     );

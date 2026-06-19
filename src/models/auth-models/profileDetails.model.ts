@@ -11,7 +11,9 @@ export interface ProfileDetailsProps {
  */
 export interface ProfileDetailsFormValues {
     fullname: string;
+    confirm_fullname: string;
     email: string;
+    confirm_email: string;
     phone: string;
     district: string;
     state: string;

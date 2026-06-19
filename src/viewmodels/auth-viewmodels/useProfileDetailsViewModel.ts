@@ -62,8 +62,8 @@ const useProfileDetailsViewModel = ({
         const payload: any = {
             role: data.role,
             onboardedBy: null,
-            fullName: data.fullname,
-            email: data.email,
+            fullName: data.confirm_fullname,
+            email: data.confirm_email,
             phone: data.phone,
             panNumber: data.pan_number,
             aadhaarNumber: data.aadhaar_number,
