@@ -42,6 +42,11 @@ export const getTicketRequest = async (
     });
 };
 
+/**
+ * Fetch single ticket details by ticket ID.
+ * @param ticketId
+ * @returns
+ */
 export const getSingleTicketRequest = async (
     ticketId: string,
 ): Promise<SingleTicketDetailsResponse> => {
@@ -49,5 +54,13 @@ export const getSingleTicketRequest = async (
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/support/ticket/${ticketId}`,
+    });
+};
+
+export const getAttachment = async (id: string): Promise<string> => {
+    return makeRequest<any>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/support/${id}/presigned-url`,
     });
 };

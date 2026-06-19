@@ -1,5 +1,9 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { getSingleTicketRequest, getTicketRequest } from './trackRequest.api';
+import {
+    getAttachment,
+    getSingleTicketRequest,
+    getTicketRequest,
+} from './trackRequest.api';
 import { TrackRequestFilterData } from '../../../models/content-models/track-request/trackRequest.model';
 import { queryKeys } from '../../../services/config/queryKeys';
 import { SingleTicketDetailsResponse } from '../../../models/content-models/track-request/TrackRequestSingle.model';
@@ -38,6 +42,19 @@ export const useSingleTicketDetails = (ticketId: string) => {
     return useQuery<SingleTicketDetailsResponse>({
         queryKey: queryKeys.SingleTrackRequestKey(ticketId),
         queryFn: () => getSingleTicketRequest(ticketId),
+        enabled: !!ticketId,
+    });
+};
+
+/**
+ * Fetch attachments for a single support ticket.
+ * @param ticketId
+ * @returns
+ */
+export const useAttachment = (ticketId: string) => {
+    return useQuery<string>({
+        queryKey: queryKeys.AttachmentKey(ticketId),
+        queryFn: () => getAttachment(ticketId),
         enabled: !!ticketId,
     });
 };

@@ -8,35 +8,32 @@ import PlayerContent from '../player-content/PlayerContent';
 
 interface AttachmentViewProps {
     type: AttachmentModalType | null;
+    url: string | null;
 }
 
-const AttachmentView: React.FC<AttachmentViewProps> = ({ type }) => {
+const AttachmentView: React.FC<AttachmentViewProps> = ({ type, url }) => {
     if (!type) return null;
 
-    const imageUrl =
-        'https://img.magnific.com/free-photo/closeup-shot-beautiful-butterfly-with-interesting-textures-orange-petaled-flower_181624-7640.jpg?semt=ais_hybrid&w=740&q=80';
-    const videoUrl = 'https://www.w3schools.com/html/mov_bbb.mp4';
-    const audioUrl =
-        'https://commondatastorage.googleapis.com/codeskulptor-demos/DDR_assets/Kangaroo_MusiQue_-_The_Neverwritten_Role_Playing_Game.mp3';
+    console.log('url', url);
 
     return (
         <View style={{ padding: ms(16) }}>
-            {type === 'Photo' ? (
+            {type === 'IMAGE' ? (
                 <ImageContent
                     {...{
-                        url: imageUrl ?? '',
+                        url: url ?? '',
                     }}
                 />
-            ) : type === 'Video' ? (
+            ) : type === 'VIDEO' ? (
                 <VideoPlayerContent
                     {...{
-                        url: videoUrl ?? '',
+                        url: url ?? '',
                     }}
                 />
             ) : (
                 <PlayerContent
                     {...{
-                        url: audioUrl ?? '',
+                        url: url ?? '',
                     }}
                 />
             )}

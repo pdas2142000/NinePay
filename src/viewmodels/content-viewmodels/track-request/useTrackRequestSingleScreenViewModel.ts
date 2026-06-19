@@ -1,5 +1,5 @@
 /**React Imports */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 /** Local Imports */
 import useScrollHandler from '@hooks/useScrollHandler';
@@ -8,7 +8,10 @@ import {
     AttachmentModalType,
     RouteParams,
 } from '../../../models/content-models/track-request/TrackRequestSingle.model';
-import { useSingleTicketDetails } from '../../../services/content/track-request/trackRequest.query';
+import {
+    useAttachment,
+    useSingleTicketDetails,
+} from '../../../services/content/track-request/trackRequest.query';
 
 /**Liabary */
 import { useRoute } from '@react-navigation/native';
@@ -26,12 +29,16 @@ import { formatFileSize } from '../../../utils';
 const useTrackRequestSingleScreenViewModel = () => {
     const { params } = useRoute<RouteParams>();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+
     const [showModal, setShowModal] = useState<boolean>(false);
     const [selectedAttachment, setSelectedAttachment] =
         useState<attachmentDataType>({} as attachmentDataType);
     const [modalType, setModalType] = useState<AttachmentModalType | null>(
         null,
     );
+    const [loadingAttachmentId, setLoadingAttachmentId] = useState<
+        string | null
+    >(null);
 
     const {
         data: singleTicketData,
@@ -39,8 +46,17 @@ const useTrackRequestSingleScreenViewModel = () => {
         refetch,
         isError,
     } = useSingleTicketDetails(params?.id);
-
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
+
+    const { data: attachmentLink, isFetching } = useAttachment(
+        selectedAttachment?.attachmentId ?? '',
+    );
+
+    useEffect(() => {
+        if (!isFetching) {
+            setLoadingAttachmentId(null);
+        }
+    }, [isFetching]);
 
     const attachmentData: attachmentDataType[] =
         singleTicketData?.attachments?.map((item) => ({
@@ -48,10 +64,10 @@ const useTrackRequestSingleScreenViewModel = () => {
             fileType: item.fileType,
 
             label: (item.fileType === 'IMAGE'
-                ? 'Photo'
+                ? 'IMAGE'
                 : item.fileType === 'VIDEO'
-                ? 'Video'
-                : 'Audio') as AttachmentModalType,
+                ? 'VIDEO'
+                : 'AUDIO') as AttachmentModalType,
 
             Icon:
                 item.fileType === 'IMAGE'
@@ -75,9 +91,10 @@ const useTrackRequestSingleScreenViewModel = () => {
         type: AttachmentModalType,
         attachment: attachmentDataType,
     ) => {
-        setShowModal(true);
+        setTimeout(() => setShowModal(true), 200);
         setModalType(type);
         setSelectedAttachment(attachment);
+        setLoadingAttachmentId(attachment?.attachmentId);
     };
 
     const getStatusColor = (status: string) => {
@@ -112,6 +129,9 @@ const useTrackRequestSingleScreenViewModel = () => {
         onRefresh,
         singleTicketData,
         getStatusColor,
+        isFetching,
+        loadingAttachmentId,
+        attachmentLink,
     };
 };
 

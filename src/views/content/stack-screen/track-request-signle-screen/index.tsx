@@ -43,6 +43,9 @@ const TrackRequestSingleScreen: React.FC = () => {
         refreshing,
         singleTicketData,
         getStatusColor,
+        isFetching,
+        loadingAttachmentId,
+        attachmentLink,
     } = useTrackRequestSingleScreenViewModel();
 
     return (
@@ -173,6 +176,8 @@ const TrackRequestSingleScreen: React.FC = () => {
                                             <ListData
                                                 {...{
                                                     data: item,
+                                                    isFetching,
+                                                    loadingAttachmentId,
                                                 }}
                                             />
                                         </ListItem>
@@ -195,6 +200,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                 <AttachmentView
                     {...{
                         type: modalType,
+                        url: attachmentLink ?? '',
                     }}
                 />
             </ActionModal>

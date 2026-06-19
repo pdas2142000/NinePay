@@ -54,4 +54,11 @@ export const queryKeys = {
      */
     SingleTrackRequestKey: (ticketId: string) =>
         ['single_track_request', ticketId] as const,
+
+    /**
+     * Attachment Related Query Keys
+     * @param ticketId 
+     * @returns 
+     */
+    AttachmentKey: (ticketId: string) => ['attachment', ticketId] as const
 };

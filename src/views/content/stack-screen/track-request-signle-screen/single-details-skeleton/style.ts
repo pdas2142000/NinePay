@@ -13,6 +13,9 @@ export const SingleDetailsSkeletonStyles = StyleSheet.create({
     mt: {
         marginTop: ms(14),
     },
+    mb: {
+        marginBottom: ms(20),
+    },
 
     section: {
         marginTop: ms(28),
@@ -34,31 +37,5 @@ export const SingleDetailsSkeletonStyles = StyleSheet.create({
         flex: 1,
         marginLeft: ms(12),
         gap: ms(5),
-    },
-
-    timeline: {
-        gap: ms(5),
-        marginTop: ms(10),
-    },
-
-    timelineRow: {
-        flexDirection: 'row',
-        marginBottom: ms(15),
-    },
-
-    timelineLeft: {
-        width: 42,
-        alignItems: 'center',
-    },
-
-    timelineLine: {
-        width: 2,
-        flex: 1,
-        backgroundColor: '#ECECF5',
-        marginTop: 6,
-    },
-
-    activeCircle: {
-        opacity: 0.9,
     },
 });

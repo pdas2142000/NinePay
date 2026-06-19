@@ -22,7 +22,7 @@ const ImageContent: React.FC<ImageContentProps> = ({ url }) => {
             <ImageBox
                 {...{
                     source: imageSource,
-                    resizeMode: 'cover',
+                    resizeMode: 'contain',
                 }}
             />
         </View>

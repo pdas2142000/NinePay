@@ -6,6 +6,22 @@ import { Skeleton } from '@comp/skeleton/Skeleton';
 const SingleDetailsSkeleton = () => {
     return (
         <View style={styles.container}>
+            <View
+                style={[
+                    styles.attachmentCard,
+                    { justifyContent: 'space-between' },
+                ]}
+            >
+                <Skeleton width={100} height={32} borderRadius={16} />
+                <Skeleton width={140} height={16} />
+            </View>
+
+            <Skeleton
+                width={'100%'}
+                height={65}
+                style={[styles.mt, styles.mb]}
+            />
+
             {/* Issue Information */}
             <Skeleton width={170} height={22} />
 
@@ -14,7 +30,7 @@ const SingleDetailsSkeleton = () => {
                 <Skeleton width={'48%'} height={65} />
             </View>
 
-            <Skeleton width={'100%'} height={95} style={styles.mt} />
+            <Skeleton width={'100%'} height={65} style={styles.mt} />
 
             {/* Attachments */}
             <Skeleton width={150} height={22} style={styles.section} />
