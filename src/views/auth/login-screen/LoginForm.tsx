@@ -64,6 +64,7 @@ const LoginForm: React.FC = () => {
                 <OtpScreen
                     {...{
                         isFourcedPassword,
+                        otpModal
                     }}
                 />
             </ActionModal>

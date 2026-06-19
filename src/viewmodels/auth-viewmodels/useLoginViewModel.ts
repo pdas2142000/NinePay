@@ -45,6 +45,7 @@ const useLoginViewModel = () => {
             username: data.userId,
             password: data.password,
         };
+        setOtpModal(true);
 
         mutate(payload, {
             onSuccess: async (res) => {
@@ -78,7 +79,7 @@ const useLoginViewModel = () => {
                             username: res?.username,
                         });
                     } else {
-                        setOtpModal(true);
+                        // setOtpModal(true);
                         // navigate('OtpConsent');
                     }
                 } catch (error) {
@@ -86,7 +87,7 @@ const useLoginViewModel = () => {
                 }
             },
             onError: (error) => {
-                console.log(error);
+                setOtpModal(false);
                 handleApiError(error, showToast, 'Something went wrong.');
             },
         });

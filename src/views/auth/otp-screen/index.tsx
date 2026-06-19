@@ -16,6 +16,7 @@ import useOtpViewModel from '../../../viewmodels/auth-viewmodels/useOtpViewModel
 const OtpScreen: React.FC<OtpScreenProps> = ({
     isFourcedPassword,
     isForgotPassword,
+    otpModal
 }) => {
     /**
      * OTP ViewModel
@@ -32,6 +33,7 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
         isResendPending,
     } = useOtpViewModel({
         isForgotPassword,
+        otpModal
     });
 
     return (

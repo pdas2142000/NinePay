@@ -26,7 +26,7 @@ import {
 } from '@eabdullazyanov/react-native-sms-user-consent';
 
 /**Main Export */
-const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
+const useOtpViewModel = ({ isForgotPassword, otpModal }: OtpScreenProps) => {
     /**
      * Form Hook
      */
@@ -136,6 +136,11 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
 
     useEffect(() => {
         /**
+         * Execute only when OTP modal is open
+         */
+        if (!otpModal) return;
+
+        /**
          * Start SMS Consent Listener
          */
         const stopListening = startSmsHandling((event) => {
@@ -170,7 +175,7 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
         return () => {
             stopListening();
         };
-    }, [setValue]);
+    }, [otpModal, setValue]);
 
     return {
         control,
