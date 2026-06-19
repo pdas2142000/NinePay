@@ -1,15 +1,20 @@
-import { ContactOption } from '../../../models/content-models/contact-us/contactUs.model';
+/**React Imports */
+import { Linking } from 'react-native';
 
+/**Local Import */
+import { ContactOptionType } from '../../../models/content-models/contact-us/contactUs.model';
+
+/**Icons */
 import EmailIcon from '@svgs/contact-us/email.svg';
 import PhoneCallIcon from '@svgs/contact-us/call.svg';
 import WhatsappIcon from '@svgs/contact-us/whatsapp.svg';
 import useScrollHandler from '@hooks/useScrollHandler';
-import { Linking } from 'react-native';
 
+/**Main Export */
 const useContactUsViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
 
-    const contactOption: ContactOption[] = [
+    const contactOption: ContactOptionType[] = [
         {
             type: 'email',
             title: 'Email Us',

@@ -1,12 +1,18 @@
+/**React Imports */
 import { Text, View } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { ContactUsScreenStyles as styles } from './styles';
-import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import useContactUsViewModel from '../../../../viewmodels/content-viewmodels/contact-us/useContactUsViewModel';
-import { ContactOption } from 'src/models/content-models/contact-us/contactUs.model';
-import ListItem from '@comp/list-item/ListItem';
+import { ContactOptionType } from '../../../../models/content-models/contact-us/contactUs.model';
 import ListData from './ListData';
 
+/**Components */
+import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
+import ListItem from '@comp/list-item/ListItem';
+
+/**Mian Export */
 const ContactUsScreen = () => {
     const { scrollY, onScroll, scrollRef, contactOption, handdleClickAction } =
         useContactUsViewModel();
@@ -31,7 +37,7 @@ const ContactUsScreen = () => {
                 </View>
                 <View style={styles.np_list_box}>
                     {contactOption?.map(
-                        (item: ContactOption, index: number) => {
+                        (item: ContactOptionType, index: number) => {
                             return (
                                 <ListItem
                                     key={index}
