@@ -13,7 +13,7 @@ import { SetNewPasswordScreenProps } from '../../../models/auth-models/setNewPas
 
 /**Main Export */
 const SetNewPasswordScreen: React.FC<SetNewPasswordScreenProps> = ({
-    route, 
+    route,
 }) => {
     const { phoneNumber } = route.params || {};
     const maskedNumber = useMemo(() => {
@@ -25,7 +25,6 @@ const SetNewPasswordScreen: React.FC<SetNewPasswordScreenProps> = ({
             {...{
                 title: 'Set New Password?',
                 subText: `We’ve sent a verification code to your registered mobile number ending in ${maskedNumber}. Please enter the OTP below to continue.`,
-                isGoback: true,
             }}
         >
             <SetNewPasswordForm

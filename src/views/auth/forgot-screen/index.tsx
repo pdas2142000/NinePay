@@ -13,7 +13,6 @@ const ForgotScreen: React.FC = () => {
                 title: 'Forgot Your Password?',
                 subText:
                     'Enter your registered mobile number or email to receive an OTP and reset your password.',
-                isGoback: true,
             }}
         >
             <ForgotForm />

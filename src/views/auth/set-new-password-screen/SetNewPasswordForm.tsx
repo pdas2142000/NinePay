@@ -7,12 +7,15 @@ import { SetNewPasswordFormStyles as styles } from './styles';
 import { SetNewPasswordBuilder } from '../../../components/forms/core';
 import { InputForm } from '../../../components/forms/fields';
 import useSetNewPasswordViewModel from '../../../viewmodels/auth-viewmodels/useSetNewPasswordViewModel';
+import { colors, ms } from '../../../theme';
+import { goBack } from '../../../navigation/navigationService';
 
 /**Types*/
 import { SetNewPasswordFormProps } from '../../../models/auth-models/setNewPassword.model';
 
 /**Components */
 import Button from '../../../components/common/button/Button';
+import StatusButton from '@comp/status-button/StatusButton';
 
 /**Main Export */
 const SetNewPasswordForm: React.FC<SetNewPasswordFormProps> = ({
@@ -31,7 +34,7 @@ const SetNewPasswordForm: React.FC<SetNewPasswordFormProps> = ({
         isPending, // API loading state
     } = useSetNewPasswordViewModel({
         phoneNumber,
-    }); 
+    });
 
     return (
         <View>
@@ -57,14 +60,24 @@ const SetNewPasswordForm: React.FC<SetNewPasswordFormProps> = ({
                     </TouchableOpacity>
                 )}
             </View>
-            <Button
-                {...{
-                    title: 'Submit',
-                    onPress: handleSubmit(onSubmit),
-                    loading: isPending,
-                    disabled: isPending,
-                }}
-            />
+            <View style={{ marginTop: ms(-5) }}>
+                <Button
+                    {...{
+                        title: 'Submit',
+                        onPress: handleSubmit(onSubmit),
+                        loading: isPending,
+                        disabled: isPending,
+                    }}
+                />
+                <StatusButton
+                    {...{
+                        onPress: () => goBack(),
+                        Color: colors.np_primary + '12',
+                        textColor: colors.np_text + 'D9',
+                        text: 'Go Back',
+                    }}
+                />
+            </View>
         </View>
     );
 };

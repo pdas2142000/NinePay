@@ -1,5 +1,5 @@
 /**React Imports */
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
@@ -9,6 +9,9 @@ import useForgotViewModel from '../../../viewmodels/auth-viewmodels/useForgotVie
 
 /**Components */
 import Button from '../../../components/common/button/Button';
+import StatusButton from '@comp/status-button/StatusButton';
+import { colors, ms } from '../../../theme';
+import { goBack } from '../../../navigation/navigationService';
 
 /*Main export*/
 const ForgotForm: React.FC = () => {
@@ -29,16 +32,32 @@ const ForgotForm: React.FC = () => {
                     return <InputForm key={index} {...item} />;
                 }
             })}
-            <Button
-                {...{
-                    title: 'Submit',
-                    onPress: handleSubmit(onSubmit),
-                    loading: isPending,
-                    disabled: isPending,
-                }}
-            />
+            <View style={styles.np_btn_wrapper}>
+                <Button
+                    {...{
+                        title: 'Submit',
+                        onPress: handleSubmit(onSubmit),
+                        loading: isPending,
+                        disabled: isPending,
+                    }}
+                />
+                <StatusButton
+                    {...{
+                        onPress: () => goBack(),
+                        Color: colors.np_primary + '12',
+                        textColor: colors.np_text + 'D9',
+                        text: 'Go Back',
+                    }}
+                />
+            </View>
         </View>
     );
 };
 
 export default ForgotForm;
+
+const styles = StyleSheet.create({
+    np_btn_wrapper: {
+        marginTop: ms(-10),
+    },
+});
