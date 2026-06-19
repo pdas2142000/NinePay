@@ -2,7 +2,6 @@ import { View } from 'react-native';
 import React from 'react';
 import { SingleDetailsSkeletonStyles as styles } from './style';
 import { Skeleton } from '@comp/skeleton/Skeleton';
-import { ms } from '../../../../../theme';
 
 const SingleDetailsSkeleton = () => {
     return (
@@ -23,13 +22,6 @@ const SingleDetailsSkeleton = () => {
             <AttachmentItem />
             <AttachmentItem />
             <AttachmentItem />
-
-            {/* Timeline */}
-            <View style={styles.timeline}>
-                <TimelineItem active />
-                <TimelineItem />
-                <TimelineItem />
-            </View>
         </View>
     );
 };
@@ -46,25 +38,5 @@ const AttachmentItem = () => (
         </View>
 
         <Skeleton width={18} height={18} borderRadius={20} />
-    </View>
-);
-
-const TimelineItem = ({ active = false }: { active?: boolean }) => (
-    <View style={styles.timelineRow}>
-        <View style={styles.timelineLeft}>
-            <Skeleton
-                width={36}
-                height={36}
-                borderRadius={18}
-                style={active && styles.activeCircle}
-            />
-
-            {!active && <View style={styles.timelineLine} />}
-        </View>
-
-        <View style={{ flex: 1, gap: ms(5) }}>
-            <Skeleton width={'65%'} height={16} />
-            <Skeleton width={'35%'} height={12} />
-        </View>
     </View>
 );

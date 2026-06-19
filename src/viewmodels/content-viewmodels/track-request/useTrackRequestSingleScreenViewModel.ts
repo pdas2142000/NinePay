@@ -7,8 +7,8 @@ import {
     attachmentDataType,
     AttachmentModalType,
     RouteParams,
-    TimelineItem,
 } from '../../../models/content-models/track-request/TrackRequestSingle.model';
+import { useSingleTicketDetails } from '../../../services/content/track-request/trackRequest.query';
 
 /**Liabary */
 import { useRoute } from '@react-navigation/native';
@@ -17,11 +17,10 @@ import { useRoute } from '@react-navigation/native';
 import PhotoIcon from '@svgs/help-centre/photo.svg';
 import VideoIcon from '@svgs/help-centre/video.svg';
 import MicIcon from '@svgs/help-centre/mic.svg';
-import PendingIcon from '@svgs/pending.svg';
-import ProgressIcon from '@svgs/progress.svg';
-import CheckIcon from '@svgs/check-circle.svg';
-import { useSingleTicketDetails } from '../../../services/content/track-request/trackRequest.query';
+/**Hooks */
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
+import { colors } from '../../../theme';
+import { formatFileSize } from '../../../utils';
 
 /**Mian Export */
 const useTrackRequestSingleScreenViewModel = () => {
@@ -34,8 +33,6 @@ const useTrackRequestSingleScreenViewModel = () => {
         null,
     );
 
-    console.log('object', params?.id);
-
     const {
         data: singleTicketData,
         isLoading,
@@ -45,56 +42,34 @@ const useTrackRequestSingleScreenViewModel = () => {
 
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
 
-    const attachmentData: attachmentDataType[] = [
-        {
-            label: 'Photo',
-            Icon: PhotoIcon,
-            size: 18,
-            fileName: 'image.jpg',
-            fileSize: '5MB',
-        },
-        {
-            label: 'Video',
-            Icon: VideoIcon,
-            size: 23,
-            fileName: 'image.jpg',
-            fileSize: '5MB',
-        },
-        {
-            label: 'Audio',
-            Icon: MicIcon,
-            size: 20,
-            fileName: 'image.jpg',
-            fileSize: '5MB',
-        },
-    ];
+    const attachmentData: attachmentDataType[] =
+        singleTicketData?.attachments?.map((item) => ({
+            attachmentId: item.attachmentId,
+            fileType: item.fileType,
 
-    const ProgressData: TimelineItem[] = [
-        {
-            id: '1',
-            title: 'Install the app',
-            description: 'helo',
-            Icon: PendingIcon,
-            size: 20,
-            active: true,
-        },
-        {
-            id: '2',
-            title: 'Today: Get full Access',
-            description: 'helo',
-            Icon: ProgressIcon,
-            size: 20,
-            active: false,
-        },
-        {
-            id: '3',
-            title: 'Day 5: Trial Reminder',
-            description: 'helo',
-            Icon: CheckIcon,
-            size: 20,
-            active: false,
-        },
-    ];
+            label: (item.fileType === 'IMAGE'
+                ? 'Photo'
+                : item.fileType === 'VIDEO'
+                ? 'Video'
+                : 'Audio') as AttachmentModalType,
+
+            Icon:
+                item.fileType === 'IMAGE'
+                    ? PhotoIcon
+                    : item.fileType === 'VIDEO'
+                    ? VideoIcon
+                    : MicIcon,
+
+            size:
+                item.fileType === 'IMAGE'
+                    ? 18
+                    : item.fileType === 'VIDEO'
+                    ? 23
+                    : 20,
+
+            fileName: item.originalFilename,
+            fileSize: formatFileSize(item?.fileSizeBytes),
+        })) ?? [];
 
     const openModel = (
         type: AttachmentModalType,
@@ -103,6 +78,21 @@ const useTrackRequestSingleScreenViewModel = () => {
         setShowModal(true);
         setModalType(type);
         setSelectedAttachment(attachment);
+    };
+
+    const getStatusColor = (status: string) => {
+        switch (status) {
+            case 'PENDING':
+                return colors.np_orange;
+            case 'IN_PROGRESS':
+                return colors.np_primary;
+            case 'RESOLVED':
+                return colors.np_green;
+            case 'REJECTED':
+                return colors.np_error;
+            default:
+                return colors.np_gray;
+        }
     };
 
     return {
@@ -116,12 +106,12 @@ const useTrackRequestSingleScreenViewModel = () => {
         modalType,
         openModel,
         selectedAttachment,
-        ProgressData,
         isError,
         isLoading,
         refreshing,
         onRefresh,
         singleTicketData,
+        getStatusColor,
     };
 };
 

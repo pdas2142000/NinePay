@@ -10,35 +10,52 @@ export type RouteParams = RouteProp<
     'TrackRequestSingleScreen'
 >;
 
-export type AttachmentModalType = 'Photo' | 'Video' | 'Audio';
+export type AttachmentModalType = 'IMAGE' | 'VIDEO' | 'AUDIO';
 
 export interface attachmentDataType {
+    attachmentId: string;
+    fileType: string;
     label: AttachmentModalType;
     Icon?: React.ComponentType<any>;
     size?: number;
-    fileName?: string;
-    fileSize?: string;
-}
-
-export type TimelineItem = {
-    id: string;
-    title: string;
-    description: string;
-    Icon: React.ComponentType<any>;
-    size: number;
-    active?: boolean;
-};
-
-export interface ProgresRequestProps {
-    ProgressData: TimelineItem[];
-}
-
-export interface TimelineItemViewProps {
-    item: TimelineItem;
-    isLast: boolean;
+    fileName: string;
+    fileSize: string;
 }
 
 export interface IssueInfoBoxProps {
     title: string;
     value: string;
+}
+
+/**
+ * single get request
+ */
+export interface TicketAttachment {
+    attachmentId: string;
+    ticketId: string;
+    uploadedBy: string;
+    fileType: string;
+    originalFilename: string;
+    mimeType: string;
+    fileSizeBytes: number;
+    sha256Checksum: string;
+    uploadStatus: string;
+    cdnUrl: string;
+    createdAt: string;
+    ticketStatus: string;
+}
+
+export interface SingleTicketDetailsResponse {
+    ticketId: string;
+    ticketRef: string;
+    userId: string;
+    displayId: string;
+    category: string;
+    subCategory: string;
+    message: string;
+    adminRemarks: string;
+    status: string;
+    attachments: TicketAttachment[];
+    createdAt: string;
+    updatedAt: string;
 }

@@ -7,7 +7,6 @@ import useTrackRequestSingleScreenViewModel from '../../../../viewmodels/content
 import { TrackRequestSingleScreenStyles as styles } from './styles';
 import { colors, IconProps } from '../../../../theme';
 import ListData from './ListData';
-import ProgresRequest from './progres-request/ProgresRequest';
 import { IssueInfoBoxProps } from '../../../../models/content-models/track-request/TrackRequestSingle.model';
 import SingleDetailsSkeleton from './single-details-skeleton/SingleDetailsSkeleton';
 
@@ -22,6 +21,8 @@ import InternalError from '@comp/internal-error/InternalError';
 /**Icons */
 import CategoryIcon from '@svgs/category.svg';
 import ClipIcon from '@svgs/clip.svg';
+import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
+import { formatDate, formatText } from '../../../../utils';
 
 /**Main Export */
 const TrackRequestSingleScreen: React.FC = () => {
@@ -36,12 +37,12 @@ const TrackRequestSingleScreen: React.FC = () => {
         showModal,
         openModel,
         selectedAttachment,
-        ProgressData,
         isError,
         isLoading,
         onRefresh,
         refreshing,
-        // singleTicketData,
+        singleTicketData,
+        getStatusColor,
     } = useTrackRequestSingleScreenViewModel();
 
     return (
@@ -58,14 +59,6 @@ const TrackRequestSingleScreen: React.FC = () => {
                     refreshing: refreshing,
                     enableRefresh: true,
                     isScrollWhenLoading: isLoading,
-                    headerChildren: (
-                        <PluseButton
-                            {...{
-                                value: 'Status',
-                                color: colors.np_primary,
-                            }}
-                        />
-                    ),
                 }}
             >
                 {isLoading ? (
@@ -74,6 +67,33 @@ const TrackRequestSingleScreen: React.FC = () => {
                     <InternalError />
                 ) : (
                     <View style={styles.np_content_wrapper}>
+                        <View style={styles.np_status_container}>
+                            <View style={{ alignSelf: 'flex-start' }}>
+                                <PluseButton
+                                    {...{
+                                        value: formatText(
+                                            singleTicketData?.status ?? '--',
+                                        ),
+                                        color: getStatusColor(
+                                            singleTicketData?.status ?? '--',
+                                        ),
+                                    }}
+                                />
+                            </View>
+                            <Text style={styles.np_status_date}>
+                                {formatDate(
+                                    singleTicketData?.updatedAt,
+                                    'Do MMM YYYY hh:mm A',
+                                )}
+                            </Text>
+                        </View>
+                        <IssueInfoBox
+                            {...{
+                                title: 'Agent Remarks',
+                                value: singleTicketData?.adminRemarks ?? '--',
+                            }}
+                        />
+
                         <View style={styles.np_info_container}>
                             <View style={styles.np_header_box}>
                                 <CategoryIcon
@@ -88,20 +108,25 @@ const TrackRequestSingleScreen: React.FC = () => {
                                 <IssueInfoBox
                                     {...{
                                         title: 'Category',
-                                        value: 'Wallet',
+                                        value:
+                                            singleTicketData?.category?.toLocaleLowerCase() ??
+                                            '--',
                                     }}
                                 />
                                 <IssueInfoBox
                                     {...{
                                         title: 'Sub Category',
-                                        value: 'Money Not Received',
+                                        value:
+                                            formatText(
+                                                singleTicketData?.subCategory,
+                                            ) ?? '--',
                                     }}
                                 />
                             </View>
                             <IssueInfoBox
                                 {...{
                                     title: 'Description',
-                                    value: 'lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates, quam.',
+                                    value: singleTicketData?.message ?? '--',
                                 }}
                             />
                         </View>
@@ -115,32 +140,46 @@ const TrackRequestSingleScreen: React.FC = () => {
                                     Attachments
                                 </Text>
                             </View>
-                            {attachmentData?.map((item, index) => {
-                                return (
-                                    <ListItem
-                                        key={index}
-                                        {...{
-                                            isLeftBoxShow: true,
-                                            data: item,
-                                            onPress: () => {
-                                                openModel(item?.label, item);
-                                            },
-                                        }}
-                                    >
-                                        <ListData
+                            {attachmentData?.length === 0 ? (
+                                <View style={styles.np_no_attachment}>
+                                    <View style={styles.np_no_attachment_anim}>
+                                        <AnimatedLottie
                                             {...{
-                                                data: item,
+                                                source: require('../../../../assets/animation/no_attachment.json'),
                                             }}
                                         />
-                                    </ListItem>
-                                );
-                            })}
+                                    </View>
+                                    <Text style={styles.np_no_attachment_text}>
+                                        There are no attachments for this
+                                        request.
+                                    </Text>
+                                </View>
+                            ) : (
+                                attachmentData?.map((item, index) => {
+                                    return (
+                                        <ListItem
+                                            key={index}
+                                            {...{
+                                                isLeftBoxShow: true,
+                                                data: item,
+                                                onPress: () => {
+                                                    openModel(
+                                                        item?.label,
+                                                        item,
+                                                    );
+                                                },
+                                            }}
+                                        >
+                                            <ListData
+                                                {...{
+                                                    data: item,
+                                                }}
+                                            />
+                                        </ListItem>
+                                    );
+                                })
+                            )}
                         </View>
-                        <ProgresRequest
-                            {...{
-                                ProgressData,
-                            }}
-                        />
                     </View>
                 )}
             </ContentLayout>

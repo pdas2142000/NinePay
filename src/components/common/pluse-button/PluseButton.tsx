@@ -6,12 +6,14 @@ interface PluseButtonProps {
     value: string;
     color: string;
     size?: number;
+    children?: React.ReactNode;
 }
 
 const PluseButton: React.FC<PluseButtonProps> = ({
     value,
     color,
-    size = 6,
+    size = 7,
+    children,
 }) => {
     return (
         <View
@@ -22,6 +24,7 @@ const PluseButton: React.FC<PluseButtonProps> = ({
         >
             <Pulse size={size} color={color} />
             <Text style={[styles.np_status_text, { color }]}>{value}</Text>
+            {children}
         </View>
     );
 };
@@ -41,7 +44,7 @@ const styles = StyleSheet.create({
     np_status_text: {
         color: colors.np_white,
         fontFamily: fonts.Font_600,
-        fontSize: ms(11),
+        fontSize: ms(12),
         textTransform: 'capitalize',
     },
 });

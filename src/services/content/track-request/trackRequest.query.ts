@@ -1,10 +1,8 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { getSingleTicketRequest, getTicketRequest } from './trackRequest.api';
-import {
-    SingleTicketDetailsResponse,
-    TrackRequestFilterData,
-} from '../../../models/content-models/track-request/trackRequest.model';
+import { TrackRequestFilterData } from '../../../models/content-models/track-request/trackRequest.model';
 import { queryKeys } from '../../../services/config/queryKeys';
+import { SingleTicketDetailsResponse } from '../../../models/content-models/track-request/TrackRequestSingle.model';
 
 /**
  * Fetch support tickets with infinite pagination.

@@ -66,36 +66,3 @@ export interface TrackRequestFilterContentProps {
 //     currentPage: number;
 //     totalElements: number;
 // }
-
-/**
- * single get request
- */
-export interface TicketAttachment {
-    attachmentId: string;
-    ticketId: string;
-    uploadedBy: string;
-    fileType: string;
-    originalFilename: string;
-    mimeType: string;
-    fileSizeBytes: number;
-    sha256Checksum: string;
-    uploadStatus: string;
-    cdnUrl: string;
-    createdAt: string;
-    ticketStatus: string;
-}
-
-export interface SingleTicketDetailsResponse {
-    ticketId: string;
-    ticketRef: string;
-    userId: string;
-    displayId: string;
-    category: string;
-    subCategory: string;
-    message: string;
-    adminRemarks: string;
-    status: string;
-    attachments: TicketAttachment[];
-    createdAt: string;
-    updatedAt: string;
-}

@@ -1,10 +1,10 @@
 import { makeRequest } from '@comp/make-request/MakeRequest';
 import {
     SupportTicketListResponse,
-    SingleTicketDetailsResponse,
     TrackRequestFilterData,
 } from '../../../models/content-models/track-request/trackRequest.model';
 import { formatDate } from '../../../utils';
+import { SingleTicketDetailsResponse } from '../../../models/content-models/track-request/TrackRequestSingle.model';
 
 /**
  * Fetches support ticket requests for a specific user.

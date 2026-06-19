@@ -28,7 +28,7 @@ export const TrackRequestSingleScreenStyles = StyleSheet.create({
     },
     np_info_label: {
         fontFamily: fonts.Font_600,
-        fontSize: ms(14),
+        fontSize: ms(13),
         color: colors.np_text,
         textTransform: 'capitalize',
         textAlign: 'center',
@@ -47,10 +47,14 @@ export const TrackRequestSingleScreenStyles = StyleSheet.create({
         justifyContent: 'space-between',
         flexDirection: 'row',
         alignItems: 'center',
+        flexShrink: 1,
+    },
+    np_file_name_box: {
+        flexShrink: 1,
     },
     np_file_name_text: {
         fontFamily: fonts.Font_600,
-        fontSize: ms(13),
+        fontSize: ms(14),
         color: colors.np_text,
     },
     np_file_size_text: {
@@ -70,7 +74,7 @@ export const TrackRequestSingleScreenStyles = StyleSheet.create({
     },
     np_info_wrapper: {
         overflow: 'hidden',
-        borderRadius: ms(10),
+        borderRadius: ms(15),
         borderWidth: ms(1),
         borderColor: colors.np_text + '1A',
         flex: 1,
@@ -93,5 +97,48 @@ export const TrackRequestSingleScreenStyles = StyleSheet.create({
         justifyContent: 'space-between',
         gap: ms(10),
         flex: 1,
+    },
+
+    np_no_attachment: {
+        backgroundColor: colors.np_primary + '08',
+        borderRadius: ms(15),
+        overflow: 'hidden',
+        borderWidth: ms(1),
+        borderColor: colors.np_primary + '0D',
+        padding: ms(10),
+        gap: ms(5),
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_no_attachment_anim: {
+        width: ms(40),
+        height: ms(40),
+        overflow: 'hidden',
+    },
+    np_no_attachment_text: {
+        fontFamily: fonts.Font_600,
+        fontSize: ms(13),
+        color: colors.np_text + '99',
+        textAlign: 'center',
+        paddingBottom: ms(5),
+    },
+    np_status_container: {
+        backgroundColor: colors.np_primary + '08',
+        borderRadius: ms(15),
+        overflow: 'hidden',
+        borderWidth: ms(1),
+        borderColor: colors.np_primary + '0D',
+        padding: ms(10),
+        gap: ms(5),
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    np_status_date: {
+        fontFamily: fonts.Font_600,
+        fontSize: ms(13),
+        color: colors.np_text,
+        textTransform: 'capitalize',
+        textAlign: 'center',
     },
 });
