@@ -85,7 +85,7 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
                     );
                 }
             })}
-            <View style={styles.np_footer_wrapper}>
+            <View style={[styles.np_footer_wrapper, { gap: 3 }]}>
                 <Button
                     {...{
                         title: 'Next',
@@ -98,7 +98,7 @@ const UploadDocumentForm: React.FC<UploadDocumentFormProps> = ({
                     {...{
                         onPress: prevStep,
                         Color: colors.np_primary + '12',
-                        textColor: colors.np_secondary,
+                        textColor: colors.np_text + 'D9',
                         text: 'Go Back',
                     }}
                 />

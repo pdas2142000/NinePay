@@ -216,7 +216,12 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     </Text>
                 </View>
             </View>
-            <View style={styles.np_footer_wrapper}>
+            <View
+                style={[
+                    styles.np_footer_wrapper,
+                    { marginTop: ms(3), gap: ms(3) },
+                ]}
+            >
                 <Button
                     {...{
                         title: 'Submit',
@@ -229,7 +234,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     {...{
                         onPress: prevStep,
                         Color: colors.np_primary + '12',
-                        textColor: colors.np_secondary,
+                        textColor: colors.np_text + 'D9',
                         text: 'Go Back',
                     }}
                 />
@@ -266,7 +271,6 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                                 setIsDocumentReviewModal,
                             }}
                         />
-                        // <Text>helo</Text>
                     )}
                 </View>
             </ActionModal>

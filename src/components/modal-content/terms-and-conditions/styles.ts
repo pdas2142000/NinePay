@@ -6,6 +6,7 @@ export const TermsAndConditionsStyles = StyleSheet.create({
         width: '100%',
         flex: 1,
         backgroundColor: colors.np_white,
+        paddingBottom: ms(10),
     },
     np_pdf: {
         flex: 1,

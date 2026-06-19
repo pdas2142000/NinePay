@@ -96,6 +96,7 @@ export const RegisterScreenStyles = StyleSheet.create({
     },
     np_footer_wrapper: {
         marginBottom: ms(20),
+        marginTop: ms(-10),
     },
     np_text: {
         color: colors.np_gray,
