@@ -2,7 +2,7 @@ import { KeyboardAvoidingView, Platform } from 'react-native';
 import { Tab } from '../navigationTypes';
 import { BottomTabScreens } from '../helper';
 import { MyTabBar } from './customeTab/CustomeTab';
-import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { BottomTabBarProps } from '@react-navigation/bottom-tabs'
 
 const RenderTabBar = (props: BottomTabBarProps) => <MyTabBar {...props} />;
 

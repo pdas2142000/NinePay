@@ -35,7 +35,7 @@ export const OtpBuilder = (
             size: 20,
             length: 6,
             keyboardType: 'numeric',
-            isDisabled: false,
+            isDisabled: true,
         },
     ];
 };

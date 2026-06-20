@@ -12,7 +12,7 @@ export const handleApiError = (
 ) => {
     if (axios.isAxiosError(error)) {
         const responseData = error?.response?.data;
-        const statusCode = error?.response?.status;
+        const statusCode = error?.response?.status; 
 
         /**
          * Handle Internal Server Error
