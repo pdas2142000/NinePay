@@ -1,12 +1,19 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+apply plugin: 'com.google.gms.google-services'
+apply plugin: 'com.google.firebase.crashlytics'
 
 
 project.ext.envConfigFiles = [
-    debug: ".env",
-    release: ".env.production"
+    uatdebug: ".env",
+    uatrelease: ".env",
+
+    productiondebug: ".env.production",
+    productionrelease: ".env.production"
 ]
+
+apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 
 project.ext.react = [
     enableHermes: true
@@ -94,11 +101,13 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        
+        resValue "string", "build_config_package", "com.ninepay"
     }
     flavorDimensions "environment"
     productFlavors {
         uat {
-            dimension "environment"
+            dimension "environment" 
 
             applicationId "com.ninepayuat"
             versionNameSuffix "-uat"
@@ -144,5 +153,3 @@ dependencies {
         implementation jscFlavor
     }
 }
-
-apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"

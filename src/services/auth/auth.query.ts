@@ -154,7 +154,6 @@ export const useForcePasswordChangeQuery = () => {
     });
 };
 
-
 export const useOtpVerificationQuery = () => {
     return useMutation({
         mutationFn: (data: any) => OtpVerification(data),

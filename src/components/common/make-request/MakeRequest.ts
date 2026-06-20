@@ -1,5 +1,6 @@
 import { AxiosError, AxiosRequestConfig } from 'axios';
 import { API } from '../../../services/config/api';
+import { getBaseUrl } from '../../../services/config/serviceUrl';
 
 type ApiService = 'onboard' | 'wallet';
 
@@ -14,17 +15,20 @@ export const makeRequest = async <TResponse = unknown, TRequest = unknown>({
     data,
     ...config
 }: RequestConfig<TRequest>): Promise<TResponse> => {
+    const baseURL = getBaseUrl(service);
+
     try {
+        console.log('FULL URL →', `${baseURL}${url}`);
         const response = await API.request<TResponse>({
             ...config,
-            url: `/${service}${url}`,
+            baseURL,
+            url,
             data,
             headers: {
                 'Content-Type':
                     data instanceof FormData
                         ? 'multipart/form-data'
                         : 'application/json',
-
                 ...headers,
             },
         });

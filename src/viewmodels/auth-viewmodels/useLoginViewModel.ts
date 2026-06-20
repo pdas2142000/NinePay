@@ -87,7 +87,7 @@ const useLoginViewModel = () => {
                 }
             },
             onError: (error) => {
-                setTimeout(() => setOtpModal(false), 200);
+                setTimeout(() => setOtpModal(false), 1000);
                 handleApiError(error, showToast, 'Something went wrong.');
             },
         });

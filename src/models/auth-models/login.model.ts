@@ -32,3 +32,14 @@ interface PasswordField extends BaseField {
 }
 
 export type LoginBuilderItem = TextField | PasswordField;
+
+export interface LoginResponseType {
+    status: string;
+    username: string;
+    accessToken: string;
+    refreshToken: string;
+    idToken: string;
+    expiresIn: number;
+    session: string;
+    message: string;
+}

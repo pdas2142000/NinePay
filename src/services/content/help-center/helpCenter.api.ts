@@ -21,7 +21,7 @@ export const createSupportTicket = async ({
         url: `/api/v1/users/support/${userId}`,
         data,
     });
-};
+}; 
 
 export const addAttachments = async ({
     data,

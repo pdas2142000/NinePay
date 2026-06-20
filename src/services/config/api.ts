@@ -7,7 +7,6 @@ import {
 } from '../../storage/auth.storage';
 
 export const API = axios.create({
-    baseURL: config.API_URL,
     timeout: 30000,
     headers: { 'Content-Type': 'application/json' },
 });

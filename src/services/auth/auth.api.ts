@@ -1,6 +1,9 @@
 /*Local Import*/
 import { ForgotPayload } from '../../models/auth-models/forgot.model';
-import { LoginFormValues } from '../../models/auth-models/login.model';
+import {
+    LoginFormValues,
+    LoginResponseType,
+} from '../../models/auth-models/login.model';
 import { SetNewPasswordPayload } from '../../models/auth-models/setNewPassword.model';
 import {
     UserDocumentsResponse,
@@ -9,6 +12,7 @@ import {
 import { ProfileDetailsFormValues } from '../../models/auth-models/profileDetails.model';
 import { API, locationApi } from '../../services/config/api';
 import { ChangePasswordPayloadProps } from '../../models/auth-models/changePassword.model';
+import { makeRequest } from '@comp/make-request/MakeRequest';
 
 /**
  * get location by pincode
@@ -110,9 +114,15 @@ export const agreeDeclaration = async (id: string) => {
  * @param data
  * @returns
  */
-export const loginUser = async (data: LoginFormValues) => {
-    const response = await API.post('onboard/api/v1/auth/login', data);
-    return response.data;
+export const loginUser = async (
+    data: LoginFormValues,
+): Promise<LoginResponseType> => {
+    return makeRequest<LoginResponseType>({
+        service: 'onboard',
+        method: 'post',
+        url: '/api/v1/auth/login',
+        data,
+    });
 };
 
 /**

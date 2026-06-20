@@ -24,6 +24,7 @@ import { LogBox, StatusBar } from 'react-native';
 import { colors } from '../src/theme';
 import { AuthOtpProvider } from '../src/context/auth-otp-context/AuthOtpContext';
 import { WalletProvider } from './context/wallet-context/WalletContext';
+import { config } from './config/config';
 
 /**
  * App Entry Point
@@ -31,7 +32,7 @@ import { WalletProvider } from './context/wallet-context/WalletContext';
  */
 const App = () => {
     const [IsConnected, SetIsConnected] = useState<boolean | null>(true);
-    console.log(DeviceInfo.getBundleId());
+    console.log(DeviceInfo.getBundleId(), config?.API_URL);
 
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener((state) => {
@@ -87,61 +88,3 @@ const App = () => {
 };
 
 export default App;
-
-// /** Local Imports */
-// import ApiClient from "./api-client";
-// import { API_BASE_URL } from "./api-baseurl";
-
-// /** Libraries */
-// import { AxiosError, AxiosRequestConfig } from "axios";
-
-// /** Types */
-// export type ApiService = | "auth" | "wallet";
-
-// /** Types */
-// type RequestConfig<TRequest = unknown> = {
-//     service?: ApiService;
-//     requiresAuth?: boolean;
-// } & AxiosRequestConfig<TRequest>;
-
-// /** Main Export */
-// export const makeRequest = async <TResponse = unknown, TRequest = unknown>({
-//     service = "auth",
-//     requiresAuth = false,
-//     ...config
-// }: RequestConfig<TRequest>): Promise<TResponse> => {
-
-//     try {
-//         const response = await ApiClient.request<TResponse>({
-
-//             baseURL: API_BASE_URL[service],
-//             headers: {
-//                 requiresAuth,
-//                 ...config.headers,
-//             },
-//             ...config,
-//         });
-
-//         return response.data;
-
-//     } catch (error) {
-//         const err = error as AxiosError<{ message?: string }>;
-
-//         /** Backend response error */
-//         if (err.response?.data) {
-//             throw err.response.data;
-//         }
-
-//         /** Timeout */
-//         if (err.code === "ECONNABORTED") {
-//             throw {
-//                 message: "Request timeout. Please try again.",
-//             };
-//         }
-
-//         /** Network error */
-//         throw {
-//             message: "Network Error",
-//         };
-//     }
-// };
