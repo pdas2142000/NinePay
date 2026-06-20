@@ -1,4 +1,4 @@
-package com.ninepay
+package uat.com.ninepay
 
 import com.facebook.react.ReactPackage
 import com.facebook.react.bridge.NativeModule

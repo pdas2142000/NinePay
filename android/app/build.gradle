@@ -87,9 +87,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.ninepay"
+    namespace "uat.com.ninepay"
     defaultConfig {
-        applicationId "com.ninepay"
+        applicationId "uat.com.ninepay"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
