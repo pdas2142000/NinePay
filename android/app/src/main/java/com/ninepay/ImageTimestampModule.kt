@@ -1,4 +1,4 @@
-package uat.com.ninepay
+package com.ninepay
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory

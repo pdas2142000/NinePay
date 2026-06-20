@@ -7,6 +7,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import NetInfo from '@react-native-community/netinfo';
+import DeviceInfo from 'react-native-device-info';
 
 /** Local Imports */
 import NetworkErrorScreen from '../src/views/onboarding/network-error-screen';
@@ -30,6 +31,7 @@ import { WalletProvider } from './context/wallet-context/WalletContext';
  */
 const App = () => {
     const [IsConnected, SetIsConnected] = useState<boolean | null>(true);
+    console.log(DeviceInfo.getBundleId());
 
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener((state) => {

@@ -87,13 +87,28 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "uat.com.ninepay"
+    namespace "com.ninepay"
     defaultConfig {
-        applicationId "uat.com.ninepay"
+        applicationId "com.ninepay"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+    }
+    flavorDimensions "environment"
+    productFlavors {
+        uat {
+            dimension "environment"
+
+            applicationId "com.ninepayuat"
+            versionNameSuffix "-uat"
+        }
+
+        production {
+            dimension "environment"
+
+            applicationId "com.ninepay"
+        }
     }
     signingConfigs {
         debug {

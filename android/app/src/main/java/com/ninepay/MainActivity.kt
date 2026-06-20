@@ -1,4 +1,4 @@
-package uat.com.ninepay
+package com.ninepay
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
