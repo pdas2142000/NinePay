@@ -18,3 +18,9 @@ export interface ForgetBuilderItem {
     size?: number;
     type?: string;
 }
+
+export type ForgotResponse = {
+    status: string;
+    message: string;
+};
+

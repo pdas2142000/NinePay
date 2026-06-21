@@ -9,7 +9,8 @@
             "@svgs/*": ["./src/assets/svgs/*"],
             "@comp/*": ["./src/components/common/*"],
             "@layout/*": ["./src/components/layout/*"],
-            "@hooks/*": ["./src/hooks/*"]
+            "@hooks/*": ["./src/hooks/*"],
+            "@screens/*": ["./src/views/*"]
         },
         "ignoreDeprecations": "6.0"
     },

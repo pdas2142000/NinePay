@@ -41,3 +41,14 @@ export interface SetNewPasswordScreenProps {
         };
     };
 }
+
+export type SetNewPasswordResponse = {
+    status: string;
+    username: string;
+    accessToken: string;
+    refreshToken: string;
+    idToken: string;
+    expiresIn: number;
+    session: string;
+    message: string;
+};

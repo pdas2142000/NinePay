@@ -66,3 +66,10 @@ export interface extendedReviewData extends UserReviewResponse {
     phone: string;
     email: string;
 }
+
+export interface DeclarationResponse {
+    userId: string;
+    declarationAccepted: boolean;
+    declarationAcceptedAt: string; // ISO Date
+    registrationStatus: string;
+}

@@ -12,6 +12,7 @@ module.exports = {
                     '@comp': './src/components/common',
                     '@hooks': './src/hooks',
                     '@layout': './src/components/layout',
+                    '@screens': './src/views/',
                 },
             },
         ],

@@ -1,18 +1,29 @@
 /*Local Import*/
-import { ForgotPayload } from '../../models/auth-models/forgot.model';
+import {
+    ForgotPayload,
+    ForgotResponse,
+} from '../../models/auth-models/forgot.model';
 import {
     LoginFormValues,
     LoginResponseType,
 } from '../../models/auth-models/login.model';
-import { SetNewPasswordPayload } from '../../models/auth-models/setNewPassword.model';
 import {
+    SetNewPasswordPayload,
+    SetNewPasswordResponse,
+} from '../../models/auth-models/setNewPassword.model';
+import {
+    DeclarationResponse,
     UserDocumentsResponse,
     UserReviewResponse,
 } from '../../models/auth-models/documentReview.model';
-import { ProfileDetailsFormValues } from '../../models/auth-models/profileDetails.model';
-import { API, locationApi } from '../../services/config/api';
+import {
+    ProfileDetailsFormValues,
+    UserProfileResponse,
+} from '../../models/auth-models/profileDetails.model';
+import { locationApi } from '../../services/config/api';
 import { ChangePasswordPayloadProps } from '../../models/auth-models/changePassword.model';
 import { makeRequest } from '@comp/make-request/MakeRequest';
+import { DocumentResponse } from '../../models/auth-models/uploadDocument.model';
 
 /**
  * get location by pincode
@@ -31,9 +42,13 @@ export const getLocationByPincode = async (pincode: string) => {
  */
 export const registerUserPersonalDetails = async (
     data: ProfileDetailsFormValues,
-) => {
-    const response = await API.post('onboard/api/v1/users', data);
-    return response.data;
+): Promise<UserProfileResponse> => {
+    return makeRequest({
+        service: 'onboard',
+        method: 'post',
+        url: '/api/v1/users',
+        data,
+    });
 };
 
 /**
@@ -47,18 +62,16 @@ export const documentUpload = async (
     formData: FormData,
     userId: string,
     documentType: string,
-) => {
-    const response = await API.post(
-        `onboard/api/v1/kyc/${userId}/documents?documentType=${documentType}`,
-        formData,
-        {
-            headers: {
-                'Content-Type': 'multipart/form-data',
-            },
+): Promise<DocumentResponse> => {
+    return makeRequest<DocumentResponse>({
+        service: 'onboard',
+        method: 'post',
+        url: `/api/v1/kyc/${userId}/documents`,
+        params: {
+            documentType,
         },
-    );
-
-    return response.data;
+        data: formData,
+    });
 };
 
 /**
@@ -69,8 +82,11 @@ export const documentUpload = async (
 export const userDocuments = async (
     userId: string,
 ): Promise<UserDocumentsResponse> => {
-    const response = await API.get(`onboard/api/v1/kyc/${userId}`);
-    return response.data;
+    return makeRequest<UserDocumentsResponse>({
+        service: 'onboard',
+        method: 'get',
+        url: `/api/v1/kyc/${userId}`,
+    });
 };
 
 /**
@@ -81,8 +97,11 @@ export const userDocuments = async (
 export const userInformation = async (
     userId: string,
 ): Promise<UserReviewResponse> => {
-    const response = await API.get(`onboard/api/v1/users/${userId}`);
-    return response.data;
+    return makeRequest<UserReviewResponse>({
+        service: 'onboard',
+        method: 'get',
+        url: `/api/v1/users/${userId}`,
+    });
 };
 
 /**
@@ -91,10 +110,11 @@ export const userInformation = async (
  * @returns
  */
 export const userSingleDocument = async (id: string): Promise<Blob> => {
-    const response = await API.get(
-        `onboard/api/v1/kyc/document/${id}/presigned-url`,
-    );
-    return response.data;
+    return makeRequest<Blob>({
+        service: 'onboard',
+        method: 'get',
+        url: `/api/v1/kyc/document/${id}/presigned-url`,
+    });
 };
 
 /**
@@ -102,11 +122,14 @@ export const userSingleDocument = async (id: string): Promise<Blob> => {
  * @param id
  * @returns
  */
-export const agreeDeclaration = async (id: string) => {
-    const response = await API.post(
-        `onboard/api/v1/users/${id}/agree-declaration`,
-    );
-    return response.data;
+export const agreeDeclaration = async (
+    id: string,
+): Promise<DeclarationResponse> => {
+    return makeRequest({
+        service: 'onboard',
+        method: 'post',
+        url: `/api/v1/users/${id}/agree-declaration`,
+    });
 };
 
 /**
@@ -130,9 +153,15 @@ export const loginUser = async (
  * @param data
  * @returns
  */
-export const ForgetPasswordUser = async (data: ForgotPayload) => {
-    const response = await API.post('onboard/api/v1/forget-password/otp', data);
-    return response.data;
+export const ForgetPasswordUser = async (
+    data: ForgotPayload,
+): Promise<ForgotResponse> => {
+    return makeRequest({
+        service: 'onboard',
+        method: 'post',
+        url: '/api/v1/forget-password/otp',
+        data,
+    });
 };
 
 /**
@@ -140,12 +169,15 @@ export const ForgetPasswordUser = async (data: ForgotPayload) => {
  * @param data
  * @returns
  */
-export const SetNewPassword = async (data: SetNewPasswordPayload) => {
-    const response = await API.post(
-        'onboard/api/v1/forget-password/confirm',
+export const SetNewPassword = async (
+    data: SetNewPasswordPayload,
+): Promise<ForgotResponse> => {
+    return makeRequest({
+        service: 'onboard',
+        method: 'post',
+        url: '/api/v1/forget-password/confirm',
         data,
-    );
-    return response.data;
+    });
 };
 
 /**
@@ -153,9 +185,15 @@ export const SetNewPassword = async (data: SetNewPasswordPayload) => {
  * @param data
  * @returns
  */
-export const ForcePasswordChange = async (data: ChangePasswordPayloadProps) => {
-    const response = await API.post('onboard/api/v1/auth/set-password', data);
-    return response.data;
+export const ForcePasswordChange = async (
+    data: ChangePasswordPayloadProps,
+): Promise<SetNewPasswordResponse> => {
+    return makeRequest<SetNewPasswordResponse>({
+        service: 'onboard',
+        method: 'post',
+        url: '/api/v1/auth/set-password',
+        data,
+    });
 };
 
 /**
@@ -163,7 +201,18 @@ export const ForcePasswordChange = async (data: ChangePasswordPayloadProps) => {
  * @param data
  * @returns
  */
-export const OtpVerification = async (data: any) => {
-    const response = await API.post('onboard/api/v1/auth/verify-otp', data);
-    return response.data;
+// export const OtpVerification = async (data: any) => {
+//     const response = await API.post('onboard/api/v1/auth/verify-otp', data);
+//     return response.data;
+// };
+
+export const OtpVerification = async (
+    data: any,
+): Promise<SetNewPasswordResponse> => {
+    return makeRequest<SetNewPasswordResponse>({
+        service: 'onboard',
+        method: 'post',
+        url: '/api/v1/auth/verify-otp',
+        data,
+    });
 };

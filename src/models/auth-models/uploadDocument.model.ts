@@ -17,3 +17,15 @@ export interface UploadDocumentPayload {
     formData: FormData;
     documentType: string;
 }
+
+export interface DocumentResponse {
+    documentId: string;
+    kycId: string;
+    documentType: string;
+    originalFilename: string;
+    mimeType: string;
+    fileSizeBytes: number;
+    sha256Checksum: string;
+    uploadedAt: string; // ISO Date
+    registrationStatus: string;
+}
