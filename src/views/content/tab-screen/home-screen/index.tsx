@@ -10,7 +10,7 @@ import PopularServices from './popular-services/PopularServices';
 import AppFooter from '../../../../components/common/app-footer/AppFooter';
 
 /**Components */
-import AnimateView from '../../../../components/common/animate-view/AnimateView';
+import AnimateView from '@comp/animate-view/AnimateView';
 
 /**Liabarys */
 import useHomeViewModels from '../../../../viewmodels/content-viewmodels/home/useHomeViewModels';

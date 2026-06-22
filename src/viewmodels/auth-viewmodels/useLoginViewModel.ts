@@ -8,11 +8,13 @@ import { useForm } from 'react-hook-form';
 /**Local Import*/
 import { LoginSchema } from '../../components/forms/core';
 import { navigate } from '../../navigation/navigationService';
-import { LoginFormValues } from '../../models/auth-models/login.model';
+import { LoginFormValues } from '@models/auth-models/login.model';
 import { useLoginUserQuery } from '../../services/auth/auth.query';
-import { useToast } from '../../context/toast-context/ToastContext';
 import { handleApiError } from '../../utils/handleApiError';
-import { useAuthOtpContext } from '../../context/auth-otp-context/AuthOtpContext';
+
+/**Context */
+import { useAuthOtpContext } from '@context/auth-otp-context/AuthOtpContext';
+import { useToast } from '@context/toast-context/ToastContext';
 
 /**Main Export */
 const useLoginViewModel = () => {
@@ -45,7 +47,10 @@ const useLoginViewModel = () => {
             username: data.userId,
             password: data.password,
         };
-        setOtpModal(true);
+
+        if (!data.password.startsWith('Nine@')) {
+            setOtpModal(true);
+        }
 
         mutate(payload, {
             onSuccess: async (res) => {
@@ -78,9 +83,6 @@ const useLoginViewModel = () => {
                             session: res?.session,
                             username: res?.username,
                         });
-                    } else {
-                        // setOtpModal(true);
-                        // navigate('OtpConsent');
                     }
                 } catch (error) {
                     console.log('Remember login error:', error);

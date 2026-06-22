@@ -1,7 +1,7 @@
 export interface OtpScreenProps {
     isFourcedPassword?: boolean;
     isForgotPassword?: boolean;
-    otpModal?: boolean;
+    isOtpLoading?: boolean;
 }
 
 export interface OtpFormValues {

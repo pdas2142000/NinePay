@@ -5,18 +5,18 @@ import React from 'react';
 /*Local Import*/
 import { OtpScreenStyles as styles } from './styles';
 import { OtpBuilder } from '../../../components/forms/core';
-import { OtpScreenProps } from '../../../models/auth-models/otp.model';
+import { OtpScreenProps } from '@models/auth-models/otp.model';
 
 /**Components */
 import { InputForm } from '../../../components/forms/fields';
-import Button from '../../../components/common/button/Button';
-import useOtpViewModel from '../../../viewmodels/auth-viewmodels/useOtpViewModel';
+import Button from '@comp/button/Button';
+import useOtpViewModel from '@viewmodels/auth-viewmodels/useOtpViewModel';
 
 /**Main export*/
 const OtpScreen: React.FC<OtpScreenProps> = ({
     isFourcedPassword,
     isForgotPassword,
-    otpModal
+    isOtpLoading,
 }) => {
     /**
      * OTP ViewModel
@@ -33,16 +33,19 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
         isResendPending,
     } = useOtpViewModel({
         isForgotPassword,
-        otpModal
     });
 
     return (
         <View style={styles.np_container}>
-            <Text style={styles.np_text}>
-                We’ve sent a verification code to your registered mobile number
-                ending in {maskedNumber}. Please enter the OTP below to
-                continue.
-            </Text>
+            {isOtpLoading ? (
+                <Text style={styles.np_text}>Please wait, sending OTP...</Text>
+            ) : (
+                <Text style={styles.np_text}>
+                    We’ve sent a verification code to your registered mobile
+                    number ending in {maskedNumber}. Please enter the OTP below
+                    to continue.
+                </Text>
+            )}
             {OtpBuilder(control).map((item, index) => {
                 if (item.type === 'text') {
                     return <InputForm key={index} {...item} />;

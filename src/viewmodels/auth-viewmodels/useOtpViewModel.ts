@@ -6,10 +6,7 @@ import { maskPhoneNumber } from '../../utils/maskPhone';
 import { useAuth } from '../../context/auth-context/AuthContext';
 import { useToast } from '../../context/toast-context/ToastContext';
 import { OtpSchema } from '../../components/forms/core';
-import {
-    OtpFormValues,
-    OtpScreenProps,
-} from '../../models/auth-models/otp.model';
+import { OtpFormValues, OtpScreenProps } from '@models/auth-models/otp.model';
 import {
     useLoginUserQuery,
     useOtpVerificationQuery,
@@ -26,7 +23,7 @@ import {
 } from '@eabdullazyanov/react-native-sms-user-consent';
 
 /**Main Export */
-const useOtpViewModel = ({ isForgotPassword, otpModal }: OtpScreenProps) => {
+const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
     /**
      * Form Hook
      */
@@ -110,8 +107,9 @@ const useOtpViewModel = ({ isForgotPassword, otpModal }: OtpScreenProps) => {
                 if (isForgotPassword) {
                 }
                 const token = res?.accessToken;
+                if (!token) return;
                 login({
-                    token: token || null,
+                    token,
                     user: res || null,
                 });
                 showToast('success', 'OTP verified successfully');
@@ -135,11 +133,6 @@ const useOtpViewModel = ({ isForgotPassword, otpModal }: OtpScreenProps) => {
     }, [authData?.phoneNumber]);
 
     useEffect(() => {
-        /**
-         * Execute only when OTP modal is open
-         */
-        if (!otpModal) return;
-
         /**
          * Start SMS Consent Listener
          */
@@ -175,7 +168,7 @@ const useOtpViewModel = ({ isForgotPassword, otpModal }: OtpScreenProps) => {
         return () => {
             stopListening();
         };
-    }, [otpModal, setValue]);
+    }, [setValue]);
 
     return {
         control,
