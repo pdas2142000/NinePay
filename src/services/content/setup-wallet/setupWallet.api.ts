@@ -1,5 +1,8 @@
-import { WalletSetupRequestPayload } from '../../../models/content-models/setupYourWallet';
-import { API } from '../../config/api';
+import { makeRequest } from '@comp/make-request/MakeRequest';
+import {
+    WalletSetupRequestPayload,
+    WalletSubmissionDocumentResponse,
+} from '@models/content-models/setupYourWallet';
 
 /**
  * set up wallet
@@ -10,12 +13,16 @@ import { API } from '../../config/api';
 export const setUpWallet = async (
     data: WalletSetupRequestPayload,
     userId: string,
-) => {
-    const response = await API.post(
-        `wallet/api/v1/users/wallet/activation?userId=${userId}`,
+): Promise<WalletSetupRequestPayload> => {
+    return makeRequest<WalletSetupRequestPayload>({
+        service: 'wallet',
+        method: 'post',
+        url: '/api/v1/users/wallet/activation',
+        params: {
+            userId,
+        },
         data,
-    );
-    return response.data;
+    });
 };
 
 /**
@@ -29,15 +36,11 @@ export const setUpWalletDocument = async (
     data: FormData,
     userId: string,
     walletSubmissionId: string,
-) => {
-    const response = await API.post(
-        `wallet/api/v1/users/wallet/${userId}/${walletSubmissionId}`,
+): Promise<WalletSubmissionDocumentResponse> => {
+    return makeRequest<WalletSubmissionDocumentResponse>({
+        service: 'wallet',
+        method: 'post',
+        url: `/api/v1/users/wallet/${userId}/${walletSubmissionId}`,
         data,
-        {
-            headers: {
-                'Content-Type': 'multipart/form-data',
-            },
-        },
-    );
-    return response.data;
+    });
 };

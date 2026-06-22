@@ -4,9 +4,9 @@ import {
     getSingleTicketRequest,
     getTicketRequest,
 } from './trackRequest.api';
-import { TrackRequestFilterData } from '../../../models/content-models/track-request/trackRequest.model';
+import { TrackRequestFilterData } from '@models/content-models/track-request/trackRequest.model';
 import { queryKeys } from '../../../services/config/queryKeys';
-import { SingleTicketDetailsResponse } from '../../../models/content-models/track-request/TrackRequestSingle.model';
+import { SingleTicketDetailsResponse } from '@models/content-models/track-request/TrackRequestSingle.model';
 
 /**
  * Fetch support tickets with infinite pagination.

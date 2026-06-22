@@ -9,3 +9,4 @@ export const useWalletStatus = (userId: string) => {
         enabled: !!userId,
     });
 };
+ 

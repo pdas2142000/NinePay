@@ -1,10 +1,10 @@
 import { useAuth } from '../../../context/auth-context/AuthContext';
 import useScrollToTopOnFocus from '../../../hooks/useScrollToTopOnFocus';
-import { useWalletStatus } from '../../../services/content/home-service/home.query';
+import { useWalletStatus } from '../../../services/content/home/home.query';
 import useScrollHandler from '../../../hooks/useScrollHandler';
 import combineLoading from '../../../utils/combineLoading';
 import { useEffect } from 'react';
-import { useWallet } from '../../../context/wallet-context/WalletContext';
+import { useWallet } from '@context/wallet-context/WalletContext';
 
 const useWalletInfoViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -39,7 +39,7 @@ const useWalletInfoViewModel = () => {
         onScroll,
         refreshWalletStatus,
         walletDetails,
-        isWalletApproved
+        isWalletApproved,
     };
 };
 

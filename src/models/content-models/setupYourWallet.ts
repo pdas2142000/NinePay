@@ -70,3 +70,19 @@ interface BusinessDetails {
     longitude: number;
     isGstRegistered: boolean;
 }
+
+export type WalletSubmissionDocumentResponse = {
+    walletSubmissionId: string;
+    userId: string;
+    walletId: string;
+    s3Bucket: string;
+    s3Key: string;
+    originalFilename: string;
+    mimeType: string;
+    fileSizeBytes: number;
+    sha256Checksum: string;
+    uploadedAt: string; // ISO Date string
+    documentType: string;
+    documentId: string;
+    rechargeRequestId: string;
+};

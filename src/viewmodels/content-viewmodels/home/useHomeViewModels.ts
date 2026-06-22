@@ -4,7 +4,7 @@ import { StatusBar } from 'react-native';
 
 /*Local Import*/
 import { colors } from '../../../theme';
-import { useWalletStatus } from '../../../services/content/home-service/home.query';
+import { useWalletStatus } from '../../../services/content/home/home.query';
 import { useAuth } from '../../../context/auth-context/AuthContext';
 import { useAnimatedHeader } from '../../../hooks/useAnimatedHeader';
 import { usePullToRefresh } from '../../../hooks/usePullToRefresh';
