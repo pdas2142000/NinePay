@@ -44,7 +44,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
     screenName,
 }) => {
     return (
-        <KeyboardAvoidingView
+        <KeyboardAvoidingView 
             style={styles.np_container}
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >

@@ -1,5 +1,5 @@
 /**React Imports */
-import { View, ScrollView } from 'react-native';
+import { View, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
@@ -28,8 +28,15 @@ const RegisterScreen: React.FC = () => {
     } = useRegisterViewModel();
 
     return (
-        <View style={styles.np_container}>
-            <ScrollView ref={scrollRef} showsVerticalScrollIndicator={false}>
+        <KeyboardAvoidingView
+            style={styles.np_container}
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
+            <ScrollView
+                ref={scrollRef}
+                showsVerticalScrollIndicator={false}
+                keyboardShouldPersistTaps="handled"
+            >
                 <View style={styles.np_header_wrapper}>
                     <RegisterHeader currentStep={step} />
                 </View>
@@ -55,7 +62,7 @@ const RegisterScreen: React.FC = () => {
                     </>
                 </View>
             </ScrollView>
-        </View>
+        </KeyboardAvoidingView>
     );
 };
 
