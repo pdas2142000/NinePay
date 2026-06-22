@@ -13,7 +13,7 @@ import ContentLayout from '../../../../components/layout/content-layout/ContentL
 import ListItem from '@comp/list-item/ListItem';
 
 /**Mian Export */
-const ContactUsScreen = () => {
+const ContactUsScreen: React.FC = () => {
     const { scrollY, onScroll, scrollRef, contactOption, handdleClickAction } =
         useContactUsViewModel();
     return (

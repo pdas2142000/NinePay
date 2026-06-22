@@ -63,6 +63,7 @@ const AuthStackScreens = [
     ['ThankYouScreen', ThankYouScreen],
     ['ChangePasswordScreen', ChangePasswordScreen],
     ['SetNewPasswordScreen', SetNewPasswordScreen],
+    ['ContactUsScreen', ContactUsScreen],
 ] as const;
 
 /**

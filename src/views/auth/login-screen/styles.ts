@@ -41,4 +41,23 @@ export const LoginScreenStyles = StyleSheet.create({
         textDecorationLine: 'underline',
         textDecorationColor: colors.np_orange + '8A',
     },
+    np_footer_container: {
+        alignItems: 'center',
+        marginVertical: ms(10),
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: ms(5),
+    },
+    np_text: {
+        color: colors.np_gray,
+        fontSize: ms(14),
+        fontFamily: fonts.Font_400,
+    },
+    np_link: {
+        color: colors.np_primary,
+        fontSize: ms(14),
+        fontFamily: fonts.Font_600,
+        textDecorationLine: 'underline',
+        textDecorationColor: colors.np_primary,
+    },
 });

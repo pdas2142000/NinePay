@@ -11,6 +11,7 @@ import useLoginViewModel from '@viewmodels/auth-viewmodels/useLoginViewModel';
 import Button from '@comp/button/Button';
 import ActionModal from '@comp/action-modal/ActionModal';
 import OtpScreen from '@screens/auth/otp-screen';
+import { navigate } from '../../../navigation/navigationService';
 
 /*Main export*/
 const LoginForm: React.FC = () => {
@@ -51,6 +52,17 @@ const LoginForm: React.FC = () => {
                     disabled: isPending,
                 }}
             />
+            <View style={styles.np_footer_container}>
+                <Text style={styles.np_text}>Need help?</Text>
+                <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={() => {
+                        navigate('ContactUsScreen');
+                    }}
+                >
+                    <Text style={styles.np_link}>Contact us.</Text>
+                </TouchableOpacity>
+            </View>
             <ActionModal
                 {...{
                     isModalVisible: otpModal,
