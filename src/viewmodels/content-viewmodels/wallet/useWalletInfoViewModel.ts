@@ -5,27 +5,52 @@ import useScrollHandler from '../../../hooks/useScrollHandler';
 import combineLoading from '../../../utils/combineLoading';
 import { useEffect } from 'react';
 import { useWallet } from '@context/wallet-context/WalletContext';
+import { useTransactionHistory } from '../../../services/content/history/history.query';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 
 const useWalletInfoViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
-
     const { setWalletDetails, walletDetails } = useWallet();
-
-    const isWalletApproved = walletDetails?.walletUserStatus === 'APPROVED';
+    const { userId } = useAuth();
 
     useScrollToTopOnFocus(scrollRef);
 
-    const { extractUserData } = useAuth();
+    const isWalletApproved = walletDetails?.walletUserStatus === 'APPROVED';
 
-    const userId = extractUserData()?.['custom:user_id'] || '';
+    /**
+     * Wallet Status 
+     */
     const {
         data: walletStatusData,
         refetch: refreshWalletStatus,
         isLoading: walletLoading,
     } = useWalletStatus(userId);
 
+    /**
+     * Transaction History
+     */
+    const {
+        data: transactionHistoryData,
+        isLoading: transactionHistoryLoading,
+        refetch: refetchTransactionHistory,
+    } = useTransactionHistory({ userId });
+
+    /**
+     * Wallet Loading
+     */
     const WalletLoading = combineLoading(walletLoading);
 
+    /**
+     * Pull to refresh
+     */
+    const { refreshing, onRefresh } = usePullToRefresh([
+        refreshWalletStatus,
+        refetchTransactionHistory,
+    ]);
+
+    /**
+     * Set wallet details
+     */
     useEffect(() => {
         if (walletStatusData) {
             setWalletDetails(walletStatusData);
@@ -37,9 +62,14 @@ const useWalletInfoViewModel = () => {
         WalletLoading,
         scrollY,
         onScroll,
-        refreshWalletStatus,
+        onRefresh,
+        refreshing,
         walletDetails,
         isWalletApproved,
+
+        //Transactions history
+        transactionHistoryData,
+        transactionHistoryLoading,
     };
 };
 

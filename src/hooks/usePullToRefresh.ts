@@ -44,7 +44,9 @@ export const usePullToRefresh = (
         try {
             setRefreshing(true);
 
-            await Promise.all(refreshFunctions.map((refreshFn) => refreshFn()));
+            await Promise.allSettled(
+                refreshFunctions.map((refreshFn) => refreshFn()),
+            );
         } catch (error) {
             console.error('Refresh Error:', error);
         } finally {

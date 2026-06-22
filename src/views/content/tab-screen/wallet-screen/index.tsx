@@ -7,7 +7,7 @@ import { WalletScreenStyles as styles } from './styles';
 import WalletInfoCard from './wallet-info-card/WalletInfoCard';
 import ServiceCard from './service-cards/ServiceCard';
 import Transactions from './transactions/Transactions';
-import useWalletInfoViewModel from '../../../../viewmodels/content-viewmodels/wallet/useWalletInfoViewModel';
+import useWalletInfoViewModel from '@viewmodels/content-viewmodels/wallet/useWalletInfoViewModel';
 import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
 import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
 
@@ -23,9 +23,12 @@ const WalletScreen: React.FC = () => {
         scrollRef,
         onScroll,
         scrollY,
-        refreshWalletStatus,
+        onRefresh,
+        refreshing,
         walletDetails,
         isWalletApproved,
+        transactionHistoryData,
+        transactionHistoryLoading,
     } = useWalletInfoViewModel();
 
     return (
@@ -37,7 +40,8 @@ const WalletScreen: React.FC = () => {
                 isScrollWhenLoading: WalletLoading,
                 hideHeader: true,
                 enableRefresh: true,
-                onRefresh: refreshWalletStatus,
+                onRefresh: onRefresh,
+                refreshing: refreshing,
             }}
         >
             <View style={styles.np_container}>
@@ -58,7 +62,12 @@ const WalletScreen: React.FC = () => {
                         <ServiceCard />
 
                         {/* Transactions */}
-                        <Transactions />
+                        <Transactions
+                            {...{
+                                transactionHistoryData,
+                                transactionHistoryLoading,
+                            }}
+                        />
 
                         {/* App Footer */}
                         <AppFooter />

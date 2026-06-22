@@ -2,7 +2,7 @@
 import { Linking } from 'react-native';
 
 /**Local Import */
-import { ContactOptionType } from '../../../models/content-models/contact-us/contactUs.model';
+import { ContactOptionType } from '@models/content-models/contact-us/contactUs.model';
 
 /**Icons */
 import EmailIcon from '@svgs/contact-us/email.svg';
@@ -18,8 +18,8 @@ const useContactUsViewModel = () => {
         {
             type: 'email',
             title: 'Email Us',
-            value: 'support@example.com',
-            action: 'mailto:support@example.com',
+            value: 'support@ninepay.in',
+            action: 'mailto:support@ninepay.in',
             Icon: EmailIcon,
             size: 20,
         },
@@ -27,7 +27,7 @@ const useContactUsViewModel = () => {
             type: 'call',
             title: 'Call Us',
             value: '+91 9831738630',
-            action: 'tel:+911234567890',
+            action: 'tel:+919831738630',
             Icon: PhoneCallIcon,
             size: 19,
         },

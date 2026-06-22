@@ -10,18 +10,20 @@ import List from '../../../../../components/common/list/List';
 import ListHeader from '../../../../../components/common/list-header/ListHeader';
 import AnimateView from '../../../../../components/common/animate-view/AnimateView';
 import { navigate } from '../../../../../navigation/navigationService';
-import { useTransactionHistory } from '../../../../../services/content/history/history.query';
-import { useAuth } from '../../../../../context/auth-context/AuthContext';
 import LoaderBox from '@comp/loader-box/LoaderBox';
 import NotFound from '@comp/not-found/NotFound';
+import { TransactionHistoryResponse } from '@models/content-models/history/history.modal';
+
+type TransactionsProps = {
+    transactionHistoryData?: TransactionHistoryResponse;
+    transactionHistoryLoading: boolean;
+};
 
 /**Main Export */
-const Transactions: React.FC = () => {
-    const { userId } = useAuth();
-    const {
-        data: transactionHistoryData,
-        isLoading: transactionHistoryLoading,
-    } = useTransactionHistory({ userId });
+const Transactions: React.FC<TransactionsProps> = ({
+    transactionHistoryData,
+    transactionHistoryLoading,
+}) => {
     return (
         <>
             <ListHeader
