@@ -12,20 +12,20 @@ import {
     userDocuments,
     userInformation,
     userSingleDocument,
-} from './auth.api';
+} from '@services/auth/auth.api';
 import {
     UserDocumentsResponse,
     UserReviewResponse,
-} from '../../models/auth-models/documentReview.model';
+} from '@models/auth-models/documentReview.model';
 import {
     UploadDocumentPayload,
     UseUploadDocumentsProps,
-} from '../../models/auth-models/uploadDocument.model';
-import { ProfileDetailsFormValues } from '../../models/auth-models/profileDetails.model';
-import { ForgotPayload } from '../../models/auth-models/forgot.model';
-import { SetNewPasswordPayload } from '../../models/auth-models/setNewPassword.model';
-import { LoginFormValues } from '../../models/auth-models/login.model';
-import { ChangePasswordPayloadProps } from '../../models/auth-models/changePassword.model';
+} from '@models/auth-models/uploadDocument.model';
+import { ProfileDetailsFormValues } from '@models/auth-models/profileDetails.model';
+import { ForgotPayload } from '@models/auth-models/forgot.model';
+import { SetNewPasswordPayload } from '@models/auth-models/setNewPassword.model';
+import { LoginFormValues } from '@models/auth-models/login.model';
+import { ChangePasswordPayloadProps } from '@models/auth-models/changePassword.model';
 
 /**
  * get location by pincode

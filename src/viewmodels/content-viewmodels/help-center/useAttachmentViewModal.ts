@@ -1,28 +1,47 @@
-import { useForm } from 'react-hook-form';
-import { navigate } from '../../../navigation/navigationService';
+/**React Imports */
 import { useState } from 'react';
+
+/** Liabary*/
+import { useForm } from 'react-hook-form';
+
+/**Services */
+import { navigate } from '../../../navigation/navigationService';
+
+/**Local Import */
 import { useAddAttachments } from '../../../services/content/help-center/helpCenter.query';
 
+/**Main Export */
 const useAttachmentViewModal = (
     ticketId: string | null,
     ticketRef: string | null,
 ) => {
+    /**
+     * States
+     */
     const [showModal, setShowModal] = useState<boolean>(false);
     const [uploadedTypes, setUploadedTypes] = useState<string[]>([]);
     const [uploadingField, setUploadingField] = useState<string | null>(null);
 
+    /**
+     * APIs
+     */
     const { control, handleSubmit, watch, setValue, setError, clearErrors } =
         useForm();
-
     const { mutate: addAttachments, isPending: addAttachmentsPending } =
         useAddAttachments();
 
+    /**
+     * Remove uploaded state
+     */
     const removeUploadedState = (type: string) => {
         setUploadedTypes((prev) => prev.filter((item) => item !== type));
 
         clearErrors(type);
     };
 
+    /**
+     * On Submit Handler
+     */
     const onSubmit = (type: string) =>
         handleSubmit((data: any) => {
             const selectedFile = data?.[type];
@@ -61,6 +80,9 @@ const useAttachmentViewModal = (
             );
         });
 
+    /**
+     * Upload Handler
+     */
     const handleUpload = async (fieldName: string) => {
         try {
             setUploadingField(fieldName);
@@ -71,6 +93,10 @@ const useAttachmentViewModal = (
         }
     };
 
+    /**
+     * Validate Attachments
+     * @returns
+     */
     const validateAttachments = () => {
         const fields = ['image', 'video', 'audio'];
 
@@ -101,6 +127,9 @@ const useAttachmentViewModal = (
         return hasAtLeastOne && isValid;
     };
 
+    /**
+     * On Next Handler
+     */
     const onNext = () => {
         const valid = validateAttachments();
 
@@ -117,6 +146,9 @@ const useAttachmentViewModal = (
         }
     };
 
+    /**
+     * Not Attachment Added
+     */
     const NotAttachmentAdded = () => {
         setShowModal(false);
         navigate('ThankYouScreen', {

@@ -6,15 +6,15 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
-import { ChangePasswordSchema } from '../../components/forms/core/form-schemas/changePasswordSchema';
+import { ChangePasswordSchema } from '@formsCore/form-schemas/changePasswordSchema';
 
 /**Types */
 import {
     ChangePasswordFormProps,
     ChangePasswordFormValues,
-} from '../../models/auth-models/changePassword.model';
-import { useForcePasswordChangeQuery } from '../../services/auth/auth.query';
-import { useToast } from '../../context/toast-context/ToastContext';
+} from '@models/auth-models/changePassword.model';
+import { useForcePasswordChangeQuery } from '@services/auth/auth.query';
+import { useToast } from '@context/toast-context/ToastContext';
 
 /**Main Export */
 const useChangePasswordViewModel = ({

@@ -14,6 +14,9 @@
             "@models/*": ["./src/models/*"],
             "@viewmodels/*": ["./src/viewmodels/*"],
             "@context/*": ["./src/context/*"],
+            "@formsCore/*": ["./src/components/forms/core/*"],
+            "@formsField/*": ["./src/components/forms/fields/*"],
+            "@services/*": ["./src/services/*"]
         },
         "ignoreDeprecations": "6.0"
     },

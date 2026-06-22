@@ -3,8 +3,8 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 /*Local Import*/
 import { LoginScreenStyles as styles } from './styles';
-import { InputForm } from '../../../components/forms/fields';
-import { LoginBuilder } from '../../../components/forms/core';
+import { InputForm } from '@formsField/input-form/InputForm';
+import { LoginBuilder } from '@formsCore/form-builders';
 import useLoginViewModel from '@viewmodels/auth-viewmodels/useLoginViewModel';
 
 /**Components */
@@ -64,7 +64,7 @@ const LoginForm: React.FC = () => {
                 <OtpScreen
                     {...{
                         isFourcedPassword,
-                        isOtpLoading: isPending
+                        isOtpLoading: isPending,
                     }}
                 />
             </ActionModal>

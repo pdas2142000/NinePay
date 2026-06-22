@@ -1,17 +1,25 @@
+/**React Imports */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BackHandler } from 'react-native';
-import { useUserProfile } from '../../context/user-profile-context/UserProfileContext';
+
+/**Context */
+import { useUserProfile } from '@context/user-profile-context/UserProfileContext';
+
+/**Types */
 import {
     DocumentDataType,
     DocumentReviewProps,
     ModalType,
-} from '../../models/auth-models/documentReview.model';
+} from '@models/auth-models/documentReview.model';
+
+/**Services */
 import {
     useGetSingleDocument,
     useGetUserDocuments,
     useGetUserInformation,
-} from '../../services/auth/auth.query';
+} from '@services/auth/auth.query';
 
+/**Main Export */
 const useDocumentReviewViewModel = ({ prevStep }: DocumentReviewProps) => {
     const { user, clearUser } = useUserProfile();
 

@@ -6,10 +6,10 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 
 /**Local Import*/
-import { LoginSchema } from '../../components/forms/core';
+import { LoginSchema } from '@formsCore/form-schemas';
 import { navigate } from '../../navigation/navigationService';
 import { LoginFormValues } from '@models/auth-models/login.model';
-import { useLoginUserQuery } from '../../services/auth/auth.query';
+import { useLoginUserQuery } from '@services/auth/auth.query';
 import { handleApiError } from '../../utils/handleApiError';
 
 /**Context */

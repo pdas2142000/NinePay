@@ -59,3 +59,9 @@ export interface SingleTicketDetailsResponse {
     createdAt: string;
     updatedAt: string;
 }
+
+export interface listItemDataProps {
+    data?: attachmentDataType;
+    isFetching: boolean;
+    loadingAttachmentId: string | null;
+}

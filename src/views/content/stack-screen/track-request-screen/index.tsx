@@ -1,21 +1,26 @@
+/**React Imports */
 import React from 'react';
+
+/**Local Import */
 import useTrackRequestViewModel from '../../../../viewmodels/content-viewmodels/track-request/useTrackRequestViewModel';
-import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import { TrackRequestScreenStyles as styles } from './styles';
 import TicketListSkeleton from './ticket-request-skeleton/TicketRequestSkeleton';
+import { colors, IconProps } from '../../../../theme';
+import TrackRequestFiletrContent from '../../../../components/modal-content/trackRequest-filter-content/TrackRequestFiletrContent';
+import ListItemData from './listItemData';
+import { navigate } from '../../../../navigation/navigationService';
+
+/**Components */
+import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import InternalError from '@comp/internal-error/InternalError';
 import IconButton from '@comp/icon-button/IconButton';
-import { colors, IconProps } from '../../../../theme';
+import ActionModal from '@comp/action-modal/ActionModal';
+import ListItem from '@comp/list-item/ListItem';
+import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
 
 /**Icons */
 import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
-import ActionModal from '@comp/action-modal/ActionModal';
-import TrackRequestFiletrContent from '../../../../components/modal-content/trackRequest-filter-content/TrackRequestFiletrContent';
-import ListItem from '@comp/list-item/ListItem';
-import ListItemData from './listItemData';
-import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
-import { navigate } from '../../../../navigation/navigationService';
 
 const TrackRequestScreen: React.FC = () => {
     const {

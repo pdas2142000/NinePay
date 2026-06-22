@@ -1,9 +1,15 @@
+/**React Imports */
 import { View, Text, Pressable } from 'react-native';
 import React from 'react';
-import { WalletFundsStyles as styles } from './styles';
 
+/**Local Import */
+import { WalletFundsStyles as styles } from './styles';
 import { colors, IconProps } from '../../../../../theme';
+
+/**Components */
 import ListHeader from '../../../../../components/common/list-header/ListHeader';
+
+
 interface QuickAmount {
     id: string;
     amount?: number;
@@ -19,6 +25,7 @@ type QuickWithdrawProps = {
     handleAmountSelect: (item: QuickAmount) => void;
 };
 
+/**Mian Export */
 const QuickWithdraw: React.FC<QuickWithdrawProps> = ({
     selectedAmount,
     QUICK_AMOUNTS,

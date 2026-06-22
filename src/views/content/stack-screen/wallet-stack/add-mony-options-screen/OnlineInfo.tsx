@@ -1,7 +1,11 @@
+/**React Imports */
 import { Text } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { AddMoneyOptionsStyles as styles } from './styles';
 
+/**Main Export */
 const OnlineInfo = () => {
     return (
         <>

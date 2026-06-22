@@ -1,17 +1,19 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { TrackRequestSingleScreenStyles as styles } from './styles';
-import { attachmentDataType } from '../../../../models/content-models/track-request/TrackRequestSingle.model';
-import RightIcon from '@svgs/angle-right.svg';
+import { listItemDataProps } from '@models/content-models/track-request/TrackRequestSingle.model';
 import { colors, IconProps } from '../../../../theme';
+
+/**Icons */
+import RightIcon from '@svgs/angle-right.svg';
+
+/**Components */
 import Spinner from '@comp/spinner/Spinner';
 
-interface listItemDataProps {
-    data?: attachmentDataType;
-    isFetching: boolean;
-    loadingAttachmentId: string | null;
-}
-
+/**Main Export */
 const ListData: React.FC<listItemDataProps> = ({
     data,
     isFetching,
