@@ -5,13 +5,13 @@ import React from 'react';
 /** Local Import*/
 import { RegisterScreenStyles as styles } from '../styles';
 import { ProfileDetailsBuilder } from '../../../../components/forms/core';
-import useProfileDetailsViewModel from '../../../../viewmodels/auth-viewmodels/useProfileDetailsViewModel';
-import { ProfileDetailsProps } from '../../../../models/auth-models/profileDetails.model';
+import useProfileDetailsViewModel from '@viewmodels/auth-viewmodels/useProfileDetailsViewModel';
+import { ProfileDetailsProps } from '@models/auth-models/profileDetails.model';
 
 /**Components */
 import DropdownForm from '../../../../components/forms/fields/dropdown-form/DropdownForm';
 import { InputForm } from '../../../../components/forms/fields';
-import Button from '../../../../components/common/button/Button';
+import Button from '@comp/button/Button';
 
 /** Main export*/
 const ProfileDetailsForm: React.FC<ProfileDetailsProps> = ({

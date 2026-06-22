@@ -1,3 +1,6 @@
+import { Control } from 'react-hook-form';
+import { KeyboardTypeOptions } from 'react-native';
+
 /**
  * Profile details props
  */
@@ -11,9 +14,7 @@ export interface ProfileDetailsProps {
  */
 export interface ProfileDetailsFormValues {
     fullname: string;
-    confirm_fullname: string;
     email: string;
-    confirm_email: string;
     phone: string;
     district: string;
     state: string;
@@ -50,3 +51,41 @@ export type UserProfileResponse = {
     active: boolean;
 };
 
+interface BaseField {
+    name: keyof ProfileDetailsFormValues;
+    control: Control<ProfileDetailsFormValues>;
+    parent?: string;
+    label?: boolean;
+    placeholder?: boolean;
+    Icon?: any;
+    size?: number;
+    isImage?: boolean;
+    photo?: any;
+}
+
+interface TextField extends BaseField {
+    type: 'text';
+}
+
+interface DropdownField extends BaseField {
+    type: 'dropdown';
+    options: any;
+}
+
+interface IsDesabled extends BaseField {
+    isDisabled?: boolean;
+}
+interface keyboard extends BaseField {
+    keyboardType?: KeyboardTypeOptions;
+}
+
+interface length extends BaseField {
+    length?: number;
+}
+
+export type ProfileDetailsBuilderItem =
+    | TextField
+    | DropdownField
+    | IsDesabled
+    | keyboard
+    | length;

@@ -25,26 +25,6 @@ export const ProfileDetailsSchema: yup.ObjectSchema<ProfileDetailsFormValues> =
                 Formfields.Register.fullname.errors.max,
             ),
 
-        confirm_fullname: yup
-            .string()
-            .trim()
-            .required(Formfields.Register.confirm_fullname.errors.required)
-            .matches(
-                /^[a-zA-Z\s]+$/,
-                Formfields.Register.confirm_fullname.errors.valid,
-            )
-            .min(
-                Formfields.Register.confirm_fullname.validation.min,
-                Formfields.Register.confirm_fullname.errors.min,
-            )
-            .max(
-                Formfields.Register.confirm_fullname.validation.max,
-                Formfields.Register.confirm_fullname.errors.max,
-            )
-            .oneOf(
-                [yup.ref('fullname')],
-                Formfields.Register.confirm_fullname.errors.match,
-            ),
         email: yup
             .string()
             .required(Formfields.Register.email.errors.required)
@@ -58,25 +38,6 @@ export const ProfileDetailsSchema: yup.ObjectSchema<ProfileDetailsFormValues> =
             .max(
                 Formfields.Register.email.validation.max,
                 Formfields.Register.email.errors.max,
-            ),
-
-        confirm_email: yup
-            .string()
-            .required(Formfields.Register.confirm_email.errors.required)
-            .trim()
-            .matches(
-                new RegExp(
-                    /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|in|org|net|co|edu)$/i,
-                ),
-                Formfields.Register.confirm_email.errors.valid,
-            )
-            .max(
-                Formfields.Register.confirm_email.validation.max,
-                Formfields.Register.confirm_email.errors.max,
-            )
-            .oneOf(
-                [yup.ref('email')],
-                Formfields.Register.confirm_email.errors.match,
             ),
 
         phone: yup

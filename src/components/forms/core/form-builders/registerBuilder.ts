@@ -1,5 +1,9 @@
 /*Local Import*/
 import { Role } from '../../../../views/auth/register-sccreen/helper';
+import {
+    ProfileDetailsBuilderItem,
+    ProfileDetailsFormValues,
+} from '@models/auth-models/profileDetails.model';
 
 /** Liabary*/
 import { Control } from 'react-hook-form';
@@ -13,47 +17,7 @@ import DistrictIcon from '@svgs/register/district.svg';
 import StateIcon from '@svgs/register/state.svg';
 import PincodeIcon from '@svgs/register/pincode.svg';
 import FullAddressIcon from '@svgs/register/location-home.svg';
-import { KeyboardTypeOptions } from 'react-native';
-import { ProfileDetailsFormValues } from '../../../../models/auth-models/profileDetails.model';
 
-interface BaseField {
-    name: keyof ProfileDetailsFormValues;
-    control: Control<ProfileDetailsFormValues>;
-    parent?: string;
-    label?: boolean;
-    placeholder?: boolean;
-    Icon?: any;
-    size?: number;
-    isImage?: boolean;
-    photo?: any;
-}
-
-interface TextField extends BaseField {
-    type: 'text';
-}
-
-interface DropdownField extends BaseField {
-    type: 'dropdown';
-    options: any;
-}
-
-interface IsDesabled extends BaseField {
-    isDisabled?: boolean;
-}
-interface keyboard extends BaseField {
-    keyboardType?: KeyboardTypeOptions;
-}
-
-interface length extends BaseField {
-    length?: number;
-}
-
-type ProfileDetailsBuilderItem =
-    | TextField
-    | DropdownField
-    | IsDesabled
-    | keyboard
-    | length;
 export const ProfileDetailsBuilder = (
     control: Control<ProfileDetailsFormValues>,
 ): ProfileDetailsBuilderItem[] => {
@@ -69,27 +33,7 @@ export const ProfileDetailsBuilder = (
             size: 15,
         },
         {
-            name: 'confirm_fullname',
-            parent: 'Register',
-            type: 'text',
-            label: true,
-            placeholder: true,
-            control: control,
-            Icon: UserIcon,
-            size: 15,
-        },
-        {
             name: 'email',
-            parent: 'Register',
-            type: 'text',
-            label: true,
-            placeholder: true,
-            control: control,
-            Icon: EmailIcon,
-            size: 16,
-        },
-        {
-            name: 'confirm_email',
             parent: 'Register',
             type: 'text',
             label: true,

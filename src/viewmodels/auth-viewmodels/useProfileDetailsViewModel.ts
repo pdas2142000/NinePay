@@ -5,12 +5,14 @@ import { BackHandler } from 'react-native';
 /**Local Import */
 import { handleApiError } from '../../utils/handleApiError';
 import { ProfileDetailsSchema } from '../../components/forms/core';
-import { useUserProfile } from '../../context/user-profile-context/UserProfileContext';
-import { useToast } from '../../context/toast-context/ToastContext';
 import {
     ProfileDetailsFormValues,
     ProfileDetailsProps,
-} from '../../models/auth-models/profileDetails.model';
+} from '@models/auth-models/profileDetails.model';
+
+/**Context */
+import { useUserProfile } from '@context/user-profile-context/UserProfileContext';
+import { useToast } from '@context/toast-context/ToastContext';
 
 /**Liabary */
 import { useForm } from 'react-hook-form';
@@ -62,8 +64,8 @@ const useProfileDetailsViewModel = ({
         const payload: any = {
             role: data.role,
             onboardedBy: null,
-            fullName: data.confirm_fullname,
-            email: data.confirm_email,
+            fullName: data.fullname,
+            email: data.email,
             phone: data.phone,
             panNumber: data.pan_number,
             aadhaarNumber: data.aadhaar_number,

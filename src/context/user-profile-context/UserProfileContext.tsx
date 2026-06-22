@@ -11,35 +11,25 @@ import React, {
 export interface UserProfile {
     active: boolean;
     activePackageId: string | null;
-
-    adharNumber: string;
+    adharNumber?: string;
     city: string;
     createdAt: string;
-
     declarationAccepted: boolean;
     displayId: string | null;
-
     email: string;
     fullAddress: string;
     fullName: string;
-
     gstin: string | null;
-
     kycId: string;
     kycStatus: string;
-
     onboardedBy: string | null;
-
     panNumber: string;
     phone: string;
     pincode: string;
-
     registrationStatus: string;
     role: string;
-
     state: string;
     updatedAt: string;
-
     userId: string;
 }
 
