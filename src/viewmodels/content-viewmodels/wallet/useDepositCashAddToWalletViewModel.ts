@@ -6,27 +6,32 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
-import useScrollHandler from '../../../hooks/useScrollHandler';
 import {
     DepositSlipSchema,
     RechargeWalletSchema,
 } from '../../../components/forms/core/form-schemas/rechargeWalletSchema';
-import {
-    DepositSlipformValue,
-    RechargeWalletformValue,
-} from '../../../components/forms/core/form-builders/rechargeWalletBuilder';
+
 import {
     useDepositMoneyDetailsMutation,
     useDepositRecipt,
 } from '../../../services/content/wallet/wallet.query';
-import { useAuth } from '../../../context/auth-context/AuthContext';
-import {
-    DepositMoneyPayload,
-    PaymentMode,
-} from '../../../models/content-models/wallet/wallet.model';
-import { useToast } from '../../../context/toast-context/ToastContext';
 import { handleApiError } from '../../../utils/handleApiError';
 import { navigate } from '../../../navigation/navigationService';
+
+/**Hooks */
+import useScrollHandler from '@hooks/useScrollHandler';
+
+/**Types */
+import {
+    DepositMoneyPayload,
+    DepositSlipformValue,
+    PaymentMode,
+    RechargeWalletformValue,
+} from '@models/content-models/wallet/wallet.model';
+
+/**Context */
+import { useAuth } from '@context/auth-context/AuthContext';
+import { useToast } from '@context/toast-context/ToastContext';
 
 /**Main Export */
 const useDepositCashAddToWalletViewModel = () => {
@@ -45,10 +50,12 @@ const useDepositCashAddToWalletViewModel = () => {
      * form control and validation using react-hook-form and yup
      * Recharge Wallet details
      */
-    const { control, handleSubmit } = useForm<RechargeWalletformValue>({
+    const { control, handleSubmit, watch } = useForm<RechargeWalletformValue>({
         mode: 'onChange',
         resolver: yupResolver(RechargeWalletSchema) as any,
     });
+
+    const depositMode = watch('deposit_mode');
 
     /**
      * form control and validation using react-hook-form and yup
@@ -149,6 +156,7 @@ const useDepositCashAddToWalletViewModel = () => {
         slipControl,
         isPending,
         DepositRecieptPending,
+        depositMode,
     };
 };
 

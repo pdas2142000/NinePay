@@ -2,51 +2,18 @@ import UserIdIcon from '@svgs/user-id.svg';
 import { Control } from 'react-hook-form';
 import DateIcon from '@svgs/date.svg';
 import ModeIcon from '@svgs//wallet/mode.svg';
-import { PickerType } from 'src/components/common/custom-date-picker/CustomDatePicker';
+import {
+    DepositSlipBuilderItem,
+    DepositSlipformValue,
+    RechargeWalletBuilderItem,
+    RechargeWalletformValue,
+} from '@models/content-models/wallet/wallet.model';
+import { DropdownItem } from '@models/content-models/help-center/helpCenter.model';
 
-interface DropdownItem {
-    id: string;
-    value: string;
-}
-
-export interface RechargeWalletformValue {
-    amount: string;
-    deposit_mode: string;
-    transaction_date: {
-        date: string;
-    };
-    transaction_id: string;
-    note: string;
-}
-export interface DepositSlipformValue {
-    file: string;
-}
-
-interface RechargeWalletBuilderItem {
-    name: keyof RechargeWalletformValue;
-    parent: string;
-    type: string;
-    label: boolean;
-    placeholder: boolean;
-    control: Control<RechargeWalletformValue>;
-    Icon?: any;
-    size?: number;
-    options: DropdownItem[];
-    dateType?: PickerType;
-}
-interface DepositSlipBuilderItem {
-    name: keyof DepositSlipformValue;
-    parent: string;
-    type: string;
-    label: boolean;
-    placeholder: boolean;
-    control: Control<DepositSlipformValue>;
-    Icon?: any;
-    size?: number;
-}
 
 export const RechargeWalletBuilder = (
     control: Control<RechargeWalletformValue>,
+    depositMode: string,
 ): RechargeWalletBuilderItem[] => {
     return [
         {
@@ -82,6 +49,8 @@ export const RechargeWalletBuilder = (
             Icon: UserIdIcon,
             size: 18,
             options: [],
+            keyboardType: depositMode === 'CHEQUE' ? 'numeric' : 'default',
+            length: depositMode === 'CHEQUE' ? 6 : 0,
         },
         {
             name: 'note',

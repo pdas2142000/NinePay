@@ -38,6 +38,7 @@ interface CustomInputProps {
     isImage?: boolean;
     isLoading?: boolean;
     length?: number;
+    mode?: string;
 }
 
 /*Main export*/
@@ -55,14 +56,15 @@ export const InputForm: React.FC<CustomInputProps> = ({
     isImage,
     isLoading,
     length,
+    mode,
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
 
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
- 
+
     return (
-        <Controller 
+        <Controller
             name={name}
             control={control}
             render={({
@@ -73,7 +75,14 @@ export const InputForm: React.FC<CustomInputProps> = ({
                     <View style={[styles.np_input_wrap]}>
                         {label ? (
                             <Text style={styles.np_form_label}>
-                                {FieldName?.label} <Text />
+                                {FieldName?.label}{' '}
+                                {`${
+                                    name === 'transaction_id' &&
+                                    mode === 'CHEQUE'
+                                        ? '/ cheque number'
+                                        : ''
+                                }`}
+                                <Text />
                                 <Text style={{ color: colors.np_gray }}>
                                     {FieldName?.optional}
                                 </Text>

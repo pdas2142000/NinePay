@@ -9,7 +9,7 @@ import {
     DepositSlipBuilder,
     RechargeWalletBuilder,
 } from '../../../../../components/forms/core/form-builders';
-import useDepositCashAddToWalletViewModel from '../../../../../viewmodels/content-viewmodels/wallet/useDepositCashAddToWalletViewModel';
+import useDepositCashAddToWalletViewModel from '@viewmodels/content-viewmodels/wallet/useDepositCashAddToWalletViewModel';
 
 /**Components */
 import WalletBanner from '@comp/wallet-banner/WalletBanner';
@@ -35,6 +35,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
         slipControl,
         isPending,
         DepositRecieptPending,
+        depositMode,
     } = useDepositCashAddToWalletViewModel();
 
     return (
@@ -65,7 +66,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                             }
                         })}
                         <View style={styles.np_form_content}>
-                            {RechargeWalletBuilder(control).map(
+                            {RechargeWalletBuilder(control,depositMode).map(
                                 (item, index) => {
                                     if (item.type === 'dropdown') {
                                         return (
@@ -88,7 +89,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                                         item.type === 'textarea'
                                     ) {
                                         return (
-                                            <InputForm key={index} {...item} />
+                                            <InputForm key={index} {...item} mode={depositMode}  />
                                         );
                                     }
                                 },

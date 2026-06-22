@@ -1,3 +1,7 @@
+import { PickerType } from "@comp/custom-date-picker/CustomDatePicker";
+import { Control } from "react-hook-form";
+import { KeyboardTypeOptions } from "react-native";
+
 export type PaymentMode =
     | 'CASH_DEPOSIT'
     | 'CHEQUE_DEPOSIT'
@@ -39,4 +43,49 @@ export type DocumentResponse = {
 export interface WalletBannerProps {
     imageUri?: string;
     title?: string;
+}
+
+interface DropdownItem {
+    id: string;
+    value: string;
+}
+
+type DepositMode = 'UPI' | 'RTGS' | 'NEFT' | 'CHEQUE' | 'BANK_ACCOUNT' | 'CDM';
+
+export interface RechargeWalletformValue {
+    amount: string;
+    deposit_mode: DepositMode;
+    transaction_date: {
+        date: string;
+    };
+    transaction_id: string;
+    note: string;
+}
+export interface DepositSlipformValue {
+    file: string;
+}
+
+export interface RechargeWalletBuilderItem {
+    name: keyof RechargeWalletformValue;
+    parent: string;
+    type: string;
+    label: boolean;
+    placeholder: boolean;
+    control: Control<RechargeWalletformValue>;
+    Icon?: any;
+    size?: number;
+    options: DropdownItem[];
+    dateType?: PickerType;
+    keyboardType?: KeyboardTypeOptions;
+    length?: number;
+}
+export interface DepositSlipBuilderItem {
+    name: keyof DepositSlipformValue;
+    parent: string;
+    type: string;
+    label: boolean;
+    placeholder: boolean;
+    control: Control<DepositSlipformValue>;
+    Icon?: any;
+    size?: number;
 }

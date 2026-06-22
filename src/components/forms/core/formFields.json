@@ -682,13 +682,19 @@
             "placeholder": "Enter transaction ID",
             "validation": {
                 "min": 2,
-                "max": 1000
+                "max": 1000,
+                "cheque_min": 6,
+                "cheque_max": 6
             },
             "errors": {
                 "required": "Please enter the transaction ID",
                 "min": "Transaction ID must be at least 2 characters long",
                 "max": "Transaction ID cannot exceed 1000 characters",
-                "valid": "Transaction ID contains invalid characters"
+                "valid": "Transaction ID contains invalid characters",
+                "cheque_required": "Please enter the cheque number",
+                "cheque_min": "Cheque number must be at least 6 min",
+                "cheque_max": "Cheque number must be at least 6 min",
+                "cheque_valid": "Cheque number contains invalid characters"
             }
         },
         "note": {

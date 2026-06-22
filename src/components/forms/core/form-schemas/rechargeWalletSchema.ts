@@ -25,17 +25,46 @@ export const RechargeWalletSchema = yup.object().shape({
     deposit_mode: yup
         .string()
         .required(Formfields.menual_add_money.deposit_mode.errors.required),
-    transaction_id: yup
-        .string()
-        .required(Formfields.menual_add_money.transaction_id.errors.required)
-        .min(
-            Formfields.menual_add_money.transaction_id.validation.min,
-            Formfields.menual_add_money.transaction_id.errors.min,
-        )
-        .max(
-            Formfields.menual_add_money.transaction_id.validation.max,
-            Formfields.menual_add_money.transaction_id.errors.max,
-        ),
+    transaction_id: yup.string().when('deposit_mode', {
+        is: 'CHEQUE',
+        then: (schema) =>
+            schema
+                .required(
+                    Formfields.menual_add_money.transaction_id.errors
+                        .cheque_required,
+                )
+                .matches(
+                    /^[0-9]+$/,
+                    Formfields.menual_add_money.transaction_id.errors
+                        .cheque_valid,
+                )
+                .min(
+                    Formfields.menual_add_money.transaction_id.validation
+                        .cheque_min,
+                    Formfields.menual_add_money.transaction_id.errors
+                        .cheque_min,
+                )
+                .max(
+                    Formfields.menual_add_money.transaction_id.validation
+                        .cheque_max,
+                    Formfields.menual_add_money.transaction_id.errors
+                        .cheque_max,
+                ),
+
+        otherwise: (schema) =>
+            schema
+                .required(
+                    Formfields.menual_add_money.transaction_id.errors.required,
+                )
+                .min(
+                    Formfields.menual_add_money.transaction_id.validation.min,
+                    Formfields.menual_add_money.transaction_id.errors.min,
+                )
+                .max(
+                    Formfields.menual_add_money.transaction_id.validation.max,
+                    Formfields.menual_add_money.transaction_id.errors.max,
+                ),
+    }),
     transaction_date: yup
         .object()
         .required(Formfields.menual_add_money.transaction_date.errors.required),
