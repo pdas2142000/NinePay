@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { WalletStatus } from './home.api';
+import { homeBanner, WalletStatus } from './home.api';
 import { WalletDetailsResponse } from '../../../models/content-models/home-model/home.model';
 
 export const useWalletStatus = (userId: string | null) => {
@@ -9,4 +9,10 @@ export const useWalletStatus = (userId: string | null) => {
         enabled: !!userId,
     });
 };
- 
+
+export const useHomeBanner = () => {
+    return useQuery<any>({
+        queryKey: ['home_banner'],
+        queryFn: () => homeBanner(),
+    });
+};

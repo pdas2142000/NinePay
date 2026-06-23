@@ -10,3 +10,14 @@ export const WalletStatus = async (
         url: `/api/v1/users/wallets/${userId}/summary`,
     });
 };
+
+export const homeBanner = async () => {
+    return makeRequest({
+        service: 'wallet',
+        method: 'get',
+        url: '/api/v1/users/banners/multitype-doc/presigned-urls',
+        params: {
+            bannerType: ['OFFER', 'FESTIVAL'],
+        },
+    });
+};

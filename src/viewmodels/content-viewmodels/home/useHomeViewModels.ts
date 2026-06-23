@@ -4,22 +4,27 @@ import { StatusBar } from 'react-native';
 
 /*Local Import*/
 import { colors } from '../../../theme';
-import { useWalletStatus } from '../../../services/content/home/home.query';
-import { useAuth } from '../../../context/auth-context/AuthContext';
-import { useAnimatedHeader } from '../../../hooks/useAnimatedHeader';
-import { usePullToRefresh } from '../../../hooks/usePullToRefresh';
+import combineLoading from '../../../utils/combineLoading';
+import {
+    useHomeBanner,
+    useWalletStatus,
+} from '@services/content/home/home.query';
+
+/**Hooks */
+import { useAnimatedHeader } from '@hooks/useAnimatedHeader';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 
 /**Liabary */
 import Animated from 'react-native-reanimated';
 import { useFocusEffect } from '@react-navigation/native';
-import { useWallet } from '../../../context/wallet-context/WalletContext';
-import combineLoading from '../../../utils/combineLoading';
+
+/**Context */
+import { useAuth } from '@context/auth-context/AuthContext';
+import { useWallet } from '@context/wallet-context/WalletContext';
 
 const useHomeViewModels = () => {
-    const { extractUserData } = useAuth();
+    const { userId } = useAuth();
     const { setWalletDetails } = useWallet();
-
-    const userId = extractUserData()?.['custom:user_id'] || '';
 
     const { scrollY, onScroll, headerAnimatedStyle } = useAnimatedHeader();
 
@@ -30,9 +35,16 @@ const useHomeViewModels = () => {
         isError: dashboardError,
     } = useWalletStatus(userId);
 
+    const { data: homeBannerData, refetch: homeBannerRefetch } =
+        useHomeBanner();
+    console.log('homeBannerData', homeBannerData);
+
     const DashboardLoading = combineLoading(dashboardWalletLoading);
 
-    const { refreshing, onRefresh } = usePullToRefresh([refreshWalletStatus]);
+    const { refreshing, onRefresh } = usePullToRefresh([
+        refreshWalletStatus,
+        homeBannerRefetch,
+    ]);
 
     const scrollRef = useRef<Animated.ScrollView>(null);
 

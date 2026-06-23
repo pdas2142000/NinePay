@@ -13,7 +13,7 @@ import AppFooter from '../../../../components/common/app-footer/AppFooter';
 import AnimateView from '@comp/animate-view/AnimateView';
 
 /**Liabarys */
-import useHomeViewModels from '../../../../viewmodels/content-viewmodels/home/useHomeViewModels';
+import useHomeViewModels from '@viewmodels/content-viewmodels/home/useHomeViewModels';
 import HomeBanner from './home-banner/HomeBanner';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import { HomeSkeleton } from './HomeSkeleton';
