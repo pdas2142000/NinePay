@@ -34,7 +34,8 @@ const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
     const { mutate, isPending } = useAgreeDeclaration(user?.userId ?? '');
     const { showToast } = useToast();
 
-    const pdfUrl = `${config.API_URL}/onboard/api/v1/users/${user?.userId}/declaration/preview`;
+    // const pdfUrl = `${config.API_URL}/onboard/api/v1/users/${user?.userId}/declaration/preview`;
+    const pdfUrl = `${config.API_URL}:8081/api/v1/users/${user?.userId}/declaration/preview`;
 
     const onNavigationScreen = useCallback(
         (title?: string, subtext?: string) => {

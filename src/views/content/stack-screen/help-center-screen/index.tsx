@@ -6,14 +6,15 @@ import React, { useCallback, useRef, useState } from 'react';
 import { HelpCenterStyles as styles } from './styles';
 import IssueDetailsForm from './IssueDetailsForm';
 import AttachmentForm from './AttachmentForm';
+import { colors, IconProps } from '../../../../theme';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import useScrollHandler from '@hooks/useScrollHandler';
 import { TicketIdState } from '@models/content-models/help-center/helpCenter.model';
 
+/**Icons */
 import LockIcon from '@svgs/lock.svg';
-import { colors, IconProps } from '../../../../theme';
 
 /**Main Export */
 const HelpCenterScreen: React.FC = () => {
