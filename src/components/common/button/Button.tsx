@@ -16,6 +16,7 @@ interface ButtonProps {
     onPress: any;
     loading?: boolean;
     disabled?: boolean;
+    height?: number;
 }
 
 /**Main Export*/
@@ -24,6 +25,7 @@ const Button: React.FC<ButtonProps> = ({
     onPress,
     loading = false,
     disabled = false,
+    height = 45,
 }) => {
     const isDisabled = disabled || loading;
 
@@ -39,7 +41,7 @@ const Button: React.FC<ButtonProps> = ({
             activeOpacity={0.8}
             onPress={handlePress}
             disabled={isDisabled}
-            style={[styles.np_button_wrapper, isDisabled && styles.np_disabled]}
+            style={[styles.np_button_wrapper, isDisabled && styles.np_disabled, { height }]}
         >
             <LinearGradient
                 colors={[colors.np_primary, colors.np_secondary]}

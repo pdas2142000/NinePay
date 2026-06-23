@@ -14,6 +14,8 @@ import { useAddAttachments } from '../../../services/content/help-center/helpCen
 const useAttachmentViewModal = (
     ticketId: string | null,
     ticketRef: string | null,
+    validateIssueForm: () => Promise<boolean>,
+    scrollToIssueForm: () => void,
 ) => {
     /**
      * States
@@ -99,13 +101,10 @@ const useAttachmentViewModal = (
      */
     const validateAttachments = () => {
         const fields = ['image', 'video', 'audio'];
-
         let hasAtLeastOne = false;
         let isValid = true;
-
         fields.forEach((field) => {
             const value = watch(field);
-
             if (value) {
                 hasAtLeastOne = true;
 
@@ -123,14 +122,21 @@ const useAttachmentViewModal = (
                 clearErrors(field as any);
             }
         });
-
         return hasAtLeastOne && isValid;
     };
 
     /**
      * On Next Handler
      */
-    const onNext = () => {
+    const onNext = async () => {
+        // validate Issue Details form first
+        const isIssueValid = await validateIssueForm?.();
+
+        if (!isIssueValid) {
+            scrollToIssueForm();
+            return;
+        }
+
         const valid = validateAttachments();
 
         if (valid) {

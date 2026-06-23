@@ -14,14 +14,11 @@ import { InputForm } from '../../../../components/forms/fields';
 import DropdownForm from '../../../../components/forms/fields/dropdown-form/DropdownForm';
 
 /** Main Export */
-const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
-    setIsAttachmentShow,
-    setTicketId,
-}) => {
+const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({ setTicketId,issueFormRef }) => {
     const { control, handleSubmit, subCategoryOptions, createTicketPending } =
         useIssueDetailsForm({
-            setIsAttachmentShow,
             setTicketId,
+            issueFormRef
         });
 
     return (
@@ -37,14 +34,17 @@ const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
                     },
                 )}
             </View>
-            <Button
-                {...{
-                    title: 'Report Issue',
-                    onPress: handleSubmit,
-                    loading: createTicketPending,
-                    disabled: createTicketPending,
-                }}
-            />
+            <View style={styles.np_btn_box}>
+                <View style={styles.np_btn_inner}>
+                    <Button
+                        title="Save"
+                        onPress={handleSubmit}
+                        loading={createTicketPending}
+                        disabled={createTicketPending}
+                        height={35}
+                    />
+                </View>
+            </View>
         </>
     );
 };

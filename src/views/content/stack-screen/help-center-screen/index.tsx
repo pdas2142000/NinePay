@@ -1,6 +1,6 @@
 /**React Imports */
 import { Text, View } from 'react-native';
-import React, { useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 
 /**Local Import */
 import { HelpCenterStyles as styles } from './styles';
@@ -14,13 +14,20 @@ import { TicketIdState } from '../../../../models/content-models/help-center/hel
 
 /**Main Export */
 const HelpCenterScreen: React.FC = () => {
-    const [isAttachmentShow, setIsAttachmentShow] = useState<boolean>(false);
-
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const [ticketId, setTicketId] = useState<TicketIdState>({
         id: null,
         ref: null,
     });
+
+    const issueFormRef = useRef<(() => Promise<boolean>) | null>(null);
+
+    const scrollToTop = useCallback(() => {
+        scrollRef.current?.scrollTo({
+            y: 0,
+            animated: true,
+        });
+    }, [ scrollRef ]);
 
     return (
         <ContentLayout
@@ -34,35 +41,49 @@ const HelpCenterScreen: React.FC = () => {
                 isScreenBack: true,
             }}
         >
-            <>
-                <View style={styles.np_header_box}>
-                    <Text style={styles.np_text_header}>
-                        {isAttachmentShow
-                            ? 'Add Supporting Evidence (Optional)'
-                            : 'Tell Us About Your Issue'}
-                    </Text>
-                    <Text style={styles.np_text_sub_header}>
-                        {isAttachmentShow
-                            ? 'Upload photos, videos, or audio to help explain your issue.'
-                            : 'Select a category and subcategory, then briefly describe your issue.'}
-                    </Text>
+            <View style={styles.np_form_content_box}>
+                {/* Issue Details */}
+                <View style={styles.np_wrapper}>
+                    <View style={styles.np_header_box}>
+                        <Text style={styles.np_text_header}>
+                            Tell Us About Your Issue
+                        </Text>
+                        <Text style={styles.np_text_sub_header}>
+                            Select a category and subcategory, then briefly
+                            describe your issue.
+                        </Text>
+                    </View>
+                    <IssueDetailsForm
+                        {...{
+                            setTicketId,
+                            issueFormRef,
+                        }}
+                    />
                 </View>
-                {isAttachmentShow ? (
+
+                {/* Attachment Form */}
+                <View style={styles.np_wrapper}>
+                    <View style={styles.np_header_box}>
+                        <Text style={styles.np_text_header}>
+                            Add Supporting Evidence (Optional)
+                        </Text>
+                        <Text style={styles.np_text_sub_header}>
+                            Upload photos, videos, or audio to help explain your
+                            issue.
+                        </Text>
+                    </View>
                     <AttachmentForm
                         {...{
                             ticketId: ticketId?.id,
                             ticketRef: ticketId?.ref,
+                            validateIssueForm: () =>
+                                issueFormRef.current?.() ??
+                                Promise.resolve(false),
+                            scrollToIssueForm: scrollToTop,
                         }}
                     />
-                ) : (
-                    <IssueDetailsForm
-                        {...{
-                            setIsAttachmentShow,
-                            setTicketId,
-                        }}
-                    />
-                )}
-            </>
+                </View>
+            </View>
         </ContentLayout>
     );
 };

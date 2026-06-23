@@ -15,19 +15,21 @@ import { useAuth } from '../../../context/auth-context/AuthContext';
 import { useToast } from '../../../context/toast-context/ToastContext';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
 import { queryKeys } from '../../../services/config/queryKeys';
+import { useEffect } from 'react';
 
 /** Main Export */
 const useIssueDetailsForm = ({
-    setIsAttachmentShow,
     setTicketId,
+    issueFormRef,
 }: IssueDetailsFormProps) => {
     /**
      * form control and validation using react-hook-form and yup
      */
-    const { control, handleSubmit, watch } = useForm<IssueDetailsFormValues>({
-        resolver: yupResolver(HelpCenterSchema), // form validation
-        mode: 'onChange', // form validation
-    });
+    const { control, handleSubmit, watch, trigger } =
+        useForm<IssueDetailsFormValues>({
+            resolver: yupResolver(HelpCenterSchema), // form validation
+            mode: 'onChange', // form validation
+        });
 
     const { extractUserData, userId } = useAuth();
     const { showToast } = useToast();
@@ -37,6 +39,13 @@ const useIssueDetailsForm = ({
 
     const { mutate: createTicket, isPending: createTicketPending } =
         useCreateSupportTicketMutation();
+
+    useEffect(() => {
+        issueFormRef.current = async () => {
+            const isValid = await trigger(); // show errors
+            return isValid;
+        };
+    }, [trigger, issueFormRef]);
 
     /**
      * Watch category
@@ -75,7 +84,6 @@ const useIssueDetailsForm = ({
                         ref: res.ticketRef,
                     });
                     await invalidate(queryKeys.TrackRequestKey(userId));
-                    setIsAttachmentShow(true);
                     showToast('success', 'Ticket created successfully.');
                 },
             },

@@ -19,12 +19,29 @@ export const HelpCenterStyles = StyleSheet.create({
         fontFamily: fonts.Font_500,
         color: colors.np_text + '80',
     },
-    np_form_container: {
-        flexGrow: 1,
-        marginTop: ms(15),
+    np_wrapper: {
+        borderWidth: ms(1),
+        borderColor: colors.np_text + '1A',
+        borderRadius: ms(16),
+        overflow: 'hidden',
+        padding: ms(10),
+        gap: ms(15),
+    },
+    np_form_container: {},
+    np_form_content_box: {
+        gap: ms(20),
+    },
+    np_btn_box: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        marginTop: ms(-30),
+    },
+    np_btn_inner: {
+        width: 'auto',
     },
     np_atachment_box: {
         gap: ms(16),
+        marginBottom: ms(-15),
     },
 
     //upload fileds styles

@@ -23,8 +23,8 @@ export interface HelpCenterBuilderItem {
 }
 
 export interface IssueDetailsFormProps {
-    setIsAttachmentShow: React.Dispatch<React.SetStateAction<boolean>>;
     setTicketId: React.Dispatch<React.SetStateAction<TicketIdState>>;
+    issueFormRef: React.RefObject<(() => Promise<boolean>) | null>;
 }
 
 export interface HelpCenterAttachementBuilderItem {
@@ -108,4 +108,11 @@ export interface TicketAttachmentResponse {
 export interface TicketIdState {
     id: string | null;
     ref: string | null;
+}
+
+export interface AttachmentFormProps {
+    ticketId: string | null;
+    ticketRef: string | null;
+    validateIssueForm: () => Promise<boolean>;
+    scrollToIssueForm: () => void;
 }

@@ -13,16 +13,14 @@ import useAttachmentViewModal from '../../../../viewmodels/content-viewmodels/he
 import Button from '@comp/button/Button';
 import ActionModal from '@comp/action-modal/ActionModal';
 import ActionInfo from '@comp/action-info/ActionInfo';
-
-interface AttachmentFormProps {
-    ticketId: string | null;
-    ticketRef: string | null;
-}
+import { AttachmentFormProps } from '@models/content-models/help-center/helpCenter.model';
 
 /** Main Export */
 const AttachmentForm: React.FC<AttachmentFormProps> = ({
     ticketId,
     ticketRef,
+    validateIssueForm,
+    scrollToIssueForm,
 }) => {
     const {
         control,
@@ -37,7 +35,12 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
         removeUploadedState,
         NotAttachmentAdded,
         uploadingField,
-    } = useAttachmentViewModal(ticketId,ticketRef);
+    } = useAttachmentViewModal(
+        ticketId,
+        ticketRef,
+        validateIssueForm,
+        scrollToIssueForm,
+    );
 
     return (
         <>
@@ -89,7 +92,7 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
             </View>
             <Button
                 {...{
-                    title: 'Next',
+                    title: 'Submit Request',
                     onPress: onNext,
                     loading: false,
                     disabled: false,
