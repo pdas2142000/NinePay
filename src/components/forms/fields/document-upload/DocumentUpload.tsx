@@ -18,6 +18,7 @@ import AnimatedLottie from '../../../../components/common/animated-lottie/Animat
 import VoiceRecordContent, {
     VoiceRecordRef,
 } from '../../../../components/modal-content/voice-record-content/VoiceRecordContent';
+import { useToast } from '@context/toast-context/ToastContext';
 
 interface DocumentUploadProps {
     parent?: string;
@@ -41,6 +42,8 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
 
     const [showModal, setShowModal] = useState<boolean>(false);
     const [modalType, setModalType] = useState<string | null>(null);
+
+    const { showToast } = useToast();
 
     const voiceRecordRef = useRef<VoiceRecordRef>(null);
 
@@ -82,6 +85,8 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
         }
     };
 
+    const MAX_VIDEO_SIZE = 30 * 1024 * 1024; // 30 MB
+
     const handleVideo = async (onChange: (value: any) => void) => {
         try {
             const file = await pickDocument({
@@ -89,8 +94,16 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
             });
 
             if (file) {
+                if ((file.size ?? 0) > MAX_VIDEO_SIZE) {
+                    showToast(
+                        'error',
+                        'Please select a video smaller than 30 MB.',
+                    );
+                    resetUploadState();
+                    onChange(null); // clear selected value
+                    return;
+                }
                 resetUploadState();
-
                 onChange({
                     ...file,
                     uploaded: false,
