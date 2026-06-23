@@ -38,4 +38,36 @@ export const VoiceRecordContentStyles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
     },
+    np_record_Button_container: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: '100%',
+        gap: ms(5),
+    },
+    np_record_Button_text: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(15),
+    },
+    timerContainer: {
+        alignItems: 'center',
+        marginTop: 10,
+    },
+
+    timerText: {
+        fontSize: ms(32),
+        fontFamily: fonts.Font_700,
+        color: colors.np_error,
+    },
+
+    timerSubText: {
+        fontSize: ms(13),
+        color: colors.np_text,
+        marginTop: 6,
+    },
+
+    recordButtonActive: {
+        borderWidth: 3,
+        borderColor: colors.np_error,
+    },
 });

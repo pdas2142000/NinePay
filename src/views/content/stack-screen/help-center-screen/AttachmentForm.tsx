@@ -55,7 +55,7 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
                     };
                     const isUploaded = uploadedTypes.includes(item.name);
                     const progress = uploadProgress?.[item.name] ?? 0;
-
+                    
                     // Upload running
                     const isUploading = progress > 0 && progress < 100;
 

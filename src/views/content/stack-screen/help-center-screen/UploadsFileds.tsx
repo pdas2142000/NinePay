@@ -104,6 +104,7 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
                                 ]}
                                 onPress={onPress}
                                 activeOpacity={0.8}
+                                disabled={isUploaded}
                             >
                                 <Text
                                     style={[

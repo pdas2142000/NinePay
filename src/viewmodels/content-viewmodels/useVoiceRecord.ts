@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import {
     startRecording,
@@ -14,7 +14,10 @@ type AudioInfo = {
     filename: string;
     size: number;
     extension: string;
+    type: string;
 };
+
+const MAX_RECORDING_TIME = 30;
 
 export const useVoiceRecord = ({
     onChange,
@@ -24,27 +27,87 @@ export const useVoiceRecord = ({
     const [audioPath, setAudioPath] = useState('');
     const [recording, setRecording] = useState(false);
     const [playing, setPlaying] = useState(false);
+    const [remainingTime, setRemainingTime] = useState(MAX_RECORDING_TIME);
+
+    const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+    const clearRecordingTimer = () => {
+        if (timerRef.current) {
+            clearTimeout(timerRef.current);
+            timerRef.current = null;
+        }
+    };
+
+    const clearCountdown = () => {
+        if (countdownRef.current) {
+            clearInterval(countdownRef.current);
+            countdownRef.current = null;
+        }
+    };
+
+    const startCountdown = () => {
+        setRemainingTime(MAX_RECORDING_TIME);
+
+        countdownRef.current = setInterval(() => {
+            setRemainingTime((prev) => {
+                const next = prev - 1;
+
+                if (next <= 0) {
+                    clearCountdown();
+
+                    setTimeout(() => {
+                        handleStop();
+                    }, 0);
+
+                    return 0;
+                }
+
+                return next;
+            });
+        }, 1000);
+    };
 
     const handleStart = async () => {
         try {
-            // 1. Verify hardware permission first
             const hasPermission = await requestAudioPermission();
+
             if (!hasPermission) {
                 console.log('Microphone permission denied');
                 return;
             }
 
             setRecording(true);
+
             await startRecording();
+
+            startCountdown();
+
+            // Safety auto stop
+            timerRef.current = setTimeout(() => {
+                handleStop();
+            }, MAX_RECORDING_TIME * 1000);
         } catch (e) {
             setRecording(false);
+
+            clearRecordingTimer();
+            clearCountdown();
+
             console.error('Failed to start recording:', e);
         }
     };
 
     const handleStop = async () => {
         try {
+            clearRecordingTimer();
+            clearCountdown();
+
             const path = await stopRecording();
+
+            if (!path) {
+                setRecording(false);
+                return;
+            }
 
             setAudioPath(path);
             setRecording(false);
@@ -55,9 +118,9 @@ export const useVoiceRecord = ({
                     : path;
 
             const filename = path.split('/').pop() || 'unknown.wav';
+
             const extension = filename.split('.').pop()?.toLowerCase() || 'wav';
 
-            // Map extension → MIME type
             const mimeTypes: Record<string, string> = {
                 wav: 'audio/wav',
                 mp3: 'audio/mpeg',
@@ -71,22 +134,24 @@ export const useVoiceRecord = ({
 
             try {
                 const response = await fetch(fileUri);
+
                 const blob = await response.blob();
 
-                const audioInfo = {
+                onChange?.({
                     fileUri,
                     filename,
                     size: blob.size,
                     extension,
                     type,
-                };
-
-                onChange?.(audioInfo);
+                });
             } catch (e) {
-                console.log('❌ Failed to read binary file size:', e);
+                console.log('Failed reading audio', e);
             }
+            setRemainingTime(MAX_RECORDING_TIME);
         } catch (e) {
             console.error('Failed to stop recording:', e);
+            clearRecordingTimer();
+            clearCountdown();
             setRecording(false);
         }
     };
@@ -112,5 +177,6 @@ export const useVoiceRecord = ({
         handlePlay,
         handlePause,
         audioPath,
+        remainingTime,
     };
 };

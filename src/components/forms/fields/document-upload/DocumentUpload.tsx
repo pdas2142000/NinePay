@@ -257,7 +257,14 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
                                 <VoiceRecordContent
                                     ref={voiceRecordRef}
                                     onChange={(audio) => {
-                                        onChange(audio);
+                                        // Reset previous upload state when recording again
+                                        resetUploadState();
+
+                                        onChange({
+                                            ...audio,
+                                            uploaded: false,
+                                        });
+
                                         setTimeout(() => {
                                             setShowModal(false);
                                         }, 500);
