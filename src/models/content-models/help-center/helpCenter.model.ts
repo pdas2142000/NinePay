@@ -25,6 +25,7 @@ export interface HelpCenterBuilderItem {
 export interface IssueDetailsFormProps {
     setTicketId: React.Dispatch<React.SetStateAction<TicketIdState>>;
     issueFormRef: React.RefObject<(() => Promise<boolean>) | null>;
+    setIsAttachmentDisabled: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export interface HelpCenterAttachementBuilderItem {

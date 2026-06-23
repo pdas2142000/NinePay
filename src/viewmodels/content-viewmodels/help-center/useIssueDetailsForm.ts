@@ -21,6 +21,7 @@ import { useEffect } from 'react';
 const useIssueDetailsForm = ({
     setTicketId,
     issueFormRef,
+    setIsAttachmentDisabled
 }: IssueDetailsFormProps) => {
     /**
      * form control and validation using react-hook-form and yup
@@ -37,7 +38,7 @@ const useIssueDetailsForm = ({
 
     const DisplayId = extractUserData()?.['cognito:username'];
 
-    const { mutate: createTicket, isPending: createTicketPending } =
+    const { mutate: createTicket, isPending: createTicketPending, isSuccess } =
         useCreateSupportTicketMutation();
 
     useEffect(() => {
@@ -83,6 +84,7 @@ const useIssueDetailsForm = ({
                         id: res.ticketId,
                         ref: res.ticketRef,
                     });
+                    setIsAttachmentDisabled(false);
                     await invalidate(queryKeys.TrackRequestKey(userId));
                     showToast('success', 'Ticket created successfully.');
                 },
@@ -95,6 +97,7 @@ const useIssueDetailsForm = ({
         handleSubmit: handleSubmit(onSubmit),
         subCategoryOptions,
         createTicketPending,
+        isSuccess
     };
 };
 

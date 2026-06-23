@@ -170,7 +170,6 @@ export const HelpCenterStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
     },
-
     progressTrack: {
         flex: 1,
         height: ms(8),
@@ -178,16 +177,51 @@ export const HelpCenterStyles = StyleSheet.create({
         borderRadius: ms(20),
         overflow: 'hidden',
     },
-
     progressFill: {
         height: '100%',
         backgroundColor: colors.np_primary,
     },
-
     progressText: {
         marginLeft: 10,
         fontSize: ms(13),
         fontFamily: fonts.Font_600,
         color: colors.np_text,
+    },
+
+    // desable box
+    np_desable_box: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: colors.np_black + '40',
+        zIndex: 10,
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: ms(20),
+        paddingHorizontal: ms(16),
+    },
+    np_lock_box: {
+        width: ms(40),
+        height: ms(40),
+        borderRadius: ms(100),
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: colors.np_white,
+    },
+    np_desable_text_box: {
+        backgroundColor: colors.np_white,
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingHorizontal: ms(10),
+        paddingVertical: ms(5),
+        borderRadius: ms(10),
+    },
+    np_desable_text: {
+        color: colors.np_primary,
+        textAlign: 'center',
+        fontFamily: fonts.Font_600,
+        fontSize: ms(14),
     },
 });

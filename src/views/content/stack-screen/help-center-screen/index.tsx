@@ -12,6 +12,9 @@ import ContentLayout from '../../../../components/layout/content-layout/ContentL
 import useScrollHandler from '@hooks/useScrollHandler';
 import { TicketIdState } from '@models/content-models/help-center/helpCenter.model';
 
+import LockIcon from '@svgs/lock.svg';
+import { colors, IconProps } from '../../../../theme';
+
 /**Main Export */
 const HelpCenterScreen: React.FC = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -19,6 +22,8 @@ const HelpCenterScreen: React.FC = () => {
         id: null,
         ref: null,
     });
+    const [isAttachmentDisabled, setIsAttachmentDisabled] =
+        useState<boolean>(true);
 
     const issueFormRef = useRef<(() => Promise<boolean>) | null>(null);
 
@@ -57,6 +62,7 @@ const HelpCenterScreen: React.FC = () => {
                         {...{
                             setTicketId,
                             issueFormRef,
+                            setIsAttachmentDisabled,
                         }}
                     />
                 </View>
@@ -82,6 +88,22 @@ const HelpCenterScreen: React.FC = () => {
                             scrollToIssueForm: scrollToTop,
                         }}
                     />
+                    {isAttachmentDisabled && (
+                        <View style={styles.np_desable_box}>
+                            <View style={styles.np_lock_box}>
+                                <LockIcon
+                                    {...IconProps(22)}
+                                    fill={colors.np_primary}
+                                />
+                            </View>
+                            <View style={styles.np_desable_text_box}>
+                                <Text style={styles.np_desable_text}>
+                                    Please submit your issue details first to
+                                    enable attachment.
+                                </Text>
+                            </View>
+                        </View>
+                    )}
                 </View>
             </View>
         </ContentLayout>
