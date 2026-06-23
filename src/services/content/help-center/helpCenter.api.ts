@@ -27,11 +27,20 @@ export const addAttachments = async ({
     data,
     id,
     type,
+    onUploadProgress
 }: AddAttachmentProps): Promise<TicketAttachmentResponse> => {
     return makeRequest<TicketAttachmentResponse>({
         service: 'wallet',
         method: 'post',
         url: `/api/v1/users/support/${id}/attachments/${type}`,
         data,
+        onUploadProgress: (event) => {
+            const percent = Math.round(
+                (event.loaded * 100) /
+                    (event.total || 1),
+            );
+
+            onUploadProgress?.(percent);
+        },
     });
 };

@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 /**Local Import */
 import { HelpCenterStyles as styles } from './styles';
 import { colors, IconProps } from '../../../../theme';
-import { UploadsFiledsProps } from '../../../../models/content-models/help-center/helpCenter.model';
+import { UploadsFiledsProps } from '@models/content-models/help-center/helpCenter.model';
 
 /**Icons */
 import EyeIcon from '@svgs/eye.svg';
@@ -15,7 +15,7 @@ import ActionModal from '@comp/action-modal/ActionModal';
 import PlayerContent from '../../../../components/modal-content/player-content/PlayerContent';
 import VideoPlayerContent from '../../../../components/modal-content/video-player-content/VideoPlayerContent';
 import ImageContent from '../../../../components/modal-content/image-content/ImageContent';
-import Spinner from '@comp/spinner/Spinner';
+import UploadProgress from './UploadProgress';
 
 /**Main Export */
 const UploadsFileds: React.FC<UploadsFiledsProps> = ({
@@ -30,9 +30,9 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
     fieldValue,
     onClear,
     showActionButtons,
-    isBtnLoading,
     hideClearButton,
     isUploaded,
+    progress = 0,
 }) => {
     const [showModal, setShowModal] = useState<boolean>(false);
 
@@ -97,40 +97,30 @@ const UploadsFileds: React.FC<UploadsFiledsProps> = ({
                             <TouchableOpacity
                                 style={[
                                     styles.uploadButton,
-                                    isBtnLoading && styles.disabledButton,
                                     isUploaded && styles.np_success,
-                                    (isBtnLoading || isUploaded) && {
+                                    isUploaded && {
                                         opacity: 0.6,
                                     },
                                 ]}
                                 onPress={onPress}
                                 activeOpacity={0.8}
-                                disabled={isBtnLoading || isUploaded}
                             >
-                                {isBtnLoading ? (
-                                    <Spinner
-                                        {...{
-                                            backgroundColor: colors.np_white,
-                                            color: colors.np_primary,
-                                        }}
-                                    />
-                                ) : (
-                                    <Text
-                                        style={[
-                                            styles.uploadButtonText,
-                                            {
-                                                color: isUploaded
-                                                    ? colors.np_green
-                                                    : colors.np_orange,
-                                            },
-                                        ]}
-                                    >
-                                        {buttonText || 'Upload Image'}
-                                    </Text>
-                                )}
+                                <Text
+                                    style={[
+                                        styles.uploadButtonText,
+                                        {
+                                            color: isUploaded
+                                                ? colors.np_green
+                                                : colors.np_orange,
+                                        },
+                                    ]}
+                                >
+                                    {buttonText || 'Upload Image'}
+                                </Text>
                             </TouchableOpacity>
                         </View>
                     )}
+                    <UploadProgress progress={progress} />
                 </View>
             </View>
             <ActionModal

@@ -54,9 +54,9 @@ export interface UploadsFiledsProps {
     fieldValue?: any;
     onClear: () => void;
     showActionButtons: boolean;
-    isBtnLoading?: boolean;
     hideClearButton?: boolean;
     isUploaded?: boolean;
+    progress?: number;
 }
 
 export type TicketPayload = {
@@ -88,6 +88,7 @@ export interface AddAttachmentProps {
     data: FormData;
     id: string | null;
     type: string;
+    onUploadProgress?: (progress: number) => void;
 }
 
 export interface TicketAttachmentResponse {

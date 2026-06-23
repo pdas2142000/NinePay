@@ -22,7 +22,9 @@ const useAttachmentViewModal = (
      */
     const [showModal, setShowModal] = useState<boolean>(false);
     const [uploadedTypes, setUploadedTypes] = useState<string[]>([]);
-    const [uploadingField, setUploadingField] = useState<string | null>(null);
+    const [uploadProgress, setUploadProgress] = useState<
+        Record<string, number>
+    >({});
 
     /**
      * APIs
@@ -59,11 +61,23 @@ const useAttachmentViewModal = (
                 type: selectedFile?.mime || selectedFile?.type,
                 name: selectedFile?.filename || selectedFile?.name,
             });
+
+            setUploadProgress((prev) => ({
+                ...prev,
+                [type]: 0,
+            }));
+
             addAttachments(
                 {
                     data: formData,
                     id: ticketId,
                     type,
+                    onUploadProgress: (progress) => {
+                        setUploadProgress((prev) => ({
+                            ...prev,
+                            [type]: progress >= 100 ? 99 : progress,
+                        }));
+                    },
                 },
                 {
                     onSuccess: () => {
@@ -71,12 +85,30 @@ const useAttachmentViewModal = (
                             prev.includes(type) ? prev : [...prev, type],
                         );
 
+                        setUploadProgress((prev) => ({
+                            ...prev,
+                            [type]: 100,
+                        }));
+
                         setValue(type, {
                             ...selectedFile,
                             uploaded: true,
                         });
 
                         clearErrors([type]);
+
+                        setTimeout(() => {
+                            setUploadProgress((prev) => ({
+                                ...prev,
+                                [type]: 0,
+                            }));
+                        }, 500);
+                    },
+                    onError: () => {
+                        setUploadProgress((prev) => ({
+                            ...prev,
+                            [type]: 0,
+                        }));
                     },
                 },
             );
@@ -86,13 +118,7 @@ const useAttachmentViewModal = (
      * Upload Handler
      */
     const handleUpload = async (fieldName: string) => {
-        try {
-            setUploadingField(fieldName);
-
-            await onSubmit(fieldName)(); // your upload function
-        } finally {
-            setUploadingField(null);
-        }
+        await onSubmit(fieldName)(); // your upload function
     };
 
     /**
@@ -177,7 +203,7 @@ const useAttachmentViewModal = (
         uploadedTypes,
         removeUploadedState,
         NotAttachmentAdded,
-        uploadingField,
+        uploadProgress,
     };
 };
 

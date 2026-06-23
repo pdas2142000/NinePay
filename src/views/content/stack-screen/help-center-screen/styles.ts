@@ -163,4 +163,31 @@ export const HelpCenterStyles = StyleSheet.create({
     np_modal_content: {
         padding: ms(16),
     },
+
+    //UploadProgress styles
+    progressRow: {
+        marginTop: ms(12),
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+
+    progressTrack: {
+        flex: 1,
+        height: ms(8),
+        backgroundColor: colors.np_text + '1A',
+        borderRadius: ms(20),
+        overflow: 'hidden',
+    },
+
+    progressFill: {
+        height: '100%',
+        backgroundColor: colors.np_primary,
+    },
+
+    progressText: {
+        marginLeft: 10,
+        fontSize: ms(13),
+        fontFamily: fonts.Font_600,
+        color: colors.np_text,
+    },
 });

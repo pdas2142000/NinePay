@@ -3,22 +3,25 @@ import { View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import useIssueDetailsForm from '../../../../viewmodels/content-viewmodels/help-center/useIssueDetailsForm';
+import useIssueDetailsForm from '@viewmodels/content-viewmodels/help-center/useIssueDetailsForm';
 import { HelpCenterStyles as styles } from './styles';
-import { IssueDetailsFormProps } from '../../../../models/content-models/help-center/helpCenter.model';
+import { IssueDetailsFormProps } from '@models/content-models/help-center/helpCenter.model';
 import { HelpCenterBuilder } from '../../../../components/forms/core/form-builders/helpCenterBuilder';
 
 /**Components */
 import Button from '@comp/button/Button';
 import { InputForm } from '../../../../components/forms/fields';
-import DropdownForm from '../../../../components/forms/fields/dropdown-form/DropdownForm';
+import DropdownForm from '@formsField/dropdown-form/DropdownForm';
 
 /** Main Export */
-const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({ setTicketId,issueFormRef }) => {
+const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
+    setTicketId,
+    issueFormRef,
+}) => {
     const { control, handleSubmit, subCategoryOptions, createTicketPending } =
         useIssueDetailsForm({
             setTicketId,
-            issueFormRef
+            issueFormRef,
         });
 
     return (

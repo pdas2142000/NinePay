@@ -5,15 +5,15 @@ import React from 'react';
 /**Local Import */
 import { HelpCenterStyles as styles } from './styles';
 import UploadsFileds from './UploadsFileds';
+import { HelpCenterAttachementBuilder } from '../../../../components/forms/core/form-builders/helpCenterBuilder';
+import DocumentUpload from '@formsField/document-upload/DocumentUpload';
+import useAttachmentViewModal from '@viewmodels/content-viewmodels/help-center/useAttachmentViewModal';
+import { AttachmentFormProps } from '@models/content-models/help-center/helpCenter.model';
 
 /**Components */
-import { HelpCenterAttachementBuilder } from '../../../../components/forms/core/form-builders/helpCenterBuilder';
-import DocumentUpload from '../../../../components/forms/fields/document-upload/DocumentUpload';
-import useAttachmentViewModal from '../../../../viewmodels/content-viewmodels/help-center/useAttachmentViewModal';
 import Button from '@comp/button/Button';
 import ActionModal from '@comp/action-modal/ActionModal';
 import ActionInfo from '@comp/action-info/ActionInfo';
-import { AttachmentFormProps } from '@models/content-models/help-center/helpCenter.model';
 
 /** Main Export */
 const AttachmentForm: React.FC<AttachmentFormProps> = ({
@@ -34,7 +34,7 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
         uploadedTypes,
         removeUploadedState,
         NotAttachmentAdded,
-        uploadingField,
+        uploadProgress,
     } = useAttachmentViewModal(
         ticketId,
         ticketRef,
@@ -54,6 +54,10 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
                         fieldName: item?.name,
                     };
                     const isUploaded = uploadedTypes.includes(item.name);
+                    const progress = uploadProgress?.[item.name] ?? 0;
+
+                    // Upload running
+                    const isUploading = progress > 0 && progress < 100;
 
                     if (item.type === 'file' || item.type === 'recoding') {
                         return (
@@ -70,14 +74,15 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
                                     HeaderIconSize,
                                     showViewButton: !!fieldValue,
                                     fieldValue: selectedValue,
+                                    progress: uploadProgress[item.name] || 0,
                                     onClear: () => {
                                         removeUploadedState(item.name);
                                         setValue(item.name, null);
                                         clearErrors(item.name);
                                     },
-                                    showActionButtons: !!fieldValue,
-                                    isBtnLoading: uploadingField === item.name,
-                                    hideClearButton: isUploaded,
+                                    showActionButtons:
+                                        !!fieldValue && !isUploading,
+                                    hideClearButton: isUploaded || isUploading,
                                     isUploaded,
                                 }}
                             >

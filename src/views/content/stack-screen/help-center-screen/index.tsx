@@ -10,7 +10,7 @@ import AttachmentForm from './AttachmentForm';
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import useScrollHandler from '@hooks/useScrollHandler';
-import { TicketIdState } from '../../../../models/content-models/help-center/helpCenter.model';
+import { TicketIdState } from '@models/content-models/help-center/helpCenter.model';
 
 /**Main Export */
 const HelpCenterScreen: React.FC = () => {
@@ -27,7 +27,7 @@ const HelpCenterScreen: React.FC = () => {
             y: 0,
             animated: true,
         });
-    }, [ scrollRef ]);
+    }, [scrollRef]);
 
     return (
         <ContentLayout
