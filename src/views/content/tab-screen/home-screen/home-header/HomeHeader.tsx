@@ -8,7 +8,7 @@ import { colors, IconProps } from '../../../../../theme';
 import { navigate } from '../../../../../navigation/navigationService';
 
 /**Components */
-import ImageBox from '../../../../../components/common/image-box/ImageBox';
+import ImageBox from '@comp/image-box/ImageBox';
 
 /**Icons*/
 import SupportIcon from '@svgs/support.svg';
@@ -20,7 +20,7 @@ import Animated, {
     interpolateColor,
     useAnimatedStyle,
 } from 'react-native-reanimated';
-import { useAuth } from '../../../../../context/auth-context/AuthContext';
+import { useAuth } from '@context/auth-context/AuthContext';
 
 interface HomeHeaderProps {
     scrollY: any;
@@ -28,10 +28,6 @@ interface HomeHeaderProps {
 
 /**Main Export */
 const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
-    const onNavigation = () => {
-        navigate('WorkInProgress');
-    };
-
     /**
      * Text Color Animation
      */
@@ -75,21 +71,21 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
             <View style={styles.np_header_right_box}>
                 <TouchableOpacity
                     activeOpacity={0.8}
-                    onPress={onNavigation}
+                    // onPress={onNavigation}
                     style={[styles.np_btn_box]}
                 >
                     <LanguageIcon {...IconProps(18)} fill={colors.np_primary} />
                 </TouchableOpacity>
                 <TouchableOpacity
                     activeOpacity={0.8}
-                    onPress={onNavigation}
+                    onPress={() => navigate('ContactUsScreen')}
                     style={[styles.np_btn_box]}
                 >
                     <SupportIcon {...IconProps(18)} fill={colors.np_primary} />
                 </TouchableOpacity>
                 <TouchableOpacity
                     activeOpacity={0.8}
-                    onPress={onNavigation}
+                    onPress={() => navigate('NotificationScreen')}
                     style={[styles.np_btn_box]}
                 >
                     <BellIcon {...IconProps(18)} fill={colors.np_primary} />
