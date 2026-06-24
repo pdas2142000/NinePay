@@ -6,7 +6,7 @@ import React, { useCallback, useState } from 'react';
 import { TermsAndConditionsStyles as styles } from './styles';
 import { useUserProfile } from '../../../context/user-profile-context/UserProfileContext';
 import { config } from '../../../config/config';
-import { colors, IconProps } from '../../../theme';
+import { colors, IconProps, isUat } from '../../../theme';
 import { useToast } from '../../../context/toast-context/ToastContext';
 import { useAgreeDeclaration } from '../../../services/auth/auth.query';
 import { replace } from '../../../navigation/navigationService';
@@ -34,8 +34,9 @@ const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
     const { mutate, isPending } = useAgreeDeclaration(user?.userId ?? '');
     const { showToast } = useToast();
 
-    // const pdfUrl = `${config.API_URL}/onboard/api/v1/users/${user?.userId}/declaration/preview`;
-    const pdfUrl = `${config.API_URL}:8081/api/v1/users/${user?.userId}/declaration/preview`;
+    const pdfUrl = `${config.API_URL}${
+        isUat ? ':8081' : '/onboard'
+    }/api/v1/users/${user?.userId}/declaration/preview`;
 
     const onNavigationScreen = useCallback(
         (title?: string, subtext?: string) => {
