@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:575242261261:android:633be67c086bd5a5799644",
+        "android_client_info": {
+          "package_name": "com.ninepay"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAnHJKOxMU1iOzKhwGQLocdBtPY3MYaq58"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:575242261261:android:f6dc953738d2eb86799644",
         "android_client_info": {
           "package_name": "com.ninepayuat"

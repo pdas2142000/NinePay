@@ -150,3 +150,61 @@ export const requestAudioPermission = async (): Promise<boolean> => {
         return false;
     }
 };
+
+/**
+ * request notification permission
+ * @returns
+ */
+export const requestNotificationPermission = async (): Promise<boolean> => {
+    try {
+        if (Platform.OS !== 'android') {
+            return true;
+        }
+        // Android 12 and below don't require runtime notification permission
+        if (Number(Platform.Version) < 33) {
+            return true;
+        }
+        const permission = PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS;
+        const alreadyGranted = await PermissionsAndroid.check(permission);
+        if (alreadyGranted) {
+            return true;
+        }
+        const granted = await PermissionsAndroid.request(permission, {
+            title: 'Notification Permission',
+            message: 'App needs permission to send you notifications.',
+            buttonPositive: 'Allow',
+            buttonNegative: 'Cancel',
+        });
+
+        console.log('Notification Permission =>', granted);
+
+        if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+            return true;
+        }
+        if (granted === PermissionsAndroid.RESULTS.DENIED) {
+            Alert.alert('Permission Denied', 'Notification permission denied');
+            return false;
+        }
+        if (granted === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN) {
+            Alert.alert(
+                'Permission Required',
+                'Please enable notification permission from settings',
+                [
+                    {
+                        text: 'Open Settings',
+                        onPress: () => Linking.openSettings(),
+                    },
+                    {
+                        text: 'Cancel',
+                        style: 'cancel',
+                    },
+                ],
+            );
+            return false;
+        }
+        return false;
+    } catch (err) {
+        console.log('Notification Permission Error =>', err);
+        return false;
+    }
+};

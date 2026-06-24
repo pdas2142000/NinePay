@@ -25,6 +25,9 @@ import { colors } from '../src/theme';
 import { AuthOtpProvider } from '../src/context/auth-otp-context/AuthOtpContext';
 import { WalletProvider } from './context/wallet-context/WalletContext';
 import { config } from './config/config';
+import { askNotificationPermission } from '@services/media/notification.service';
+import messaging from '@react-native-firebase/messaging'; // or your getMessaging import
+import { notification } from './utils/notification';
 
 /**
  * App Entry Point
@@ -33,7 +36,11 @@ import { config } from './config/config';
 const App = () => {
     const [IsConnected, SetIsConnected] = useState<boolean | null>(true);
     console.log(DeviceInfo.getBundleId(), config?.API_URL);
+    console.log('Registered:', messaging().isDeviceRegisteredForRemoteMessages);
 
+    /**
+     * Network Check
+     */
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener((state) => {
             SetIsConnected(state.isConnected);
@@ -41,6 +48,31 @@ const App = () => {
         return () => {
             unsubscribe();
         };
+    }, []);
+
+    /**
+     * Ask notification permission
+     */
+    useEffect(() => {
+        askNotificationPermission();
+    }, []);
+
+    /**
+     * Listen for foreground notifications
+     */
+    useEffect(() => {
+        // Listen for notifications when the app is open on screen
+        const unsubscribe = messaging().onMessage(async (remoteMessage) => {
+            console.log('Foreground notification received:', remoteMessage);
+
+            // Manually trigger Notifee to display it
+            await notification(
+                remoteMessage.notification?.title,
+                remoteMessage.notification?.body,
+            );
+        });
+
+        return unsubscribe;
     }, []);
 
     const queryClient = new QueryClient();
