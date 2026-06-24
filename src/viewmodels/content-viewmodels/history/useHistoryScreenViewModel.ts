@@ -1,5 +1,5 @@
 /** React Imports */
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import useScrollHandler from '../../../hooks/useScrollHandler';
 import {
     FilterData,
@@ -9,6 +9,7 @@ import {
 import { useAuth } from '../../../context/auth-context/AuthContext';
 import { useTransactionHistory } from '../../../services/content/history/history.query';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
+import { useFocusEffect } from '@react-navigation/native';
 
 const defaultFilterData: FilterData = {
     minAmount: null,
@@ -24,6 +25,9 @@ const useHistoryScreenViewModel = () => {
     const [selectedType, setSelectedType] = useState<HistoryType>('PAYIN');
     const [filterModal, setFilterModal] = useState<boolean>(false);
     const [filterData, setFilterData] = useState<FilterData>(defaultFilterData);
+    const [modalType, setModalType] = useState<string | null>(null);
+    const [selectedHistoryType, setSelectedHistoryType] =
+        useState('TRANSACTIONS');
 
     const { userId } = useAuth();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -44,8 +48,23 @@ const useHistoryScreenViewModel = () => {
         { label: 'Pay Out', value: 'PAYOUT' },
     ];
 
-    const modalOpen = () => {
+    const HistorySelectionData: { id: string; value: string }[] = [
+        { id: 'TRANSACTIONS', value: 'Transactions' },
+        { id: 'SERVICES', value: 'Services' },
+    ];
+
+    const selectedValue = HistorySelectionData.find(
+        (item) => item.id === selectedHistoryType,
+    );
+
+    const onChange = (id: string) => {
+        setSelectedHistoryType(id);
+    };
+
+    const modalOpen = (type: string) => {
         setFilterModal(true);
+        setModalType(type);
+
         setFilterData((prev) => ({
             ...prev,
             minAmount: null,
@@ -66,6 +85,12 @@ const useHistoryScreenViewModel = () => {
         setFilterData(defaultFilterData);
     };
 
+    useFocusEffect(
+        useCallback(() => {
+            setSelectedType('PAYIN');
+        }, []),
+    );
+
     return {
         scrollY,
         onScroll,
@@ -84,6 +109,11 @@ const useHistoryScreenViewModel = () => {
         hasActiveFilter,
         clearFilter,
         isError: transactionHistoryError,
+        modalType,
+        HistorySelectionData,
+        selectedValue,
+        onChange,
+        selectedHistoryType
     };
 };
 

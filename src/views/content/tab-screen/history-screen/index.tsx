@@ -1,5 +1,5 @@
 /**React Imports */
-import { View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
@@ -23,6 +23,8 @@ import InternalError from '@comp/internal-error/InternalError';
 /**Icons */
 import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
+import DownIcon from '@svgs/fill-down.svg';
+import DropdownContent from '../../../../components/modal-content/dropdown-content/DropdownContent';
 
 /**Main Export */
 const HistoryScreen: React.FC = () => {
@@ -44,6 +46,11 @@ const HistoryScreen: React.FC = () => {
         clearFilter,
         hasActiveFilter,
         isError,
+        modalType,
+        HistorySelectionData,
+        selectedValue,
+        onChange,
+        selectedHistoryType,
     } = useHistoryScreenViewModel();
 
     return (
@@ -60,9 +67,23 @@ const HistoryScreen: React.FC = () => {
                     refreshing: refreshing,
                     headerChildren: (
                         <>
+                            <TouchableOpacity
+                                style={styles.np_toggle_box}
+                                activeOpacity={0.8}
+                                onPress={() => modalOpen('history_type')}
+                            >
+                                <Text style={styles.np_toggle_text}>
+                                    {selectedHistoryType.toLowerCase() ?? '--'}
+                                </Text>
+                                <DownIcon
+                                    {...IconProps(15)}
+                                    fill={colors.np_primary}
+                                />
+                            </TouchableOpacity>
+
                             <IconButton
                                 {...{
-                                    onPress: modalOpen,
+                                    onPress: () => modalOpen('filter'),
                                 }}
                             >
                                 <FilterIcon
@@ -85,13 +106,14 @@ const HistoryScreen: React.FC = () => {
                             )}
                         </>
                     ),
-                    headerBottomContent: (
-                        <ToggleButton
-                            options={TabData}
-                            value={selectedType}
-                            onChange={setSelectedType}
-                        />
-                    ),
+                    headerBottomContent:
+                        modalType === 'filter' ? (
+                            <ToggleButton
+                                options={TabData}
+                                value={selectedType}
+                                onChange={setSelectedType}
+                            />
+                        ) : null,
                     contentStyle: styles.np_content_container,
                 }}
             >
@@ -123,16 +145,30 @@ const HistoryScreen: React.FC = () => {
                 {...{
                     isModalVisible: filterModal,
                     setIsModalVisible: setFilterModal,
-                    header: 'Filter History',
+                    header:
+                        modalType === 'filter'
+                            ? 'Filter History'
+                            : 'Activity History',
                     onCloseModal: () => setFilterModal(false),
                 }}
             >
-                <HistoryFilterContent
-                    {...{
-                        setFilterData,
-                        setFilterModal,
-                    }}
-                />
+                {modalType === 'filter' ? (
+                    <HistoryFilterContent
+                        {...{
+                            setFilterData,
+                            setFilterModal,
+                        }}
+                    />
+                ) : (
+                    <DropdownContent
+                        {...{
+                            onChange,
+                            setShowRoleModal: setFilterModal,
+                            selectItem: selectedValue,
+                            options: HistorySelectionData,
+                        }}
+                    />
+                )}
             </ActionModal>
         </>
     );
