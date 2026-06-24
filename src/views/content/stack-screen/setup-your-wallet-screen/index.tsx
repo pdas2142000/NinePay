@@ -9,7 +9,6 @@ import WalletDocument from './WalletDocument';
 import useSetupYourWalletViewModels from '../../../../viewmodels/content-viewmodels/useSetupYourWalletViewModels';
 
 /**Components */
-import AnimateView from '@comp/animate-view/AnimateView';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 
 /**Main Export */
@@ -53,26 +52,14 @@ const SetupYourWalletScreen: React.FC = () => {
                     )}
                 </View>
                 {isWalletFormFill ? (
-                    <AnimateView
+                    <WalletDocument
                         {...{
-                            delay: 250,
+                            WalletSubmissionId,
+                            gstin,
                         }}
-                    >
-                        <WalletDocument
-                            {...{
-                                WalletSubmissionId,
-                                gstin,
-                            }}
-                        />
-                    </AnimateView>
+                    />
                 ) : (
-                    <AnimateView
-                        {...{
-                            delay: 250,
-                        }}
-                    >
-                        <SetupYourWalletForm {...walletHook} />
-                    </AnimateView>
+                    <SetupYourWalletForm {...walletHook} />
                 )}
             </View>
         </ContentLayout>

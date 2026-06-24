@@ -42,6 +42,8 @@ export type WalletSetupRequestPayload = {
     userId: string;
     bankDetails: BankDetails;
     businessDetails: BusinessDetails;
+    status?: string;
+    walletSubmissionId?: string;
 };
 
 interface BankDetails {

@@ -95,7 +95,7 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({
                         title: 'Next',
                         onPress: onNavigation,
                         loading: false,
-                        disabled: !isAllRequiredDocumentsUploaded,
+                        disabled: isAllRequiredDocumentsUploaded,
                     }}
                 />
             </AnimateView>

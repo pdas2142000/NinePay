@@ -50,11 +50,9 @@ const useLoginViewModel = () => {
             username: data.userId,
             password: data.password,
         };
-
         if (!data.password.startsWith('Nine@')) {
             setOtpModal(true);
         }
-
         mutate(payload, {
             onSuccess: async (res) => {
                 setAuthData({
@@ -71,14 +69,12 @@ const useLoginViewModel = () => {
                         res?.status === 'FORCE_PASSWORD_CHANGE';
 
                     setIsFourcedPassword(forcedPassword);
-
                     showToast(
                         'success',
                         forcedPassword
                             ? 'Password change required. Please change your password.'
                             : 'Login successful. Please proceed to OTP verification.',
                     );
-
                     if (forcedPassword) {
                         navigate('ChangePasswordScreen', {
                             phoneNumber: data.userId,
@@ -93,7 +89,7 @@ const useLoginViewModel = () => {
             },
             onError: (error) => {
                 setTimeout(() => setOtpModal(false), 1000);
-                handleApiError(error, showToast, 'Something went wrong.');
+                handleApiError(error, showToast, error?.message);
             },
         });
     };

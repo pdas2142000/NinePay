@@ -11,17 +11,17 @@ import {
     ReviewWalletItem,
     SetupYourWalletFormValue,
     WalletSetupRequestPayload,
-} from '../../models/content-models/setupYourWallet';
+} from '@models/content-models/setupYourWallet';
 import { SetupYourWalletSchema } from '../../components/forms/core/form-schemas/setupYourWalletSchema';
 import {
     getCurrentLocation,
     requestLocationPermission,
-} from '../../services/media/location.service';
-import useScrollHandler from '../../hooks/useScrollHandler';
+} from '@services/media/location.service';
+import useScrollHandler from '@hooks/useScrollHandler';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
-import { useSetUpWalletMutation } from '../../services/content/setup-wallet/setupWallet.query';
-import { useAuth } from '../../context/auth-context/AuthContext';
-import { useToast } from '../../context/toast-context/ToastContext';
+import { useSetUpWalletMutation } from '@services/content/setup-wallet/setupWallet.query';
+import { useAuth } from '@context/auth-context/AuthContext';
+import { useToast } from '@context/toast-context/ToastContext';
 import { handleApiError } from '../../utils/handleApiError';
 
 /**Main Export */
@@ -59,13 +59,14 @@ const useSetupYourWalletViewModels = () => {
      * This function is used to get the form data from the form.
      * @returns
      */
-    const { control, handleSubmit, watch } = useForm<SetupYourWalletFormValue>({
-        resolver: yupResolver(SetupYourWalletSchema),
-        mode: 'onChange', // form validation
-        context: {
-            isActive, // context data
-        },
-    });
+    const { control, handleSubmit, watch, setValue } =
+        useForm<SetupYourWalletFormValue>({
+            resolver: yupResolver(SetupYourWalletSchema),
+            mode: 'onChange', // form validation
+            context: {
+                isActive, // context data
+            },
+        });
 
     /**
      * This function is used to get the value of the gstin field from the form.
@@ -240,23 +241,23 @@ const useSetupYourWalletViewModels = () => {
         }
     };
 
-    // useEffect(() => {
-    //     setValue('business_name', 'Manbodh Enterprise Pvt. Ltd.');
-    //     setValue('bank_account_name', 'Manbodh Vikram');
-    //     setValue('bank_account_number', '123456789012');
-    //     setValue('bank_name', 'State Bank of India');
-    //     setValue('bank_branch_address', 'Park Street Branch');
-    //     setValue('bank_branch_city', 'Kolkata');
-    //     setValue('ifsc_code', 'SBIN0000002');
-    //     setValue('bank_branch_name', 'Park Street');
-    //     setValue('city', 'Kolkata');
-    //     // setValue('gstin', '27ABCDE1234F1Z5');
-    //     setValue('district', 'Kolkata');
-    //     setValue('state', 'West Bengal');
-    //     setValue('trade_license_number', 'TL2026KOL4589');
-    //     setValue('pincode', '700038');
-    //     setValue('business_address', '12 Park Street, Kolkata, West Bengal');
-    // }, [setValue]);
+    useEffect(() => {
+        setValue('business_name', 'Pratik Enterprise Pvt. Ltd.');
+        setValue('bank_account_name', 'Pratik kumar das');
+        setValue('bank_account_number', '123456789052');
+        setValue('bank_name', 'State Bank of India');
+        setValue('bank_branch_address', 'Park Street Branch');
+        setValue('bank_branch_city', 'Kolkata');
+        setValue('ifsc_code', 'SBIN0000002');
+        setValue('bank_branch_name', 'Park Street');
+        setValue('city', 'Kolkata');
+        // setValue('gstin', '27ABCDE1234F1Z5');
+        setValue('district', 'Kolkata');
+        setValue('state', 'West Bengal');
+        setValue('trade_license_number', 'TL2026KOL4456');
+        setValue('pincode', '700038');
+        setValue('business_address', '12 Park Street, Kolkata, West Bengal');
+    }, [setValue]);
 
     /**
      * This is the header content for the wallet setup screen. It changes based on whether the wallet form is filled or not.
