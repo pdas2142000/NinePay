@@ -7,6 +7,7 @@ export const ListItemDataStyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
         flex: 1,
+        gap: ms(10),
     },
     np_list_left_box: {
         flexShrink: 1,

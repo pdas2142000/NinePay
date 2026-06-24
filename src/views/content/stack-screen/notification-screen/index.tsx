@@ -1,4 +1,5 @@
 /**React Imports */
+import { Text, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
@@ -6,12 +7,14 @@ import useNotification from '@viewmodels/content-viewmodels/notification/useNoti
 import ContentLayout from '@layout/content-layout/ContentLayout';
 import { NotificationScreenStyles as styles } from './styles';
 import { colors } from '../../../../theme';
-import { timeFormatter } from '../../../../utils';
+import { formatDate, timeFormatter } from '../../../../utils';
+import { NotificationType } from '@models/content-models/notification/notification.model';
 
 /**Components */
 import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
 import ListItem from '@comp/list-item/ListItem';
 import ListItemData from '@comp/listItem-data/ListItemData';
+import ActionModal from '@comp/action-modal/ActionModal';
 
 /**Icons */
 import Notification from '@svgs/bell-notification.svg';
@@ -19,65 +22,89 @@ import Pulse from '@comp/pluse/Pluse';
 
 /**Main Export */
 const NotificationScreen: React.FC = () => {
-    const { onScroll, scrollRef, scrollY } = useNotification();
+    const {
+        onScroll,
+        scrollRef,
+        scrollY,
+        notificationData,
+        openModal,
+        setShowModal,
+        showModal,
+    } = useNotification();
     return (
-        <ContentLayout
-            {...{
-                screenName: 'Notification',
-                onScroll: onScroll,
-                scrollY: scrollY,
-                scrollRef: scrollRef,
-                contentStyle: styles.np_container,
-                isScreenBack: true,
-                enableRefresh: true,
-            }}
-        >
-            <AnimatedFlatList
-                data={Notifications || []}
-                keyExtractor={(item) => item?.id?.toString()}
-                showsVerticalScrollIndicator={false}
-                renderItem={({ item }) => (
-                    <ListItem
-                        {...{
-                            onPress: () => {
-                                console.log('Helo');
-                            },
-                            isLeftBoxShow: true,
-                            data: item,
-                        }}
-                    >
-                        <ListItemData
+        <>
+            <ContentLayout
+                {...{
+                    screenName: 'Notification',
+                    onScroll: onScroll,
+                    scrollY: scrollY,
+                    scrollRef: scrollRef,
+                    contentStyle: styles.np_container,
+                    isScreenBack: true,
+                    enableRefresh: true,
+                }}
+            >
+                <AnimatedFlatList
+                    data={Notifications || []}
+                    keyExtractor={(item) => item?.id?.toString()}
+                    showsVerticalScrollIndicator={false}
+                    renderItem={({ item }) => (
+                        <ListItem
                             {...{
-                                title: item?.title,
-                                discription: item?.description,
-                                dateTime: timeFormatter(item?.dateTime),
+                                onPress: () => {
+                                    openModal(item);
+                                },
+                                isLeftBoxShow: true,
+                                data: item,
                             }}
                         >
-                            <Pulse
+                            <ListItemData
                                 {...{
-                                    color: colors.np_primary,
+                                    title: item?.title,
+                                    discription: item?.description,
+                                    dateTime: timeFormatter(item?.dateTime),
                                 }}
-                            />
-                        </ListItemData>
-                    </ListItem>
-                )}
-                scrollEnabled={false}
-                itemSpacing={15}
-            />
-        </ContentLayout>
+                            >
+                                {item?.isRead ? (
+                                    <Pulse
+                                        {...{
+                                            color: colors.np_primary,
+                                        }}
+                                    />
+                                ) : null}
+                            </ListItemData>
+                        </ListItem>
+                    )}
+                    scrollEnabled={false}
+                    itemSpacing={15}
+                />
+            </ContentLayout>
+            <ActionModal
+                {...{
+                    isModalVisible: showModal,
+                    setIsModalVisible: setShowModal,
+                    header: notificationData?.title ?? '',
+                    onCloseModal: () => setShowModal(false),
+                    isModalCenter: true,
+                }}
+            >
+                <View style={styles.np_modal_content}>
+                    <Text style={styles.np_date}>
+                        {formatDate(
+                            notificationData?.dateTime,
+                            'Do MMMM YYYY [at] h:mm A',
+                        )}
+                    </Text>
+                    <Text style={styles.np_modal_desc}>
+                        {notificationData?.description}
+                    </Text>
+                </View>
+            </ActionModal>
+        </>
     );
 };
 
 export default NotificationScreen;
-
-type NotificationType = {
-    id: string;
-    title: string;
-    description: string;
-    dateTime: string;
-    isRead: boolean;
-    Icon: React.ComponentType;
-};
 
 const Notifications: NotificationType[] = [
     {
@@ -94,7 +121,7 @@ const Notifications: NotificationType[] = [
         title: 'Profile Updated',
         description: 'Your profile information has been updated successfully.',
         dateTime: '2026-06-23T20:10:00Z',
-        isRead: false,
+        isRead: true,
         Icon: Notification,
     },
     {
@@ -120,7 +147,7 @@ const Notifications: NotificationType[] = [
         description:
             'Thanks for joining us! Explore the features and get started today.',
         dateTime: '2026-06-22T09:15:00Z',
-        isRead: true,
+        isRead: false,
         Icon: Notification,
     },
 ];
