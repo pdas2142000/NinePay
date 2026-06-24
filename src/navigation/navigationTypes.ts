@@ -43,6 +43,7 @@ export type ContentStackParamList = {
     TrackRequestScreen: undefined;
     TrackRequestSingleScreen: undefined;
     ContactUsScreen: undefined;
+    NotificationScreen: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();

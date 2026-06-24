@@ -26,7 +26,7 @@ export const AccountMenuData = [
         screen: 'NotificationScreen',
         navIcon: true,
         type: 'notification',
-        screenName: '',
+        screenName: 'NotificationScreen',
     },
 ];
 

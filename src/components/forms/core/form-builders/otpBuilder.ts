@@ -3,6 +3,7 @@ import { Control } from 'react-hook-form';
 import OtpIcon from '@svgs/otp.svg';
 import { KeyboardTypeOptions } from 'react-native';
 import { OtpFormValues } from '../../../../models/auth-models/otp.model';
+import { isUat } from '../../../../theme';
 
 interface BaseField {
     name: string;
@@ -35,7 +36,7 @@ export const OtpBuilder = (
             size: 20,
             length: 6,
             keyboardType: 'numeric',
-            isDisabled: true,
+            isDisabled: isUat ? false : true,
         },
     ];
 };

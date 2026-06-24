@@ -3,7 +3,7 @@ import React from 'react';
 import { TrackRequestScreenStyles as styles } from './styles';
 import { dateFormatter, formatText } from '../../../../utils';
 import PluseButton from '@comp/pluse-button/PluseButton';
-import { SupportTicket } from '../../../../models/content-models/track-request/trackRequest.model';
+import { SupportTicket } from '@models/content-models/track-request/trackRequest.model';
 
 interface listItemDataProps {
     item: SupportTicket;

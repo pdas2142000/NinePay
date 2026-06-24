@@ -16,9 +16,11 @@ export const isTab = DeviceInfo.isTablet();
 
 export const isSmallDevice = width < 362;
 
-export const IconProps = (size:number) => {
+export const IconProps = (size: number) => {
     return {
         width: ms(size),
-        height: ms(size)
-    }
-}
+        height: ms(size),
+    };
+};
+
+export const isUat = DeviceInfo.getBundleId() === 'com.ninepayuat';

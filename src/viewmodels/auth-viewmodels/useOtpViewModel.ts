@@ -137,13 +137,10 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
          * Start SMS Consent Listener
          */
         const stopListening = startSmsHandling((event) => {
-            console.log('SMS EVENT:', event);
-
             /**
              * Full SMS
              */
             const sms = event?.sms || '';
-
             if (sms) {
                 /**
                  * Remove spaces
@@ -151,14 +148,10 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
                  * 518 386 -> 518386
                  */
                 const cleanedSms = sms.replace(/\s/g, '');
-
                 /**
                  * Extract OTP
                  */
                 const extractedOtp = retrieveVerificationCode(cleanedSms, 6);
-
-                console.log('EXTRACTED OTP:', extractedOtp);
-
                 if (extractedOtp) {
                     setValue('otp', extractedOtp);
                 }

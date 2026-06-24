@@ -48,6 +48,7 @@ import HistoryIcon from '@svgs/history.svg';
 import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
+import NotificationScreen from '@screens/content/stack-screen/notification-screen';
 
 // import { DistributorHomeScreen } from '../views/distributor';
 
@@ -90,6 +91,7 @@ const MainStackScreens = [
     ['TrackRequestScreen', TrackRequestScreen],
     ['TrackRequestSingleScreen', TrackRequestSingleScreen],
     ['ContactUsScreen', ContactUsScreen],
+    ['NotificationScreen', NotificationScreen],
 ] as const;
 
 /**
