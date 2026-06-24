@@ -70,7 +70,6 @@ export const AuthProvider: React.FC<Props> = ({ children }) => {
     const login = async (data: LoginPayload) => {
         setToken(data.token);
         setUser(data.user);
-        setApiToken(data.token);
 
         await SetAuthUser(data.token, data.user);
     };
@@ -100,6 +99,12 @@ export const AuthProvider: React.FC<Props> = ({ children }) => {
     useEffect(() => {
         restoreUser();
     }, []);
+
+    useEffect(() => {
+        if (token) {
+            setApiToken(token);
+        }
+    }, [token]);
 
     const userId = extractUserData()?.['custom:user_id'] || '';
 

@@ -98,7 +98,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     />
                     <UserInfoBox
                         label={'Aadhar Card'}
-                        value={userResponseData?.adharNumber ?? 'N/A'}
+                        value={userResponseData?.aadharNumber ?? 'N/A'}
                     />
                 </View>
                 <View style={styles.np_document_review_body_info}>
@@ -259,10 +259,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                         <PreviewImageBox
                             {...{
                                 image: singleDocumentData,
-                                mode:
-                                    selectedItem?.reviewImage === 15
-                                        ? 'contain'
-                                        : 'cover',
+                                mode: 'contain',
                             }}
                         />
                     ) : (
