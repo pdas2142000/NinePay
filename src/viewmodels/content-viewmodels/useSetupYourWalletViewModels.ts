@@ -217,7 +217,6 @@ const useSetupYourWalletViewModels = () => {
                     isGstRegistered: isActive,
                 },
             };
-
             setUpWalletMutate(
                 { payload, userId },
                 {

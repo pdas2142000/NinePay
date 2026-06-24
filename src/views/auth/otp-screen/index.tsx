@@ -88,7 +88,7 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
                     title: 'Verify OTP',
                     onPress: handleSubmit(onSubmit),
                     loading: isPending,
-                    disabled: isPending,
+                    disabled: isOtpLoading || isPending,
                 }}
             />
         </View>

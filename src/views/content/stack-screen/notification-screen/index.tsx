@@ -1,5 +1,8 @@
+/**React Imports */
 import { Text } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import useNotification from '@viewmodels/content-viewmodels/notification/useNotificationViewModel';
 import ContentLayout from '@layout/content-layout/ContentLayout';
 import { NotificationScreenStyles as styles } from './styles';

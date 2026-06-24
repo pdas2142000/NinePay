@@ -118,8 +118,10 @@ const useLoginViewModel = () => {
 
     //Testing for UAT
     useEffect(() => {
-        setValue('userId', isUat ? 'R6932OD4334' : '');
-        setValue('password', isUat ? 'Pratik@2000' : '');
+        if (isUat) {
+            setValue('userId', 'R6932OD4334');
+            setValue('password', 'Pratik@2000');
+        }
     }, [setValue, phoneNumber]);
 
     return {
