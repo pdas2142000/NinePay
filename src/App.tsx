@@ -7,7 +7,6 @@ import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import NetInfo from '@react-native-community/netinfo';
-import DeviceInfo from 'react-native-device-info';
 
 /** Local Imports */
 import NetworkErrorScreen from '../src/views/onboarding/network-error-screen';
@@ -24,7 +23,6 @@ import { LogBox, StatusBar } from 'react-native';
 import { colors } from '../src/theme';
 import { AuthOtpProvider } from '../src/context/auth-otp-context/AuthOtpContext';
 import { WalletProvider } from './context/wallet-context/WalletContext';
-import { config } from './config/config';
 import { askNotificationPermission } from '@services/media/notification.service';
 import messaging from '@react-native-firebase/messaging'; // or your getMessaging import
 import { notification } from './utils/notification';
@@ -35,8 +33,8 @@ import { notification } from './utils/notification';
  */
 const App = () => {
     const [IsConnected, SetIsConnected] = useState<boolean | null>(true);
-    console.log(DeviceInfo.getBundleId(), config?.API_URL);
-    console.log('Registered:', messaging().isDeviceRegisteredForRemoteMessages);
+    // console.log(DeviceInfo.getBundleId(), config?.API_URL);
+    // console.log('Registered:', messaging().isDeviceRegisteredForRemoteMessages);
 
     /**
      * Network Check
@@ -63,9 +61,6 @@ const App = () => {
     useEffect(() => {
         // Listen for notifications when the app is open on screen
         const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-            console.log('Foreground notification received:', remoteMessage);
-
-            // Manually trigger Notifee to display it
             await notification(
                 remoteMessage.notification?.title,
                 remoteMessage.notification?.body,
@@ -76,7 +71,9 @@ const App = () => {
     }, []);
 
     const queryClient = new QueryClient();
+
     LogBox.ignoreAllLogs();
+
     return (
         <>
             <GestureHandlerRootView style={{ flex: 1 }}>

@@ -5,7 +5,7 @@ import {
     FilterData,
     HistoryType,
     ToggleOption,
-} from '../../../models/content-models';
+} from '@models/content-models/history/history.modal';
 import { useAuth } from '../../../context/auth-context/AuthContext';
 import { useTransactionHistory } from '../../../services/content/history/history.query';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';

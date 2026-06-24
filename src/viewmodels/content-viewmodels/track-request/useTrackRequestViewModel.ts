@@ -1,10 +1,14 @@
 import useScrollHandler from '@hooks/useScrollHandler';
-import { useTrackRequest } from '../../../services/content/track-request/trackRequest.query';
-import { useAuth } from '../../../context/auth-context/AuthContext';
+import { useTrackRequest } from '@services/content/track-request/trackRequest.query';
+import { useAuth } from '@context/auth-context/AuthContext';
 import { colors } from '../../../theme';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import { useState } from 'react';
-import { TrackRequestFilterData } from '../../../models/content-models/track-request/trackRequest.model';
+import {
+    RequestType,
+    TrackRequestFilterData,
+} from '@models/content-models/track-request/trackRequest.model';
+import { ToggleOption } from '@models/content-models/history/history.modal';
 
 const defaultFilterData: TrackRequestFilterData = {
     category: null,
@@ -15,6 +19,7 @@ const defaultFilterData: TrackRequestFilterData = {
 
 const useTrackRequestViewModel = () => {
     const [filterModal, setFilterModal] = useState<boolean>(false);
+    const [selectedType, setSelectedType] = useState<RequestType>('SUPPORT');
     const [filterData, setFilterData] =
         useState<TrackRequestFilterData>(defaultFilterData);
 
@@ -58,15 +63,17 @@ const useTrackRequestViewModel = () => {
         setFilterModal(true);
         setFilterData((prev) => ({
             ...prev,
-            minAmount: null,
-            maxAmount: null,
+            category: null,
             startDate: null,
             endDate: null,
-            txnStatus: null,
-            txnType: null,
-            txnId: null,
+            status: null,
         }));
     };
+
+    const TabData: ToggleOption<RequestType>[] = [
+        { label: 'Support', value: 'SUPPORT' },
+        { label: 'Wallet', value: 'WALLET' },
+    ];
 
     return {
         scrollY,
@@ -88,6 +95,10 @@ const useTrackRequestViewModel = () => {
         hasNextPage,
         fetchNextPage,
         isFetchingNextPage,
+
+        selectedType,
+        setSelectedType,
+        TabData,
     };
 };
 

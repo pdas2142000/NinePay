@@ -45,6 +45,13 @@ export interface TrackRequestFilterContentProps {
     setFilterModal: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+export interface ToggleOption<T extends string> {
+    label: string;
+    value: T;
+}
+
+export type RequestType = 'SUPPORT' | 'WALLET';
+
 // export interface SupportTicketItem {
 //     category: string;
 //     createdAt: string;

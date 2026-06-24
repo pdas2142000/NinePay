@@ -17,7 +17,7 @@ const AppNavigation: React.FC = () => {
     } else {
         return (
             <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
-                {token ? (
+                {!token ? (
                     <MainStack key="main-stack" />
                 ) : (
                     <AuthStack key="auth-stack" />

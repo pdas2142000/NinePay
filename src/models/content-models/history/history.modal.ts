@@ -5,7 +5,7 @@ export interface ToggleOption<T extends string> {
 }
 
 export type TransactionHistoryItem = {
-    amount: number;
+    amount: number; 
     createdAt: string;
     previousBalance: number;
     txnCustomId: string;

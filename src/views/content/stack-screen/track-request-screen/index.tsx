@@ -23,6 +23,8 @@ import ClearFilterIcon from '@svgs/clear_filter.svg';
 import ListItemData from '@comp/listItem-data/ListItemData';
 import PluseButton from '@comp/pluse-button/PluseButton';
 import { formatDate, formatText } from '../../../../utils';
+import { Text } from 'react-native';
+import ToggleButton from '@comp/toggle-button/ToggleButton';
 
 const TrackRequestScreen: React.FC = () => {
     const {
@@ -44,6 +46,10 @@ const TrackRequestScreen: React.FC = () => {
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
+
+        selectedType,
+        setSelectedType,
+        TabData,
     } = useTrackRequestViewModel();
 
     return (
@@ -90,9 +96,16 @@ const TrackRequestScreen: React.FC = () => {
                             )}
                         </>
                     ),
+                    headerBottomContent: (
+                        <ToggleButton
+                            options={TabData}
+                            value={selectedType}
+                            onChange={setSelectedType}
+                        />
+                    ),
                 }}
             >
-                {isLoading ? (
+                {/* {isLoading ? (
                     <TicketListSkeleton />
                 ) : isError ? (
                     <InternalError />
@@ -136,6 +149,11 @@ const TrackRequestScreen: React.FC = () => {
                         scrollEnabled={false}
                         itemSpacing={15}
                     />
+                )} */}
+                {selectedType === 'SUPPORT' ? (
+                    <Text>Support</Text>
+                ) : (
+                    <Text>Request</Text>
                 )}
             </ContentLayout>
             <ActionModal
@@ -158,40 +176,3 @@ const TrackRequestScreen: React.FC = () => {
 };
 
 export default TrackRequestScreen;
-
-// <View key={index} style={styles.np_content}>
-//     <View style={styles.np_list_left_box}>
-//         <View
-//             style={
-//                 styles.np_list_left_inner_box
-//             }
-//         >
-//             <Text
-//                 style={styles.np_list_left_text}
-//             >
-//                 {item?.category?.toLowerCase() ??
-//                     ''}
-//             </Text>
-//             <View style={styles.np_dot} />
-//             <Text
-//                 style={[
-//                     styles.np_list_left_text,
-//                     styles.np_date,
-//                 ]}
-//             >
-//                 {dateFormatter(item?.createdAt)}
-//             </Text>
-//         </View>
-//         <Text
-//             style={styles.np_list_discription}
-//         >
-//             {formatText(item?.subCategory)}
-//         </Text>
-//     </View>
-//     <PluseButton
-//         {...{
-//             color: getStatusColor(item?.status),
-//             value: formatText(item?.status),
-//         }}
-//     />
-// </View>
