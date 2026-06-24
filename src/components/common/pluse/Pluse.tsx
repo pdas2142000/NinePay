@@ -23,7 +23,7 @@ type PulseProps = {
 };
 
 const Pulse: React.FC<PulseProps> = ({
-    size = 10,
+    size = 8,
     color = colors.np_green_light,
     duration = 1500,
     style,

@@ -7,7 +7,6 @@ import { TrackRequestScreenStyles as styles } from './styles';
 import TicketListSkeleton from './ticket-request-skeleton/TicketRequestSkeleton';
 import { colors, IconProps } from '../../../../theme';
 import TrackRequestFiletrContent from '../../../../components/modal-content/trackRequest-filter-content/TrackRequestFiletrContent';
-import ListItemData from './listItemData';
 import { navigate } from '../../../../navigation/navigationService';
 
 /**Components */
@@ -21,6 +20,9 @@ import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
 /**Icons */
 import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
+import ListItemData from '@comp/listItem-data/ListItemData';
+import PluseButton from '@comp/pluse-button/PluseButton';
+import { formatDate, formatText } from '../../../../utils';
 
 const TrackRequestScreen: React.FC = () => {
     const {
@@ -108,14 +110,27 @@ const TrackRequestScreen: React.FC = () => {
                                             ref: item?.ticketRef,
                                         });
                                     },
-                                }} 
+                                }}
                             >
                                 <ListItemData
                                     {...{
-                                        item,
-                                        getStatusColor,
+                                        title: formatText(item?.category),
+                                        discription: formatText(
+                                            item?.subCategory,
+                                        ),
+                                        dateTime: formatDate(
+                                            item?.createdAt,
+                                            'Do MMMM YYYY',
+                                        ),
                                     }}
-                                />
+                                >
+                                    <PluseButton
+                                        {...{
+                                            color: getStatusColor(item?.status),
+                                            value: formatText(item?.status),
+                                        }}
+                                    />
+                                </ListItemData>
                             </ListItem>
                         )}
                         scrollEnabled={false}

@@ -1,15 +1,23 @@
 /**React Imports */
-import { Text } from 'react-native';
 import React from 'react';
 
 /**Local Import */
 import useNotification from '@viewmodels/content-viewmodels/notification/useNotificationViewModel';
 import ContentLayout from '@layout/content-layout/ContentLayout';
 import { NotificationScreenStyles as styles } from './styles';
+import { colors } from '../../../../theme';
+import { timeFormatter } from '../../../../utils';
+
+/**Components */
 import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
 import ListItem from '@comp/list-item/ListItem';
-import Notification from '@svgs/bell-notification.svg';
+import ListItemData from '@comp/listItem-data/ListItemData';
 
+/**Icons */
+import Notification from '@svgs/bell-notification.svg';
+import Pulse from '@comp/pluse/Pluse';
+
+/**Main Export */
 const NotificationScreen: React.FC = () => {
     const { onScroll, scrollRef, scrollY } = useNotification();
     return (
@@ -21,6 +29,7 @@ const NotificationScreen: React.FC = () => {
                 scrollRef: scrollRef,
                 contentStyle: styles.np_container,
                 isScreenBack: true,
+                enableRefresh: true,
             }}
         >
             <AnimatedFlatList
@@ -37,13 +46,19 @@ const NotificationScreen: React.FC = () => {
                             data: item,
                         }}
                     >
-                        {/* <ListItemData
+                        <ListItemData
                             {...{
-                                item,
-                                getStatusColor,
+                                title: item?.title,
+                                discription: item?.description,
+                                dateTime: timeFormatter(item?.dateTime),
                             }}
-                        /> */}
-                        <Text>helo</Text>
+                        >
+                            <Pulse
+                                {...{
+                                    color: colors.np_primary,
+                                }}
+                            />
+                        </ListItemData>
                     </ListItem>
                 )}
                 scrollEnabled={false}
