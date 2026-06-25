@@ -2,12 +2,9 @@ import { KeyboardAvoidingView, Platform } from 'react-native';
 import { Tab } from '../navigationTypes';
 import { getBottomTabScreens } from '../helper';
 import { MyTabBar } from './customeTab/CustomeTab';
-import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useAuth } from '@context/auth-context/AuthContext';
 
-const RenderTabBar = (props: BottomTabBarProps) => <MyTabBar {...props} />;
-
-const BottomNavigation: React.FC = () => {
+export const BottomNavigation: React.FC = () => {
     const { Role } = useAuth();
 
     const isDistributor = Role?.includes('DISTRIBUTOR') ?? false;
@@ -22,24 +19,19 @@ const BottomNavigation: React.FC = () => {
         >
             <Tab.Navigator
                 id={undefined}
-                tabBar={RenderTabBar}
+                // eslint-disable-next-line react/no-unstable-nested-components
+                tabBar={(props) => (
+                    <MyTabBar {...props} tabs={bottomTabScreens} />
+                )}
                 initialRouteName="HomeScreen"
                 screenOptions={{
                     headerShown: false,
                 }}
             >
                 {bottomTabScreens.map(({ name, component }) => (
-                    <Tab.Screen
-                        key={name}
-                        {...{
-                            name,
-                            component,
-                        }}
-                    />
+                    <Tab.Screen key={name} name={name} component={component} />
                 ))}
             </Tab.Navigator>
         </KeyboardAvoidingView>
     );
 };
-
-export default BottomNavigation;

@@ -41,7 +41,7 @@ import {
 
 /**Local Imports */
 import { ms } from '../theme';
-import BottomNavigation from './tab-navigation';
+import { BottomNavigation } from './tab-navigation';
 
 /**Icons */
 import HomeIcon from '@svgs/home.svg';

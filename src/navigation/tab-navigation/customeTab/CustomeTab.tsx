@@ -9,12 +9,14 @@ import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { CustomTabstyles as styles } from './styles';
 
 /**Component */
-import AnimateView from '../../../components/common/animate-view/AnimateView';
 import { colors, fonts, IconProps } from '../../../theme';
-import { BottomTabScreens } from '../../helper';
+import { BottomScreenType } from '../../../navigation/stack-navigation/type';
+interface MyTabBarProps extends BottomTabBarProps {
+    tabs: BottomScreenType[];
+}
 
 /**Main export */
-export function MyTabBar({ state, navigation }: BottomTabBarProps) {
+export function MyTabBar({ state, navigation, tabs }: MyTabBarProps) {
     return (
         <SafeAreaView style={{ backgroundColor: 'transparent' }}>
             <View style={styles.as_main_wrapper}>
@@ -33,8 +35,8 @@ export function MyTabBar({ state, navigation }: BottomTabBarProps) {
                         }
                     };
 
-                    const currentTab = BottomTabScreens.find(
-                        (tab) => tab.name === route.name,
+                    const currentTab = tabs?.find(
+                        (tab) => tab?.name === route?.name,
                     );
 
                     if (!currentTab) return null;
