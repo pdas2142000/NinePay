@@ -17,6 +17,7 @@ import {
 import { notification } from './src/utils/notification';
 
 setBackgroundMessageHandler(getMessaging(), async (remoteMessage) => {
+    console.log('A new FCM message arrived!', remoteMessage);
     await notification(
         remoteMessage.notification?.title,
         remoteMessage.notification?.body,
