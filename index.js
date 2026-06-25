@@ -10,14 +10,11 @@ import { name as appName } from './app.json';
 /**
  * Push notification configuration
  */
-import {
-    getMessaging,
-    setBackgroundMessageHandler,
-} from '@react-native-firebase/messaging';
+import messaging from '@react-native-firebase/messaging';
 import { notification } from './src/utils/notification';
 
-setBackgroundMessageHandler(getMessaging(), async (remoteMessage) => {
-    console.log('A new FCM message arrived!', remoteMessage);
+messaging().setBackgroundMessageHandler(async (remoteMessage) => {
+    console.log('A background FCM message arrived!', remoteMessage);
     await notification(
         remoteMessage.notification?.title,
         remoteMessage.notification?.body,

@@ -2,7 +2,7 @@
 import React from 'react';
 
 /** Liabary*/
-import { QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -22,14 +22,18 @@ import { ToastProvider } from '@context/toast-context/ToastContext';
 import { AuthProvider } from '@context/auth-context/AuthContext';
 import { AuthOtpProvider } from '@context/auth-otp-context/AuthOtpContext';
 import { WalletProvider } from '@context/wallet-context/WalletContext';
-import { StatusBar } from 'react-native';
+import { LogBox, StatusBar } from 'react-native';
 
 /**
  * App Entry Point
  * @returns
  */
 const App = () => {
-    const { isConnected, queryClient } = useAppViewModel();
+    const { isConnected } = useAppViewModel();
+
+       LogBox.ignoreAllLogs();
+
+    const queryClient = new QueryClient();
 
     return (
         <>

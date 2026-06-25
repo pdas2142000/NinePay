@@ -3,8 +3,6 @@ import NetInfo from '@react-native-community/netinfo';
 import { askNotificationPermission } from '@services/media/notification.service';
 import messaging from '@react-native-firebase/messaging';
 import { notification } from '../utils/notification';
-import { LogBox } from 'react-native';
-import { QueryClient } from '@tanstack/react-query';
 import DeviceInfo from 'react-native-device-info';
 import { config } from '../config/config';
 
@@ -39,13 +37,8 @@ export const useAppViewModel = () => {
         return unsubscribe;
     }, []);
 
-    LogBox.ignoreAllLogs();
-
-    const queryClient = new QueryClient();
-
     // Expose only what the View needs to know
     return {
         isConnected,
-        queryClient,
     };
 };

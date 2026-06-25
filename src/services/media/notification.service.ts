@@ -1,35 +1,30 @@
-/**Liabary */
-import {
-    getMessaging,
-    getToken,
-    requestPermission,
-    AuthorizationStatus,
-} from '@react-native-firebase/messaging';
+/** Library */
+import messaging from '@react-native-firebase/messaging';
 
-/**Services */
+/** Services */
 import { requestNotificationPermission } from './permission.service';
 
 export const askNotificationPermission = async (): Promise<boolean> => {
+    // 1. Check your custom OS-level runtime permission service first
     const permissionGranted = await requestNotificationPermission();
 
     if (!permissionGranted) {
         return false;
     }
 
-    const messaging = getMessaging();
-
-    const authStatus = await requestPermission(messaging);
+    // 2. Request FCM registration token permissions properly
+    const authStatus = await messaging().requestPermission();
 
     return (
-        authStatus === AuthorizationStatus.AUTHORIZED ||
-        authStatus === AuthorizationStatus.PROVISIONAL
+        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+        authStatus === messaging.AuthorizationStatus.PROVISIONAL
     );
 };
 
 export const getFCMTokenOnly = async (): Promise<string | null> => {
     try {
-        const messaging = getMessaging();
-        return await getToken(messaging);
+        // 3. Get token directly from the native messaging instance
+        return await messaging().getToken();
     } catch (error) {
         console.log('FCM Token Error =>', error);
         return null;
