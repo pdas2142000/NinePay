@@ -60,5 +60,12 @@ export const queryKeys = {
      * @param ticketId 
      * @returns 
      */
-    AttachmentKey: (ticketId: string) => ['attachment', ticketId] as const
+    AttachmentKey: (ticketId: string) => ['attachment', ticketId] as const,
+
+    /**
+     * Notification Related Query Keys
+     * @param userId 
+     * @returns 
+     */
+    NotificationKey: (userId: string) => ['notification', userId] as const
 };

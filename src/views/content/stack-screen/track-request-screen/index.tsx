@@ -2,12 +2,13 @@
 import React from 'react';
 
 /**Local Import */
-import useTrackRequestViewModel from '../../../../viewmodels/content-viewmodels/track-request/useTrackRequestViewModel';
+import useTrackRequestViewModel from '@viewmodels/content-viewmodels/track-request/useTrackRequestViewModel';
 import { TrackRequestScreenStyles as styles } from './styles';
 import TicketListSkeleton from './ticket-request-skeleton/TicketRequestSkeleton';
 import { colors, IconProps } from '../../../../theme';
 import TrackRequestFiletrContent from '../../../../components/modal-content/trackRequest-filter-content/TrackRequestFiletrContent';
 import { navigate } from '../../../../navigation/navigationService';
+import { formatDate, formatText } from '../../../../utils';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
@@ -22,8 +23,6 @@ import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
 import ListItemData from '@comp/listItem-data/ListItemData';
 import PluseButton from '@comp/pluse-button/PluseButton';
-import { formatDate, formatText } from '../../../../utils';
-import { Text } from 'react-native';
 import ToggleButton from '@comp/toggle-button/ToggleButton';
 
 const TrackRequestScreen: React.FC = () => {
@@ -46,7 +45,6 @@ const TrackRequestScreen: React.FC = () => {
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
-
         selectedType,
         setSelectedType,
         TabData,
@@ -105,7 +103,7 @@ const TrackRequestScreen: React.FC = () => {
                     ),
                 }}
             >
-                {/* {isLoading ? (
+                {isLoading ? (
                     <TicketListSkeleton />
                 ) : isError ? (
                     <InternalError />
@@ -149,11 +147,6 @@ const TrackRequestScreen: React.FC = () => {
                         scrollEnabled={false}
                         itemSpacing={15}
                     />
-                )} */}
-                {selectedType === 'SUPPORT' ? (
-                    <Text>Support</Text>
-                ) : (
-                    <Text>Request</Text>
                 )}
             </ContentLayout>
             <ActionModal

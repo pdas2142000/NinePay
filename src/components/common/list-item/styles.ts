@@ -4,10 +4,10 @@ import { colors, ms } from '../../../theme';
 export const ListItemStyles = StyleSheet.create({
     np_list_box: {
         backgroundColor: colors.np_primary + '08',
-        borderRadius: ms(15),
-        overflow: 'hidden',
         borderWidth: ms(1),
         borderColor: colors.np_primary + '0D',
+        borderRadius: ms(15),
+        overflow: 'hidden',
         padding: ms(10),
         gap: ms(10),
         flexDirection: 'row',
