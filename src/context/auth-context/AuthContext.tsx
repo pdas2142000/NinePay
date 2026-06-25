@@ -32,6 +32,7 @@ type AuthContextType = {
     login: (data: LoginPayload) => Promise<void>;
     logout: () => Promise<void>;
     extractUserData: () => DecodedUser | null;
+    Role: string | undefined;
 };
 
 const AuthContext = createContext<AuthContextType | null>(null);
@@ -107,6 +108,7 @@ export const AuthProvider: React.FC<Props> = ({ children }) => {
     }, [token]);
 
     const userId = extractUserData()?.['custom:user_id'] || '';
+    const Role = extractUserData()?.['cognito:groups']?.[0];
 
     return (
         <AuthContext.Provider
@@ -118,6 +120,7 @@ export const AuthProvider: React.FC<Props> = ({ children }) => {
                 logout,
                 extractUserData,
                 userId,
+                Role,
             }}
         >
             {children}

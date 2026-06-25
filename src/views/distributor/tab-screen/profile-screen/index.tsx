@@ -1,13 +1,26 @@
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import React from 'react';
-// import {ProfileScreenStyles as styles} from './styles';
+import WorkInProgress from '@comp/work_in-progress/WorkInProgress';
+import { ProfileScreenStyles as styles } from './styles';
+import Button from '@comp/button/Button';
+import { useAuth } from '@context/auth-context/AuthContext';
 
-const ProfileScreen: React.FC = () => {
+const DistributorProfileScreen: React.FC = () => {
+    const { logout } = useAuth();
     return (
-        <View>
-            <Text>ProfileScreen</Text>
+        <View style={styles.np_container}>
+            <WorkInProgress />
+            <View style={styles.np_button_container}>
+
+            <Button
+                {...{
+                    onPress: logout,
+                    title: 'Logout',
+                }}
+            />
+            </View>
         </View>
     );
 };
 
-export default ProfileScreen;
+export default DistributorProfileScreen;

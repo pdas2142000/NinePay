@@ -20,6 +20,11 @@ import TrackRequestScreen from '@screens/content/stack-screen/track-request-scre
 import TrackRequestSingleScreen from '@screens/content/stack-screen/track-request-signle-screen';
 import ContactUsScreen from '@screens/content/stack-screen/contact-us-screen';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
+import NotificationScreen from '@screens/content/stack-screen/notification-screen';
+
+//Distributor
+import DistributorHomeScreen from '@screens/distributor/tab-screen/home-screen';
+import DistributorProfileScreen from '@screens/distributor/tab-screen/profile-screen';
 
 /**
  * Components
@@ -48,7 +53,6 @@ import HistoryIcon from '@svgs/history.svg';
 import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
-import NotificationScreen from '@screens/content/stack-screen/notification-screen';
 
 // import { DistributorHomeScreen } from '../views/distributor';
 
@@ -108,10 +112,10 @@ export const MainScreens: MainScreenConfig[] = MainStackScreens.map(
 /**
  * Bottom navigation
  */
-export const BottomTabScreens: BottomScreenType[] = [
+export const getTabs = (isDistributor: boolean): BottomScreenType[] => [
     {
         name: 'HomeScreen',
-        component: HomeScreen,
+        component: isDistributor ? DistributorHomeScreen : HomeScreen,
         label: 'Home',
         Icon: HomeIcon,
         ActiveIcon: HomeActiveIcon,
@@ -142,10 +146,17 @@ export const BottomTabScreens: BottomScreenType[] = [
     },
     {
         name: 'ProfileScreen',
-        component: ProfileScreen,
+        component: isDistributor ? DistributorProfileScreen : ProfileScreen,
         label: 'Profile',
         Icon: ProfileIcon,
         ActiveIcon: ProfileActiveIcon,
         size: ms(17),
     },
 ];
+
+export const getBottomTabScreens = (isDistributor: boolean) =>
+    getTabs(isDistributor).filter((tab) =>
+        isDistributor
+            ? ['HomeScreen', 'ProfileScreen'].includes(tab.name)
+            : true,
+    );

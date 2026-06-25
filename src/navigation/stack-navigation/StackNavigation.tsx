@@ -36,21 +36,3 @@ export const MainStack = () => {
         </MainStackNav.Navigator>
     );
 };
-
-export const DistributorStack = () => {
-    return (
-        <MainStackNav.Navigator
-            initialRouteName="BottomNavigation"
-            screenOptions={{ headerShown: false }}
-        >
-            {MainScreens.map(({ name, component, options }) => (
-                <MainStackNav.Screen
-                    key={name}
-                    name={name}
-                    component={component}
-                    options={options}
-                />
-            ))}
-        </MainStackNav.Navigator>
-    );
-};

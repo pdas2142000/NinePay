@@ -8,6 +8,7 @@ import LottieView from 'lottie-react-native';
 
 /** Components */
 import AnimateView from '../animate-view/AnimateView';
+import { role } from '../../../theme';
 
 /**Main export */
 const WorkInProgress: React.FC = () => {
@@ -35,6 +36,9 @@ const WorkInProgress: React.FC = () => {
                 <Text style={styles.np_text}>
                     We’re currently improving this screen to bring you a better
                     experience. It will be {'\n'} available shortly 🚧
+                </Text>
+                <Text style={[styles.np_text, { marginTop: 10 }]}>
+                    Your Role: {role}
                 </Text>
             </AnimateView>
         </View>

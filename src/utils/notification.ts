@@ -1,4 +1,8 @@
-import notifee, { AndroidImportance } from '@notifee/react-native';
+import notifee, {
+    AndroidImportance,
+    AndroidStyle,
+} from '@notifee/react-native';
+import { colors } from '../theme';
 
 export const notification = async (title?: string, body?: string) => {
     const channelId = await notifee.createChannel({
@@ -11,9 +15,18 @@ export const notification = async (title?: string, body?: string) => {
         body,
         android: {
             channelId,
+            smallIcon: 'ic_notification',
+            color: colors.np_primary,
+            style: {
+                type: AndroidStyle.BIGTEXT,
+                text: body || '',
+            },
+            showTimestamp: true,
             pressAction: {
                 id: 'default',
             },
+            autoCancel: true,
+            groupId: 'ninepay_notifications',
         },
     });
 };

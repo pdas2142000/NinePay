@@ -1,12 +1,11 @@
 /**React Imports */
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 /** Liabary*/
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import NetInfo from '@react-native-community/netinfo';
 
 /** Local Imports */
 import NetworkErrorScreen from '../src/views/onboarding/network-error-screen';
@@ -14,65 +13,23 @@ import AppNavigation from '../src/navigation/stack-navigation';
 import { UserProfileProvider } from '../src/context/user-profile-context/UserProfileContext';
 import AppToast from '../src/components/common/app-toast/AppToast';
 import { navigationRef } from '../src/navigation/navigationService';
+import { linking } from '../src/navigation/linking';
+import { colors } from '../src/theme';
+import { useAppViewModel } from '@viewmodels/useAppViewModel';
 
 /**Context */
-import { ToastProvider } from '../src/context/toast-context/ToastContext';
-import { AuthProvider } from '../src/context/auth-context/AuthContext';
-import { linking } from '../src/navigation/linking';
-import { LogBox, StatusBar } from 'react-native';
-import { colors } from '../src/theme';
-import { AuthOtpProvider } from '../src/context/auth-otp-context/AuthOtpContext';
-import { WalletProvider } from './context/wallet-context/WalletContext';
-import { askNotificationPermission } from '@services/media/notification.service';
-import messaging from '@react-native-firebase/messaging'; // or your getMessaging import
-import { notification } from './utils/notification';
+import { ToastProvider } from '@context/toast-context/ToastContext';
+import { AuthProvider } from '@context/auth-context/AuthContext';
+import { AuthOtpProvider } from '@context/auth-otp-context/AuthOtpContext';
+import { WalletProvider } from '@context/wallet-context/WalletContext';
+import { StatusBar } from 'react-native';
 
 /**
  * App Entry Point
  * @returns
  */
 const App = () => {
-    const [IsConnected, SetIsConnected] = useState<boolean | null>(true);
-    // console.log(DeviceInfo.getBundleId(), config?.API_URL);
-    // console.log('Registered:', messaging().isDeviceRegisteredForRemoteMessages);
-
-    /**
-     * Network Check
-     */
-    useEffect(() => {
-        const unsubscribe = NetInfo.addEventListener((state) => {
-            SetIsConnected(state.isConnected);
-        });
-        return () => {
-            unsubscribe();
-        };
-    }, []);
-
-    /**
-     * Ask notification permission
-     */
-    useEffect(() => {
-        askNotificationPermission();
-    }, []);
-
-    /**
-     * Listen for foreground notifications
-     */
-    useEffect(() => {
-        // Listen for notifications when the app is open on screen
-        const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-            await notification(
-                remoteMessage.notification?.title,
-                remoteMessage.notification?.body,
-            );
-        });
-
-        return unsubscribe;
-    }, []);
-
-    const queryClient = new QueryClient();
-
-    LogBox.ignoreAllLogs();
+    const { isConnected, queryClient } = useAppViewModel();
 
     return (
         <>
@@ -84,7 +41,7 @@ const App = () => {
                         translucent={false}
                     />
                     <QueryClientProvider client={queryClient}>
-                        {IsConnected ? (
+                        {isConnected ? (
                             <>
                                 <ToastProvider>
                                     <NavigationContainer

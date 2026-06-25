@@ -24,3 +24,5 @@ export const IconProps = (size: number) => {
 };
 
 export const isUat = DeviceInfo.getBundleId() === 'com.ninepayuat';
+
+export const role = 'ROLE';

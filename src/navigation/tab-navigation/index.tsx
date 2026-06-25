@@ -1,12 +1,19 @@
 import { KeyboardAvoidingView, Platform } from 'react-native';
 import { Tab } from '../navigationTypes';
-import { BottomTabScreens } from '../helper';
+import { getBottomTabScreens } from '../helper';
 import { MyTabBar } from './customeTab/CustomeTab';
-import { BottomTabBarProps } from '@react-navigation/bottom-tabs'
+import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { useAuth } from '@context/auth-context/AuthContext';
 
 const RenderTabBar = (props: BottomTabBarProps) => <MyTabBar {...props} />;
 
 const BottomNavigation: React.FC = () => {
+    const { Role } = useAuth();
+
+    const isDistributor = Role?.includes('DISTRIBUTOR') ?? false;
+
+    const bottomTabScreens = getBottomTabScreens(isDistributor);
+
     return (
         <KeyboardAvoidingView
             style={{ flex: 1 }}
@@ -21,7 +28,7 @@ const BottomNavigation: React.FC = () => {
                     headerShown: false,
                 }}
             >
-                {BottomTabScreens.map(({ name, component }) => (
+                {bottomTabScreens.map(({ name, component }) => (
                     <Tab.Screen
                         key={name}
                         {...{
