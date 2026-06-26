@@ -10,6 +10,8 @@ import {
 import {
     SetNewPasswordPayload,
     SetNewPasswordResponse,
+    FcmResponse,
+    RegisterDeviceTokenPayload,
 } from '../../models/auth-models/setNewPassword.model';
 import {
     DeclarationResponse,
@@ -213,6 +215,17 @@ export const OtpVerification = async (
         service: 'onboard',
         method: 'post',
         url: '/api/v1/auth/verify-otp',
+        data,
+    });
+};
+
+export const AddFCM = async (
+    data: RegisterDeviceTokenPayload,
+): Promise<FcmResponse> => {
+    return makeRequest<FcmResponse>({
+        service: 'onboard',
+        method: 'post',
+        url: '/api/v1/device-tokens/register',
         data,
     });
 };

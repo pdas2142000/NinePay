@@ -1,5 +1,4 @@
 import { Alert, Linking, PermissionsAndroid, Platform } from 'react-native';
-
 /**
  * request camera permission
  * @returns

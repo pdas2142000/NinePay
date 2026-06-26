@@ -52,3 +52,24 @@ export type SetNewPasswordResponse = {
     session: string;
     message: string;
 };
+
+export type FcmResponse = {
+    deviceTokenId: string;
+    userId: string;
+    userType: string;
+    platform: 'ANDROID' | 'IOS';
+    deviceId: string;
+    appVersion: string;
+    active: boolean;
+    lastUsedAt: string;
+    status: string;
+};
+
+export type RegisterDeviceTokenPayload = {
+    userId: string;
+    userType: string;
+    fcmToken: string;
+    platform: 'ANDROID' | 'IOS';
+    deviceId: string;
+    appVersion: string;
+};

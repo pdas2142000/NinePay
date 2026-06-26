@@ -1,5 +1,6 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import {
+    AddFCM,
     agreeDeclaration,
     documentUpload,
     ForcePasswordChange,
@@ -23,7 +24,10 @@ import {
 } from '@models/auth-models/uploadDocument.model';
 import { ProfileDetailsFormValues } from '@models/auth-models/profileDetails.model';
 import { ForgotPayload } from '@models/auth-models/forgot.model';
-import { SetNewPasswordPayload } from '@models/auth-models/setNewPassword.model';
+import {
+    RegisterDeviceTokenPayload,
+    SetNewPasswordPayload,
+} from '@models/auth-models/setNewPassword.model';
 import { LoginFormValues } from '@models/auth-models/login.model';
 import { ChangePasswordPayloadProps } from '@models/auth-models/changePassword.model';
 
@@ -157,5 +161,11 @@ export const useForcePasswordChangeQuery = () => {
 export const useOtpVerificationQuery = () => {
     return useMutation({
         mutationFn: (data: any) => OtpVerification(data),
+    });
+};
+
+export const useAddFCM = () => {
+    return useMutation({
+        mutationFn: (data: RegisterDeviceTokenPayload) => AddFCM(data),
     });
 };

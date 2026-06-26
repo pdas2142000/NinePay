@@ -8,6 +8,7 @@ import { useToast } from '../../context/toast-context/ToastContext';
 import { OtpSchema } from '../../components/forms/core';
 import { OtpFormValues, OtpScreenProps } from '@models/auth-models/otp.model';
 import {
+    // useAddFCM,
     useLoginUserQuery,
     useOtpVerificationQuery,
 } from '../../services/auth/auth.query';
@@ -35,6 +36,8 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
     const { mutate, isPending } = useOtpVerificationQuery();
     const { mutate: ResendOtp, isPending: isResendPending } =
         useLoginUserQuery();
+    // const { mutate: AddFCM } = useAddFCM();
+
     const { authData, setAuthData, clearAuthData } = useAuthOtpContext();
 
     /**

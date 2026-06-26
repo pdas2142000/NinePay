@@ -15,10 +15,9 @@ const LoginScreen: React.FC = () => {
             const token = await getFCMTokenOnly();
             console.log('FCM Token =>', token);
         };
-
         fetchToken();
     }, []);
-    
+
     return (
         <AuthLayout
             {...{

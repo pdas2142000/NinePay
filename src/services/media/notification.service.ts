@@ -24,7 +24,7 @@ export const askNotificationPermission = async (): Promise<boolean> => {
 export const getFCMTokenOnly = async (): Promise<string | null> => {
     try {
         // 3. Get token directly from the native messaging instance
-        return await messaging().getToken();
+        return await messaging().getToken()
     } catch (error) {
         console.log('FCM Token Error =>', error);
         return null;
