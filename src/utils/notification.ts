@@ -12,7 +12,6 @@ export const notification = async (title?: string, body?: string) => {
         android: {
             channelId,
             smallIcon: 'ic_notification',
-            color: '#111a7a',
             showTimestamp: true,
             pressAction: {
                 id: 'default',

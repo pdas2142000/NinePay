@@ -42,3 +42,9 @@ export type ProfileMenuProps = {
     setModalType?: any;
     setIsModalVisible?: any;
 };
+
+export type LogoutPayload = {
+    userId: string;
+    userType: string;
+    fcmToken: string;
+};

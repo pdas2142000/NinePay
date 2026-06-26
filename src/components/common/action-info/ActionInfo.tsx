@@ -3,6 +3,7 @@ import React from 'react';
 import { ActionInfoStyles as styles } from './styles';
 import AnimateView from '@comp/animate-view/AnimateView';
 import { colors } from '../../../theme';
+import Spinner from '@comp/spinner/Spinner';
 
 interface ActionInfoProps {
     setIsCloseModal: React.Dispatch<React.SetStateAction<boolean>>;
@@ -10,6 +11,7 @@ interface ActionInfoProps {
     btnText?: string;
     title: string;
     description: string;
+    isLoading?: boolean;
 }
 
 const ActionInfo: React.FC<ActionInfoProps> = ({
@@ -18,6 +20,7 @@ const ActionInfo: React.FC<ActionInfoProps> = ({
     btnText,
     title,
     description,
+    isLoading,
 }) => {
     return (
         <AnimateView
@@ -74,9 +77,17 @@ const ActionInfo: React.FC<ActionInfoProps> = ({
                                 ]}
                                 onPress={onClick}
                             >
-                                <Text style={styles.actionButtonText}>
-                                    {btnText || 'Logout'}
-                                </Text>
+                                {isLoading ? (
+                                    <Spinner
+                                        {...{
+                                            size: 20,
+                                        }}
+                                    />
+                                ) : (
+                                    <Text style={styles.actionButtonText}>
+                                        {btnText || 'Logout'}
+                                    </Text>
+                                )}
                             </TouchableOpacity>
                         </AnimateView>
                     </View>

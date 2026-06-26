@@ -64,12 +64,3 @@ export type FcmResponse = {
     lastUsedAt: string;
     status: string;
 };
-
-export type RegisterDeviceTokenPayload = {
-    userId: string;
-    userType: string;
-    fcmToken: string;
-    platform: 'ANDROID' | 'IOS';
-    deviceId: string;
-    appVersion: string;
-};

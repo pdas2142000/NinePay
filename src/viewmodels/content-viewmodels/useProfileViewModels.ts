@@ -3,7 +3,10 @@ import { useState } from 'react';
 
 /** Local Imports */
 import { useAuth } from '../../context/auth-context/AuthContext';
-import { useUserDetails } from '../../services/content/profile/profile.query';
+import {
+    useLogoutMutation,
+    useUserDetails,
+} from '@services/content/profile/profile.query';
 
 /** Hooks */
 import useScrollHandler from '@hooks/useScrollHandler';
@@ -19,7 +22,9 @@ const useProfileViewModels = () => {
 
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { logout } = useAuth();
-    const { extractUserData, userId } = useAuth();
+    const { extractUserData, userId, Role } = useAuth();
+    const { mutateAsync: userLogout, isPending: isLogoutLoading } =
+        useLogoutMutation();
     const {
         data: userProfileData,
         isLoading: userProfileLoading,
@@ -31,17 +36,27 @@ const useProfileViewModels = () => {
         userName: extractUserData()?.name || '',
         userEmail: extractUserData()?.email || '',
         userDisplayId: extractUserData()?.['cognito:username'] || null,
-        userRole: extractUserData()?.['cognito:groups']
-            ? extractUserData()?.['cognito:groups'][0]
-            : '',
+        userRole: Role,
     };
 
     const handleLogout = async () => {
         try {
-            await messaging().deleteToken();
+            const fcmToken = await messaging().getToken();
+
+            await userLogout({
+                userId: userId ?? '',
+                userType: Role ?? '',
+                fcmToken,
+            });
+
+            try {
+                await messaging().deleteToken();
+            } catch (error) {
+                console.warn('Failed to delete FCM token:', error);
+            }
             logout();
         } catch (error) {
-            console.log('❌ FCM Delete Token Error =>', error);
+            console.error('Logout API failed:', error);
         }
     };
 
@@ -59,6 +74,7 @@ const useProfileViewModels = () => {
         isLoading: userProfileLoading,
         refreshing,
         onRefresh,
+        isLogoutLoading,
     };
 };
 
