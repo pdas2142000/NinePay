@@ -3,12 +3,12 @@ import { useEffect, useMemo, useState } from 'react';
 
 /**Local Imports */
 import { maskPhoneNumber } from '../../utils/maskPhone';
-import { useAuth } from '../../context/auth-context/AuthContext';
+import { DecodedUser, useAuth } from '../../context/auth-context/AuthContext';
 import { useToast } from '../../context/toast-context/ToastContext';
 import { OtpSchema } from '../../components/forms/core';
 import { OtpFormValues, OtpScreenProps } from '@models/auth-models/otp.model';
 import {
-    // useAddFCM,
+    useAddFCM,
     useLoginUserQuery,
     useOtpVerificationQuery,
 } from '../../services/auth/auth.query';
@@ -22,9 +22,16 @@ import {
     startSmsHandling,
     retrieveVerificationCode,
 } from '@eabdullazyanov/react-native-sms-user-consent';
+import { getFCMTokenOnly } from '@services/media/notification.service';
+import DeviceInfo from 'react-native-device-info';
+import { RegisterDeviceTokenPayload } from '@models/auth-models/setNewPassword.model';
+import { jwtDecode } from 'jwt-decode';
+import combineLoading from '../../utils/combineLoading';
 
 /**Main Export */
 const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
+    const [fcmToken, SetFcmToken] = useState<string>('');
+
     /**
      * Form Hook
      */
@@ -33,10 +40,11 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
         mode: 'onChange',
     });
 
-    const { mutate, isPending } = useOtpVerificationQuery();
+    const { mutate, isPending: isOtpVerificationPending } =
+        useOtpVerificationQuery();
     const { mutate: ResendOtp, isPending: isResendPending } =
         useLoginUserQuery();
-    // const { mutate: AddFCM } = useAddFCM();
+    const { mutate: AddFCM, isPending: isAddFCMPending } = useAddFCM();
 
     const { authData, setAuthData, clearAuthData } = useAuthOtpContext();
 
@@ -96,6 +104,14 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
         });
     };
 
+    useEffect(() => {
+        const fetchToken = async () => {
+            const token = await getFCMTokenOnly();
+            SetFcmToken(token || '');
+        };
+        fetchToken();
+    }, []);
+
     /**
      * Submit Handler
      */
@@ -105,19 +121,56 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
             session: authData?.sessionId,
             username: authData?.username,
         };
+
         mutate(payload, {
-            onSuccess: (res) => {
+            onSuccess: async (res) => {
                 if (isForgotPassword) {
+                    return;
                 }
+
                 const token = res?.accessToken;
-                if (!token) return;
-                login({
-                    token,
-                    user: res || null,
-                });
-                showToast('success', 'OTP verified successfully');
-                clearAuthData();
+                const idToken = res?.idToken;
+
+                if (!token || !idToken) return;
+
+                try {
+                    const decoded = jwtDecode<DecodedUser>(idToken);
+
+                    const fcmPayload: RegisterDeviceTokenPayload = {
+                        userId: decoded['custom:user_id'],
+                        userType: decoded['cognito:groups']?.[0] || '',
+                        fcmToken,
+                        platform: 'ANDROID',
+                        deviceId: await DeviceInfo.getUniqueId(),
+                        appVersion: DeviceInfo.getVersion(),
+                    };
+
+                    AddFCM(fcmPayload, {
+                        onSuccess: () => {
+                            login({
+                                token,
+                                user: res || null,
+                            });
+                            showToast('success', 'OTP verified successfully');
+                            clearAuthData();
+                        },
+
+                        onError: () => {
+                            // Optional:
+                            // You can still allow login if FCM registration fails
+                            login({
+                                token,
+                                user: res || null,
+                            });
+                            showToast('success', 'OTP verified successfully');
+                            clearAuthData();
+                        },
+                    });
+                } catch (error) {
+                    console.error('FCM registration failed:', error);
+                }
             },
+
             onError: (error) => {
                 handleApiError(
                     error,
@@ -174,7 +227,7 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
         handleSubmit,
         onSubmit,
         handleResendOtp,
-        isPending,
+        isPending: combineLoading(isOtpVerificationPending, isAddFCMPending),
         isResendPending,
     };
 };

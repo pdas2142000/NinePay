@@ -60,7 +60,7 @@ export type FcmResponse = {
     platform: 'ANDROID' | 'IOS';
     deviceId: string;
     appVersion: string;
-    active: boolean;
+    active: boolean; 
     lastUsedAt: string;
     status: string;
 };

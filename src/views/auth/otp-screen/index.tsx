@@ -33,7 +33,7 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
         isResendPending,
     } = useOtpViewModel({
         isForgotPassword,
-    });
+    }); 
 
     return (
         <View style={styles.np_container}>
