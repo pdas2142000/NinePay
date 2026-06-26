@@ -9,6 +9,9 @@ import { useUserDetails } from '../../services/content/profile/profile.query';
 import useScrollHandler from '@hooks/useScrollHandler';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
 
+/**Liabary */
+import messaging from '@react-native-firebase/messaging';
+
 /** Main Export */
 const useProfileViewModels = () => {
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
@@ -33,6 +36,15 @@ const useProfileViewModels = () => {
             : '',
     };
 
+    const handleLogout = async () => {
+        try {
+            await messaging().deleteToken();
+            logout();
+        } catch (error) {
+            console.log('❌ FCM Delete Token Error =>', error);
+        }
+    };
+
     return {
         isModalVisible,
         setIsModalVisible,
@@ -41,7 +53,7 @@ const useProfileViewModels = () => {
         scrollY,
         onScroll,
         scrollRef,
-        logout,
+        handleLogout,
         userData,
         userProfileData,
         isLoading: userProfileLoading,

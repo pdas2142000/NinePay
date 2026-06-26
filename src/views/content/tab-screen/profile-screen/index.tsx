@@ -37,7 +37,7 @@ const ProfileScreen: React.FC = () => {
         refreshing,
         userProfileData,
         isLoading,
-        logout,
+        handleLogout,
     } = useProfileViewModels();
 
     return (
@@ -184,7 +184,7 @@ const ProfileScreen: React.FC = () => {
                     <ActionInfo
                         {...{
                             setIsCloseModal: setIsModalVisible,
-                            onClick: () => logout(),
+                            onClick: handleLogout,
                             title: 'Are you sure you want to logout?',
                             description:
                                 'You will be signed out of your account and can sign in again anytime to continue using the app.',
