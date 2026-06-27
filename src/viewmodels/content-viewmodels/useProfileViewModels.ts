@@ -15,8 +15,7 @@ import { usePullToRefresh } from '@hooks/usePullToRefresh';
 /**Liabary */
 import messaging from '@react-native-firebase/messaging';
 
-/** Main Export */
-const useProfileViewModels = () => {
+/** Main Export */const useProfileViewModels = () => {
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [modalType, setModalType] = useState<string>('');
 
@@ -38,17 +37,14 @@ const useProfileViewModels = () => {
         userDisplayId: extractUserData()?.['cognito:username'] || null,
         userRole: Role,
     };
-
     const handleLogout = async () => {
         try {
             const fcmToken = await messaging().getToken();
-
             await userLogout({
                 userId: userId ?? '',
                 userType: Role ?? '',
                 fcmToken,
             });
-
             try {
                 await messaging().deleteToken();
             } catch (error) {

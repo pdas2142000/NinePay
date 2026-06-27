@@ -20,3 +20,10 @@ export interface WalletDetailsResponse {
 export interface WalletActiveRequestProps {
     status?: WalletStatusType;
 }
+
+export type homeBannerResponse = {
+    receiptId: string;
+    bannerType: string;
+    fileName: string;
+    presignedUrl: string;
+};

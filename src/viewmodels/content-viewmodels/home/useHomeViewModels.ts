@@ -37,7 +37,6 @@ const useHomeViewModels = () => {
 
     const { data: homeBannerData, refetch: homeBannerRefetch } =
         useHomeBanner();
-    console.log('homeBannerData', homeBannerData);
 
     const DashboardLoading = combineLoading(dashboardWalletLoading);
 
@@ -82,6 +81,7 @@ const useHomeViewModels = () => {
         refreshing,
         DashboardLoading,
         isError: dashboardError,
+        homeBannerData,
     };
 };
 

@@ -10,9 +10,10 @@ import {
 } from 'react-native-reanimated';
 import { runOnJS } from 'react-native-worklets';
 import { useWallet } from '../../../context/wallet-context/WalletContext';
+import { homeBannerResponse } from '@models/content-models/home-model/home.model';
 
 /**Main Export */
-const useHomeBannerViewModels = () => {
+const useHomeBannerViewModels = (homeBannerData: homeBannerResponse[]) => {
     /**
      * STATE: Current visible banner index
      * Controls which banner image is currently displayed.
@@ -63,18 +64,11 @@ const useHomeBannerViewModels = () => {
             id: 1,
             source: require('@images/banner.webp'),
         },
-        {
-            id: 2,
-            source: 'https://img.magnific.com/free-vector/modern-black-friday-holiday-sale-offer-banner-get-30-percent-price-drop-vector_1017-47794.jpg?semt=ais_hybrid&w=740&q=80',
-        },
-        {
-            id: 3,
-            source: 'https://img.magnific.com/free-vector/special-offer-modern-sale-banner-template_1017-20667.jpg?semt=ais_hybrid&w=740&q=80',
-        },
-        {
-            id: 4,
-            source: 'https://static.vecteezy.com/system/resources/thumbnails/002/826/179/small_2x/grand-opening-background-free-vector.jpg',
-        },
+
+        ...(homeBannerData?.map((item, index) => ({
+            id: index + 2,
+            source: item.presignedUrl,
+        })) ?? []),
     ];
 
     /**

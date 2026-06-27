@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { homeBanner, WalletStatus } from './home.api';
-import { WalletDetailsResponse } from '../../../models/content-models/home-model/home.model';
+import { WalletDetailsResponse,homeBannerResponse } from '@models/content-models/home-model/home.model';
 
 export const useWalletStatus = (userId: string | null) => {
     return useQuery<WalletDetailsResponse>({
@@ -11,7 +11,7 @@ export const useWalletStatus = (userId: string | null) => {
 };
 
 export const useHomeBanner = () => {
-    return useQuery<any>({
+    return useQuery<homeBannerResponse>({
         queryKey: ['home_banner'],
         queryFn: () => homeBanner(),
     });

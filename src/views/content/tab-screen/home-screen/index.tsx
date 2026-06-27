@@ -28,6 +28,7 @@ const HomeScreen: React.FC = () => {
         refreshing,
         onRefresh,
         DashboardLoading,
+        homeBannerData,
     } = useHomeViewModels();
 
     return (
@@ -55,7 +56,9 @@ const HomeScreen: React.FC = () => {
                         opacityValue={1}
                         initialScale={0.98}
                     >
-                        <HomeBanner />
+                        <HomeBanner 
+                            homeBannerData={homeBannerData ?? []}
+                        />
                     </AnimateView>
                     <View style={styles.np_inner_container}>
                         {/* Banking Services */}

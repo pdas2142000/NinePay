@@ -17,8 +17,13 @@ import PendingWalletContent from './PendingWalletContent';
 import Animated from 'react-native-reanimated';
 import { GestureDetector } from 'react-native-gesture-handler';
 
+interface HomeBannerProps {
+    homeBannerData: any;
+}
 /**Main Export */
-const HomeBanner: React.FC = () => {
+const HomeBanner: React.FC<HomeBannerProps> = ({
+    homeBannerData,
+}: HomeBannerProps) => {
     const {
         currentIndex,
         BannerImage,
@@ -26,7 +31,7 @@ const HomeBanner: React.FC = () => {
         fadeAnimatedStyle,
         isFirstBannerLoad,
         walletDetails,
-    } = useHomeBannerViewModels();
+    } = useHomeBannerViewModels(homeBannerData);
 
     return (
         <GestureDetector gesture={panGesture}>
