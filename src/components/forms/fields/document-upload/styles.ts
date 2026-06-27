@@ -28,6 +28,7 @@ export const DocumentUploadFormstyles = StyleSheet.create({
         fontSize: ms(12),
         fontFamily: fonts.Font_400,
         color: colors.np_text + '80',
+        textAlign: 'center',
     },
     np_modal_content: {
         padding: ms(16),

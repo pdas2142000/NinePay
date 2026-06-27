@@ -3,7 +3,11 @@ import {
     AddAttachmentProps,
     CreateTicketMutationParams,
 } from '../../../models/content-models/help-center/helpCenter.model';
-import { addAttachments, createSupportTicket } from './helpCenter.api';
+import {
+    addAttachments,
+    completeSupportTicket,
+    createSupportTicket,
+} from './helpCenter.api';
 
 /**
  * create support ticket
@@ -22,5 +26,15 @@ export const useCreateSupportTicketMutation = () => {
 export const useAddAttachments = () => {
     return useMutation({
         mutationFn: (params: AddAttachmentProps) => addAttachments(params),
+    });
+};
+
+/**
+ * create support attachments
+ */
+export const useCompleteSupportTicket = () => {
+    return useMutation({
+        mutationFn: (ticketId: string | null) =>
+            completeSupportTicket(ticketId),
     });
 };

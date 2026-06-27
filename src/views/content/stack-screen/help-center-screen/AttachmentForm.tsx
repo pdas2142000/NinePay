@@ -35,6 +35,7 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
         removeUploadedState,
         NotAttachmentAdded,
         uploadProgress,
+        completeSupportTicketPending,
     } = useAttachmentViewModal(
         ticketId,
         ticketRef,
@@ -55,7 +56,7 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
                     };
                     const isUploaded = uploadedTypes.includes(item.name);
                     const progress = uploadProgress?.[item.name] ?? 0;
-                    
+
                     // Upload running
                     const isUploading = progress > 0 && progress < 100;
 
@@ -99,8 +100,8 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
                 {...{
                     title: 'Submit Request',
                     onPress: onNext,
-                    loading: false,
-                    disabled: false,
+                    loading: completeSupportTicketPending,
+                    disabled: completeSupportTicketPending,
                 }}
             />
 
@@ -120,6 +121,7 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
                             'Attachments are optional. You can submit your request now and upload supporting files later if needed.',
                         setIsCloseModal: () => setShowModal(false),
                         onClick: NotAttachmentAdded,
+                        isLoading: completeSupportTicketPending,
                     }}
                 />
             </ActionModal>

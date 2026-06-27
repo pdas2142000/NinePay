@@ -8,7 +8,10 @@ import { useForm } from 'react-hook-form';
 import { navigate } from '../../../navigation/navigationService';
 
 /**Local Import */
-import { useAddAttachments } from '../../../services/content/help-center/helpCenter.query';
+import {
+    useAddAttachments,
+    useCompleteSupportTicket,
+} from '@services/content/help-center/helpCenter.query';
 
 /**Main Export */
 const useAttachmentViewModal = (
@@ -33,6 +36,10 @@ const useAttachmentViewModal = (
         useForm();
     const { mutate: addAttachments, isPending: addAttachmentsPending } =
         useAddAttachments();
+    const {
+        mutate: completeSupportTicket,
+        isPending: completeSupportTicketPending,
+    } = useCompleteSupportTicket();
 
     /**
      * Remove uploaded state
@@ -157,21 +164,21 @@ const useAttachmentViewModal = (
     const onNext = async () => {
         // validate Issue Details form first
         const isIssueValid = await validateIssueForm?.();
-
         if (!isIssueValid) {
             scrollToIssueForm();
             return;
         }
-
         const valid = validateAttachments();
-
         if (valid) {
-            setShowModal(false);
-
-            navigate('ThankYouScreen', {
-                title: 'Request Submitted',
-                subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
-                isHome: true,
+            completeSupportTicket(ticketId, {
+                onSuccess: () => {
+                    setShowModal(false);
+                    navigate('ThankYouScreen', {
+                        title: 'Request Submitted',
+                        subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
+                        isHome: true,
+                    });
+                },
             });
         } else {
             setShowModal(true);
@@ -182,11 +189,15 @@ const useAttachmentViewModal = (
      * Not Attachment Added
      */
     const NotAttachmentAdded = () => {
-        setShowModal(false);
-        navigate('ThankYouScreen', {
-            title: 'Request Submitted',
-            subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
-            isHome: true,
+        completeSupportTicket(ticketId, {
+            onSuccess: () => {
+                setShowModal(false);
+                navigate('ThankYouScreen', {
+                    title: 'Request Submitted',
+                    subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
+                    isHome: true,
+                });
+            },
         });
     };
 
@@ -204,6 +215,7 @@ const useAttachmentViewModal = (
         removeUploadedState,
         NotAttachmentAdded,
         uploadProgress,
+        completeSupportTicketPending,
     };
 };
 

@@ -5,6 +5,7 @@ import {
     TicketAttachmentResponse,
     TicketCreateResponse,
 } from '../../../models/content-models/help-center/helpCenter.model';
+import { SingleTicketDetailsResponse } from '@models/content-models/track-request/TrackRequestSingle.model';
 
 /**
  * create support ticket
@@ -21,13 +22,13 @@ export const createSupportTicket = async ({
         url: `/api/v1/users/support/${userId}`,
         data,
     });
-}; 
+};
 
 export const addAttachments = async ({
     data,
     id,
     type,
-    onUploadProgress
+    onUploadProgress,
 }: AddAttachmentProps): Promise<TicketAttachmentResponse> => {
     return makeRequest<TicketAttachmentResponse>({
         service: 'wallet',
@@ -36,11 +37,19 @@ export const addAttachments = async ({
         data,
         onUploadProgress: (event) => {
             const percent = Math.round(
-                (event.loaded * 100) /
-                    (event.total || 1),
+                (event.loaded * 100) / (event.total || 1),
             );
-
             onUploadProgress?.(percent);
         },
+    });
+};
+
+export const completeSupportTicket = async (
+    ticketId: string | null,
+): Promise<SingleTicketDetailsResponse> => {
+    return makeRequest<SingleTicketDetailsResponse>({
+        service: 'wallet',
+        method: 'post',
+        url: `/api/v1/users/support/ticket/${ticketId}/submit`,
     });
 };

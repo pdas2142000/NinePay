@@ -17,7 +17,7 @@ import DropdownForm from '@formsField/dropdown-form/DropdownForm';
 const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
     setTicketId,
     issueFormRef,
-    setIsAttachmentDisabled
+    setIsAttachmentDisabled,
 }) => {
     const {
         control,
@@ -28,7 +28,7 @@ const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
     } = useIssueDetailsForm({
         setTicketId,
         issueFormRef,
-        setIsAttachmentDisabled
+        setIsAttachmentDisabled,
     });
 
     return (
@@ -50,7 +50,7 @@ const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
                         title={isSuccess ? 'Saved' : 'Save'}
                         onPress={handleSubmit}
                         loading={createTicketPending}
-                        disabled={createTicketPending}
+                        disabled={createTicketPending || isSuccess}
                         height={35}
                     />
                 </View>

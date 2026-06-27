@@ -747,15 +747,15 @@
         },
         "video": {
             "label": "Tap to Upload Video",
-            "placeholder": " Supported formats: MP4, MOV Max size 5MB",
+            "placeholder": " Supported formats: MP4, MOV Max size 30MB",
             "errors": {
                 "required": "Video is required",
-                "size": "File size must be less than 5MB"
+                "size": "File size must be less than 30MB"
             }
         },
         "audio": {
             "label": "Tap to Record Audio",
-            "placeholder": "Maximum recording time 2 minutes",
+            "placeholder": "Maximum recording time 30 seconds",
             "errors": {
                 "required": "Photo is required",
                 "size": "File size must be less than 5MB"
