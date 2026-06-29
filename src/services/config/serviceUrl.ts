@@ -6,7 +6,7 @@ const UAT_PORTS = {
     wallet: '8086',
 };
 
-console.log('config?.API_URL', config?.API_URL);
+// console.log('config?.API_URL', config?.API_URL);
 
 const isUat = DeviceInfo.getBundleId() === 'com.ninepayuat';
 

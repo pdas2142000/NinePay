@@ -1,5 +1,6 @@
 import { ms } from '../../../../theme';
 import BellIcon from '@svgs/bell-notification.svg';
+import LockIcon from '@svgs/lock.svg';
 import ProfileDetailsIcon from '@svgs/user-gear.svg';
 import HelpCenterIcon from '@svgs/user-headset.svg';
 import ContactUsIcon from '@svgs/phone-call.svg';
@@ -12,7 +13,6 @@ export const AccountMenuData = [
         size: ms(15),
         icon: ProfileDetailsIcon,
         isLine: true,
-        screen: '',
         navIcon: true,
         type: 'profile',
         screenName: '',
@@ -22,11 +22,20 @@ export const AccountMenuData = [
         menu: 'Notifications',
         size: ms(14),
         icon: BellIcon,
-        isLine: false,
-        screen: 'NotificationScreen',
+        isLine: true,
         navIcon: true,
         type: 'notification',
         screenName: 'NotificationScreen',
+    },
+    {
+        id: 2,
+        menu: 'App Lock',
+        size: ms(17),
+        icon: LockIcon,
+        isLine: false,
+        navIcon: false,
+        type: 'app_lock',
+        screenName: '',
     },
 ];
 
@@ -37,7 +46,6 @@ export const SupportData = [
         size: ms(16),
         icon: HelpCenterIcon,
         isLine: true,
-        screen: '',
         navIcon: true,
         type: 'help',
         screenName: 'HelpCenterScreen',
@@ -48,7 +56,6 @@ export const SupportData = [
         size: ms(15),
         icon: TicketIcon,
         isLine: true,
-        screen: '',
         navIcon: true,
         type: 'track_request',
         screenName: 'TrackRequestScreen',
@@ -59,7 +66,6 @@ export const SupportData = [
         size: ms(13),
         icon: ContactUsIcon,
         isLine: false,
-        screen: '',
         navIcon: true,
         type: 'contact',
         screenName: 'ContactUsScreen',

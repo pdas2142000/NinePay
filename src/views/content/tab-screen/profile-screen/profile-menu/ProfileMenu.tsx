@@ -5,6 +5,8 @@ import { ProfileMenuStyles as styles } from './styles';
 import RightIcon from '@svgs/angle-right.svg';
 import { navigate } from '../../../../../navigation/navigationService';
 import { ProfileMenuProps } from '../../../../../models/content-models/profile/profile.model';
+import { useBiometric } from '@context/BiometricContext';
+import ToggleSwitch from '@comp/toggle-switch/ToggleSwitch';
 
 const ProfileMenu: React.FC<ProfileMenuProps> = ({
     Data,
@@ -13,6 +15,7 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
     setModalType,
     setIsModalVisible,
 }) => {
+    const { isBiometricEnabled, toggleBiometricLock } = useBiometric();
     const onButtonClick = (type: string, nav: any) => {
         if (isDenger) {
             setModalType(type);
@@ -55,7 +58,6 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
                                             : colors.np_text
                                     }
                                 />
-
                                 <Text
                                     style={[
                                         styles.np_profile_btn_text,
@@ -72,6 +74,17 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
                                         fill={colors.np_text}
                                     />
                                 </View>
+                            )}
+                            {item?.type === 'app_lock' && (
+                                <ToggleSwitch
+                                    {...{
+                                        isActive: isBiometricEnabled,
+                                        onToggle: toggleBiometricLock,
+                                        nagativeText: 'No',
+                                        positiveText: 'Yes',
+                                        toggleColor: colors.np_primary,
+                                    }}
+                                />
                             )}
                         </TouchableOpacity>
                         {item?.isLine && (

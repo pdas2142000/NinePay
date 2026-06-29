@@ -6,12 +6,12 @@ import { LoginScreenStyles as styles } from './styles';
 import { InputForm } from '@formsField/input-form/InputForm';
 import { LoginBuilder } from '@formsCore/form-builders';
 import useLoginViewModel from '@viewmodels/auth-viewmodels/useLoginViewModel';
+import { navigate } from '../../../navigation/navigationService';
 
 /**Components */
 import Button from '@comp/button/Button';
 import ActionModal from '@comp/action-modal/ActionModal';
 import OtpScreen from '@screens/auth/otp-screen';
-import { navigate } from '../../../navigation/navigationService';
 
 /*Main export*/
 const LoginForm: React.FC = () => {

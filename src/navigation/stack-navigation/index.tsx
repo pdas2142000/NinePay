@@ -8,19 +8,27 @@ import SplashScreen from '../../views/onboarding/splash-screen';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthStack, MainStack } from './StackNavigation';
 import { useAuth } from '../../context/auth-context/AuthContext';
+import { useBiometric } from '@context/BiometricContext';
+import LockScreen from '@screens/onboarding/lock-screen';
 
 const AppNavigation: React.FC = () => {
     const { token, isLoading } = useAuth();
+    const { isUnlocked, isBiometricEnabled, isBiometricLoading } =
+        useBiometric();
 
-    if (isLoading) {
+    const shouldShowLockScreen = !!token && isBiometricEnabled && !isUnlocked;
+
+    if (isLoading || isBiometricLoading) {
         return <SplashScreen />;
     } else {
         return (
             <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
-                {token ? (
-                    <MainStack key="main-stack" />
+                {!token ? (
+                    <AuthStack />
+                ) : shouldShowLockScreen ? (
+                    <LockScreen />
                 ) : (
-                    <AuthStack key="auth-stack" />
+                    <MainStack />
                 )}
             </SafeAreaView>
         );

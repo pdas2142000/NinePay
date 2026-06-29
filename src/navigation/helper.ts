@@ -54,8 +54,6 @@ import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
 
-// import { DistributorHomeScreen } from '../views/distributor';
-
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
 };

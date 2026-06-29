@@ -23,6 +23,7 @@ import { AuthProvider } from '@context/auth-context/AuthContext';
 import { AuthOtpProvider } from '@context/auth-otp-context/AuthOtpContext';
 import { WalletProvider } from '@context/wallet-context/WalletContext';
 import { LogBox, StatusBar } from 'react-native';
+import { BiometricProvider } from '@context/BiometricContext';
 
 /**
  * App Entry Point
@@ -31,7 +32,7 @@ import { LogBox, StatusBar } from 'react-native';
 const App = () => {
     const { isConnected } = useAppViewModel();
 
-       LogBox.ignoreAllLogs();
+    LogBox.ignoreAllLogs();
 
     const queryClient = new QueryClient();
 
@@ -48,22 +49,24 @@ const App = () => {
                         {isConnected ? (
                             <>
                                 <ToastProvider>
-                                    <NavigationContainer
-                                        {...{
-                                            ref: navigationRef,
-                                            linking: linking,
-                                        }}
-                                    >
-                                        <UserProfileProvider>
-                                            <AuthProvider>
-                                                <AuthOtpProvider>
-                                                    <WalletProvider>
-                                                        <AppNavigation />
-                                                    </WalletProvider>
-                                                </AuthOtpProvider>
-                                            </AuthProvider>
-                                        </UserProfileProvider>
-                                    </NavigationContainer>
+                                    <BiometricProvider>
+                                        <NavigationContainer
+                                            {...{
+                                                ref: navigationRef,
+                                                linking: linking,
+                                            }}
+                                        >
+                                            <UserProfileProvider>
+                                                <AuthProvider>
+                                                    <AuthOtpProvider>
+                                                        <WalletProvider>
+                                                            <AppNavigation />
+                                                        </WalletProvider>
+                                                    </AuthOtpProvider>
+                                                </AuthProvider>
+                                            </UserProfileProvider>
+                                        </NavigationContainer>
+                                    </BiometricProvider>
                                     <AppToast />
                                 </ToastProvider>
                             </>

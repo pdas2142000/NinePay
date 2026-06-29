@@ -108,19 +108,13 @@ const useLoginViewModel = () => {
         setOtpModal(false); // set otp modal state
     };
 
-    /**
-     * Set default value for testing purpose, remove this in production
-     */
-    // useEffect(() => {
-    //     setValue('userId', 'R4355OD8094');
-    //     setValue('password', 'Pratik2000@');
-    // }, [setValue, phoneNumber]);
-
     //Testing for UAT
     useEffect(() => {
         if (isUat) {
-            setValue('userId', 'R6932OD4334');
-            setValue('password', 'Pratik@2000');
+            setValue('userId', '6291656901');
+            setValue('password', 'Suva@2003');
+            // setValue('userId', 'R6932OD4334');
+            // setValue('password', 'Pratik@2000');
         }
     }, [setValue, phoneNumber]);
 
