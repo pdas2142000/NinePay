@@ -25,7 +25,7 @@ export const useTrackRequest = (
         enabled: !!userId,
         initialPageParam: 0,
         getNextPageParam: (lastPage) => {
-            const currentPage = lastPage.pageable.pageNumber;
+            const currentPage = lastPage?.currentPage ?? 0;
             const totalPages = lastPage.totalPages;
 
             return currentPage + 1 < totalPages ? currentPage + 1 : undefined;

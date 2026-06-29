@@ -38,7 +38,7 @@ const useTrackRequestViewModel = () => {
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
 
     const AllTicketsData =
-        trackRequestData?.pages.flatMap((page) => page.content) ?? [];
+        trackRequestData?.pages.flatMap((page) => page.data) ?? [];
 
     const getStatusColor = (status: string) => {
         switch (status) {
@@ -50,6 +50,8 @@ const useTrackRequestViewModel = () => {
                 return colors.np_green;
             case 'REJECTED':
                 return colors.np_error;
+            case 'DRAFT':
+                return '#6366F1';
             default:
                 return colors.np_gray;
         }
