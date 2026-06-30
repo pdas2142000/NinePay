@@ -1,15 +1,25 @@
 /** React Imports */
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+
+/** Local Imports */
 import useScrollHandler from '../../../hooks/useScrollHandler';
 import {
     FilterData,
     HistoryType,
     ToggleOption,
 } from '@models/content-models/history/history.modal';
+
+/**Context */
 import { useAuth } from '../../../context/auth-context/AuthContext';
-import { useTransactionHistory } from '../../../services/content/history/history.query';
+
+/**Services */
+import { useTransactionHistory } from '@services/content/history/history.query';
+
+/**Hooks */
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
-import { useScreenFocus } from '@hooks/useScreenFocus';
+
+/**Liabary */
+import { useFocusEffect } from '@react-navigation/native';
 
 const defaultFilterData: FilterData = {
     minAmount: null,
@@ -28,8 +38,6 @@ const useHistoryScreenViewModel = () => {
     const [modalType, setModalType] = useState<string | null>(null);
     const [selectedHistoryType, setSelectedHistoryType] =
         useState('TRANSACTIONS');
-
-    console.log('object', filterData);
 
     const { userId } = useAuth();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -88,20 +96,6 @@ const useHistoryScreenViewModel = () => {
     const modalOpen = (type: string) => {
         setFilterModal(true);
         setModalType(type);
-
-        /**
-         * Clear all filters
-         */
-        // setFilterData((prev) => ({
-        //     ...prev,
-        //     minAmount: null,
-        //     maxAmount: null,
-        //     startDate: null,
-        //     endDate: null,
-        //     txnStatus: null,
-        //     txnType: null,
-        //     txnId: null,
-        // }));
     };
 
     const hasActiveFilter = Object.values(filterData).some(
@@ -118,10 +112,12 @@ const useHistoryScreenViewModel = () => {
     /**
      * Reset selectedType and selectedHistoryType on focus
      */
-    useScreenFocus(() => {
-        setSelectedType('PAYIN');
-        setSelectedHistoryType('TRANSACTIONS');
-    });
+    useFocusEffect(
+        useCallback(() => {
+            setSelectedType('PAYIN');
+            setSelectedHistoryType('TRANSACTIONS');
+        }, []),
+    );
 
     return {
         scrollY,

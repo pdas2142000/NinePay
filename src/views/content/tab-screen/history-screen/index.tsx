@@ -81,7 +81,6 @@ const HistoryScreen: React.FC = () => {
                                     fill={colors.np_primary}
                                 />
                             </TouchableOpacity>
-
                             <IconButton
                                 {...{
                                     onPress: () => modalOpen('filter'),
