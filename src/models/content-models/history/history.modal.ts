@@ -5,7 +5,7 @@ export interface ToggleOption<T extends string> {
 }
 
 export type TransactionHistoryItem = {
-    amount: number; 
+    amount: number;
     createdAt: string;
     previousBalance: number;
     txnCustomId: string;
@@ -45,4 +45,5 @@ export type TransactionHistoryProps = {
 export interface HistoryFilterContentProps {
     setFilterData: React.Dispatch<React.SetStateAction<FilterData>>;
     setFilterModal: React.Dispatch<React.SetStateAction<boolean>>;
+    filterData: FilterData;
 }

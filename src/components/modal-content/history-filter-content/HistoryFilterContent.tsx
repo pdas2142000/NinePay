@@ -17,10 +17,12 @@ import { HistoryFilterContentProps } from '../../../models/content-models/histor
 const HistoryFilterContent: React.FC<HistoryFilterContentProps> = ({
     setFilterData,
     setFilterModal,
+    filterData,
 }) => {
     const { control, onSubmit } = useHistoryFilterContentViewModel({
         setFilterData,
         setFilterModal,
+        filterData
     });
 
     return (

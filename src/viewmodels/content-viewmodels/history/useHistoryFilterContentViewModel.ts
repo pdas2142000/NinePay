@@ -1,11 +1,37 @@
+import { HistoryFilterContentProps } from '@models/content-models/history/history.modal';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { HistoryFilterContentProps } from '../../../models/content-models';
 
 const useHistoryFilterContentViewModel = ({
     setFilterData,
     setFilterModal,
+    filterData,
 }: HistoryFilterContentProps) => {
-    const { control, handleSubmit, reset } = useForm();
+    const { control, handleSubmit, setValue } = useForm();
+
+    useEffect(() => {
+        setValue('txn_id', filterData?.txnId || '');
+
+        setValue(
+            'select_amount',
+            filterData?.minAmount && filterData?.maxAmount
+                ? `${filterData.minAmount}-${filterData.maxAmount}`
+                : '',
+        );
+
+        setValue(
+            'select_date',
+            filterData?.startDate && filterData?.endDate
+                ? {
+                      startDate: filterData.startDate,
+                      endDate: filterData.endDate,
+                  }
+                : null,
+        );
+
+        setValue('txn_status', filterData?.txnStatus || '');
+        setValue('txn_type', filterData?.txnType || '');
+    }, [filterData, setValue]);
 
     const onSubmit = handleSubmit((data) => {
         // Split selected amount range (example: "10-500")
@@ -14,7 +40,7 @@ const useHistoryFilterContentViewModel = ({
             ?.split('-')
             .map(Number) || [null, null];
 
-        setFilterData((prev) => ({
+        setFilterData((prev: any) => ({
             // Keep existing filter values
             ...prev,
 
@@ -36,10 +62,8 @@ const useHistoryFilterContentViewModel = ({
 
         // Close filter modal after applying filters
         setFilterModal(false);
-
-        // Reset form fields
-        reset();
     });
+
     return {
         control,
         onSubmit,

@@ -42,6 +42,7 @@ const HistoryScreen: React.FC = () => {
         filterModal,
         setFilterModal,
         setFilterData,
+        filterData,
         modalOpen,
         clearFilter,
         hasActiveFilter,
@@ -157,6 +158,7 @@ const HistoryScreen: React.FC = () => {
                         {...{
                             setFilterData,
                             setFilterModal,
+                            filterData
                         }}
                     />
                 ) : (
