@@ -1,5 +1,5 @@
 /**React Imports */
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 /** Liabary*/
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -11,7 +11,6 @@ import { navigate } from '../../navigation/navigationService';
 import { LoginFormValues } from '@models/auth-models/login.model';
 import { useLoginUserQuery } from '@services/auth/auth.query';
 import { handleApiError } from '../../utils/handleApiError';
-import { isUat } from '../../theme';
 
 /**Context */
 import { useAuthOtpContext } from '@context/auth-otp-context/AuthOtpContext';
@@ -28,12 +27,10 @@ const useLoginViewModel = () => {
     /**
      * Form hook
      */
-    const { control, handleSubmit, watch, setValue } = useForm<LoginFormValues>(
-        {
-            resolver: yupResolver(LoginSchema), // form validation
-            mode: 'onChange', // form validation
-        },
-    );
+    const { control, handleSubmit, watch } = useForm<LoginFormValues>({
+        resolver: yupResolver(LoginSchema), // form validation
+        mode: 'onChange', // form validation
+    });
 
     const { mutate, isPending } = useLoginUserQuery(); // login user mutation
 
@@ -109,14 +106,14 @@ const useLoginViewModel = () => {
     };
 
     //Testing for UAT
-    useEffect(() => {
-        if (isUat) {
-            setValue('userId', '6291656901');
-            setValue('password', 'Suva@2003');
-            // setValue('userId', 'R6932OD4334');
-            // setValue('password', 'Pratik@2000');
-        }
-    }, [setValue, phoneNumber]);
+    // useEffect(() => {
+    //     if (isUat) {
+    //         setValue('userId', '6291656901');
+    //         setValue('password', 'Suva@2003');
+    //         // setValue('userId', 'R6932OD4334');
+    //         // setValue('password', 'Pratik@2000');
+    //     }
+    // }, [setValue, phoneNumber]);
 
     return {
         control,

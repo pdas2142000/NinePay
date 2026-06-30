@@ -24,7 +24,6 @@ import {
 } from '@eabdullazyanov/react-native-sms-user-consent';
 import { getFCMTokenOnly } from '@services/media/notification.service';
 import DeviceInfo from 'react-native-device-info';
-import { RegisterDeviceTokenPayload } from '@models/auth-models/setNewPassword.model';
 import { jwtDecode } from 'jwt-decode';
 import combineLoading from '../../utils/combineLoading';
 
@@ -136,7 +135,7 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
                 try {
                     const decoded = jwtDecode<DecodedUser>(idToken);
 
-                    const fcmPayload: RegisterDeviceTokenPayload = {
+                    const fcmPayload: any = {
                         userId: decoded['custom:user_id'],
                         userType: decoded['cognito:groups']?.[0] || '',
                         fcmToken,

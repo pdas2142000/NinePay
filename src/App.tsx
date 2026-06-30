@@ -24,13 +24,25 @@ import { AuthOtpProvider } from '@context/auth-otp-context/AuthOtpContext';
 import { WalletProvider } from '@context/wallet-context/WalletContext';
 import { LogBox, StatusBar } from 'react-native';
 import { BiometricProvider } from '@context/BiometricContext';
+import { initializeCrashlytics } from './utils/crashlytics';
 
 /**
  * App Entry Point
  * @returns
  */
+initializeCrashlytics();
 const App = () => {
     const { isConnected } = useAppViewModel();
+
+    // 🧪 TESTING PURPOSES ONLY: This will throw an error automatically on app boot up
+    // Remove or comment this out once you see the crash in the Firebase Console!
+    // useEffect(() => {
+    //     const timer = setTimeout(() => {
+    //         const obj: any = null;
+    //         obj.foo(); // 🔥 This will crash safely after 4 seconds
+    //     }, 4000);
+    //     return () => clearTimeout(timer);
+    // }, []);
 
     LogBox.ignoreAllLogs();
 
