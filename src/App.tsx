@@ -1,5 +1,6 @@
 /**React Imports */
 import React from 'react';
+import { LogBox, StatusBar } from 'react-native';
 
 /** Liabary*/
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -10,21 +11,20 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 /** Local Imports */
 import NetworkErrorScreen from '../src/views/onboarding/network-error-screen';
 import AppNavigation from '../src/navigation/stack-navigation';
-import { UserProfileProvider } from '../src/context/user-profile-context/UserProfileContext';
 import AppToast from '../src/components/common/app-toast/AppToast';
 import { navigationRef } from '../src/navigation/navigationService';
 import { linking } from '../src/navigation/linking';
 import { colors } from '../src/theme';
 import { useAppViewModel } from '@viewmodels/useAppViewModel';
+import { initializeCrashlytics } from './utils/crashlytics';
 
 /**Context */
 import { ToastProvider } from '@context/toast-context/ToastContext';
 import { AuthProvider } from '@context/auth-context/AuthContext';
 import { AuthOtpProvider } from '@context/auth-otp-context/AuthOtpContext';
 import { WalletProvider } from '@context/wallet-context/WalletContext';
-import { LogBox, StatusBar } from 'react-native';
 import { BiometricProvider } from '@context/BiometricContext';
-import { initializeCrashlytics } from './utils/crashlytics';
+import { UserProfileProvider } from '@context/user-profile-context/UserProfileContext';
 
 /**
  * App Entry Point
