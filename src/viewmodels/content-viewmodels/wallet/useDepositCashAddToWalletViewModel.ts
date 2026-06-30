@@ -14,7 +14,7 @@ import {
 import {
     useDepositMoneyDetailsMutation,
     useDepositRecipt,
-} from '../../../services/content/wallet/wallet.query';
+} from '@services/content/wallet/wallet.query';
 import { handleApiError } from '../../../utils/handleApiError';
 import { navigate } from '../../../navigation/navigationService';
 

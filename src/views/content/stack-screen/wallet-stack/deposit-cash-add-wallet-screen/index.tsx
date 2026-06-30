@@ -16,11 +16,13 @@ import WalletBanner from '@comp/wallet-banner/WalletBanner';
 import Button from '@comp/button/Button';
 import ActionModal from '@comp/action-modal/ActionModal';
 import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
-import AmountInputForm from '../../../../../components/forms/fields/amount-input-form/AmountInputForm';
-import DropdownForm from '../../../../../components/forms/fields/dropdown-form/DropdownForm';
-import DateInputForm from '../../../../../components/forms/fields/date-input-form/DateInputForm';
-import { InputForm } from '../../../../../components/forms/fields';
-import DocumentUpload from '../../../../../components/forms/fields/document-upload/DocumentUpload';
+
+/**Forms */
+import AmountInputForm from '@formsField/amount-input-form/AmountInputForm';
+import DropdownForm from '@formsField/dropdown-form/DropdownForm';
+import DateInputForm from '@formsField/date-input-form/DateInputForm';
+import { InputForm } from '@formsField/input-form/InputForm';
+import DocumentUpload from '@formsField/document-upload/DocumentUpload';
 
 const DepositCashAddToWalletScreen: React.FC = () => {
     const {
@@ -66,7 +68,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                             }
                         })}
                         <View style={styles.np_form_content}>
-                            {RechargeWalletBuilder(control,depositMode).map(
+                            {RechargeWalletBuilder(control, depositMode).map(
                                 (item, index) => {
                                     if (item.type === 'dropdown') {
                                         return (
@@ -89,7 +91,11 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                                         item.type === 'textarea'
                                     ) {
                                         return (
-                                            <InputForm key={index} {...item} mode={depositMode}  />
+                                            <InputForm
+                                                key={index}
+                                                {...item}
+                                                mode={depositMode}
+                                            />
                                         );
                                     }
                                 },

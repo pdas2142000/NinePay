@@ -11,7 +11,6 @@ import WelcomeScreen from '@screens/onboarding/welcome-screen';
 import WalletScreen from '@screens/content/tab-screen/wallet-screen';
 import SetupYourWalletScreen from '@screens/content/stack-screen/setup-your-wallet-screen';
 import HistoryScreen from '@screens/content/tab-screen/history-screen';
-import TransactionHistoryScreen from '@screens/content/stack-screen/transaction-history-screen';
 import HelpCenterScreen from '@screens/content/stack-screen/help-center-screen';
 import WalletFundsScreen from '@screens/content/stack-screen/wallet-stack/wallet-fund-screen';
 import AddMoneyOptionsScreen from '@screens/content/stack-screen/wallet-stack/add-mony-options-screen';
@@ -53,6 +52,7 @@ import HistoryIcon from '@svgs/history.svg';
 import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
+import TransactionDetailsScreen from '@screens/content/stack-screen/transaction-details-screen';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -84,7 +84,6 @@ const MainStackScreens = [
     ['BottomNavigation', BottomNavigation],
     ['WorkInProgress', WorkInProgress],
     ['SetupYourWalletScreen', SetupYourWalletScreen],
-    ['TransactionHistoryScreen', TransactionHistoryScreen],
     ['ThankYouScreen', ThankYouScreen],
     ['HelpCenterScreen', HelpCenterScreen],
     ['WalletFundsScreen', WalletFundsScreen],
@@ -94,6 +93,7 @@ const MainStackScreens = [
     ['TrackRequestSingleScreen', TrackRequestSingleScreen],
     ['ContactUsScreen', ContactUsScreen],
     ['NotificationScreen', NotificationScreen],
+    ['TransactionDetailsScreen', TransactionDetailsScreen],
 ] as const;
 
 /**

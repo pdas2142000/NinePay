@@ -1,5 +1,5 @@
 /**React Imports */
-import { View, Text } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
 /**Local Import */
@@ -12,8 +12,9 @@ import RupeeIcon from '@svgs/rupee.svg';
 import ArrowUpIcon from '@svgs/arrow-up.svg';
 // import PendingIcon from '@svgs/pending.svg';
 // import FailedIcon from '@svgs/circle-cross.svg';
-import { TransactionHistoryItem } from '../../../models/content-models/history/history.modal';
+import { TransactionHistoryItem } from '@models/content-models/history/history.modal';
 import { dateFormatter, timeFormatter } from '../../../utils/dateFormat';
+import { navigate } from '../../../navigation/navigationService';
 
 /**Types */
 interface ListProps {
@@ -51,8 +52,16 @@ const List: React.FC<ListProps> = ({ Data }) => {
 
     const iconSize = status === 'CREDIT' || status === 'DEBIT' ? 23 : 21;
 
+    const onDetailsScreen = () => {
+        navigate('TransactionDetailsScreen', { Data });
+    };
+
     return (
-        <View style={styles.np_container}>
+        <TouchableOpacity
+            onPress={onDetailsScreen}
+            activeOpacity={0.8}
+            style={styles.np_container}
+        >
             <View style={styles.np_list_left_box}>
                 <View style={styles.np_list_icon_box}>
                     <View
@@ -110,7 +119,7 @@ const List: React.FC<ListProps> = ({ Data }) => {
                     </Text>
                 </View>
             </View>
-        </View>
+        </TouchableOpacity>
     );
 };
 

@@ -1,0 +1,138 @@
+import { StyleSheet } from 'react-native';
+import { colors, fonts, ms } from '../../../../theme';
+
+export const TransactionDetailsScreenStyles = StyleSheet.create({
+    np_container: {
+        paddingHorizontal: ms(16),
+    },
+    np_container_content: {
+        flex: 1,
+    },
+    np_trans_content_box: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_anim_box: {
+        width: ms(200),
+        height: ms(200),
+        overflow: 'hidden',
+    },
+    np_status_text: {
+        marginTop: ms(-10),
+        fontSize: ms(22),
+        fontFamily: fonts.Font_600,
+        color: colors.np_primary,
+        textAlign: 'center',
+        textTransform: 'capitalize',
+    },
+    np_amount_box_wrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(8),
+    },
+    np_amount_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    np_amount_text: {
+        fontSize: ms(25),
+        fontFamily: fonts.Font_600,
+        color: colors.np_primary,
+        textAlign: 'center',
+        textTransform: 'capitalize',
+        marginTop: ms(-2),
+    },
+    np_added_text: {
+        marginTop: ms(-2),
+        fontSize: ms(23),
+        fontFamily: fonts.Font_600,
+        color: colors.np_primary,
+        textAlign: 'center',
+        textTransform: 'capitalize',
+    },
+    np_wallet_text: {
+        fontSize: ms(13),
+        fontFamily: fonts.Font_500,
+        color: colors.np_text + '80',
+        textAlign: 'center',
+        textTransform: 'capitalize',
+        lineHeight: ms(18),
+        marginTop: ms(10),
+    },
+    np_copy_icon: {
+        width: ms(25),
+        height: ms(25),
+        backgroundColor: colors.np_text + '1A',
+        borderRadius: ms(100),
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderColor: colors.np_text + '1A',
+        borderWidth: ms(1),
+    },
+    np_wallet_box: {
+        marginTop: ms(25),
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_details_box: {
+        borderWidth: ms(1),
+        borderRadius: ms(10),
+        borderColor: colors.np_text + '26',
+        overflow: 'hidden',
+        marginTop: ms(30),
+    },
+    np_details_header: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(10),
+        backgroundColor: colors.np_white,
+        elevation: ms(4),
+        shadowColor: colors.np_text + '66',
+        padding: ms(10),
+    },
+    np_icon_box: {
+        width: ms(35),
+        height: ms(35),
+        borderRadius: ms(100),
+        backgroundColor: colors.np_primary + '08',
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderWidth: ms(1),
+        borderColor: colors.np_primary + '1A',
+    },
+    np_details_header_text: {
+        fontSize: ms(15),
+        fontFamily: fonts.Font_600,
+        color: colors.np_primary,
+        textTransform: 'capitalize',
+    },
+    np_details_body: {
+        paddingHorizontal: ms(10),
+        paddingVertical: ms(5),
+    },
+    np_row: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingVertical: ms(7),
+    },
+    np_label: {
+        flex: 1,
+        fontSize: ms(13),
+        fontFamily: fonts.Font_500,
+        color: colors.np_text + '80',
+    },
+    np_value_container: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(5),
+        flex: 1.5,
+        justifyContent: 'flex-end',
+    },
+    np_value: {
+        fontSize: ms(13),
+        fontFamily: fonts.Font_600,
+        color: colors.np_primary,
+        textAlign: 'right',
+    },
+});
