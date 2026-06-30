@@ -18,7 +18,7 @@ export interface WalletDocumentBuilderItem {
 }
 export type SetUpWalletMutationParams = {
     payload: WalletSetupRequestPayload;
-    userId: string;
+    userId: string | null;
 };
 
 export type useSetUpWalletDocumentsProps = {

@@ -6,7 +6,7 @@ import React from 'react';
 import { SetupYourWalletStyles as styles } from './styles';
 import SetupYourWalletForm from './SetupYourWalletForm';
 import WalletDocument from './WalletDocument';
-import useSetupYourWalletViewModels from '../../../../viewmodels/content-viewmodels/useSetupYourWalletViewModels';
+import useSetupYourWalletViewModels from '@viewmodels/content-viewmodels/useSetupYourWalletViewModels';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';

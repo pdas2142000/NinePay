@@ -60,7 +60,6 @@ const WalletScreen: React.FC = () => {
                         </AnimateView>
                         {/* Services Cards */}
                         <ServiceCard />
-
                         {/* Transactions */}
                         <Transactions
                             {...{

@@ -20,10 +20,10 @@ const STATUS_CONFIG = {
     },
 
     DETAILS_SUBMITTED: {
-        title: 'Activate Your Wallet',
+        title: 'Upload your Documents',
         description:
-            'Your wallet is not active yet. Complete the wallet activation process to access wallet features and services.',
-        animation: require('../../../../../assets/animation/active-wallet.json'),
+            'Please upload your business documents to verify your account and unlock all wallet features.',
+        animation: require('../../../../../assets/animation/upload-document.json'),
     },
 
     UNDER_REVIEW: {
@@ -54,7 +54,11 @@ const WalletActiveRequest: React.FC<WalletActiveRequestProps> = ({
             </View>
             {(status === 'PENDING' || status === 'DETAILS_SUBMITTED') && (
                 <Button
-                    title="Active your wallet"
+                    title={
+                        status === 'DETAILS_SUBMITTED'
+                            ? 'Upload Your Documents'
+                            : 'Activate Your Wallet'
+                    }
                     onPress={() => {
                         navigate('SetupYourWalletScreen');
                     }}

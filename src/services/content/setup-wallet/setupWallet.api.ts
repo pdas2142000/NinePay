@@ -37,6 +37,7 @@ export const setUpWalletDocument = async (
     userId: string,
     walletSubmissionId: string,
 ): Promise<WalletSubmissionDocumentResponse> => {
+    console.log('walletSubmissionId', walletSubmissionId);
     return makeRequest<WalletSubmissionDocumentResponse>({
         service: 'wallet',
         method: 'post',

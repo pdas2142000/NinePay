@@ -92,10 +92,10 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({
             >
                 <Button
                     {...{
-                        title: 'Next',
+                        title: 'Submit',
                         onPress: onNavigation,
                         loading: false,
-                        disabled: isAllRequiredDocumentsUploaded,
+                        disabled: !isAllRequiredDocumentsUploaded,
                     }}
                 />
             </AnimateView>

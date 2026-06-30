@@ -4,7 +4,7 @@ import React from 'react';
 
 /**Local Import */
 import { SetupYourWalletStyles as styles } from './styles';
-import { InputForm } from '../../../../components/forms/fields';
+import { InputForm } from '@formsField/input-form/InputForm';
 import {
     BusinessAccountDetailsBuilder,
     BusinessAddressDetailsBuilder,
@@ -195,7 +195,7 @@ const SetupYourWalletForm: React.FC<any> = ({
                         })}
                     <Button
                         {...{
-                            title: 'Preview',
+                            title: 'Review Details',
                             onPress: handleSubmit(openModal),
                             loading: false,
                             disabled: !isCorrectAddress,

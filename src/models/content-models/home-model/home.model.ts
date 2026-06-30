@@ -27,3 +27,13 @@ export type homeBannerResponse = {
     fileName: string;
     presignedUrl: string;
 };
+
+export interface PendingWalletContentProps {
+    shouldAnimate: boolean;
+    WalletStatus:
+        | undefined
+        | 'PENDING'
+        | 'DETAILS_SUBMITTED'
+        | 'UNDER_REVIEW'
+        | 'APPROVED';
+}

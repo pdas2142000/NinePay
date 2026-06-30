@@ -13,16 +13,25 @@ import {
     WalletSetupRequestPayload,
 } from '@models/content-models/setupYourWallet';
 import { SetupYourWalletSchema } from '../../components/forms/core/form-schemas/setupYourWalletSchema';
+import { handleApiError } from '../../utils/handleApiError';
+
+/**Services */
 import {
     getCurrentLocation,
     requestLocationPermission,
 } from '@services/media/location.service';
-import useScrollHandler from '@hooks/useScrollHandler';
-import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
 import { useSetUpWalletMutation } from '@services/content/setup-wallet/setupWallet.query';
+
+/**Hooks */
+import useScrollHandler from '@hooks/useScrollHandler';
+
+/**Liabary */
+import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
+
+/**Context */
 import { useAuth } from '@context/auth-context/AuthContext';
 import { useToast } from '@context/toast-context/ToastContext';
-import { handleApiError } from '../../utils/handleApiError';
+import { useWallet } from '@context/wallet-context/WalletContext';
 
 /**Main Export */
 const useSetupYourWalletViewModels = () => {
@@ -38,11 +47,28 @@ const useSetupYourWalletViewModels = () => {
     const [isActive, setIsActive] = useState<boolean>(false);
     const [isGstModal, setIsGstModal] = useState<boolean>(false);
     const [isCorrectAddress, setIsCorrectAddress] = useState<boolean>(false);
-    const [WalletSubmissionId, setWalletSubmissionId] = useState<any>('');
 
-    const { extractUserData } = useAuth();
+    const { userId } = useAuth();
     const { showToast } = useToast();
-    const userId = extractUserData()?.['custom:user_id'] || '';
+    const { walletDetails } = useWallet();
+
+    const [WalletSubmissionId, setWalletSubmissionId] = useState<string>(
+        walletDetails?.walletSubmissionId ?? '',
+    );
+
+    useFocusEffect(
+        useCallback(() => {
+            if (
+                walletDetails?.walletUserStatus === 'DETAILS_SUBMITTED' &&
+                walletDetails?.walletSubmissionId
+            )
+                setIsWalletFormFill(true);
+        }, [walletDetails]),
+    );
+
+    /**
+     * This function is used to set up the wallet.
+     */
     const { mutate: setUpWalletMutate, isPending } = useSetUpWalletMutation();
 
     /**
@@ -189,9 +215,9 @@ const useSetupYourWalletViewModels = () => {
     const onSubmit = async (data: SetupYourWalletFormValue) => {
         try {
             const payload: WalletSetupRequestPayload = {
-                userId: userId,
+                userId: userId ?? '',
                 bankDetails: {
-                    userId: userId,
+                    userId: userId ?? '',
                     accountHolderName: data?.bank_account_name || '',
                     bankName: data?.bank_name || '',
                     accountNumber: data?.bank_account_number || '',
@@ -201,7 +227,7 @@ const useSetupYourWalletViewModels = () => {
                     branchAddress: data?.bank_branch_address || '',
                 },
                 businessDetails: {
-                    userId: userId,
+                    userId: userId ?? '',
                     businessName: data?.business_name || '',
                     businessAddress: data?.business_address || '',
                     businessType: 'BUSINESS_TYPE',
@@ -227,11 +253,14 @@ const useSetupYourWalletViewModels = () => {
                                 'Details submitted successfully',
                             );
                             setIsWalletFormFill(true);
-                            setWalletSubmissionId(res?.walletSubmissionId);
+                            setWalletSubmissionId(
+                                res?.walletSubmissionId || '',
+                            );
                         }
                     },
                     onError: (error) => {
-                        handleApiError(error, showToast);
+                        console.log("error?.message", error?.message)
+                        handleApiError(error, showToast, error?.message);
                     },
                 },
             );
@@ -241,9 +270,9 @@ const useSetupYourWalletViewModels = () => {
     };
 
     useEffect(() => {
-        setValue('business_name', 'Pratik Enterprise Pvt. Ltd.');
-        setValue('bank_account_name', 'Pratik kumar das');
-        setValue('bank_account_number', '123456789052');
+        setValue('business_name', 'Abhijit Enterprise Pvt. Ltd.');
+        setValue('bank_account_name', 'Abhijit Kumar');
+        setValue('bank_account_number', '125856789052');
         setValue('bank_name', 'State Bank of India');
         setValue('bank_branch_address', 'Park Street Branch');
         setValue('bank_branch_city', 'Kolkata');
@@ -253,7 +282,7 @@ const useSetupYourWalletViewModels = () => {
         // setValue('gstin', '27ABCDE1234F1Z5');
         setValue('district', 'Kolkata');
         setValue('state', 'West Bengal');
-        setValue('trade_license_number', 'TL2026KOL4456');
+        setValue('trade_license_number', 'TL7026KOL4456');
         setValue('pincode', '700038');
         setValue('business_address', '12 Park Street, Kolkata, West Bengal');
     }, [setValue]);

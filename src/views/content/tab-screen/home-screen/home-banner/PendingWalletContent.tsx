@@ -6,24 +6,19 @@ import React from 'react';
 import { HomeBannerStyles as styles } from './HomeBannerStyles';
 import { colors, IconProps } from '../../../../../theme';
 import { navigate } from '../../../../../navigation/navigationService';
+import { PendingWalletContentProps } from '@models/content-models/home-model/home.model';
 
 /**Components */
-import AnimateView from '../../../../../components/common/animate-view/AnimateView';
+import AnimateView from '@comp/animate-view/AnimateView';
 
 /**Icons */
 import LanguageIcon from '@svgs/language.svg';
 import NotificaltionIcon from '@svgs/bell.svg';
 import WalletIcon from '@svgs/wallet.svg';
+import UploadDocumentIcon from '@svgs/upload_document.svg';
 
-interface PendingWalletContentProps {
-    shouldAnimate: boolean;
-    WalletStatus:
-        | undefined
-        | 'PENDING'
-        | 'DETAILS_SUBMITTED'
-        | 'UNDER_REVIEW'
-        | 'APPROVED';
-}
+/**Context */
+import { useWallet } from '@context/wallet-context/WalletContext';
 
 /**Main Export */
 const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
@@ -33,6 +28,9 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
     const onNavigationScreen = () => {
         navigate('SetupYourWalletScreen');
     };
+
+    const { walletDetails } = useWallet();
+
     return (
         <>
             <View style={styles.np_wallet_not_active}>
@@ -50,7 +48,9 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
             WalletStatus === 'DETAILS_SUBMITTED' ? (
                 <View style={styles.np_wallet_create_info}>
                     <Text style={[styles.np_info_text, styles.np_center]}>
-                        Create your wallet to{'\n'}get started.
+                        {walletDetails?.walletUserStatus === 'DETAILS_SUBMITTED'
+                            ? 'Upload your documents to\nget your wallet ready'
+                            : 'Create your wallet to\nget started.'}
                     </Text>
                     <AnimateView
                         delay={shouldAnimate ? 650 : 0}
@@ -66,13 +66,24 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                             onPress={onNavigationScreen}
                         >
                             <Text style={styles.np_btn_text}>
-                                Activate Wallet
+                                {walletDetails?.walletUserStatus ===
+                                'DETAILS_SUBMITTED'
+                                    ? 'Upload Documents'
+                                    : 'Activate Wallet'}
                             </Text>
                             <View style={styles.np_btn_icon}>
-                                <WalletIcon
-                                    {...IconProps(16)}
-                                    fill={colors.np_white}
-                                />
+                                {walletDetails?.walletUserStatus ===
+                                'DETAILS_SUBMITTED' ? (
+                                    <UploadDocumentIcon
+                                        {...IconProps(16)}
+                                        fill={colors.np_white}
+                                    />
+                                ) : (
+                                    <WalletIcon
+                                        {...IconProps(16)}
+                                        fill={colors.np_white}
+                                    />
+                                )}
                             </View>
                         </TouchableOpacity>
                     </AnimateView>

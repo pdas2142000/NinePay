@@ -13,7 +13,7 @@ import {
 export const useSetUpWalletMutation = () => {
     return useMutation({
         mutationFn: ({ payload, userId }: SetUpWalletMutationParams) =>
-            setUpWallet(payload, userId),
+            setUpWallet(payload, userId ?? ''),
     });
 };
 
