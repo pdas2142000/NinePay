@@ -107,7 +107,7 @@ const HistoryScreen: React.FC = () => {
                         </>
                     ),
                     headerBottomContent:
-                        modalType === 'filter' ? (
+                        selectedHistoryType === 'TRANSACTIONS' ? (
                             <ToggleButton
                                 options={TabData}
                                 value={selectedType}

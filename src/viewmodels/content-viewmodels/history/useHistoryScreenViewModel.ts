@@ -88,6 +88,7 @@ const useHistoryScreenViewModel = () => {
     useFocusEffect(
         useCallback(() => {
             setSelectedType('PAYIN');
+            setSelectedHistoryType('TRANSACTIONS');
         }, []),
     );
 
@@ -113,7 +114,7 @@ const useHistoryScreenViewModel = () => {
         HistorySelectionData,
         selectedValue,
         onChange,
-        selectedHistoryType
+        selectedHistoryType,
     };
 };
 
