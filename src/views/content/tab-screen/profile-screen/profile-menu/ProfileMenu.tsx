@@ -12,7 +12,7 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
     Data,
     title,
     isDenger,
-    setModalType,
+    setModalType, 
     setIsModalVisible,
 }) => {
     const { isBiometricEnabled, toggleBiometricLock } = useBiometric();
@@ -80,8 +80,8 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
                                     {...{
                                         isActive: isBiometricEnabled,
                                         onToggle: toggleBiometricLock,
-                                        nagativeText: 'No',
-                                        positiveText: 'Yes',
+                                        nagativeText: 'Off',
+                                        positiveText: 'On',
                                         toggleColor: colors.np_primary,
                                     }}
                                 />

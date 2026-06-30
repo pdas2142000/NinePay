@@ -1,6 +1,6 @@
 /**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 /**Liabary */
 import LinearGradient from 'react-native-linear-gradient';
@@ -20,7 +20,22 @@ import Spinner from '@comp/spinner/Spinner';
 
 /**Main Export */
 const LockScreen: React.FC = () => {
-    const { authenticate, isBiometricLoading } = useBiometric();
+    const { authenticate, isAuthenticating } = useBiometric();
+
+    const hasPrompted = useRef(false);
+
+    useEffect(() => {
+        if (!hasPrompted.current) {
+            hasPrompted.current = true;
+
+            const timer = setTimeout(() => {
+                authenticate();
+            }, 300); // Small delay for smooth screen rendering
+
+            return () => clearTimeout(timer);
+        }
+    }, [authenticate]);
+
     return (
         <View style={styles.np_container}>
             <LinearGradient
@@ -50,7 +65,7 @@ const LockScreen: React.FC = () => {
                             style={styles.np_unlock_box}
                             onPress={authenticate}
                         >
-                            {isBiometricLoading ? (
+                            {isAuthenticating ? (
                                 <Spinner size={ms(22)} />
                             ) : (
                                 <>

@@ -19,6 +19,7 @@ import VoiceRecordContent, {
     VoiceRecordRef,
 } from '../../../../components/modal-content/voice-record-content/VoiceRecordContent';
 import { useToast } from '@context/toast-context/ToastContext';
+import { useBiometric } from '@context/BiometricContext';
 
 interface DocumentUploadProps {
     parent?: string;
@@ -44,6 +45,7 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
     const [modalType, setModalType] = useState<string | null>(null);
 
     const { showToast } = useToast();
+    const { setSkipAppLock } = useBiometric();
 
     const voiceRecordRef = useRef<VoiceRecordRef>(null);
 
@@ -53,6 +55,7 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
 
     const handleCamera = async (onChange: (value: any) => void) => {
         try {
+            setSkipAppLock(true);
             const image = await openCamera();
             if (image) {
                 resetUploadState();
@@ -65,11 +68,14 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
             setShowModal(false);
         } catch (error) {
             console.log(error);
+        } finally {
+            setSkipAppLock(false);
         }
     };
 
     const handleGallery = async (onChange: (value: any) => void) => {
         try {
+            setSkipAppLock(true);
             const image = await openGallery();
             if (image) {
                 resetUploadState();
@@ -82,6 +88,8 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
             setShowModal(false);
         } catch (error) {
             console.log(error);
+        } finally {
+            setSkipAppLock(false);
         }
     };
 
@@ -89,6 +97,7 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
 
     const handleVideo = async (onChange: (value: any) => void) => {
         try {
+            setSkipAppLock(true);
             const file = await pickDocument({
                 type: [types.video],
             });
@@ -111,6 +120,8 @@ const DocumentUpload: React.FC<DocumentUploadProps> = ({
             }
         } catch (error) {
             console.log(error);
+        } finally {
+            setSkipAppLock(false);
         }
     };
 

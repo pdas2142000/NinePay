@@ -7,7 +7,7 @@ import { ProfileScreenStyles as styles } from './styles';
 import ProfileMenu from './profile-menu/ProfileMenu';
 import { AccountMenuData, SupportData } from './helper';
 import { colors, IconProps } from '../../../../theme';
-import useProfileViewModels from '../../../../viewmodels/content-viewmodels/useProfileViewModels';
+import useProfileViewModels from '@viewmodels/content-viewmodels/useProfileViewModels';
 import ProfileSkeleton from './profile-skeleton/ProfileSkeleton';
 
 /**Components */

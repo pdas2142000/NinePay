@@ -17,6 +17,8 @@ interface BiometricContextType {
     lockApp: () => void;
     toggleBiometricLock: () => void;
     isBiometricLoading: boolean;
+    isAuthenticating: boolean;
+    setSkipAppLock: (value: boolean) => void;
 }
 
 const BIOMETRIC_KEY = 'biometric_enabled';
@@ -35,6 +37,8 @@ export const BiometricProvider = ({
     const [isBiometricEnabled, setIsBiometricEnabled] = useState(false);
     const [isUnlocked, setIsUnlocked] = useState(true);
     const [isBiometricLoading, setIsBiometricLoading] = useState(true);
+    const [isAuthenticating, setIsAuthenticating] = useState(false);
+    const [skipAppLock, setSkipAppLock] = useState(false);
 
     const saveBiometricStatus = async (enabled: boolean) => {
         await Keychain.setGenericPassword(
@@ -71,6 +75,8 @@ export const BiometricProvider = ({
             return;
         }
 
+        setIsAuthenticating(true);
+
         try {
             const { available } = await rnBiometrics.isSensorAvailable();
 
@@ -89,6 +95,8 @@ export const BiometricProvider = ({
             }
         } catch (error) {
             console.log('Biometric Error:', error);
+        } finally {
+            setIsAuthenticating(false);
         }
     }, [isBiometricEnabled]);
 
@@ -115,14 +123,16 @@ export const BiometricProvider = ({
         const subscription = AppState.addEventListener(
             'change',
             (state: AppStateStatus) => {
-                if (state === 'background') {
+                console.log('AppState:', state, 'skipAppLock:', skipAppLock);
+
+                if (state === 'background' && !skipAppLock) {
                     lockApp();
                 }
             },
         );
 
         return () => subscription.remove();
-    }, [lockApp]);
+    }, [lockApp, skipAppLock]);
 
     return (
         <BiometricContext.Provider
@@ -133,6 +143,8 @@ export const BiometricProvider = ({
                 authenticate,
                 lockApp,
                 toggleBiometricLock,
+                isAuthenticating,
+                setSkipAppLock
             }}
         >
             {children}
