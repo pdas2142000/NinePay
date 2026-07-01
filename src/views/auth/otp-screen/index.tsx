@@ -33,7 +33,7 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
         isResendPending,
     } = useOtpViewModel({
         isForgotPassword,
-    }); 
+    });
 
     return (
         <View style={styles.np_container}>
@@ -51,38 +51,41 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
                     return <InputForm key={index} {...item} />;
                 }
             })}
-            {isFourcedPassword ? (
-                <View style={styles.np_info_footer_box}>
-                    <View style={styles.np_info_circle} />
-                    <View style={styles.np_info_text_box}>
-                        <Text style={styles.np_info_footer_text}>
-                            This OTP is valid for one-time verification only. If
-                            you enter an incorrect OTP, please log in again
-                            using your new password.
-                        </Text>
-                    </View>
-                </View>
-            ) : (
-                <View style={styles.np_resend_box}>
-                    <Text style={styles.np_resend_text}>
-                        Don't receive OTP?
-                    </Text>
-                    {isResendDisabled ? (
-                        <Text style={styles.np_resend_text_link}>
-                            Resend in {timer}s
-                        </Text>
-                    ) : (
-                        <TouchableOpacity
-                            activeOpacity={0.8}
-                            onPress={handleResendOtp}
-                        >
-                            <Text style={styles.np_resend_text_link}>
-                                {isResendPending ? 'Loading...' : 'Resend OTP'}
+            {!isOtpLoading &&
+                (isFourcedPassword ? (
+                    <View style={styles.np_info_footer_box}>
+                        <View style={styles.np_info_circle} />
+                        <View style={styles.np_info_text_box}>
+                            <Text style={styles.np_info_footer_text}>
+                                This OTP is valid for one-time verification
+                                only. If you enter an incorrect OTP, please log
+                                in again using your new password.
                             </Text>
-                        </TouchableOpacity>
-                    )}
-                </View>
-            )}
+                        </View>
+                    </View>
+                ) : (
+                    <View style={styles.np_resend_box}>
+                        <Text style={styles.np_resend_text}>
+                            Don't receive OTP?
+                        </Text>
+                        {isResendDisabled ? (
+                            <Text style={styles.np_resend_text_link}>
+                                Resend in {timer}s
+                            </Text>
+                        ) : (
+                            <TouchableOpacity
+                                activeOpacity={0.8}
+                                onPress={handleResendOtp}
+                            >
+                                <Text style={styles.np_resend_text_link}>
+                                    {isResendPending
+                                        ? 'Loading...'
+                                        : 'Resend OTP'}
+                                </Text>
+                            </TouchableOpacity>
+                        )}
+                    </View>
+                ))}
             <Button
                 {...{
                     title: 'Verify OTP',

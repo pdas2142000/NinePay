@@ -6,19 +6,19 @@ import React from 'react';
 import { RegisterScreenStyles as styles } from '../styles';
 import { colors, IconProps, ms } from '../../../../theme';
 import { DocumentData, userInfo } from '../helper';
-import TermsAndConditions from '../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
-import useDocumentReviewViewModel from '../../../../viewmodels/auth-viewmodels/useDocumentReviewViewModel';
+import useDocumentReviewViewModel from '@viewmodels/auth-viewmodels/useDocumentReviewViewModel';
 import {
     DocumentReviewProps,
     extendedReviewData,
-} from '../../../../models/auth-models/documentReview.model';
+} from '@models/auth-models/documentReview.model';
 
 /**Components */
-import ImageBox from '../../../../components/common/image-box/ImageBox';
-import ActionModal from '../../../../components/common/action-modal/ActionModal';
+import ImageBox from '@comp/image-box/ImageBox';
+import TermsAndConditions from '../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
+import ActionModal from '@comp/action-modal/ActionModal';
 import PreviewImageBox from '../../../../components/modal-content/preview-image-box/PreviewImageBox';
-import Button from '../../../../components/common/button/Button';
-import StatusButton from '../../../../components/common/status-button/StatusButton';
+import Button from '@comp/button/Button';
+import StatusButton from '@comp/status-button/StatusButton';
 
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';

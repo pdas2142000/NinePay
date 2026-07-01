@@ -11,7 +11,6 @@ import {
     SetNewPasswordPayload,
     SetNewPasswordResponse,
     FcmResponse,
-    RegisterDeviceTokenPayload,
 } from '../../models/auth-models/setNewPassword.model';
 import {
     DeclarationResponse,
@@ -26,6 +25,7 @@ import { locationApi } from '../../services/config/api';
 import { ChangePasswordPayloadProps } from '../../models/auth-models/changePassword.model';
 import { makeRequest } from '@comp/make-request/MakeRequest';
 import { DocumentResponse } from '../../models/auth-models/uploadDocument.model';
+import { RegisterDeviceRequest } from '@models/auth-models/otp.model';
 
 /**
  * get location by pincode
@@ -220,7 +220,7 @@ export const OtpVerification = async (
 };
 
 export const AddFCM = async (
-    data: RegisterDeviceTokenPayload,
+    data: RegisterDeviceRequest,
 ): Promise<FcmResponse> => {
     return makeRequest<FcmResponse>({
         service: 'onboard',

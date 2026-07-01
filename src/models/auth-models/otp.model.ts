@@ -7,3 +7,12 @@ export interface OtpScreenProps {
 export interface OtpFormValues {
     otp: string;
 }
+
+export type RegisterDeviceRequest = {
+    userId: string;
+    userType: string;
+    fcmToken: string;
+    platform: 'ANDROID' | 'IOS';
+    deviceId: string;
+    appVersion: string;
+};

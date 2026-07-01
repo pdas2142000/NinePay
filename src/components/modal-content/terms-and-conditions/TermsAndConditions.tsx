@@ -4,12 +4,16 @@ import React, { useCallback, useState } from 'react';
 
 /*Local Import*/
 import { TermsAndConditionsStyles as styles } from './styles';
-import { useUserProfile } from '../../../context/user-profile-context/UserProfileContext';
 import { config } from '../../../config/config';
 import { colors, IconProps, isUat } from '../../../theme';
-import { useToast } from '../../../context/toast-context/ToastContext';
-import { useAgreeDeclaration } from '../../../services/auth/auth.query';
 import { replace } from '../../../navigation/navigationService';
+
+/**Services */
+import { useAgreeDeclaration } from '@services/auth/auth.query';
+
+/*Context */
+import { useUserProfile } from '@context/user-profile-context/UserProfileContext';
+import { useToast } from '@context/toast-context/ToastContext';
 
 /**Icons */
 import CheckIcon from '@svgs/check.svg';
@@ -19,6 +23,7 @@ import Button from '../../common/button/Button';
 
 /*Liabary*/
 import Pdf from 'react-native-pdf';
+import { isApiLocal } from '@services/config/serviceUrl';
 
 interface TermsAndConditionsProps {
     setIsDocumentReviewModal: React.Dispatch<React.SetStateAction<boolean>>;
@@ -34,9 +39,10 @@ const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
     const { mutate, isPending } = useAgreeDeclaration(user?.userId ?? '');
     const { showToast } = useToast();
 
-    const pdfUrl = isUat
-        ? `${config.API_URL}:8080/api/v1/users/${user?.userId}/declaration/preview`
-        : `${config.API_URL}/onboard/api/v1/users/${user?.userId}/declaration/preview`;
+    const pdfUrl =
+        isUat && isApiLocal
+            ? `${config.API_URL}:8080/api/v1/users/${user?.userId}/declaration/preview`
+            : `${config.API_URL}/onboard/api/v1/users/${user?.userId}/declaration/preview`;
 
     const onNavigationScreen = useCallback(
         (title?: string, subtext?: string) => {

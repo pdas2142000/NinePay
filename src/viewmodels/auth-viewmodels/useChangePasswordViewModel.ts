@@ -15,6 +15,7 @@ import {
 } from '@models/auth-models/changePassword.model';
 import { useForcePasswordChangeQuery } from '@services/auth/auth.query';
 import { useToast } from '@context/toast-context/ToastContext';
+import { useAuthOtpContext } from '@context/auth-otp-context/AuthOtpContext';
 
 /**Main Export */
 const useChangePasswordViewModel = ({
@@ -24,7 +25,12 @@ const useChangePasswordViewModel = ({
     username,
 }: ChangePasswordFormProps) => {
     const [otpModal, setOtpModal] = useState<boolean>(false); // otp modal state
+
+    /**Context */
     const { showToast } = useToast();
+    const { setAuthData } = useAuthOtpContext();
+
+    /**Services */
     const { mutate, isPending } = useForcePasswordChangeQuery();
 
     /**
@@ -47,6 +53,10 @@ const useChangePasswordViewModel = ({
         };
         mutate(payload, {
             onSuccess: () => {
+                setAuthData((prev) => ({
+                    ...prev,
+                    sessionId: session || '',
+                }));
                 showToast('success', 'Password changed successfully.');
                 setOtpModal(true);
             },
