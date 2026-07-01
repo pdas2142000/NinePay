@@ -39,4 +39,7 @@ export const NotificationScreenStyles = StyleSheet.create({
         textAlign: 'center',
         textTransform: 'capitalize',
     },
+    np_empty_container: {
+        marginTop: ms(-30),
+    },
 });

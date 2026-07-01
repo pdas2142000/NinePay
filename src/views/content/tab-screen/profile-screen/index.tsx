@@ -42,6 +42,7 @@ const ProfileScreen: React.FC = () => {
         isLogoutLoading,
         profileImage,
         isProfileImageLoading,
+        appVersion,
     } = useProfileViewModels();
 
     return (
@@ -56,6 +57,11 @@ const ProfileScreen: React.FC = () => {
                     refreshing: refreshing,
                     onRefresh: onRefresh,
                     enableRefresh: true,
+                    headerChildren: (
+                        <Text style={styles.np_app_version_text}>
+                            Version: {appVersion}
+                        </Text>
+                    ),
                 }}
             >
                 {isLoading ? (

@@ -94,5 +94,12 @@ export const ProfileScreenStyles = StyleSheet.create({
         marginTop: ms(30),
         gap: ms(16),
         flexGrow: 1,
+        marginBottom: ms(10),
+    },
+    np_app_version_text: {
+        fontSize: ms(12),
+        fontFamily: fonts.Font_600,
+        color: colors.np_primary,
+        textAlign: 'center',
     },
 });

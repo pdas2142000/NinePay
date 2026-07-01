@@ -19,6 +19,7 @@ import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import messaging from '@react-native-firebase/messaging';
 import { useGetSingleDocument } from '@services/auth/auth.query';
 import combineLoading from '../../utils/combineLoading';
+import DeviceInfo from 'react-native-device-info';
 
 /** Main Export */ const useProfileViewModels = () => {
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
@@ -34,16 +35,21 @@ import combineLoading from '../../utils/combineLoading';
         isLoading: userProfileLoading,
         refetch: refetchUserProfile,
     } = useUserDetails(userId);
-    const { data: userKycDetails, refetch: kycRefetch, isLoading: kycLoading } =
-        useUserKycDetails(userId);
+    const {
+        data: userKycDetails,
+        refetch: kycRefetch,
+        isLoading: kycLoading,
+    } = useUserKycDetails(userId);
 
     const profileDocumentId = userKycDetails?.documents?.find(
         (doc) => doc.documentType === 'SELFIE',
     )?.documentId;
 
-    const { data: profileImage, refetch: profileImageRefetch, isLoading: profileImageLoading } =
-        useGetSingleDocument(profileDocumentId ?? '');
-    console.log('profileImage', profileImage);
+    const {
+        data: profileImage,
+        refetch: profileImageRefetch,
+        isLoading: profileImageLoading,
+    } = useGetSingleDocument(profileDocumentId ?? '');
 
     const { refreshing, onRefresh } = usePullToRefresh([
         refetchUserProfile,
@@ -77,6 +83,8 @@ import combineLoading from '../../utils/combineLoading';
         }
     };
 
+    const appVersion = DeviceInfo.getVersion().split('-')[0];
+
     return {
         isModalVisible,
         setIsModalVisible,
@@ -93,7 +101,8 @@ import combineLoading from '../../utils/combineLoading';
         onRefresh,
         isLogoutLoading,
         profileImage,
-        isProfileImageLoading: combineLoading(kycLoading,profileImageLoading),
+        isProfileImageLoading: combineLoading(kycLoading, profileImageLoading),
+        appVersion,
     };
 };
 
