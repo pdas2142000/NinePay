@@ -1,14 +1,19 @@
-import useScrollHandler from '@hooks/useScrollHandler';
-import { useTrackRequest } from '@services/content/track-request/trackRequest.query';
-import { useAuth } from '@context/auth-context/AuthContext';
-import { colors } from '../../../theme';
-import { usePullToRefresh } from '@hooks/usePullToRefresh';
+/**React Imports */
 import { useState } from 'react';
-import {
-    RequestType,
-    TrackRequestFilterData,
-} from '@models/content-models/track-request/trackRequest.model';
-import { ToggleOption } from '@models/content-models/history/history.modal';
+
+/**Hook */
+import useScrollHandler from '@hooks/useScrollHandler';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
+
+/**Services */
+import { useTrackRequest } from '@services/content/track-request/trackRequest.query';
+
+/**Context */
+import { useAuth } from '@context/auth-context/AuthContext';
+
+/**Local Import */
+import { colors } from '../../../theme';
+import { TrackRequestFilterData } from '@models/content-models/track-request/trackRequest.model';
 
 const defaultFilterData: TrackRequestFilterData = {
     category: null,
@@ -19,12 +24,16 @@ const defaultFilterData: TrackRequestFilterData = {
 
 const useTrackRequestViewModel = () => {
     const [filterModal, setFilterModal] = useState<boolean>(false);
-    const [selectedType, setSelectedType] = useState<RequestType>('SUPPORT');
     const [filterData, setFilterData] =
         useState<TrackRequestFilterData>(defaultFilterData);
 
+    /**Context */
     const { userId } = useAuth();
+
+    /**Hook */
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+
+    /**Services */
     const {
         data: trackRequestData,
         isLoading: trackRequestLoading,
@@ -35,6 +44,7 @@ const useTrackRequestViewModel = () => {
         isFetchingNextPage,
     } = useTrackRequest(userId, filterData);
 
+    /**Refresh */
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
 
     const AllTicketsData =
@@ -72,11 +82,6 @@ const useTrackRequestViewModel = () => {
         }));
     };
 
-    const TabData: ToggleOption<RequestType>[] = [
-        { label: 'Support', value: 'SUPPORT' },
-        { label: 'Wallet', value: 'WALLET' },
-    ];
-
     return {
         scrollY,
         onScroll,
@@ -97,10 +102,6 @@ const useTrackRequestViewModel = () => {
         hasNextPage,
         fetchNextPage,
         isFetchingNextPage,
-
-        selectedType,
-        setSelectedType,
-        TabData,
     };
 };
 
