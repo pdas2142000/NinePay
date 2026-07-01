@@ -75,8 +75,6 @@ export const BiometricProvider = ({
             return;
         }
 
-        setIsAuthenticating(true);
-
         try {
             const { available } = await rnBiometrics.isSensorAvailable();
 
@@ -91,11 +89,11 @@ export const BiometricProvider = ({
             });
 
             if (success) {
+                setIsAuthenticating(true);
                 setIsUnlocked(true);
             }
         } catch (error) {
             console.log('Biometric Error:', error);
-        } finally {
             setIsAuthenticating(false);
         }
     }, [isBiometricEnabled]);
@@ -144,7 +142,7 @@ export const BiometricProvider = ({
                 lockApp,
                 toggleBiometricLock,
                 isAuthenticating,
-                setSkipAppLock
+                setSkipAppLock,
             }}
         >
             {children}

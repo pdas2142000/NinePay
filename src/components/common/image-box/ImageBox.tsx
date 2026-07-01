@@ -1,13 +1,14 @@
 /**React Imports */
 import React, { useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 /*library*/
 import FastImage from 'react-native-fast-image';
 
 /*Local Import*/
 import { ImageBoxStyles as styles } from './styles';
-import { colors, ms } from '../../../theme';
+import { ms } from '../../../theme';
+import Spinner from '@comp/spinner/Spinner';
 
 /*Types*/
 interface ImageBoxProps {
@@ -47,9 +48,10 @@ const ImageBox: React.FC<ImageBoxProps> = ({
 
             {loading && (
                 <View style={styles.np_loader}>
-                    <ActivityIndicator
-                        size={ms(20)}
-                        color={colors.np_primary}
+                    <Spinner
+                        {...{
+                            size: ms(24),
+                        }}
                     />
                 </View>
             )}

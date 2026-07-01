@@ -42,7 +42,7 @@ export const ProfileScreenStyles = StyleSheet.create({
         width: ms(70),
         height: ms(70),
         borderRadius: ms(100),
-        backgroundColor: colors.np_white + '80',
+        backgroundColor: colors.np_white + '26',
         justifyContent: 'center',
         alignItems: 'center',
         borderWidth: ms(1),

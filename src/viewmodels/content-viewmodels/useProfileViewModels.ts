@@ -5,7 +5,7 @@ import { useState } from 'react';
 import {
     useLogoutMutation,
     useUserDetails,
-    // useUserKycDetails,
+    useUserKycDetails,
 } from '@services/content/profile/profile.query';
 
 /** Context */
@@ -17,7 +17,8 @@ import { usePullToRefresh } from '@hooks/usePullToRefresh';
 
 /**Liabary */
 import messaging from '@react-native-firebase/messaging';
-// import { userSingleDocument } from '@services/auth/auth.api';
+import { useGetSingleDocument } from '@services/auth/auth.query';
+import combineLoading from '../../utils/combineLoading';
 
 /** Main Export */ const useProfileViewModels = () => {
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
@@ -33,21 +34,21 @@ import messaging from '@react-native-firebase/messaging';
         isLoading: userProfileLoading,
         refetch: refetchUserProfile,
     } = useUserDetails(userId);
-    // const { data: userKycDetails, refetch: kycRefetch } =
-    //     useUserKycDetails(userId);
+    const { data: userKycDetails, refetch: kycRefetch, isLoading: kycLoading } =
+        useUserKycDetails(userId);
 
-    // const profileDocumentId = userKycDetails?.documents?.find(
-    //     (doc) => doc.documentType === 'SELFIE',
-    // )?.documentId;
+    const profileDocumentId = userKycDetails?.documents?.find(
+        (doc) => doc.documentType === 'SELFIE',
+    )?.documentId;
 
-    // const { data: profileImage, refetch: profileImageRefetch } =
-    //     userSingleDocument(profileDocumentId ?? '');
-    // console.log('profileImage', profileImage);
+    const { data: profileImage, refetch: profileImageRefetch, isLoading: profileImageLoading } =
+        useGetSingleDocument(profileDocumentId ?? '');
+    console.log('profileImage', profileImage);
 
     const { refreshing, onRefresh } = usePullToRefresh([
         refetchUserProfile,
-        // kycRefetch,
-        // profileImageRefetch,
+        kycRefetch,
+        profileImageRefetch,
     ]);
 
     const userData = {
@@ -91,6 +92,8 @@ import messaging from '@react-native-firebase/messaging';
         refreshing,
         onRefresh,
         isLogoutLoading,
+        profileImage,
+        isProfileImageLoading: combineLoading(kycLoading,profileImageLoading),
     };
 };
 
