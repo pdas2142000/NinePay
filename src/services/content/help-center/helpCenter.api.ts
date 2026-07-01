@@ -5,7 +5,10 @@ import {
     TicketAttachmentResponse,
     TicketCreateResponse,
 } from '../../../models/content-models/help-center/helpCenter.model';
-import { SingleTicketDetailsResponse } from '@models/content-models/track-request/TrackRequestSingle.model';
+import {
+    CompleteSupportTicketProps,
+    SingleTicketDetailsResponse,
+} from '@models/content-models/track-request/TrackRequestSingle.model';
 
 /**
  * create support ticket
@@ -15,11 +18,15 @@ import { SingleTicketDetailsResponse } from '@models/content-models/track-reques
 export const createSupportTicket = async ({
     data,
     userId,
+    Type,
+    UpdateTicketId,
 }: CreateTicketMutationParams): Promise<TicketCreateResponse> => {
     return makeRequest<TicketCreateResponse>({
         service: 'wallet',
-        method: 'post',
-        url: `/api/v1/users/support/${userId}`,
+        method: Type ? 'patch' : 'post',
+        url: `/api/v1/users/support/${
+            Type ? `ticket/${UpdateTicketId}` : userId
+        }`,
         data,
     });
 };
@@ -44,9 +51,9 @@ export const addAttachments = async ({
     });
 };
 
-export const completeSupportTicket = async (
-    ticketId: string | null,
-): Promise<SingleTicketDetailsResponse> => {
+export const completeSupportTicket = async ({
+    ticketId,
+}: CompleteSupportTicketProps): Promise<SingleTicketDetailsResponse> => {
     return makeRequest<SingleTicketDetailsResponse>({
         service: 'wallet',
         method: 'post',

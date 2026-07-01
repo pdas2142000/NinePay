@@ -3,12 +3,13 @@ import { Text, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import useTrackRequestSingleScreenViewModel from '../../../../viewmodels/content-viewmodels/track-request/useTrackRequestSingleScreenViewModel';
+import useTrackRequestSingleScreenViewModel from '@viewmodels/content-viewmodels/track-request/useTrackRequestSingleScreenViewModel';
 import { TrackRequestSingleScreenStyles as styles } from './styles';
 import { colors, IconProps } from '../../../../theme';
 import ListData from './ListData';
-import { IssueInfoBoxProps } from '../../../../models/content-models/track-request/TrackRequestSingle.model';
+import { IssueInfoBoxProps } from '@models/content-models/track-request/TrackRequestSingle.model';
 import SingleDetailsSkeleton from './single-details-skeleton/SingleDetailsSkeleton';
+import { formatDate, formatText } from '../../../../utils';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
@@ -16,13 +17,14 @@ import ListItem from '@comp/list-item/ListItem';
 import ActionModal from '@comp/action-modal/ActionModal';
 import PluseButton from '@comp/pluse-button/PluseButton';
 import AttachmentView from '../../../../components/modal-content/attachment-view/AttachmentView';
-import InternalError from '@comp/internal-error/InternalError';
+import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
 
 /**Icons */
 import CategoryIcon from '@svgs/category.svg';
 import ClipIcon from '@svgs/clip.svg';
-import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
-import { formatDate, formatText } from '../../../../utils';
+import DataStateWrapper from '@comp/view-state/ViewState';
+import InfoBanner from '@comp/info-banner/InfoBanner';
+import Button from '@comp/button/Button';
 
 /**Main Export */
 const TrackRequestSingleScreen: React.FC = () => {
@@ -46,6 +48,7 @@ const TrackRequestSingleScreen: React.FC = () => {
         isFetching,
         loadingAttachmentId,
         attachmentLink,
+        ClickFinalSubmit,
     } = useTrackRequestSingleScreenViewModel();
 
     return (
@@ -64,11 +67,11 @@ const TrackRequestSingleScreen: React.FC = () => {
                     isScrollWhenLoading: isLoading,
                 }}
             >
-                {isLoading ? (
-                    <SingleDetailsSkeleton />
-                ) : isError ? (
-                    <InternalError />
-                ) : (
+                <DataStateWrapper
+                    isLoading={isLoading}
+                    isError={isError}
+                    loadingComponent={<SingleDetailsSkeleton />}
+                >
                     <View style={styles.np_content_wrapper}>
                         <View style={styles.np_status_container}>
                             <View style={{ alignSelf: 'flex-start' }}>
@@ -184,6 +187,23 @@ const TrackRequestSingleScreen: React.FC = () => {
                                     );
                                 })
                             )}
+                        </View>
+                    </View>
+                </DataStateWrapper>
+                {singleTicketData?.status === 'DRAFT' && (
+                    <View style={styles.np_draft_wrapper}>
+                        <InfoBanner
+                            {...{
+                                info: 'This request is saved as a draft. Please check the details and submit it when you are ready.',
+                            }}
+                        />
+                        <View style={{ marginTop: -10 }}>
+                            <Button
+                                {...{
+                                    title: 'Final submit',
+                                    onPress: ClickFinalSubmit,
+                                }}
+                            />
                         </View>
                     </View>
                 )}

@@ -80,9 +80,6 @@ const ProfileScreen: React.FC = () => {
                                             <Spinner
                                                 {...{
                                                     size: 24,
-                                                    backgroundColor:
-                                                        colors.np_orange,
-                                                    color: colors.np_white,
                                                 }}
                                             />
                                         ) : (

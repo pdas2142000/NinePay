@@ -1,10 +1,10 @@
 import InternalError from '@comp/internal-error/InternalError';
 
 type DataStateWrapperProps = {
-    isLoading: boolean;
-    isError: boolean;
-    isEmpty: boolean;
-    loadingComponent: React.ReactNode;
+    isLoading?: boolean;
+    isError?: boolean;
+    isEmpty?: boolean;
+    loadingComponent?: React.ReactNode;
     errorComponent?: React.ReactNode;
     emptyComponent?: React.ReactNode;
     children: React.ReactNode;

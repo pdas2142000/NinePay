@@ -21,12 +21,13 @@ import { useEffect } from 'react';
 const useIssueDetailsForm = ({
     setTicketId,
     issueFormRef,
-    setIsAttachmentDisabled
+    setIsAttachmentDisabled,
+    singleTicketData,
 }: IssueDetailsFormProps) => {
     /**
      * form control and validation using react-hook-form and yup
      */
-    const { control, handleSubmit, watch, trigger } =
+    const { control, handleSubmit, watch, trigger, setValue } =
         useForm<IssueDetailsFormValues>({
             resolver: yupResolver(HelpCenterSchema), // form validation
             mode: 'onChange', // form validation
@@ -38,8 +39,14 @@ const useIssueDetailsForm = ({
 
     const DisplayId = extractUserData()?.['cognito:username'];
 
-    const { mutate: createTicket, isPending: createTicketPending, isSuccess } =
-        useCreateSupportTicketMutation();
+    const Type = singleTicketData?.status === 'DRAFT';
+    const UpdateTicketId = singleTicketData?.ticketId ?? null;
+
+    const {
+        mutate: createTicket,
+        isPending: createTicketPending,
+        isSuccess,
+    } = useCreateSupportTicketMutation();
 
     useEffect(() => {
         issueFormRef.current = async () => {
@@ -66,7 +73,6 @@ const useIssueDetailsForm = ({
      * @param data
      */
     const onSubmit = (data: IssueDetailsFormValues) => {
-        console.log(data);
         const payload: TicketPayload = {
             displayId: DisplayId ?? '',
             category: data?.category,
@@ -76,7 +82,7 @@ const useIssueDetailsForm = ({
 
         if (!userId) return;
         createTicket(
-            { data: payload, userId },
+            { data: payload, userId, Type, UpdateTicketId },
             {
                 onSuccess: async (res) => {
                     if (!res?.ticketId) return;
@@ -85,19 +91,38 @@ const useIssueDetailsForm = ({
                         ref: res.ticketRef,
                     });
                     setIsAttachmentDisabled(false);
-                    await invalidate(queryKeys.TrackRequestKey(userId));
-                    showToast('success', 'Ticket created successfully.');
+                    await invalidate(
+                        queryKeys.TrackRequestBaseKey(userId ?? ''),
+                    );
+                    await invalidate(
+                        queryKeys.SingleTrackRequestKey(UpdateTicketId ?? ''),
+                    );
+                    showToast(
+                        'success',
+                        Type
+                            ? 'Ticket updated successfully.'
+                            : 'Ticket created successfully.',
+                    );
                 },
             },
         );
     };
+
+    useEffect(() => {
+        if (!singleTicketData) return;
+
+        setValue('category', singleTicketData.category);
+        setValue('sub_category', singleTicketData.subCategory);
+        setValue('description', singleTicketData.message);
+    }, [singleTicketData, setValue]);
 
     return {
         control,
         handleSubmit: handleSubmit(onSubmit),
         subCategoryOptions,
         createTicketPending,
-        isSuccess
+        isSuccess,
+        isDraftUpdate: Type,
     };
 };
 

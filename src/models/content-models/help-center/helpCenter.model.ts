@@ -1,4 +1,6 @@
 import { Control } from 'react-hook-form';
+import { RouteProp } from '@react-navigation/native';
+import { SingleTicketDetailsResponse } from '../track-request/TrackRequestSingle.model';
 
 export interface IssueDetailsFormValues {
     category: string;
@@ -26,6 +28,7 @@ export interface IssueDetailsFormProps {
     setTicketId: React.Dispatch<React.SetStateAction<TicketIdState>>;
     issueFormRef: React.RefObject<(() => Promise<boolean>) | null>;
     setIsAttachmentDisabled: React.Dispatch<React.SetStateAction<boolean>>;
+    singleTicketData?: SingleTicketDetailsResponse;
 }
 
 export interface HelpCenterAttachementBuilderItem {
@@ -83,6 +86,8 @@ export type TicketCreateResponse = {
 export interface CreateTicketMutationParams {
     userId: string | undefined;
     data: TicketPayload;
+    Type?: boolean;
+    UpdateTicketId?: string | null;
 }
 
 export interface AddAttachmentProps {
@@ -117,4 +122,13 @@ export interface AttachmentFormProps {
     ticketRef: string | null;
     validateIssueForm: () => Promise<boolean>;
     scrollToIssueForm: () => void;
+    draftId?: string | null;
 }
+
+type RootStackParamList = {
+    HelpCenter: {
+        ticketId?: string;
+    };
+};
+
+export type HelpCenterRouteProp = RouteProp<RootStackParamList, 'HelpCenter'>;

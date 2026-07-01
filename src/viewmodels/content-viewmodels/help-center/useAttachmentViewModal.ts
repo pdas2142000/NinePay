@@ -12,6 +12,9 @@ import {
     useAddAttachments,
     useCompleteSupportTicket,
 } from '@services/content/help-center/helpCenter.query';
+import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
+import { queryKeys } from '@services/config/queryKeys';
+import { useAuth } from '@context/auth-context/AuthContext';
 
 /**Main Export */
 const useAttachmentViewModal = (
@@ -19,6 +22,7 @@ const useAttachmentViewModal = (
     ticketRef: string | null,
     validateIssueForm: () => Promise<boolean>,
     scrollToIssueForm: () => void,
+    draftId?: string | null,
 ) => {
     /**
      * States
@@ -28,6 +32,8 @@ const useAttachmentViewModal = (
     const [uploadProgress, setUploadProgress] = useState<
         Record<string, number>
     >({});
+
+    const { userId } = useAuth();
 
     /**
      * APIs
@@ -41,12 +47,13 @@ const useAttachmentViewModal = (
         isPending: completeSupportTicketPending,
     } = useCompleteSupportTicket();
 
+    const { invalidate } = useInvalidateQueries();
+
     /**
      * Remove uploaded state
      */
     const removeUploadedState = (type: string) => {
         setUploadedTypes((prev) => prev.filter((item) => item !== type));
-
         clearErrors(type);
     };
 
@@ -170,16 +177,25 @@ const useAttachmentViewModal = (
         }
         const valid = validateAttachments();
         if (valid) {
-            completeSupportTicket(ticketId, {
-                onSuccess: () => {
-                    setShowModal(false);
-                    navigate('ThankYouScreen', {
-                        title: 'Request Submitted',
-                        subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
-                        isHome: true,
-                    });
+            completeSupportTicket(
+                { ticketId },
+                {
+                    onSuccess: async () => {
+                        await invalidate(
+                            queryKeys.SingleTrackRequestKey(draftId ?? ''),
+                        );
+                        await invalidate(
+                            queryKeys.TrackRequestKey(userId ?? ''),
+                        );
+                        setShowModal(false);
+                        navigate('ThankYouScreen', {
+                            title: 'Request Submitted',
+                            subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
+                            isHome: true,
+                        });
+                    },
                 },
-            });
+            );
         } else {
             setShowModal(true);
         }
@@ -189,16 +205,19 @@ const useAttachmentViewModal = (
      * Not Attachment Added
      */
     const NotAttachmentAdded = () => {
-        completeSupportTicket(ticketId, {
-            onSuccess: () => {
-                setShowModal(false);
-                navigate('ThankYouScreen', {
-                    title: 'Request Submitted',
-                    subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
-                    isHome: true,
-                });
+        completeSupportTicket(
+            { ticketId },
+            {
+                onSuccess: () => {
+                    setShowModal(false);
+                    navigate('ThankYouScreen', {
+                        title: 'Request Submitted',
+                        subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
+                        isHome: true,
+                    });
+                },
             },
-        });
+        );
     };
 
     return {
