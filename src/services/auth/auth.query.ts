@@ -24,12 +24,10 @@ import {
 } from '@models/auth-models/uploadDocument.model';
 import { ProfileDetailsFormValues } from '@models/auth-models/profileDetails.model';
 import { ForgotPayload } from '@models/auth-models/forgot.model';
-import {
-    RegisterDeviceTokenPayload,
-    SetNewPasswordPayload,
-} from '@models/auth-models/setNewPassword.model';
+import { SetNewPasswordPayload } from '@models/auth-models/setNewPassword.model';
 import { LoginFormValues } from '@models/auth-models/login.model';
 import { ChangePasswordPayloadProps } from '@models/auth-models/changePassword.model';
+import { RegisterDeviceRequest } from '@models/auth-models/otp.model';
 
 /**
  * get location by pincode
@@ -166,6 +164,6 @@ export const useOtpVerificationQuery = () => {
 
 export const useAddFCM = () => {
     return useMutation({
-        mutationFn: (data: RegisterDeviceTokenPayload) => AddFCM(data),
+        mutationFn: (data: RegisterDeviceRequest) => AddFCM(data),
     });
 };

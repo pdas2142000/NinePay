@@ -3,17 +3,19 @@ import { useEffect, useMemo, useState } from 'react';
 
 /**Local Imports */
 import { maskPhoneNumber } from '../../utils/maskPhone';
-import { DecodedUser, useAuth } from '../../context/auth-context/AuthContext';
-import { useToast } from '../../context/toast-context/ToastContext';
 import { OtpSchema } from '../../components/forms/core';
-import { OtpFormValues, OtpScreenProps } from '@models/auth-models/otp.model';
 import {
-    useAddFCM,
-    useLoginUserQuery,
-    useOtpVerificationQuery,
-} from '../../services/auth/auth.query';
+    OtpFormValues,
+    OtpScreenProps,
+    RegisterDeviceRequest,
+} from '@models/auth-models/otp.model';
 import { handleApiError } from '../../utils/handleApiError';
-import { useAuthOtpContext } from '../../context/auth-otp-context/AuthOtpContext';
+import combineLoading from '../../utils/combineLoading';
+
+/**Context */
+import { DecodedUser, useAuth } from '@context/auth-context/AuthContext';
+import { useToast } from '@context/toast-context/ToastContext';
+import { useAuthOtpContext } from '@context/auth-otp-context/AuthOtpContext';
 
 /** Liabary*/
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -22,15 +24,21 @@ import {
     startSmsHandling,
     retrieveVerificationCode,
 } from '@eabdullazyanov/react-native-sms-user-consent';
-import { getFCMTokenOnly } from '@services/media/notification.service';
 import DeviceInfo from 'react-native-device-info';
 import { jwtDecode } from 'jwt-decode';
-import combineLoading from '../../utils/combineLoading';
+
+/**Services */
+import {
+    useAddFCM,
+    useLoginUserQuery,
+    useOtpVerificationQuery,
+} from '@services/auth/auth.query';
+import { getFCMTokenOnly } from '@services/media/notification.service';
 
 /**Main Export */
 const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
     const [fcmToken, SetFcmToken] = useState<string>('');
-
+    console.log('fcmToken', fcmToken);
     /**
      * Form Hook
      */
@@ -44,7 +52,6 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
     const { mutate: ResendOtp, isPending: isResendPending } =
         useLoginUserQuery();
     const { mutate: AddFCM, isPending: isAddFCMPending } = useAddFCM();
-
     const { authData, setAuthData, clearAuthData } = useAuthOtpContext();
 
     /**
@@ -135,7 +142,7 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
                 try {
                     const decoded = jwtDecode<DecodedUser>(idToken);
 
-                    const fcmPayload: any = {
+                    const fcmPayload: RegisterDeviceRequest = {
                         userId: decoded['custom:user_id'],
                         userType: decoded['cognito:groups']?.[0] || '',
                         fcmToken,
@@ -153,10 +160,8 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
                             showToast('success', 'OTP verified successfully');
                             clearAuthData();
                         },
-
                         onError: () => {
-                            // Optional:
-                            // You can still allow login if FCM registration fails
+                            // still allow login if FCM registration fails
                             login({
                                 token,
                                 user: res || null,
