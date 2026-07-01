@@ -8,6 +8,7 @@ import {
 } from '../../services/media/recording.service';
 import { requestAudioPermission } from '../../services/media/permission.service';
 import { Platform } from 'react-native';
+import { useBiometric } from '@context/BiometricContext';
 
 type AudioInfo = {
     fileUri: string;
@@ -31,6 +32,8 @@ export const useVoiceRecord = ({
 
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+    const { setSkipAppLock } = useBiometric();
 
     const clearRecordingTimer = () => {
         if (timerRef.current) {
@@ -70,6 +73,7 @@ export const useVoiceRecord = ({
 
     const handleStart = async () => {
         try {
+            setSkipAppLock(true);
             const hasPermission = await requestAudioPermission();
 
             if (!hasPermission) {
@@ -94,6 +98,8 @@ export const useVoiceRecord = ({
             clearCountdown();
 
             console.error('Failed to start recording:', e);
+        } finally {
+            setSkipAppLock(false);
         }
     };
 
