@@ -48,3 +48,27 @@ export type LogoutPayload = {
     userType: string;
     fcmToken: string;
 };
+
+export type KYCDocument = {
+    documentId: string;
+    kycId: string;
+    documentType: string;
+    originalFilename: string;
+    mimeType: string;
+    fileSizeBytes: number;
+    sha256Checksum: string;
+    uploadedAt: string;
+};
+
+export type KYCSubmission = {
+    kycId: string;
+    userId: string;
+    submissionStatus: string;
+    submittedAt: string;
+    reviewedBy: string;
+    reviewedAt: string;
+    rejectionReason: string;
+    adminNotes: string;
+    resubmissionCount: number;
+    documents: KYCDocument[];
+};

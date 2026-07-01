@@ -20,5 +20,6 @@ export const NotFoundStyles = StyleSheet.create({
         color: colors.np_text + '80',
         textAlign: 'center',
         lineHeight: ms(20),
+        marginTop: ms(-5),
     },
 });

@@ -65,7 +65,7 @@ const useHomeBannerViewModels = (homeBannerData: homeBannerResponse[]) => {
             source: require('@images/banner.webp'),
         },
 
-        ...(homeBannerData?.slice(0, 5)?.map((item, index) => ({
+        ...(homeBannerData?.slice(0, 4)?.map((item, index) => ({
             id: index + 2,
             source: item.presignedUrl,
         })) ?? []),

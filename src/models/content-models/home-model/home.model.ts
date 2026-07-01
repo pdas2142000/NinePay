@@ -15,6 +15,7 @@ export interface WalletDetailsResponse {
     payOutAvailableBalance: number;
     payOutLockedBalance: number;
     payOutTotalBalance: number;
+    walletSubmissionId: string;
 }
 
 export interface WalletActiveRequestProps {

@@ -2,11 +2,14 @@
 import { useState } from 'react';
 
 /** Local Imports */
-import { useAuth } from '../../context/auth-context/AuthContext';
 import {
     useLogoutMutation,
     useUserDetails,
+    // useUserKycDetails,
 } from '@services/content/profile/profile.query';
+
+/** Context */
+import { useAuth } from '@context/auth-context/AuthContext';
 
 /** Hooks */
 import useScrollHandler from '@hooks/useScrollHandler';
@@ -14,14 +17,15 @@ import { usePullToRefresh } from '@hooks/usePullToRefresh';
 
 /**Liabary */
 import messaging from '@react-native-firebase/messaging';
+// import { userSingleDocument } from '@services/auth/auth.api';
 
-/** Main Export */const useProfileViewModels = () => {
+/** Main Export */ const useProfileViewModels = () => {
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [modalType, setModalType] = useState<string>('');
-
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { logout } = useAuth();
     const { extractUserData, userId, Role } = useAuth();
+
     const { mutateAsync: userLogout, isPending: isLogoutLoading } =
         useLogoutMutation();
     const {
@@ -29,7 +33,22 @@ import messaging from '@react-native-firebase/messaging';
         isLoading: userProfileLoading,
         refetch: refetchUserProfile,
     } = useUserDetails(userId);
-    const { refreshing, onRefresh } = usePullToRefresh([refetchUserProfile]);
+    // const { data: userKycDetails, refetch: kycRefetch } =
+    //     useUserKycDetails(userId);
+
+    // const profileDocumentId = userKycDetails?.documents?.find(
+    //     (doc) => doc.documentType === 'SELFIE',
+    // )?.documentId;
+
+    // const { data: profileImage, refetch: profileImageRefetch } =
+    //     userSingleDocument(profileDocumentId ?? '');
+    // console.log('profileImage', profileImage);
+
+    const { refreshing, onRefresh } = usePullToRefresh([
+        refetchUserProfile,
+        // kycRefetch,
+        // profileImageRefetch,
+    ]);
 
     const userData = {
         userName: extractUserData()?.name || '',
@@ -37,6 +56,7 @@ import messaging from '@react-native-firebase/messaging';
         userDisplayId: extractUserData()?.['cognito:username'] || null,
         userRole: Role,
     };
+
     const handleLogout = async () => {
         try {
             const fcmToken = await messaging().getToken();

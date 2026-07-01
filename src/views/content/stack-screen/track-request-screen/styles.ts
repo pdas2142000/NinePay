@@ -23,4 +23,7 @@ export const TrackRequestScreenStyles = StyleSheet.create({
         backgroundColor: colors.np_error + '0D',
         borderColor: colors.np_error + '0D',
     },
+    np_empty_container: {
+        marginTop: ms(-30),
+    },
 });

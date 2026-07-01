@@ -7,8 +7,11 @@ import { HomeBannerStyles as styles } from './HomeBannerStyles';
 import { colors, IconProps, ms } from '../../../../../theme';
 import { formatWithCommas } from '../../../../../utils/formatWithCommas';
 import { navigate } from '../../../../../navigation/navigationService';
-import useWelcomeViewmodel from '../../../../../viewmodels/startup-viewmodels/useWelcomeViewmodel';
-import { useWallet } from '../../../../../context/wallet-context/WalletContext';
+import useWelcomeViewmodel from '@viewmodels/startup-viewmodels/useWelcomeViewmodel';
+
+/**Context */
+import { useWallet } from '@context/wallet-context/WalletContext';
+import { useAuth } from '@context/auth-context/AuthContext';
 
 /**Components */
 import AnimateView from '@comp/animate-view/AnimateView';
@@ -25,7 +28,6 @@ import LanguageIcon from '@svgs/language.svg';
 import NotificaltionIcon from '@svgs/bell.svg';
 import RightIcon from '@svgs/right.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
-import { useAuth } from '../../../../../context/auth-context/AuthContext';
 
 interface ApprovedWalletContentProps {
     shouldAnimate: boolean;
@@ -35,11 +37,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
     shouldAnimate,
 }) => {
     const { walletDetails } = useWallet();
-    const { extractUserData } = useAuth();
-
-    const userRole = extractUserData()?.['cognito:groups']
-        ? extractUserData()?.['cognito:groups'][0]
-        : '';
+    const { Role } = useAuth();
 
     const [showAmount, setShowAmount] = useState<boolean>(true);
     const { arrowAnimatedStyle } = useWelcomeViewmodel();
@@ -168,7 +166,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                         }}
                     />
                     <Text style={styles.np_status_text}>
-                        {userRole?.toLocaleLowerCase()}
+                        {Role?.toLocaleLowerCase()}
                     </Text>
                 </View>
             </AnimateView>

@@ -12,7 +12,6 @@ import { formatDate, formatText } from '../../../../utils';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
-import InternalError from '@comp/internal-error/InternalError';
 import IconButton from '@comp/icon-button/IconButton';
 import ActionModal from '@comp/action-modal/ActionModal';
 import ListItem from '@comp/list-item/ListItem';
@@ -24,6 +23,8 @@ import ClearFilterIcon from '@svgs/clear_filter.svg';
 import ListItemData from '@comp/listItem-data/ListItemData';
 import PluseButton from '@comp/pluse-button/PluseButton';
 import ToggleButton from '@comp/toggle-button/ToggleButton';
+import DataStateWrapper from '@comp/view-state/ViewState';
+import NotFound from '@comp/not-found/NotFound';
 
 const TrackRequestScreen: React.FC = () => {
     const {
@@ -103,11 +104,20 @@ const TrackRequestScreen: React.FC = () => {
                     ),
                 }}
             >
-                {isLoading ? (
-                    <TicketListSkeleton />
-                ) : isError ? (
-                    <InternalError />
-                ) : (
+                <DataStateWrapper
+                    isLoading={isLoading}
+                    isError={isError}
+                    isEmpty={AllTicketsData?.length === 0}
+                    loadingComponent={<TicketListSkeleton />}
+                    emptyComponent={
+                        <NotFound
+                            {...{
+                                title: 'No ticket requests found. Create a support request whenever you need help, and track its progress here.',
+                                containerStyle: styles.np_empty_container,
+                            }}
+                        />
+                    }
+                >
                     <AnimatedFlatList
                         data={AllTicketsData || []}
                         keyExtractor={(item) => item?.ticketId?.toString()}
@@ -147,7 +157,7 @@ const TrackRequestScreen: React.FC = () => {
                         scrollEnabled={false}
                         itemSpacing={15}
                     />
-                )}
+                </DataStateWrapper>
             </ContentLayout>
             <ActionModal
                 {...{

@@ -49,23 +49,30 @@ export const queryKeys = {
 
     /**
      * Single Track Request Related Query Keys
-     * @param ticketId 
-     * @returns 
+     * @param ticketId
+     * @returns
      */
     SingleTrackRequestKey: (ticketId: string) =>
         ['single_track_request', ticketId] as const,
 
     /**
      * Attachment Related Query Keys
-     * @param ticketId 
-     * @returns 
+     * @param ticketId
+     * @returns
      */
     AttachmentKey: (ticketId: string) => ['attachment', ticketId] as const,
 
     /**
      * Notification Related Query Keys
-     * @param userId 
-     * @returns 
+     * @param userId
+     * @returns
      */
-    NotificationKey: (userId: string) => ['notification', userId] as const
+    NotificationKey: (userId: string) => ['notification', userId] as const,
+
+    /**
+     * User KYC Related Query Keys
+     * @param userId
+     * @returns
+     */
+    UserKycDetails: (userId: string) => ['user_kyc_details', userId] as const,
 };
