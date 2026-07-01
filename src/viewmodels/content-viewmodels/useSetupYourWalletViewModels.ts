@@ -32,6 +32,7 @@ import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/compo
 import { useAuth } from '@context/auth-context/AuthContext';
 import { useToast } from '@context/toast-context/ToastContext';
 import { useWallet } from '@context/wallet-context/WalletContext';
+import { useBiometric } from '@context/BiometricContext';
 
 /**Main Export */
 const useSetupYourWalletViewModels = () => {
@@ -51,6 +52,7 @@ const useSetupYourWalletViewModels = () => {
     const { userId } = useAuth();
     const { showToast } = useToast();
     const { walletDetails } = useWallet();
+    const { setSkipAppLock } = useBiometric();
 
     const [WalletSubmissionId, setWalletSubmissionId] = useState<string>(
         walletDetails?.walletSubmissionId ?? '',
@@ -259,7 +261,7 @@ const useSetupYourWalletViewModels = () => {
                         }
                     },
                     onError: (error) => {
-                        console.log("error?.message", error?.message)
+                        console.log('error?.message', error?.message);
                         handleApiError(error, showToast, error?.message);
                     },
                 },
@@ -270,8 +272,8 @@ const useSetupYourWalletViewModels = () => {
     };
 
     useEffect(() => {
-        setValue('business_name', 'Abhijit Enterprise Pvt. Ltd.');
-        setValue('bank_account_name', 'Abhijit Kumar');
+        setValue('business_name', 'Pratik Enterprise Pvt. Ltd.');
+        setValue('bank_account_name', 'Pratik Kumar');
         setValue('bank_account_number', '125856789052');
         setValue('bank_name', 'State Bank of India');
         setValue('bank_branch_address', 'Park Street Branch');
@@ -333,6 +335,7 @@ const useSetupYourWalletViewModels = () => {
      */
     const fetchLocation = useCallback(async () => {
         try {
+            setSkipAppLock(true);
             const hasPermission = await requestLocationPermission();
 
             if (!hasPermission) {
@@ -377,9 +380,10 @@ const useSetupYourWalletViewModels = () => {
         } catch (error) {
             console.log('Location Error:', error);
         } finally {
+            setSkipAppLock(false);
             setIsAddressLoading(false);
         }
-    }, [GetLocation]);
+    }, [GetLocation, setSkipAppLock]);
 
     /**
      * Fetch Location On Screen Focus

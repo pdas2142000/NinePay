@@ -13,6 +13,8 @@ import { replace } from '../../navigation/navigationService';
 import { useAuth } from '../../context/auth-context/AuthContext';
 import { useSetUpWalletDocuments } from '../../services/content/setup-wallet/setupWallet.query';
 import { handleApiError } from '../../utils/handleApiError';
+import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
+import { queryKeys } from '@services/config/queryKeys';
 
 /**Main Export */
 const useWalletViewModels = (
@@ -26,7 +28,12 @@ const useWalletViewModels = (
         Record<string, boolean>
     >({});
 
-    const { extractUserData } = useAuth();
+    /**context */
+    const { userId } = useAuth();
+    const { showToast } = useToast();
+
+    /**hooks */
+    const { invalidate } = useInvalidateQueries();
 
     const { mutate: UploadWalletDocument } = useSetUpWalletDocuments();
 
@@ -37,11 +44,6 @@ const useWalletViewModels = (
         resolver: yupResolver(WalletDocumentSchema),
         mode: 'onChange',
     });
-
-    /**
-     * Toast
-     */
-    const { showToast } = useToast();
 
     /**
      * Upload Single Document Handler
@@ -79,7 +81,7 @@ const useWalletViewModels = (
             await UploadWalletDocument(
                 {
                     data: formData,
-                    userId: extractUserData()?.['custom:user_id'] || '',
+                    userId: userId || '',
                     walletSubmissionId: WalletSubmissionId || '',
                 },
                 {
@@ -139,7 +141,8 @@ const useWalletViewModels = (
     /**
      * On Navigation
      */
-    const onNavigation = () => {
+    const onNavigation = async () => {
+        await invalidate(queryKeys.walletStatusKey(userId ?? ''));
         replace('ThankYouScreen', {
             title: 'Your Wallet Setup Request Has Been Submitted',
             subtext:
