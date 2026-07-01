@@ -1,7 +1,7 @@
 /**React Imports */
 import React from 'react';
 import { LogBox, StatusBar } from 'react-native';
-
+ 
 /** Liabary*/
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { NavigationContainer } from '@react-navigation/native';
