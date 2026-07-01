@@ -4,13 +4,12 @@ import React from 'react';
 
 /**Local Import */
 import { HistoryScreenStyles as styles } from './styles';
-import useHistoryScreenViewModel from '../../../../viewmodels/content-viewmodels/history/useHistoryScreenViewModel';
+import useHistoryScreenViewModel from '@viewmodels/content-viewmodels/history/useHistoryScreenViewModel';
 import { colors, IconProps } from '../../../../theme';
-// import { TransactionsData } from '../wallet-screen/transactions/Transactions';
 import HistorySkeleton from './history-skeleton/HistorySkeleton';
-import HistoryFilterContent from '../../../../components/modal-content/history-filter-content/HistoryFilterContent';
 
 /**Components */
+import HistoryFilterContent from '../../../../components/modal-content/history-filter-content/HistoryFilterContent';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
 import List from '@comp/list/List';
@@ -18,13 +17,13 @@ import IconButton from '@comp/icon-button/IconButton';
 import ToggleButton from '@comp/toggle-button/ToggleButton';
 import ActionModal from '@comp/action-modal/ActionModal';
 import NotFound from '@comp/not-found/NotFound';
-import InternalError from '@comp/internal-error/InternalError';
+import DropdownContent from '../../../../components/modal-content/dropdown-content/DropdownContent';
+import DataStateWrapper from '@comp/view-state/ViewState';
 
 /**Icons */
 import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
 import DownIcon from '@svgs/fill-down.svg';
-import DropdownContent from '../../../../components/modal-content/dropdown-content/DropdownContent';
 
 /**Main Export */
 const HistoryScreen: React.FC = () => {
@@ -118,18 +117,21 @@ const HistoryScreen: React.FC = () => {
                 }}
             >
                 <View style={styles.np_transactions_list_container}>
-                    {transactionHistoryLoading ? (
-                        <HistorySkeleton />
-                    ) : isError ? (
-                        <InternalError />
-                    ) : transactionHistoryData?.data?.length === 0 ? (
-                        <NotFound
-                            {...{
-                                title: 'No transactions found. Your transaction history will appear here once transactions are available',
-                                containerStyle: styles.np_not_found_container,
-                            }}
-                        />
-                    ) : (
+                    <DataStateWrapper
+                        isLoading={transactionHistoryLoading}
+                        isError={isError}
+                        isEmpty={transactionHistoryData?.data?.length === 0}
+                        loadingComponent={<HistorySkeleton />}
+                        emptyComponent={
+                            <NotFound
+                                {...{
+                                    title: 'No transactions found. Your transaction history will appear here once transactions are available',
+                                    containerStyle:
+                                        styles.np_not_found_container,
+                                }}
+                            />
+                        }
+                    >
                         <AnimatedFlatList
                             data={transactionHistoryData?.data || []}
                             keyExtractor={(item) => item?.txnId?.toString()}
@@ -138,7 +140,7 @@ const HistoryScreen: React.FC = () => {
                             scrollEnabled={false}
                             itemSpacing={15}
                         />
-                    )}
+                    </DataStateWrapper>
                 </View>
             </ContentLayout>
             <ActionModal
@@ -157,7 +159,7 @@ const HistoryScreen: React.FC = () => {
                         {...{
                             setFilterData,
                             setFilterModal,
-                            filterData
+                            filterData,
                         }}
                     />
                 ) : (
