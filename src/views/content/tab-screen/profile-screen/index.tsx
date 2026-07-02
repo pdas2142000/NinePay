@@ -22,6 +22,7 @@ import ContentLayout from '../../../../components/layout/content-layout/ContentL
 import UserShopIcon from '@svgs/user_shop.svg';
 import UserIdIcon from '@svgs/id-badge.svg';
 import ActionInfo from '@comp/action-info/ActionInfo';
+import Spinner from '@comp/spinner/Spinner';
 
 /**Main Export*/
 const ProfileScreen: React.FC = () => {
@@ -39,6 +40,9 @@ const ProfileScreen: React.FC = () => {
         isLoading,
         handleLogout,
         isLogoutLoading,
+        profileImage,
+        isProfileImageLoading,
+        appVersion,
     } = useProfileViewModels();
 
     return (
@@ -53,6 +57,11 @@ const ProfileScreen: React.FC = () => {
                     refreshing: refreshing,
                     onRefresh: onRefresh,
                     enableRefresh: true,
+                    headerChildren: (
+                        <Text style={styles.np_app_version_text}>
+                            Version: {appVersion}
+                        </Text>
+                    ),
                 }}
             >
                 {isLoading ? (
@@ -67,12 +76,22 @@ const ProfileScreen: React.FC = () => {
                             >
                                 <View style={styles.np_banner_top}>
                                     <View style={styles.np_profile_image}>
-                                        <ImageBox
-                                            {...{
-                                                source: require('@images/user.png'),
-                                                resizeMode: 'cover',
-                                            }}
-                                        />
+                                        {isProfileImageLoading ? (
+                                            <Spinner
+                                                {...{
+                                                    size: 24,
+                                                }}
+                                            />
+                                        ) : (
+                                            <ImageBox
+                                                {...{
+                                                    source:
+                                                        profileImage ||
+                                                        require('@images/user.png'),
+                                                    resizeMode: 'cover',
+                                                }}
+                                            />
+                                        )}
                                     </View>
                                     <View
                                         style={styles.np_profile_info_container}

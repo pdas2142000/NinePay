@@ -24,6 +24,7 @@ import MicIcon from '@svgs/help-centre/mic.svg';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import { colors } from '../../../theme';
 import { formatFileSize } from '../../../utils';
+import { navigate } from '../../../navigation/navigationService';
 
 /**Mian Export */
 const useTrackRequestSingleScreenViewModel = () => {
@@ -40,17 +41,20 @@ const useTrackRequestSingleScreenViewModel = () => {
         string | null
     >(null);
 
+    /**Services */
     const {
         data: singleTicketData,
         isLoading,
         refetch,
         isError,
     } = useSingleTicketDetails(params?.id);
-    const { refreshing, onRefresh } = usePullToRefresh([refetch]);
 
     const { data: attachmentLink, isFetching } = useAttachment(
         selectedAttachment?.attachmentId ?? '',
     );
+
+    /**Refresh */
+    const { refreshing, onRefresh } = usePullToRefresh([refetch]);
 
     useEffect(() => {
         if (!isFetching) {
@@ -114,6 +118,12 @@ const useTrackRequestSingleScreenViewModel = () => {
         }
     };
 
+    const ClickFinalSubmit = () => {
+        navigate('HelpCenterScreen', {
+            ticketId: singleTicketData?.ticketId,
+        });
+    };
+
     return {
         ticketId: params?.ref,
         scrollY,
@@ -134,6 +144,7 @@ const useTrackRequestSingleScreenViewModel = () => {
         isFetching,
         loadingAttachmentId,
         attachmentLink,
+        ClickFinalSubmit,
     };
 };
 

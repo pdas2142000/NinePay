@@ -15,12 +15,13 @@ import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
 import ListItem from '@comp/list-item/ListItem';
 import ListItemData from '@comp/listItem-data/ListItemData';
 import ActionModal from '@comp/action-modal/ActionModal';
-import InternalError from '@comp/internal-error/InternalError';
+import Spinner from '@comp/spinner/Spinner';
+import DataStateWrapper from '@comp/view-state/ViewState';
+import NotFound from '@comp/not-found/NotFound';
 
 /**Icons */
 import Pulse from '@comp/pluse/Pluse';
 import ReadIcon from '@svgs/read-all.svg';
-import Spinner from '@comp/spinner/Spinner';
 
 /**Main Export */
 const NotificationScreen: React.FC = () => {
@@ -82,11 +83,20 @@ const NotificationScreen: React.FC = () => {
                     ) : null,
                 }}
             >
-                {isLoading ? (
-                    <NotificationSkeleton />
-                ) : isError ? (
-                    <InternalError />
-                ) : (
+                <DataStateWrapper
+                    isLoading={isLoading}
+                    isError={isError}
+                    isEmpty={notification?.data?.length === 0}
+                    loadingComponent={<NotificationSkeleton />}
+                    emptyComponent={
+                        <NotFound
+                            {...{
+                                title: "You don't have any notifications yet. We'll notify you here whenever there's something important for your attention.",
+                                containerStyle: styles.np_empty_container,
+                            }}
+                        />
+                    }
+                >
                     <AnimatedFlatList
                         data={notification?.data || []}
                         keyExtractor={(item) =>
@@ -123,7 +133,7 @@ const NotificationScreen: React.FC = () => {
                         scrollEnabled={false}
                         itemSpacing={15}
                     />
-                )}
+                </DataStateWrapper>
             </ContentLayout>
             <ActionModal
                 {...{

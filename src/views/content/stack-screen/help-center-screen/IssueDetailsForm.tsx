@@ -18,6 +18,7 @@ const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
     setTicketId,
     issueFormRef,
     setIsAttachmentDisabled,
+    singleTicketData,
 }) => {
     const {
         control,
@@ -25,10 +26,12 @@ const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
         subCategoryOptions,
         createTicketPending,
         isSuccess,
+        isDraftUpdate,
     } = useIssueDetailsForm({
         setTicketId,
         issueFormRef,
         setIsAttachmentDisabled,
+        singleTicketData,
     });
 
     return (
@@ -47,7 +50,15 @@ const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
             <View style={styles.np_btn_box}>
                 <View style={styles.np_btn_inner}>
                     <Button
-                        title={isSuccess ? 'Saved' : 'Save'}
+                        title={
+                            isSuccess
+                                ? isDraftUpdate
+                                    ? 'Updated'
+                                    : 'Saved'
+                                : isDraftUpdate
+                                ? 'Update'
+                                : 'Save'
+                        }
                         onPress={handleSubmit}
                         loading={createTicketPending}
                         disabled={createTicketPending || isSuccess}

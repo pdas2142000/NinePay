@@ -11,6 +11,7 @@ import { OtpScreenProps } from '@models/auth-models/otp.model';
 import { InputForm } from '../../../components/forms/fields';
 import Button from '@comp/button/Button';
 import useOtpViewModel from '@viewmodels/auth-viewmodels/useOtpViewModel';
+import InfoBanner from '@comp/info-banner/InfoBanner';
 
 /**Main export*/
 const OtpScreen: React.FC<OtpScreenProps> = ({
@@ -53,16 +54,11 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
             })}
             {!isOtpLoading &&
                 (isFourcedPassword ? (
-                    <View style={styles.np_info_footer_box}>
-                        <View style={styles.np_info_circle} />
-                        <View style={styles.np_info_text_box}>
-                            <Text style={styles.np_info_footer_text}>
-                                This OTP is valid for one-time verification
-                                only. If you enter an incorrect OTP, please log
-                                in again using your new password.
-                            </Text>
-                        </View>
-                    </View>
+                    <InfoBanner
+                        {...{
+                            info: 'This OTP is valid for one-time verification only. If you enter an incorrect OTP, please log in again using your new password.',
+                        }}
+                    />
                 ) : (
                     <View style={styles.np_resend_box}>
                         <Text style={styles.np_resend_text}>

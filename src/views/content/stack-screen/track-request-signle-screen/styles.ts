@@ -141,4 +141,11 @@ export const TrackRequestSingleScreenStyles = StyleSheet.create({
         textTransform: 'capitalize',
         textAlign: 'center',
     },
+
+    /**
+     * Draft Styles
+     */
+    np_draft_wrapper: {
+        marginVertical: ms(20),
+    },
 });

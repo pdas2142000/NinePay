@@ -32,6 +32,7 @@ import {
     openGallery,
 } from '../../../../services/media/image.service';
 import { formatFileSize } from '../../../../utils/formatFileSize';
+import { useBiometric } from '@context/BiometricContext';
 
 const { ImageTimestamp } = NativeModules;
 
@@ -67,6 +68,8 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     const [ShowPreviewModal, setShowPreviewModal] = useState<boolean>(false);
     const [ModalType, setModalType] = useState<string>('');
 
+    const { setSkipAppLock } = useBiometric();
+
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
 
@@ -91,6 +94,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
         shopPhotoFiledName?: string,
     ) => {
         try {
+            setSkipAppLock(true);
             const image = await openCamera(shopPhotoFiledName === 'shop_photo');
 
             // user cancelled
@@ -127,11 +131,14 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             setShowPreviewModal(false);
         } catch (error) {
             console.log(error);
+        } finally {
+            setSkipAppLock(false);
         }
     };
 
     const handleGallery = async (onChange: (value: any) => void) => {
         try {
+            setSkipAppLock(true);
             const image = await openGallery();
 
             // user cancelled
@@ -148,6 +155,8 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             setShowPreviewModal(false);
         } catch (error) {
             console.log(error);
+        } finally {
+            setSkipAppLock(false);
         }
     };
 

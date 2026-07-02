@@ -79,36 +79,48 @@ const TransactionDetailsScreen: React.FC = () => {
                         </Text>
                     </View>
                     <View style={styles.np_details_body}>
-                        {transactionDetailsArray.map((item, index) => (
-                            <View
-                                key={item.label}
-                                style={[
-                                    styles.np_row,
-                                    index ===
-                                        transactionDetailsArray.length - 1 && {
-                                        borderBottomWidth: 0,
-                                    },
-                                ]}
-                            >
-                                <Text style={styles.np_label}>
-                                    {item.label}
-                                </Text>
+                        {transactionDetailsArray.map((item, index) => {
+                            // Hide the "Remarks" row if the remarks value is empty
+                            if (
+                                item.label === 'Remarks' &&
+                                !TransactionDetails?.remarks
+                            ) {
+                                return null;
+                            }
 
-                                <View style={styles.np_value_container}>
-                                    <Text
-                                        selectable={item.isCopy === true}
-                                        style={[
-                                            styles.np_value,
-                                            item.textColor && {
-                                                color: item.textColor,
-                                            },
-                                        ]}
-                                    >
-                                        {item.value}
+                            // Render the row for other items
+                            return (
+                                <View
+                                    key={item.label}
+                                    style={[
+                                        styles.np_row,
+                                        index ===
+                                            transactionDetailsArray.length -
+                                                1 && {
+                                            borderBottomWidth: 0,
+                                        },
+                                    ]}
+                                >
+                                    <Text style={styles.np_label}>
+                                        {item.label}
                                     </Text>
+
+                                    <View style={styles.np_value_container}>
+                                        <Text
+                                            selectable={item.isCopy === true}
+                                            style={[
+                                                styles.np_value,
+                                                item.textColor && {
+                                                    color: item.textColor,
+                                                },
+                                            ]}
+                                        >
+                                            {item.value}
+                                        </Text>
+                                    </View>
                                 </View>
-                            </View>
-                        ))}
+                            );
+                        })}
                     </View>
                 </View>
             </View>

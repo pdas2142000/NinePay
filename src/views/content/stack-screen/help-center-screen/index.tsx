@@ -1,6 +1,6 @@
 /**React Imports */
 import { Text, View } from 'react-native';
-import React, { useCallback, useRef, useState } from 'react';
+import React from 'react';
 
 /**Local Import */
 import { HelpCenterStyles as styles } from './styles';
@@ -10,30 +10,26 @@ import { colors, IconProps } from '../../../../theme';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
-import useScrollHandler from '@hooks/useScrollHandler';
-import { TicketIdState } from '@models/content-models/help-center/helpCenter.model';
 
 /**Icons */
 import LockIcon from '@svgs/lock.svg';
+import useHelpCenterViewModel from '@viewmodels/content-viewmodels/help-center/useHelpCenterViewModel';
 
 /**Main Export */
 const HelpCenterScreen: React.FC = () => {
-    const { scrollY, onScroll, scrollRef } = useScrollHandler();
-    const [ticketId, setTicketId] = useState<TicketIdState>({
-        id: null,
-        ref: null,
-    });
-    const [isAttachmentDisabled, setIsAttachmentDisabled] =
-        useState<boolean>(true);
-
-    const issueFormRef = useRef<(() => Promise<boolean>) | null>(null);
-
-    const scrollToTop = useCallback(() => {
-        scrollRef.current?.scrollTo({
-            y: 0,
-            animated: true,
-        });
-    }, [scrollRef]);
+    const {
+        isAttachmentDisabled,
+        issueFormRef,
+        setIsAttachmentDisabled,
+        ticketId,
+        setTicketId,
+        scrollY,
+        onScroll,
+        scrollRef,
+        scrollToTop,
+        singleTicketData,
+        draftId
+    } = useHelpCenterViewModel();
 
     return (
         <ContentLayout
@@ -64,6 +60,7 @@ const HelpCenterScreen: React.FC = () => {
                             setTicketId,
                             issueFormRef,
                             setIsAttachmentDisabled,
+                            singleTicketData,
                         }}
                     />
                 </View>
@@ -87,6 +84,7 @@ const HelpCenterScreen: React.FC = () => {
                                 issueFormRef.current?.() ??
                                 Promise.resolve(false),
                             scrollToIssueForm: scrollToTop,
+                            draftId
                         }}
                     />
                     {isAttachmentDisabled && (

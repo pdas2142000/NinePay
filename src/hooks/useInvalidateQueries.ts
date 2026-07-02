@@ -15,6 +15,7 @@ export const useInvalidateQueries = () => {
     const invalidate = async (queryKey: readonly unknown[]) => {
         await queryClient.invalidateQueries({
             queryKey,
+            exact: false,
         });
     };
 

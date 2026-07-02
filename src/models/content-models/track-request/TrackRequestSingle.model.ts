@@ -65,3 +65,7 @@ export interface listItemDataProps {
     isFetching: boolean;
     loadingAttachmentId: string | null;
 }
+
+export interface CompleteSupportTicketProps {
+    ticketId: string | null;
+}

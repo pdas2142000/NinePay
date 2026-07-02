@@ -22,7 +22,6 @@ import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
 import ListItemData from '@comp/listItem-data/ListItemData';
 import PluseButton from '@comp/pluse-button/PluseButton';
-import ToggleButton from '@comp/toggle-button/ToggleButton';
 import DataStateWrapper from '@comp/view-state/ViewState';
 import NotFound from '@comp/not-found/NotFound';
 
@@ -46,9 +45,6 @@ const TrackRequestScreen: React.FC = () => {
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
-        selectedType,
-        setSelectedType,
-        TabData,
     } = useTrackRequestViewModel();
 
     return (
@@ -70,16 +66,18 @@ const TrackRequestScreen: React.FC = () => {
                     hasNextPage: hasNextPage,
                     headerChildren: (
                         <>
-                            <IconButton
-                                {...{
-                                    onPress: modalOpen,
-                                }}
-                            >
-                                <FilterIcon
-                                    {...IconProps(17)}
-                                    fill={colors.np_primary}
-                                />
-                            </IconButton>
+                            {AllTicketsData?.length > 0 && (
+                                <IconButton
+                                    {...{
+                                        onPress: modalOpen,
+                                    }}
+                                >
+                                    <FilterIcon
+                                        {...IconProps(17)}
+                                        fill={colors.np_primary}
+                                    />
+                                </IconButton>
+                            )}
                             {hasActiveFilter && (
                                 <IconButton
                                     {...{
@@ -95,16 +93,9 @@ const TrackRequestScreen: React.FC = () => {
                             )}
                         </>
                     ),
-                    headerBottomContent: (
-                        <ToggleButton
-                            options={TabData}
-                            value={selectedType}
-                            onChange={setSelectedType}
-                        />
-                    ),
                 }}
             >
-                <DataStateWrapper
+                <DataStateWrapper 
                     isLoading={isLoading}
                     isError={isError}
                     isEmpty={AllTicketsData?.length === 0}

@@ -8,6 +8,7 @@ import {
     completeSupportTicket,
     createSupportTicket,
 } from './helpCenter.api';
+import { CompleteSupportTicketProps } from '@models/content-models/track-request/TrackRequestSingle.model';
 
 /**
  * create support ticket
@@ -34,7 +35,7 @@ export const useAddAttachments = () => {
  */
 export const useCompleteSupportTicket = () => {
     return useMutation({
-        mutationFn: (ticketId: string | null) =>
-            completeSupportTicket(ticketId),
+        mutationFn: (params: CompleteSupportTicketProps) =>
+            completeSupportTicket(params),
     });
 };
