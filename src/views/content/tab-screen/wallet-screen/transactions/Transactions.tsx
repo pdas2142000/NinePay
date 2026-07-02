@@ -1,12 +1,11 @@
 /**React Imports */
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
 import { WalletScreenStyles as styles } from '../styles';
 
 /**Components */
-import List from '../../../../../components/common/list/List';
 import ListHeader from '../../../../../components/common/list-header/ListHeader';
 import AnimateView from '../../../../../components/common/animate-view/AnimateView';
 import { navigate } from '../../../../../navigation/navigationService';
@@ -53,11 +52,12 @@ const Transactions: React.FC<TransactionsProps> = ({
                                     duration={450}
                                     delay={index * 100} // stagger animation
                                 >
-                                    <List
+                                    {/* <List
                                         {...{
                                             Data: item,
                                         }}
-                                    />
+                                    /> */}
+                                    <Text>helo</Text>
                                 </AnimateView>
                             );
                         })}

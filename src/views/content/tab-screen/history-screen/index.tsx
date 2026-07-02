@@ -7,23 +7,31 @@ import { HistoryScreenStyles as styles } from './styles';
 import useHistoryScreenViewModel from '@viewmodels/content-viewmodels/history/useHistoryScreenViewModel';
 import { colors, IconProps } from '../../../../theme';
 import HistorySkeleton from './history-skeleton/HistorySkeleton';
+import { navigate } from '../../../../navigation/navigationService';
+import {
+    dateFormatter,
+    formatWithCommas,
+    timeFormatter,
+} from '../../../../utils';
 
 /**Components */
 import HistoryFilterContent from '../../../../components/modal-content/history-filter-content/HistoryFilterContent';
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
-import List from '@comp/list/List';
 import IconButton from '@comp/icon-button/IconButton';
 import ToggleButton from '@comp/toggle-button/ToggleButton';
 import ActionModal from '@comp/action-modal/ActionModal';
 import NotFound from '@comp/not-found/NotFound';
 import DropdownContent from '../../../../components/modal-content/dropdown-content/DropdownContent';
 import DataStateWrapper from '@comp/view-state/ViewState';
+import ListItem from '@comp/list-item/ListItem';
+import ListItemData from '@comp/listItem-data/ListItemData';
 
 /**Icons */
 import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
 import DownIcon from '@svgs/fill-down.svg';
+import RupeeIcon from '@svgs/rupee.svg';
 
 /**Main Export */
 const HistoryScreen: React.FC = () => {
@@ -34,7 +42,7 @@ const HistoryScreen: React.FC = () => {
         selectedType,
         setSelectedType,
         TabData,
-        transactionHistoryData,
+        updatedTransactionHistory,
         transactionHistoryLoading,
         onRefresh,
         refreshing,
@@ -120,7 +128,7 @@ const HistoryScreen: React.FC = () => {
                     <DataStateWrapper
                         isLoading={transactionHistoryLoading}
                         isError={isError}
-                        isEmpty={transactionHistoryData?.data?.length === 0}
+                        isEmpty={updatedTransactionHistory?.length === 0}
                         loadingComponent={<HistorySkeleton />}
                         emptyComponent={
                             <NotFound
@@ -133,10 +141,86 @@ const HistoryScreen: React.FC = () => {
                         }
                     >
                         <AnimatedFlatList
-                            data={transactionHistoryData?.data || []}
+                            data={updatedTransactionHistory || []}
                             keyExtractor={(item) => item?.txnId?.toString()}
                             showsVerticalScrollIndicator={false}
-                            renderItem={({ item }) => <List Data={item} />}
+                            renderItem={({ item }) => (
+                                <ListItem
+                                    {...{
+                                        onPress: () => {
+                                            navigate(
+                                                'TransactionDetailsScreen',
+                                            );
+                                        },
+                                        data: item,
+                                        isLeftBoxShow: true,
+                                    }}
+                                >
+                                    <ListItemData
+                                        {...{
+                                            title: item?.walletType,
+                                            discription: item?.txnCustomId,
+                                            lineNo: 1,
+                                            type: 'history',
+                                        }}
+                                    >
+                                        <View style={styles.np_list_right_box}>
+                                            <View
+                                                style={
+                                                    styles.np_amount_box_container
+                                                }
+                                            >
+                                                <View
+                                                    style={styles.np_amount_box}
+                                                >
+                                                    <RupeeIcon
+                                                        {...IconProps(10)}
+                                                        fill={
+                                                            item?.color ??
+                                                            colors.np_primary
+                                                        }
+                                                    />
+                                                    <Text
+                                                        style={[
+                                                            styles.np_amount,
+                                                            {
+                                                                color:
+                                                                    item?.color ??
+                                                                    colors.np_primary,
+                                                            },
+                                                        ]}
+                                                    >
+                                                        {formatWithCommas(
+                                                            item?.amount ?? 0,
+                                                        )}
+                                                    </Text>
+                                                </View>
+                                            </View>
+                                            <View style={styles.np_issue_box}>
+                                                <Text
+                                                    style={
+                                                        styles.np_issue_date_time
+                                                    }
+                                                >
+                                                    {dateFormatter(
+                                                        item?.createdAt,
+                                                    )}
+                                                </Text>
+                                                <View style={styles.np_dot} />
+                                                <Text
+                                                    style={
+                                                        styles.np_issue_date_time
+                                                    }
+                                                >
+                                                    {timeFormatter(
+                                                        item?.createdAt,
+                                                    )}
+                                                </Text>
+                                            </View>
+                                        </View>
+                                    </ListItemData>
+                                </ListItem>
+                            )}
                             scrollEnabled={false}
                             itemSpacing={15}
                         />

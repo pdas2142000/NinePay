@@ -10,7 +10,7 @@ export type TransactionHistoryItem = {
     previousBalance: number;
     txnCustomId: string;
     txnId: string;
-    txnStatus: 'SUCCESS' | 'FAILED' | 'PENDING' | 'CREATED';
+    txnStatus: 'SUCCESS' | 'FAILED' | 'PENDING' | 'CREATED' | 'REJECT';
     txnType: 'CREDIT' | 'DEBIT';
     updatedBalance: number;
     walletId: string | null;

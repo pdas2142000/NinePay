@@ -21,6 +21,15 @@ import { usePullToRefresh } from '@hooks/usePullToRefresh';
 /**Liabary */
 import { useFocusEffect } from '@react-navigation/native';
 
+/**
+ * Icon
+ */
+import ArrowUpIcon from '@svgs/arrow-up.svg';
+import PendingIcon from '@svgs/pending.svg';
+import FailedIcon from '@svgs/circle-cross.svg';
+import ArrowDownIcon from '@svgs/arrow-down.svg';
+import { colors } from '../../../theme';
+
 const defaultFilterData: FilterData = {
     minAmount: null,
     maxAmount: null,
@@ -36,8 +45,7 @@ const useHistoryScreenViewModel = () => {
     const [filterModal, setFilterModal] = useState<boolean>(false);
     const [filterData, setFilterData] = useState<FilterData>(defaultFilterData);
     const [modalType, setModalType] = useState<string | null>(null);
-    const [selectedHistoryType, setSelectedHistoryType] =
-        useState('TRANSACTIONS');
+    const [selectedHistoryType, setSelectedHistoryType] = useState('SERVICES');
 
     const { userId } = useAuth();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -51,6 +59,50 @@ const useHistoryScreenViewModel = () => {
         refetch: refetchTransactionHistory,
         isError: transactionHistoryError,
     } = useTransactionHistory({ userId, selectedType, filterData });
+
+    const updatedTransactionHistory = transactionHistoryData?.data?.map(
+        (item) => ({
+            ...item,
+            Icon:
+                item.txnStatus === 'FAILED'
+                    ? FailedIcon
+                    : item.txnStatus === 'REJECT'
+                    ? FailedIcon
+                    : item.txnStatus === 'PENDING'
+                    ? PendingIcon
+                    : item.txnType === 'CREDIT'
+                    ? ArrowDownIcon
+                    : item.txnType === 'DEBIT'
+                    ? ArrowUpIcon
+                    : null,
+            size:
+                item.txnStatus === 'FAILED'
+                    ? 22
+                    : item.txnStatus === 'REJECT'
+                    ? 22
+                    : item.txnStatus === 'PENDING'
+                    ? 20
+                    : item.txnType === 'CREDIT'
+                    ? 25
+                    : item.txnType === 'DEBIT'
+                    ? 25
+                    : null,
+            color:
+                item.txnStatus === 'FAILED'
+                    ? colors.np_error
+                    : item.txnStatus === 'REJECT'
+                    ? colors.np_error
+                    : item.txnStatus === 'PENDING'
+                    ? colors.np_orange
+                    : item.txnType === 'CREDIT'
+                    ? colors.np_green
+                    : item.txnType === 'DEBIT'
+                    ? colors.np_error
+                    : null,
+        }),
+    );
+
+    // ArrowDownIcon
 
     /**
      * Pull to Refresh
@@ -115,7 +167,7 @@ const useHistoryScreenViewModel = () => {
     useFocusEffect(
         useCallback(() => {
             setSelectedType('PAYIN');
-            setSelectedHistoryType('TRANSACTIONS');
+            setSelectedHistoryType('SERVICES');
         }, []),
     );
 
@@ -126,7 +178,7 @@ const useHistoryScreenViewModel = () => {
         selectedType,
         setSelectedType,
         TabData,
-        transactionHistoryData,
+        updatedTransactionHistory,
         transactionHistoryLoading,
         refreshing,
         onRefresh,

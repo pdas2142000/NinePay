@@ -5,7 +5,6 @@ import React, {
     useEffect,
     useState,
 } from 'react';
-
 import { AppState, AppStateStatus } from 'react-native';
 import ReactNativeBiometrics from 'react-native-biometrics';
 import * as Keychain from 'react-native-keychain';
@@ -22,9 +21,7 @@ interface BiometricContextType {
 }
 
 const BIOMETRIC_KEY = 'biometric_enabled';
-
 const BiometricContext = createContext({} as BiometricContextType);
-
 const rnBiometrics = new ReactNativeBiometrics({
     allowDeviceCredentials: true, // PIN fallback
 });
@@ -55,10 +52,8 @@ export const BiometricProvider = ({
             const credentials = await Keychain.getGenericPassword({
                 service: BIOMETRIC_KEY,
             });
-
             if (credentials) {
                 const { enabled } = JSON.parse(credentials.password);
-
                 setIsBiometricEnabled(enabled);
                 setIsUnlocked(!enabled);
             }

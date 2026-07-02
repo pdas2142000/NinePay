@@ -25,6 +25,7 @@ const ListItem: React.FC<ListItemProps> = ({
 }) => {
     const Icon = data?.Icon;
     const size = data?.size ?? 20;
+    const color = data?.color ?? colors.np_primary;
 
     return (
         <TouchableOpacity
@@ -35,7 +36,7 @@ const ListItem: React.FC<ListItemProps> = ({
         >
             {isLeftBoxShow && (
                 <View style={styles.np_list_icon_box}>
-                    <Icon {...IconProps(size)} fill={colors.np_primary} />
+                    <Icon {...IconProps(size)} fill={color} />
                 </View>
             )}
             {children}

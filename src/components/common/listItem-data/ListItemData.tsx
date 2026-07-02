@@ -11,6 +11,8 @@ interface listItemDataProps {
     title?: string;
     discription?: string;
     dateTime?: string;
+    lineNo?: number;
+    type?: string;
 }
 
 /**Main Export */
@@ -19,28 +21,37 @@ const ListItemData: React.FC<listItemDataProps> = ({ children, ...data }) => {
         <View style={styles.np_list_box}>
             <View style={styles.np_list_left_box}>
                 <View style={styles.np_list_left_inner_box}>
-                    <Text style={styles.np_list_left_text}>
-                        {data?.title ?? ''}
-                    </Text>
-                    <View style={styles.np_dot} />
-                    <Text style={[styles.np_list_left_text, styles.np_date]}>
-                        {data?.dateTime ?? ''}
-                    </Text>
+                    {data?.title && (
+                        <Text style={styles.np_list_left_text}>
+                            {data?.title ?? ''}
+                        </Text>
+                    )}
+                    {data?.dateTime && (
+                        <>
+                            <View style={styles.np_dot} />
+                            <Text
+                                style={[
+                                    styles.np_list_left_text,
+                                    styles.np_date,
+                                ]}
+                            >
+                                {data?.dateTime ?? ''}
+                            </Text>
+                        </>
+                    )}
                 </View>
-                <Text
-                    style={styles.np_list_discription}
-                    numberOfLines={2}
-                    ellipsizeMode="tail"
-                >
-                    {data?.discription ?? ''}
-                </Text>
+                {data?.discription && (
+                    <Text
+                        style={styles.np_list_discription}
+                        numberOfLines={data?.lineNo ?? 2}
+                        ellipsizeMode={`${
+                            data?.type === 'history' ? 'middle' : 'tail'
+                        }`}
+                    >
+                        {data?.discription ?? ''}
+                    </Text>
+                )}
             </View>
-            {/* <PluseButton
-                {...{
-                    color: getStatusColor(item?.status),
-                    value: formatText(item?.status),
-                }}
-            /> */}
             {children}
         </View>
     );
