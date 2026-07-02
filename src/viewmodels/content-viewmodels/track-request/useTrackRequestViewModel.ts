@@ -48,7 +48,8 @@ const useTrackRequestViewModel = () => {
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
 
     const AllTicketsData =
-        trackRequestData?.pages.flatMap((page) => page.data) ?? [];
+        trackRequestData?.pages.flatMap((page) => page.data || page.content) ??
+        [];
 
     const getStatusColor = (status: string) => {
         switch (status) {

@@ -21,6 +21,10 @@ import Animated, {
     useAnimatedStyle,
 } from 'react-native-reanimated';
 import { useAuth } from '@context/auth-context/AuthContext';
+import { useUserKycDetails } from '@services/content/profile/profile.query';
+import { useGetSingleDocument } from '@services/auth/auth.query';
+import combineLoading from '../../../../../utils/combineLoading';
+import Spinner from '@comp/spinner/Spinner';
 
 interface HomeHeaderProps {
     scrollY: any;
@@ -41,9 +45,24 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
         };
     });
 
-    const { extractUserData } = useAuth();
+    const { extractUserData, userId } = useAuth();
     const username = extractUserData()?.name;
     const firstName = username?.trim().split(/\s+/)[0] || '';
+    
+    const { data: userKycDetails, isLoading: kycLoading } =
+        useUserKycDetails(userId);
+
+    const profileDocumentId = userKycDetails?.documents?.find(
+        (doc) => doc.documentType === 'SELFIE',
+    )?.documentId;
+
+    const { data: profileImage, isLoading: profileImageLoading } =
+        useGetSingleDocument(profileDocumentId ?? '');
+
+    const isProfileImageLoading = combineLoading(
+        kycLoading,
+        profileImageLoading,
+    );
 
     return (
         <Animated.View style={[styles.np_header_container]}>
@@ -53,7 +72,21 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
                 onPress={() => navigate('ProfileScreen')}
             >
                 <View style={styles.np_image_box}>
-                    <ImageBox source={require('@images/user.png')} />
+                    {isProfileImageLoading ? (
+                        <Spinner
+                            {...{
+                                size: 20,
+                            }}
+                        />
+                    ) : (
+                        <ImageBox
+                            {...{
+                                source: profileImage,
+                                resizeMode: 'cover',
+                                fallbackSource: require('@images/user.png'),
+                            }}
+                        />
+                    )}
                 </View>
                 <Animated.Text
                     style={[styles.np_header_name, animatedTextStyle]}

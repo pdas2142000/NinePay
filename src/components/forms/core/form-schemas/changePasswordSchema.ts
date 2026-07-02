@@ -7,7 +7,7 @@ export const ChangePasswordSchema = yup.object().shape({
         .required(Formfields.Change_Passwprd.password.errors.required)
         .matches(
             new RegExp(
-                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[/@#*_\-&$])[A-Za-z\d/@#*_\-&$]{8,}$/,
             ),
             Formfields.Change_Passwprd.password.errors.valid,
         )
@@ -21,7 +21,7 @@ export const ChangePasswordSchema = yup.object().shape({
         .oneOf([yup.ref('password')], 'Confirm password must match password')
         .matches(
             new RegExp(
-                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[/@#*_\-&$])[A-Za-z\d/@#*_\-&$]{8,}$/,
             ),
             Formfields.Change_Passwprd.confirm_password.errors.valid,
         )
