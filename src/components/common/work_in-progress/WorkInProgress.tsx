@@ -8,10 +8,11 @@ import LottieView from 'lottie-react-native';
 
 /** Components */
 import AnimateView from '../animate-view/AnimateView';
-import { role } from '../../../theme';
+// import { useAuth } from '@context/auth-context/AuthContext';
 
 /**Main export */
 const WorkInProgress: React.FC = () => {
+    // const { Role } = useAuth();
     return (
         <View style={styles.np_container}>
             {/* Animation Box */}
@@ -37,9 +38,9 @@ const WorkInProgress: React.FC = () => {
                     We’re currently improving this screen to bring you a better
                     experience. It will be {'\n'} available shortly 🚧
                 </Text>
-                <Text style={[styles.np_text, { marginTop: 10 }]}>
-                    Your Role: {role}
-                </Text>
+                {/* <Text style={[styles.np_text, { marginTop: 10 }]}>
+                    Your Role: {Role}
+                </Text> */}
             </AnimateView>
         </View>
     );

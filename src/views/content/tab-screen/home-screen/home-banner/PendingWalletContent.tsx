@@ -37,7 +37,13 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                 <TouchableOpacity activeOpacity={0.8} style={styles.np_btn_box}>
                     <LanguageIcon {...IconProps(18)} fill={colors.np_white} />
                 </TouchableOpacity>
-                <TouchableOpacity activeOpacity={0.8} style={styles.np_btn_box}>
+                <TouchableOpacity
+                    onPress={() => {
+                        navigate('NotificationScreen');
+                    }}
+                    activeOpacity={0.8}
+                    style={styles.np_btn_box}
+                >
                     <NotificaltionIcon
                         {...IconProps(18)}
                         fill={colors.np_white}

@@ -12,7 +12,7 @@ export const SetNewPasswordSchema = yup.object().shape({
         .required(Formfields.Set_New_Password.password.errors.required)
         .matches(
             new RegExp(
-                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[/@#*_\-&$])[A-Za-z\d/@#*_\-&$]{8,}$/,
             ),
             Formfields.Set_New_Password.password.errors.valid,
         )
@@ -26,7 +26,7 @@ export const SetNewPasswordSchema = yup.object().shape({
         .oneOf([yup.ref('password')], 'Confirm password must match password')
         .matches(
             new RegExp(
-                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[/@#*_\-&$])[A-Za-z\d/@#*_\-&$]{8,}$/,
             ),
             Formfields.Set_New_Password.confirm_password.errors.valid,
         )

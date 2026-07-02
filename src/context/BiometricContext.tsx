@@ -74,26 +74,24 @@ export const BiometricProvider = ({
             setIsUnlocked(true);
             return;
         }
-
+        setIsAuthenticating(true);
         try {
             const { available } = await rnBiometrics.isSensorAvailable();
-
             if (!available) {
                 setIsUnlocked(true);
                 return;
             }
-
             const { success } = await rnBiometrics.simplePrompt({
                 promptMessage: 'Unlock to use NinePay',
                 cancelButtonText: 'Cancel',
             });
-
             if (success) {
-                setIsAuthenticating(true);
                 setIsUnlocked(true);
             }
         } catch (error) {
-            console.log('Biometric Error:', error);
+            console.log('authenticate:', error);
+            setIsUnlocked(false);
+        } finally {
             setIsAuthenticating(false);
         }
     }, [isBiometricEnabled]);
