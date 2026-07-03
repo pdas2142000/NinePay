@@ -33,8 +33,6 @@ const ListItem: React.FC<ListItemProps> = ({
             ? 'ADMIN'
             : data?.sourceType;
 
-    console.log('SourceType', SourceType);
-
     return (
         <TouchableOpacity
             style={styles.np_list_box}
