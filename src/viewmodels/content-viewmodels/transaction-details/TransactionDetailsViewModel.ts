@@ -8,6 +8,8 @@ const TransactionDetailsViewModel = () => {
     const { params } = useRoute<any>();
     const TransactionDetails = params?.Data || {};
 
+    console.log('object', TransactionDetails);
+
     const transactionDetailsArray = [
         {
             label: 'Transaction ID',

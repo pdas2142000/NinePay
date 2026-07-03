@@ -10,7 +10,7 @@ interface listItemDataProps {
     children: React.ReactNode;
     title?: string;
     discription?: string;
-    dateTime?: string;
+    other?: string;
     lineNo?: number;
     type?: string;
 }
@@ -23,10 +23,10 @@ const ListItemData: React.FC<listItemDataProps> = ({ children, ...data }) => {
                 <View style={styles.np_list_left_inner_box}>
                     {data?.title && (
                         <Text style={styles.np_list_left_text}>
-                            {data?.title ?? ''}
+                            {data?.title.toLowerCase() ?? ''}
                         </Text>
                     )}
-                    {data?.dateTime && (
+                    {data?.other && (
                         <>
                             <View style={styles.np_dot} />
                             <Text
@@ -35,7 +35,7 @@ const ListItemData: React.FC<listItemDataProps> = ({ children, ...data }) => {
                                     styles.np_date,
                                 ]}
                             >
-                                {data?.dateTime ?? ''}
+                                {data?.other.toLowerCase() ?? ''}
                             </Text>
                         </>
                     )}

@@ -1,13 +1,21 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import TransactionDetailsViewModel from '@viewmodels/content-viewmodels/transaction-details/TransactionDetailsViewModel';
 import ContentLayout from '@layout/content-layout/ContentLayout';
 import { TransactionDetailsScreenStyles as styles } from './styles';
-import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
-import RupeeIcon from '@svgs/rupee.svg';
 import { colors, IconProps } from '../../../../theme';
+
+/**Components */
+import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
+
+/**Icons */
+import RupeeIcon from '@svgs/rupee.svg';
 import DetailsIcon from '@svgs/category.svg';
 
+/**Main Export */
 const TransactionDetailsScreen: React.FC = () => {
     const {
         scrollY,

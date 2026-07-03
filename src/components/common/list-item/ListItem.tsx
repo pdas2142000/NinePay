@@ -34,7 +34,7 @@ const ListItem: React.FC<ListItemProps> = ({
             onPress={onPress}
             disabled={isDesable}
         >
-            {isLeftBoxShow && (
+            {isLeftBoxShow && Icon && (
                 <View style={styles.np_list_icon_box}>
                     <Icon {...IconProps(size)} fill={color} />
                 </View>

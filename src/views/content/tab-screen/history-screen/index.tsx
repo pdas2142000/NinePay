@@ -150,6 +150,9 @@ const HistoryScreen: React.FC = () => {
                                         onPress: () => {
                                             navigate(
                                                 'TransactionDetailsScreen',
+                                                {
+                                                    Data: item,
+                                                },
                                             );
                                         },
                                         data: item,
@@ -162,6 +165,7 @@ const HistoryScreen: React.FC = () => {
                                             discription: item?.txnCustomId,
                                             lineNo: 1,
                                             type: 'history',
+                                            other: `${item?.txnType} ${item?.txnStatus}`,
                                         }}
                                     >
                                         <View style={styles.np_list_right_box}>

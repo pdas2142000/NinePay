@@ -77,7 +77,7 @@ export const TransactionDetailsScreenStyles = StyleSheet.create({
     np_details_box: {
         borderWidth: ms(1),
         borderRadius: ms(10),
-        borderColor: colors.np_text + '26',
+        borderColor: colors.np_primary + '0D',
         overflow: 'hidden',
         marginTop: ms(30),
     },
