@@ -13,10 +13,10 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
 
     np_info_list: {
         backgroundColor: colors.np_primary + '08',
-        borderRadius: ms(15),
-        overflow: 'hidden',
         borderWidth: ms(1),
         borderColor: colors.np_primary + '0D',
+        borderRadius: ms(15),
+        overflow: 'hidden',
         padding: ms(10),
         flexDirection: 'row',
         alignItems: 'center',

@@ -5,7 +5,7 @@ export const AmountInputFormStyles = StyleSheet.create({
     amountWrapper: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: colors.np_primary + '0D',
+        backgroundColor: colors.np_primary + '08',
         borderWidth: ms(1),
         borderColor: colors.np_primary + '0D',
         overflow: 'hidden',

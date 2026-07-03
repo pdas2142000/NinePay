@@ -10,7 +10,6 @@ import {
 } from '@models/content-models/wallet/wallet.model';
 import { DropdownItem } from '@models/content-models/help-center/helpCenter.model';
 
-
 export const RechargeWalletBuilder = (
     control: Control<RechargeWalletformValue>,
     depositMode: string,
@@ -100,6 +99,5 @@ const mode: DropdownItem[] = [
     { id: 'RTGS', value: 'RTGS' },
     { id: 'NEFT', value: 'NEFT' },
     { id: 'CHEQUE', value: 'Cheque Deposit' },
-    { id: 'BANK_ACCOUNT', value: 'Bank Account' },
     { id: 'CDM', value: 'CDM' },
 ];

@@ -55,7 +55,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                 <View style={styles.np_wrapper}>
                     <WalletBanner
                         {...{
-                            imageUri: require('@images/send-money.png'),
+                            imageUri: require('@images/add-money.png'),
                             title: `Deposit cash and\nadd it to your wallet.`,
                         }}
                     />
@@ -104,7 +104,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                     </View>
                     <Button
                         {...{
-                            title: 'Submit',
+                            title: 'Upload Deposit Slip',
                             onPress: onSubmit,
                             loading: isPending,
                             disabled: isPending,

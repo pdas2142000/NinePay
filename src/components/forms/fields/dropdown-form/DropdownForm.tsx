@@ -68,12 +68,11 @@ const DropdownForm = <T extends FieldValues>({
                                     {
                                         borderColor: error
                                             ? colors.np_error
-                                            : colors.np_border,
+                                            : colors.np_primary + '0D',
                                         borderStyle: error ? 'dashed' : 'solid',
                                         backgroundColor: error
                                             ? colors.np_error + '12'
-                                            : colors.np_background_secondary +
-                                              '66',
+                                            : colors.np_primary + '08',
                                     },
                                 ]}
                                 onPress={openRoleModal}

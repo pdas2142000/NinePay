@@ -95,13 +95,13 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 {
                                     borderColor: error
                                         ? colors.np_error
-                                        : colors.np_border,
+                                        : colors.np_primary + '0D',
                                     borderStyle: error ? 'dashed' : 'solid',
                                     backgroundColor: error
                                         ? colors.np_error + '12'
                                         : isDisabled
                                         ? colors.np_black + '12'
-                                        : colors.np_background_secondary + '66',
+                                        : colors.np_primary + '08',
                                 },
                             ]}
                         >

@@ -4,7 +4,7 @@ import {
     DepositMoneyMutationPayload,
     DepositMoneyResponse,
     DocumentResponse,
-} from '../../../models/content-models/wallet/wallet.model';
+} from '@models/content-models/wallet/wallet.model';
 
 /**
  * deposit money details

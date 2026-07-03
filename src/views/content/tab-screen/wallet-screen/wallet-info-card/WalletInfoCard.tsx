@@ -4,7 +4,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 /**Local Import */
 import { WalletInfoCardStyle as styles } from './WalletInfoCardStyle';
 import { colors, IconProps, ms } from '../../../../../theme';
-import useWalletViewModel from '../../../../../viewmodels/content-viewmodels/useWalletViewModel';
+import useWalletViewModel from '@viewmodels/content-viewmodels/useWalletViewModel';
 import { formatWithCommas } from '../../../../../utils/formatWithCommas';
 
 /**Icons */
@@ -14,12 +14,12 @@ import ViewSlashIcon from '@svgs/view_slash.svg';
 import RupeeIcon from '@svgs/rupee.svg';
 
 /**Components */
-import AnimateView from '../../../../../components/common/animate-view/AnimateView';
-import ServiceCardButton from '../../../../../components/common/service-card-button/ServiceCardButton';
+import AnimateView from '@comp/animate-view/AnimateView';
+import ServiceCardButton from '@comp/service-card-button/ServiceCardButton';
 
 /**Main Export */
 const WalletInfoCard: React.FC = () => {
-    const { isBalanceVisible, handleToggleBalance, services,walletDetails } =
+    const { isBalanceVisible, handleToggleBalance, services, walletDetails } =
         useWalletViewModel();
 
     return (
@@ -73,8 +73,7 @@ const WalletInfoCard: React.FC = () => {
                         <Text style={styles.np_wallet_card_amount}>
                             {isBalanceVisible
                                 ? Number(
-                                      walletDetails?.payInAvailableBalance ??
-                                          0,
+                                      walletDetails?.payInAvailableBalance ?? 0,
                                   )
                                       .toFixed(2)
                                       .replace(/\B(?=(\d{3})+(?!\d))/g, ',')

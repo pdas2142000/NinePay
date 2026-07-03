@@ -129,9 +129,10 @@ const useDepositCashAddToWalletViewModel = () => {
                     showToast('success', 'Deposit Slip uploaded successfully');
                     reset();
                     setTimeout(() => {
+                        reset();
                         navigate('ThankYouScreen', {
                             title: 'Request Submitted',
-                            subtext: `Thanks! We’ve received your add money request. Your reference ID is "${res?.rechargeRequestId}".Please keep this for future reference.`,
+                            subtext: `Thanks! We’ve received your add money request. Your reference ID is "${res?.customeRequestId}".Please keep this for future reference.`,
                             screenName: 'WalletScreen',
                         });
                         setShowModal(false);

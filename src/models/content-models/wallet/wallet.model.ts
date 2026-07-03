@@ -1,6 +1,6 @@
-import { PickerType } from "@comp/custom-date-picker/CustomDatePicker";
-import { Control } from "react-hook-form";
-import { KeyboardTypeOptions } from "react-native";
+import { PickerType } from '@comp/custom-date-picker/CustomDatePicker';
+import { Control } from 'react-hook-form';
+import { KeyboardTypeOptions } from 'react-native';
 
 export type PaymentMode =
     | 'CASH_DEPOSIT'
@@ -25,6 +25,7 @@ export type DepositMoneyMutationPayload = {
 
 export interface DepositMoneyResponse {
     walletRechargeId: string;
+    customeRequestId: string;
     rechargeRequestId: string;
     userId: string;
     walletId: string;
@@ -38,6 +39,7 @@ export type DocumentResponse = {
     receipt: boolean;
     fileName: string;
     rechargeRequestId: string;
+    customeRequestId: string;
 };
 
 export interface WalletBannerProps {
