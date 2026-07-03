@@ -15,6 +15,9 @@ export type TransactionHistoryItem = {
     updatedBalance: number;
     walletId: string | null;
     walletType: 'PAYOUT' | 'PAYIN';
+    Icon?: React.ComponentType | null;
+    size?: number | null;
+    color?: string | null;
 };
 
 export type TransactionHistoryResponse = {
@@ -24,11 +27,7 @@ export type TransactionHistoryResponse = {
     pageSize: number;
     currentPage: number;
     totalElements: number;
-    Icon: any;
-    size: number;
-    color: string;
 };
-
 export interface FilterData {
     minAmount: number | null;
     maxAmount: number | null;

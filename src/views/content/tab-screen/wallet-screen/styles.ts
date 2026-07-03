@@ -124,4 +124,64 @@ export const WalletScreenStyles = StyleSheet.create({
         width: '100%',
         height: '100%',
     },
+
+    /**Transactions Styles */
+    np_list_right_box: {},
+    np_list_icon_box: {
+        width: ms(40),
+        height: ms(40),
+        borderRadius: ms(12),
+        backgroundColor: colors.np_white,
+        borderWidth: ms(1),
+        borderColor: colors.np_text + '0D',
+    },
+    np_dot: {
+        width: ms(4),
+        height: ms(4),
+        borderRadius: ms(3),
+        backgroundColor: colors.np_text + '99',
+    },
+    np_icon_dot: {
+        width: ms(5),
+        height: ms(5),
+        borderRadius: ms(100),
+        backgroundColor: colors.np_text,
+        marginBottom: ms(-2),
+    },
+    np_issue_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(3),
+    },
+    np_issue_date_time: {
+        color: colors.np_text + '99',
+        fontSize: ms(10),
+        fontFamily: fonts.Font_600,
+    },
+    np_list_title: {
+        color: colors.np_text,
+        fontSize: ms(13),
+        fontFamily: fonts.Font_500,
+    },
+    np_list_description: {
+        color: colors.np_text + '99',
+        fontSize: ms(12),
+        fontFamily: fonts.Font_400,
+    },
+    np_amount_box_container: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        gap: ms(5),
+    },
+    np_amount_box_transaction: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+    },
+    np_amount: {
+        color: colors.np_primary,
+        fontSize: ms(14),
+        fontFamily: fonts.Font_600,
+    },
 });

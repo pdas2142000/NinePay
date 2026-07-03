@@ -20,7 +20,7 @@ const useWalletInfoViewModel = () => {
     const { setWalletDetails, walletDetails } = useWallet();
     const { userId } = useAuth();
 
-    useScrollToTopOnFocus(scrollRef);
+    useScrollToTopOnFocus(scrollRef); 
 
     const isWalletApproved = walletDetails?.walletUserStatus === 'APPROVED';
 
@@ -48,19 +48,19 @@ const useWalletInfoViewModel = () => {
             Icon:
                 item.txnStatus === 'FAILED'
                     ? FailedIcon
-                    : item.txnStatus === 'REJECT'
+                    : item.txnStatus === 'REJECTED'
                     ? FailedIcon
                     : item.txnStatus === 'PENDING'
                     ? PendingIcon
-                    : item.txnType === 'CREDIT'
+                    : item.txnStatus === 'SUCCESS' && item.txnType === 'CREDIT'
                     ? ArrowDownIcon
-                    : item.txnType === 'DEBIT'
+                    : item.txnStatus === 'SUCCESS' && item.txnType === 'DEBIT'
                     ? ArrowUpIcon
                     : null,
             size:
                 item.txnStatus === 'FAILED'
                     ? 22
-                    : item.txnStatus === 'REJECT'
+                    : item.txnStatus === 'REJECTED'
                     ? 22
                     : item.txnStatus === 'PENDING'
                     ? 20
@@ -72,13 +72,13 @@ const useWalletInfoViewModel = () => {
             color:
                 item.txnStatus === 'FAILED'
                     ? colors.np_error
-                    : item.txnStatus === 'REJECT'
+                    : item.txnStatus === 'REJECTED'
                     ? colors.np_error
                     : item.txnStatus === 'PENDING'
                     ? colors.np_orange
-                    : item.txnType === 'CREDIT'
+                    : item.txnStatus === 'SUCCESS' && item.txnType === 'CREDIT'
                     ? colors.np_green
-                    : item.txnType === 'DEBIT'
+                    : item.txnStatus === 'SUCCESS' && item.txnType === 'DEBIT'
                     ? colors.np_error
                     : null,
         }),
@@ -115,10 +115,9 @@ const useWalletInfoViewModel = () => {
         refreshing,
         walletDetails,
         isWalletApproved,
-
-        //Transactions history
-        transactionHistoryData: updatedTransactionHistory,
+        updatedTransactionHistory,
         transactionHistoryLoading,
+        transactionHistoryData
     };
 };
 

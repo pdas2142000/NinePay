@@ -27,8 +27,9 @@ const WalletScreen: React.FC = () => {
         refreshing,
         walletDetails,
         isWalletApproved,
-        transactionHistoryData,
+        updatedTransactionHistory,
         transactionHistoryLoading,
+        transactionHistoryData,
     } = useWalletInfoViewModel();
 
     return (
@@ -63,8 +64,9 @@ const WalletScreen: React.FC = () => {
                         {/* Transactions */}
                         <Transactions
                             {...{
-                                transactionHistoryData,
+                                updatedTransactionHistory,
                                 transactionHistoryLoading,
+                                transactionHistoryData,
                             }}
                         />
 
