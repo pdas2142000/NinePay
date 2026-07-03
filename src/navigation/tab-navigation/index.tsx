@@ -8,7 +8,6 @@ export const BottomNavigation: React.FC = () => {
     const { Role } = useAuth();
 
     const isDistributor = Role?.includes('DISTRIBUTOR') ?? false;
-
     const bottomTabScreens = getBottomTabScreens(isDistributor);
 
     return (

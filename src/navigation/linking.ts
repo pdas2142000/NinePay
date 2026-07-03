@@ -2,7 +2,7 @@ import { LinkingOptions } from '@react-navigation/native';
 import { RootStackParamList } from './navigationService';
 
 export const linking: LinkingOptions<RootStackParamList> = {
-    prefixes: ['https://ninepay-deeplinking.vercel.app/'],
+    prefixes: ['https://ninepay-deeplinking.vercel.app/login'],
     config: {
         screens: {
             LoginScreen: 'login',

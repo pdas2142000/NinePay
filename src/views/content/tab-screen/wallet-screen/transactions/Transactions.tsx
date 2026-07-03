@@ -35,7 +35,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                         (transactionHistoryData?.data?.length ?? 0) > 5,
                 }}
             />
-            {transactionHistoryLoading ? (
+            {/* {transactionHistoryLoading ? (
                 <LoaderBox />
             ) : (transactionHistoryData?.data?.length ?? 0) > 0 ? (
                 <View style={styles.np_transactions_list_container}>
@@ -50,13 +50,9 @@ const Transactions: React.FC<TransactionsProps> = ({
                                     initialScale={0.96}
                                     scale={1}
                                     duration={450}
-                                    delay={index * 100} // stagger animation
+                                    delay={index * 100}
                                 >
-                                    {/* <List
-                                        {...{
-                                            Data: item,
-                                        }}
-                                    /> */}
+                                    
                                     <Text>helo</Text>
                                 </AnimateView>
                             );
@@ -68,7 +64,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                         title: 'No transactions found. Your transaction history will appear here once transactions are available',
                     }}
                 />
-            )}
+            )} */}
         </>
     );
 };

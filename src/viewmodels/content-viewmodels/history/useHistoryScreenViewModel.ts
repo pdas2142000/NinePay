@@ -8,6 +8,7 @@ import {
     HistoryType,
     ToggleOption,
 } from '@models/content-models/history/history.modal';
+import { colors } from '../../../theme';
 
 /**Context */
 import { useAuth } from '../../../context/auth-context/AuthContext';
@@ -28,7 +29,6 @@ import ArrowUpIcon from '@svgs/arrow-up.svg';
 import PendingIcon from '@svgs/pending.svg';
 import FailedIcon from '@svgs/circle-cross.svg';
 import ArrowDownIcon from '@svgs/arrow-down.svg';
-import { colors } from '../../../theme';
 
 const defaultFilterData: FilterData = {
     minAmount: null,

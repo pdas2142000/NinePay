@@ -7,6 +7,13 @@ import { useEffect } from 'react';
 import { useWallet } from '@context/wallet-context/WalletContext';
 import { useTransactionHistory } from '../../../services/content/history/history.query';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
+import { colors } from '../../../theme';
+
+/**Iocn */
+import ArrowUpIcon from '@svgs/arrow-up.svg';
+import PendingIcon from '@svgs/pending.svg';
+import FailedIcon from '@svgs/circle-cross.svg';
+import ArrowDownIcon from '@svgs/arrow-down.svg';
 
 const useWalletInfoViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -18,7 +25,7 @@ const useWalletInfoViewModel = () => {
     const isWalletApproved = walletDetails?.walletUserStatus === 'APPROVED';
 
     /**
-     * Wallet Status 
+     * Wallet Status
      */
     const {
         data: walletStatusData,
@@ -34,6 +41,48 @@ const useWalletInfoViewModel = () => {
         isLoading: transactionHistoryLoading,
         refetch: refetchTransactionHistory,
     } = useTransactionHistory({ userId });
+
+    const updatedTransactionHistory = transactionHistoryData?.data?.map(
+        (item) => ({
+            ...item,
+            Icon:
+                item.txnStatus === 'FAILED'
+                    ? FailedIcon
+                    : item.txnStatus === 'REJECT'
+                    ? FailedIcon
+                    : item.txnStatus === 'PENDING'
+                    ? PendingIcon
+                    : item.txnType === 'CREDIT'
+                    ? ArrowDownIcon
+                    : item.txnType === 'DEBIT'
+                    ? ArrowUpIcon
+                    : null,
+            size:
+                item.txnStatus === 'FAILED'
+                    ? 22
+                    : item.txnStatus === 'REJECT'
+                    ? 22
+                    : item.txnStatus === 'PENDING'
+                    ? 20
+                    : item.txnType === 'CREDIT'
+                    ? 25
+                    : item.txnType === 'DEBIT'
+                    ? 25
+                    : null,
+            color:
+                item.txnStatus === 'FAILED'
+                    ? colors.np_error
+                    : item.txnStatus === 'REJECT'
+                    ? colors.np_error
+                    : item.txnStatus === 'PENDING'
+                    ? colors.np_orange
+                    : item.txnType === 'CREDIT'
+                    ? colors.np_green
+                    : item.txnType === 'DEBIT'
+                    ? colors.np_error
+                    : null,
+        }),
+    );
 
     /**
      * Wallet Loading
@@ -68,7 +117,7 @@ const useWalletInfoViewModel = () => {
         isWalletApproved,
 
         //Transactions history
-        transactionHistoryData,
+        transactionHistoryData: updatedTransactionHistory,
         transactionHistoryLoading,
     };
 };

@@ -24,6 +24,9 @@ export type TransactionHistoryResponse = {
     pageSize: number;
     currentPage: number;
     totalElements: number;
+    Icon: any;
+    size: number;
+    color: string;
 };
 
 export interface FilterData {

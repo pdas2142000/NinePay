@@ -114,8 +114,6 @@ export const BiometricProvider = ({
         const subscription = AppState.addEventListener(
             'change',
             (state: AppStateStatus) => {
-                console.log('AppState:', state, 'skipAppLock:', skipAppLock);
-
                 if (state === 'background' && !skipAppLock) {
                     lockApp();
                 }

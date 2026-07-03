@@ -22,6 +22,7 @@ import StatusButton from '@comp/status-button/StatusButton';
 
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';
+import InfoBanner from '@comp/info-banner/InfoBanner';
 
 /*Main export*/
 const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
@@ -120,7 +121,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     value={userResponseData?.fullAddress ?? 'N/A'}
                 />
             </View>
-            <View style={{ marginTop: ms(20) }}>
+            <View style={{ marginTop: ms(20), marginBottom: ms(10) }}>
                 <View style={styles.np_review_header_info}>
                     <Text style={styles.np_review_header_title}>
                         Document Information
@@ -191,31 +192,11 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     })}
                 </View>
             </View>
-            <View style={styles.np_info_footer_box}>
-                <View style={styles.np_info_circle} />
-                <View style={styles.np_info_text_box}>
-                    <Text style={styles.np_info_footer_text}>
-                        Need to make changes?
-                        <Text style={styles.np_info_footer_sub_text}>
-                            {' '}
-                            {''}
-                            if you need to update any details,please{' '}
-                            <Text
-                                style={[
-                                    styles.np_info_footer_text,
-                                    {
-                                        textDecorationLine: 'underline',
-                                        textDecorationColor: colors.np_primary,
-                                    },
-                                ]}
-                            >
-                                go back
-                            </Text>{' '}
-                            to previous step.
-                        </Text>
-                    </Text>
-                </View>
-            </View>
+            <InfoBanner
+                {...{
+                    info: 'Want to change something? Go back to the previous step to edit your details.',
+                }}
+            />
             <View
                 style={[
                     styles.np_footer_wrapper,
@@ -239,7 +220,6 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     }}
                 />
             </View>
-
             <ActionModal
                 {...{
                     isModalVisible: isDocumentReviewModal,
