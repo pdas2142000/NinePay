@@ -45,10 +45,13 @@ const useHistoryScreenViewModel = () => {
     const [filterModal, setFilterModal] = useState<boolean>(false);
     const [filterData, setFilterData] = useState<FilterData>(defaultFilterData);
     const [modalType, setModalType] = useState<string | null>(null);
-    const [selectedHistoryType, setSelectedHistoryType] = useState('SERVICES');
 
     const { userId } = useAuth();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+
+    const [selectedHistoryType, setSelectedHistoryType] = useState<
+        'TRANSACTIONS' | 'SERVICES'
+    >('TRANSACTIONS');
 
     /**
      * Transaction History
@@ -136,7 +139,7 @@ const useHistoryScreenViewModel = () => {
      * On Change
      * @param id
      */
-    const onChange = (id: string) => {
+    const onChange = (id: any) => {
         setSelectedHistoryType(id);
     };
 
@@ -164,8 +167,7 @@ const useHistoryScreenViewModel = () => {
      */
     useFocusEffect(
         useCallback(() => {
-            setSelectedType('PAYIN');
-            setSelectedHistoryType('SERVICES');
+            setSelectedHistoryType('TRANSACTIONS');
         }, []),
     );
 

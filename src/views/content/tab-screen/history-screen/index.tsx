@@ -19,7 +19,6 @@ import HistoryFilterContent from '../../../../components/modal-content/history-f
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
 import IconButton from '@comp/icon-button/IconButton';
-import ToggleButton from '@comp/toggle-button/ToggleButton';
 import ActionModal from '@comp/action-modal/ActionModal';
 import NotFound from '@comp/not-found/NotFound';
 import DropdownContent from '../../../../components/modal-content/dropdown-content/DropdownContent';
@@ -32,6 +31,7 @@ import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
 import DownIcon from '@svgs/fill-down.svg';
 import RupeeIcon from '@svgs/rupee.svg';
+import ToggleButton from '@comp/toggle-button/ToggleButton';
 
 /**Main Export */
 const HistoryScreen: React.FC = () => {

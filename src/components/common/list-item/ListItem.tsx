@@ -5,6 +5,7 @@ import React from 'react';
 /**Local Import */
 import { ListItemStyles as styles } from './styles';
 import { colors, IconProps } from '../../../theme';
+import ImageBox from '@comp/image-box/ImageBox';
 
 /**Types */
 interface ListItemProps {
@@ -26,6 +27,13 @@ const ListItem: React.FC<ListItemProps> = ({
     const Icon = data?.Icon;
     const size = data?.size ?? 20;
     const color = data?.color ?? colors.np_primary;
+    const SourceType =
+        data?.SourceType === 'ADMIN_CREDIT' ||
+        data?.SourceType === 'ADMIN_DEBIT'
+            ? 'ADMIN'
+            : data?.sourceType;
+
+    console.log('SourceType', SourceType);
 
     return (
         <TouchableOpacity
@@ -37,6 +45,18 @@ const ListItem: React.FC<ListItemProps> = ({
             {isLeftBoxShow && Icon && (
                 <View style={styles.np_list_icon_box}>
                     <Icon {...IconProps(size)} fill={color} />
+                    {SourceType === 'ADMIN' && (
+                        <View style={styles.np_cover_box}>
+                            <View style={styles.np_badge}>
+                                <ImageBox
+                                    {...{
+                                        source: require('@images/Logo.png'),
+                                        resizeMode: 'contain',
+                                    }}
+                                />
+                            </View>
+                        </View>
+                    )}
                 </View>
             )}
             {children}

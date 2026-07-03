@@ -95,7 +95,6 @@ const TransactionDetailsScreen: React.FC = () => {
                             ) {
                                 return null;
                             }
-
                             // Render the row for other items
                             return (
                                 <View
@@ -112,7 +111,6 @@ const TransactionDetailsScreen: React.FC = () => {
                                     <Text style={styles.np_label}>
                                         {item.label}
                                     </Text>
-
                                     <View style={styles.np_value_container}>
                                         <Text
                                             selectable={item.isCopy === true}

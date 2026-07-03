@@ -1,14 +1,12 @@
 import useScrollHandler from '@hooks/useScrollHandler';
 import { useRoute } from '@react-navigation/native';
-import { formatDate } from '../../../utils';
+import { formatDate, formatText } from '../../../utils';
 import { colors } from '../../../theme';
 
 const TransactionDetailsViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { params } = useRoute<any>();
     const TransactionDetails = params?.Data || {};
-
-    console.log('object', TransactionDetails);
 
     const transactionDetailsArray = [
         {
@@ -18,7 +16,7 @@ const TransactionDetailsViewModel = () => {
         },
         {
             label: 'Status',
-            value: TransactionDetails.txnStatus,
+            value: formatText(TransactionDetails.txnStatus),
             textColor:
                 TransactionDetails.txnStatus === 'SUCCESS'
                     ? colors.np_green
@@ -26,11 +24,11 @@ const TransactionDetailsViewModel = () => {
         },
         {
             label: 'Source',
-            value: TransactionDetails.sourceType,
+            value: formatText(TransactionDetails.sourceType),
         },
         {
             label: 'Wallet Type',
-            value: TransactionDetails.walletType,
+            value: formatText(TransactionDetails.walletType),
         },
         {
             label: 'Amount',
@@ -42,7 +40,7 @@ const TransactionDetailsViewModel = () => {
         },
         {
             label: 'Remarks',
-            value: TransactionDetails.remarks,
+            value: formatText(TransactionDetails.remarks),
         },
     ];
 
