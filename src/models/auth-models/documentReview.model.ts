@@ -39,7 +39,7 @@ export interface UserDocumentsResponse {
 export interface UserReviewResponse {
     active: boolean;
     activePackageId: string | null;
-    aadharNumber: string;
+    aadhaarNumber: string;
     city: string;
     createdAt: string; // Or Date if you parse it
     declarationAccepted: boolean;
