@@ -25,7 +25,7 @@ const ChangePasswordScreen: React.FC<ChangePasswordScreenProps> = ({
         <AuthLayout
             {...{
                 title: 'Change Password',
-                subText: 'Enter your new password and confirm password',
+                subText: 'Enter your new password and confirm your password',
                 isGoback: true,
             }}
         >

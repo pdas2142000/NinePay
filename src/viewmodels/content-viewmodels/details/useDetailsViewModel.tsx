@@ -12,6 +12,7 @@ import {
     useGetUserInformation,
 } from '@services/auth/auth.query';
 import { DocumentDataType } from '@models/auth-models/documentReview.model';
+import { useWallet } from '@context/wallet-context/WalletContext';
 
 const useDetailsViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -23,9 +24,9 @@ const useDetailsViewModel = () => {
         null,
     );
 
-    console.log('object', isDocumentReviewModal);
-
     const { userId } = useAuth();
+    const {walletDetails} = useWallet()
+    console.log("object", walletDetails?.walletSubmissionId)
 
     const { data: userResponseData } = useGetUserInformation(userId ?? '');
     const { data: uplodedDocumentsData } = useGetUserDocuments(userId ?? '');
