@@ -11,6 +11,7 @@ import { DocumentData, userInfo } from '@screens/auth/register-sccreen/helper';
 import ImageBox from '@comp/image-box/ImageBox';
 import Spinner from '@comp/spinner/Spinner';
 import EyeIcon from '@svgs/eye.svg';
+import { formatText } from '../../../../../utils';
 
 interface PersonalDetailsProps {
     userResponseData?: UserReviewResponse;
@@ -66,7 +67,7 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                 <View style={styles.np_document_review_body_info}>
                     <UserInfoBox
                         label={'Role'}
-                        value={Data?.role.toLocaleLowerCase() ?? 'N/A'}
+                        value={formatText(Data?.role) ?? 'N/A'}
                     />
                     <UserInfoBox
                         label={'PAN Card'}
@@ -85,12 +86,12 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                     <UserInfoBox label={'State'} value={Data?.state ?? 'N/A'} />
                     <UserInfoBox
                         label={'District'}
-                        value={Data?.city ?? 'N/A'}
+                        value={formatText(Data?.city) ?? 'N/A'}
                     />
                 </View>
                 <UserInfoBox
                     label={'Address'}
-                    value={Data?.fullAddress ?? 'N/A'}
+                    value={formatText(Data?.fullAddress) ?? 'N/A'}
                 />
             </View>
             <View style={{ marginTop: ms(20), marginBottom: ms(10) }}>
@@ -121,12 +122,7 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                                         />
                                     </View>
                                     <View>
-                                        <Text
-                                            style={[
-                                                styles.np_info_text,
-                                                { textTransform: 'uppercase' },
-                                            ]}
-                                        >
+                                        <Text style={[styles.np_info_text]}>
                                             {item?.lable}
                                         </Text>
                                         <Text style={styles.np_info_label}>

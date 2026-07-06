@@ -8,6 +8,7 @@ import {
     DocumentDataType,
     UploadDocumentType,
 } from '../../../models/auth-models/documentReview.model';
+import { formatText } from '../../../utils/formatText';
 
 interface RoleType {
     id: string;
@@ -77,7 +78,7 @@ export type UserResponseData = {
 export const userInfo = (data: UserResponseData): UserInfoType[] => [
     {
         id: 1,
-        value: data?.fullName ?? 'N/A',
+        value: formatText(data?.fullName) ?? 'N/A',
         icon: UserIcon,
     },
     {

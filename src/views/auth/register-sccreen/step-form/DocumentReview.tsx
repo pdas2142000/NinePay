@@ -99,7 +99,7 @@ const DocumentReview: React.FC<DocumentReviewProps> = ({ prevStep }) => {
                     />
                     <UserInfoBox
                         label={'Aadhar Card'}
-                        value={userResponseData?.aadharNumber ?? 'N/A'}
+                        value={userResponseData?.aadhaarNumber ?? 'N/A'}
                     />
                 </View>
                 <View style={styles.np_document_review_body_info}>

@@ -1,12 +1,18 @@
+/**React Imports */
 import React from 'react';
+import { View } from 'react-native';
+
+/**Local Import */
 import { DetailsScreenStyles as styles } from './styles';
+import PersonalDetails from './personal-details/PersonalDetails';
 import useDetailsViewModel from '@viewmodels/content-viewmodels/details/useDetailsViewModel';
+
+/**Components */
 import ContentLayout from '@layout/content-layout/ContentLayout';
 import ToggleButton from '@comp/toggle-button/ToggleButton';
-import PersonalDetails from './personal-details/PersonalDetails';
 import ActionModal from '@comp/action-modal/ActionModal';
-import { Text, View } from 'react-native';
 import PreviewImageBox from '../../../../components/modal-content/preview-image-box/PreviewImageBox';
+import ShopDetails from './shop-details/ShopDetails';
 
 const DetailsScreen: React.FC = () => {
     const {
@@ -31,7 +37,7 @@ const DetailsScreen: React.FC = () => {
         <>
             <ContentLayout
                 {...{
-                    screenName: 'Help Center',
+                    screenName: 'Details',
                     onScroll: onScroll,
                     scrollY: scrollY,
                     scrollRef: scrollRef,
@@ -58,7 +64,7 @@ const DetailsScreen: React.FC = () => {
                         }}
                     />
                 ) : (
-                    <Text>helo</Text>
+                    <ShopDetails />
                 )}
             </ContentLayout>
             <ActionModal
