@@ -73,4 +73,11 @@ export const queryKeys = {
      * @returns
      */
     UserKycDetails: (userId: string) => ['user_kyc_details', userId] as const,
+
+    /**
+     * Wallet Info Related Query Keys
+     * @param userId
+     */
+    WalletInfoKey: (submissionId: string) =>
+        ['wallet_info', submissionId] as const,
 };

@@ -2,6 +2,9 @@
 import UserIcon from '@svgs/user.svg';
 import PhoneCallIcon from '@svgs/register/phone-call.svg';
 import EmailIcon from '@svgs/register/email.svg';
+import UserShopOutline from '@svgs/user_shop_outline.svg';
+import ShopRegistration from '@svgs/user-id.svg';
+import StatusBadge from '@svgs/status_badge.svg';
 
 /*Types*/
 import {
@@ -74,22 +77,41 @@ export type UserResponseData = {
     fullName: string;
     phone: string;
     email: string;
+    businessDetails: {
+        businessName?: string;
+        businessRegistrationNumber?: string;
+    };
+    submissionStatus: string;
 };
-export const userInfo = (data: UserResponseData): UserInfoType[] => [
+export const userInfo = (
+    data: UserResponseData,
+    type?: string,
+): UserInfoType[] => [
     {
         id: 1,
-        value: formatText(data?.fullName) ?? 'N/A',
-        icon: UserIcon,
+        value:
+            type === 'shop'
+                ? formatText(data?.businessDetails?.businessName) || 'N/A'
+                : formatText(data?.fullName) || 'N/A',
+        icon: type === 'shop' ? UserShopOutline : UserIcon,
     },
     {
         id: 2,
-        value: data?.phone ?? 'N/A',
-        icon: PhoneCallIcon,
+        value:
+            type === 'shop'
+                ? formatText(
+                      data?.businessDetails?.businessRegistrationNumber,
+                  ) || 'N/A'
+                : data?.phone ?? 'N/A',
+        icon: type === 'shop' ? ShopRegistration : PhoneCallIcon,
     },
     {
         id: 3,
-        value: data?.email ?? 'N/A',
-        icon: EmailIcon,
+        value:
+            type === 'shop'
+                ? formatText(data?.submissionStatus)
+                : data?.email ?? 'N/A',
+        icon: type === 'shop' ? StatusBadge : EmailIcon,
     },
 ];
 

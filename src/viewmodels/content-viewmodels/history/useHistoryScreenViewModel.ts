@@ -73,6 +73,8 @@ const useHistoryScreenViewModel = () => {
                     : colors.np_error,
         }));
 
+    console.log('updatedTransactionHistory', updatedTransactionHistory);
+
     /**
      * Pull to Refresh
      */

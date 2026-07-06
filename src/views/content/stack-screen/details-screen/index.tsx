@@ -31,6 +31,7 @@ const DetailsScreen: React.FC = () => {
         openModal,
         extractArratDocument,
         documentId,
+        WalletInfo,
     } = useDetailsViewModel();
 
     return (
@@ -64,7 +65,11 @@ const DetailsScreen: React.FC = () => {
                         }}
                     />
                 ) : (
-                    <ShopDetails />
+                    <ShopDetails
+                        {...{
+                            WalletInfo,
+                        }}
+                    />
                 )}
             </ContentLayout>
             <ActionModal

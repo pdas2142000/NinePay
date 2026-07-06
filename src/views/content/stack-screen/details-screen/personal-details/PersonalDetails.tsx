@@ -40,7 +40,7 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
             <View style={styles.np_document_review}>
                 <View style={styles.np_document_view}>
                     {userResponseData &&
-                        userInfo(Data)?.map((item, index) => {
+                        userInfo(Data as any)?.map((item, index) => {
                             const Icon = item.icon;
                             return (
                                 <View key={index} style={styles.np_info_box}>

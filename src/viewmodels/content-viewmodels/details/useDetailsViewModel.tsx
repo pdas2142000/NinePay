@@ -1,21 +1,35 @@
-import useScrollHandler from '@hooks/useScrollHandler';
+/**React Imports */
+import { useCallback, useMemo, useState } from 'react';
+
+/**Local Imports */
 import {
     DetailsToggleOption,
     DetailsType,
 } from '@models/content-models/details/details.model';
-import { useCallback, useMemo, useState } from 'react';
+import { DocumentDataType } from '@models/auth-models/documentReview.model';
+
+/**Hooks */
+import useScrollHandler from '@hooks/useScrollHandler';
+
+/**Liabary */
 import { useFocusEffect } from '@react-navigation/native';
+
+/**Context */
 import { useAuth } from '@context/auth-context/AuthContext';
+import { useWallet } from '@context/wallet-context/WalletContext';
+
+/**Services */
 import {
     useGetSingleDocument,
     useGetUserDocuments,
     useGetUserInformation,
 } from '@services/auth/auth.query';
-import { DocumentDataType } from '@models/auth-models/documentReview.model';
-import { useWallet } from '@context/wallet-context/WalletContext';
+import { useWalletInfo } from '@services/content/wallet/wallet.query';
 
+/**Main export  */
 const useDetailsViewModel = () => {
-    const { scrollY, onScroll, scrollRef } = useScrollHandler();
+    const { onScroll, scrollRef, scrollY } = useScrollHandler();
+
     const [selectedType, setSelectedType] = useState<DetailsType>('MY_DETAILS');
     const [documentId, setDocumentId] = useState<string | null>(null);
     const [isDocumentReviewModal, setIsDocumentReviewModal] =
@@ -24,15 +38,21 @@ const useDetailsViewModel = () => {
         null,
     );
 
+    /**Context */
     const { userId } = useAuth();
-    const {walletDetails} = useWallet()
-    console.log("object", walletDetails?.walletSubmissionId)
+    const { walletDetails } = useWallet();
 
+    /**Services */
     const { data: userResponseData } = useGetUserInformation(userId ?? '');
     const { data: uplodedDocumentsData } = useGetUserDocuments(userId ?? '');
     const { data: singleDocumentData, isPending } = useGetSingleDocument(
         documentId ?? '',
     );
+    const { data: WalletInfo } = useWalletInfo(
+        walletDetails?.walletSubmissionId ?? '',
+    );
+
+    console.log('WalletInfo', WalletInfo);
 
     /**
      * Extract Uploaded Documents
@@ -89,6 +109,7 @@ const useDetailsViewModel = () => {
         singleDocumentData,
         isPending,
         documentId,
+        WalletInfo
     };
 };
 

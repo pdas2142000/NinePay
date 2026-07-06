@@ -1,10 +1,11 @@
-import { useMutation } from '@tanstack/react-query';
-import { DepositMenuallyDetails, DepositSlip } from './wallet.api';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { DepositMenuallyDetails, DepositSlip, walletInfo } from './wallet.api';
 import {
     DepositMoneyMutationPayload,
     DepositMoneyResponse,
     DocumentResponse,
 } from '@models/content-models/wallet/wallet.model';
+import { queryKeys } from '@services/config/queryKeys';
 
 /**
  * deposit money details
@@ -26,5 +27,12 @@ export const useDepositRecipt = () => {
     return useMutation<DocumentResponse, Error, any>({
         mutationFn: ({ data, requestId, docType }) =>
             DepositSlip(data, requestId, docType),
+    });
+};
+
+export const useWalletInfo = (submissionId: string | null) => {
+    return useQuery({
+        queryKey: queryKeys.WalletInfoKey(submissionId ?? ''),
+        queryFn: () => walletInfo(submissionId),
     });
 };

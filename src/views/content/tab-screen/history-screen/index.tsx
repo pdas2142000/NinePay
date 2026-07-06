@@ -113,87 +113,99 @@ const HistoryScreen: React.FC = () => {
                             data={updatedTransactionHistory || []}
                             keyExtractor={(item) => item?.txnId?.toString()}
                             showsVerticalScrollIndicator={false}
-                            renderItem={({ item }) => (
-                                <ListItem
-                                    {...{
-                                        onPress: () => {
-                                            navigate(
-                                                'TransactionDetailsScreen',
-                                                {
-                                                    Data: item,
-                                                },
-                                            );
-                                        },
-                                        data: item,
-                                        isLeftBoxShow: true,
-                                    }}
-                                >
-                                    <ListItemData
+                            renderItem={({ item }) => {
+                                console.log('renderItem', item);
+                                return (
+                                    <ListItem
                                         {...{
-                                            title: item?.walletType,
-                                            discription: item?.txnCustomId,
-                                            lineNo: 1,
-                                            type: 'history',
-                                            other: `${item?.txnType} ${item?.txnStatus}`,
+                                            onPress: () => {
+                                                navigate(
+                                                    'TransactionDetailsScreen',
+                                                    {
+                                                        Data: item,
+                                                    },
+                                                );
+                                            },
+                                            data: item,
+                                            isLeftBoxShow: true,
                                         }}
                                     >
-                                        <View style={styles.np_list_right_box}>
+                                        <ListItemData
+                                            {...{
+                                                title: item?.walletType,
+                                                discription: item?.txnCustomeId,
+                                                lineNo: 1,
+                                                type: 'history',
+                                                other: `${item?.txnType} ${item?.txnStatus}`,
+                                            }}
+                                        >
                                             <View
-                                                style={
-                                                    styles.np_amount_box_container
-                                                }
+                                                style={styles.np_list_right_box}
                                             >
                                                 <View
-                                                    style={styles.np_amount_box}
+                                                    style={
+                                                        styles.np_amount_box_container
+                                                    }
                                                 >
-                                                    <RupeeIcon
-                                                        {...IconProps(10)}
-                                                        fill={
-                                                            item?.color ??
-                                                            colors.np_primary
+                                                    <View
+                                                        style={
+                                                            styles.np_amount_box
                                                         }
+                                                    >
+                                                        <RupeeIcon
+                                                            {...IconProps(10)}
+                                                            fill={
+                                                                item?.color ??
+                                                                colors.np_primary
+                                                            }
+                                                        />
+                                                        <Text
+                                                            style={[
+                                                                styles.np_amount,
+                                                                {
+                                                                    color:
+                                                                        item?.color ??
+                                                                        colors.np_primary,
+                                                                },
+                                                            ]}
+                                                        >
+                                                            {formatWithCommas(
+                                                                item?.amount ??
+                                                                    0,
+                                                            )}
+                                                        </Text>
+                                                    </View>
+                                                </View>
+                                                <View
+                                                    style={styles.np_issue_box}
+                                                >
+                                                    <Text
+                                                        style={
+                                                            styles.np_issue_date_time
+                                                        }
+                                                    >
+                                                        {dateFormatter(
+                                                            item?.createdAt,
+                                                        )}
+                                                    </Text>
+                                                    <View
+                                                        style={styles.np_dot}
                                                     />
                                                     <Text
-                                                        style={[
-                                                            styles.np_amount,
-                                                            {
-                                                                color:
-                                                                    item?.color ??
-                                                                    colors.np_primary,
-                                                            },
-                                                        ]}
+                                                        style={
+                                                            styles.np_issue_date_time
+                                                        }
                                                     >
-                                                        {formatWithCommas(
-                                                            item?.amount ?? 0,
+                                                        {timeFormatter(
+                                                            item?.createdAt,
                                                         )}
                                                     </Text>
                                                 </View>
                                             </View>
-                                            <View style={styles.np_issue_box}>
-                                                <Text
-                                                    style={
-                                                        styles.np_issue_date_time
-                                                    }
-                                                >
-                                                    {dateFormatter(
-                                                        item?.createdAt,
-                                                    )}
-                                                </Text>
-                                                <View style={styles.np_dot} />
-                                                <Text
-                                                    style={
-                                                        styles.np_issue_date_time
-                                                    }
-                                                >
-                                                    {timeFormatter(
-                                                        item?.createdAt,
-                                                    )}
-                                                </Text>
-                                            </View>
-                                        </View>
-                                    </ListItemData>
-                                </ListItem>
-                            )}
+                                        </ListItemData>
+                                    </ListItem>
+                                );
+                            }}
                             scrollEnabled={false}
                             itemSpacing={15}
                         />
