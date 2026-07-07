@@ -7,23 +7,23 @@ import { TrackRequestScreenStyles as styles } from './styles';
 import TicketListSkeleton from './ticket-request-skeleton/TicketRequestSkeleton';
 import { colors, IconProps } from '../../../../theme';
 import TrackRequestFiletrContent from '../../../../components/modal-content/trackRequest-filter-content/TrackRequestFiletrContent';
-import { navigate } from '../../../../navigation/navigationService';
-import { formatDate, formatText } from '../../../../utils';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import IconButton from '@comp/icon-button/IconButton';
 import ActionModal from '@comp/action-modal/ActionModal';
-import ListItem from '@comp/list-item/ListItem';
-import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
 
 /**Icons */
 import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
-import ListItemData from '@comp/listItem-data/ListItemData';
-import PluseButton from '@comp/pluse-button/PluseButton';
 import DataStateWrapper from '@comp/view-state/ViewState';
 import NotFound from '@comp/not-found/NotFound';
+import ToggleButton from '@comp/toggle-button/ToggleButton';
+
+/**Service */
+import SupportRequestData from './SupportRequestData';
+import RechargeRequestData from './RechargeRequestData';
+import WithdrawRequestData from './WithdrawRequestData';
 
 const TrackRequestScreen: React.FC = () => {
     const {
@@ -45,6 +45,12 @@ const TrackRequestScreen: React.FC = () => {
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
+        ToggleData,
+        activeToggle,
+        setActiveToggle,
+        PagedRechargeRequestData,
+        isDataLength,
+        PagedWithdrawRequestData,
     } = useTrackRequestViewModel();
 
     return (
@@ -93,61 +99,51 @@ const TrackRequestScreen: React.FC = () => {
                             )}
                         </>
                     ),
+                    headerBottomContent: (
+                        <ToggleButton
+                            options={ToggleData}
+                            value={activeToggle}
+                            onChange={setActiveToggle}
+                        />
+                    ),
                 }}
             >
-                <DataStateWrapper 
+                <DataStateWrapper
                     isLoading={isLoading}
                     isError={isError}
-                    isEmpty={AllTicketsData?.length === 0}
+                    isEmpty={isDataLength}
                     loadingComponent={<TicketListSkeleton />}
                     emptyComponent={
                         <NotFound
                             {...{
-                                title: 'No ticket requests found. Create a support request whenever you need help, and track its progress here.',
+                                title: 'No requests found. Create a new request whenever you need assistance, and track its progress here.',
                                 containerStyle: styles.np_empty_container,
                             }}
                         />
                     }
                 >
-                    <AnimatedFlatList
-                        data={AllTicketsData || []}
-                        keyExtractor={(item) => item?.ticketId?.toString()}
-                        showsVerticalScrollIndicator={false}
-                        renderItem={({ item }) => (
-                            <ListItem
-                                {...{
-                                    onPress: () => {
-                                        navigate('TrackRequestSingleScreen', {
-                                            id: item?.ticketId,
-                                            ref: item?.ticketRef,
-                                        });
-                                    },
-                                }}
-                            >
-                                <ListItemData
-                                    {...{
-                                        title: formatText(item?.category),
-                                        discription: formatText(
-                                            item?.subCategory,
-                                        ),
-                                        dateTime: formatDate(
-                                            item?.createdAt,
-                                            'Do MMMM YYYY',
-                                        ),
-                                    }}
-                                >
-                                    <PluseButton
-                                        {...{
-                                            color: getStatusColor(item?.status),
-                                            value: formatText(item?.status),
-                                        }}
-                                    />
-                                </ListItemData>
-                            </ListItem>
-                        )}
-                        scrollEnabled={false}
-                        itemSpacing={15}
-                    />
+                    {activeToggle === 'SUPPORT' ? (
+                        <SupportRequestData
+                            {...{
+                                AllTicketsData,
+                                getStatusColor,
+                            }}
+                        />
+                    ) : activeToggle === 'RECHARGE' ? (
+                        <RechargeRequestData
+                            {...{
+                                PagedRechargeRequestData,
+                                getStatusColor,
+                            }}
+                        />
+                    ) : (
+                        <WithdrawRequestData
+                            {...{
+                                PagedWithdrawRequestData,
+                                getStatusColor,
+                            }}
+                        />
+                    )}
                 </DataStateWrapper>
             </ContentLayout>
             <ActionModal

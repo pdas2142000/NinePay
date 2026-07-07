@@ -23,7 +23,7 @@ const ListItemData: React.FC<listItemDataProps> = ({ children, ...data }) => {
                 <View style={styles.np_list_left_inner_box}>
                     {data?.title && (
                         <Text style={styles.np_list_left_text}>
-                            {data?.title.toLowerCase() ?? ''}
+                            {data?.title ?? ''}
                         </Text>
                     )}
                     {data?.other && (

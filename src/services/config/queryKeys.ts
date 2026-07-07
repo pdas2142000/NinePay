@@ -1,4 +1,7 @@
-import { TrackRequestFilterData } from '@models/content-models/track-request/trackRequest.model';
+import {
+    RequestTabType,
+    TrackRequestFilterData,
+} from '@models/content-models/track-request/trackRequest.model';
 import { FilterData } from '@models/content-models/history/history.modal';
 
 /**
@@ -41,8 +44,17 @@ export const queryKeys = {
      * @param userId
      * @returns
      */
-    TrackRequestKey: (userId: string, filterData?: TrackRequestFilterData) =>
-        ['track_request', userId, filterData] as const,
+    TrackRequestKey: (
+        userId: string,
+        filterData?: TrackRequestFilterData,
+        activeToggle?: RequestTabType,
+    ) =>
+        [
+            'track_request',
+            userId,
+            filterData,
+            activeToggle === 'SUPPORT',
+        ] as const,
     TrackRequestBaseKey: (userId: string) => ['track_request', userId] as const,
 
     /**
@@ -80,4 +92,42 @@ export const queryKeys = {
      */
     WalletInfoKey: (submissionId: string) =>
         ['wallet_info', submissionId] as const,
+
+    /**
+     * Track recharge Request Related Query Keys
+     * @param userId
+     * @returns
+     */
+    TrackRechargeRequestKey: (
+        userId: string,
+        filterData?: TrackRequestFilterData,
+        activeToggle?: RequestTabType,
+    ) =>
+        [
+            'track_recharge_request',
+            userId,
+            filterData,
+            activeToggle === 'RECHARGE',
+        ] as const,
+    TrackRechargeRequestBaseKey: (userId: string) =>
+        ['track_recharge_request', userId] as const,
+
+    /**
+     * Track withdraw Request Related Query Keys
+     * @param userId
+     * @returns
+     */
+    TrackWithdrawRequestKey: (
+        userId: string,
+        filterData?: TrackRequestFilterData,
+        activeToggle?: RequestTabType,
+    ) =>
+        [
+            'track_withdraw_request',
+            userId,
+            filterData,
+            activeToggle === 'WITHDRAW',
+        ] as const,
+    TrackWithdrawRequestBaseKey: (userId: string) =>
+        ['track_withdraw_request', userId] as const,
 };

@@ -1,10 +1,15 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import {
     getAttachment,
+    getRechargeRequest,
     getSingleTicketRequest,
     getTicketRequest,
+    getWithdrawRequest,
 } from './trackRequest.api';
-import { TrackRequestFilterData } from '@models/content-models/track-request/trackRequest.model';
+import {
+    RequestTabType,
+    TrackRequestFilterData,
+} from '@models/content-models/track-request/trackRequest.model';
 import { queryKeys } from '../../../services/config/queryKeys';
 import { SingleTicketDetailsResponse } from '@models/content-models/track-request/TrackRequestSingle.model';
 
@@ -17,12 +22,17 @@ import { SingleTicketDetailsResponse } from '@models/content-models/track-reques
 export const useTrackRequest = (
     userId: string | null,
     filterData: TrackRequestFilterData,
+    activeToggle: RequestTabType,
 ) => {
     return useInfiniteQuery({
-        queryKey: queryKeys.TrackRequestKey(userId ?? '', filterData),
+        queryKey: queryKeys.TrackRequestKey(
+            userId ?? '',
+            filterData,
+            activeToggle,
+        ),
         queryFn: ({ pageParam }: { pageParam: number }) =>
             getTicketRequest(userId!, filterData, pageParam),
-        enabled: !!userId,
+        enabled: !!userId && activeToggle === 'SUPPORT',
         initialPageParam: 0,
         getNextPageParam: (lastPage) => {
             const currentPage = lastPage?.currentPage ?? 0;
@@ -56,5 +66,64 @@ export const useAttachment = (ticketId: string) => {
         queryKey: queryKeys.AttachmentKey(ticketId),
         queryFn: () => getAttachment(ticketId),
         enabled: !!ticketId,
+    });
+};
+
+/**
+ * Fetch support tickets with infinite pagination.
+ * @param userId
+ * @param filterData
+ * @returns
+ */
+export const useRechargeRequest = (
+    userId: string | null,
+    filterData: TrackRequestFilterData,
+    activeToggle: RequestTabType,
+) => {
+    return useInfiniteQuery({
+        queryKey: queryKeys.TrackRechargeRequestKey(
+            userId ?? '',
+            filterData,
+            activeToggle,
+        ),
+        queryFn: ({ pageParam }: { pageParam: number }) =>
+            getRechargeRequest(userId!, filterData, pageParam),
+        enabled: !!userId && activeToggle === 'RECHARGE',
+        initialPageParam: 0,
+        getNextPageParam: (lastPage) => {
+            const currentPage = lastPage?.pageable?.pageNumber ?? 0;
+            const totalPages = lastPage.pageable?.pageSize;
+
+            return currentPage + 1 < totalPages ? currentPage + 1 : undefined;
+        },
+    });
+};
+
+/**
+ * Fetch withdrawal requests with infinite pagination.
+ * @param userId
+ * @param filterData
+ * @returns
+ */
+export const useWithdrawRequest = (
+    userId: string | null,
+    filterData: TrackRequestFilterData,
+    activeToggle: RequestTabType,
+) => {
+    return useInfiniteQuery({
+        queryKey: queryKeys.TrackWithdrawRequestKey(
+            userId ?? '',
+            filterData,
+            activeToggle,
+        ),
+        queryFn: ({ pageParam }: { pageParam: number }) =>
+            getWithdrawRequest(userId!, filterData, pageParam),
+        enabled: !!userId && activeToggle === 'WITHDRAW',
+        initialPageParam: 0,
+        getNextPageParam: (lastPage) => {
+            const currentPage = lastPage?.pageNumber ?? 0;
+            const totalPages = lastPage.pageSize;
+            return currentPage + 1 < totalPages ? currentPage + 1 : undefined;
+        },
     });
 };

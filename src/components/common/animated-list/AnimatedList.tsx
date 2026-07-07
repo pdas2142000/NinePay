@@ -1,6 +1,5 @@
 import React, { memo } from 'react';
 import { FlatList, FlatListProps } from 'react-native';
-import AnimateView from '../animate-view/AnimateView';
 
 type Props<T> = FlatListProps<T> & {
     animationEnabled?: boolean;
@@ -10,7 +9,6 @@ type Props<T> = FlatListProps<T> & {
 
 function AnimatedFlatListComponent<T>({
     animationEnabled = true,
-    animationDelay = 100,
     renderItem,
     itemSpacing = 10,
     ...rest
@@ -32,16 +30,7 @@ function AnimatedFlatListComponent<T>({
                 }
 
                 return (
-                    <AnimateView
-                        translateY={20}
-                        opacityValue={1}
-                        initialScale={0.96}
-                        scale={1}
-                        duration={450}
-                        delay={info.index * animationDelay}
-                    >
-                        {content}
-                    </AnimateView>
+                    <React.Fragment key={info.index}>{content}</React.Fragment>
                 );
             }}
         />

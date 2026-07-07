@@ -1,8 +1,10 @@
 import { makeRequest } from '@comp/make-request/MakeRequest';
 import {
+    RechargeRequestResponse,
     SupportTicketListResponse,
     TrackRequestFilterData,
-} from '../../../models/content-models/track-request/trackRequest.model';
+    WithdrawRequestResponse,
+} from '@models/content-models/track-request/trackRequest.model';
 import { formatDate } from '../../../utils';
 import { SingleTicketDetailsResponse } from '../../../models/content-models/track-request/TrackRequestSingle.model';
 
@@ -62,5 +64,71 @@ export const getAttachment = async (id: string): Promise<string> => {
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/support/${id}/presigned-url`,
+    });
+};
+
+/**
+ * Recharge request API
+ * @param userId
+ * @param filterData
+ * @param pageParam
+ * @returns
+ */
+export const getRechargeRequest = async (
+    userId: string,
+    filterData: TrackRequestFilterData,
+    pageParam: number,
+): Promise<RechargeRequestResponse> => {
+    return makeRequest<RechargeRequestResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/wallet/recharge/details/${userId}/all`,
+        params: {
+            // ...(filterData?.status && {
+            //     status: filterData.status,
+            // }),
+            // ...(filterData?.startDate && {
+            //     startDate: formatDate(filterData.startDate, 'YYYY-MM-DD'),
+            // }),
+            // ...(filterData?.endDate && {
+            //     endDate: formatDate(filterData.endDate, 'YYYY-MM-DD'),
+            // }),
+            // ...(filterData?.category && { category: filterData.category }),
+            size: '10',
+            page: pageParam,
+        },
+    });
+};
+
+/**
+ * Recharge request API
+ * @param userId
+ * @param filterData
+ * @param pageParam
+ * @returns
+ */
+export const getWithdrawRequest = async (
+    userId: string,
+    filterData: TrackRequestFilterData,
+    pageParam: number,
+): Promise<WithdrawRequestResponse> => {
+    return makeRequest<WithdrawRequestResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/wallet/withdraw/${userId}/all`,
+        params: {
+            // ...(filterData?.status && {
+            //     status: filterData.status,
+            // }),
+            // ...(filterData?.startDate && {
+            //     startDate: formatDate(filterData.startDate, 'YYYY-MM-DD'),
+            // }),
+            // ...(filterData?.endDate && {
+            //     endDate: formatDate(filterData.endDate, 'YYYY-MM-DD'),
+            // }),
+            // ...(filterData?.category && { category: filterData.category }),
+            size: '10',
+            page: pageParam,
+        },
     });
 };
