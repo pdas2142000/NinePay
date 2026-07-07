@@ -91,3 +91,93 @@ export interface DepositSlipBuilderItem {
     Icon?: any;
     size?: number;
 }
+
+export interface WalletSubmissionResponse {
+    walletSubmissionId: string;
+    userId: string;
+    userFullName: string;
+    businessName: string;
+    walletActivationStatus: string;
+    role: string;
+    userPhone: string;
+    userEmail: string;
+    submissionStatus: string;
+    submittedAt: string; // ISO date string
+    resubmissionCount: number;
+    documentCount: number;
+}
+
+export interface WalletDetails {
+    walletSubmissionId: string;
+    userId: string;
+    walletId: string;
+    submissionStatus: string;
+    submittedAt: string;
+    reviewedBy: string;
+    reviewedAt: string;
+    rejectionReason: string;
+    adminNotes: string;
+    resubmissionCount: number;
+
+    bankDetails: BankDetails;
+    businessDetails: BusinessDetails;
+    documents: WalletDocument[];
+}
+
+export interface BankDetails {
+    bankDetailsId: string;
+    accountHolderName: string;
+    bankName: string;
+    accountNumber: string;
+    ifscCode: string;
+    branchName: string;
+    branchCity: string;
+    branchAddress: string;
+    createdAt: string;
+}
+
+export interface BusinessDetails {
+    businessDetailsId: string;
+    businessName: string;
+    businessAddress: string;
+    businessType: string;
+    businessRegistrationNumber: string;
+    gstNumber: string;
+    panNumber: string;
+    aadharNumber: string;
+    state: string;
+    district: string;
+    city: string;
+    pincode: string;
+    latitude: number;
+    longitude: number;
+    isGstRegistered: boolean;
+    isShopRegistered: boolean;
+    createdAt: string;
+}
+
+export interface WalletDocument {
+    walletSubmissionId: string;
+    userId: string;
+    walletId: string;
+
+    s3Bucket: string;
+    s3Key: string;
+    originalFilename: string;
+    mimeType: string;
+    fileSizeBytes: number;
+    sha256Checksum: string;
+    uploadedAt: string;
+
+    documentType: string;
+    documentId: string;
+    rechargeRequestId: string;
+}
+
+export interface WalletInfoResponse {
+    walletSubmissionId: string;
+    walletId: string;
+    bankDetails: BankDetails;
+    businessDetails: BusinessDetails;
+    documents: WalletDocument[];
+}

@@ -162,7 +162,7 @@ export const useOtpVerificationQuery = () => {
     });
 };
 
-export const useAddFCM = () => {
+export const useAddFCM = () => { 
     return useMutation({
         mutationFn: (data: RegisterDeviceRequest) => AddFCM(data),
     });

@@ -9,13 +9,13 @@ import TicketIcon from '@svgs/help-centre/ticket.svg';
 export const AccountMenuData = [
     {
         id: 1,
-        menu: 'Profile Details',
+        menu: 'Details',
         size: ms(15),
         icon: ProfileDetailsIcon,
         isLine: true,
         navIcon: true,
         type: 'profile',
-        screenName: '',
+        screenName: 'DetailsScreen',
     },
     {
         id: 2,

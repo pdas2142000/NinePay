@@ -13,7 +13,7 @@ import ErrorIcon from '@svgs/error_cross.svg';
 import InfoIcon from '@svgs/info.svg';
 import CrossIcon from '@svgs/cross.svg';
 
-/*Liabary*/
+/*Liabary*/ 
 import Animated, {
     useSharedValue,
     useAnimatedStyle,

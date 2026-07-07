@@ -3,7 +3,8 @@ import {
     DepositMoneyPayload,
     DepositMoneyResponse,
     DocumentResponse,
-} from '../../../models/content-models/wallet/wallet.model';
+    WalletInfoResponse,
+} from '@models/content-models/wallet/wallet.model';
 
 export const DepositMenuallyDetails = async (
     data: DepositMoneyPayload,
@@ -30,5 +31,15 @@ export const DepositSlip = (
         params: {
             documentTypes: docType,
         },
+    });
+};
+
+export const walletInfo = (
+    submissionId: string | null,
+): Promise<WalletInfoResponse> => {
+    return makeRequest<WalletInfoResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/admin/wallet-kyc/submissions/${submissionId}`,
     });
 };

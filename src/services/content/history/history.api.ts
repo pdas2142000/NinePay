@@ -7,7 +7,6 @@ import { formatDate } from '../../../utils';
 
 export const TransactionHistory = async (
     userId: string,
-    selectedType: string,
     filterData?: FilterData,
 ): Promise<TransactionHistoryResponse> => {
     return makeRequest<TransactionHistoryResponse>({
@@ -15,8 +14,6 @@ export const TransactionHistory = async (
         method: 'get',
         url: `/api/v1/users/wallet-ledger/${userId}/details`,
         params: {
-            walletType: selectedType,
-
             // Add only filter values that exist
             ...(filterData?.txnId && { txnId: filterData.txnId }),
             ...(filterData?.minAmount !== null && {

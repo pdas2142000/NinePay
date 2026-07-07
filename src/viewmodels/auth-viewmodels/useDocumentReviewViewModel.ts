@@ -28,10 +28,10 @@ const useDocumentReviewViewModel = ({ prevStep }: DocumentReviewProps) => {
      */
     const [isDocumentReviewModal, setIsDocumentReviewModal] =
         useState<boolean>(false);
+        const [selectedItem, setSelectedItem] = useState<DocumentDataType | null>(
+            null,
+        );
     const [modalType, setModalType] = useState<ModalType>('');
-    const [selectedItem, setSelectedItem] = useState<DocumentDataType | null>(
-        null,
-    );
     const [documentId, setDocumentId] = useState<string | null>(null);
 
     /**

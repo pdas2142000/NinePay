@@ -1,5 +1,5 @@
-import { TrackRequestFilterData } from '../../models/content-models/track-request/trackRequest.model';
-import { FilterData } from '../../models/content-models/history/history.modal';
+import { TrackRequestFilterData } from '@models/content-models/track-request/trackRequest.model';
+import { FilterData } from '@models/content-models/history/history.modal';
 
 /**
  * This file defines the query keys used in the application for data fetching and caching.
@@ -25,11 +25,8 @@ export const queryKeys = {
      * @param filterData
      * @returns
      */
-    TransactionHistoryKey: (
-        userId: string,
-        selectedType: string,
-        filterData?: FilterData,
-    ) => ['transaction_history', userId, selectedType, filterData] as const,
+    TransactionHistoryKey: (userId: string, filterData?: FilterData) =>
+        ['transaction_history', userId, filterData] as const,
 
     /**
      * User Profile Related Query Keys
@@ -76,4 +73,11 @@ export const queryKeys = {
      * @returns
      */
     UserKycDetails: (userId: string) => ['user_kyc_details', userId] as const,
+
+    /**
+     * Wallet Info Related Query Keys
+     * @param userId
+     */
+    WalletInfoKey: (submissionId: string) =>
+        ['wallet_info', submissionId] as const,
 };

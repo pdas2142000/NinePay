@@ -1,5 +1,5 @@
 /**React Imports */
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
@@ -21,7 +21,6 @@ import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
 import IconButton from '@comp/icon-button/IconButton';
 import ActionModal from '@comp/action-modal/ActionModal';
 import NotFound from '@comp/not-found/NotFound';
-import DropdownContent from '../../../../components/modal-content/dropdown-content/DropdownContent';
 import DataStateWrapper from '@comp/view-state/ViewState';
 import ListItem from '@comp/list-item/ListItem';
 import ListItemData from '@comp/listItem-data/ListItemData';
@@ -29,9 +28,7 @@ import ListItemData from '@comp/listItem-data/ListItemData';
 /**Icons */
 import FilterIcon from '@svgs/filter.svg';
 import ClearFilterIcon from '@svgs/clear_filter.svg';
-import DownIcon from '@svgs/fill-down.svg';
 import RupeeIcon from '@svgs/rupee.svg';
-import ToggleButton from '@comp/toggle-button/ToggleButton';
 
 /**Main Export */
 const HistoryScreen: React.FC = () => {
@@ -39,9 +36,6 @@ const HistoryScreen: React.FC = () => {
         scrollY,
         onScroll,
         scrollRef,
-        selectedType,
-        setSelectedType,
-        TabData,
         updatedTransactionHistory,
         transactionHistoryLoading,
         onRefresh,
@@ -55,10 +49,6 @@ const HistoryScreen: React.FC = () => {
         hasActiveFilter,
         isError,
         modalType,
-        HistorySelectionData,
-        selectedValue,
-        onChange,
-        selectedHistoryType,
     } = useHistoryScreenViewModel();
 
     return (
@@ -75,19 +65,6 @@ const HistoryScreen: React.FC = () => {
                     refreshing: refreshing,
                     headerChildren: (
                         <>
-                            <TouchableOpacity
-                                style={styles.np_toggle_box}
-                                activeOpacity={0.8}
-                                onPress={() => modalOpen('history_type')}
-                            >
-                                <Text style={styles.np_toggle_text}>
-                                    {selectedHistoryType.toLowerCase() ?? '--'}
-                                </Text>
-                                <DownIcon
-                                    {...IconProps(15)}
-                                    fill={colors.np_primary}
-                                />
-                            </TouchableOpacity>
                             <IconButton
                                 {...{
                                     onPress: () => modalOpen('filter'),
@@ -113,14 +90,6 @@ const HistoryScreen: React.FC = () => {
                             )}
                         </>
                     ),
-                    headerBottomContent:
-                        selectedHistoryType === 'TRANSACTIONS' ? (
-                            <ToggleButton
-                                options={TabData}
-                                value={selectedType}
-                                onChange={setSelectedType}
-                            />
-                        ) : null,
                     contentStyle: styles.np_content_container,
                 }}
             >
@@ -144,87 +113,99 @@ const HistoryScreen: React.FC = () => {
                             data={updatedTransactionHistory || []}
                             keyExtractor={(item) => item?.txnId?.toString()}
                             showsVerticalScrollIndicator={false}
-                            renderItem={({ item }) => (
-                                <ListItem
-                                    {...{
-                                        onPress: () => {
-                                            navigate(
-                                                'TransactionDetailsScreen',
-                                                {
-                                                    Data: item,
-                                                },
-                                            );
-                                        },
-                                        data: item,
-                                        isLeftBoxShow: true,
-                                    }}
-                                >
-                                    <ListItemData
+                            renderItem={({ item }) => {
+                                console.log('renderItem', item);
+                                return (
+                                    <ListItem
                                         {...{
-                                            title: item?.walletType,
-                                            discription: item?.txnCustomId,
-                                            lineNo: 1,
-                                            type: 'history',
-                                            other: `${item?.txnType} ${item?.txnStatus}`,
+                                            onPress: () => {
+                                                navigate(
+                                                    'TransactionDetailsScreen',
+                                                    {
+                                                        Data: item,
+                                                    },
+                                                );
+                                            },
+                                            data: item,
+                                            isLeftBoxShow: true,
                                         }}
                                     >
-                                        <View style={styles.np_list_right_box}>
+                                        <ListItemData
+                                            {...{
+                                                title: item?.walletType,
+                                                discription: item?.txnCustomeId,
+                                                lineNo: 1,
+                                                type: 'history',
+                                                other: `${item?.txnType} ${item?.txnStatus}`,
+                                            }}
+                                        >
                                             <View
-                                                style={
-                                                    styles.np_amount_box_container
-                                                }
+                                                style={styles.np_list_right_box}
                                             >
                                                 <View
-                                                    style={styles.np_amount_box}
+                                                    style={
+                                                        styles.np_amount_box_container
+                                                    }
                                                 >
-                                                    <RupeeIcon
-                                                        {...IconProps(10)}
-                                                        fill={
-                                                            item?.color ??
-                                                            colors.np_primary
+                                                    <View
+                                                        style={
+                                                            styles.np_amount_box
                                                         }
+                                                    >
+                                                        <RupeeIcon
+                                                            {...IconProps(10)}
+                                                            fill={
+                                                                item?.color ??
+                                                                colors.np_primary
+                                                            }
+                                                        />
+                                                        <Text
+                                                            style={[
+                                                                styles.np_amount,
+                                                                {
+                                                                    color:
+                                                                        item?.color ??
+                                                                        colors.np_primary,
+                                                                },
+                                                            ]}
+                                                        >
+                                                            {formatWithCommas(
+                                                                item?.amount ??
+                                                                    0,
+                                                            )}
+                                                        </Text>
+                                                    </View>
+                                                </View>
+                                                <View
+                                                    style={styles.np_issue_box}
+                                                >
+                                                    <Text
+                                                        style={
+                                                            styles.np_issue_date_time
+                                                        }
+                                                    >
+                                                        {dateFormatter(
+                                                            item?.createdAt,
+                                                        )}
+                                                    </Text>
+                                                    <View
+                                                        style={styles.np_dot}
                                                     />
                                                     <Text
-                                                        style={[
-                                                            styles.np_amount,
-                                                            {
-                                                                color:
-                                                                    item?.color ??
-                                                                    colors.np_primary,
-                                                            },
-                                                        ]}
+                                                        style={
+                                                            styles.np_issue_date_time
+                                                        }
                                                     >
-                                                        {formatWithCommas(
-                                                            item?.amount ?? 0,
+                                                        {timeFormatter(
+                                                            item?.createdAt,
                                                         )}
                                                     </Text>
                                                 </View>
                                             </View>
-                                            <View style={styles.np_issue_box}>
-                                                <Text
-                                                    style={
-                                                        styles.np_issue_date_time
-                                                    }
-                                                >
-                                                    {dateFormatter(
-                                                        item?.createdAt,
-                                                    )}
-                                                </Text>
-                                                <View style={styles.np_dot} />
-                                                <Text
-                                                    style={
-                                                        styles.np_issue_date_time
-                                                    }
-                                                >
-                                                    {timeFormatter(
-                                                        item?.createdAt,
-                                                    )}
-                                                </Text>
-                                            </View>
-                                        </View>
-                                    </ListItemData>
-                                </ListItem>
-                            )}
+                                        </ListItemData>
+                                    </ListItem>
+                                );
+                            }}
                             scrollEnabled={false}
                             itemSpacing={15}
                         />
@@ -242,24 +223,13 @@ const HistoryScreen: React.FC = () => {
                     onCloseModal: () => setFilterModal(false),
                 }}
             >
-                {modalType === 'filter' ? (
-                    <HistoryFilterContent
-                        {...{
-                            setFilterData,
-                            setFilterModal,
-                            filterData,
-                        }}
-                    />
-                ) : (
-                    <DropdownContent
-                        {...{
-                            onChange,
-                            setShowRoleModal: setFilterModal,
-                            selectItem: selectedValue,
-                            options: HistorySelectionData,
-                        }}
-                    />
-                )}
+                <HistoryFilterContent
+                    {...{
+                        setFilterData,
+                        setFilterModal,
+                        filterData,
+                    }}
+                />
             </ActionModal>
         </>
     );
