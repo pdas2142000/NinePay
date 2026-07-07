@@ -99,4 +99,7 @@ export const DetailsScreenStyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    np_empty_container: {
+        marginTop: ms(-30),
+    },
 });

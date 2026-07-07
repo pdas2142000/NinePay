@@ -44,15 +44,18 @@ const useDetailsViewModel = () => {
     const { userId } = useAuth();
     const { walletDetails } = useWallet();
 
+    const isWalletApprove = walletDetails?.walletUserStatus === 'APPROVED';
+
     /**Services */
-    const { data: userResponseData, isLoading: isUserLoading } = useGetUserInformation(userId ?? '');
+    const { data: userResponseData, isLoading: isUserLoading } =
+        useGetUserInformation(userId ?? '');
     const { data: uplodedDocumentsData } = useGetUserDocuments(userId ?? '');
     const { data: singleDocumentData, isPending } = useGetSingleDocument(
         documentId ?? '',
         apiType ?? '',
     );
 
-    const { data: WalletInfo, isLoading:walletInfoLoading } = useWalletInfo(
+    const { data: WalletInfo, isLoading: walletInfoLoading } = useWalletInfo(
         walletDetails?.walletSubmissionId ?? '',
     );
 
@@ -115,7 +118,8 @@ const useDetailsViewModel = () => {
         isPending,
         documentId,
         WalletInfo,
-        isDetailsLoading
+        isDetailsLoading,
+        isWalletApprove,
     };
 };
 
