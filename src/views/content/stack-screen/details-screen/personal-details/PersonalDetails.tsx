@@ -1,25 +1,21 @@
+/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
-import {
-    DocumentDataType,
-    extendedReviewData,
-    UserReviewResponse,
-} from '@models/auth-models/documentReview.model';
+
+/**Local Imports */
+import { extendedReviewData } from '@models/auth-models/documentReview.model';
 import { DetailsScreenStyles as styles } from '../styles';
 import { IconProps, colors, ms } from '../../../../../theme';
 import { DocumentData, userInfo } from '@screens/auth/register-sccreen/helper';
+import { formatText } from '../../../../../utils';
+import { PersonalDetailsProps } from '@models/content-models/details/details.model';
+
+/**Components */
 import ImageBox from '@comp/image-box/ImageBox';
 import Spinner from '@comp/spinner/Spinner';
-import EyeIcon from '@svgs/eye.svg';
-import { formatText } from '../../../../../utils';
 
-interface PersonalDetailsProps {
-    userResponseData?: UserReviewResponse;
-    isPending: boolean;
-    openModal: (item: DocumentDataType | null, id: string | null) => void;
-    extractArratDocument: any;
-    documentId: string | null;
-}
+/**Icon */
+import EyeIcon from '@svgs/eye.svg';
 
 const PersonalDetails: React.FC<PersonalDetailsProps> = ({
     userResponseData,

@@ -25,6 +25,7 @@ import {
     useGetUserInformation,
 } from '@services/auth/auth.query';
 import { useWalletInfo } from '@services/content/wallet/wallet.query';
+import combineLoading from '../../../utils/combineLoading';
 
 /**Main export  */
 const useDetailsViewModel = () => {
@@ -37,22 +38,25 @@ const useDetailsViewModel = () => {
     const [selectedItem, setSelectedItem] = useState<DocumentDataType | null>(
         null,
     );
+    const [apiType, setApiType] = useState<string | null>(null);
 
     /**Context */
     const { userId } = useAuth();
     const { walletDetails } = useWallet();
 
     /**Services */
-    const { data: userResponseData } = useGetUserInformation(userId ?? '');
+    const { data: userResponseData, isLoading: isUserLoading } = useGetUserInformation(userId ?? '');
     const { data: uplodedDocumentsData } = useGetUserDocuments(userId ?? '');
     const { data: singleDocumentData, isPending } = useGetSingleDocument(
         documentId ?? '',
+        apiType ?? '',
     );
-    const { data: WalletInfo } = useWalletInfo(
+
+    const { data: WalletInfo, isLoading:walletInfoLoading } = useWalletInfo(
         walletDetails?.walletSubmissionId ?? '',
     );
 
-    console.log('WalletInfo', WalletInfo);
+    const isDetailsLoading = combineLoading(isUserLoading, walletInfoLoading);
 
     /**
      * Extract Uploaded Documents
@@ -79,10 +83,11 @@ const useDetailsViewModel = () => {
      * Open Modal
      */
     const openModal = useCallback(
-        (item: DocumentDataType | null, Id: string | null) => {
+        (item: any | null, Id: string | null, type?: string | null) => {
             setDocumentId(Id);
             setSelectedItem(item);
             setIsDocumentReviewModal(true);
+            setApiType(type ?? null);
         },
         [],
     );
@@ -109,7 +114,8 @@ const useDetailsViewModel = () => {
         singleDocumentData,
         isPending,
         documentId,
-        WalletInfo
+        WalletInfo,
+        isDetailsLoading
     };
 };
 

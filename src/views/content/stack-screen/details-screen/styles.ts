@@ -86,6 +86,8 @@ export const DetailsScreenStyles = StyleSheet.create({
         height: ms(35),
         overflow: 'hidden',
         padding: ms(2),
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     np_preview_box: {
         backgroundColor: colors.np_primary + '0D',

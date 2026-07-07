@@ -101,10 +101,10 @@ export const useGetUserInformation = (userId: string) => {
  * @param id
  * @returns
  */
-export const useGetSingleDocument = (id: string) => {
+export const useGetSingleDocument = (id: string,apiType?:string) => {
     return useQuery<Blob>({
-        queryKey: ['single_document', id],
-        queryFn: () => userSingleDocument(id),
+        queryKey: ['single_document', id, apiType],
+        queryFn: () => userSingleDocument(id,apiType),
         enabled: !!id,
     });
 };

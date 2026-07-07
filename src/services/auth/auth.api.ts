@@ -111,11 +111,17 @@ export const userInformation = async (
  * @param id
  * @returns
  */
-export const userSingleDocument = async (id: string): Promise<Blob> => {
+export const userSingleDocument = async (
+    id: string,
+    apiType?: string,
+): Promise<Blob> => {
     return makeRequest<Blob>({
-        service: 'onboard',
+        service: apiType === 'shop' ? 'wallet' : 'onboard',
         method: 'get',
-        url: `/api/v1/kyc/document/${id}/presigned-url`,
+        url:
+            apiType === 'shop'
+                ? `/api/v1/admin/wallet-kyc/document/${id}/presigned-url`
+                : `/api/v1/kyc/document/${id}/presigned-url`,
     });
 };
 

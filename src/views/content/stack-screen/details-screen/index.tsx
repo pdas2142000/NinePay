@@ -6,13 +6,14 @@ import { View } from 'react-native';
 import { DetailsScreenStyles as styles } from './styles';
 import PersonalDetails from './personal-details/PersonalDetails';
 import useDetailsViewModel from '@viewmodels/content-viewmodels/details/useDetailsViewModel';
+import ShopDetails from './shop-details/ShopDetails';
 
 /**Components */
 import ContentLayout from '@layout/content-layout/ContentLayout';
 import ToggleButton from '@comp/toggle-button/ToggleButton';
 import ActionModal from '@comp/action-modal/ActionModal';
 import PreviewImageBox from '../../../../components/modal-content/preview-image-box/PreviewImageBox';
-import ShopDetails from './shop-details/ShopDetails';
+import DetailsSkeleton from './details-skeleton/DetailsSkeleton';
 
 const DetailsScreen: React.FC = () => {
     const {
@@ -32,6 +33,7 @@ const DetailsScreen: React.FC = () => {
         extractArratDocument,
         documentId,
         WalletInfo,
+        isDetailsLoading,
     } = useDetailsViewModel();
 
     return (
@@ -54,7 +56,9 @@ const DetailsScreen: React.FC = () => {
                     ),
                 }}
             >
-                {selectedType === 'MY_DETAILS' ? (
+                {isDetailsLoading ? (
+                    <DetailsSkeleton />
+                ) : selectedType === 'MY_DETAILS' ? (
                     <PersonalDetails
                         {...{
                             userResponseData,
@@ -68,6 +72,9 @@ const DetailsScreen: React.FC = () => {
                     <ShopDetails
                         {...{
                             WalletInfo,
+                            openModal,
+                            isPending,
+                            documentId,
                         }}
                     />
                 )}
