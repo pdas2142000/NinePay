@@ -100,7 +100,7 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                         Document Information
                     </Text>
                 </View>
-                <View style={[styles.np_document_review]}>
+                <View style={[styles.np_document_review]}> 
                     {WalletInfo?.documents?.map((item, index) => {
                         return (
                             <TouchableOpacity

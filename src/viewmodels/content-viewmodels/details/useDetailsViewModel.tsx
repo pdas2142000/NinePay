@@ -55,6 +55,8 @@ const useDetailsViewModel = () => {
         apiType ?? '',
     );
 
+    console.log('uplodedDocumentsData', uplodedDocumentsData);
+
     const { data: WalletInfo, isLoading: walletInfoLoading } = useWalletInfo(
         walletDetails?.walletSubmissionId ?? '',
     );
