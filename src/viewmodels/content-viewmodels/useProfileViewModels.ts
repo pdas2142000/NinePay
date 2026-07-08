@@ -20,15 +20,18 @@ import messaging from '@react-native-firebase/messaging';
 import { useGetSingleDocument } from '@services/auth/auth.query';
 import combineLoading from '../../utils/combineLoading';
 import DeviceInfo from 'react-native-device-info';
+import { LogoutPayload } from '@models/content-models/profile/profile.model';
+import { useToast } from '@context/toast-context/ToastContext';
 
 /** Main Export */ const useProfileViewModels = () => {
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [modalType, setModalType] = useState<string>('');
-    const { scrollY, onScroll, scrollRef } = useScrollHandler();
-    const { logout } = useAuth();
-    const { extractUserData, userId, Role } = useAuth();
 
-    const { mutateAsync: userLogout, isPending: isLogoutLoading } =
+    const { scrollY, onScroll, scrollRef } = useScrollHandler();
+    const { logout, extractUserData, userId, Role } = useAuth();
+    const { showToast } = useToast();
+
+    const { mutate: userLogout, isPending: isLogoutLoading } =
         useLogoutMutation();
     const {
         data: userProfileData,
@@ -67,18 +70,20 @@ import DeviceInfo from 'react-native-device-info';
     const handleLogout = async () => {
         try {
             const fcmToken = await messaging().getToken();
-            await userLogout({
+            const payload: LogoutPayload = {
                 userId: userId ?? '',
                 userType: Role ?? '',
                 fcmToken,
+            };
+            userLogout(payload, {
+                onSuccess: async () => {
+                    await messaging().deleteToken();
+                    showToast('success', 'Logout successful');
+                    logout();
+                },
             });
-            try {
-                await messaging().deleteToken();
-            } catch (error) {
-                console.warn('Failed to delete FCM token:', error);
-            }
-            logout();
         } catch (error) {
+            logout();
             console.error('Logout API failed:', error);
         }
     };

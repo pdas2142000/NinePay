@@ -114,7 +114,6 @@ const HistoryScreen: React.FC = () => {
                             keyExtractor={(item) => item?.txnId?.toString()}
                             showsVerticalScrollIndicator={false}
                             renderItem={({ item }) => {
-                                console.log('renderItem', item);
                                 return (
                                     <ListItem
                                         {...{
@@ -133,7 +132,7 @@ const HistoryScreen: React.FC = () => {
                                         <ListItemData
                                             {...{
                                                 title: item?.walletType,
-                                                discription: item?.txnCustomeId,
+                                                discription: item?.txnCustomId,
                                                 lineNo: 1,
                                                 type: 'history',
                                                 other: `${item?.txnType} ${item?.txnStatus}`,

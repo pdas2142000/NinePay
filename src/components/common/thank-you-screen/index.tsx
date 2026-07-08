@@ -22,13 +22,15 @@ interface ThankYouScreenProps {
             subtext: string;
             isHome?: boolean;
             screenName?: string;
+            buttonName?: string;
         };
     };
 }
 
 /*Main Export*/
 const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
-    const { title, subtext, isHome, screenName } = route.params || {};
+    const { title, subtext, isHome, screenName, buttonName } =
+        route.params || {}; 
 
     const Navigation = useNavigation();
 
@@ -45,12 +47,6 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
             replace('LoginScreen');
         }
     }, [isHome, screenName, Navigation]);
-
-    const buttonName = isHome
-        ? 'Go to Home'
-        : screenName === 'WalletScreen'
-        ? 'Go to Wallet'
-        : 'Go to Login';
 
     return (
         <View style={styles.np_container}>
@@ -75,7 +71,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
             <AnimateView delay={500} initialScale={0.9}>
                 <Button
                     {...{
-                        title: buttonName,
+                        title: buttonName || 'Continue',
                         onPress: onNavigationScreen,
                         loading: false,
                         disabled: false,
