@@ -16,6 +16,7 @@ export type DepositMoneyPayload = {
     transactionId: string;
     remarks: string;
     paymentDate: string; // ISO date string
+    companyBankAccountId: string;
 };
 
 export type DepositMoneyMutationPayload = {

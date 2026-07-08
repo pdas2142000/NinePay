@@ -10,7 +10,6 @@ interface RechargeRequestDataProps {
     PagedRechargeRequestData: RechargeRequestItem[] | undefined;
     getStatusColor: (status: string) => string;
 }
-
 const RechargeRequestData: React.FC<RechargeRequestDataProps> = ({
     PagedRechargeRequestData,
     getStatusColor,
@@ -26,6 +25,7 @@ const RechargeRequestData: React.FC<RechargeRequestDataProps> = ({
                         onPress: () => {
                             navigate('TrackRequestSingleScreen', {
                                 id: item?.rechargeRequestId,
+                                type: 'recharge',
                             });
                         },
                     }}

@@ -11,7 +11,10 @@ import {
     TrackRequestFilterData,
 } from '@models/content-models/track-request/trackRequest.model';
 import { queryKeys } from '../../../services/config/queryKeys';
-import { SingleTicketDetailsResponse } from '@models/content-models/track-request/TrackRequestSingle.model';
+import {
+    RechargeRequestDetailsResponse,
+    SingleTicketDetailsResponse,
+} from '@models/content-models/track-request/TrackRequestSingle.model';
 
 /**
  * Fetch support tickets with infinite pagination.
@@ -48,10 +51,19 @@ export const useTrackRequest = (
  * @param ticketId
  * @returns
  */
-export const useSingleTicketDetails = (ticketId: string) => {
-    return useQuery<SingleTicketDetailsResponse>({
+export const useSingleTicketDetails = <
+    T extends 'recharge' | 'withdraw' | 'support',
+>(
+    ticketId: string,
+    type: T,
+) => {
+    return useQuery<
+        T extends 'recharge'
+            ? RechargeRequestDetailsResponse
+            : SingleTicketDetailsResponse
+    >({
         queryKey: queryKeys.SingleTrackRequestKey(ticketId),
-        queryFn: () => getSingleTicketRequest(ticketId),
+        queryFn: () => getSingleTicketRequest(ticketId, type),
         enabled: !!ticketId,
     });
 };

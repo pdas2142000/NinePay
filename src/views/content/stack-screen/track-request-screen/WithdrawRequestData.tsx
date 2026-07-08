@@ -29,6 +29,7 @@ const WithdrawRequestData: React.FC<WithdrawRequestDataProps> = ({
                         onPress: () => {
                             navigate('TrackRequestSingleScreen', {
                                 id: item?.customeWithdrawRequestId,
+                                type: 'withdraw',
                             });
                         },
                     }}

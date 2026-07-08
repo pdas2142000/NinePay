@@ -32,7 +32,6 @@ const TrackRequestSingleScreen: React.FC = () => {
         onScroll,
         scrollY,
         scrollRef,
-        ticketId,
         attachmentData,
         modalType,
         setShowModal,
@@ -49,13 +48,14 @@ const TrackRequestSingleScreen: React.FC = () => {
         loadingAttachmentId,
         attachmentLink,
         ClickFinalSubmit,
+        headerText,
     } = useTrackRequestSingleScreenViewModel();
 
     return (
         <>
             <ContentLayout
                 {...{
-                    screenName: ticketId ?? '--',
+                    screenName: headerText,
                     onScroll: onScroll,
                     scrollY: scrollY,
                     scrollRef: scrollRef,

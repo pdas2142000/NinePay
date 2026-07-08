@@ -28,6 +28,7 @@ const SupportRequestData: React.FC<SupportRequestDataProps> = ({
                             navigate('TrackRequestSingleScreen', {
                                 id: item?.ticketId,
                                 ref: item?.ticketRef,
+                                type: 'support',
                             });
                         },
                     }}

@@ -6,7 +6,10 @@ import {
     WithdrawRequestResponse,
 } from '@models/content-models/track-request/trackRequest.model';
 import { formatDate } from '../../../utils';
-import { SingleTicketDetailsResponse } from '../../../models/content-models/track-request/TrackRequestSingle.model';
+import {
+    RechargeRequestDetailsResponse,
+    SingleTicketDetailsResponse,
+} from '../../../models/content-models/track-request/TrackRequestSingle.model';
 
 /**
  * Fetches support ticket requests for a specific user.
@@ -49,13 +52,25 @@ export const getTicketRequest = async (
  * @param ticketId
  * @returns
  */
-export const getSingleTicketRequest = async (
+export const getSingleTicketRequest = async <
+    T extends 'support' | 'withdraw' | 'recharge',
+>(
     ticketId: string,
-): Promise<SingleTicketDetailsResponse> => {
-    return makeRequest<SingleTicketDetailsResponse>({
+    type?: T,
+): Promise<
+    T extends 'recharge'
+        ? RechargeRequestDetailsResponse
+        : SingleTicketDetailsResponse
+> => {
+    const endPoint =
+        type === 'recharge'
+            ? `/api/v1/users/wallet/recharge/details/${ticketId}`
+            : `/api/v1/users/support/ticket/${ticketId}`;
+
+    return makeRequest({
         service: 'wallet',
         method: 'get',
-        url: `/api/v1/users/support/ticket/${ticketId}`,
+        url: endPoint,
     });
 };
 

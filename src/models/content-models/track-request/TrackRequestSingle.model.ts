@@ -3,6 +3,7 @@ import { RouteProp } from '@react-navigation/native';
 type TrackRequestSingleRouteParams = {
     id: string;
     ref?: string;
+    type: "support" | "withdraw" | "recharge";
 };
 
 export type RouteParams = RouteProp<
@@ -69,3 +70,39 @@ export interface listItemDataProps {
 export interface CompleteSupportTicketProps {
     ticketId: string | null;
 }
+
+
+export type RechargeRequestDocument = {
+  documentId: string;
+  rechargeRequestId: string;
+  withdrawRequestId: string;
+  transactionType: string;
+};
+
+export type RechargeRequestDetailsResponse = {
+  amount: number;
+  paymentMode: string;
+  transactionId: string;
+  rechargeRequestId: string;
+  isReceiptUploaded: boolean;
+  status: string;
+  adminId: string;
+  action: string;
+  walletId: string;
+  customeRechargeRequestId: string;
+  email: string;
+  phone: string;
+  role: string;
+  createdAt: string;
+  documents: RechargeRequestDocument[];
+  companyBankName: string;
+  companyBankLogoUrl: string;
+  companyAccountHolderName: string;
+  companyIfscCode: string;
+  companyAccountNumber: string;
+  branchName: string;
+  accountType: string;
+  isPrimary: boolean;
+  isActive: boolean;
+  upiId: string;
+};
