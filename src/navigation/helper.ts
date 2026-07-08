@@ -2,7 +2,6 @@
 import ChangePasswordScreen from '@screens/auth/change-password-screen';
 import ForgotScreen from '@screens/auth/forgot-screen';
 import LoginScreen from '@screens/auth/login-screen';
-import RegisterScreen from '@screens/auth/register-sccreen';
 import HomeScreen from '@screens/content/tab-screen/home-screen';
 import SetNewPasswordScreen from '@screens/auth/set-new-password-screen';
 import ServicesScreen from '@screens/content/tab-screen/services-screen';
@@ -63,7 +62,6 @@ const AuthStackScreens = [
     ['WelcomeScreen', WelcomeScreen],
     ['LoginScreen', LoginScreen],
     ['ForgotScreen', ForgotScreen],
-    ['RegisterScreen', RegisterScreen],
     ['ThankYouScreen', ThankYouScreen],
     ['ChangePasswordScreen', ChangePasswordScreen],
     ['SetNewPasswordScreen', SetNewPasswordScreen],

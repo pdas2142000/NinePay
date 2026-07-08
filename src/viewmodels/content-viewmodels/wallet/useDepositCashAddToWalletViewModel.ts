@@ -84,7 +84,7 @@ const useDepositCashAddToWalletViewModel = () => {
             transactionId: data.transaction_id,
             remarks: data.note,
             paymentDate: data?.transaction_date?.date ?? '',
-            companyBankAccountId: '7b619cfd-f20e-43b9-a060-f5284194dd48',
+            companyBankAccountId: '52aa3b69-ea88-4126-9970-a43d3e9d0d46',
         };
 
         mutate(
