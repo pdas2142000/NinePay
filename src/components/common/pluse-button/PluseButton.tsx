@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     np_status_container: {
         borderRadius: ms(100),
         paddingVertical: ms(6),
-        paddingHorizontal: ms(12),
+        paddingHorizontal: ms(10),
         flexDirection: 'row',
         gap: ms(8),
         alignItems: 'center',

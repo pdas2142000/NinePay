@@ -7,7 +7,7 @@ import PluseButton from '@comp/pluse-button/PluseButton';
 /**Local Import */
 import { WithdrawRequestItem } from '@models/content-models/track-request/trackRequest.model';
 import { navigate } from '../../../../navigation/navigationService';
-import { formatDate, formatText } from '../../../../utils';
+import { formatText } from '../../../../utils';
 
 interface WithdrawRequestDataProps {
     PagedWithdrawRequestData: WithdrawRequestItem[] | undefined;
@@ -36,9 +36,8 @@ const WithdrawRequestData: React.FC<WithdrawRequestDataProps> = ({
                 >
                     <ListItemData
                         {...{
-                            title: formatText(item?.bankName),
-                            discription: formatText(item?.accountNumber),
-                            other: formatDate(item?.createdAt, 'Do MMMM YYYY'),
+                            title: item?.customeWithdrawRequestId,
+                            discription: formatText(item?.bankName),
                         }}
                     >
                         <PluseButton

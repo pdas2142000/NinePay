@@ -29,7 +29,7 @@ const SupportRequestData: React.FC<SupportRequestDataProps> = ({
                                 id: item?.ticketId,
                                 ref: item?.ticketRef,
                                 type: 'support',
-                            });
+                            }); 
                         },
                     }}
                 >
