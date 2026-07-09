@@ -40,7 +40,8 @@ const useRegistrationViewModel = () => {
      */
     const [timer, setTimer] = useState<number>(OTP_TIMER);
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
-    const [isSuccess, setIsSuccess] = useState<boolean>(false);
+    const [isSuccess, setIsSuccess] = useState<boolean>(false); //remove after api integrated
+    const [isLoading, setIsLoading] = useState<boolean>(false); //remove after api integrated
 
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
     const { header, subHeader, step, formData } = useAuthScreen();
@@ -53,7 +54,11 @@ const useRegistrationViewModel = () => {
     /**
      * Role Form Hook
      */
-    const { control: roleControl, handleSubmit: roleSubmit } = useForm<{
+    const {
+        control: roleControl,
+        handleSubmit: roleSubmit,
+        reset: roleReset,
+    } = useForm<{
         role: string;
     }>({
         resolver: yupResolver(RegisterRoleSchema),
@@ -68,6 +73,9 @@ const useRegistrationViewModel = () => {
         watch,
         trigger,
         getValues,
+        reset: verificationReset,
+        clearErrors,
+        setError,
     } = useForm<VarificationFormValues>({
         resolver: yupResolver(VerificationFieldsSchema),
         mode: 'onChange',
@@ -92,7 +100,9 @@ const useRegistrationViewModel = () => {
         useCallback(() => {
             setRegistrationStep();
             setVerifyModal(false);
-        }, [setRegistrationStep]),
+            roleReset();
+            verificationReset();
+        }, [setRegistrationStep, roleReset, verificationReset]),
     );
 
     /**
@@ -113,6 +123,8 @@ const useRegistrationViewModel = () => {
         if (!phone || !email || !aadhaar_number || !pan_number) {
             showToast('error', 'All fields are mandatory');
         }
+        roleReset();
+        verificationReset();
 
         replace('ThankYouScreen', {
             title: 'Registration Successful',
@@ -165,6 +177,16 @@ const useRegistrationViewModel = () => {
      * @returns
      */
     const openVerifyModal = async (type: VerificationModelType) => {
+        if (type === 'pan_number' && !getValues('aadhaar_number')) {
+            setError('aadhaar_number', {
+                type: 'manual',
+                message: 'Please enter and verify your Aadhaar number first.',
+            });
+            return;
+        }
+
+        clearErrors('aadhaar_number');
+
         const isValid = await trigger(type);
 
         if (!isValid) return;
@@ -180,6 +202,14 @@ const useRegistrationViewModel = () => {
 
         setVerifyModal(true);
         setVerifyType(type);
+
+        /**
+         * remove after api call
+         */
+        setIsLoading(true);
+        setTimeout(() => {
+            setIsLoading(false);
+        }, 5000);
     };
 
     /**
@@ -282,6 +312,7 @@ const useRegistrationViewModel = () => {
         isResendDisabled,
         isSuccess,
         getVerificationSuccessMessage,
+        isLoading,
     };
 };
 export default useRegistrationViewModel;

@@ -48,7 +48,8 @@ const RegisterScreen: React.FC = () => {
         timer,
         // isResendPending,
         isSuccess,
-        getVerificationSuccessMessage
+        getVerificationSuccessMessage,
+        isLoading,
     } = useRegistrationViewModel();
 
     return (
@@ -122,12 +123,13 @@ const RegisterScreen: React.FC = () => {
             >
                 <OtpInfoContainer
                     {...{
-                        isOtpLoading: false,
+                        isOtpLoading: isLoading,
                         otpTitle: getOtpMessage(verifyType),
                         loaderText:
                             'Your OTP is on its way. It usually arrives within 30 seconds.',
                         isVerifySuccess: isSuccess,
-                        successMessage: getVerificationSuccessMessage(verifyType),
+                        successMessage:
+                            getVerificationSuccessMessage(verifyType),
                     }}
                 >
                     {OtpBuilder(otpControl).map((item, index) => {
