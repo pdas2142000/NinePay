@@ -2,4 +2,4 @@ export const formatText = (text?: string) =>
     text
         ?.toLowerCase()
         .replace(/_/g, ' ')
-        .replace(/^./, (char) => char.toUpperCase()) ?? '';
+        .replace(/\b\w/g, (char) => char.toUpperCase()) ?? '';

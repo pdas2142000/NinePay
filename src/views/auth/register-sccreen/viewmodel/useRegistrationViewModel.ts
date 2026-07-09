@@ -6,42 +6,248 @@ import { useForm } from 'react-hook-form';
 import useScrollHandler from '@hooks/useScrollHandler';
 
 /**Local Import */
-import { ProfileDetailsSchema } from '../RegisterSchema';
+import {
+    RegisterRoleSchema,
+    VerificationFieldsSchema,
+} from '../RegisterSchema';
 import {
     useAuthScreen,
     useAuthActions,
 } from '../../../../store/auth/auth.selector';
+import {
+    VarificationFormValues,
+    VerificationModelType,
+} from '../model/register.model';
+import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { maskPhoneNumber } from '../../../../utils';
+import { useToast } from '@context/toast-context/ToastContext';
+import { OtpFormValues } from '@models/auth-models/otp.model';
+import { OtpSchema } from '@formsCore/form-schemas';
+
+const OTP_TIMER = 60;
 
 /**Main export */
 const useRegistrationViewModel = () => {
+    const [verifyModal, setVerifyModal] = useState<boolean>(false);
+    const [verifyType, setVerifyType] = useState<VerificationModelType | null>(
+        null,
+    );
+
+    /**
+     * Re-send state
+     */
+    const [timer, setTimer] = useState<number>(OTP_TIMER);
+    const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
+    const [isSuccess, setIsSuccess] = useState<boolean>(false);
+
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
-    const { header, subHeader, step } = useAuthScreen();
-    const { setVerificationStep } = useAuthActions();
+    const { header, subHeader, step, formData } = useAuthScreen();
+    const { setVerificationStep, setRegistrationStep } = useAuthActions();
+    const { showToast } = useToast();
+
+    /**
+     * Role Form Hook
+     */
+    const { control: roleControl, handleSubmit: roleSubmit } = useForm<{
+        role: string;
+    }>({
+        resolver: yupResolver(RegisterRoleSchema),
+        mode: 'onChange',
+    });
+
+    /**
+     * Varifay Form Hook
+     */
+    const {
+        control: verificationControl,
+        watch,
+        trigger,
+        getValues,
+    } = useForm<VarificationFormValues>({
+        resolver: yupResolver(VerificationFieldsSchema),
+        mode: 'onChange',
+    });
 
     /**
      * Form Hook
      */
-    const { control, handleSubmit } = useForm<{ role: string }>({
-        resolver: yupResolver(ProfileDetailsSchema),
-        mode: 'onChange',
-    });
+    const { control: otpControl, handleSubmit: otpSubmit } =
+        useForm<OtpFormValues>({
+            resolver: yupResolver(OtpSchema),
+            mode: 'onChange',
+        });
 
-    const onSubmit = handleSubmit((data) => {
+    const phoneNumber = watch('phone');
+    const filedEmail = watch('email');
+
+    /**
+     * Initial State
+     */
+    useFocusEffect(
+        useCallback(() => {
+            setRegistrationStep();
+            setVerifyModal(false);
+        }, [setRegistrationStep]),
+    );
+
+    /**
+     * Role Submit
+     */
+    const onRoleSubmit = roleSubmit((data) => {
         console.log('data', data);
         if (step === 'SET_ROLE') {
             setVerificationStep('role', data.role);
         }
     });
 
+    /**
+     * Verification Submit
+     */
+    const onVerificationSubmit = () => {
+        const { phone, email, aadhaar, pan } = formData;
+        if (!phone || !email || !aadhaar || !pan) {
+            showToast('error', 'All fields are mandatory');
+        }
+    };
+
+    /**
+     * Rovle based menupulation
+     */
+    const buttonText = step === 'SET_ROLE' ? 'Next' : 'Submit';
+    const onSubmit = step === 'SET_ROLE' ? onRoleSubmit : onVerificationSubmit;
+
+    /**
+     * OTP varifay Submit
+     */
+    const onSubmitOtp = otpSubmit((data) => {
+        console.log('data', data);
+        setIsSuccess(true);
+    });
+
+    /**
+     * Final Step Handler
+     * @param type
+     * @returns
+     */
+    const openVerifyModal = async (type: VerificationModelType) => {
+        const isValid = await trigger(type);
+
+        if (!isValid) return;
+        const value = getValues(type);
+
+        /**
+         * call api here
+         */
+        console.log({
+            type,
+            value,
+        });
+
+        setVerifyModal(true);
+        setVerifyType(type);
+    };
+
+    /**
+     * Get OTP Message
+     * @param type
+     * @returns
+     */
+    const getOtpMessage = (type: VerificationModelType | null) => {
+        switch (type) {
+            case 'phone':
+                return `An OTP has been sent to your registered mobile number ${maskPhoneNumber(
+                    phoneNumber ?? '',
+                )}. Please enter it below to continue.`;
+
+            case 'email':
+                return `An OTP has been sent to your registered email ${filedEmail}. Please enter it below to continue.`;
+
+            case 'aadhaar_number':
+                return 'An OTP has been sent to your Aadhaar-linked mobile number. Please enter it below to continue.';
+
+            case 'pan_number':
+                return null;
+
+            default:
+                return null;
+        }
+    };
+
+    /**
+     * Get Verification Success Message
+     * @param type
+     * @returns
+     */
+    const getVerificationSuccessMessage = (
+        type: VerificationModelType | null,
+    ) => {
+        switch (type) {
+            case 'phone':
+                return 'Your mobile number has been verified successfully.';
+
+            case 'email':
+                return 'Your email address has been verified successfully.';
+
+            case 'aadhaar_number':
+                return 'Your Aadhaar has been verified successfully.';
+
+            case 'pan_number':
+                return 'Your PAN has been verified successfully.';
+
+            default:
+                return 'Verification completed successfully.';
+        }
+    };
+
+    useEffect(() => {
+        if (!verifyModal) return;
+
+        let interval: ReturnType<typeof setInterval>;
+        if (timer > 0) {
+            interval = setInterval(() => {
+                setTimer((prev) => prev - 1);
+            }, 1000);
+        } else {
+            setIsResendDisabled(false);
+        }
+        return () => clearInterval(interval);
+    }, [verifyModal, timer]);
+
+    const handleResendOtp = () => {
+        setTimer(60);
+        setIsResendDisabled(true);
+    };
+
     return {
         onScroll,
         scrollRef,
         scrollY,
-        control,
         onSubmit,
+        buttonText,
         header,
         subHeader,
         step,
+
+        /*** role */
+        roleControl,
+        verificationControl,
+
+        /**modal */
+        openVerifyModal,
+        verifyModal,
+        verifyType,
+        setVerifyModal,
+        getOtpMessage,
+
+        /**otp */
+        otpControl,
+        onSubmitOtp,
+        handleResendOtp,
+        timer,
+        isResendDisabled,
+        isSuccess,
+        getVerificationSuccessMessage,
     };
 };
 export default useRegistrationViewModel;

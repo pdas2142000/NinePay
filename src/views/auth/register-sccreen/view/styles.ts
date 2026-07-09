@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms } from '../../../../theme';
+import { colors, fonts, haddingFonts, ms } from '../../../../theme';
 
 export const RegisterScreenStyles = StyleSheet.create({
     np_container: {
@@ -10,20 +10,41 @@ export const RegisterScreenStyles = StyleSheet.create({
     },
     np_content_header: {
         marginTop: ms(5),
+        gap: ms(2),
     },
     np_header_text: {
         color: colors.np_text,
-        fontFamily: fonts.Font_600,
-        fontSize: ms(17),
+        fontFamily: haddingFonts.Font_600,
+        fontSize: ms(20),
     },
     np_sub_header_text: {
-        color: colors.np_text,
+        color: colors.np_gray,
         fontFamily: fonts.Font_500,
         fontSize: ms(14),
-        marginTop: ms(5),
+        lineHeight: ms(18),
     },
     np_form_wrapper: {
         flexGrow: 1,
         paddingTop: ms(20),
     },
+
+    /**Re-send otp */
+    np_resend_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: ms(5),
+        marginTop: ms(10),
+    },
+    np_resend_text: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_500,
+        fontSize: ms(14),
+    },
+    np_resend_text_link: {
+     color: colors.np_primary,
+     fontFamily: fonts.Font_600,
+     fontSize: ms(14),
+ }
+
 });

@@ -47,6 +47,53 @@
             "errors": {
                 "required": "Please select a role"
             }
+        },
+        "email": {
+            "label": "Email",
+            "placeholder": "e.g. name@gmail.com",
+            "validation": {
+                "max": 250
+            },
+            "errors": {
+                "required": "Email is required",
+                "valid": "Enter a valid email address",
+                "max": "Email must be less than 250 characters"
+            }
+        },
+        "phone": {
+            "label": "Phone Number",
+            "placeholder": "e.g. 9999999999",
+            "validation": {
+                "max": 10
+            },
+            "errors": {
+                "required": "Phone number is required",
+                "valid": "Enter a valid 10-digit mobile number"
+            }
+        },
+        "pan_number": {
+            "label": "PAN Number",
+            "placeholder": "e.g. ABCDE1234F",
+            "validation": {
+                "max": 10
+            },
+            "errors": {
+                "required": "PAN number is required",
+                "valid": "Enter a valid PAN number",
+                "max": "PAN must be exactly 10 characters"
+            }
+        },
+        "aadhaar_number": {
+            "label": "Aadhaar Number",
+            "placeholder": "e.g. 123456789012",
+            "validation": {
+                "max": 12
+            },
+            "errors": {
+                "required": "Aadhaar number is required",
+                "valid": "Enter a valid 12-digit Aadhaar number",
+                "max": "Aadhaar must be exactly 12 characters"
+            }
         }
     },
     "Documents": {

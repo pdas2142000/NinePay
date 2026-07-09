@@ -22,6 +22,7 @@ import { Controller } from 'react-hook-form';
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';
 import EyeSlashIcon from '@svgs/eye_slash.svg';
+// import VerifyCheckIcon from '@svgs/verify_check.svg';
 
 /*Types*/
 interface CustomInputProps {
@@ -39,6 +40,8 @@ interface CustomInputProps {
     isLoading?: boolean;
     length?: number;
     mode?: string;
+    isVeifyBtnShow?: boolean;
+    openVerifyModal?: () => void;
 }
 
 /*Main export*/
@@ -57,8 +60,11 @@ export const InputForm: React.FC<CustomInputProps> = ({
     isLoading,
     length,
     mode,
+    isVeifyBtnShow,
+    openVerifyModal,
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
+    const [isFocused, setIsFocused] = useState(false);
 
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
@@ -135,7 +141,11 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 ]}
                                 placeholder={FieldName?.placeholder || ''}
                                 value={value || ''}
-                                onBlur={onBlur}
+                                onFocus={() => setIsFocused(true)}
+                                onBlur={() => {
+                                    setIsFocused(false);
+                                    onBlur();
+                                }}
                                 onChangeText={(text) => {
                                     if (name === 'pincode') {
                                         const formattedText = text.replace(
@@ -205,6 +215,25 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                         />
                                     </View>
                                 )}
+                            {isVeifyBtnShow && (
+                                <TouchableOpacity
+                                    style={styles.np_verify_btn}
+                                    onPress={openVerifyModal}
+                                    disabled={!isFocused}
+                                    activeOpacity={0.7}
+                                >
+                                    <Text
+                                        style={[
+                                            styles.np_verify_btn_text,
+                                            isFocused && {
+                                                color: colors.np_primary,
+                                            },
+                                        ]}
+                                    >
+                                        Verify
+                                    </Text>
+                                </TouchableOpacity>
+                            )}
                         </View>
                         {error && (
                             <Text style={styles.np_error}>

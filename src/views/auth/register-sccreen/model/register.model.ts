@@ -1,5 +1,6 @@
 import React from 'react';
 import { Control } from 'react-hook-form';
+import { KeyboardTypeOptions } from 'react-native';
 
 interface RoleType {
     id: string;
@@ -10,13 +11,13 @@ export const Role: RoleType[] = [
     { id: 'RETAILER', value: 'Retailer' },
 ];
 
-export interface ProfileDetailsFormValues {
+export interface RegisterRoleFormValues {
     role: string;
 }
 
 export interface RegisterBuilderItem {
-    name: keyof ProfileDetailsFormValues;
-    control: Control<ProfileDetailsFormValues>;
+    name: keyof RegisterRoleFormValues;
+    control: Control<RegisterRoleFormValues>;
     parent?: string;
     label?: boolean;
     placeholder?: boolean;
@@ -25,3 +26,28 @@ export interface RegisterBuilderItem {
     Icon?: React.ComponentType<any>;
     size?: number;
 }
+
+export interface VarificationFormValues {
+    email: string;
+    phone: string;
+    pan_number: string;
+    aadhaar_number: string;
+}
+
+export interface ProfileDetailsBuilderItem {
+    name: keyof VarificationFormValues;
+    control: Control<VarificationFormValues>;
+    parent?: string;
+    label?: boolean;
+    placeholder?: boolean;
+    Icon?: any;
+    size?: number;
+    isImage?: boolean;
+    photo?: any;
+    length?: number;
+    keyboardType?: KeyboardTypeOptions;
+    type?: string;
+    isVeifyBtnShow?: boolean;
+}
+
+export type VerificationModelType = 'phone' | 'email' | 'aadhaar_number' | 'pan_number';

@@ -3,14 +3,12 @@ import NetInfo from '@react-native-community/netinfo';
 import { askNotificationPermission } from '@services/media/notification.service';
 import messaging from '@react-native-firebase/messaging';
 import { notification } from '../utils/notification';
-import DeviceInfo from 'react-native-device-info';
-import { config } from '../config/config';
 
 export const useAppViewModel = () => {
     const [isConnected, setIsConnected] = useState<boolean | null>(true);
 
-    console.log(DeviceInfo.getBundleId(), config?.API_URL);
-    console.log('Registered:', messaging().isDeviceRegisteredForRemoteMessages);
+    // console.log(DeviceInfo.getBundleId(), config?.API_URL);
+    // console.log('Registered:', messaging().isDeviceRegisteredForRemoteMessages);
 
     // 1. Network Check Logic
     useEffect(() => {

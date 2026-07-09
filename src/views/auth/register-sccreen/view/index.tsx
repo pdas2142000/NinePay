@@ -1,5 +1,5 @@
 /**React Imports */
-import { View, Text } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
 /**Local Import */
@@ -9,10 +9,18 @@ import ContentLayout from '@layout/content-layout/ContentLayout';
 import useRegistrationViewModel from '../viewmodel/useRegistrationViewModel';
 import { RegisterScreenStyles as styles } from './styles';
 import DropdownForm from '@formsField/dropdown-form/DropdownForm';
-import { RegisterRoleBuilder } from '../RegisterBuilder';
+import {
+    RegisterRoleBuilder,
+    VerificationFieldsBuilder,
+} from '../RegisterBuilder';
 
 /**Components */
 import Button from '@comp/button/Button';
+import { InputForm } from '@formsField/index';
+import ActionModal from '@comp/action-modal/ActionModal';
+import { formatText } from '../../../../utils';
+import OtpInfoContainer from '@comp/otp-info-container';
+import { OtpBuilder } from '@formsCore/form-builders';
 
 /**Mian Export */
 const RegisterScreen: React.FC = () => {
@@ -20,50 +28,146 @@ const RegisterScreen: React.FC = () => {
         onScroll,
         scrollRef,
         scrollY,
-        control,
         onSubmit,
         header,
         subHeader,
         step,
+        buttonText,
+        roleControl,
+        verificationControl,
+        openVerifyModal,
+        verifyModal,
+        verifyType,
+        setVerifyModal,
+        getOtpMessage,
+        otpControl,
+        onSubmitOtp,
+
+        isResendDisabled,
+        handleResendOtp,
+        timer,
+        // isResendPending,
+        isSuccess,
+        getVerificationSuccessMessage
     } = useRegistrationViewModel();
+
     return (
-        <ContentLayout
-            {...{
-                onScroll: onScroll,
-                scrollY: scrollY,
-                scrollRef: scrollRef,
-                isScreenBack: true,
-                contentStyle: styles.np_container,
-            }}
-        >
-            <View style={styles.np_container_wrapper}>
-                <View style={styles.np_content_header}>
-                    <Text style={styles.np_header_text}>{header}</Text>
-                    <Text style={styles.np_sub_header_text}>{subHeader}</Text>
+        <>
+            <ContentLayout
+                {...{
+                    onScroll: onScroll,
+                    scrollY: scrollY,
+                    scrollRef: scrollRef,
+                    isScreenBack: true,
+                    contentStyle: styles.np_container,
+                }}
+            >
+                <View style={styles.np_container_wrapper}>
+                    <View style={styles.np_content_header}>
+                        <Text style={styles.np_header_text}>{header}</Text>
+                        <Text style={styles.np_sub_header_text}>
+                            {subHeader}
+                        </Text>
+                    </View>
+                    <View style={styles.np_form_wrapper}>
+                        {step === 'SET_ROLE'
+                            ? RegisterRoleBuilder(roleControl).map(
+                                  (item: any, index: number) => {
+                                      if (item.type === 'dropdown') {
+                                          return (
+                                              <DropdownForm
+                                                  key={index}
+                                                  {...item}
+                                              />
+                                          );
+                                      }
+
+                                      return null;
+                                  },
+                              )
+                            : VerificationFieldsBuilder(
+                                  verificationControl,
+                              ).map((item: any, index: number) => {
+                                  if (item.type === 'text') {
+                                      return (
+                                          <InputForm
+                                              key={index}
+                                              {...item}
+                                              openVerifyModal={() =>
+                                                  openVerifyModal(item.name)
+                                              }
+                                          />
+                                      );
+                                  }
+                                  return null;
+                              })}
+                    </View>
+                    <Button
+                        {...{
+                            title: buttonText,
+                            onPress: onSubmit,
+                        }}
+                    />
                 </View>
-                <View style={styles.np_form_wrapper}>
-                    {step === 'SET_ROLE' ? (
-                        RegisterRoleBuilder(control).map(
-                            (item: any, index: number) => {
-                                if (item.type === 'dropdown') {
-                                    return (
-                                        <DropdownForm key={index} {...item} />
-                                    );
-                                }
-                            },
-                        )
-                    ) : (
-                        <Text>This is verifay screen</Text>
-                    )}
-                </View>
-                <Button
+            </ContentLayout>
+            <ActionModal
+                {...{
+                    isModalVisible: verifyModal,
+                    setIsModalVisible: setVerifyModal,
+                    header: `Verify your ${formatText(verifyType ?? '')}`,
+                    onCloseModal: () => setVerifyModal(false),
+                    isModalCenter: false,
+                    isShowCloseButton: true,
+                }}
+            >
+                <OtpInfoContainer
                     {...{
-                        title: 'Submit',
-                        onPress: onSubmit,
+                        isOtpLoading: false,
+                        otpTitle: getOtpMessage(verifyType),
+                        loaderText:
+                            'Your OTP is on its way. It usually arrives within 30 seconds.',
+                        isVerifySuccess: isSuccess,
+                        successMessage: getVerificationSuccessMessage(verifyType),
                     }}
-                />
-            </View>
-        </ContentLayout>
+                >
+                    {OtpBuilder(otpControl).map((item, index) => {
+                        if (item.type === 'text') {
+                            return <InputForm key={index} {...item} />;
+                        }
+                    })}
+                    <View style={styles.np_resend_box}>
+                        <Text style={styles.np_resend_text}>
+                            Don't receive OTP?
+                        </Text>
+                        {isResendDisabled ? (
+                            <Text style={styles.np_resend_text_link}>
+                                Resend in {timer}s
+                            </Text>
+                        ) : (
+                            <TouchableOpacity
+                                activeOpacity={0.8}
+                                onPress={handleResendOtp}
+                            >
+                                <Text style={styles.np_resend_text_link}>
+                                    {/* {isResendPending
+                                        ? 'Loading...'
+                                        : 'Resend OTP'} */}
+                                    Resend OTP
+                                </Text>
+                            </TouchableOpacity>
+                        )}
+                    </View>
+                    <Button
+                        {...{
+                            title: 'Verify',
+                            onPress: onSubmitOtp,
+                            loading: false,
+                            disabled: false,
+                        }}
+                    />
+                </OtpInfoContainer>
+            </ActionModal>
+        </>
     );
 };
 
