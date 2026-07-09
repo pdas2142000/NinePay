@@ -24,6 +24,7 @@ import { maskPhoneNumber } from '../../../../utils';
 import { useToast } from '@context/toast-context/ToastContext';
 import { OtpFormValues } from '@models/auth-models/otp.model';
 import { OtpSchema } from '@formsCore/form-schemas';
+import { replace } from '../../../../navigation/navigationService';
 
 const OTP_TIMER = 60;
 
@@ -43,8 +44,11 @@ const useRegistrationViewModel = () => {
 
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
     const { header, subHeader, step, formData } = useAuthScreen();
-    const { setVerificationStep, setRegistrationStep } = useAuthActions();
+    const { setVerificationStep, setRegistrationStep, clearFormData } =
+        useAuthActions();
     const { showToast } = useToast();
+
+    console.log('formData', formData);
 
     /**
      * Role Form Hook
@@ -102,13 +106,20 @@ const useRegistrationViewModel = () => {
     });
 
     /**
-     * Verification Submit
+     * Final Submit button all data save in personal details api
      */
     const onVerificationSubmit = () => {
-        const { phone, email, aadhaar, pan } = formData;
-        if (!phone || !email || !aadhaar || !pan) {
+        const { phone, email, aadhaar_number, pan_number } = formData;
+        if (!phone || !email || !aadhaar_number || !pan_number) {
             showToast('error', 'All fields are mandatory');
         }
+
+        replace('ThankYouScreen', {
+            title: 'Registration Successful',
+            subtext:
+                'Your account has been created successfully. A temporary password has been sent to your registered email address.',
+        });
+        clearFormData();
     };
 
     /**
@@ -121,9 +132,32 @@ const useRegistrationViewModel = () => {
      * OTP varifay Submit
      */
     const onSubmitOtp = otpSubmit((data) => {
-        console.log('data', data);
         setIsSuccess(true);
+
+        // store data in auth store replace original response
+        if (verifyType === 'aadhaar_number') {
+            setVerificationStep('aadhaar_number', data.otp);
+        } else if (verifyType === 'pan_number') {
+            setVerificationStep('pan_number', data.otp);
+        } else if (verifyType === 'email') {
+            setVerificationStep('email', data.otp);
+        } else if (verifyType === 'phone') {
+            setVerificationStep('phone', data.otp);
+        }
     });
+
+    /**
+     * Remove after integrated api this is just for demo full flow
+     */
+    useEffect(() => {
+        if (!isSuccess) return;
+        const closeTimer = setTimeout(() => {
+            setVerifyModal(false);
+            setIsSuccess(false);
+        }, 3000);
+
+        return () => clearTimeout(closeTimer);
+    }, [isSuccess]);
 
     /**
      * Final Step Handler
@@ -137,7 +171,7 @@ const useRegistrationViewModel = () => {
         const value = getValues(type);
 
         /**
-         * call api here
+         * call otp initial api here
          */
         console.log({
             type,

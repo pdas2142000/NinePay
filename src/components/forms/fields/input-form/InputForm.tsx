@@ -22,7 +22,9 @@ import { Controller } from 'react-hook-form';
 /*Icons*/
 import EyeIcon from '@svgs/eye.svg';
 import EyeSlashIcon from '@svgs/eye_slash.svg';
-// import VerifyCheckIcon from '@svgs/verify_check.svg';
+
+import { useAuthScreen } from '../../../../store/auth/auth.selector';
+import VerifyCheckIcon from '@svgs/verify_check.svg';
 
 /*Types*/
 interface CustomInputProps {
@@ -65,9 +67,12 @@ export const InputForm: React.FC<CustomInputProps> = ({
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
     const [isFocused, setIsFocused] = useState(false);
+    const { formData } = useAuthScreen();
 
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
+
+    const isVerified = Boolean(formData?.[name as keyof typeof formData]);
 
     return (
         <Controller
@@ -105,7 +110,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     borderStyle: error ? 'dashed' : 'solid',
                                     backgroundColor: error
                                         ? colors.np_error + '12'
-                                        : isDisabled
+                                        : isDisabled || isVerified
                                         ? colors.np_black + '12'
                                         : colors.np_primary + '08',
                                 },
@@ -178,7 +183,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 secureTextEntry={
                                     type === 'password' && !isPasswordVisible
                                 }
-                                editable={!isDisabled}
+                                editable={!isDisabled && !isVerified}
                                 maxLength={length || undefined}
                             />
                             {type === 'password' && (
@@ -215,25 +220,33 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                         />
                                     </View>
                                 )}
-                            {isVeifyBtnShow && (
-                                <TouchableOpacity
-                                    style={styles.np_verify_btn}
-                                    onPress={openVerifyModal}
-                                    disabled={!isFocused}
-                                    activeOpacity={0.7}
-                                >
-                                    <Text
-                                        style={[
-                                            styles.np_verify_btn_text,
-                                            isFocused && {
-                                                color: colors.np_primary,
-                                            },
-                                        ]}
+                            {isVeifyBtnShow &&
+                                (!isVerified ? (
+                                    <TouchableOpacity
+                                        style={styles.np_verify_btn}
+                                        onPress={openVerifyModal}
+                                        disabled={!isFocused}
+                                        activeOpacity={0.7}
                                     >
-                                        Verify
-                                    </Text>
-                                </TouchableOpacity>
-                            )}
+                                        <Text
+                                            style={[
+                                                styles.np_verify_btn_text,
+                                                isFocused && {
+                                                    color: colors.np_primary,
+                                                },
+                                            ]}
+                                        >
+                                            Verify
+                                        </Text>
+                                    </TouchableOpacity>
+                                ) : (
+                                    <View style={styles.np_verify_btn}>
+                                        <VerifyCheckIcon
+                                            {...IconProps(20)}
+                                            fill={colors.np_green}
+                                        />
+                                    </View>
+                                ))}
                         </View>
                         {error && (
                             <Text style={styles.np_error}>

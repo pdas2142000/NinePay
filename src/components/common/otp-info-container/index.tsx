@@ -40,7 +40,7 @@ const OtpInfoContainer: React.FC<OtpInfoContainerProps> = ({
                     <View style={styles.np_anim_box}>
                         <AnimatedLottie
                             {...{
-                                source: require('../../../assets/animation/varifyed.json'),
+                                source: require('../../../assets/animation/verifyed.json'),
                             }}
                         />
                     </View>

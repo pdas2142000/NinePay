@@ -16,5 +16,6 @@ export const useAuthActions = () =>
         useShallow((state) => ({
             setRegistrationStep: state.setRegistrationStep,
             setVerificationStep: state.setVerificationStep,
+            clearFormData: state.clearFormData,
         })),
     );

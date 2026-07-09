@@ -5,13 +5,12 @@ const initialFormData = {
     role: null,
     phone: null,
     email: null,
-    aadhaar: null,
-    pan: null,
+    aadhaar_number: null,
+    pan_number: null,
 };
 
 export const useAuthStore = create<AuthState>((set) => ({
     step: 'SET_ROLE',
-
     header: 'Registration',
     subHeader:
         'Please select the role that best describes you to continue with the registration process.',
@@ -35,5 +34,11 @@ export const useAuthStore = create<AuthState>((set) => ({
                 ...state.formData,
                 [key]: value,
             },
+        })),
+
+    clearFormData: () =>
+        set((state) => ({
+            ...state,
+            formData: initialFormData,
         })),
 }));
