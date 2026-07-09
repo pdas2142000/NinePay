@@ -41,7 +41,13 @@
         }
     },
     "Register": {
-        
+        "role": {
+            "label": "Role",
+            "placeholder": "select role",
+            "errors": {
+                "required": "Please select a role"
+            }
+        }
     },
     "Documents": {
         "aadhaar_front": {

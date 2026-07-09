@@ -66,8 +66,14 @@ const Header: React.FC<HeaderProps> = ({
                     </TouchableOpacity>
                 )}
                 <View style={styles.np_screen_header_text_box}>
-                    <Text style={styles.np_screen_header_text}>{title}</Text>
-                    <View style={styles.np_screen_header_child} >{children}</View>
+                    {title && (
+                        <Text style={styles.np_screen_header_text}>
+                            {title}
+                        </Text>
+                    )}
+                    <View style={styles.np_screen_header_child}>
+                        {children}
+                    </View>
                 </View>
             </View>
             {bottomContent && (

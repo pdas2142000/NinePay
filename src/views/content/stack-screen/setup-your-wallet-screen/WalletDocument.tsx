@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { SetupYourWalletStyles as styles } from './styles';
 import useWalletViewModels from '../../../../viewmodels/content-viewmodels/useWalletViewModels';
 import { colors } from '../../../../theme';
-import { FileUploadForm } from '../../../../components/forms/fields/file-upload-form-refactor/FileUploadFormRefactor';
+import { FileUploadForm } from '../../../../components/forms/fields/file-upload-form/FileUploadForm';
 
 /**Components */
 import AnimateView from '@comp/animate-view/AnimateView';

@@ -19,6 +19,9 @@ import TrackRequestSingleScreen from '@screens/content/stack-screen/track-reques
 import ContactUsScreen from '@screens/content/stack-screen/contact-us-screen';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import NotificationScreen from '@screens/content/stack-screen/notification-screen';
+import RegisterScreen from '@screens/auth/register-sccreen/view';
+import TransactionDetailsScreen from '@screens/content/stack-screen/transaction-details-screen';
+import DetailsScreen from '@screens/content/stack-screen/details-screen';
 
 //Distributor
 import DistributorHomeScreen from '@screens/distributor/tab-screen/home-screen';
@@ -51,8 +54,6 @@ import HistoryIcon from '@svgs/history.svg';
 import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
-import TransactionDetailsScreen from '@screens/content/stack-screen/transaction-details-screen';
-import DetailsScreen from '@screens/content/stack-screen/details-screen';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -61,6 +62,7 @@ const defaultScreenOptions: NativeStackNavigationOptions = {
 const AuthStackScreens = [
     ['WelcomeScreen', WelcomeScreen],
     ['LoginScreen', LoginScreen],
+    ['RegisterScreen', RegisterScreen],
     ['ForgotScreen', ForgotScreen],
     ['ThankYouScreen', ThankYouScreen],
     ['ChangePasswordScreen', ChangePasswordScreen],
