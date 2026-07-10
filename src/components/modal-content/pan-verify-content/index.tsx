@@ -1,14 +1,23 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { PanVerifyContentStyles as styles } from './style';
-import ShildIcon from '@svgs/shield.svg';
 import { colors, IconProps, ms } from '../../../theme';
+
+/**Icons */
+import ShildIcon from '@svgs/shield.svg';
+import LockOutlineIcon from '@svgs/lock_out.svg';
+import CheckedIcon from '@svgs/check-circle.svg';
+
+/**Components */
 import Pulse from '@comp/pluse/Pluse';
 import Spinner from '@comp/spinner/Spinner';
-import LockOutlineIcon from '@svgs/lock_out.svg';
 import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
-import CheckedIcon from '@svgs/check-circle.svg';
 import Button from '@comp/button/Button';
+
+/**Store */
 import { useAuthActions } from '../../../store/auth/auth.selector';
 
 interface PanVerifyContentProps {

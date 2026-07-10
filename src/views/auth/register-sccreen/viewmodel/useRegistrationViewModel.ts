@@ -1,5 +1,9 @@
+/**React import  */
+import { useCallback, useEffect, useState } from 'react';
+
 /**Liabary */
 import { yupResolver } from '@hookform/resolvers/yup';
+import { useFocusEffect } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
 
 /**Hook */
@@ -18,8 +22,6 @@ import {
     VarificationFormValues,
     VerificationModelType,
 } from '../model/register.model';
-import { useCallback, useEffect, useState } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
 import { maskPhoneNumber } from '../../../../utils';
 import { useToast } from '@context/toast-context/ToastContext';
 import { OtpFormValues } from '@models/auth-models/otp.model';
