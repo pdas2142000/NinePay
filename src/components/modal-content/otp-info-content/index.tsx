@@ -12,7 +12,7 @@ interface OtpInfoContainerProps {
     successMessage?: string;
 }
 
-const OtpInfoContainer: React.FC<OtpInfoContainerProps> = ({
+const OtpInfoContent: React.FC<OtpInfoContainerProps> = ({
     children,
     isOtpLoading,
     otpTitle,
@@ -58,4 +58,4 @@ const OtpInfoContainer: React.FC<OtpInfoContainerProps> = ({
     );
 };
 
-export default OtpInfoContainer;
+export default OtpInfoContent;

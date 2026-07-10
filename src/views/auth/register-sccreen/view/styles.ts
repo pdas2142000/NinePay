@@ -27,6 +27,18 @@ export const RegisterScreenStyles = StyleSheet.create({
         flexGrow: 1,
         paddingTop: ms(20),
     },
+    np_image_box: {
+        width: '93%',
+        height: ms(240),
+        marginTop: ms(40),
+        alignSelf: 'center',
+    },
+    np_text_box: {
+        alignSelf: 'center',
+    },
+    np_text: {
+        textAlign: 'center',
+    },
 
     /**Re-send otp */
     np_resend_box: {
@@ -42,9 +54,8 @@ export const RegisterScreenStyles = StyleSheet.create({
         fontSize: ms(14),
     },
     np_resend_text_link: {
-     color: colors.np_primary,
-     fontFamily: fonts.Font_600,
-     fontSize: ms(14),
- }
-
+        color: colors.np_primary,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(14),
+    },
 });

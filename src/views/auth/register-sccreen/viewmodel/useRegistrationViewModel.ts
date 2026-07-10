@@ -49,8 +49,6 @@ const useRegistrationViewModel = () => {
         useAuthActions();
     const { showToast } = useToast();
 
-    console.log('formData', formData);
-
     /**
      * Role Form Hook
      */
@@ -66,7 +64,7 @@ const useRegistrationViewModel = () => {
     });
 
     /**
-     * Varifay Form Hook
+     * Verifay Form Hook
      */
     const {
         control: verificationControl,
@@ -82,13 +80,16 @@ const useRegistrationViewModel = () => {
     });
 
     /**
-     * Form Hook
+     * Otp Form Hook
      */
-    const { control: otpControl, handleSubmit: otpSubmit } =
-        useForm<OtpFormValues>({
-            resolver: yupResolver(OtpSchema),
-            mode: 'onChange',
-        });
+    const {
+        control: otpControl,
+        handleSubmit: otpSubmit,
+        reset: otpReset,
+    } = useForm<OtpFormValues>({
+        resolver: yupResolver(OtpSchema),
+        mode: 'onChange',
+    });
 
     const phoneNumber = watch('phone');
     const filedEmail = watch('email');
@@ -122,6 +123,7 @@ const useRegistrationViewModel = () => {
         const { phone, email, aadhaar_number, pan_number } = formData;
         if (!phone || !email || !aadhaar_number || !pan_number) {
             showToast('error', 'All fields are mandatory');
+            return;
         }
         roleReset();
         verificationReset();
@@ -141,16 +143,16 @@ const useRegistrationViewModel = () => {
     const onSubmit = step === 'SET_ROLE' ? onRoleSubmit : onVerificationSubmit;
 
     /**
-     * OTP varifay Submit
+     * OTP Verifay Submit
      */
     const onSubmitOtp = otpSubmit((data) => {
         setIsSuccess(true);
 
+        otpReset();
+
         // store data in auth store replace original response
         if (verifyType === 'aadhaar_number') {
             setVerificationStep('aadhaar_number', data.otp);
-        } else if (verifyType === 'pan_number') {
-            setVerificationStep('pan_number', data.otp);
         } else if (verifyType === 'email') {
             setVerificationStep('email', data.otp);
         } else if (verifyType === 'phone') {
@@ -267,14 +269,14 @@ const useRegistrationViewModel = () => {
     useEffect(() => {
         if (!verifyModal) return;
 
-        let interval: ReturnType<typeof setInterval>;
-        if (timer > 0) {
-            interval = setInterval(() => {
-                setTimer((prev) => prev - 1);
-            }, 1000);
-        } else {
+        if (timer === 0) {
             setIsResendDisabled(false);
+            return;
         }
+        const interval = setInterval(() => {
+            setTimer((prev) => prev - 1);
+        }, 1000);
+
         return () => clearInterval(interval);
     }, [verifyModal, timer]);
 

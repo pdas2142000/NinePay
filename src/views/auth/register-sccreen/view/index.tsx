@@ -19,8 +19,10 @@ import Button from '@comp/button/Button';
 import { InputForm } from '@formsField/index';
 import ActionModal from '@comp/action-modal/ActionModal';
 import { formatText } from '../../../../utils';
-import OtpInfoContainer from '@comp/otp-info-container';
 import { OtpBuilder } from '@formsCore/form-builders';
+import OtpInfoContent from '../../../../components/modal-content/otp-info-content';
+import ImageBox from '@comp/image-box/ImageBox';
+import PanVerifyContent from '../../../../components/modal-content/pan-verify-content';
 
 /**Mian Export */
 const RegisterScreen: React.FC = () => {
@@ -71,37 +73,68 @@ const RegisterScreen: React.FC = () => {
                         </Text>
                     </View>
                     <View style={styles.np_form_wrapper}>
-                        {step === 'SET_ROLE'
-                            ? RegisterRoleBuilder(roleControl).map(
-                                  (item: any, index: number) => {
-                                      if (item.type === 'dropdown') {
-                                          return (
-                                              <DropdownForm
-                                                  key={index}
-                                                  {...item}
-                                              />
-                                          );
-                                      }
+                        {step === 'SET_ROLE' ? (
+                            <View>
+                                {RegisterRoleBuilder(roleControl).map(
+                                    (item: any, index: number) => {
+                                        if (item.type === 'dropdown') {
+                                            return (
+                                                <DropdownForm
+                                                    key={index}
+                                                    {...item}
+                                                />
+                                            );
+                                        }
 
-                                      return null;
-                                  },
-                              )
-                            : VerificationFieldsBuilder(
-                                  verificationControl,
-                              ).map((item: any, index: number) => {
-                                  if (item.type === 'text') {
-                                      return (
-                                          <InputForm
-                                              key={index}
-                                              {...item}
-                                              openVerifyModal={() =>
-                                                  openVerifyModal(item.name)
-                                              }
-                                          />
-                                      );
-                                  }
-                                  return null;
-                              })}
+                                        return null;
+                                    },
+                                )}
+                                <View style={styles.np_image_box}>
+                                    <ImageBox
+                                        {...{
+                                            source: require('@images/role.jpg'),
+                                            resizeMode: 'cover',
+                                        }}
+                                    />
+                                </View>
+                                <View style={styles.np_text_box}>
+                                    <Text
+                                        style={[
+                                            styles.np_header_text,
+                                            styles.np_text,
+                                        ]}
+                                    >
+                                        Select your role to get started
+                                    </Text>
+                                    <Text
+                                        style={[
+                                            styles.np_sub_header_text,
+                                            styles.np_text,
+                                        ]}
+                                    >
+                                        This help us personalize your experience
+                                        {'\n'} and show you the right options.
+                                    </Text>
+                                </View>
+                            </View>
+                        ) : (
+                            VerificationFieldsBuilder(verificationControl).map(
+                                (item, index) => {
+                                    if (item.type === 'text') {
+                                        return (
+                                            <InputForm
+                                                key={index}
+                                                {...item}
+                                                openVerifyModal={() =>
+                                                    openVerifyModal(item.name)
+                                                }
+                                            />
+                                        );
+                                    }
+                                    return null;
+                                },
+                            )
+                        )}
                     </View>
                     <Button
                         {...{
@@ -121,53 +154,62 @@ const RegisterScreen: React.FC = () => {
                     isShowCloseButton: true,
                 }}
             >
-                <OtpInfoContainer
-                    {...{
-                        isOtpLoading: isLoading,
-                        otpTitle: getOtpMessage(verifyType),
-                        loaderText:
-                            'Your OTP is on its way. It usually arrives within 30 seconds.',
-                        isVerifySuccess: isSuccess,
-                        successMessage:
-                            getVerificationSuccessMessage(verifyType),
-                    }}
-                >
-                    {OtpBuilder(otpControl).map((item, index) => {
-                        if (item.type === 'text') {
-                            return <InputForm key={index} {...item} />;
-                        }
-                    })}
-                    <View style={styles.np_resend_box}>
-                        <Text style={styles.np_resend_text}>
-                            Don't receive OTP?
-                        </Text>
-                        {isResendDisabled ? (
-                            <Text style={styles.np_resend_text_link}>
-                                Resend in {timer}s
-                            </Text>
-                        ) : (
-                            <TouchableOpacity
-                                activeOpacity={0.8}
-                                onPress={handleResendOtp}
-                            >
-                                <Text style={styles.np_resend_text_link}>
-                                    {/* {isResendPending
-                                        ? 'Loading...'
-                                        : 'Resend OTP'} */}
-                                    Resend OTP
-                                </Text>
-                            </TouchableOpacity>
-                        )}
-                    </View>
-                    <Button
+                {verifyType === 'pan_number' ? (
+                    <PanVerifyContent
                         {...{
-                            title: 'Verify',
-                            onPress: onSubmitOtp,
-                            loading: false,
-                            disabled: false,
+                            isPanVerifyLoading: isLoading,
+                            setVerifyModal
                         }}
                     />
-                </OtpInfoContainer>
+                ) : (
+                    <OtpInfoContent
+                        {...{
+                            isOtpLoading: isLoading,
+                            otpTitle: getOtpMessage(verifyType),
+                            loaderText:
+                                'Your OTP is on its way. It usually arrives within 30 seconds.',
+                            isVerifySuccess: isSuccess,
+                            successMessage:
+                                getVerificationSuccessMessage(verifyType),
+                        }}
+                    >
+                        {OtpBuilder(otpControl).map((item, index) => {
+                            if (item.type === 'text') {
+                                return <InputForm key={index} {...item} />;
+                            }
+                        })}
+                        <View style={styles.np_resend_box}>
+                            <Text style={styles.np_resend_text}>
+                                Don't receive OTP?
+                            </Text>
+                            {isResendDisabled ? (
+                                <Text style={styles.np_resend_text_link}>
+                                    Resend in {timer}s
+                                </Text>
+                            ) : (
+                                <TouchableOpacity
+                                    activeOpacity={0.8}
+                                    onPress={handleResendOtp}
+                                >
+                                    <Text style={styles.np_resend_text_link}>
+                                        {/* {isResendPending
+                                        ? 'Loading...'
+                                        : 'Resend OTP'} */}
+                                        Resend OTP
+                                    </Text>
+                                </TouchableOpacity>
+                            )}
+                        </View>
+                        <Button
+                            {...{
+                                title: 'Verify',
+                                onPress: onSubmitOtp,
+                                loading: false,
+                                disabled: false,
+                            }}
+                        />
+                    </OtpInfoContent>
+                )}
             </ActionModal>
         </>
     );
