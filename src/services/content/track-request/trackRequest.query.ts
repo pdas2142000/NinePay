@@ -2,6 +2,7 @@ import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import {
     getAttachment,
     getRechargeRequest,
+    getSingleRechargeRequest,
     getSingleTicketRequest,
     getTicketRequest,
     getWithdrawRequest,
@@ -13,6 +14,7 @@ import {
 import { queryKeys } from '../../../services/config/queryKeys';
 import {
     RechargeRequestDetailsResponse,
+    // RechargeRequestDetailsResponse,
     SingleTicketDetailsResponse,
 } from '@models/content-models/track-request/TrackRequestSingle.model';
 
@@ -51,20 +53,23 @@ export const useTrackRequest = (
  * @param ticketId
  * @returns
  */
-export const useSingleTicketDetails = <
-    T extends 'recharge' | 'withdraw' | 'support',
->(
-    ticketId: string,
-    type: T,
-) => {
-    return useQuery<
-        T extends 'recharge'
-            ? RechargeRequestDetailsResponse
-            : SingleTicketDetailsResponse
-    >({
+export const useSingleTicketDetails = (ticketId: string, type: string) => {
+    return useQuery<SingleTicketDetailsResponse>({
         queryKey: queryKeys.SingleTrackRequestKey(ticketId),
-        queryFn: () => getSingleTicketRequest(ticketId, type),
-        enabled: !!ticketId,
+        queryFn: () => getSingleTicketRequest(ticketId),
+        enabled: !!ticketId && type === 'support',
+    });
+};
+/**
+ *  Fetch details for a single support ticket.
+ * @param ticketId
+ * @returns
+ */
+export const useSingleRechargeDetails = (rechargeId: string, type: string) => {
+    return useQuery<RechargeRequestDetailsResponse>({
+        queryKey: queryKeys.SingleRechargeTrackRequestKey(rechargeId),
+        queryFn: () => getSingleRechargeRequest(rechargeId),
+        enabled: !!rechargeId && type === 'recharge',
     });
 };
 
