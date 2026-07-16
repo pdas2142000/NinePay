@@ -18,10 +18,13 @@ import ActionModal from '@comp/action-modal/ActionModal';
 import Spinner from '@comp/spinner/Spinner';
 import DataStateWrapper from '@comp/view-state/ViewState';
 import NotFound from '@comp/not-found/NotFound';
+import Pulse from '@comp/pluse/Pluse';
+import SwipeableItem from '@comp/swipeable-Item';
+import ActionInfo from '@comp/action-info/ActionInfo';
 
 /**Icons */
-import Pulse from '@comp/pluse/Pluse';
 import ReadIcon from '@svgs/read-all.svg';
+import TrashIcon from '@svgs/trash.svg';
 
 /**Main Export */
 const NotificationScreen: React.FC = () => {
@@ -42,7 +45,13 @@ const NotificationScreen: React.FC = () => {
         readAllPending,
         hasUnreadNotifications,
         readingId,
+        modalType,
+        DeleteSingleNotifiction,
+        isDeletePending,
+        clearNotification,
+        isDeleteAllPending,
     } = useNotificationViewModel();
+
     return (
         <>
             <ContentLayout
@@ -80,6 +89,26 @@ const NotificationScreen: React.FC = () => {
                                 </>
                             )}
                         </TouchableOpacity>
+                    ) : (notification?.data?.length ?? 0) > 0 ? (
+                        <TouchableOpacity
+                            style={[styles.np_children_box, styles.np_clear]}
+                            onPress={() =>
+                                openModal(null, 'NOTIFICATION_CLEAR')
+                            }
+                        >
+                            <TrashIcon
+                                {...IconProps(16)}
+                                fill={colors.np_error}
+                            />
+                            <Text
+                                style={[
+                                    styles.np_children_text,
+                                    { color: colors.np_error },
+                                ]}
+                            >
+                                clear
+                            </Text>
+                        </TouchableOpacity>
                     ) : null,
                 }}
             >
@@ -104,31 +133,47 @@ const NotificationScreen: React.FC = () => {
                         }
                         showsVerticalScrollIndicator={false}
                         renderItem={({ item }) => (
-                            <ListItem
-                                {...{
-                                    onPress: () => {
-                                        openModal(item);
-                                    },
-                                    isLeftBoxShow: true,
-                                    data: item,
+                            <SwipeableItem
+                                onDelete={() => {
+                                    openModal(item, 'NOTIFICATION_DELETE');
                                 }}
+                                deleteIcon={
+                                    <TrashIcon
+                                        {...IconProps(18)}
+                                        fill={colors.np_white}
+                                    />
+                                }
                             >
-                                <ListItemData
+                                <ListItem
                                     {...{
-                                        title: item?.title,
-                                        discription: item?.message,
-                                        dateTime: timeFormatter(
-                                            item?.createdAt,
-                                        ),
+                                        onPress: () => {
+                                            openModal(
+                                                item,
+                                                'VIEW_NOTIFICATION',
+                                            );
+                                        },
+                                        isLeftBoxShow: true,
+                                        data: item,
                                     }}
                                 >
-                                    {readingId === item.notificationId ? (
-                                        <Spinner size={16} />
-                                    ) : !item.read ? (
-                                        <Pulse color={colors.np_primary} />
-                                    ) : null}
-                                </ListItemData>
-                            </ListItem>
+                                    <ListItemData
+                                        {...{
+                                            title: item?.title,
+                                            discription: item?.message,
+                                            dateTime: timeFormatter(
+                                                item?.createdAt,
+                                            ),
+                                        }}
+                                    >
+                                        {modalType === 'VIEW_NOTIFICATION' &&
+                                        readingId === item.notificationId ? (
+                                            <Spinner size={16} />
+                                        ) : !item.read ? (
+                                            <Pulse color={colors.np_primary} />
+                                        ) : null}
+                                    </ListItemData>
+                                </ListItem>
+                            </SwipeableItem>
                         )}
                         scrollEnabled={false}
                         itemSpacing={15}
@@ -139,22 +184,57 @@ const NotificationScreen: React.FC = () => {
                 {...{
                     isModalVisible: showModal,
                     setIsModalVisible: setShowModal,
-                    header: notificationData?.title ?? '',
+                    header:
+                        modalType === 'VIEW_NOTIFICATION'
+                            ? notificationData?.title
+                            : null,
                     onCloseModal: () => setShowModal(false),
-                    isModalCenter: true,
+                    isModalCenter:
+                        modalType === 'VIEW_NOTIFICATION' ? true : false,
                 }}
             >
-                <View style={styles.np_modal_content}>
-                    <Text style={styles.np_date}>
-                        {formatDate(
-                            notificationData?.createdAt,
-                            'Do MMMM YYYY [at] h:mm A',
-                        )}
-                    </Text>
-                    <Text style={styles.np_modal_desc}>
-                        {notificationData?.message}
-                    </Text>
-                </View>
+                {modalType === 'NOTIFICATION_DELETE' ||
+                modalType === 'NOTIFICATION_CLEAR' ? (
+                    <ActionInfo
+                        {...{
+                            setIsCloseModal: setShowModal,
+                            onClick:
+                                modalType === 'NOTIFICATION_DELETE'
+                                    ? DeleteSingleNotifiction
+                                    : clearNotification,
+                            title: `Are you sure you want to ${
+                                modalType === 'NOTIFICATION_DELETE'
+                                    ? 'delete'
+                                    : 'clear all notifications'
+                            }?`,
+                            description: `You will not be able to undo this action. This will permanently ${
+                                modalType === 'NOTIFICATION_DELETE'
+                                    ? 'delete'
+                                    : 'clear all'
+                            }  the notification.`,
+                            isLoading:
+                                modalType === 'NOTIFICATION_DELETE'
+                                    ? isDeletePending
+                                    : isDeleteAllPending,
+                            btnText:
+                                modalType === 'NOTIFICATION_DELETE'
+                                    ? 'Delete'
+                                    : 'Clear',
+                        }}
+                    />
+                ) : modalType === 'VIEW_NOTIFICATION' ? (
+                    <View style={styles.np_modal_content}>
+                        <Text style={styles.np_date}>
+                            {formatDate(
+                                notificationData?.createdAt,
+                                'Do MMMM YYYY [at] h:mm A',
+                            )}
+                        </Text>
+                        <Text style={styles.np_modal_desc}>
+                            {notificationData?.message}
+                        </Text>
+                    </View>
+                ) : null}
             </ActionModal>
         </>
     );

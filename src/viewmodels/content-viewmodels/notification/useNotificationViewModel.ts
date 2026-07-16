@@ -1,27 +1,42 @@
+/**React Imports */
+import { useState } from 'react';
+
+/*Context */
+import { useToast } from '@context/toast-context/ToastContext';
 import { useAuth } from '@context/auth-context/AuthContext';
+
+/**Hooks */
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import useScrollHandler from '@hooks/useScrollHandler';
+import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
+
+/**Local Imports */
 import {
     NotificationItem,
     NotificationResponse,
 } from '@models/content-models/notification/notification.model';
+
+/**Service */
 import {
+    useDeleteAllNotification,
+    useDeleteSingleNotification,
     useNotification,
     useReadAllNotification,
     useReadSingleNotification,
 } from '@services/content/notification/notification.query';
-import { useState } from 'react';
-import Notification from '@svgs/bell-notification.svg';
-import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
 import { queryKeys } from '@services/config/queryKeys';
-import { useToast } from '@context/toast-context/ToastContext';
 
+/**Icons */
+import Notification from '@svgs/bell-notification.svg';
+
+/**Main export */
 const useNotificationViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const [showModal, setShowModal] = useState<boolean>(false);
     const [notificationData, setNotificationData] =
         useState<NotificationItem | null>(null);
     const [readingId, setReadingId] = useState<string | null>(null);
+    const [modalType, setModalType] = useState<string | null>(null);
 
     const { userId } = useAuth();
     const { invalidate } = useInvalidateQueries();
@@ -38,6 +53,10 @@ const useNotificationViewModel = () => {
 
     const { mutate: readAllNotification, isPending } = useReadAllNotification();
     const { mutate: readSingleNotification } = useReadSingleNotification();
+    const { mutate: deleteSingleNotification, isPending: isDeletePending } =
+        useDeleteSingleNotification();
+    const { mutate: deleteAllNotification, isPending: isDeleteAllPending } =
+        useDeleteAllNotification();
 
     /**
      * Notification Response Data With Icon
@@ -51,38 +70,94 @@ const useNotificationViewModel = () => {
             })),
         };
 
+    /**
+     * Has Unread Notification
+     */
     const hasUnreadNotifications =
         notification?.data?.some((item) => !item.read) ?? false;
 
-    const openModal = (data: NotificationItem) => {
-        setReadingId(data.notificationId);
-        readSingleNotification(
+    /**
+     * Open Modal
+     * @param data
+     * @param type
+     */
+    const openModal = (
+        data: NotificationItem | null | undefined,
+        type?: string,
+    ) => {
+        if (data) {
+            setReadingId(data.notificationId);
+        }
+
+        setModalType(type ?? null);
+
+        if (type === 'NOTIFICATION_DELETE' || type === 'NOTIFICATION_CLEAR') {
+            setShowModal(true);
+        }
+
+        if (type === 'VIEW_NOTIFICATION' && data) {
+            readSingleNotification(
+                {
+                    userId: userId!,
+                    notificationId: data.notificationId ?? '',
+                },
+                {
+                    onSuccess: async () => {
+                        setReadingId(null);
+                        await invalidate(
+                            queryKeys.NotificationKey(userId ?? ''),
+                        );
+
+                        setNotificationData(data);
+                        setShowModal(true);
+                    },
+                    onError: (error) => {
+                        showToast(
+                            'error',
+                            error.message ?? 'Failed to read, try again.',
+                        );
+                    },
+                },
+            );
+        }
+    };
+
+    /**
+     * Mark All As Read
+     */
+    const ReadAll = () => {
+        readAllNotification(userId!, {
+            onSuccess: async () => {
+                await invalidate(queryKeys.NotificationKey(userId ?? ''));
+            },
+        });
+    };
+
+    const DeleteSingleNotifiction = () => {
+        deleteSingleNotification(
             {
                 userId: userId!,
-                notificationId: data.notificationId,
+                notificationId: readingId ?? '',
             },
             {
-                onSuccess: async () => {
-                    setReadingId(null);
-                    await invalidate(queryKeys.NotificationKey(userId ?? ''));
-
-                    setNotificationData(data);
-                    setShowModal(true);
-                },
-                onError: (error) => {
+                onSuccess: async (res) => {
                     showToast(
-                        'error',
-                        error.message ?? 'Failed to read, try again.',
+                        'success',
+                        res?.message ?? 'Notification deleted successfully .',
                     );
+                    await invalidate(queryKeys.NotificationKey(userId ?? ''));
+                    setShowModal(false);
                 },
             },
         );
     };
 
-    const ReadAll = () => {
-        readAllNotification(userId!, {
+    const clearNotification = () => {
+        deleteAllNotification(userId!, {
             onSuccess: async () => {
                 await invalidate(queryKeys.NotificationKey(userId ?? ''));
+                showToast('success', 'Notifications cleared successfully.');
+                setShowModal(false);
             },
         });
     };
@@ -104,6 +179,11 @@ const useNotificationViewModel = () => {
         readAllPending: isPending,
         hasUnreadNotifications,
         readingId,
+        modalType,
+        DeleteSingleNotifiction,
+        isDeletePending,
+        clearNotification,
+        isDeleteAllPending,
     };
 };
 

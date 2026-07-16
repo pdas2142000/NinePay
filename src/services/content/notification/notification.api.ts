@@ -54,3 +54,40 @@ export const readSingleNotification = async ({
         url: `/api/v1/users/${userId}/notifications/${notificationId}/read`,
     });
 };
+
+/**
+ * Mark a single notification as read.
+ *
+ * @param params.userId - Unique identifier of the user.
+ * @param params.notificationId - Unique identifier of the notification.
+ * @returns Updated notification information.
+ */
+export const deleteSingleNotification = async ({
+    userId,
+    notificationId,
+}: ReadSingleNotificationParams): Promise<{ message: string }> => {
+    return makeRequest<{ message: string }>({
+        service: 'onboard',
+        method: 'delete',
+        url: `/api/v1/users/${userId}/notifications/${notificationId}`,
+    });
+};
+
+/**
+ * Mark a single notification as read.
+ *
+ * @param params.userId - Unique identifier of the user.
+ * @param params.notificationId - Unique identifier of the notification.
+ * @returns Updated notification information.
+ */
+export const deleteAllNotification = async ({
+    userId,
+}: {
+    userId: string;
+}): Promise<{ message: string }> => {
+    return makeRequest<{ message: string }>({
+        service: 'onboard',
+        method: 'delete',
+        url: `/api/v1/users/${userId}/notifications`,
+    });
+};

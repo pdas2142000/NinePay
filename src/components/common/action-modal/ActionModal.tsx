@@ -49,26 +49,28 @@ const ActionModal: React.FC<ActionModalProps> = ({
                         isModalCenter && styles.np_is_modal_center_content,
                     ]}
                 >
-                    <View style={styles.np_modal_header}>
-                        <Text
-                            style={styles.np_modal_header_text}
-                            numberOfLines={1}
-                            ellipsizeMode="middle"
-                        >
-                            {header} {''}
-                        </Text>
-                        {isShowCloseButton && (
-                            <TouchableOpacity
-                                onPress={onCloseModal}
-                                style={styles.np_modal_header_close}
+                    {header && (
+                        <View style={styles.np_modal_header}>
+                            <Text
+                                style={styles.np_modal_header_text}
+                                numberOfLines={1}
+                                ellipsizeMode="middle"
                             >
-                                <CrossIcon
-                                    {...IconProps(17)}
-                                    fill={colors.np_text + '80'}
-                                />
-                            </TouchableOpacity>
-                        )}
-                    </View>
+                                {header} {''}
+                            </Text>
+                            {isShowCloseButton && (
+                                <TouchableOpacity
+                                    onPress={onCloseModal}
+                                    style={styles.np_modal_header_close}
+                                >
+                                    <CrossIcon
+                                        {...IconProps(17)}
+                                        fill={colors.np_text + '80'}
+                                    />
+                                </TouchableOpacity>
+                            )}
+                        </View>
+                    )}
 
                     <ScrollView
                         showsVerticalScrollIndicator={false}
