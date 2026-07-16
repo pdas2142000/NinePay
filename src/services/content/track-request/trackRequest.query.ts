@@ -78,10 +78,10 @@ export const useSingleRechargeDetails = (rechargeId: string, type: string) => {
  * @param ticketId
  * @returns
  */
-export const useAttachment = (ticketId: string) => {
+export const useAttachment = (ticketId: string,type: string) => {
     return useQuery<string>({
         queryKey: queryKeys.AttachmentKey(ticketId),
-        queryFn: () => getAttachment(ticketId),
+        queryFn: () => getAttachment(ticketId, type),
         enabled: !!ticketId,
     });
 };

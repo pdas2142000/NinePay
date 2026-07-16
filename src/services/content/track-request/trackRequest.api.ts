@@ -77,11 +77,19 @@ export const getSingleRechargeRequest = async (
     });
 };
 
-export const getAttachment = async (id: string): Promise<string> => {
+export const getAttachment = async (
+    id: string,
+    type: string,
+): Promise<string> => {
+    const url =
+        type === 'recharge'
+            ? `/api/v1/users/wallet/document/${id}/presigned-url
+`
+            : `/api/v1/users/support/${id}/presigned-url`;
     return makeRequest<any>({
         service: 'wallet',
         method: 'get',
-        url: `/api/v1/users/support/${id}/presigned-url`,
+        url: url,
     });
 };
 

@@ -32,7 +32,14 @@ const useTrackRequestSingleScreenViewModel = () => {
     const { params } = useRoute<RouteParams>();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
 
-    console.log('params?.id', params?.type);
+    // console.log('params?.id', params?.type);
+
+    const type =
+        params?.type === 'recharge'
+            ? 'recharge'
+            : params?.type === 'withdraw'
+            ? 'withdraw'
+            : 'support';
 
     const [showModal, setShowModal] = useState<boolean>(false);
     const [selectedAttachment, setSelectedAttachment] =
@@ -43,6 +50,8 @@ const useTrackRequestSingleScreenViewModel = () => {
     const [loadingAttachmentId, setLoadingAttachmentId] = useState<
         string | null
     >(null);
+
+    console.log('object', selectedAttachment);
 
     /**
      * Services
@@ -56,14 +65,6 @@ const useTrackRequestSingleScreenViewModel = () => {
         isError: supportError,
     } = useSingleTicketDetails(params?.id, params?.type);
 
-    // Withdraw ticket
-    // const {
-    //     data: withdrawData,
-    //     refetch: withdrawRefetch,
-    //     isLoading: withdrawLoading,
-    //     isError: withdrawError,
-    // } = useSingleTicketDetails(params?.id, params?.type);
-
     // Recharge ticket
     const {
         data: rechargeData,
@@ -71,11 +72,12 @@ const useTrackRequestSingleScreenViewModel = () => {
         // isLoading: rechargeLoading,
         // isError: rechargeError,
     } = useSingleRechargeDetails(params?.id, params?.type);
-    console.log('rechargeData', rechargeData);
 
     const { data: attachmentLink, isFetching } = useAttachment(
         selectedAttachment?.attachmentId ?? '',
+        type,
     );
+    console.log('attachmentLink', attachmentLink);
 
     useEffect(() => {
         if (!isFetching) {
@@ -111,6 +113,20 @@ const useTrackRequestSingleScreenViewModel = () => {
             fileName: item.originalFilename,
             fileSize: formatFileSize(item?.fileSizeBytes),
         })) ?? [];
+
+    const rechargeAttachmentData = rechargeData?.documents?.map((item) => {
+        return {
+            attachmentId: item.documentId,
+            fileType: item.mimeType,
+            label: item.mimeType,
+            Icon: PhotoIcon,
+            size: 18,
+            fileName: item.fileName,
+            fileSize: formatFileSize(item.fileSize),
+        };
+    });
+
+    console.log('rechargeAttachmentData', rechargeAttachmentData);
 
     const openModel = (
         attachmentType: AttachmentModalType,
@@ -156,7 +172,8 @@ const useTrackRequestSingleScreenViewModel = () => {
         scrollY,
         onScroll,
         scrollRef,
-        attachmentData,
+        attachmentData:
+            type === 'recharge' ? rechargeAttachmentData : attachmentData,
         showModal,
         setShowModal,
         modalType,
@@ -178,6 +195,7 @@ const useTrackRequestSingleScreenViewModel = () => {
                 : params?.type === 'withdraw'
                 ? 'Withdraw Details'
                 : 'Recharge Details',
+        type,
     };
 };
 
