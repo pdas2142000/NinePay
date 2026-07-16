@@ -54,13 +54,28 @@ const useTrackRequestSingleScreenViewModel = () => {
     // } = useSingleTicketDetails(params?.id, params?.type);
 
     // Support ticket
-    const { data: singleTicketData, refetch:supportRefetch, isLoading: supportLoading, isError: supportError } = useSingleTicketDetails(params?.id, type);
+    const {
+        data: singleTicketData,
+        refetch: supportRefetch,
+        isLoading: supportLoading,
+        isError: supportError,
+    } = useSingleTicketDetails(params?.id, type);
 
     // Withdraw ticket
-    const { data: withdrawData, refetch: withdrawRefetch, isLoading: withdrawLoading, isError: withdrawError } = useSingleTicketDetails(params?.id, type);
+    const {
+        data: withdrawData,
+        refetch: withdrawRefetch,
+        isLoading: withdrawLoading,
+        isError: withdrawError,
+    } = useSingleTicketDetails(params?.id, type);
 
     // Recharge ticket
-    const { data: rechargeData , refetch: rechargeRefetch, isLoading: rechargeLoading, isError: rechargeError } = useSingleTicketDetails(params?.id, type);
+    const {
+        data: rechargeData,
+        refetch: rechargeRefetch,
+        isLoading: rechargeLoading,
+        isError: rechargeError,
+    } = useSingleTicketDetails(params?.id, type);
 
     const { data: attachmentLink, isFetching } = useAttachment(
         selectedAttachment?.attachmentId ?? '',
@@ -134,9 +149,24 @@ const useTrackRequestSingleScreenViewModel = () => {
         });
     };
 
-    const refetch = type === "support" ? supportRefetch : type === "withdraw" ? withdrawRefetch :  rechargeRefetch  
-    const isLoading = type === "support" ? supportLoading : type === "withdraw" ? withdrawLoading :  rechargeLoading
-    const isError = type === "support" ? supportError : type === "withdraw" ? withdrawError :  rechargeError
+    const refetch =
+        type === 'support'
+            ? supportRefetch
+            : type === 'withdraw'
+            ? withdrawRefetch
+            : rechargeRefetch;
+    const isLoading =
+        type === 'support'
+            ? supportLoading
+            : type === 'withdraw'
+            ? withdrawLoading
+            : rechargeLoading;
+    const isError =
+        type === 'support'
+            ? supportError
+            : type === 'withdraw'
+            ? withdrawError
+            : rechargeError;
 
     /**Refresh */
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
