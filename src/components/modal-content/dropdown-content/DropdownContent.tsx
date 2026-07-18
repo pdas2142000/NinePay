@@ -2,7 +2,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { DropdownContentStyles as styles } from './styles';
 import CheckCircleIcon from '@svgs/check-circle.svg';
-import { colors, IconProps } from '../../../theme';
+import { colors, IconProps, ms } from '../../../theme';
 
 interface DropdownItem {
     id: string;
@@ -30,6 +30,7 @@ const DropdownContent: React.FC<DropdownContentProps> = ({
         <View style={styles.np_dropdown_content}>
             {options?.map((item, index) => {
                 const isActive = selectItem?.id === item?.id;
+                const idDistributorDesable = item?.id === 'DISTRIBUTOR'; // Temporary solution
 
                 return (
                     <TouchableOpacity
@@ -40,9 +41,11 @@ const DropdownContent: React.FC<DropdownContentProps> = ({
                                 backgroundColor: isActive
                                     ? colors.np_orange + '0D'
                                     : colors.np_white,
+                                opacity: idDistributorDesable ? 0.5 : 1,
                             },
                         ]}
                         onPress={() => onSelectItem(item)}
+                        disabled={idDistributorDesable}
                     >
                         <Text
                             style={[
@@ -62,6 +65,20 @@ const DropdownContent: React.FC<DropdownContentProps> = ({
                                 {...IconProps(17)}
                                 fill={colors.np_orange}
                             />
+                        )}
+
+                        {idDistributorDesable && (
+                            <Text
+                                style={[
+                                    styles.np_text,
+                                    {
+                                        fontSize: ms(12),
+                                        color: colors.np_orange,
+                                    },
+                                ]}
+                            >
+                                Comeing Soon...
+                            </Text>
                         )}
                     </TouchableOpacity>
                 );

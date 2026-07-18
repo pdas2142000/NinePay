@@ -20,14 +20,25 @@ import {
 } from '../../../../store/auth/auth.selector';
 import {
     VarificationFormValues,
+    VerifayAadharPayload,
+    VerifayFiled,
+    VerifayPanPayload,
     VerificationModelType,
 } from '../model/register.model';
-import { maskPhoneNumber } from '../../../../utils';
+import { handleApiError, maskPhoneNumber } from '../../../../utils';
 import { useToast } from '@context/toast-context/ToastContext';
 import { OtpFormValues } from '@models/auth-models/otp.model';
 import { OtpSchema } from '@formsCore/form-schemas';
 import { replace } from '../../../../navigation/navigationService';
-import { useMobileNumberRegister } from '../api/register.query';
+import {
+    useAadharOtpVerify,
+    useAadharRegister,
+    useEmailIdRegister,
+    useMobileNumberRegister,
+    usePanVerify,
+    useVerifyEmailIdRegister,
+    useVerifyMobileNumberRegister,
+} from '../api/register.query';
 
 const OTP_TIMER = 60;
 
@@ -37,27 +48,48 @@ const useRegistrationViewModel = () => {
     const [verifyType, setVerifyType] = useState<VerificationModelType | null>(
         null,
     );
+    const [otpResponse, setOtpResponse] = useState<any>(null);
+    const [verified, setVerified] = useState({
+        phone: false,
+        email: false,
+        aadhaar_number: false,
+    });
 
     /**
      * Re-send state
      */
     const [timer, setTimer] = useState<number>(OTP_TIMER);
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
-    const [isSuccess, setIsSuccess] = useState<boolean>(false); //remove after api integrated
-    const [isLoading, setIsLoading] = useState<boolean>(false); //remove after api integrated
 
     /**
      * service api
      */
-
     const { mutate: mobileNumberRegister, isPending: isMobileNumberPending } =
-        useMobileNumberRegister();
+        useMobileNumberRegister(); // phone number register request
+
+    const { mutate: verifyPhoneNumber, isPending: isPhoneVerifyPending } =
+        useVerifyMobileNumberRegister(); // phone number verify request
+
+    const { mutate: EmailIdRegister, isPending: isEmailIdPending } =
+        useEmailIdRegister(); // email id register request
+
+    const { mutate: verifyEmailId, isPending: isEmailVerifyPending } =
+        useVerifyEmailIdRegister(); // email id verify request
+
+    const { mutate: aadharRegister, isPending: isAadharPending } =
+        useAadharRegister(); // aadhar register request
+
+    const { mutate: verifyAadhar, isPending: isAadharVerifyPending } =
+        useAadharOtpVerify(); // aadhar verify request
+    const { mutate: panVerify, isPending: isPanPending } = usePanVerify();
 
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
     const { header, subHeader, step, formData } = useAuthScreen();
     const { setVerificationStep, setRegistrationStep, clearFormData } =
         useAuthActions();
     const { showToast } = useToast();
+
+    console.log('auth data', formData);
 
     /**
      * Role Form Hook
@@ -156,32 +188,70 @@ const useRegistrationViewModel = () => {
      * OTP Verifay Submit
      */
     const onSubmitOtp = otpSubmit((data) => {
-        setIsSuccess(true);
-
         otpReset();
 
         // store data in auth store replace original response
         if (verifyType === 'aadhaar_number') {
-            setVerificationStep('aadhaar_number', data.otp);
+            const payload: VerifayAadharPayload = {
+                refId: otpResponse?.data?.ref_id ?? '',
+                otp: data.otp,
+            };
+            verifyAadhar(payload, {
+                onSuccess: (res) => {
+                    showToast('success', 'OTP verified successfully');
+                    setVerificationStep('aadhaar_number', res);
+                    setVerified((prev) => ({ ...prev, aadhaar_number: true }));
+                    setInterval(() => {
+                        setVerifyModal(false);
+                        setVerified((prev) => ({
+                            ...prev,
+                            aadhaar_number: false,
+                        }));
+                    }, 1000);
+                },
+                onError: (error) => {
+                    handleApiError(error, showToast, error?.message);
+                },
+            });
         } else if (verifyType === 'email') {
-            setVerificationStep('email', data.otp);
+            const payload: VerifayFiled = {
+                requestId: otpResponse?.requestId ?? '',
+                otp: data.otp,
+            };
+            verifyEmailId(payload, {
+                onSuccess: (res) => {
+                    showToast('success', 'OTP verified successfully');
+                    setVerificationStep('email', res);
+                    setVerified((prev) => ({ ...prev, email: true }));
+                    setTimeout(() => {
+                        setVerifyModal(false);
+                        setVerified((prev) => ({ ...prev, email: false }));
+                    }, 1000);
+                },
+                onError: (error) => {
+                    handleApiError(error, showToast, error?.message);
+                },
+            });
         } else if (verifyType === 'phone') {
-            setVerificationStep('phone', data.otp);
+            const payload: VerifayFiled = {
+                requestId: otpResponse?.requestId ?? '',
+                otp: data.otp,
+            };
+            verifyPhoneNumber(payload, {
+                onSuccess: (res) => {
+                    showToast('success', 'OTP verified successfully');
+                    setVerificationStep('phone', res);
+                    setVerified((prev) => ({ ...prev, phone: true }));
+                    setTimeout(() => {
+                        setVerified((prev) => ({ ...prev, phone: false }));
+                    }, 1000);
+                },
+                onError: (error) => {
+                    handleApiError(error, showToast);
+                },
+            });
         }
     });
-
-    /**
-     * Remove after integrated api this is just for demo full flow
-     */
-    useEffect(() => {
-        if (!isSuccess) return;
-        const closeTimer = setTimeout(() => {
-            setVerifyModal(false);
-            setIsSuccess(false);
-        }, 3000);
-
-        return () => clearTimeout(closeTimer);
-    }, [isSuccess]);
 
     /**
      * Final Step Handler
@@ -208,26 +278,81 @@ const useRegistrationViewModel = () => {
          * call otp initial api here
          */
         if (type === 'phone') {
+            setVerifyModal(true);
+            setVerifyType(type);
             mobileNumberRegister(
                 {
                     mobile: value,
                 },
                 {
-                    onSuccess: () => {
-                        setVerifyModal(true);
-                        setVerifyType(type);
+                    onSuccess: (res) => {
                         showToast('success', 'send otp successfully');
+                        setOtpResponse(res);
+                    },
+                    onError: (error) => {
+                        handleApiError(error, showToast, error?.message);
                     },
                 },
             );
         }
-        /**
-         * remove after api call
-         */
-        setIsLoading(true);
-        setTimeout(() => {
-            setIsLoading(false);
-        }, 5000);
+
+        if (type === 'email') {
+            setVerifyModal(true);
+            setVerifyType(type);
+
+            EmailIdRegister(
+                {
+                    email: value,
+                },
+                {
+                    onSuccess: (res) => {
+                        showToast('success', 'send otp successfully');
+                        setOtpResponse(res);
+                    },
+                    onError: (error) => {
+                        handleApiError(error, showToast, error?.message);
+                    },
+                },
+            );
+        }
+
+        if (type === 'aadhaar_number') {
+            setVerifyModal(true);
+            setVerifyType(type);
+            aadharRegister(
+                {
+                    aadhaar: value,
+                },
+                {
+                    onSuccess: (res) => {
+                        showToast('success', 'send otp successfully');
+                        setOtpResponse(res);
+                    },
+                    onError: (error) => {
+                        handleApiError(error, showToast, error?.message);
+                    },
+                },
+            );
+        }
+
+        if (type === 'pan_number') {
+            setVerifyModal(true);
+            setVerifyType(type);
+
+            const payload: VerifayPanPayload = {
+                pan: value,
+                name: formData?.aadhaar_number?.data?.name ?? '',
+            };
+
+            panVerify(payload, {
+                onSuccess: (res) => {
+                    setVerificationStep('phone', res);
+                },
+                onError: (error) => {
+                    handleApiError(error, showToast, error?.message);
+                },
+            });
+        }
     };
 
     /**
@@ -282,6 +407,7 @@ const useRegistrationViewModel = () => {
         }
     };
 
+    /**Timer */
     useEffect(() => {
         if (!verifyModal) return;
 
@@ -301,6 +427,11 @@ const useRegistrationViewModel = () => {
         setIsResendDisabled(true);
     };
 
+    const isVerificationOtpPending =
+        isPhoneVerifyPending || isEmailVerifyPending || isAadharVerifyPending;
+    const isRequestSend =
+        isMobileNumberPending || isEmailIdPending || isAadharPending;
+
     return {
         onScroll,
         scrollRef,
@@ -311,7 +442,11 @@ const useRegistrationViewModel = () => {
         subHeader,
         step,
 
-        isMobileNumberPending,
+        /**api response */
+        isRequestSend,
+        isVerificationOtpPending,
+        verified,
+        isPanPending,
 
         /*** role */
         roleControl,
@@ -330,9 +465,7 @@ const useRegistrationViewModel = () => {
         handleResendOtp,
         timer,
         isResendDisabled,
-        isSuccess,
         getVerificationSuccessMessage,
-        isLoading,
     };
 };
 export default useRegistrationViewModel;

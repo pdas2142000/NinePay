@@ -25,6 +25,7 @@ import EyeSlashIcon from '@svgs/eye_slash.svg';
 
 import { useAuthScreen } from '../../../../store/auth/auth.selector';
 import VerifyCheckIcon from '@svgs/verify_check.svg';
+import Spinner from '@comp/spinner/Spinner';
 
 /*Types*/
 interface CustomInputProps {
@@ -228,16 +229,24 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                         disabled={!isFocused}
                                         activeOpacity={0.7}
                                     >
-                                        <Text
-                                            style={[
-                                                styles.np_verify_btn_text,
-                                                isFocused && {
-                                                    color: colors.np_primary,
-                                                },
-                                            ]}
-                                        >
-                                            Verify
-                                        </Text>
+                                        {isLoading ? (
+                                            <Spinner
+                                                {...{
+                                                    size: 15,
+                                                }}
+                                            />
+                                        ) : (
+                                            <Text
+                                                style={[
+                                                    styles.np_verify_btn_text,
+                                                    isFocused && {
+                                                        color: colors.np_primary,
+                                                    },
+                                                ]}
+                                            >
+                                                Verify
+                                            </Text>
+                                        )}
                                     </TouchableOpacity>
                                 ) : (
                                     <View style={styles.np_verify_btn}>

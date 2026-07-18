@@ -44,15 +44,17 @@ const RegisterScreen: React.FC = () => {
         getOtpMessage,
         otpControl,
         onSubmitOtp,
-        isMobileNumberPending,
 
         isResendDisabled,
         handleResendOtp,
         timer,
-        // isResendPending,
-        isSuccess,
         getVerificationSuccessMessage,
-        isLoading,
+
+        //api response
+        isRequestSend,
+        isVerificationOtpPending,
+        verified,
+        isPanPending,
     } = useRegistrationViewModel();
 
     return (
@@ -129,7 +131,10 @@ const RegisterScreen: React.FC = () => {
                                                 openVerifyModal={() =>
                                                     openVerifyModal(item.name)
                                                 }
-                                                isLoading={isMobileNumberPending}
+                                                isLoading={
+                                                    verifyType === item.name &&
+                                                    isRequestSend
+                                                }
                                             />
                                         );
                                     }
@@ -159,18 +164,20 @@ const RegisterScreen: React.FC = () => {
                 {verifyType === 'pan_number' ? (
                     <PanVerifyContent
                         {...{
-                            isPanVerifyLoading: isLoading,
+                            isPanVerifyLoading: isPanPending,
                             setVerifyModal,
                         }}
                     />
                 ) : (
                     <OtpInfoContent
                         {...{
-                            isOtpLoading: isLoading,
+                            isOtpLoading: isRequestSend,
                             otpTitle: getOtpMessage(verifyType),
                             loaderText:
                                 'Your OTP is on its way. It usually arrives within 30 seconds.',
-                            isVerifySuccess: isSuccess,
+                            isVerifySuccess: verifyType
+                                ? verified[verifyType]
+                                : false,
                             successMessage:
                                 getVerificationSuccessMessage(verifyType),
                         }}
@@ -206,8 +213,8 @@ const RegisterScreen: React.FC = () => {
                             {...{
                                 title: 'Verify',
                                 onPress: onSubmitOtp,
-                                loading: false,
-                                disabled: false,
+                                loading: isVerificationOtpPending,
+                                disabled: isVerificationOtpPending,
                             }}
                         />
                     </OtpInfoContent>
