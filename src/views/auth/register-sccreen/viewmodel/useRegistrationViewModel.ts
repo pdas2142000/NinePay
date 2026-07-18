@@ -27,6 +27,7 @@ import { useToast } from '@context/toast-context/ToastContext';
 import { OtpFormValues } from '@models/auth-models/otp.model';
 import { OtpSchema } from '@formsCore/form-schemas';
 import { replace } from '../../../../navigation/navigationService';
+import { useMobileNumberRegister } from '../api/register.query';
 
 const OTP_TIMER = 60;
 
@@ -44,6 +45,13 @@ const useRegistrationViewModel = () => {
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
     const [isSuccess, setIsSuccess] = useState<boolean>(false); //remove after api integrated
     const [isLoading, setIsLoading] = useState<boolean>(false); //remove after api integrated
+
+    /**
+     * service api
+     */
+
+    const { mutate: mobileNumberRegister, isPending: isMobileNumberPending } =
+        useMobileNumberRegister();
 
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
     const { header, subHeader, step, formData } = useAuthScreen();
@@ -199,14 +207,20 @@ const useRegistrationViewModel = () => {
         /**
          * call otp initial api here
          */
-        console.log({
-            type,
-            value,
-        });
-
-        setVerifyModal(true);
-        setVerifyType(type);
-
+        if (type === 'phone') {
+            mobileNumberRegister(
+                {
+                    mobile: value,
+                },
+                {
+                    onSuccess: () => {
+                        setVerifyModal(true);
+                        setVerifyType(type);
+                        showToast('success', 'send otp successfully');
+                    },
+                },
+            );
+        }
         /**
          * remove after api call
          */
@@ -296,6 +310,8 @@ const useRegistrationViewModel = () => {
         header,
         subHeader,
         step,
+
+        isMobileNumberPending,
 
         /*** role */
         roleControl,

@@ -44,6 +44,7 @@ const RegisterScreen: React.FC = () => {
         getOtpMessage,
         otpControl,
         onSubmitOtp,
+        isMobileNumberPending,
 
         isResendDisabled,
         handleResendOtp,
@@ -128,6 +129,7 @@ const RegisterScreen: React.FC = () => {
                                                 openVerifyModal={() =>
                                                     openVerifyModal(item.name)
                                                 }
+                                                isLoading={isMobileNumberPending}
                                             />
                                         );
                                     }
@@ -158,7 +160,7 @@ const RegisterScreen: React.FC = () => {
                     <PanVerifyContent
                         {...{
                             isPanVerifyLoading: isLoading,
-                            setVerifyModal
+                            setVerifyModal,
                         }}
                     />
                 ) : (

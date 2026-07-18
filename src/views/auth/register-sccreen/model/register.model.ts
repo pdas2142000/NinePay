@@ -50,4 +50,16 @@ export interface ProfileDetailsBuilderItem {
     isVeifyBtnShow?: boolean;
 }
 
-export type VerificationModelType = 'phone' | 'email' | 'aadhaar_number' | 'pan_number';
+export type VerificationModelType =
+    | 'phone'
+    | 'email'
+    | 'aadhaar_number'
+    | 'pan_number';
+
+export interface mobileType {
+    mobile: string;
+}
+export interface mobileResponse {
+    requestId: string;
+    status: string;
+}
