@@ -11,6 +11,7 @@ import ImageBox from '@comp/image-box/ImageBox';
 
 /**Icons */
 import CheckCircle from '@svgs/check-circle.svg';
+import CircleIcon from '@svgs/circle.svg';
 
 /**Types */
 interface SelectionListProps {
@@ -70,8 +71,13 @@ const SelectionList: React.FC<SelectionListProps> = ({
                     </Text>
                 </View>
             </View>
-            {isSelected && (
+            {isSelected ? (
                 <CheckCircle {...IconProps(17)} fill={colors.np_orange} />
+            ) : (
+                <CircleIcon
+                    {...IconProps(17)}
+                    fill={colors.np_primary + '33'}
+                />
             )}
         </TouchableOpacity>
     );
