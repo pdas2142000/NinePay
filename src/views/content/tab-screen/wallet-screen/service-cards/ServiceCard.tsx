@@ -39,7 +39,7 @@ const ServiceCard: React.FC = () => {
                 >
                     <Pulse size={7} color={colors.np_green} />
                     <Text style={styles.np_reserved_amount_text}>
-                        Payin balance
+                        Wallet Balance
                     </Text>
                 </View>
                 {/* Amount */}
@@ -54,7 +54,7 @@ const ServiceCard: React.FC = () => {
             </View>
             <View style={styles.np_box}>
                 <View style={[styles.np_icon_box, styles.np_payout_box]}>
-                    <LockIcon {...IconProps(18)} fill={colors.np_orange} />
+                    <LockIcon {...IconProps(17)} fill={colors.np_orange} />
                 </View>
                 {/* Title */}
                 <View
@@ -70,7 +70,7 @@ const ServiceCard: React.FC = () => {
                             styles.np_payout_text,
                         ]}
                     >
-                        Locked balance
+                        Locked Balance
                     </Text>
                 </View>
                 {/* Amount */}

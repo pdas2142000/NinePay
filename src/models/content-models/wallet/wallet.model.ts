@@ -56,6 +56,7 @@ interface DropdownItem {
 type DepositMode = 'UPI' | 'RTGS' | 'NEFT' | 'CHEQUE' | 'BANK_ACCOUNT' | 'CDM';
 
 export interface RechargeWalletformValue {
+    select_bank: string;
     amount: string;
     deposit_mode: DepositMode;
     transaction_date: {
@@ -81,6 +82,7 @@ export interface RechargeWalletBuilderItem {
     dateType?: PickerType;
     keyboardType?: KeyboardTypeOptions;
     length?: number;
+    flag?: string;
 }
 export interface DepositSlipBuilderItem {
     name: keyof DepositSlipformValue;

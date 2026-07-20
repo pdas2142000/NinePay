@@ -30,7 +30,7 @@ export const ActionModalStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        paddingHorizontal: ms(10),
+        paddingHorizontal: ms(16),
         paddingVertical: ms(7),
         backgroundColor: colors.np_white,
         elevation: 3,

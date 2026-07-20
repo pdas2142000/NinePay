@@ -37,11 +37,17 @@ import { useToast } from '@context/toast-context/ToastContext';
 const useDepositCashAddToWalletViewModel = () => {
     const [showModal, setShowModal] = useState<boolean>(false);
     const [walletRechargeId, setWalletRechargeId] = useState<string | null>('');
+    const [search, setSearch] = useState<string>('');
+
+    console.log('useDepositCashAddToWalletViewModel * search', search);
 
     const { userId } = useAuth();
     const { showToast } = useToast();
-
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+
+    /**
+     * services
+     */
     const { mutate, isPending, reset } = useDepositMoneyDetailsMutation();
     const { mutate: DepositRecieptMutate, isPending: DepositRecieptPending } =
         useDepositRecipt();
@@ -84,7 +90,7 @@ const useDepositCashAddToWalletViewModel = () => {
             transactionId: data.transaction_id,
             remarks: data.note,
             paymentDate: data?.transaction_date?.date ?? '',
-            companyBankAccountId: '7b619cfd-f20e-43b9-a060-f5284194dd48',
+            companyBankAccountId: data?.select_bank,
         };
 
         mutate(
@@ -159,6 +165,7 @@ const useDepositCashAddToWalletViewModel = () => {
         isPending,
         DepositRecieptPending,
         depositMode,
+        setSearch,
     };
 };
 

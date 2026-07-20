@@ -690,11 +690,7 @@
                 "required": "Please enter the transaction ID",
                 "min": "Transaction ID must be at least 2 characters long",
                 "max": "Transaction ID cannot exceed 1000 characters",
-                "valid": "Transaction ID contains invalid characters",
-                "cheque_required": "Please enter the cheque number",
-                "cheque_min": "Cheque number must be at least 6 min",
-                "cheque_max": "Cheque number must be at least 6 min",
-                "cheque_valid": "Cheque number contains invalid characters"
+                "valid": "Transaction ID contains invalid characters"
             }
         },
         "note": {
@@ -723,6 +719,13 @@
                 "min": "Amount must be at least ₹10",
                 "max": "Amount cannot exceed ₹1,00,000",
                 "valid": "Amount must contain only numbers"
+            }
+        },
+        "select_bank":{
+            "label": "Select Bank",
+            "placeholder": "Select a bank",
+            "errors": {
+                "required": "Please select a bank"
             }
         }
     },

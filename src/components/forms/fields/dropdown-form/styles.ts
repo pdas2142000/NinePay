@@ -50,4 +50,11 @@ export const DropdownFormStyles = StyleSheet.create({
         paddingTop: ms(4),
         fontFamily: fonts.Font_500,
     },
+    np_list_box: {
+        padding: ms(16),
+        gap: ms(16),
+    },
+    np_list_item_box: {
+        gap: ms(10),
+    },
 });
