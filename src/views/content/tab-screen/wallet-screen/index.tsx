@@ -13,7 +13,6 @@ import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
-import AnimateView from '@comp/animate-view/AnimateView';
 import AppFooter from '@comp/app-footer/AppFooter';
 
 /**Main Export */
@@ -50,15 +49,7 @@ const WalletScreen: React.FC = () => {
                     <WalletSkeleton />
                 ) : isWalletApproved ? (
                     <View style={styles.np_content}>
-                        <AnimateView
-                            {...{
-                                translateY: -20,
-                                duration: 450,
-                                delay: 100,
-                            }}
-                        >
-                            <WalletInfoCard />
-                        </AnimateView>
+                        <WalletInfoCard />
                         {/* Services Cards */}
                         <ServiceCard />
                         {/* Transactions */}
