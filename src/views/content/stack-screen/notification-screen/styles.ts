@@ -24,13 +24,17 @@ export const NotificationScreenStyles = StyleSheet.create({
     np_children_box: {
         flexDirection: 'row',
         backgroundColor: colors.np_text + '0D',
-        borderWidth: ms(1),
         borderColor: colors.np_text + '0D',
+        borderWidth: ms(1),
         borderRadius: ms(100),
         paddingHorizontal: ms(10),
         paddingVertical: ms(4),
         gap: ms(5),
         alignItems: 'center',
+    },
+    np_clear: {
+        backgroundColor: colors.np_error + '1A',
+        borderColor: colors.np_error + '0D',
     },
     np_children_text: {
         color: colors.np_text,

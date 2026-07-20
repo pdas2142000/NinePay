@@ -5,6 +5,8 @@ import {
 import { queryKeys } from '@services/config/queryKeys';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import {
+    deleteAllNotification,
+    deleteSingleNotification,
     notification,
     readSingleNotification,
     realAllNotification,
@@ -44,5 +46,28 @@ export const useReadSingleNotification = () => {
     return useMutation({
         mutationFn: (params: ReadSingleNotificationParams) =>
             readSingleNotification(params),
+    });
+};
+
+/**
+ *Delete a single notification.
+ *
+ * @returns Mutation that accepts userId and notificationId.
+ */
+export const useDeleteSingleNotification = () => {
+    return useMutation({
+        mutationFn: (params: ReadSingleNotificationParams) =>
+            deleteSingleNotification(params),
+    });
+};
+
+/**
+ *Delete a single notification.
+ *
+ * @returns Mutation that accepts userId and notificationId.
+ */
+export const useDeleteAllNotification = () => {
+    return useMutation({
+        mutationFn: (userId: string) => deleteAllNotification({ userId }),
     });
 };

@@ -28,9 +28,7 @@ let accessToken: string | null = null;
  * Set token function
  */
 export const setApiToken = (token: string | null) => {
-    // accessToken = token;// add when production
-    console.log('object', token);
-    accessToken = null; // remove when production
+    accessToken = token;
 };
 
 /**
@@ -41,7 +39,6 @@ API.interceptors.request.use(
     async (
         request: InternalAxiosRequestConfig,
     ): Promise<InternalAxiosRequestConfig> => {
-        // console.log('TOKEN:', accessToken);
 
         /**
          * Add Authorization Header
