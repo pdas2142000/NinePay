@@ -7,7 +7,6 @@ import HomeScreen from '@screens/content/tab-screen/home-screen';
 import SetNewPasswordScreen from '@screens/auth/set-new-password-screen';
 import ServicesScreen from '@screens/content/tab-screen/services-screen';
 import ProfileScreen from '@screens/content/tab-screen/profile-screen';
-import WelcomeScreen from '@screens/onboarding/welcome-screen';
 import WalletScreen from '@screens/content/tab-screen/wallet-screen';
 import SetupYourWalletScreen from '@screens/content/stack-screen/setup-your-wallet-screen';
 import HistoryScreen from '@screens/content/tab-screen/history-screen';
@@ -54,6 +53,7 @@ import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
 import TransactionDetailsScreen from '@screens/content/stack-screen/transaction-details-screen';
 import DetailsScreen from '@screens/content/stack-screen/details-screen';
+import WelcomeScreen from '@screens/onboarding/welcome-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',

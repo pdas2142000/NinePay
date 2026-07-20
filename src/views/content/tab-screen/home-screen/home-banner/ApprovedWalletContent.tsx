@@ -7,7 +7,7 @@ import { HomeBannerStyles as styles } from './HomeBannerStyles';
 import { colors, IconProps, ms } from '../../../../../theme';
 import { formatWithCommas } from '../../../../../utils/formatWithCommas';
 import { navigate } from '../../../../../navigation/navigationService';
-import useWelcomeViewmodel from '@viewmodels/startup-viewmodels/useWelcomeViewmodel';
+import useWelcomeViewmodel from '../../../../onboarding/welcome-screen/viewmodels/useWelcomeViewmodel';
 
 /**Context */
 import { useWallet } from '@context/wallet-context/WalletContext';

@@ -4,9 +4,9 @@ import React from 'react';
 
 /*Local Import*/
 import { WelcomeScreenStyles as styles } from './styles';
-import { colors, IconProps, ms } from '../../../theme';
+import { colors, IconProps, ms } from '../../../../theme';
+import useWelcomeViewmodel from '../viewmodels/useWelcomeViewmodel';
 
-import useWelcomeViewmodel from '../../../viewmodels/startup-viewmodels/useWelcomeViewmodel';
 /** Liabary*/
 import LinearGradient from 'react-native-linear-gradient';
 

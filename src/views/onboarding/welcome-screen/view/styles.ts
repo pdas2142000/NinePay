@@ -2,7 +2,7 @@
 import { Dimensions, StyleSheet } from 'react-native';
 
 /*Local Import*/
-import { colors, fonts, ms, spacing } from '../../../theme';
+import { colors, fonts, ms, spacing } from '../../../../theme';
 
 const { height } = Dimensions.get('window');
 

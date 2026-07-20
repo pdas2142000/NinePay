@@ -7,9 +7,25 @@ import {
     withSequence,
     withTiming,
 } from 'react-native-reanimated';
-import { navigate } from '../../navigation/navigationService';
+import { navigate } from '../../../../navigation/navigationService';
+import {
+    useCompanyBrandingDetails,
+    useCompanyBrandingImage,
+} from '../api/welcome.query';
 
 const useWelcomeViewmodel = () => {
+    /**
+     * service
+     */
+    const { data: companyBrandingImage } = useCompanyBrandingImage();
+    const { data: companyBrandingDetails } = useCompanyBrandingDetails();
+
+    console.log(
+        'companyBrandingImage',
+        companyBrandingImage,
+        companyBrandingDetails,
+    );
+
     /**
      * Button Arrow Animation
      */
