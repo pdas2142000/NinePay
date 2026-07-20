@@ -2,7 +2,6 @@
 import ChangePasswordScreen from '@screens/auth/change-password-screen';
 import ForgotScreen from '@screens/auth/forgot-screen';
 import LoginScreen from '@screens/auth/login-screen';
-import RegisterScreen from '@screens/auth/register-sccreen';
 import HomeScreen from '@screens/content/tab-screen/home-screen';
 import SetNewPasswordScreen from '@screens/auth/set-new-password-screen';
 import ServicesScreen from '@screens/content/tab-screen/services-screen';
@@ -19,6 +18,9 @@ import TrackRequestSingleScreen from '@screens/content/stack-screen/track-reques
 import ContactUsScreen from '@screens/content/stack-screen/contact-us-screen';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import NotificationScreen from '@screens/content/stack-screen/notification-screen';
+import RegisterScreen from '@screens/auth/register-sccreen/view';
+import TransactionDetailsScreen from '@screens/content/stack-screen/transaction-details-screen';
+import DetailsScreen from '@screens/content/stack-screen/details-screen';
 
 //Distributor
 import DistributorHomeScreen from '@screens/distributor/tab-screen/home-screen';
@@ -62,8 +64,8 @@ const defaultScreenOptions: NativeStackNavigationOptions = {
 const AuthStackScreens = [
     ['WelcomeScreen', WelcomeScreen],
     ['LoginScreen', LoginScreen],
-    ['ForgotScreen', ForgotScreen],
     ['RegisterScreen', RegisterScreen],
+    ['ForgotScreen', ForgotScreen],
     ['ThankYouScreen', ThankYouScreen],
     ['ChangePasswordScreen', ChangePasswordScreen],
     ['SetNewPasswordScreen', SetNewPasswordScreen],

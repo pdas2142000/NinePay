@@ -25,7 +25,6 @@ import {
     useGetUserInformation,
 } from '@services/auth/auth.query';
 import { useWalletInfo } from '@services/content/wallet/wallet.query';
-import combineLoading from '../../../utils/combineLoading';
 
 /**Main export  */
 const useDetailsViewModel = () => {
@@ -47,19 +46,27 @@ const useDetailsViewModel = () => {
     const isWalletApprove = walletDetails?.walletUserStatus === 'APPROVED';
 
     /**Services */
-    const { data: userResponseData, isLoading: isUserLoading } =
-        useGetUserInformation(userId ?? '');
+    const {
+        data: userResponseData,
+        isLoading: isUserLoading,
+        isError: isUserError,
+    } = useGetUserInformation(userId ?? '');
     const { data: uplodedDocumentsData } = useGetUserDocuments(userId ?? '');
     const { data: singleDocumentData, isPending } = useGetSingleDocument(
         documentId ?? '',
         apiType ?? '',
     );
 
-    const { data: WalletInfo, isLoading: walletInfoLoading } = useWalletInfo(
-        walletDetails?.walletSubmissionId ?? '',
-    );
+    const {
+        data: WalletInfo,
+        isLoading: walletInfoLoading,
+        isError: walletInfoError,
+    } = useWalletInfo(walletDetails?.walletSubmissionId ?? '');
 
-    const isDetailsLoading = combineLoading(isUserLoading, walletInfoLoading);
+    const isDetailsLoading =
+        selectedType === 'MY_DETAILS' ? isUserLoading : walletInfoLoading;
+    const isError =
+        selectedType === 'MY_DETAILS' ? isUserError : walletInfoError;
 
     /**
      * Extract Uploaded Documents
@@ -120,6 +127,7 @@ const useDetailsViewModel = () => {
         WalletInfo,
         isDetailsLoading,
         isWalletApprove,
+        isError,
     };
 };
 

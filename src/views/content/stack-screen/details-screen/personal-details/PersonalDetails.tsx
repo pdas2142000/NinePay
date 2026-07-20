@@ -6,7 +6,6 @@ import React from 'react';
 import { extendedReviewData } from '@models/auth-models/documentReview.model';
 import { DetailsScreenStyles as styles } from '../styles';
 import { IconProps, colors, ms } from '../../../../../theme';
-import { DocumentData, userInfo } from '@screens/auth/register-sccreen/helper';
 import { formatText } from '../../../../../utils';
 import { PersonalDetailsProps } from '@models/content-models/details/details.model';
 
@@ -16,6 +15,7 @@ import Spinner from '@comp/spinner/Spinner';
 
 /**Icon */
 import EyeIcon from '@svgs/eye.svg';
+import { DocumentData, userInfo } from '../helper';
 
 const PersonalDetails: React.FC<PersonalDetailsProps> = ({
     userResponseData,
@@ -71,7 +71,7 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                     />
                     <UserInfoBox
                         label={'Aadhar Card'}
-                        value={Data?.aadhaarNumber ?? 'N/A'}
+                        value={Data?.aadharNumber ?? 'N/A'}
                     />
                 </View>
                 <View style={styles.np_document_review_body_info}>
@@ -95,7 +95,7 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                     <Text style={styles.np_review_header_title}>
                         Document Information
                     </Text>
-                </View>
+                </View> 
                 <View style={[styles.np_document_review]}>
                     {DocumentData(extractArratDocument)?.map((item, index) => {
                         return (

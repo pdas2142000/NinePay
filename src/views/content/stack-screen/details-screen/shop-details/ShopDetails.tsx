@@ -6,7 +6,6 @@ import React from 'react';
 import { DetailsScreenStyles as styles } from '../styles';
 
 /**Local Imports */
-import { userInfo } from '@screens/auth/register-sccreen/helper';
 import { colors, IconProps, ms } from '../../../../../theme';
 import { formatDate, formatText } from '../../../../../utils';
 import { ShopDetailsProps } from '@models/content-models/details/details.model';
@@ -15,6 +14,7 @@ import { ShopDetailsProps } from '@models/content-models/details/details.model';
 import EyeIcon from '@svgs/eye.svg';
 import PhotoIcon from '@svgs/register/picture.svg';
 import Spinner from '@comp/spinner/Spinner';
+import { userInfo } from '../helper';
 
 const ShopDetails: React.FC<ShopDetailsProps> = ({
     WalletInfo,
@@ -100,7 +100,7 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                         Document Information
                     </Text>
                 </View>
-                <View style={[styles.np_document_review]}>
+                <View style={[styles.np_document_review]}> 
                     {WalletInfo?.documents?.map((item, index) => {
                         return (
                             <TouchableOpacity

@@ -1,133 +1,102 @@
 /**React Imports */
-import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
-import React, { useCallback, useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import React from 'react';
 
 /*Local Import*/
 import { TermsAndConditionsStyles as styles } from './styles';
-import { config } from '../../../config/config';
-import { colors, IconProps, isUat } from '../../../theme';
-import { replace } from '../../../navigation/navigationService';
 
-/**Services */
-import { useAgreeDeclaration } from '@services/auth/auth.query';
-
-/*Context */
-import { useUserProfile } from '@context/user-profile-context/UserProfileContext';
-import { useToast } from '@context/toast-context/ToastContext';
-
-/**Icons */
-import CheckIcon from '@svgs/check.svg';
-
-/*Components*/
-import Button from '../../common/button/Button';
-
-/*Liabary*/
-import Pdf from 'react-native-pdf';
-import { isApiLocal } from '@services/config/serviceUrl';
-
-interface TermsAndConditionsProps {
-    setIsDocumentReviewModal: React.Dispatch<React.SetStateAction<boolean>>;
-}
+/**Icon */
+import CircleIcon from '@svgs/circle.svg';
+import CheckIcon from '@svgs/check-circle.svg';
+import { colors, IconProps } from '../../../theme';
+import Button from '@comp/button/Button';
+import useTermsAndConditionViewModel from '@viewmodels/auth-viewmodels/useTermsAndConditionViewModel';
 
 /*Main Export*/
-const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
-    setIsDocumentReviewModal,
-}) => {
-    const [isChecked, setIsChecked] = useState<boolean>(false);
-
-    const { user } = useUserProfile();
-    const { mutate, isPending } = useAgreeDeclaration(user?.userId ?? '');
-    const { showToast } = useToast();
-
-    const pdfUrl =
-        isUat && isApiLocal
-            ? `${config.API_URL}:8080/api/v1/users/${user?.userId}/declaration/preview`
-            : `${config.API_URL}/onboard/api/v1/users/${user?.userId}/declaration/preview`;
-
-    const onNavigationScreen = useCallback(
-        (title?: string, subtext?: string) => {
-            replace('ThankYouScreen', {
-                title: title,
-                subtext: subtext,
-            });
-        },
-        [],
-    );
-
-    const onAgreementSubmit = () => {
-        mutate(undefined, {
-            onSuccess: () => {
-                showToast('success', 'Agreement submitted successfully');
-                setIsDocumentReviewModal(false);
-                onNavigationScreen(
-                    'Registration Successful',
-                    'Your account has been created successfully. A temporary password has been sent to your registered email address.',
-                );
-            },
-            onError: () => {
-                showToast('error', 'Something went wrong');
-            },
-        });
-    };
+const TermsAndConditions = () => {
+    const { isChecked, setIsChecked, onAgreementSubmit } =
+        useTermsAndConditionViewModel();
 
     return (
         <View style={styles.np_container}>
-            <Pdf
-                source={{
-                    uri: pdfUrl,
-                    cache: true,
-                }}
-                style={styles.np_pdf}
-                trustAllCerts={false}
-                enablePaging={false}
-                enableRTL={false}
-                horizontal={false}
-                spacing={10}
-                fitPolicy={0}
-                renderActivityIndicator={() => (
-                    <ActivityIndicator size="large" />
-                )}
-            />
-
-            <View style={styles.np_checkbox_wrapper}>
-                <TouchableOpacity
-                    activeOpacity={0.8}
+            <Text style={styles.title}>NinePay</Text>
+            <Text style={styles.text}>
+                Welcome to NinePay. By accessing or using the NinePay
+                application, you agree to comply with and be bound by the
+                following Terms & Conditions.
+                {'\n\n'}
+                1. You must provide accurate and complete information during
+                registration and KYC verification.
+                {'\n\n'}
+                2. You are responsible for maintaining the confidentiality of
+                your account credentials, including your password and OTPs. Do
+                not share them with anyone.
+                {'\n\n'}
+                3. NinePay may require identity verification using official
+                government-issued documents such as Aadhaar, PAN, or other valid
+                documents as permitted by applicable laws.
+                {'\n\n'}
+                4. All transactions initiated through the application are
+                subject to successful verification, regulatory requirements, and
+                availability of banking or payment partner services.
+                {'\n\n'}
+                5. Users must not use NinePay for any unlawful, fraudulent, or
+                unauthorized activities. Any misuse may result in suspension or
+                termination of the account.
+                {'\n\n'}
+                6. NinePay is not responsible for transaction delays or failures
+                caused by banks, payment gateways, network issues, or
+                circumstances beyond our reasonable control.
+                {'\n\n'}
+                7. We are committed to protecting your personal information.
+                Your data will be collected, processed, and stored in accordance
+                with our Privacy Policy and applicable data protection laws.
+                {'\n\n'}
+                8. Fees, charges, limits, and services may change from time to
+                time. Continued use of the application constitutes acceptance of
+                such updates.
+                {'\n\n'}
+                9. NinePay reserves the right to modify, suspend, or discontinue
+                any feature or service without prior notice where permitted by
+                law.
+                {'\n\n'}
+                10. By using NinePay, you acknowledge that you have read,
+                understood, and agreed to these Terms & Conditions.
+            </Text>
+            <View style={styles.np_info_box}>
+                <Pressable
                     onPress={() => setIsChecked(!isChecked)}
-                    style={styles.np_checked_box}
+                    style={styles.np_info_footer_box}
                 >
-                    <View
-                        style={[
-                            styles.np_checkbox,
-                            {
-                                borderColor: isChecked
-                                    ? colors.np_primary
-                                    : colors.np_gray,
-                            },
-                        ]}
-                    >
-                        {isChecked && (
-                            <CheckIcon
-                                {...IconProps(12)}
-                                fill={colors.np_primary}
-                            />
-                        )}
-                    </View>
-                    <Text style={styles.np_text}>
-                        I accept{' '}
-                        <Text style={{ color: colors.np_orange }}>
-                            terms and conditions
+                    {isChecked ? (
+                        <CheckIcon
+                            {...IconProps(20)}
+                            fill={colors.np_primary}
+                        />
+                    ) : (
+                        <CircleIcon
+                            {...IconProps(20)}
+                            fill={colors.np_primary + '33'}
+                        />
+                    )}
+                    <View style={styles.np_info_text_box}>
+                        <Text style={styles.np_info_footer_text}>
+                            I have read and agree to the{' '}
+                            <Text style={styles.np_link_text}>
+                                Terms & Conditions
+                            </Text>
+                            .
                         </Text>
-                    </Text>
-                </TouchableOpacity>
+                    </View>
+                </Pressable>
+                <Button
+                    {...{
+                        title: 'Continue',
+                        onPress: onAgreementSubmit,
+                        disabled: !isChecked,
+                    }}
+                />
             </View>
-            <Button
-                {...{
-                    title: 'Final Submit',
-                    onPress: onAgreementSubmit,
-                    loading: isPending,
-                    disabled: !isChecked,
-                }}
-            />
         </View>
     );
 };

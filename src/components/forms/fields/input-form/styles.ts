@@ -57,4 +57,13 @@ export const InputFormStyles = StyleSheet.create({
         paddingTop: ms(4),
         fontFamily: fonts.Font_500,
     },
+    np_verify_btn: {
+        marginRight: ms(10),
+        padding: ms(2),
+    },
+    np_verify_btn_text: {
+        color: colors.np_text + '80',
+        fontSize: ms(12),
+        fontFamily: fonts.Font_700,
+    },
 });

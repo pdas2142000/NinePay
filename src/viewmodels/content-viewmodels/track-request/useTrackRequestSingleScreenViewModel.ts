@@ -10,6 +10,7 @@ import {
 } from '../../../models/content-models/track-request/TrackRequestSingle.model';
 import {
     useAttachment,
+    useSingleRechargeDetails,
     useSingleTicketDetails,
 } from '../../../services/content/track-request/trackRequest.query';
 
@@ -31,9 +32,14 @@ const useTrackRequestSingleScreenViewModel = () => {
     const { params } = useRoute<RouteParams>();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
 
-    console.log('params?.id', params?.id);
+    // console.log('params?.id', params?.type);
 
-    const type = params?.type;
+    const type =
+        params?.type === 'recharge'
+            ? 'recharge'
+            : params?.type === 'withdraw'
+            ? 'withdraw'
+            : 'support';
 
     const [showModal, setShowModal] = useState<boolean>(false);
     const [selectedAttachment, setSelectedAttachment] =
@@ -45,26 +51,33 @@ const useTrackRequestSingleScreenViewModel = () => {
         string | null
     >(null);
 
-    /**Services */
-    // const {
-    //     data: singleTicketData,
-    //     isLoading,
-    //     refetch,
-    //     isError,
-    // } = useSingleTicketDetails(params?.id, params?.type);
+    console.log('object', selectedAttachment);
+
+    /**
+     * Services
+     */
 
     // Support ticket
-    const { data: singleTicketData, refetch:supportRefetch, isLoading: supportLoading, isError: supportError } = useSingleTicketDetails(params?.id, type);
-
-    // Withdraw ticket
-    const { data: withdrawData, refetch: withdrawRefetch, isLoading: withdrawLoading, isError: withdrawError } = useSingleTicketDetails(params?.id, type);
+    const {
+        data: singleTicketData,
+        refetch: supportRefetch,
+        isLoading: supportLoading,
+        isError: supportError,
+    } = useSingleTicketDetails(params?.id, params?.type);
 
     // Recharge ticket
-    const { data: rechargeData , refetch: rechargeRefetch, isLoading: rechargeLoading, isError: rechargeError } = useSingleTicketDetails(params?.id, type);
+    const {
+        data: rechargeData,
+        // refetch: rechargeRefetch,
+        // isLoading: rechargeLoading,
+        // isError: rechargeError,
+    } = useSingleRechargeDetails(params?.id, params?.type);
 
     const { data: attachmentLink, isFetching } = useAttachment(
         selectedAttachment?.attachmentId ?? '',
+        type,
     );
+    console.log('attachmentLink', attachmentLink);
 
     useEffect(() => {
         if (!isFetching) {
@@ -101,12 +114,26 @@ const useTrackRequestSingleScreenViewModel = () => {
             fileSize: formatFileSize(item?.fileSizeBytes),
         })) ?? [];
 
+    const rechargeAttachmentData = rechargeData?.documents?.map((item) => {
+        return {
+            attachmentId: item.documentId,
+            fileType: item.mimeType,
+            label: item.mimeType,
+            Icon: PhotoIcon,
+            size: 18,
+            fileName: item.fileName,
+            fileSize: formatFileSize(item.fileSize),
+        };
+    });
+
+    console.log('rechargeAttachmentData', rechargeAttachmentData);
+
     const openModel = (
-        type: AttachmentModalType,
+        attachmentType: AttachmentModalType,
         attachment: attachmentDataType,
     ) => {
         setTimeout(() => setShowModal(true), 200);
-        setModalType(type);
+        setModalType(attachmentType);
         setSelectedAttachment(attachment);
         setLoadingAttachmentId(attachment?.attachmentId);
     };
@@ -134,9 +161,9 @@ const useTrackRequestSingleScreenViewModel = () => {
         });
     };
 
-    const refetch = type === "support" ? supportRefetch : type === "withdraw" ? withdrawRefetch :  rechargeRefetch  
-    const isLoading = type === "support" ? supportLoading : type === "withdraw" ? withdrawLoading :  rechargeLoading
-    const isError = type === "support" ? supportError : type === "withdraw" ? withdrawError :  rechargeError
+    const refetch = supportRefetch;
+    const isLoading = supportLoading;
+    const isError = supportError;
 
     /**Refresh */
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
@@ -145,7 +172,8 @@ const useTrackRequestSingleScreenViewModel = () => {
         scrollY,
         onScroll,
         scrollRef,
-        attachmentData,
+        attachmentData:
+            type === 'recharge' ? rechargeAttachmentData : attachmentData,
         showModal,
         setShowModal,
         modalType,
@@ -167,6 +195,7 @@ const useTrackRequestSingleScreenViewModel = () => {
                 : params?.type === 'withdraw'
                 ? 'Withdraw Details'
                 : 'Recharge Details',
+        type,
     };
 };
 

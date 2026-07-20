@@ -64,6 +64,13 @@ export const queryKeys = {
      */
     SingleTrackRequestKey: (ticketId: string) =>
         ['single_track_request', ticketId] as const,
+    /**
+     * Single Recharge Track Request Related Query Keys
+     * @param ticketId
+     * @returns
+     */
+    SingleRechargeTrackRequestKey: (rechargeId: string) =>
+        ['single_recharge_request', rechargeId] as const,
 
     /**
      * Attachment Related Query Keys

@@ -17,14 +17,9 @@ import {
     UserDocumentsResponse,
     UserReviewResponse,
 } from '../../models/auth-models/documentReview.model';
-import {
-    ProfileDetailsFormValues,
-    UserProfileResponse,
-} from '../../models/auth-models/profileDetails.model';
 import { locationApi } from '../../services/config/api';
 import { ChangePasswordPayloadProps } from '../../models/auth-models/changePassword.model';
 import { makeRequest } from '@comp/make-request/MakeRequest';
-import { DocumentResponse } from '../../models/auth-models/uploadDocument.model';
 import { RegisterDeviceRequest } from '@models/auth-models/otp.model';
 
 /**
@@ -37,44 +32,6 @@ export const getLocationByPincode = async (pincode: string) => {
     return response.data;
 };
 
-/**
- * user registration personal details
- * @param data
- * @returns
- */
-export const registerUserPersonalDetails = async (
-    data: ProfileDetailsFormValues,
-): Promise<UserProfileResponse> => {
-    return makeRequest({
-        service: 'onboard',
-        method: 'post',
-        url: '/api/v1/users',
-        data,
-    });
-};
-
-/**
- * upload documents
- * @param formData
- * @param userId
- * @param documentType
- * @returns
- */
-export const documentUpload = async (
-    formData: FormData,
-    userId: string,
-    documentType: string,
-): Promise<DocumentResponse> => {
-    return makeRequest<DocumentResponse>({
-        service: 'onboard',
-        method: 'post',
-        url: `/api/v1/kyc/${userId}/documents`,
-        params: {
-            documentType,
-        },
-        data: formData,
-    });
-};
 
 /**
  * get user documents

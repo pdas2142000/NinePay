@@ -8,6 +8,7 @@ import {
 import { formatDate } from '../../../utils';
 import {
     RechargeRequestDetailsResponse,
+    // RechargeRequestDetailsResponse,
     SingleTicketDetailsResponse,
 } from '../../../models/content-models/track-request/TrackRequestSingle.model';
 
@@ -52,33 +53,43 @@ export const getTicketRequest = async (
  * @param ticketId
  * @returns
  */
-export const getSingleTicketRequest = async <
-    T extends 'support' | 'withdraw' | 'recharge',
->(
+export const getSingleTicketRequest = async (
     ticketId: string,
-    type?: T,
-): Promise<
-    T extends 'recharge'
-        ? RechargeRequestDetailsResponse
-        : SingleTicketDetailsResponse
-> => {
-    const endPoint =
-        type === 'recharge'
-            ? `/api/v1/users/wallet/recharge/details/${ticketId}`
-            : `/api/v1/users/support/ticket/${ticketId}`;
-
+): Promise<SingleTicketDetailsResponse> => {
     return makeRequest({
         service: 'wallet',
         method: 'get',
-        url: endPoint,
+        url: `/api/v1/users/support/ticket/${ticketId}`,
+    });
+};
+/**
+ * Fetch single ticket details by ticket ID.
+ * @param ticketId
+ * @returns
+ */
+export const getSingleRechargeRequest = async (
+    rechargeId: string,
+): Promise<RechargeRequestDetailsResponse> => {
+    return makeRequest({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/wallet/recharge/details/${rechargeId}`,
     });
 };
 
-export const getAttachment = async (id: string): Promise<string> => {
+export const getAttachment = async (
+    id: string,
+    type: string,
+): Promise<string> => {
+    const url =
+        type === 'recharge'
+            ? `/api/v1/users/wallet/document/${id}/presigned-url
+`
+            : `/api/v1/users/support/${id}/presigned-url`;
     return makeRequest<any>({
         service: 'wallet',
         method: 'get',
-        url: `/api/v1/users/support/${id}/presigned-url`,
+        url: url,
     });
 };
 

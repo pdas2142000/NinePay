@@ -6,15 +6,20 @@ export const FileUploadFormstyles = StyleSheet.create({
         backgroundColor: colors.np_white,
         borderRadius: ms(15),
         padding: ms(12),
-        borderWidth: 1,
-        borderColor: colors.np_text + '1A',
+        elevation: ms(3),
+        shadowColor: colors.np_black,
         position: 'relative',
         overflow: 'hidden',
     },
     np_lable_box: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
+        gap: ms(5),
+    },
+    np_optional_text: {
+        fontFamily: fonts.Font_600,
+        fontSize: ms(10),
+        color: colors.np_text,
     },
     np_lable_text: {
         color: colors.np_text,
@@ -66,6 +71,10 @@ export const FileUploadFormstyles = StyleSheet.create({
         borderColor: colors.np_primary + '0D',
         alignItems: 'center',
         justifyContent: 'center',
+    },
+    np_uploaded_image: {
+        width: '100%',
+        height: '100%',
     },
     np_image_info_box: {
         gap: ms(5),
@@ -135,7 +144,7 @@ export const FileUploadFormstyles = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: colors.np_black + '40',
+        backgroundColor: colors.np_text + '26',
         zIndex: 10,
         alignItems: 'center',
         justifyContent: 'center',

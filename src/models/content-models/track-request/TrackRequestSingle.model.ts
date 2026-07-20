@@ -77,6 +77,9 @@ export type RechargeRequestDocument = {
   rechargeRequestId: string;
   withdrawRequestId: string;
   transactionType: string;
+  mimeType: string;
+  fileSize: number;
+  fileName: string;
 };
 
 export type RechargeRequestDetailsResponse = {

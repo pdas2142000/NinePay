@@ -4,6 +4,7 @@ import React, { useCallback } from 'react';
 
 /**Local Import*/
 import { ThankYouScreenStyles as styles } from './styles';
+import { replace } from '../../../navigation/navigationService';
 
 /** Liabary */
 import LottieView from 'lottie-react-native';
@@ -11,8 +12,6 @@ import LottieView from 'lottie-react-native';
 /** Components */
 import Button from '../button/Button';
 import AnimateView from '../animate-view/AnimateView';
-import { replace } from '../../../navigation/navigationService';
-import { StackActions, useNavigation } from '@react-navigation/native';
 
 /**Types */
 interface ThankYouScreenProps {
@@ -29,24 +28,11 @@ interface ThankYouScreenProps {
 
 /*Main Export*/
 const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
-    const { title, subtext, isHome, screenName, buttonName } =
-        route.params || {}; 
-
-    const Navigation = useNavigation();
+    const { title, subtext, screenName, buttonName } = route.params || {};
 
     const onNavigationScreen = useCallback(() => {
-        if (isHome) {
-            replace('BottomNavigation');
-        } else if (screenName === 'WalletScreen') {
-            Navigation.dispatch(
-                StackActions.replace('BottomNavigation', {
-                    screen: 'WalletScreen',
-                }),
-            );
-        } else {
-            replace('LoginScreen');
-        }
-    }, [isHome, screenName, Navigation]);
+        replace(screenName as any);
+    }, [screenName]);
 
     return (
         <View style={styles.np_container}>

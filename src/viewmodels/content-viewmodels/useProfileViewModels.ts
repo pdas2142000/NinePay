@@ -81,6 +81,9 @@ import { useToast } from '@context/toast-context/ToastContext';
                     showToast('success', 'Logout successful');
                     logout();
                 },
+                onError: () => {
+                    logout();
+                },
             });
         } catch (error) {
             logout();

@@ -23,6 +23,10 @@ import { Controller } from 'react-hook-form';
 import EyeIcon from '@svgs/eye.svg';
 import EyeSlashIcon from '@svgs/eye_slash.svg';
 
+import { useAuthScreen } from '../../../../store/auth/auth.selector';
+import VerifyCheckIcon from '@svgs/verify_check.svg';
+import Spinner from '@comp/spinner/Spinner';
+
 /*Types*/
 interface CustomInputProps {
     name: string;
@@ -39,6 +43,8 @@ interface CustomInputProps {
     isLoading?: boolean;
     length?: number;
     mode?: string;
+    isVeifyBtnShow?: boolean;
+    openVerifyModal?: () => void;
 }
 
 /*Main export*/
@@ -57,11 +63,17 @@ export const InputForm: React.FC<CustomInputProps> = ({
     isLoading,
     length,
     mode,
+    isVeifyBtnShow,
+    openVerifyModal,
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
+    const [isFocused, setIsFocused] = useState(false);
+    const { formData } = useAuthScreen();
 
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
+
+    const isVerified = Boolean(formData?.[name as keyof typeof formData]);
 
     return (
         <Controller
@@ -99,7 +111,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     borderStyle: error ? 'dashed' : 'solid',
                                     backgroundColor: error
                                         ? colors.np_error + '12'
-                                        : isDisabled
+                                        : isDisabled || isVerified
                                         ? colors.np_black + '12'
                                         : colors.np_primary + '08',
                                 },
@@ -135,7 +147,11 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 ]}
                                 placeholder={FieldName?.placeholder || ''}
                                 value={value || ''}
-                                onBlur={onBlur}
+                                onFocus={() => setIsFocused(true)}
+                                onBlur={() => {
+                                    setIsFocused(false);
+                                    onBlur();
+                                }}
                                 onChangeText={(text) => {
                                     if (name === 'pincode') {
                                         const formattedText = text.replace(
@@ -168,7 +184,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 secureTextEntry={
                                     type === 'password' && !isPasswordVisible
                                 }
-                                editable={!isDisabled}
+                                editable={!isDisabled && !isVerified}
                                 maxLength={length || undefined}
                             />
                             {type === 'password' && (
@@ -205,6 +221,41 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                         />
                                     </View>
                                 )}
+                            {isVeifyBtnShow &&
+                                (!isVerified ? (
+                                    <TouchableOpacity
+                                        style={styles.np_verify_btn}
+                                        onPress={openVerifyModal}
+                                        disabled={!isFocused}
+                                        activeOpacity={0.7}
+                                    >
+                                        {isLoading ? (
+                                            <Spinner
+                                                {...{
+                                                    size: 15,
+                                                }}
+                                            />
+                                        ) : (
+                                            <Text
+                                                style={[
+                                                    styles.np_verify_btn_text,
+                                                    isFocused && {
+                                                        color: colors.np_primary,
+                                                    },
+                                                ]}
+                                            >
+                                                Verify
+                                            </Text>
+                                        )}
+                                    </TouchableOpacity>
+                                ) : (
+                                    <View style={styles.np_verify_btn}>
+                                        <VerifyCheckIcon
+                                            {...IconProps(20)}
+                                            fill={colors.np_green}
+                                        />
+                                    </View>
+                                ))}
                         </View>
                         {error && (
                             <Text style={styles.np_error}>
