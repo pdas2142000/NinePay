@@ -29,7 +29,6 @@ import { handleApiError, maskPhoneNumber } from '../../../../utils';
 import { useToast } from '@context/toast-context/ToastContext';
 import { OtpFormValues } from '@models/auth-models/otp.model';
 import { OtpSchema } from '@formsCore/form-schemas';
-import { replace } from '../../../../navigation/navigationService';
 import {
     useAadharOtpVerify,
     useAadharRegister,
@@ -45,6 +44,7 @@ const OTP_TIMER = 60;
 /**Main export */
 const useRegistrationViewModel = () => {
     const [verifyModal, setVerifyModal] = useState<boolean>(false);
+    const [termModel, setTermModel] = useState<boolean>(false);
     const [verifyType, setVerifyType] = useState<VerificationModelType | null>(
         null,
     );
@@ -81,15 +81,24 @@ const useRegistrationViewModel = () => {
 
     const { mutate: verifyAadhar, isPending: isAadharVerifyPending } =
         useAadharOtpVerify(); // aadhar verify request
-    const { mutate: panVerify, isPending: isPanPending } = usePanVerify();
 
+    const { mutate: panVerify, isPending: isPanPending } = usePanVerify(); // pan verify request
+
+    /**
+     * Custom Hooks
+     */
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
-    const { header, subHeader, step, formData } = useAuthScreen();
-    const { setVerificationStep, setRegistrationStep, clearFormData } =
-        useAuthActions();
-    const { showToast } = useToast();
 
-    console.log('auth data', formData);
+    /**
+     * Auth store
+     */
+    const { header, subHeader, step, formData } = useAuthScreen();
+    const { setVerificationStep, setRegistrationStep } = useAuthActions();
+
+    /**
+     * Context
+     */
+    const { showToast } = useToast();
 
     /**
      * Role Form Hook
@@ -133,6 +142,9 @@ const useRegistrationViewModel = () => {
         mode: 'onChange',
     });
 
+    /**
+     * Watch Phone Number and Email
+     */
     const phoneNumber = watch('phone');
     const filedEmail = watch('email');
 
@@ -162,24 +174,31 @@ const useRegistrationViewModel = () => {
      * Final Submit button all data save in personal details api
      */
     const onVerificationSubmit = () => {
-        const { phone, email, aadhaar_number, pan_number } = formData;
-        if (!phone || !email || !aadhaar_number || !pan_number) {
-            showToast('error', 'All fields are mandatory');
-            return;
-        }
-        roleReset();
-        verificationReset();
+        // const { phone, email, aadhaar_number, pan_number } = formData;
+        // if (!phone || !email || !aadhaar_number || !pan_number) {
+        //     showToast('error', 'All fields are mandatory');
+        //     return;
+        // }
+        // roleReset();
+        // verificationReset();
+        setTermModel(true);
 
-        replace('ThankYouScreen', {
-            title: 'Registration Successful',
-            subtext:
-                'Your account has been created successfully. A temporary password has been sent to your registered email address.',
-        });
-        clearFormData();
+        // replace('ThankYouScreen', {
+        //     title: 'Registration Successful',
+        //     subtext:
+        //         'Your account has been created successfully. A temporary password has been sent to your registered email address.',
+        // });
     };
 
     /**
-     * Rovle based menupulation
+     * Open term modal
+     */
+    const openTermModel = () => {
+        setTermModel(true);
+    };
+
+    /**
+     * Step based button text and action
      */
     const buttonText = step === 'SET_ROLE' ? 'Next' : 'Submit';
     const onSubmit = step === 'SET_ROLE' ? onRoleSubmit : onVerificationSubmit;
@@ -259,6 +278,9 @@ const useRegistrationViewModel = () => {
      * @returns
      */
     const openVerifyModal = async (type: VerificationModelType) => {
+        /**
+         * Check for aadhaar number verification
+         */
         if (type === 'pan_number' && !getValues('aadhaar_number')) {
             setError('aadhaar_number', {
                 type: 'manual',
@@ -275,7 +297,7 @@ const useRegistrationViewModel = () => {
         const value = getValues(type);
 
         /**
-         * call otp initial api here
+         * Send OTP Request to server
          */
         if (type === 'phone') {
             setVerifyModal(true);
@@ -335,6 +357,9 @@ const useRegistrationViewModel = () => {
             );
         }
 
+        /**
+         * Pan Verify Request
+         */
         if (type === 'pan_number') {
             setVerifyModal(true);
             setVerifyType(type);
@@ -346,7 +371,7 @@ const useRegistrationViewModel = () => {
 
             panVerify(payload, {
                 onSuccess: (res) => {
-                    setVerificationStep('phone', res);
+                    setVerificationStep('pan_number', res);
                 },
                 onError: (error) => {
                     handleApiError(error, showToast, error?.message);
@@ -422,11 +447,17 @@ const useRegistrationViewModel = () => {
         return () => clearInterval(interval);
     }, [verifyModal, timer]);
 
+    /**
+     * Resend OTP
+     */
     const handleResendOtp = () => {
         setTimer(60);
         setIsResendDisabled(true);
     };
 
+    /**
+     * Api response pending and verify request
+     */
     const isVerificationOtpPending =
         isPhoneVerifyPending || isEmailVerifyPending || isAadharVerifyPending;
     const isRequestSend =
@@ -457,6 +488,9 @@ const useRegistrationViewModel = () => {
         verifyModal,
         verifyType,
         setVerifyModal,
+        termModel,
+        setTermModel,
+        openTermModel,
         getOtpMessage,
 
         /**otp */

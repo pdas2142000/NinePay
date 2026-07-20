@@ -25,4 +25,5 @@ export const InfoBannerStyles = StyleSheet.create({
         color: colors.np_primary,
         lineHeight: ms(15),
     },
+    
 });

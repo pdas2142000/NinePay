@@ -148,7 +148,6 @@ export interface AadhaarSplitAddress {
     vtc: string;
 }
 
-
 export interface PanVerifyResponse {
     status: boolean;
     statusCode: number;

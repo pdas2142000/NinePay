@@ -20,6 +20,8 @@ export type AuthStackParamList = {
         title?: string;
         subtext?: string;
         isHome?: boolean;
+        screenName?: string;
+        buttonName?: string;
     };
     ChangePasswordScreen: undefined;
     SetNewPasswordScreen: undefined;
@@ -35,6 +37,8 @@ export type ContentStackParamList = {
         title?: string;
         subtext?: string;
         isHome?: boolean;
+        screenName?: string;
+        buttonName?: string;
     };
     HelpCenterScreen: undefined;
     WalletFundsScreen: undefined;

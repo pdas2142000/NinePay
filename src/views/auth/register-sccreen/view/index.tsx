@@ -13,16 +13,17 @@ import {
     RegisterRoleBuilder,
     VerificationFieldsBuilder,
 } from '../RegisterBuilder';
+import { OtpBuilder } from '@formsCore/form-builders';
 
 /**Components */
 import Button from '@comp/button/Button';
 import { InputForm } from '@formsField/index';
 import ActionModal from '@comp/action-modal/ActionModal';
 import { formatText } from '../../../../utils';
-import { OtpBuilder } from '@formsCore/form-builders';
 import OtpInfoContent from '../../../../components/modal-content/otp-info-content';
 import ImageBox from '@comp/image-box/ImageBox';
 import PanVerifyContent from '../../../../components/modal-content/pan-verify-content';
+import TermsAndConditions from '../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
 
 /**Mian Export */
 const RegisterScreen: React.FC = () => {
@@ -55,6 +56,8 @@ const RegisterScreen: React.FC = () => {
         isVerificationOtpPending,
         verified,
         isPanPending,
+        termModel,
+        setTermModel,
     } = useRegistrationViewModel();
 
     return (
@@ -219,6 +222,17 @@ const RegisterScreen: React.FC = () => {
                         />
                     </OtpInfoContent>
                 )}
+            </ActionModal>
+            <ActionModal
+                {...{
+                    isModalVisible: termModel,
+                    setIsModalVisible: setTermModel,
+                    header: 'Terms & Conditions',
+                    onCloseModal: () => setTermModel(false),
+                    isModalCenter: true,
+                }}
+            >
+                <TermsAndConditions />
             </ActionModal>
         </>
     );
