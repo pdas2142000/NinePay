@@ -63,13 +63,17 @@ const TransactionDetailsScreen: React.FC = () => {
                                     {TransactionDetails?.amount}
                                 </Text>
                             </View>
-                            {TransactionDetails?.txnStatus === 'SUCCESS' && (
+                            {TransactionDetails?.txnType === 'CREDIT' && (
                                 <Text style={styles.np_added_text}>Added</Text>
                             )}
                         </View>
                         <Text style={styles.np_wallet_text}>
                             {TransactionDetails?.txnStatus === 'SUCCESS'
-                                ? `Your wallet has been credited\nsuccessfully.`
+                                ? `Your wallet has been ${
+                                      TransactionDetails?.txnType === 'DEBIT'
+                                          ? 'debited'
+                                          : 'added'
+                                  } \nsuccessfully.`
                                 : `We could not add money to your wallet.\nPlease try again.`}
                         </Text>
                     </View>

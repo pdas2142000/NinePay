@@ -11,7 +11,9 @@ const TransactionDetailsViewModel = () => {
     const transactionDetailsArray = [
         {
             label: 'Transaction ID',
-            value: TransactionDetails.txnCustomId,
+            value:
+                TransactionDetails.txnCustomId ??
+                TransactionDetails?.txnCustomeId,
             isCopy: true,
         },
         {
@@ -27,8 +29,8 @@ const TransactionDetailsViewModel = () => {
             value: formatText(TransactionDetails.sourceType),
         },
         {
-            label: 'Wallet Type',
-            value: formatText(TransactionDetails.walletType),
+            label: 'TXN Type',
+            value: formatText(TransactionDetails?.txnType),
         },
         {
             label: 'Amount',
