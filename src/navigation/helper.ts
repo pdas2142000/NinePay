@@ -53,8 +53,6 @@ import HistoryIcon from '@svgs/history.svg';
 import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
-import TransactionDetailsScreen from '@screens/content/stack-screen/transaction-details-screen';
-import DetailsScreen from '@screens/content/stack-screen/details-screen';
 import WelcomeScreen from '@screens/onboarding/welcome-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {

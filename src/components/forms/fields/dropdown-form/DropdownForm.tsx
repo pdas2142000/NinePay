@@ -157,7 +157,8 @@ const DropdownForm = <T extends FieldValues>({
                                 setIsModalVisible: setShowRoleModal,
                                 header: FieldName.label,
                                 onCloseModal: onModalClose,
-                                isModalCenter: true,
+                                isModalCenter:
+                                    flag === 'show_info' ? false : true,
                             }}
                         >
                             {flag === 'show_info' ? (
