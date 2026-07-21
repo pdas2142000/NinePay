@@ -45,8 +45,8 @@ export const walletInfo = (
     });
 };
 
-export const ownerBanks = (): Promise<BankAccountResponseType> => {
-    return makeRequest<BankAccountResponseType>({
+export const ownerBanks = (): Promise<BankAccountResponseType[]> => {
+    return makeRequest<BankAccountResponseType[]>({
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/wallet/bank-accounts/active`,

@@ -42,6 +42,7 @@ const Transactions: React.FC<TransactionsProps> = ({
 }) => {
     return (
         <>
+        <View style={styles.np_transactions_box} >
             <ListHeader
                 {...{
                     title: 'Recent Transactions',
@@ -51,6 +52,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                     isRightView: (transactionHistoryData?.data.length ?? 0) > 5,
                 }}
             />
+            </View>
             <DataStateWrapper
                 isLoading={transactionHistoryLoading}
                 isEmpty={transactionHistoryData?.data?.length === 0}

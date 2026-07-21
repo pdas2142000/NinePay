@@ -50,7 +50,7 @@ const TransactionDetailsScreen: React.FC = () => {
                         />
                     </View>
                     <Text style={styles.np_status_text}>
-                        Recharge successful!
+                        Transaction successful!
                     </Text>
                     <View style={styles.np_wallet_box}>
                         <View style={styles.np_amount_box_wrapper}>

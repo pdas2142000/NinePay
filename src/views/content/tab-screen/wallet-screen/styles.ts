@@ -117,6 +117,10 @@ export const WalletScreenStyles = StyleSheet.create({
     },
 
     /**Transactions Styles */
+    np_transactions_box: {
+        marginTop: ms(15),
+        marginBottom: ms(15),
+    },
     np_list_right_box: {},
     np_list_icon_box: {
         width: ms(40),

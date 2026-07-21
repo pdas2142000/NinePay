@@ -26,6 +26,7 @@ const ListHeader: React.FC<ListHeaderProps> = ({
         <View style={styles.np_transactions_header}>
             <Text style={styles.np_box_title}>
                 {title || 'Recent Transactions'}
+                {''}
             </Text>
             {isRightView && (
                 <TouchableOpacity

@@ -23,6 +23,7 @@ export const ListItemStyles = StyleSheet.create({
         borderColor: colors.np_text + '0D',
         alignItems: 'center',
         justifyContent: 'center',
+        overflow:"hidden"
     },
     np_cover_box: {
         position: 'absolute',

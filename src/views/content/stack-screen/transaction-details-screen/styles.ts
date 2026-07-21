@@ -70,7 +70,7 @@ export const TransactionDetailsScreenStyles = StyleSheet.create({
         borderWidth: ms(1),
     },
     np_wallet_box: {
-        marginTop: ms(25),
+        marginTop: ms(20),
         alignItems: 'center',
         justifyContent: 'center',
     },

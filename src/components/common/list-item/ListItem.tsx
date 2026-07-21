@@ -14,6 +14,8 @@ interface ListItemProps {
     onPress?: () => void;
     isDesable?: boolean;
     data?: any;
+    isImage?: boolean;
+    imageUrl?: string;
 }
 
 /**Main Export */
@@ -23,6 +25,8 @@ const ListItem: React.FC<ListItemProps> = ({
     onPress,
     isDesable = false,
     data,
+    isImage,
+    imageUrl,
 }) => {
     const Icon = data?.Icon;
     const size = data?.size ?? 20;
@@ -40,9 +44,18 @@ const ListItem: React.FC<ListItemProps> = ({
             onPress={onPress}
             disabled={isDesable}
         >
-            {isLeftBoxShow && Icon && (
+            {isLeftBoxShow && (
                 <View style={styles.np_list_icon_box}>
-                    <Icon {...IconProps(size)} fill={color} />
+                    {isImage ? (
+                        <ImageBox
+                            {...{
+                                source: imageUrl,
+                                resizeMode: 'contain',
+                            }}
+                        />
+                    ) : (
+                        <Icon {...IconProps(size)} fill={color} />
+                    )}
                     {SourceType === 'ADMIN' && (
                         <View style={styles.np_cover_box}>
                             <View style={styles.np_badge}>
