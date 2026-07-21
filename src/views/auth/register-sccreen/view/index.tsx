@@ -1,5 +1,5 @@
 /**React Imports */
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text } from 'react-native';
 import React from 'react';
 
 /**Local Import */
@@ -14,12 +14,12 @@ import {
     VerificationFieldsBuilder,
 } from '../RegisterBuilder';
 import { OtpBuilder } from '@formsCore/form-builders';
+import { InputForm } from '@formsField/index';
+import { formatText } from '../../../../utils';
 
 /**Components */
 import Button from '@comp/button/Button';
-import { InputForm } from '@formsField/index';
 import ActionModal from '@comp/action-modal/ActionModal';
-import { formatText } from '../../../../utils';
 import OtpInfoContent from '../../../../components/modal-content/otp-info-content';
 import ImageBox from '@comp/image-box/ImageBox';
 import PanVerifyContent from '../../../../components/modal-content/pan-verify-content';
@@ -39,16 +39,13 @@ const RegisterScreen: React.FC = () => {
         roleControl,
         verificationControl,
         openVerifyModal,
+        closeModel,
         verifyModal,
         verifyType,
         setVerifyModal,
         getOtpMessage,
         otpControl,
         onSubmitOtp,
-
-        isResendDisabled,
-        handleResendOtp,
-        timer,
         getVerificationSuccessMessage,
 
         //api response
@@ -80,7 +77,7 @@ const RegisterScreen: React.FC = () => {
                     </View>
                     <View style={styles.np_form_wrapper}>
                         {step === 'SET_ROLE' ? (
-                            <View>
+                            <>
                                 {RegisterRoleBuilder(roleControl).map(
                                     (item: any, index: number) => {
                                         if (item.type === 'dropdown') {
@@ -122,7 +119,7 @@ const RegisterScreen: React.FC = () => {
                                         {'\n'} and show you the right options.
                                     </Text>
                                 </View>
-                            </View>
+                            </>
                         ) : (
                             VerificationFieldsBuilder(verificationControl).map(
                                 (item, index) => {
@@ -159,7 +156,7 @@ const RegisterScreen: React.FC = () => {
                     isModalVisible: verifyModal,
                     setIsModalVisible: setVerifyModal,
                     header: `Verify your ${formatText(verifyType ?? '')}`,
-                    onCloseModal: () => setVerifyModal(false),
+                    onCloseModal: closeModel,
                     isModalCenter: false,
                     isShowCloseButton: true,
                 }}
@@ -185,33 +182,13 @@ const RegisterScreen: React.FC = () => {
                                 getVerificationSuccessMessage(verifyType),
                         }}
                     >
-                        {OtpBuilder(otpControl).map((item, index) => {
-                            if (item.type === 'text') {
-                                return <InputForm key={index} {...item} />;
-                            }
-                        })}
-                        <View style={styles.np_resend_box}>
-                            <Text style={styles.np_resend_text}>
-                                Don't receive OTP?
-                            </Text>
-                            {isResendDisabled ? (
-                                <Text style={styles.np_resend_text_link}>
-                                    Resend in {timer}s
-                                </Text>
-                            ) : (
-                                <TouchableOpacity
-                                    activeOpacity={0.8}
-                                    onPress={handleResendOtp}
-                                >
-                                    <Text style={styles.np_resend_text_link}>
-                                        {/* {isResendPending
-                                        ? 'Loading...'
-                                        : 'Resend OTP'} */}
-                                        Resend OTP
-                                    </Text>
-                                </TouchableOpacity>
-                            )}
-                        </View>
+                        {OtpBuilder(otpControl, verifyType ?? '').map(
+                            (item, index) => {
+                                if (item.type === 'text') {
+                                    return <InputForm key={index} {...item} />;
+                                }
+                            },
+                        )}
                         <Button
                             {...{
                                 title: 'Verify',

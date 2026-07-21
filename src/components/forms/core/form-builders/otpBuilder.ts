@@ -3,7 +3,6 @@ import { Control } from 'react-hook-form';
 import OtpIcon from '@svgs/otp.svg';
 import { KeyboardTypeOptions } from 'react-native';
 import { OtpFormValues } from '../../../../models/auth-models/otp.model';
-import { isUat } from '../../../../theme';
 
 interface BaseField {
     name: string;
@@ -23,6 +22,7 @@ type RegisterBuilderItem = BaseField;
 
 export const OtpBuilder = (
     control: Control<OtpFormValues>,
+    verifyType?: string,
 ): RegisterBuilderItem[] => {
     return [
         {
@@ -36,7 +36,7 @@ export const OtpBuilder = (
             size: 20,
             length: 6,
             keyboardType: 'numeric',
-            isDisabled: isUat ? false : true,
+            isDisabled: verifyType === 'phone' ? true : false,
         },
     ];
 };

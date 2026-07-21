@@ -32,7 +32,6 @@ export const getLocationByPincode = async (pincode: string) => {
     return response.data;
 };
 
-
 /**
  * get user documents
  * @param userId

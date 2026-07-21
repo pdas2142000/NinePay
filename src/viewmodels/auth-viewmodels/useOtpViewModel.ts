@@ -38,7 +38,7 @@ import { getFCMTokenOnly } from '@services/media/notification.service';
 /**Main Export */
 const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
     const [fcmToken, SetFcmToken] = useState<string>('');
-    console.log('fcmToken', fcmToken);
+
     /**
      * Form Hook
      */

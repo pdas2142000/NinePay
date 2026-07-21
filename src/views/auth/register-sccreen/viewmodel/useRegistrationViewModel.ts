@@ -5,6 +5,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useFocusEffect } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
+import {
+    startSmsHandling,
+    retrieveVerificationCode,
+} from '@eabdullazyanov/react-native-sms-user-consent';
 
 /**Hook */
 import useScrollHandler from '@hooks/useScrollHandler';
@@ -39,8 +43,6 @@ import {
     useVerifyMobileNumberRegister,
 } from '../api/register.query';
 
-const OTP_TIMER = 60;
-
 /**Main export */
 const useRegistrationViewModel = () => {
     const [verifyModal, setVerifyModal] = useState<boolean>(false);
@@ -54,12 +56,6 @@ const useRegistrationViewModel = () => {
         email: false,
         aadhaar_number: false,
     });
-
-    /**
-     * Re-send state
-     */
-    const [timer, setTimer] = useState<number>(OTP_TIMER);
-    const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
 
     /**
      * service api
@@ -137,6 +133,7 @@ const useRegistrationViewModel = () => {
         control: otpControl,
         handleSubmit: otpSubmit,
         reset: otpReset,
+        setValue: otpSetValue,
     } = useForm<OtpFormValues>({
         resolver: yupResolver(OtpSchema),
         mode: 'onChange',
@@ -207,8 +204,6 @@ const useRegistrationViewModel = () => {
      * OTP Verifay Submit
      */
     const onSubmitOtp = otpSubmit((data) => {
-        otpReset();
-
         // store data in auth store replace original response
         if (verifyType === 'aadhaar_number') {
             const payload: VerifayAadharPayload = {
@@ -217,8 +212,12 @@ const useRegistrationViewModel = () => {
             };
             verifyAadhar(payload, {
                 onSuccess: (res) => {
+                    if (res?.status) {
+                        setVerificationStep('aadhaar_number', res);
+                    }
+
+                    otpReset();
                     showToast('success', 'OTP verified successfully');
-                    setVerificationStep('aadhaar_number', res);
                     setVerified((prev) => ({ ...prev, aadhaar_number: true }));
                     setInterval(() => {
                         setVerifyModal(false);
@@ -239,8 +238,12 @@ const useRegistrationViewModel = () => {
             };
             verifyEmailId(payload, {
                 onSuccess: (res) => {
+                    if (res?.isEmailVerified) {
+                        setVerificationStep('email', res);
+                    }
+
+                    otpReset();
                     showToast('success', 'OTP verified successfully');
-                    setVerificationStep('email', res);
                     setVerified((prev) => ({ ...prev, email: true }));
                     setTimeout(() => {
                         setVerifyModal(false);
@@ -258,10 +261,14 @@ const useRegistrationViewModel = () => {
             };
             verifyPhoneNumber(payload, {
                 onSuccess: (res) => {
+                    otpReset();
+                    if (res?.isPhoneVerified) {
+                        setVerificationStep('phone', res);
+                    }
                     showToast('success', 'OTP verified successfully');
-                    setVerificationStep('phone', res);
                     setVerified((prev) => ({ ...prev, phone: true }));
                     setTimeout(() => {
+                        setVerifyModal(false);
                         setVerified((prev) => ({ ...prev, phone: false }));
                     }, 1000);
                 },
@@ -347,7 +354,11 @@ const useRegistrationViewModel = () => {
                 },
                 {
                     onSuccess: (res) => {
-                        showToast('success', 'send otp successfully');
+                        if (res?.status) {
+                            showToast('success', 'send otp successfully');
+                        } else if (res?.statusCode === 400) {
+                            showToast('error', res?.message);
+                        }
                         setOtpResponse(res);
                     },
                     onError: (error) => {
@@ -368,7 +379,6 @@ const useRegistrationViewModel = () => {
                 pan: value,
                 name: formData?.aadhaar_number?.data?.name ?? '',
             };
-
             panVerify(payload, {
                 onSuccess: (res) => {
                     setVerificationStep('pan_number', res);
@@ -432,27 +442,47 @@ const useRegistrationViewModel = () => {
         }
     };
 
-    /**Timer */
+    /**
+     * Auto fill otp
+     */
+
     useEffect(() => {
-        if (!verifyModal) return;
+        /**
+         * Start SMS Consent Listener
+         */
+        const stopListening = startSmsHandling((event) => {
+            /**
+             * Full SMS
+             */
+            const sms = event?.sms || '';
+            if (sms) {
+                /**
+                 * Remove spaces
+                 * Example:
+                 * 518 386 -> 518386
+                 */
+                const cleanedSms = sms.replace(/\s/g, '');
+                /**
+                 * Extract OTP
+                 */
+                const extractedOtp = retrieveVerificationCode(cleanedSms, 6);
+                if (extractedOtp) {
+                    otpSetValue('otp', extractedOtp);
+                }
+            }
+        });
 
-        if (timer === 0) {
-            setIsResendDisabled(false);
-            return;
-        }
-        const interval = setInterval(() => {
-            setTimer((prev) => prev - 1);
-        }, 1000);
-
-        return () => clearInterval(interval);
-    }, [verifyModal, timer]);
+        return () => {
+            stopListening();
+        };
+    }, [otpSetValue]);
 
     /**
-     * Resend OTP
+     * Close model
      */
-    const handleResendOtp = () => {
-        setTimer(60);
-        setIsResendDisabled(true);
+    const closeModel = () => {
+        otpReset();
+        setVerifyModal(false);
     };
 
     /**
@@ -485,6 +515,7 @@ const useRegistrationViewModel = () => {
 
         /**modal */
         openVerifyModal,
+        closeModel,
         verifyModal,
         verifyType,
         setVerifyModal,
@@ -496,9 +527,6 @@ const useRegistrationViewModel = () => {
         /**otp */
         otpControl,
         onSubmitOtp,
-        handleResendOtp,
-        timer,
-        isResendDisabled,
         getVerificationSuccessMessage,
     };
 };
