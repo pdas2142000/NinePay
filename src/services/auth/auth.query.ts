@@ -7,6 +7,7 @@ import {
     getLocationByPincode,
     loginUser,
     OtpVerification,
+    ResendOTPUser,
     SetNewPassword,
     userDocuments,
     userInformation,
@@ -18,7 +19,10 @@ import {
 } from '@models/auth-models/documentReview.model';
 import { ForgotPayload } from '@models/auth-models/forgot.model';
 import { SetNewPasswordPayload } from '@models/auth-models/setNewPassword.model';
-import { LoginFormValues } from '@models/auth-models/login.model';
+import {
+    LoginFormValues,
+    ResendFormValues,
+} from '@models/auth-models/login.model';
 import { ChangePasswordPayloadProps } from '@models/auth-models/changePassword.model';
 import { RegisterDeviceRequest } from '@models/auth-models/otp.model';
 
@@ -107,6 +111,16 @@ export const useSetNewPasswordQuery = () => {
 export const useLoginUserQuery = () => {
     return useMutation({
         mutationFn: (data: LoginFormValues) => loginUser(data),
+    });
+};
+
+/**
+ * Resend otp
+ * @returns
+ */
+export const useResendOTPQuery = () => {
+    return useMutation({
+        mutationFn: (data: ResendFormValues) => ResendOTPUser(data),
     });
 };
 

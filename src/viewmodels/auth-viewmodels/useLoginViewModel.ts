@@ -57,6 +57,7 @@ const useLoginViewModel = () => {
                     sessionId: res?.session,
                     phoneNumber: res?.username,
                     password: data?.password,
+                    resendTime: res?.resendCooldownSeconds,
                 });
                 try {
                     /**

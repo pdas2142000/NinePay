@@ -8,6 +8,10 @@ export interface LoginFormValues {
     userId: string;
     password: string;
 }
+export interface ResendFormValues {
+    username: string;
+    session: string;
+}
 
 interface BaseField {
     name: keyof LoginFormValues;
@@ -42,4 +46,5 @@ export interface LoginResponseType {
     expiresIn: number;
     session: string;
     message: string;
+    resendCooldownSeconds: number;
 }

@@ -6,6 +6,7 @@ import {
 import {
     LoginFormValues,
     LoginResponseType,
+    ResendFormValues,
 } from '../../models/auth-models/login.model';
 import {
     SetNewPasswordPayload,
@@ -108,6 +109,22 @@ export const loginUser = async (
         service: 'onboard',
         method: 'post',
         url: '/api/v1/auth/login',
+        data,
+    });
+};
+
+/**
+ * Resend otp
+ * @param data
+ * @returns
+ */
+export const ResendOTPUser = async (
+    data: ResendFormValues,
+): Promise<LoginResponseType> => {
+    return makeRequest<LoginResponseType>({
+        service: 'onboard',
+        method: 'post',
+        url: '/api/v1/auth/resend-otp',
         data,
     });
 };
