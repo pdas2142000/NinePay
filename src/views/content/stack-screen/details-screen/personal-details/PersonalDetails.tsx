@@ -71,7 +71,11 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                     />
                     <UserInfoBox
                         label={'Aadhar Card'}
-                        value={Data?.aadharNumber ?? 'N/A'}
+                        value={
+                            Data?.aadharNumber
+                                ? Data?.aadharNumber
+                                : Data?.aadhaarNumber ?? 'N/A'
+                        }
                     />
                 </View>
                 <View style={styles.np_document_review_body_info}>
@@ -95,7 +99,7 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                     <Text style={styles.np_review_header_title}>
                         Document Information
                     </Text>
-                </View> 
+                </View>
                 <View style={[styles.np_document_review]}>
                     {DocumentData(extractArratDocument)?.map((item, index) => {
                         return (
