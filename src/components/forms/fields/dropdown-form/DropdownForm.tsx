@@ -17,7 +17,8 @@ import DownIcon from '@svgs/down.svg';
 /**Components */
 import ActionModal from '../../../common/action-modal/ActionModal';
 import SelectionList from '@comp/selection-list';
-import SearchBox from '@comp/search-box';
+import NotFound from '@comp/not-found/NotFound';
+import DataStateWrapper from '@comp/view-state/ViewState';
 
 interface DropdownItem {
     id: string;
@@ -46,7 +47,6 @@ const DropdownForm = <T extends FieldValues>({
     Icon,
     flag,
     flagedData,
-    setSearch,
 }: DropdownFormProps<T>) => {
     const [ShowRoleModal, setShowRoleModal] = useState<boolean>(false);
 
@@ -163,43 +163,50 @@ const DropdownForm = <T extends FieldValues>({
                         >
                             {flag === 'show_info' ? (
                                 <View style={styles.np_list_box}>
-                                    <SearchBox
-                                        placeholder="Search bank..."
-                                        onSearch={(text) => setSearch?.(text)}
-                                    />
-                                    <View style={styles.np_list_item_box}>
-                                        {flagedData?.map(
-                                            (item: any, index: number) => {
-                                                return (
-                                                    <SelectionList
-                                                        key={index}
-                                                        {...{
-                                                            imageUrl:
-                                                                item?.bankLogoUrl,
-                                                            title: item?.bankName,
-                                                            subTitle:
-                                                                item?.accountNumber,
-                                                            isSelected:
-                                                                value ===
-                                                                item.companyBankAccountId,
-                                                            onPress: () => {
-                                                                onChange(
+                                    <DataStateWrapper
+                                        isEmpty={flagedData?.length === 0}
+                                        emptyComponent={
+                                            <NotFound
+                                                {...{
+                                                    title: 'No banks are available at the moment',
+                                                }}
+                                            />
+                                        }
+                                    >
+                                        <View style={styles.np_list_item_box}>
+                                            {flagedData?.map(
+                                                (item: any, index: number) => {
+                                                    return (
+                                                        <SelectionList
+                                                            key={index}
+                                                            {...{
+                                                                imageUrl:
+                                                                    item?.bankLogoUrl,
+                                                                title: item?.bankName,
+                                                                subTitle:
+                                                                    item?.accountNumber,
+                                                                isSelected:
+                                                                    value ===
                                                                     item.companyBankAccountId,
-                                                                );
-                                                                setTimeout(
-                                                                    () =>
-                                                                        setShowRoleModal(
-                                                                            false,
-                                                                        ),
-                                                                    300,
-                                                                );
-                                                            },
-                                                        }}
-                                                    />
-                                                );
-                                            },
-                                        )}
-                                    </View>
+                                                                onPress: () => {
+                                                                    onChange(
+                                                                        item.companyBankAccountId,
+                                                                    );
+                                                                    setTimeout(
+                                                                        () =>
+                                                                            setShowRoleModal(
+                                                                                false,
+                                                                            ),
+                                                                        300,
+                                                                    );
+                                                                },
+                                                            }}
+                                                        />
+                                                    );
+                                                },
+                                            )}
+                                        </View>
+                                    </DataStateWrapper>
                                 </View>
                             ) : (
                                 <DropdownContent

@@ -71,11 +71,7 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                     />
                     <UserInfoBox
                         label={'Aadhar Card'}
-                        value={
-                            Data?.aadharNumber
-                                ? Data?.aadharNumber
-                                : Data?.aadhaarNumber ?? 'N/A'
-                        }
+                        value={Data?.aadhaarNumber ?? 'N/A'}
                     />
                 </View>
                 <View style={styles.np_document_review_body_info}>

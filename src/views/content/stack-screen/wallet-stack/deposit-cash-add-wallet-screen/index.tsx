@@ -23,7 +23,6 @@ import DropdownForm from '@formsField/dropdown-form/DropdownForm';
 import DateInputForm from '@formsField/date-input-form/DateInputForm';
 import { InputForm } from '@formsField/input-form/InputForm';
 import DocumentUpload from '@formsField/document-upload/DocumentUpload';
-import { AllBank } from './helper';
 
 const DepositCashAddToWalletScreen: React.FC = () => {
     const {
@@ -39,7 +38,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
         isPending,
         DepositRecieptPending,
         depositMode,
-        setSearch
+        AllOwnerBank,
     } = useDepositCashAddToWalletViewModel();
 
     return (
@@ -78,8 +77,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                                                 key={index}
                                                 {...{
                                                     ...item,
-                                                    flagedData: AllBank,
-                                                    setSearch
+                                                    flagedData: AllOwnerBank,
                                                 }}
                                             />
                                         );

@@ -48,7 +48,7 @@ const SelectionList: React.FC<SelectionListProps> = ({
                     <ImageBox
                         {...{
                             source: imageUrl,
-                            resizeMode: 'cover',
+                            resizeMode: 'contain',
                         }}
                     />
                 </View>

@@ -14,6 +14,7 @@ import {
 import {
     useDepositMoneyDetailsMutation,
     useDepositRecipt,
+    useGetAllOwnerBank,
 } from '@services/content/wallet/wallet.query';
 import { handleApiError } from '../../../utils/handleApiError';
 import { navigate } from '../../../navigation/navigationService';
@@ -37,9 +38,6 @@ import { useToast } from '@context/toast-context/ToastContext';
 const useDepositCashAddToWalletViewModel = () => {
     const [showModal, setShowModal] = useState<boolean>(false);
     const [walletRechargeId, setWalletRechargeId] = useState<string | null>('');
-    const [search, setSearch] = useState<string>('');
-
-    console.log('useDepositCashAddToWalletViewModel * search', search);
 
     const { userId } = useAuth();
     const { showToast } = useToast();
@@ -51,6 +49,9 @@ const useDepositCashAddToWalletViewModel = () => {
     const { mutate, isPending, reset } = useDepositMoneyDetailsMutation();
     const { mutate: DepositRecieptMutate, isPending: DepositRecieptPending } =
         useDepositRecipt();
+    const { data: AllOwnerBank } = useGetAllOwnerBank();
+
+    console.log('AllOwnerBank', AllOwnerBank);
 
     /**
      * form control and validation using react-hook-form and yup
@@ -165,7 +166,7 @@ const useDepositCashAddToWalletViewModel = () => {
         isPending,
         DepositRecieptPending,
         depositMode,
-        setSearch,
+        AllOwnerBank
     };
 };
 

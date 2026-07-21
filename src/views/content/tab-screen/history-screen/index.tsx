@@ -133,8 +133,7 @@ const HistoryScreen: React.FC = () => {
                                             {...{
                                                 title: item?.walletType,
                                                 discription:
-                                                    item?.txnCustomId ??
-                                                    item?.txnCustomeId,
+                                                    item?.txnCustomeId ?? '',
                                                 lineNo: 1,
                                                 type: 'history',
                                                 other: `${item?.txnType} ${item?.txnStatus}`,

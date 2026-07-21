@@ -184,3 +184,17 @@ export interface WalletInfoResponse {
     businessDetails: BusinessDetails;
     documents: WalletDocument[];
 }
+
+export interface BankAccountResponseType {
+    companyBankAccountId: string;
+    bankLogoUrl: string;
+    qrCodeUrl: string;
+    bankName: string;
+    branchName: string;
+    accountHolderName: string;
+    accountNumber: string;
+    ifscCode: string;
+    upiId: string;
+    accountType: 'SAVINGS' | 'CURRENT';
+    isPrimary: boolean;
+}

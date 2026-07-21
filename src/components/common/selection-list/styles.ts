@@ -19,7 +19,7 @@ export const SelectionListStyles = StyleSheet.create({
         height: ms(35),
         borderRadius: ms(100),
         overflow: 'hidden',
-        backgroundColor: colors.np_primary + '0D',
+        backgroundColor: colors.np_white,
         borderColor: colors.np_primary + '1A',
         borderWidth: ms(1),
     },
@@ -44,14 +44,14 @@ export const SelectionListStyles = StyleSheet.create({
     np_text_box: {
         gap: ms(2),
     },
-    np_active_container:{
+    np_active_container: {
         backgroundColor: colors.np_orange + '0D',
         borderColor: colors.np_orange + '1A',
     },
-    np_active_image_box:{
+    np_active_image_box: {
         borderColor: colors.np_orange + '1A',
     },
-    np_active_text:{
+    np_active_text: {
         color: colors.np_orange,
-    }
+    },
 });
