@@ -43,7 +43,11 @@ const WithdrawRequestData: React.FC<WithdrawRequestDataProps> = ({
                         <PluseButton
                             {...{
                                 color: getStatusColor(item?.status),
-                                value: formatText(item?.status),
+                                value: formatText(
+                                    item?.status === 'SUBMITTED'
+                                        ? 'PENDING'
+                                        : item?.status,
+                                ),
                             }}
                         />
                     </ListItemData>

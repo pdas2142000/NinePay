@@ -7,24 +7,22 @@ import useTrackRequestSingleScreenViewModel from '@viewmodels/content-viewmodels
 import { TrackRequestSingleScreenStyles as styles } from './styles';
 import { colors, IconProps } from '../../../../theme';
 import ListData from './ListData';
-import { IssueInfoBoxProps } from '@models/content-models/track-request/TrackRequestSingle.model';
 import SingleDetailsSkeleton from './single-details-skeleton/SingleDetailsSkeleton';
-import { formatDate, formatText } from '../../../../utils';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import ListItem from '@comp/list-item/ListItem';
 import ActionModal from '@comp/action-modal/ActionModal';
-import PluseButton from '@comp/pluse-button/PluseButton';
 import AttachmentView from '../../../../components/modal-content/attachment-view/AttachmentView';
 import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
 
 /**Icons */
-import CategoryIcon from '@svgs/category.svg';
 import ClipIcon from '@svgs/clip.svg';
 import DataStateWrapper from '@comp/view-state/ViewState';
 import InfoBanner from '@comp/info-banner/InfoBanner';
 import Button from '@comp/button/Button';
+import SupportDetails from './SupportDetails';
+import RechargeDetails from './RechargeDetails';
 
 /**Main Export */
 const TrackRequestSingleScreen: React.FC = () => {
@@ -42,13 +40,15 @@ const TrackRequestSingleScreen: React.FC = () => {
         isLoading,
         onRefresh,
         refreshing,
-        singleTicketData,
         getStatusColor,
         isFetching,
         loadingAttachmentId,
         attachmentLink,
         ClickFinalSubmit,
         headerText,
+
+        rechargeData,
+        supportDetailsData,
     } = useTrackRequestSingleScreenViewModel();
 
     return (
@@ -73,69 +73,23 @@ const TrackRequestSingleScreen: React.FC = () => {
                     loadingComponent={<SingleDetailsSkeleton />}
                 >
                     <View style={styles.np_content_wrapper}>
-                        <View style={styles.np_status_container}>
-                            <View style={{ alignSelf: 'flex-start' }}>
-                                <PluseButton
-                                    {...{
-                                        value: formatText(
-                                            singleTicketData?.status ?? '--',
-                                        ),
-                                        color: getStatusColor(
-                                            singleTicketData?.status ?? '--',
-                                        ),
-                                    }}
-                                />
-                            </View>
-                            <Text style={styles.np_status_date}>
-                                {formatDate(
-                                    singleTicketData?.updatedAt,
-                                    'Do MMM YYYY hh:mm A',
-                                )}
-                            </Text>
-                        </View>
-                        <IssueInfoBox
-                            {...{
-                                title: 'Agent Remarks',
-                                value: singleTicketData?.adminRemarks ?? '--',
-                            }}
-                        />
-
-                        <View style={styles.np_info_container}>
-                            <View style={styles.np_header_box}>
-                                <CategoryIcon
-                                    {...IconProps(15)}
-                                    fill={colors.np_primary}
-                                />
-                                <Text style={styles.np_header_text}>
-                                    Issue Information
-                                </Text>
-                            </View>
-                            <View style={styles.np_wrapper_info_box}>
-                                <IssueInfoBox
-                                    {...{
-                                        title: 'Category',
-                                        value:
-                                            singleTicketData?.category?.toLocaleLowerCase() ??
-                                            '--',
-                                    }}
-                                />
-                                <IssueInfoBox
-                                    {...{
-                                        title: 'Sub Category',
-                                        value:
-                                            formatText(
-                                                singleTicketData?.subCategory,
-                                            ) ?? '--',
-                                    }}
-                                />
-                            </View>
-                            <IssueInfoBox
+                        {supportDetailsData && (
+                            <SupportDetails
                                 {...{
-                                    title: 'Description',
-                                    value: singleTicketData?.message ?? '--',
+                                    supportDetailsData: supportDetailsData,
+                                    getStatusColor,
                                 }}
                             />
-                        </View>
+                        )}
+                        {rechargeData && (
+                            <RechargeDetails
+                                {...{
+                                    rechargeDetailsData: rechargeData,
+                                    getStatusColor,
+                                }}
+                            />
+                        )}
+
                         <View style={styles.np_info_container}>
                             <View style={styles.np_header_box}>
                                 <ClipIcon
@@ -190,7 +144,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                         </View>
                     </View>
                 </DataStateWrapper>
-                {singleTicketData?.status === 'DRAFT' && (
+                {rechargeData?.status === 'DRAFT' && (
                     <View style={styles.np_draft_wrapper}>
                         <InfoBanner
                             {...{
@@ -229,16 +183,3 @@ const TrackRequestSingleScreen: React.FC = () => {
 };
 
 export default TrackRequestSingleScreen;
-
-const IssueInfoBox: React.FC<IssueInfoBoxProps> = ({ title, value }) => {
-    return (
-        <View style={styles.np_info_wrapper}>
-            <View style={styles.np_info_inner}>
-                <Text style={styles.np_info_label}>{title}</Text>
-            </View>
-            <View style={styles.np_info_box}>
-                <Text style={styles.np_info_value}>{value}</Text>
-            </View>
-        </View>
-    );
-};

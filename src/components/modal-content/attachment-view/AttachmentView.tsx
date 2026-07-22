@@ -1,13 +1,13 @@
 import { View } from 'react-native';
 import React from 'react';
-import { AttachmentModalType } from '../../../models/content-models/track-request/TrackRequestSingle.model';
 import { ms } from '../../../theme';
 import ImageContent from '../image-content/ImageContent';
 import VideoPlayerContent from '../video-player-content/VideoPlayerContent';
 import PlayerContent from '../player-content/PlayerContent';
 
 interface AttachmentViewProps {
-    type: AttachmentModalType | null | 'image/jpeg';
+    // type: AttachmentModalType | null | 'image/jpeg';
+    type: string | null;
     url: string | null;
 }
 

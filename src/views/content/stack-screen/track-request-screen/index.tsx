@@ -78,7 +78,7 @@ const TrackRequestScreen: React.FC = () => {
                                         onPress: modalOpen,
                                     }}
                                 >
-                                    <FilterIcon 
+                                    <FilterIcon
                                         {...IconProps(17)}
                                         fill={colors.np_primary}
                                     />

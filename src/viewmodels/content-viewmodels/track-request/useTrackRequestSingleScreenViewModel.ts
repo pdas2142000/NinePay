@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import useScrollHandler from '@hooks/useScrollHandler';
 import {
     attachmentDataType,
-    AttachmentModalType,
     RouteParams,
 } from '../../../models/content-models/track-request/TrackRequestSingle.model';
 import {
@@ -32,8 +31,6 @@ const useTrackRequestSingleScreenViewModel = () => {
     const { params } = useRoute<RouteParams>();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
 
-    // console.log('params?.id', params?.type);
-
     const type =
         params?.type === 'recharge'
             ? 'recharge'
@@ -44,14 +41,10 @@ const useTrackRequestSingleScreenViewModel = () => {
     const [showModal, setShowModal] = useState<boolean>(false);
     const [selectedAttachment, setSelectedAttachment] =
         useState<attachmentDataType>({} as attachmentDataType);
-    const [modalType, setModalType] = useState<AttachmentModalType | null>(
-        null,
-    );
+    const [modalType, setModalType] = useState<string | null>(null);
     const [loadingAttachmentId, setLoadingAttachmentId] = useState<
         string | null
     >(null);
-
-    console.log('object', selectedAttachment);
 
     /**
      * Services
@@ -59,7 +52,7 @@ const useTrackRequestSingleScreenViewModel = () => {
 
     // Support ticket
     const {
-        data: singleTicketData,
+        data: supportDetailsData,
         refetch: supportRefetch,
         isLoading: supportLoading,
         isError: supportError,
@@ -68,16 +61,15 @@ const useTrackRequestSingleScreenViewModel = () => {
     // Recharge ticket
     const {
         data: rechargeData,
-        // refetch: rechargeRefetch,
-        // isLoading: rechargeLoading,
-        // isError: rechargeError,
+        refetch: rechargeRefetch,
+        isLoading: rechargeLoading,
+        isError: rechargeError,
     } = useSingleRechargeDetails(params?.id, params?.type);
 
     const { data: attachmentLink, isFetching } = useAttachment(
         selectedAttachment?.attachmentId ?? '',
         type,
     );
-    console.log('attachmentLink', attachmentLink);
 
     useEffect(() => {
         if (!isFetching) {
@@ -86,15 +78,16 @@ const useTrackRequestSingleScreenViewModel = () => {
     }, [isFetching]);
 
     const attachmentData: attachmentDataType[] =
-        singleTicketData?.attachments?.map((item) => ({
+        supportDetailsData?.attachments?.map((item) => ({
             attachmentId: item.attachmentId,
             fileType: item.fileType,
 
-            label: (item.fileType === 'IMAGE'
-                ? 'IMAGE'
-                : item.fileType === 'VIDEO'
-                ? 'VIDEO'
-                : 'AUDIO') as AttachmentModalType,
+            label:
+                item.fileType === 'IMAGE'
+                    ? 'IMAGE'
+                    : item.fileType === 'VIDEO'
+                    ? 'VIDEO'
+                    : 'AUDIO',
 
             Icon:
                 item.fileType === 'IMAGE'
@@ -126,10 +119,8 @@ const useTrackRequestSingleScreenViewModel = () => {
         };
     });
 
-    console.log('rechargeAttachmentData', rechargeAttachmentData);
-
     const openModel = (
-        attachmentType: AttachmentModalType,
+        attachmentType: string,
         attachment: attachmentDataType,
     ) => {
         setTimeout(() => setShowModal(true), 200);
@@ -138,9 +129,11 @@ const useTrackRequestSingleScreenViewModel = () => {
         setLoadingAttachmentId(attachment?.attachmentId);
     };
 
-    const getStatusColor = (status: string) => {
+    const getStatusColor = (status: string | undefined) => {
         switch (status) {
             case 'PENDING':
+                return colors.np_orange;
+            case 'SUBMITTED':
                 return colors.np_orange;
             case 'IN_PROGRESS':
                 return colors.np_primary;
@@ -157,13 +150,13 @@ const useTrackRequestSingleScreenViewModel = () => {
 
     const ClickFinalSubmit = () => {
         navigate('HelpCenterScreen', {
-            ticketId: singleTicketData?.ticketId,
+            ticketId: supportDetailsData?.ticketId,
         });
     };
 
-    const refetch = supportRefetch;
-    const isLoading = supportLoading;
-    const isError = supportError;
+    const refetch = type === 'recharge' ? rechargeRefetch : supportRefetch;
+    const isLoading = type === 'recharge' ? rechargeLoading : supportLoading;
+    const isError = type === 'recharge' ? rechargeError : supportError;
 
     /**Refresh */
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
@@ -183,7 +176,6 @@ const useTrackRequestSingleScreenViewModel = () => {
         isLoading,
         refreshing,
         onRefresh,
-        singleTicketData,
         getStatusColor,
         isFetching,
         loadingAttachmentId,
@@ -194,8 +186,9 @@ const useTrackRequestSingleScreenViewModel = () => {
                 ? params?.ref
                 : params?.type === 'withdraw'
                 ? 'Withdraw Details'
-                : 'Recharge Details',
-        type,
+                : rechargeData?.transactionId,
+        rechargeData,
+        supportDetailsData,
     };
 };
 

@@ -62,6 +62,7 @@ export const getSingleTicketRequest = async (
         url: `/api/v1/users/support/ticket/${ticketId}`,
     });
 };
+
 /**
  * Fetch single ticket details by ticket ID.
  * @param ticketId
@@ -74,6 +75,21 @@ export const getSingleRechargeRequest = async (
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/wallet/recharge/details/${rechargeId}`,
+    });
+};
+
+/**
+ * Fetch single ticket details by ticket ID.
+ * @param ticketId
+ * @returns
+ */
+export const getSingleWalletRequest = async (
+    walletId: string,
+): Promise<RechargeRequestDetailsResponse> => {
+    return makeRequest({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/wallet/recharge/details/${walletId}`,
     });
 };
 

@@ -97,6 +97,8 @@ const useTrackRequestViewModel = () => {
         switch (status) {
             case 'PENDING':
                 return colors.np_orange;
+            case 'SUBMITTED':
+                return colors.np_orange;
             case 'IN_PROGRESS':
                 return colors.np_primary;
             case 'RESOLVED':
