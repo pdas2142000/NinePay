@@ -7,7 +7,6 @@ import FastImage from 'react-native-fast-image';
 
 /*Local Import*/
 import { ImageBoxStyles as styles } from './styles';
-import { ms } from '../../../theme';
 import Spinner from '@comp/spinner/Spinner';
 
 /*Types*/
@@ -50,7 +49,7 @@ const ImageBox: React.FC<ImageBoxProps> = ({
                 <View style={styles.np_loader}>
                     <Spinner
                         {...{
-                            size: ms(24),
+                            size: 20,
                         }}
                     />
                 </View>

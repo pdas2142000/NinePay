@@ -13,11 +13,13 @@ type modalType = 'ONLINE' | 'MANUAL' | 'SELECT_BANK' | 'SHOW_QR';
 interface CompanyAccountProps {
     openModal: (type: modalType | null, header: string) => void;
     selectAccountDetails: BankAccountResponseType | null;
+    handleCopy: (text: string) => void;
 }
 
 const CompanyAccount: React.FC<CompanyAccountProps> = ({
     openModal,
     selectAccountDetails,
+    handleCopy,
 }) => {
     return (
         <View style={styles.np_company_account_wrapper}>
@@ -61,6 +63,9 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                 <TouchableOpacity
                     style={styles.np_copy_button}
                     activeOpacity={0.8}
+                    onPress={() =>
+                        handleCopy(selectAccountDetails?.accountNumber ?? '')
+                    }
                 >
                     <CopyIcon {...IconProps(18)} fill={colors.np_primary} />
                 </TouchableOpacity>
@@ -76,6 +81,9 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                 <TouchableOpacity
                     style={styles.np_copy_button}
                     activeOpacity={0.8}
+                    onPress={() =>
+                        handleCopy(selectAccountDetails?.ifscCode ?? '')
+                    }
                 >
                     <CopyIcon {...IconProps(18)} fill={colors.np_primary} />
                 </TouchableOpacity>
@@ -85,6 +93,11 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                 <TouchableOpacity
                     style={styles.np_action_box}
                     activeOpacity={0.8}
+                    onPress={() =>
+                        handleCopy(
+                            `${selectAccountDetails?.accountNumber}\n${selectAccountDetails?.ifscCode}`,
+                        )
+                    }
                 >
                     <CopyIcon {...IconProps(18)} fill={colors.np_primary} />
                     <Text style={styles.np_action_title}>
@@ -95,6 +108,7 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                 <TouchableOpacity
                     style={styles.np_action_box}
                     activeOpacity={0.8}
+                    onPress={() => openModal('SHOW_QR', 'Account QR Code')}
                 >
                     <QRCode {...IconProps(18)} fill={colors.np_primary} />
 

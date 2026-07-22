@@ -5,6 +5,7 @@ import DepositeIcon from '@svgs/dmt.svg';
 import { navigate } from '../../../navigation/navigationService';
 import { useGetAllOwnerBank } from '@services/content/wallet/wallet.query';
 import { BankAccountResponseType } from '@models/content-models/wallet/wallet.model';
+import Clipboard from '@react-native-clipboard/clipboard';
 
 type WalletOption = {
     id: string;
@@ -25,8 +26,6 @@ const useAddMOneyOptionsViewModel = () => {
     const [modalHeader, setModalHeader] = useState<string>('');
     const [selectAccountDetails, setSelectAccountDetails] =
         useState<BankAccountResponseType | null>(null);
-
-    console.log('selectAccountDetails', selectAccountDetails);
 
     /**
      * Server api call
@@ -93,6 +92,14 @@ const useAddMOneyOptionsViewModel = () => {
         },
     ];
 
+    /**
+     * copy text
+     */
+
+    const handleCopy = (text: string) => {
+        Clipboard.setString(text);
+    };
+
     return {
         onScroll,
         scrollY,
@@ -108,6 +115,7 @@ const useAddMOneyOptionsViewModel = () => {
         openModal,
         setSelectAccountDetails,
         selectAccountDetails,
+        handleCopy,
     };
 };
 

@@ -21,6 +21,8 @@ import ListHeader from '@comp/list-header/ListHeader';
 import ListItem from '@comp/list-item/ListItem';
 import CompanyAccount from './CompanyAccount';
 import SelectionList from '@comp/selection-list';
+import Spinner from '@comp/spinner/Spinner';
+import AccountQRDetailsContent from '../../../../../components/modal-content/account-qr-details-content';
 
 /**Main Export */
 const AddMoneyOptionsScreen: React.FC = () => {
@@ -35,10 +37,11 @@ const AddMoneyOptionsScreen: React.FC = () => {
         walletOptions,
         modalHeader,
         AllOwnerBank,
-        // isAllOwnerBankLoading,
+        isAllOwnerBankLoading,
         openModal,
         setSelectAccountDetails,
         selectAccountDetails,
+        handleCopy
     } = useAddMOneyOptionsViewModel();
     return (
         <>
@@ -60,14 +63,22 @@ const AddMoneyOptionsScreen: React.FC = () => {
                             title: 'Company Bank Account',
                         }}
                     />
-                    <CompanyAccount
-                        {...{
-                            openModal,
-                            selectAccountDetails,
-                        }}
-                    />
+                    {isAllOwnerBankLoading ? (
+                        <Spinner
+                            {...{
+                                size: 20,
+                            }}
+                        />
+                    ) : (
+                        <CompanyAccount
+                            {...{
+                                openModal,
+                                selectAccountDetails,
+                                handleCopy
+                            }}
+                        />
+                    )}
                 </View>
-
                 <View style={styles.np_wallet_options_box}>
                     <ListHeader
                         {...{
@@ -165,6 +176,13 @@ const AddMoneyOptionsScreen: React.FC = () => {
                                     },
                                 )}
                             </View>
+                        ) : modalType === 'SHOW_QR' ? (
+                            <AccountQRDetailsContent
+                                {...{
+                                    selectAccountDetails,
+                                    handleCopy
+                                }}
+                            />
                         ) : null}
                     </View>
                 </ActionModal>
