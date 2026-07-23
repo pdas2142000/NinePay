@@ -23,6 +23,7 @@ import {
     useAuthActions,
 } from '../../../../store/auth/auth.selector';
 import {
+    NewUserRegisterPayloadType,
     VarificationFormValues,
     VerifayAadharPayload,
     VerifayFiled,
@@ -38,6 +39,7 @@ import {
     useAadharRegister,
     useEmailIdRegister,
     useMobileNumberRegister,
+    useNewUserRegister,
     usePanVerify,
     useVerifyEmailIdRegister,
     useVerifyMobileNumberRegister,
@@ -56,6 +58,9 @@ const useRegistrationViewModel = () => {
         email: false,
         aadhaar_number: false,
     });
+    const [newUserId, setNewUserId] = useState<string | null>(null);
+
+    // console.log('verified', verified);
 
     /**
      * service api
@@ -79,6 +84,9 @@ const useRegistrationViewModel = () => {
         useAadharOtpVerify(); // aadhar verify request
 
     const { mutate: panVerify, isPending: isPanPending } = usePanVerify(); // pan verify request
+
+    const { mutate: newUserRegister, isPending: isNewUserPending } =
+        useNewUserRegister(); // New user request api after all verification complete
 
     /**
      * Custom Hooks
@@ -144,6 +152,8 @@ const useRegistrationViewModel = () => {
      */
     const phoneNumber = watch('phone');
     const filedEmail = watch('email');
+    const aadhaarNumber = watch('aadhaar_number');
+    const panNumber = watch('pan_number');
 
     /**
      * Initial State
@@ -161,7 +171,6 @@ const useRegistrationViewModel = () => {
      * Role Submit
      */
     const onRoleSubmit = roleSubmit((data) => {
-        console.log('data', data);
         if (step === 'SET_ROLE') {
             setVerificationStep('role', data.role);
         }
@@ -171,14 +180,47 @@ const useRegistrationViewModel = () => {
      * Final Submit button all data save in personal details api
      */
     const onVerificationSubmit = () => {
-        // const { phone, email, aadhaar_number, pan_number } = formData;
-        // if (!phone || !email || !aadhaar_number || !pan_number) {
-        //     showToast('error', 'All fields are mandatory');
-        //     return;
-        // }
-        // roleReset();
-        // verificationReset();
-        setTermModel(true);
+        const { phone, email, aadhaar_number, pan_number } = formData;
+        if (!phone || !email || !aadhaar_number || !pan_number) {
+            showToast('error', 'All fields are mandatory');
+            return;
+        }
+        const payload: NewUserRegisterPayloadType = {
+            role: formData.role ?? '',
+            fullName: formData?.aadhaar_number?.data?.name ?? '',
+            email: filedEmail ?? '',
+            phone: phoneNumber ?? '',
+            aadhaarNumber: aadhaarNumber ?? '',
+            panNumber: panNumber ?? '',
+            state: formData?.aadhaar_number?.data?.split_address?.state ?? '',
+            city: formData?.aadhaar_number?.data?.split_address?.dist ?? '',
+            pincode:
+                String(
+                    formData?.aadhaar_number?.data?.split_address?.pincode,
+                ) ?? '',
+            fullAddress: formData?.aadhaar_number?.data?.address ?? '',
+            isEmailVerified: formData?.email?.isEmailVerified ?? false,
+            isPhoneVerified: formData?.phone?.isPhoneVerified ?? false,
+            gender: formData?.aadhaar_number?.data?.gender ?? '',
+            dateOfBirth: formData?.aadhaar_number?.data?.dob ?? '',
+            photoLink: formData?.aadhaar_number?.data?.photo_link ?? '',
+        };
+
+        newUserRegister(payload, {
+            onSuccess: (res) => {
+                setNewUserId(res?.userId);
+                setTermModel(true);
+                roleReset();
+                verificationReset();
+            },
+            onError: (error) => {
+                handleApiError(
+                    error,
+                    showToast,
+                    error?.message ?? 'Something went wrong',
+                );
+            },
+        });
 
         // replace('ThankYouScreen', {
         //     title: 'Registration Successful',
@@ -320,6 +362,7 @@ const useRegistrationViewModel = () => {
                     },
                     onError: (error) => {
                         handleApiError(error, showToast, error?.message);
+                        setVerifyModal(false);
                     },
                 },
             );
@@ -340,6 +383,7 @@ const useRegistrationViewModel = () => {
                     },
                     onError: (error) => {
                         handleApiError(error, showToast, error?.message);
+                        setVerifyModal(false);
                     },
                 },
             );
@@ -364,6 +408,7 @@ const useRegistrationViewModel = () => {
                     },
                     onError: (error) => {
                         handleApiError(error, showToast, error?.message);
+                        setVerifyModal(false);
                     },
                 },
             );
@@ -384,6 +429,11 @@ const useRegistrationViewModel = () => {
                 onSuccess: (res) => {
                     if (res?.status) {
                         setVerificationStep('pan_number', res);
+                        showToast(
+                            'success',
+                            formData?.pan_number?.data?.message ??
+                                'PAN verified successfully',
+                        );
                     } else if (res?.statusCode === 400) {
                         showToast('error', res?.message);
                         setVerifyModal(false);
@@ -513,12 +563,14 @@ const useRegistrationViewModel = () => {
         header,
         subHeader,
         step,
+        newUserId,
 
         /**api response */
         isRequestSend,
         isVerificationOtpPending,
         verified,
         isPanPending,
+        isNewUserPending,
 
         /*** role */
         roleControl,

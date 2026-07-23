@@ -148,18 +148,31 @@ const useTrackRequestSingleScreenViewModel = () => {
         }
     };
 
-    const ClickFinalSubmit = () => {
-        navigate('HelpCenterScreen', {
-            ticketId: supportDetailsData?.ticketId,
-        });
-    };
-
     const refetch = type === 'recharge' ? rechargeRefetch : supportRefetch;
     const isLoading = type === 'recharge' ? rechargeLoading : supportLoading;
     const isError = type === 'recharge' ? rechargeError : supportError;
 
     /**Refresh */
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
+
+    /**
+     * check draft Status every tab list
+     */
+    const isDraftStatus =
+        type === 'support'
+            ? supportDetailsData?.status === 'DRAFT'
+            : type === 'recharge'
+            ? rechargeData?.status === 'DRAFT'
+            : false;
+
+    /**
+     * Final Submit
+     */
+    const ClickFinalSubmit = () => {
+        navigate('HelpCenterScreen', {
+            ticketId: supportDetailsData?.ticketId,
+        });
+    };
 
     return {
         scrollY,
@@ -189,6 +202,7 @@ const useTrackRequestSingleScreenViewModel = () => {
                 : rechargeData?.transactionId,
         rechargeData,
         supportDetailsData,
+        isDraftStatus,
     };
 };
 

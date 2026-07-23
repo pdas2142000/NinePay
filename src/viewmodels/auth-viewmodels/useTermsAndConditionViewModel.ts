@@ -1,8 +1,14 @@
 import { useCallback, useState } from 'react';
 import { replace } from '../../navigation/navigationService';
+import { useNewUserAgreeDeclaration } from '@screens/auth/register-sccreen/api/register.query';
+import { useToast } from '@context/toast-context/ToastContext';
 
-const useTermsAndConditionViewModel = () => {
+const useTermsAndConditionViewModel = (userId: string | null) => {
     const [isChecked, setIsChecked] = useState<boolean>(false);
+    const { mutate: NewUserAgreeDeclarationApi, isPending: isAgreePending } =
+        useNewUserAgreeDeclaration();
+
+    const { showToast } = useToast();
 
     const onNavigationScreen = useCallback(
         (title?: string, subtext?: string) => {
@@ -17,29 +23,25 @@ const useTermsAndConditionViewModel = () => {
     );
 
     const onAgreementSubmit = () => {
-        // mutate(undefined, {
-        //     onSuccess: () => {
-        //         showToast('success', 'Agreement submitted successfully');
-        //         setIsDocumentReviewModal(false);
-        //         onNavigationScreen(
-        //             'Registration Successful',
-        //             'Your account has been created successfully. A temporary password has been sent to your registered email address.',
-        //         );
-        //     },
-        //     onError: () => {
-        //         showToast('error', 'Something went wrong');
-        //     },
-        // });
-        onNavigationScreen(
-            'Registration Successful',
-            'Your account has been created successfully. A temporary password has been sent to your registered email address.',
-        );
+        NewUserAgreeDeclarationApi(userId, {
+            onSuccess: () => {
+                showToast('success', 'Agreement submitted successfully');
+                onNavigationScreen(
+                    'Registration Successful',
+                    'Your account has been created successfully. A temporary password has been sent to your registered email address.',
+                );
+            },
+            onError: () => {
+                showToast('error', 'Something went wrong');
+            },
+        });
     };
 
     return {
         isChecked,
         setIsChecked,
         onAgreementSubmit,
+        isAgreePending
     };
 };
 

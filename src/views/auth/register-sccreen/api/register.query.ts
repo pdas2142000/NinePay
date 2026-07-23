@@ -1,5 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import {
+    NewUserAgreeDeclarationApi,
+    NewUserRegisterApi,
     RegisterAadharApi,
     RegisterEmailIdApi,
     RegisterPhoneNumberApi,
@@ -12,6 +14,7 @@ import {
     aadharType,
     emailType,
     mobileType,
+    NewUserRegisterPayloadType,
     VerifayAadharOtp,
     VerifayFiled,
     VerifayPanPayload,
@@ -77,5 +80,24 @@ export const useAadharOtpVerify = () => {
 export const usePanVerify = () => {
     return useMutation({
         mutationFn: (data: VerifayPanPayload) => VerifyPanApi(data),
+    });
+};
+
+/**
+ * New user register
+ */
+export const useNewUserRegister = () => {
+    return useMutation({
+        mutationFn: (data: NewUserRegisterPayloadType) =>
+            NewUserRegisterApi(data),
+    });
+};
+
+/**
+ * New user agree declaration complete
+ */
+export const useNewUserAgreeDeclaration = () => {
+    return useMutation({
+        mutationFn: (userId: string | null) => NewUserAgreeDeclarationApi(userId),
     });
 };

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { AuthState, VerificationField } from './auth.type';
+import { formatText } from '../../utils';
 
 const initialFormData = {
     role: null,
@@ -29,7 +30,9 @@ export const useAuthStore = create<AuthState>((set) => ({
         set((state: AuthState) => ({
             step: 'VERIFY',
             header: 'Verify Account',
-            subHeader: `Enter the verification details for your ${key}.`,
+            subHeader: `Enter the verification details for your ${formatText(
+                key,
+            )}.`,
             formData: {
                 ...state.formData,
                 [key]: value,

@@ -49,6 +49,7 @@ const TrackRequestSingleScreen: React.FC = () => {
 
         rechargeData,
         supportDetailsData,
+        isDraftStatus,
     } = useTrackRequestSingleScreenViewModel();
 
     return (
@@ -78,6 +79,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                                 {...{
                                     supportDetailsData: supportDetailsData,
                                     getStatusColor,
+                                    ClickFinalSubmit,
                                 }}
                             />
                         )}
@@ -144,7 +146,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                         </View>
                     </View>
                 </DataStateWrapper>
-                {rechargeData?.status === 'DRAFT' && (
+                {isDraftStatus && (
                     <View style={styles.np_draft_wrapper}>
                         <InfoBanner
                             {...{

@@ -18,7 +18,10 @@ import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
 import Button from '@comp/button/Button';
 
 /**Store */
-import { useAuthActions } from '../../../store/auth/auth.selector';
+import {
+    useAuthActions,
+    useAuthScreen,
+} from '../../../store/auth/auth.selector';
 
 interface PanVerifyContentProps {
     isPanVerifyLoading: boolean;
@@ -30,9 +33,10 @@ const PanVerifyContent: React.FC<PanVerifyContentProps> = ({
     setVerifyModal,
 }) => {
     const { setVerificationStep } = useAuthActions();
+    const { formData } = useAuthScreen();
 
     const onContinue = () => {
-        setVerificationStep('pan_number', 'ASEDF2546J');
+        setVerificationStep('pan_number', formData?.pan_number?.data?.pan);
         setVerifyModal(false);
     };
     return (

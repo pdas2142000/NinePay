@@ -47,6 +47,7 @@ const RegisterScreen: React.FC = () => {
         otpControl,
         onSubmitOtp,
         getVerificationSuccessMessage,
+        newUserId,
 
         //api response
         isRequestSend,
@@ -55,6 +56,7 @@ const RegisterScreen: React.FC = () => {
         isPanPending,
         termModel,
         setTermModel,
+        isNewUserPending,
     } = useRegistrationViewModel();
 
     return (
@@ -147,6 +149,8 @@ const RegisterScreen: React.FC = () => {
                         {...{
                             title: buttonText,
                             onPress: onSubmit,
+                            loading: step === 'VERIFY' && isNewUserPending,
+                            disabled: step === 'VERIFY' && isNewUserPending,
                         }}
                     />
                 </View>
@@ -209,7 +213,11 @@ const RegisterScreen: React.FC = () => {
                     isModalCenter: true,
                 }}
             >
-                <TermsAndConditions />
+                <TermsAndConditions
+                    {...{
+                        userId: newUserId,
+                    }}
+                />
             </ActionModal>
         </>
     );

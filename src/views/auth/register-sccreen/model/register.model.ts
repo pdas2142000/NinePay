@@ -168,3 +168,21 @@ export interface PanVerifyData {
     pan_status: string;
     aadhaar_seeding_status_desc: string;
 }
+
+export type NewUserRegisterPayloadType = {
+    role: 'RETAILER' | 'DISTRIBUTOR' | string;
+    fullName: string;
+    email: string;
+    phone: string;
+    panNumber: string;
+    aadhaarNumber: string;
+    state: string;
+    city: string;
+    pincode: string;
+    fullAddress: string;
+    isEmailVerified: boolean;
+    isPhoneVerified: boolean;
+    gender: string;
+    dateOfBirth: string;
+    photoLink: string;
+};

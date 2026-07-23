@@ -6,6 +6,7 @@ import {
     emailType,
     mobileResponse,
     mobileType,
+    NewUserRegisterPayloadType,
     PanVerifyResponse,
     VerifayAadharOtp,
     verifayEmailResponse,
@@ -118,5 +119,35 @@ export const VerifyPanApi = async (
         method: 'post',
         url: `/api/v1/sign-up/pan/verify`,
         data,
+    });
+};
+
+/**
+ * Register new user
+ * @param data
+ * @returns
+ */
+export const NewUserRegisterApi = async (
+    data: NewUserRegisterPayloadType,
+): Promise<{ userId: string }> => {
+    return makeRequest<{ userId: string }>({
+        service: 'onboard',
+        method: 'post',
+        url: '/api/v1/users',
+        data,
+    });
+};
+/**
+ * Agree declaration new user
+ * @param data
+ * @returns
+ */
+export const NewUserAgreeDeclarationApi = async (
+    userId: string | null,
+): Promise<void> => {
+    return makeRequest<void>({
+        service: 'onboard',
+        method: 'post',
+        url: `/api/v1/users/${userId}/agree-declaration`,
     });
 };
