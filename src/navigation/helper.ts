@@ -54,6 +54,7 @@ import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
 import WelcomeScreen from '@screens/onboarding/welcome-screen/view';
+import AddMoneyOnline from '@screens/content/stack-screen/wallet-stack/AddMoneyOnline/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -90,6 +91,7 @@ const MainStackScreens = [
     ['WalletFundsScreen', WalletFundsScreen],
     ['AddMoneyOptionsScreen', AddMoneyOptionsScreen],
     ['DepositCashAddToWalletScreen', DepositCashAddToWalletScreen],
+    ['AddMoneyOnline', AddMoneyOnline],
     ['TrackRequestScreen', TrackRequestScreen],
     ['TrackRequestSingleScreen', TrackRequestSingleScreen],
     ['ContactUsScreen', ContactUsScreen],

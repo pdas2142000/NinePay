@@ -6,10 +6,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
-import {
-    DepositSlipSchema,
-    RechargeWalletSchema,
-} from '../../../components/forms/core/form-schemas/rechargeWalletSchema';
+import { DepositSlipSchema } from '../../../components/forms/core/form-schemas/rechargeWalletSchema';
 
 import {
     useDepositMoneyDetailsMutation,
@@ -51,15 +48,12 @@ const useDepositCashAddToWalletViewModel = () => {
         useDepositRecipt();
     const { data: AllOwnerBank } = useGetAllOwnerBank();
 
-    console.log('AllOwnerBank', AllOwnerBank);
-
     /**
      * form control and validation using react-hook-form and yup
      * Recharge Wallet details
      */
     const { control, handleSubmit, watch } = useForm<RechargeWalletformValue>({
         mode: 'onChange',
-        resolver: yupResolver(RechargeWalletSchema) as any,
     });
 
     const depositMode = watch('deposit_mode');
@@ -166,7 +160,7 @@ const useDepositCashAddToWalletViewModel = () => {
         isPending,
         DepositRecieptPending,
         depositMode,
-        AllOwnerBank
+        AllOwnerBank,
     };
 };
 

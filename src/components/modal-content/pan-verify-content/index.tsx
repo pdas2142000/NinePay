@@ -26,11 +26,13 @@ import {
 interface PanVerifyContentProps {
     isPanVerifyLoading: boolean;
     setVerifyModal: React.Dispatch<React.SetStateAction<boolean>>;
+    panNumber: string;
 }
 
 const PanVerifyContent: React.FC<PanVerifyContentProps> = ({
     isPanVerifyLoading,
     setVerifyModal,
+    panNumber,
 }) => {
     const { setVerificationStep } = useAuthActions();
     const { formData } = useAuthScreen();
@@ -109,7 +111,7 @@ const PanVerifyContent: React.FC<PanVerifyContentProps> = ({
                     </View>
                     <View style={styles.np_verifacation_box}>
                         <Text style={styles.np_verifacation_text}>
-                            ASEDF2546J
+                            {panNumber}
                         </Text>
                         <View style={styles.np_overflow_box}>
                             <View

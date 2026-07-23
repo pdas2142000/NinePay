@@ -256,6 +256,8 @@ const useRegistrationViewModel = () => {
                 onSuccess: (res) => {
                     if (res?.status) {
                         setVerificationStep('aadhaar_number', res);
+                    } else if (res?.statusCode === 400) {
+                        showToast('error', res?.message);
                     }
 
                     otpReset();
@@ -591,6 +593,8 @@ const useRegistrationViewModel = () => {
         otpControl,
         onSubmitOtp,
         getVerificationSuccessMessage,
+
+        panNumber,
     };
 };
 export default useRegistrationViewModel;

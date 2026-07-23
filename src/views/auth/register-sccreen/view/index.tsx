@@ -57,6 +57,8 @@ const RegisterScreen: React.FC = () => {
         termModel,
         setTermModel,
         isNewUserPending,
+
+        panNumber
     } = useRegistrationViewModel();
 
     return (
@@ -170,6 +172,7 @@ const RegisterScreen: React.FC = () => {
                         {...{
                             isPanVerifyLoading: isPanPending,
                             setVerifyModal,
+                            panNumber
                         }}
                     />
                 ) : (

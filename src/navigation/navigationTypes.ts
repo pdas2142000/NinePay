@@ -44,6 +44,7 @@ export type ContentStackParamList = {
     WalletFundsScreen: undefined;
     AddMoneyOptionsScreen: undefined;
     DepositCashAddToWalletScreen: undefined;
+    AddMoneyOnline: undefined;
     TrackRequestScreen: undefined;
     TrackRequestSingleScreen: undefined;
     ContactUsScreen: undefined;

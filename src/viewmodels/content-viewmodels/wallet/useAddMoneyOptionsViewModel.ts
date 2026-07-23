@@ -74,10 +74,7 @@ const useAddMOneyOptionsViewModel = () => {
             Icon: AddMoneyOnlineIcon,
             onPress: () => openModal('ONLINE', 'Add Money Online'),
             optionClick: () => {
-                navigate('WalletFundsScreen', {
-                    headerName: 'Add Money',
-                    type: 'ADD_MONEY',
-                });
+                navigate('AddMoneyOnline');
             },
         },
         {

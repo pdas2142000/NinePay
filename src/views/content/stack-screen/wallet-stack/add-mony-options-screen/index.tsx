@@ -61,7 +61,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                 <View style={styles.np_wallet_options_box}>
                     <ListHeader
                         {...{
-                            title: 'Choose Deposit Option',
+                            title: 'Add Money Via',
                         }}
                     />
                     {/* info list  */}
