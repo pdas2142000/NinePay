@@ -3,67 +3,39 @@ import React from 'react';
 import { colors, IconProps } from '../../../../../theme';
 import { ProfileMenuStyles as styles } from './styles';
 import RightIcon from '@svgs/angle-right.svg';
-import { navigate } from '../../../../../navigation/navigationService';
-import { ProfileMenuProps } from '../../../../../models/content-models/profile/profile.model';
+import {
+    AccountMenuItem,
+    ProfileMenuProps,
+} from '../../../../../models/content-models/profile/profile.model';
 import { useBiometric } from '@context/BiometricContext';
 import ToggleSwitch from '@comp/toggle-switch/ToggleSwitch';
 
 const ProfileMenu: React.FC<ProfileMenuProps> = ({
     Data,
     title,
-    isDenger,
-    setModalType, 
-    setIsModalVisible,
+    // setModalType,
+    // setIsModalVisible,
 }) => {
     const { isBiometricEnabled, toggleBiometricLock } = useBiometric();
-    const onButtonClick = (type: string, nav: any) => {
-        if (isDenger) {
-            setModalType(type);
-            setIsModalVisible(true);
-        } else {
-            if (nav) {
-                navigate(nav);
-            } else {
-                console.log('Navigation route is empty');
-            }
-        }
-    };
+
     return (
-        <View style={[styles.np_profile_details, isDenger && styles.np_denger]}>
-            <Text
-                style={[
-                    styles.np_profile_details_text,
-                    isDenger && styles.np_denger_text,
-                ]}
-            >
-                {title}:
-            </Text>
-            {Data.map((item: any, index: number) => {
+        <View style={[styles.np_profile_details]}>
+            <Text style={[styles.np_profile_details_text]}>{title}:</Text>
+            {Data.map((item: AccountMenuItem, index: number) => {
                 const Icon = item?.icon;
                 return (
                     <View key={index}>
                         <TouchableOpacity
                             style={styles.np_profile_btn}
                             activeOpacity={0.5}
-                            onPress={() =>
-                                onButtonClick(item?.type, item?.screenName)
-                            }
+                            onPress={item?.onClickButton}
                         >
                             <View style={styles.np_profile_btn_container}>
                                 <Icon
                                     {...IconProps(item?.size)}
-                                    fill={
-                                        item?.isDenger
-                                            ? colors.np_error
-                                            : colors.np_text
-                                    }
+                                    fill={colors.np_text}
                                 />
-                                <Text
-                                    style={[
-                                        styles.np_profile_btn_text,
-                                        item?.isDenger && styles.np_denger_text,
-                                    ]}
-                                >
+                                <Text style={styles.np_profile_btn_text}>
                                     {item?.menu}
                                 </Text>
                             </View>
@@ -88,12 +60,7 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
                             )}
                         </TouchableOpacity>
                         {item?.isLine && (
-                            <View
-                                style={[
-                                    styles.np_profile_line,
-                                    item?.isDenger && styles.np_denger_line,
-                                ]}
-                            />
+                            <View style={[styles.np_profile_line]} />
                         )}
                     </View>
                 );
