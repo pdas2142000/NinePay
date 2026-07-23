@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, ms } from '../../../../theme';
+import { colors, fonts, ms } from '../../../../theme';
 
 export const TrackRequestScreenStyles = StyleSheet.create({
     np_container: {
@@ -25,5 +25,12 @@ export const TrackRequestScreenStyles = StyleSheet.create({
     },
     np_empty_container: {
         marginTop: ms(-30),
+    },
+    np_empty_text: {
+        fontSize: ms(14),
+        fontFamily: fonts.Font_600,
+        color: colors.np_primary,
+        lineHeight: ms(20),
+        textAlign: 'center',
     },
 });

@@ -23,7 +23,8 @@ import ToggleButton from '@comp/toggle-button/ToggleButton';
 /**Service */
 import SupportRequestData from './SupportRequestData';
 import RechargeRequestData from './RechargeRequestData';
-import WithdrawRequestData from './WithdrawRequestData';
+// import WithdrawRequestData from './WithdrawRequestData';
+import { Text } from 'react-native';
 
 const TrackRequestScreen: React.FC = () => {
     const {
@@ -50,7 +51,7 @@ const TrackRequestScreen: React.FC = () => {
         setActiveToggle,
         PagedRechargeRequestData,
         isDataLength,
-        PagedWithdrawRequestData,
+        // PagedWithdrawRequestData,
     } = useTrackRequestViewModel();
 
     return (
@@ -137,12 +138,16 @@ const TrackRequestScreen: React.FC = () => {
                             }}
                         />
                     ) : (
-                        <WithdrawRequestData
-                            {...{
-                                PagedWithdrawRequestData,
-                                getStatusColor,
-                            }}
-                        />
+                        // <WithdrawRequestData
+                        //     {...{
+                        //         PagedWithdrawRequestData,
+                        //         getStatusColor,
+                        //     }}
+                        // />
+                        <Text style={styles.np_empty_text}>
+                            Work in progress. The Airpay payment gateway data
+                            will be available soon..
+                        </Text>
                     )}
                 </DataStateWrapper>
             </ContentLayout>
