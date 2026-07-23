@@ -358,6 +358,7 @@ const useRegistrationViewModel = () => {
                             showToast('success', 'send otp successfully');
                         } else if (res?.statusCode === 400) {
                             showToast('error', res?.message);
+                            setVerifyModal(false);
                         }
                         setOtpResponse(res);
                     },
@@ -381,10 +382,16 @@ const useRegistrationViewModel = () => {
             };
             panVerify(payload, {
                 onSuccess: (res) => {
-                    setVerificationStep('pan_number', res);
+                    if (res?.status) {
+                        setVerificationStep('pan_number', res);
+                    } else if (res?.statusCode === 400) {
+                        showToast('error', res?.message);
+                        setVerifyModal(false);
+                    }
                 },
                 onError: (error) => {
                     handleApiError(error, showToast, error?.message);
+                    setVerifyModal(false);
                 },
             });
         }
@@ -447,6 +454,10 @@ const useRegistrationViewModel = () => {
      */
 
     useEffect(() => {
+        if (verifyType !== 'phone') {
+            return;
+        }
+
         /**
          * Start SMS Consent Listener
          */
@@ -475,7 +486,7 @@ const useRegistrationViewModel = () => {
         return () => {
             stopListening();
         };
-    }, [otpSetValue]);
+    }, [verifyType, otpSetValue]);
 
     /**
      * Close model

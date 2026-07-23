@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import useScrollHandler from '../../../hooks/useScrollHandler';
-// import AddMoneyOnlineIcon from '@svgs/wallet/add-money.svg';
+import AddMoneyOnlineIcon from '@svgs/wallet/add-money.svg';
 import DepositeIcon from '@svgs/dmt.svg';
 import { navigate } from '../../../navigation/navigationService';
 import { useGetAllOwnerBank } from '@services/content/wallet/wallet.query';
@@ -67,19 +67,19 @@ const useAddMOneyOptionsViewModel = () => {
      * wallet options list
      */
     const walletOptions: WalletOption[] = [
-        // {
-        //     id: 'online',
-        //     title: 'Add Money Online',
-        //     description: 'How it works',
-        //     Icon: AddMoneyOnlineIcon,
-        //     onPress: () => openModal('online', 'Add Money Online'),
-        //     optionClick: () => {
-        //         navigate('WalletFundsScreen', {
-        //             headerName: 'Add Money',
-        //             type: 'ADD_MONEY',
-        //         });
-        //     },
-        // },
+        {
+            id: 'online',
+            title: 'Add Money Online',
+            description: 'How it works',
+            Icon: AddMoneyOnlineIcon,
+            onPress: () => openModal('ONLINE', 'Add Money Online'),
+            optionClick: () => {
+                navigate('WalletFundsScreen', {
+                    headerName: 'Add Money',
+                    type: 'ADD_MONEY',
+                });
+            },
+        },
         {
             id: 'cash',
             title: 'Deposit Cash & Add to Wallet',

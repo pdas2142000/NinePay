@@ -41,7 +41,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
         openModal,
         setSelectAccountDetails,
         selectAccountDetails,
-        handleCopy
+        handleCopy,
     } = useAddMOneyOptionsViewModel();
     return (
         <>
@@ -57,28 +57,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                 }}
             >
                 <WalletBanner />
-                <View style={styles.np_wallet_options_header_box}>
-                    <ListHeader
-                        {...{
-                            title: 'Company Bank Account',
-                        }}
-                    />
-                    {isAllOwnerBankLoading ? (
-                        <Spinner
-                            {...{
-                                size: 20,
-                            }}
-                        />
-                    ) : (
-                        <CompanyAccount
-                            {...{
-                                openModal,
-                                selectAccountDetails,
-                                handleCopy
-                            }}
-                        />
-                    )}
-                </View>
+
                 <View style={styles.np_wallet_options_box}>
                     <ListHeader
                         {...{
@@ -127,6 +106,28 @@ const AddMoneyOptionsScreen: React.FC = () => {
                             </ListItem>
                         );
                     })}
+                </View>
+                <View style={styles.np_wallet_options_header_box}>
+                    <ListHeader
+                        {...{
+                            title: 'Company Bank Account',
+                        }}
+                    />
+                    {isAllOwnerBankLoading ? (
+                        <Spinner
+                            {...{
+                                size: 20,
+                            }}
+                        />
+                    ) : (
+                        <CompanyAccount
+                            {...{
+                                openModal,
+                                selectAccountDetails,
+                                handleCopy,
+                            }}
+                        />
+                    )}
                 </View>
                 <ActionModal
                     {...{
@@ -180,7 +181,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                             <AccountQRDetailsContent
                                 {...{
                                     selectAccountDetails,
-                                    handleCopy
+                                    handleCopy,
                                 }}
                             />
                         ) : null}
