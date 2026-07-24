@@ -13,7 +13,7 @@ export const CompanyBrandingImageApi =
         return makeRequest<CompanyDocumentsResponse>({
             service: 'onboard',
             method: 'get',
-            url: `/api/v1/users/company-branding/images`,
+            url: `/api/v1/public/users/company-branding/images`,
         });
     };
 
@@ -26,6 +26,6 @@ export const CompanyBrandingDetailsApi =
         return makeRequest<CompanyBrandingDetailsResponse>({
             service: 'onboard',
             method: 'get',
-            url: `/api/v1/users/company-branding/mobile/details`,
+            url: `/api/v1/public/users/company-branding/mobile/details`,
         });
     };

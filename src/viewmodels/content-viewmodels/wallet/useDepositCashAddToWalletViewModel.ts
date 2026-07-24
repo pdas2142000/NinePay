@@ -79,6 +79,7 @@ const useDepositCashAddToWalletViewModel = () => {
             return;
         }
         slipReset();
+        reset();
         const payload: DepositMoneyPayload = {
             amount: Number(data.amount),
             paymentMode: data.deposit_mode as PaymentMode,
@@ -128,14 +129,18 @@ const useDepositCashAddToWalletViewModel = () => {
             },
             {
                 onSuccess: (res) => {
-                    showToast('success', 'Deposit Slip uploaded successfully');
                     reset();
+                    showToast('success', 'Deposit Slip uploaded successfully');
                     setTimeout(() => {
-                        reset();
                         navigate('ThankYouScreen', {
                             title: 'Request Submitted',
                             subtext: `Thanks! We’ve received your add money request. Your reference ID is "${res?.customeRequestId}".Please keep this for future reference.`,
-                            screenName: 'WalletScreen',
+                            buttonName: 'Check Status',
+                            // onNavigate: () =>
+                            //     navigate('TrackRequestSingleScreen', {
+                            //         id: res?.rechargeRequestId,
+                            //     }),
+                            onNavigate: () => navigate('TrackRequestScreen'),
                         });
                         setShowModal(false);
                     }, 1000);

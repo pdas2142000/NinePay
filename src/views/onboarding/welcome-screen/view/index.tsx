@@ -19,7 +19,8 @@ const WelcomeScreen: React.FC = () => {
     /**
      * Welcome ViewModel
      */
-    const { arrowAnimatedStyle, onNavigationScreen } = useWelcomeViewmodel();
+    const { arrowAnimatedStyle, onNavigationScreen, companyBrandingDetails } =
+        useWelcomeViewmodel();
 
     return (
         <View style={styles.np_container}>
@@ -43,12 +44,14 @@ const WelcomeScreen: React.FC = () => {
                         </View>
                         <View style={styles.np_stater_text_container}>
                             <Text style={styles.np_stater_header}>
-                                Welcome To NinePay!
+                                {companyBrandingDetails?.welcomeTitle
+                                    ? ` ${companyBrandingDetails?.welcomeTitle}!`
+                                    : 'Welcome To NinePay!'}
                             </Text>
                             <Text style={styles.np_stater_text}>
-                                India’s PIN-based fintech super app enabling
-                                partners to earn stable, scalable B2B income
-                                easily.
+                                {companyBrandingDetails?.welcomeSubText
+                                    ? `${companyBrandingDetails?.welcomeSubText}`
+                                    : 'India’s PIN-based fintech super app enabling partners to earn stable, scalable B2B income easily.'}
                             </Text>
                             <Pressable
                                 style={styles.np_btn}
@@ -71,8 +74,13 @@ const WelcomeScreen: React.FC = () => {
                 </ScrollView>
                 <View style={styles.np_footer_box}>
                     <Text style={styles.np_footer_text}>
-                        Copyright © 2026 Ninetech Digital Services Pvt. Ltd.{' '}
-                        {'\n'}All Rights Reserved.
+                        {companyBrandingDetails?.copyrightText
+                            ? ` ${companyBrandingDetails?.copyrightText}`
+                            : '© 2026 Ninetech Digital Services Pvt. Ltd.'}
+                        {'\n'}
+                        {companyBrandingDetails?.reservedText
+                            ? ` ${companyBrandingDetails?.reservedText}`
+                            : 'All Reserved.'}
                     </Text>
                 </View>
             </LinearGradient>

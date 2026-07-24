@@ -68,7 +68,7 @@ const useWelcomeViewmodel = () => {
         navigate('LoginScreen');
     }, []);
 
-    return { arrowAnimatedStyle, onNavigationScreen };
+    return { arrowAnimatedStyle, onNavigationScreen,companyBrandingDetails,companyBrandingImage };
 };
 
 export default useWelcomeViewmodel;

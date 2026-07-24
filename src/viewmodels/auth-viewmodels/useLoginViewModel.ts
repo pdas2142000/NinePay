@@ -48,7 +48,7 @@ const useLoginViewModel = () => {
             password: data.password,
         };
         if (!data.password.startsWith('Nine@')) {
-            setOtpModal(true);
+            setTimeout(() => setOtpModal(true), 500);
         }
         mutate(payload, {
             onSuccess: async (res) => {

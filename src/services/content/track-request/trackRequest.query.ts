@@ -53,7 +53,7 @@ export const useTrackRequest = (
  * @param ticketId
  * @returns
  */
-export const useSingleTicketDetails = (ticketId: string, type: string) => {
+export const useSingleTicketDetails = (ticketId: string, type?: string) => {
     return useQuery<SingleTicketDetailsResponse>({
         queryKey: queryKeys.SingleTrackRequestKey(ticketId),
         queryFn: () => getSingleTicketRequest(ticketId),
@@ -78,7 +78,7 @@ export const useSingleRechargeDetails = (rechargeId: string, type: string) => {
  * @param ticketId
  * @returns
  */
-export const useAttachment = (ticketId: string,type: string) => {
+export const useAttachment = (ticketId: string, type: string) => {
     return useQuery<string>({
         queryKey: queryKeys.AttachmentKey(ticketId),
         queryFn: () => getAttachment(ticketId, type),

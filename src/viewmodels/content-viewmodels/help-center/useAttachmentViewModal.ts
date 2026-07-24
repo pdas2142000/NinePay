@@ -191,8 +191,8 @@ const useAttachmentViewModal = (
                         navigate('ThankYouScreen', {
                             title: 'Request Submitted',
                             subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
-                            isHome: true,
                             buttonName: 'Check Status',
+                            onNavigate: () => navigate('TrackRequestScreen'),
                         });
                     },
                 },

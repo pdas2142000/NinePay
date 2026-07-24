@@ -1,10 +1,9 @@
 /**React Imports */
 import { View, Text } from 'react-native';
-import React, { useCallback } from 'react';
+import React from 'react';
 
 /**Local Import*/
 import { ThankYouScreenStyles as styles } from './styles';
-import { replace } from '../../../navigation/navigationService';
 
 /** Liabary */
 import LottieView from 'lottie-react-native';
@@ -22,17 +21,18 @@ interface ThankYouScreenProps {
             isHome?: boolean;
             screenName?: string;
             buttonName?: string;
+            onNavigate?: any;
         };
     };
 }
 
 /*Main Export*/
 const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
-    const { title, subtext, screenName, buttonName } = route.params || {};
+    const { title, subtext, buttonName, onNavigate } = route.params || {};
 
-    const onNavigationScreen = useCallback(() => {
-        replace(screenName as any);
-    }, [screenName]);
+    // const onNavigationScreen = useCallback(() => {
+    //     replace(screenName as any);
+    // }, [screenName]);
 
     return (
         <View style={styles.np_container}>
@@ -58,7 +58,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
                 <Button
                     {...{
                         title: buttonName || 'Continue',
-                        onPress: onNavigationScreen,
+                        onPress: onNavigate,
                         loading: false,
                         disabled: false,
                     }}

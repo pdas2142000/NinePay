@@ -347,12 +347,19 @@ const useRegistrationViewModel = () => {
         if (!isValid) return;
         const value = getValues(type);
 
+        setTimeout(() => {
+            setVerifyModal(true);
+            setVerifyType(type);
+        }, 500);
+
         /**
          * Send OTP Request to server
          */
         if (type === 'phone') {
-            setVerifyModal(true);
-            setVerifyType(type);
+            setTimeout(() => {
+                setVerifyModal(true);
+                setVerifyType(type);
+            }, 500);
             mobileNumberRegister(
                 {
                     mobile: value,
@@ -371,9 +378,6 @@ const useRegistrationViewModel = () => {
         }
 
         if (type === 'email') {
-            setVerifyModal(true);
-            setVerifyType(type);
-
             EmailIdRegister(
                 {
                     email: value,
@@ -392,8 +396,6 @@ const useRegistrationViewModel = () => {
         }
 
         if (type === 'aadhaar_number') {
-            setVerifyModal(true);
-            setVerifyType(type);
             aadharRegister(
                 {
                     aadhaar: value,
@@ -420,9 +422,6 @@ const useRegistrationViewModel = () => {
          * Pan Verify Request
          */
         if (type === 'pan_number') {
-            setVerifyModal(true);
-            setVerifyType(type);
-
             const payload: VerifayPanPayload = {
                 pan: value,
                 name: formData?.aadhaar_number?.data?.name ?? '',

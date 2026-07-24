@@ -31,7 +31,9 @@ const useHelpCenterViewModel = () => {
      */
     const DraftTicketId = params?.ticketId as string | null;
 
-    const { data: singleTicketData } = useSingleTicketDetails(DraftTicketId ?? '');
+    const { data: singleTicketData } = useSingleTicketDetails(
+        DraftTicketId ?? '',
+    );
 
     const scrollToTop = useCallback(() => {
         scrollRef.current?.scrollTo({
