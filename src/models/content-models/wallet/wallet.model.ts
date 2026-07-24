@@ -157,6 +157,7 @@ export interface BusinessDetails {
     isGstRegistered: boolean;
     isShopRegistered: boolean;
     createdAt: string;
+    
 }
 
 export interface WalletDocument {

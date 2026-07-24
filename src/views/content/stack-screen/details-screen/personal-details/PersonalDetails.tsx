@@ -16,6 +16,7 @@ import Spinner from '@comp/spinner/Spinner';
 /**Icon */
 import EyeIcon from '@svgs/eye.svg';
 import { DocumentData, userInfo } from '../helper';
+import ListHeader from '@comp/list-header/ListHeader';
 
 const PersonalDetails: React.FC<PersonalDetailsProps> = ({
     userResponseData,
@@ -28,11 +29,11 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
 
     return (
         <>
-            <View style={styles.np_review_header_info}>
-                <Text style={styles.np_review_header_title}>
-                    Personal Information
-                </Text>
-            </View>
+            <ListHeader
+                {...{
+                    title: 'Personal Information:',
+                }}
+            />
             <View style={styles.np_document_review}>
                 <View style={styles.np_document_view}>
                     {userResponseData &&
@@ -85,17 +86,31 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                         value={formatText(Data?.city) ?? 'N/A'}
                     />
                 </View>
-                <UserInfoBox
-                    label={'Address'}
-                    value={formatText(Data?.fullAddress) ?? 'N/A'}
-                />
+                <View style={styles.np_document_review_body_info}>
+                    <UserInfoBox
+                        label={'Address'}
+                        value={formatText(Data?.fullAddress) ?? 'N/A'}
+                    />
+                    {Data?.dateOfBirth && (
+                        <UserInfoBox
+                            label={'Date of Birth'}
+                            value={formatText(Data?.dateOfBirth) ?? 'N/A'}
+                        />
+                    )}
+                    {Data?.gender && (
+                        <UserInfoBox
+                            label={'Gender'}
+                            value={Data?.gender === 'M' ? 'Male' : 'Female'}
+                        />
+                    )}
+                </View>
             </View>
             <View style={{ marginTop: ms(20), marginBottom: ms(10) }}>
-                <View style={styles.np_review_header_info}>
-                    <Text style={styles.np_review_header_title}>
-                        Document Information
-                    </Text>
-                </View>
+                <ListHeader
+                    {...{
+                        title: 'Document Information:',
+                    }}
+                />
                 <View style={[styles.np_document_review]}>
                     {DocumentData(extractArratDocument)?.map((item, index) => {
                         return (

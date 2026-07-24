@@ -59,6 +59,9 @@ export interface UserReviewResponse {
     state: string;
     updatedAt: string;
     userId: string;
+    dateOfBirth: string;
+    gender: string;
+    photo: string;
 }
 
 export interface extendedReviewData extends UserReviewResponse {

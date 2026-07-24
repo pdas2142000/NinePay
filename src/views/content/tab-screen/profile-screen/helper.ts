@@ -44,6 +44,7 @@ export const AccountMenuData = [
         isLine: true,
         navIcon: true,
         type: 'notification',
+
         onClickButton: () => {
             navigate('NotificationScreen');
         },
@@ -51,7 +52,7 @@ export const AccountMenuData = [
     {
         id: 2,
         menu: 'App Lock',
-        size: ms(17),
+        size: ms(16),
         icon: LockIcon,
         isLine: false,
         navIcon: false,

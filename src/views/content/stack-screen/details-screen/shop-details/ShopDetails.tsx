@@ -15,6 +15,7 @@ import EyeIcon from '@svgs/eye.svg';
 import PhotoIcon from '@svgs/register/picture.svg';
 import Spinner from '@comp/spinner/Spinner';
 import { userInfo } from '../helper';
+import ListHeader from '@comp/list-header/ListHeader';
 
 const ShopDetails: React.FC<ShopDetailsProps> = ({
     WalletInfo,
@@ -26,11 +27,11 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
 
     return (
         <>
-            <View style={styles.np_review_header_info}>
-                <Text style={styles.np_review_header_title}>
-                    Business Information
-                </Text>
-            </View>
+            <ListHeader
+                {...{
+                    title: 'Shop Information:',
+                }}
+            />
             <View style={styles.np_document_review}>
                 <View style={styles.np_document_view}>
                     {WalletInfo &&
@@ -95,12 +96,12 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                 />
             </View>
             <View style={{ marginTop: ms(20), marginBottom: ms(10) }}>
-                <View style={styles.np_review_header_info}>
-                    <Text style={styles.np_review_header_title}>
-                        Document Information
-                    </Text>
-                </View>
-                <View style={[styles.np_document_review]}> 
+                <ListHeader
+                    {...{
+                        title: 'Shop Documents:',
+                    }}
+                />
+                <View style={[styles.np_document_review]}>
                     {WalletInfo?.documents?.map((item, index) => {
                         return (
                             <TouchableOpacity

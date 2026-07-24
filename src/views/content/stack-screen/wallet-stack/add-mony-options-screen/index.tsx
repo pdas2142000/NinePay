@@ -118,7 +118,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                             {...{
                                 size: 20,
                             }}
-                        />
+                        /> 
                     ) : (
                         <CompanyAccount
                             {...{
