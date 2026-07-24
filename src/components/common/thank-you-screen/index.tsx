@@ -8,7 +8,7 @@ import { ThankYouScreenStyles as styles } from './styles';
 /** Liabary */
 import LottieView from 'lottie-react-native';
 
-/** Components */
+/** Components */ 
 import Button from '../button/Button';
 import AnimateView from '../animate-view/AnimateView';
 
@@ -17,7 +17,7 @@ interface ThankYouScreenProps {
     route: {
         params: {
             title: string;
-            subtext: string;
+            subtext: string; 
             isHome?: boolean;
             screenName?: string;
             buttonName?: string;
@@ -30,11 +30,7 @@ interface ThankYouScreenProps {
 const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
     const { title, subtext, buttonName, onNavigate } = route.params || {};
 
-    // const onNavigationScreen = useCallback(() => {
-    //     replace(screenName as any);
-    // }, [screenName]);
-
-    return (
+    return (  
         <View style={styles.np_container}>
             <View style={styles.np_content}>
                 <AnimateView delay={100} initialScale={0.7} scale={1}>

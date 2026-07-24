@@ -45,7 +45,7 @@ const WelcomeScreen: React.FC = () => {
                         <View style={styles.np_stater_text_container}>
                             <Text style={styles.np_stater_header}>
                                 {companyBrandingDetails?.welcomeTitle
-                                    ? ` ${companyBrandingDetails?.welcomeTitle}!`
+                                    ? `${companyBrandingDetails?.welcomeTitle}!`
                                     : 'Welcome To NinePay!'}
                             </Text>
                             <Text style={styles.np_stater_text}>
