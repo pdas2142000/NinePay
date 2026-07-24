@@ -77,7 +77,7 @@ export const userSingleDocument = async (
         method: 'get',
         url:
             apiType === 'shop'
-                ? `/api/v1/admin/wallet-kyc/document/${id}/presigned-url`
+                ? `/api/v1/users/wallet-profile/document/${id}/presigned-url`
                 : `/api/v1/kyc/document/${id}/presigned-url`,
     });
 };

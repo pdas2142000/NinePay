@@ -41,7 +41,7 @@ export const walletInfo = (
     return makeRequest<WalletInfoResponse>({
         service: 'wallet',
         method: 'get',
-        url: `/api/v1/admin/wallet-kyc/submissions/${submissionId}`,
+        url: `/api/v1/users/wallet-profile/submissions/${submissionId}`,
     });
 };
 
