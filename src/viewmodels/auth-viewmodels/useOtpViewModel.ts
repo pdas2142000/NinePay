@@ -58,7 +58,7 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
     /**
      * States
      */
-    const [timer, setTimer] = useState<number>(authData?.resendTime || 0);
+    const [timer, setTimer] = useState<number>(authData?.resendTime || 60);
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
 
     /**
@@ -98,7 +98,7 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
                     sessionId: res.session,
                 }));
                 showToast('success', 'Resend OTP successful');
-                setTimer(authData?.resendTime || 0);
+                setTimer(authData?.resendTime || 60);
                 setIsResendDisabled(true);
             },
             onError: (error) => {

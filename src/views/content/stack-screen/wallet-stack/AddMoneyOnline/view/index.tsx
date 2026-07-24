@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import React from 'react';
 import { AddMoneyOnlineStyles as styles } from './styles';
 import WalletBanner from '@comp/wallet-banner/WalletBanner';
@@ -8,6 +8,10 @@ import AddMoneyOnlineViewModel from '../viewmodel/addMoneyOnlineViewModel';
 import ContentLayout from '@layout/content-layout/ContentLayout';
 import QuickWithdraw from './QuickWithdraw';
 import Button from '@comp/button/Button';
+import ShieldCheck from '@svgs/shield-check.svg';
+import { colors, IconProps, ms } from '../../../../../../theme';
+import LockOutline from '@svgs/lock_out.svg';
+import RupeeIcon from '@svgs/rupee.svg';
 
 const AddMoneyOnline: React.FC = () => {
     const {
@@ -18,6 +22,7 @@ const AddMoneyOnline: React.FC = () => {
         QUICK_AMOUNTS,
         handleAmountSelect,
         selectedAmount,
+        amount,
     } = AddMoneyOnlineViewModel();
     return (
         <ContentLayout
@@ -30,7 +35,7 @@ const AddMoneyOnline: React.FC = () => {
                 isScreenBack: true,
             }}
         >
-            <View style={styles.np_form_content_box} >
+            <View style={styles.np_form_content_box}>
                 <WalletBanner
                     {...{
                         imageUri: require('@images/add-money.png'),
@@ -52,12 +57,54 @@ const AddMoneyOnline: React.FC = () => {
                     }}
                 />
             </View>
-            <Button
-                {...{
-                    title: 'Continue',
-                    onPress: () => {},
-                }}
-            />
+            <View style={styles.np_qr_footer_box}>
+                <Button
+                    {...{
+                        onPress: () => {},
+                        isCustom: true,
+                    }}
+                >
+                    <View style={styles.np_button}>
+                        <LockOutline
+                            {...IconProps(16)}
+                            fill={colors.np_white}
+                        />
+                        <View style={styles.np_button_text_box}>
+                            <Text
+                                style={[
+                                    styles.np_button_text,
+                                    { marginRight: ms(5) },
+                                ]}
+                            >
+                                Continue to Pay
+                            </Text>
+                            <RupeeIcon
+                                {...IconProps(10)}
+                                fill={colors.np_white}
+                            />
+                            <Text
+                                style={[
+                                    styles.np_button_text,
+                                    { marginLeft: ms(1), marginTop: ms(-1) },
+                                ]}
+                            >
+                                {amount}.00
+                            </Text>
+                        </View>
+                    </View>
+                </Button>
+                <View style={styles.np_qr_footer}>
+                    <ShieldCheck {...IconProps(17)} fill={colors.np_primary} />
+                    <Text
+                        style={[
+                            styles.np_account_type,
+                            styles.np_qr_footer_text,
+                        ]}
+                    >
+                        Safe and Secure Payment.
+                    </Text>
+                </View>
+            </View>
         </ContentLayout>
     );
 };

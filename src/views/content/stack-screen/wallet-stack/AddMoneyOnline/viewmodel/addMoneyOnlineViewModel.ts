@@ -106,6 +106,7 @@ const AddMoneyOnlineViewModel = () => {
         QUICK_AMOUNTS,
         selectedAmount,
         handleAmountSelect,
+        amount
     };
 };
 

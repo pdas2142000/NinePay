@@ -12,20 +12,24 @@ import Spinner from '../spinner/Spinner';
 
 /*Types*/
 interface ButtonProps {
-    title: string;
+    title?: string;
     onPress: any;
     loading?: boolean;
     disabled?: boolean;
     height?: number;
+    children?: React.ReactNode;
+    isCustom?: boolean;
 }
 
 /**Main Export*/
 const Button: React.FC<ButtonProps> = ({
-    title,
+    title = 'Submit',
     onPress,
     loading = false,
     disabled = false,
     height = 45,
+    children,
+    isCustom = false,
 }) => {
     const isDisabled = disabled || loading;
 
@@ -41,7 +45,11 @@ const Button: React.FC<ButtonProps> = ({
             activeOpacity={0.8}
             onPress={handlePress}
             disabled={isDisabled}
-            style={[styles.np_button_wrapper, isDisabled && styles.np_disabled, { height }]}
+            style={[
+                styles.np_button_wrapper,
+                isDisabled && styles.np_disabled,
+                { height },
+            ]}
         >
             <LinearGradient
                 colors={[colors.np_primary, colors.np_secondary]}
@@ -54,6 +62,8 @@ const Button: React.FC<ButtonProps> = ({
                         color={colors.np_orange}
                         backgroundColor={colors.np_white}
                     />
+                ) : isCustom ? (
+                    children
                 ) : (
                     <Text style={styles.np_text}>{title}</Text>
                 )}
