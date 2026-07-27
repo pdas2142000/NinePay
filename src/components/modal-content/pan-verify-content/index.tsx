@@ -8,8 +8,8 @@ import { colors, IconProps, ms } from '../../../theme';
 
 /**Icons */
 import ShildIcon from '@svgs/shield.svg';
-import LockOutlineIcon from '@svgs/lock_out.svg';
 import CheckedIcon from '@svgs/check-circle.svg';
+import LockOutlineIcon from '@svgs/lock_out.svg';
 
 /**Components */
 import Pulse from '@comp/pluse/Pluse';

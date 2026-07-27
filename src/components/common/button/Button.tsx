@@ -59,6 +59,7 @@ const Button: React.FC<ButtonProps> = ({
             >
                 {loading ? (
                     <Spinner
+                        size={20}
                         color={colors.np_orange}
                         backgroundColor={colors.np_white}
                     />

@@ -77,7 +77,7 @@ const DropdownContent: React.FC<DropdownContentProps> = ({
                                     },
                                 ]}
                             >
-                                Comeing Soon...
+                                Coming Soon...
                             </Text>
                         )}
                     </TouchableOpacity>

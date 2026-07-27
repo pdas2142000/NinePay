@@ -29,17 +29,20 @@ export interface AuthState {
 export interface mobileResponse {
     isPhoneVerified: boolean;
     status: string;
+    phoneNumber: string;
 }
 
 export interface emailResponse {
     status: string;
     isEmailVerified: boolean;
+    email: string;
 }
 
 export interface AadhaarVerificationResponse {
     status: boolean;
     statusCode: number;
     message: string;
+    adhaarNumber: string;
     data: AadhaarVerificationData;
 }
 
@@ -78,6 +81,7 @@ export interface PanVerificationResponse {
     message: string;
     verificationStatus: string;
     data: PanVerificationData;
+    panNumber: string;
 }
 
 export interface PanVerificationData {

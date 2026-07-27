@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { replace } from '../../navigation/navigationService';
+import { useState } from 'react';
+import { navigate } from '../../navigation/navigationService';
 import { useNewUserAgreeDeclaration } from '@screens/auth/register-sccreen/api/register.query';
 import { useToast } from '@context/toast-context/ToastContext';
 
@@ -10,26 +10,16 @@ const useTermsAndConditionViewModel = (userId: string | null) => {
 
     const { showToast } = useToast();
 
-    const onNavigationScreen = useCallback(
-        (title?: string, subtext?: string) => {
-            replace('ThankYouScreen', {
-                title: title,
-                subtext: subtext,
-                buttonName: 'Go To Login',
-                screenName: 'LoginScreen',
-            });
-        },
-        [],
-    );
-
     const onAgreementSubmit = () => {
         NewUserAgreeDeclarationApi(userId, {
             onSuccess: () => {
                 showToast('success', 'Agreement submitted successfully');
-                onNavigationScreen(
-                    'Registration Successful',
-                    'Your account has been created successfully. A temporary password has been sent to your registered email address.',
-                );
+                navigate('ThankYouScreen', {
+                    title: 'Registration Successful',
+                    subtext: `Registration submitted successfully. Your account is now under review. You’ll receive a confirmation email from NinePay once your account is approved`,
+                    buttonName: 'Go To Login',
+                    onNavigate: () => navigate('LoginScreen'),
+                });
             },
             onError: () => {
                 showToast('error', 'Something went wrong');
@@ -41,7 +31,7 @@ const useTermsAndConditionViewModel = (userId: string | null) => {
         isChecked,
         setIsChecked,
         onAgreementSubmit,
-        isAgreePending
+        isAgreePending,
     };
 };
 

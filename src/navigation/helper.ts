@@ -55,6 +55,9 @@ import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
 import WelcomeScreen from '@screens/onboarding/welcome-screen/view';
 import AddMoneyOnline from '@screens/content/stack-screen/wallet-stack/AddMoneyOnline/view';
+import VerifyScreen from '@screens/auth/register-sccreen/view/verify-screen';
+import SetRolesScreen from '@screens/auth/register-sccreen/view/set-roles-screen';
+import VerifyOtpScreen from '@screens/auth/register-sccreen/view/verify-otp-screen';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -69,6 +72,9 @@ const AuthStackScreens = [
     ['ChangePasswordScreen', ChangePasswordScreen],
     ['SetNewPasswordScreen', SetNewPasswordScreen],
     ['ContactUsScreen', ContactUsScreen],
+    ['VerifyScreen', VerifyScreen],
+    ['SetRolesScreen', SetRolesScreen],
+    ['VerifyOtpScreen', VerifyOtpScreen],
 ] as const;
 
 /**

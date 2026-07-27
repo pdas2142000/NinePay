@@ -47,6 +47,7 @@ interface ContentLayoutProps {
     onLoadMore?: () => void;
     loadingMore?: boolean;
     hasNextPage?: boolean;
+    navBackType?: string;
 }
 
 const ContentLayout: React.FC<ContentLayoutProps> = ({
@@ -71,6 +72,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     onLoadMore,
     loadingMore,
     hasNextPage,
+    navBackType
 }) => {
     const defaultScrollY = useSharedValue(0);
     return (
@@ -91,6 +93,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                         isScreenBack={isScreenBack}
                         screenHeaderScrollValue={scrollY ?? defaultScrollY}
                         bottomContent={headerBottomContent}
+                        navBackType={navBackType}
                     >
                         {headerChildren}
                     </Header>

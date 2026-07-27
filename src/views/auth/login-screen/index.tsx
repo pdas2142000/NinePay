@@ -25,7 +25,7 @@ const LoginScreen: React.FC = () => {
                 subText: 'Please enter your credentials to access your account',
                 footerText: 'Don’t have an account? ',
                 footerLink: 'Join NinePay!',
-                screenName: 'RegisterScreen',
+                screenName: 'SetRolesScreen',
             }}
         >
             <LoginForm />

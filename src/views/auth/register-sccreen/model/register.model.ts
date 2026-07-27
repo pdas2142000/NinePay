@@ -87,7 +87,7 @@ export interface mobileResponse {
 export interface VerifayFiled {
     requestId: string;
     otp: string;
-}
+} 
 export interface VerifayAadharPayload {
     refId: string;
     otp: string;
