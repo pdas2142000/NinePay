@@ -69,7 +69,7 @@ const useVerifyOtpViewModel = () => {
                         navigate('ThankYouScreen', {
                             title: 'Phone Number Verified',
                             subtext: `Your Phone number has been verified successfully.`,
-                            buttonName: 'Verify Your Email',
+                            buttonName: 'Continue',
                             onNavigate: () => navigate('VerifyScreen'),
                             type: 'register',
                         });
@@ -97,7 +97,7 @@ const useVerifyOtpViewModel = () => {
                         navigate('ThankYouScreen', {
                             title: 'Email Id Verified',
                             subtext: `Your Email Id has been verified successfully.`,
-                            buttonName: 'Verify Your Aadhaar Number',
+                            buttonName: 'Continue',
                             onNavigate: () => navigate('VerifyScreen'),
                             type: 'register',
                         });
@@ -123,7 +123,7 @@ const useVerifyOtpViewModel = () => {
                         navigate('ThankYouScreen', {
                             title: 'Aadhaar Number Verified',
                             subtext: `Your Aadhaar number has been verified successfully.`,
-                            buttonName: 'Verify Your Pan Number',
+                            buttonName: 'Continue',
                             onNavigate: () => navigate('VerifyScreen'),
                             type: 'register',
                         });

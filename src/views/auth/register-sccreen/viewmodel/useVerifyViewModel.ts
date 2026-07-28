@@ -1,7 +1,6 @@
 import useScrollHandler from '@hooks/useScrollHandler';
 import { useForm } from 'react-hook-form';
 import {
-    NewUserRegisterPayloadType,
     VarificationFormValues,
     VerificationModelType,
 } from '../model/register.model';
@@ -13,7 +12,6 @@ import {
     useAadharRegister,
     useEmailIdRegister,
     useMobileNumberRegister,
-    useNewUserRegister,
     usePanVerify,
 } from '../api/register.query';
 import { useToast } from '@context/toast-context/ToastContext';
@@ -25,7 +23,6 @@ const useVerifyViewModel = () => {
     const [verificationType, setVerificationType] =
         useState<VerificationModelType | null>(null);
     const [termModel, setTermModel] = useState<boolean>(false);
-    const [newUserId, setNewUserId] = useState<string | null>(null);
 
     /**
      * Custom Hooks
@@ -34,8 +31,6 @@ const useVerifyViewModel = () => {
     const { showToast } = useToast();
     const { formData } = useAuthStore();
     const { setVerificationStep } = useAuthActions();
-
-    console.log('object', formData?.aadhaar_number);
 
     /**
      * service api
@@ -47,8 +42,6 @@ const useVerifyViewModel = () => {
     const { mutate: aadharRegister, isPending: isAadharPending } =
         useAadharRegister(); // aadhar register request
     const { mutate: panVerify, isPending: isPanPending } = usePanVerify(); // pan verify request
-    const { mutate: newUserRegister, isPending: isNewUserPending } =
-        useNewUserRegister(); // New user request api after all verification complete
 
     /**
      * Verifay Form Hook
@@ -246,40 +239,7 @@ const useVerifyViewModel = () => {
             showToast('error', 'All fields are mandatory');
             return;
         }
-        const payload: NewUserRegisterPayloadType = {
-            role: formData.role ?? '',
-            fullName: formData?.aadhaar_number?.data?.name ?? '',
-            email: formData?.email?.email ?? '',
-            phone: formData?.phone?.phoneNumber ?? '',
-            aadhaarNumber: formData?.aadhaar_number?.adhaarNumber ?? '',
-            panNumber: formData?.pan_number?.panNumber ?? '',
-            state: formData?.aadhaar_number?.data?.split_address?.state ?? '',
-            city: formData?.aadhaar_number?.data?.split_address?.dist ?? '',
-            pincode:
-                String(
-                    formData?.aadhaar_number?.data?.split_address?.pincode,
-                ) ?? '',
-            fullAddress: formData?.aadhaar_number?.data?.address ?? '',
-            isEmailVerified: formData?.email?.isEmailVerified ?? false,
-            isPhoneVerified: formData?.phone?.isPhoneVerified ?? false,
-            gender: formData?.aadhaar_number?.data?.gender ?? '',
-            dateOfBirth: formData?.aadhaar_number?.data?.dob ?? '',
-            photoLink: formData?.aadhaar_number?.data?.photo_link ?? '',
-        };
-
-        newUserRegister(payload, {
-            onSuccess: (res) => {
-                setNewUserId(res?.userId);
-                setTermModel(true);
-            },
-            onError: (error) => {
-                handleApiError(
-                    error,
-                    showToast,
-                    error?.message ?? 'Something went wrong',
-                );
-            },
-        });
+        setTimeout(() => setTermModel(false), 500);
     };
 
     // Only clicked field will show loader
@@ -320,8 +280,6 @@ const useVerifyViewModel = () => {
         isFieldLoading,
         termModel,
         setTermModel,
-        isNewUserPending,
-        newUserId,
     };
 };
 export default useVerifyViewModel;

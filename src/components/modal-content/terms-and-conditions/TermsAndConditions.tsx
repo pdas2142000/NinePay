@@ -12,14 +12,10 @@ import { colors, IconProps } from '../../../theme';
 import Button from '@comp/button/Button';
 import useTermsAndConditionViewModel from '@viewmodels/auth-viewmodels/useTermsAndConditionViewModel';
 
-interface TermsAndConditionsProps {
-    userId: string | null;
-}
-
 /*Main Export*/
-const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({ userId }) => {
-    const { isChecked, setIsChecked, onAgreementSubmit, isAgreePending } =
-        useTermsAndConditionViewModel(userId);
+const TermsAndConditions: React.FC = () => {
+    const { isChecked, setIsChecked, onAgreementSubmit, isLoading } =
+        useTermsAndConditionViewModel();
 
     return (
         <View style={styles.np_container}>
@@ -97,8 +93,8 @@ const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({ userId }) => {
                     {...{
                         title: 'Continue',
                         onPress: onAgreementSubmit,
-                        loading: isAgreePending,
-                        disabled: isAgreePending || !isChecked,
+                        loading: isLoading,
+                        disabled: isLoading || !isChecked,
                     }}
                 />
             </View>

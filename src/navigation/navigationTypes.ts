@@ -14,7 +14,6 @@ import {
 export type AuthStackParamList = {
     LoginScreen: undefined;
     WelcomeScreen: undefined;
-    RegisterScreen: undefined;
     ForgotScreen: undefined;
     ThankYouScreen: {
         title?: string;

@@ -18,8 +18,6 @@ const VerifyScreen: React.FC = () => {
         clickVerifyBtn,
         FinalSubmit,
         isFieldLoading,
-        isNewUserPending,
-        newUserId,
         setTermModel,
         termModel,
     } = useVerifyViewModel();
@@ -66,8 +64,6 @@ const VerifyScreen: React.FC = () => {
                     {...{
                         title: 'Final Submit',
                         onPress: FinalSubmit,
-                        loading: isNewUserPending,
-                        disabled: isNewUserPending,
                     }}
                 />
             </View>
@@ -80,11 +76,7 @@ const VerifyScreen: React.FC = () => {
                     isModalCenter: true,
                 }}
             >
-                <TermsAndConditions
-                    {...{
-                        userId: newUserId,
-                    }}
-                />
+                <TermsAndConditions/>
             </ActionModal>
         </ContentLayout>
     );
