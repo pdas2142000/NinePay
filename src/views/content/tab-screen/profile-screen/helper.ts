@@ -22,6 +22,7 @@ import PrivacyPolicyIcon from '@svgs/privacy-policy.svg';
 import RefundIcon from '@svgs/refund.svg';
 import TermsCheckIcon from '@svgs/terms-check.svg';
 import SettlementPolicyIcon from '@svgs/settlement-policy.svg';
+import DocumentIcon from '@svgs/document-fill.svg';
 
 export const AccountMenuData = [
     {
@@ -50,7 +51,20 @@ export const AccountMenuData = [
         },
     },
     {
-        id: 2,
+        id: 3,
+        menu: 'Documents',
+        size: ms(14),
+        icon: DocumentIcon,
+        isLine: true,
+        navIcon: true,
+        type: 'document',
+
+        onClickButton: () => {
+            navigate('DocumentScreen');
+        },
+    },
+    {
+        id: 4,
         menu: 'App Lock',
         size: ms(16),
         icon: LockIcon,

@@ -57,6 +57,7 @@ import AddMoneyOnline from '@screens/content/stack-screen/wallet-stack/AddMoneyO
 import VerifyScreen from '@screens/auth/register-sccreen/view/verify-screen';
 import SetRolesScreen from '@screens/auth/register-sccreen/view/set-roles-screen';
 import VerifyOtpScreen from '@screens/auth/register-sccreen/view/verify-otp-screen';
+import DocumentScreen from '@screens/content/stack-screen/document-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -102,6 +103,7 @@ const MainStackScreens = [
     ['NotificationScreen', NotificationScreen],
     ['TransactionDetailsScreen', TransactionDetailsScreen],
     ['DetailsScreen', DetailsScreen],
+    ['DocumentScreen', DocumentScreen],
 ] as const;
 
 /**

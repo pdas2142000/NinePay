@@ -55,6 +55,7 @@ export type ContentStackParamList = {
     NotificationScreen: undefined;
     TransactionDetailsScreen: undefined;
     DetailsScreen: undefined;
+    DocumentScreen: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();

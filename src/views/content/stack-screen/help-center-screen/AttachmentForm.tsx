@@ -21,7 +21,7 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
     ticketRef,
     validateIssueForm,
     scrollToIssueForm,
-    draftId
+    draftId,
 }) => {
     const {
         control,
@@ -42,7 +42,7 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
         ticketRef,
         validateIssueForm,
         scrollToIssueForm,
-        draftId
+        draftId,
     );
 
     return (
