@@ -75,10 +75,7 @@ const useLoginViewModel = () => {
                     );
                     if (forcedPassword) {
                         navigate('ChangePasswordScreen', {
-                            phoneNumber: data.userId,
                             isFourcedPassword: forcedPassword,
-                            session: res?.session,
-                            username: res?.username,
                         });
                     }
                 } catch (error) {

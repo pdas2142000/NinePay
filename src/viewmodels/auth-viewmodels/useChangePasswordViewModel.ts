@@ -19,16 +19,13 @@ import { useAuthOtpContext } from '@context/auth-otp-context/AuthOtpContext';
 
 /**Main Export */
 const useChangePasswordViewModel = ({
-    phoneNumber,
     isFourcedPassword,
-    session,
-    username,
 }: ChangePasswordFormProps) => {
     const [otpModal, setOtpModal] = useState<boolean>(false); // otp modal state
 
     /**Context */
     const { showToast } = useToast();
-    const { setAuthData } = useAuthOtpContext();
+    const { setAuthData, authData } = useAuthOtpContext();
 
     /**Services */
     const { mutate, isPending } = useForcePasswordChangeQuery();
@@ -47,23 +44,24 @@ const useChangePasswordViewModel = ({
      */
     const onSubmit = (data: ChangePasswordFormValues) => {
         const payload = {
-            session: session || '',
+            session: authData?.sessionId || '',
             newPassword: data.password,
-            username: username || '',
+            username: authData?.username || '',
         };
-        mutate(payload, {
-            onSuccess: () => {
-                setAuthData((prev) => ({
-                    ...prev,
-                    sessionId: session || '',
-                }));
-                showToast('success', 'Password changed successfully.');
-                setOtpModal(true);
-            },
-            onError: (error) => {
-                console.log('Change Password Error:', error);
-            },
-        });
+        console.log('object', payload);
+        // mutate(payload, {
+        //     onSuccess: () => {
+        //         setAuthData((prev) => ({
+        //             ...prev,
+        //             sessionId: session || '',
+        //         }));
+        //         showToast('success', 'Password changed successfully.');
+        //         setOtpModal(true);
+        //     },
+        //     onError: (error) => {
+        //         console.log('Change Password Error:', error);
+        //     },
+        // });
     };
 
     /**
@@ -80,7 +78,6 @@ const useChangePasswordViewModel = ({
         otpModal,
         setOtpModal,
         onModalClose,
-        phoneNumber,
         isFourcedPassword,
         isPending,
     };

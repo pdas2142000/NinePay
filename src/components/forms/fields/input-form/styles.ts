@@ -63,7 +63,7 @@ export const InputFormStyles = StyleSheet.create({
     },
     np_verify_btn_text: {
         color: colors.np_text + '80',
-        fontSize: ms(12),
+        fontSize: ms(13),
         fontFamily: fonts.Font_700,
     },
 });

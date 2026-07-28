@@ -15,10 +15,7 @@ import ActionModal from '@comp/action-modal/ActionModal';
 
 /*Main export*/
 const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
-    phoneNumber,
     isFourcedPassword,
-    session,
-    username,
 }) => {
     /**
      * Screen business logic from ChangePasswordViewModel
@@ -32,10 +29,7 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
         onModalClose, // close OTP modal handler
         isPending,
     } = useChangePasswordViewModel({
-        phoneNumber,
         isFourcedPassword, // flag indicating forced password change flow
-        session,
-        username,
     });
 
     return (

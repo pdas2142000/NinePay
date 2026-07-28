@@ -41,7 +41,9 @@ const VerifyScreen: React.FC = () => {
         >
             <View style={styles.np_container_wrapper}>
                 <View style={styles.np_content_header}>
-                    <Text style={styles.np_header_text}>Verify Account</Text>
+                    <Text style={styles.np_header_text}>
+                        Verify Personal Information
+                    </Text>
                     <Text style={styles.np_sub_header_text}>
                         Enter the verification details for your account to
                         continue.

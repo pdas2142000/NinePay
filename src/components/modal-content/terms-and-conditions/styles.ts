@@ -3,15 +3,9 @@ import { colors, fonts, haddingFonts, ms } from '../../../theme';
 
 export const TermsAndConditionsStyles = StyleSheet.create({
     np_container: {
-        width: '100%',
         flex: 1,
         backgroundColor: colors.np_white,
-        paddingBottom: ms(10),
-    },
-    np_pdf: {
-        flex: 1,
-        width: '100%',
-        minHeight: ms(400),
+        padding: ms(16),
     },
     title: {
         fontSize: ms(18),
@@ -54,6 +48,15 @@ export const TermsAndConditionsStyles = StyleSheet.create({
     },
     np_info_box: {
         marginTop: ms(20),
+    },
+    np_pdf_container: {
+        flex: 1,
+        width: '100%',
+    },
+    np_pdf: {
+        flex: 1,
+        width: '100%',
+        minHeight: ms(400),
     },
 
     loader: {

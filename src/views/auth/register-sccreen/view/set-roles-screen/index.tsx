@@ -24,7 +24,7 @@ const SetRolesScreen: React.FC = () => {
         >
             <View style={styles.np_container_wrapper}>
                 <View style={styles.np_content_header}>
-                    <Text style={styles.np_header_text}>Registration</Text>
+                    <Text style={styles.np_header_text}>Join NinePay</Text>
                     <Text style={styles.np_sub_header_text}>
                         Please select the role that best describes you to
                         continue with the registration process.
