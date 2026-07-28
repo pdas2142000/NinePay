@@ -8,7 +8,7 @@ import { useToast } from '@context/toast-context/ToastContext';
 import { NewUserRegisterPayloadType } from '@screens/auth/register-sccreen/model/register.model';
 import { useAuthStore } from '../../store/auth/auth.store';
 import { handleApiError } from '../../utils';
-import combineLoading from 'src/utils/combineLoading';
+import combineLoading from '../../utils/combineLoading';
 
 const useTermsAndConditionViewModel = () => {
     const [isChecked, setIsChecked] = useState<boolean>(false);
