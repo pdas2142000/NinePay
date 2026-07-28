@@ -1,14 +1,20 @@
+/**React Imports */
 import { Text, View } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import useVerifyViewModel from '../../viewmodel/useVerifyViewModel';
-import ContentLayout from '@layout/content-layout/ContentLayout';
 import { VerifyScreenstyles as styles } from './styles';
 import { VerificationFieldsBuilder } from '../../RegisterBuilder';
+
+/**Components */
+import ContentLayout from '@layout/content-layout/ContentLayout';
 import { InputForm } from '@formsField/index';
 import Button from '@comp/button/Button';
 import ActionModal from '@comp/action-modal/ActionModal';
 import TermsAndConditions from '../../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
 
+/**Main Export */
 const VerifyScreen: React.FC = () => {
     const {
         onScroll,
@@ -76,7 +82,7 @@ const VerifyScreen: React.FC = () => {
                     isModalCenter: true,
                 }}
             >
-                <TermsAndConditions/>
+                <TermsAndConditions />
             </ActionModal>
         </ContentLayout>
     );

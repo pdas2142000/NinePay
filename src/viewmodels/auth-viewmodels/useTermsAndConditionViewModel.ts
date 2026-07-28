@@ -3,6 +3,7 @@ import { navigate } from '../../navigation/navigationService';
 import {
     useNewUserAgreeDeclaration,
     useNewUserRegister,
+    useTermAndConditionPdf,
 } from '@screens/auth/register-sccreen/api/register.query';
 import { useToast } from '@context/toast-context/ToastContext';
 import { NewUserRegisterPayloadType } from '@screens/auth/register-sccreen/model/register.model';
@@ -11,14 +12,18 @@ import { handleApiError } from '../../utils';
 import combineLoading from '../../utils/combineLoading';
 
 const useTermsAndConditionViewModel = () => {
-    const [isChecked, setIsChecked] = useState<boolean>(false);
-
     const { formData } = useAuthStore();
+
+    const [isChecked, setIsChecked] = useState<boolean>(false);
 
     const { mutate: NewUserAgreeDeclarationApi, isPending: isAgreePending } =
         useNewUserAgreeDeclaration();
     const { mutate: newUserRegister, isPending: isNewUserPending } =
         useNewUserRegister(); // New user request api after all verification complete
+    const { data: termAndConditionPdf, isLoading: isTermAndConditionLoading } =
+        useTermAndConditionPdf();
+
+    console.log('object', termAndConditionPdf);
 
     const { showToast } = useToast();
 
@@ -97,6 +102,7 @@ const useTermsAndConditionViewModel = () => {
         setIsChecked,
         onAgreementSubmit,
         isLoading: combineLoading(isAgreePending, isNewUserPending),
+        isTermAndConditionLoading,
     };
 };
 

@@ -151,3 +151,16 @@ export const NewUserAgreeDeclarationApi = async (
         url: `/api/v1/users/${userId}/agree-declaration`,
     });
 };
+
+/**
+ * Agree declaration new user
+ * @param data
+ * @returns
+ */
+export const TermAndConditionPdfApi = async (): Promise<void> => {
+    return makeRequest<void>({
+        service: 'onboard',
+        method: 'get',
+        url: '/api/v1/sign-up/terms-and-conditions',
+    });
+};

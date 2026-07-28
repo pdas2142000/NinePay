@@ -1,10 +1,11 @@
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import {
     NewUserAgreeDeclarationApi,
     NewUserRegisterApi,
     RegisterAadharApi,
     RegisterEmailIdApi,
     RegisterPhoneNumberApi,
+    TermAndConditionPdfApi,
     VerifyAadharApi,
     VerifyEmailIdApi,
     VerifyPanApi,
@@ -98,6 +99,17 @@ export const useNewUserRegister = () => {
  */
 export const useNewUserAgreeDeclaration = () => {
     return useMutation({
-        mutationFn: (userId: string | null) => NewUserAgreeDeclarationApi(userId),
+        mutationFn: (userId: string | null) =>
+            NewUserAgreeDeclarationApi(userId),
+    });
+};
+
+/**
+ * Get term and condition pdf
+ */
+export const useTermAndConditionPdf = () => {
+    return useQuery({
+        queryKey: ['term_and_condition_pdf'],
+        queryFn: () => TermAndConditionPdfApi(),
     });
 };

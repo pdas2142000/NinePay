@@ -1,10 +1,13 @@
+/**Liabary */
 import useScrollHandler from '@hooks/useScrollHandler';
 import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+
+/**Local Import */
 import {
     VarificationFormValues,
     VerificationModelType,
 } from '../model/register.model';
-import { yupResolver } from '@hookform/resolvers/yup';
 import { VerificationFieldsSchema } from '../RegisterSchema';
 import { navigate } from '../../../../navigation/navigationService';
 import { handleApiError, maskPhoneNumber } from '../../../../utils';
@@ -68,9 +71,7 @@ const useVerifyViewModel = () => {
                     type: 'manual',
                     message: 'Please verify your Aadhaar number first.',
                 });
-
                 showToast('error', 'Please verify your Aadhaar number first.');
-
                 return;
             }
 
@@ -234,12 +235,12 @@ const useVerifyViewModel = () => {
     };
 
     const FinalSubmit = () => {
-        const { phone, email, aadhaar_number, pan_number } = formData;
-        if (!phone || !email || !aadhaar_number || !pan_number) {
-            showToast('error', 'All fields are mandatory');
-            return;
-        }
-        setTimeout(() => setTermModel(false), 500);
+        // const { phone, email, aadhaar_number, pan_number } = formData;
+        // if (!phone || !email || !aadhaar_number || !pan_number) {
+        //     showToast('error', 'All fields are mandatory');
+        //     return;
+        // }
+        setTimeout(() => setTermModel(true), 500);
     };
 
     // Only clicked field will show loader
