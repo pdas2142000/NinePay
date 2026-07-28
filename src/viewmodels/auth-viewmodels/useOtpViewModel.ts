@@ -134,7 +134,7 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
                 if (isForgotPassword) {
                     return;
                 }
-                
+
                 const token = res?.accessToken;
                 const idToken = res?.idToken;
 

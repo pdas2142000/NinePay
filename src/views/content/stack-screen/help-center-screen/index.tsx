@@ -11,7 +11,7 @@ import { colors, IconProps } from '../../../../theme';
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 
-/**Icons */ 
+/**Icons */
 import LockIcon from '@svgs/lock.svg';
 import useHelpCenterViewModel from '@viewmodels/content-viewmodels/help-center/useHelpCenterViewModel';
 
@@ -28,7 +28,7 @@ const HelpCenterScreen: React.FC = () => {
         scrollRef,
         scrollToTop,
         singleTicketData,
-        draftId
+        draftId,
     } = useHelpCenterViewModel();
 
     return (
@@ -84,10 +84,10 @@ const HelpCenterScreen: React.FC = () => {
                                 issueFormRef.current?.() ??
                                 Promise.resolve(false),
                             scrollToIssueForm: scrollToTop,
-                            draftId
+                            draftId,
                         }}
                     />
-                    {isAttachmentDisabled && (
+                    {isAttachmentDisabled && !draftId && (
                         <View style={styles.np_desable_box}>
                             <View style={styles.np_lock_box}>
                                 <LockIcon

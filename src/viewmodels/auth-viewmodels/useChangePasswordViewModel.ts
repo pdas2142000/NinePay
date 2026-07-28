@@ -48,20 +48,19 @@ const useChangePasswordViewModel = ({
             newPassword: data.password,
             username: authData?.username || '',
         };
-        console.log('object', payload);
-        // mutate(payload, {
-        //     onSuccess: () => {
-        //         setAuthData((prev) => ({
-        //             ...prev,
-        //             sessionId: session || '',
-        //         }));
-        //         showToast('success', 'Password changed successfully.');
-        //         setOtpModal(true);
-        //     },
-        //     onError: (error) => {
-        //         console.log('Change Password Error:', error);
-        //     },
-        // });
+        mutate(payload, {
+            onSuccess: (res) => {
+                setAuthData((prev) => ({
+                    ...prev,
+                    sessionId: res?.session || '',
+                }));
+                showToast('success', 'Password changed successfully.');
+                setOtpModal(true);
+            },
+            onError: (error) => {
+                console.log('Change Password Error:', error);
+            },
+        });
     };
 
     /**

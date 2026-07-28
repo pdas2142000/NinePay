@@ -10,7 +10,6 @@ export const OtpScreenStyles = StyleSheet.create({
         marginBottom: ms(0),
         fontFamily: fonts.Font_600,
         fontSize: ms(15),
-        textTransform: 'capitalize',
     },
     np_loader_box: {
         flex: 1,
