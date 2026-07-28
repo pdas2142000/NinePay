@@ -1,13 +1,10 @@
+/** Liabaries */
 import { useQuery } from '@tanstack/react-query';
-import {
-    CompanyBrandingDetailsApi,
-    CompanyBrandingImageApi,
-} from './welcome.service';
 
-/**
- * get company branding and all images
- * @returns
- */
+/** Local Import */
+import { CompanyBrandingDetailsApi, CompanyBrandingImageApi, } from './welcome.service';
+
+/** Get company branding images */
 export const useCompanyBrandingImage = () => {
     return useQuery({
         queryKey: ['company-branding'],
@@ -15,10 +12,7 @@ export const useCompanyBrandingImage = () => {
     });
 };
 
-/**
- * get company branding details
- * @returns
- */
+/** Get company branding details */
 export const useCompanyBrandingDetails = () => {
     return useQuery({
         queryKey: ['company-branding-details'],

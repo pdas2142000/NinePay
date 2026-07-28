@@ -5,10 +5,7 @@ import UserIdIcon from '@svgs/user-id.svg';
 import { Control } from 'react-hook-form';
 
 /** Local Import */
-import {
-    ForgetBuilderItem,
-    ForgetFormValues,
-} from '../../../../models/auth-models/forgot.model';
+import {ForgetBuilderItem, ForgetFormValues,} from '../../../../models/auth-models/forgot.model';
 
 /**Main Export */
 export const ForgetBuilder = (
@@ -21,6 +18,7 @@ export const ForgetBuilder = (
             type: 'text',
             label: true,
             placeholder: true,
+            required: true,
             control: control,
             Icon: UserIdIcon,
             size: 15,

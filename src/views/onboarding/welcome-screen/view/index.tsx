@@ -1,26 +1,26 @@
 /**React Imports */
-import { View, Image, Text, ScrollView, Pressable } from 'react-native';
 import React from 'react';
-
-/*Local Import*/
-import { WelcomeScreenStyles as styles } from './styles';
-import { colors, IconProps, ms } from '../../../../theme';
-import useWelcomeViewmodel from '../viewmodels/useWelcomeViewmodel';
-
-/** Liabary*/
-import LinearGradient from 'react-native-linear-gradient';
+import { View, Text, ScrollView, Pressable } from 'react-native';
 
 /*Icons*/
 import RightIcon from '@svgs/right.svg';
 import Animated from 'react-native-reanimated';
+import ImageBox from '@comp/image-box/ImageBox';
+
+/** Liabary*/
+import LinearGradient from 'react-native-linear-gradient';
+
+/*Local Import*/
+import useWelcomeViewmodel from '../viewmodels/useWelcomeViewmodel';
+
+/*Styles*/
+import { WelcomeScreenStyles as styles } from './styles';
+import { colors, IconProps, ms } from '../../../../theme';
 
 /*Main export*/
 const WelcomeScreen: React.FC = () => {
-    /**
-     * Welcome ViewModel
-     */
-    const { arrowAnimatedStyle, onNavigationScreen, companyBrandingDetails } =
-        useWelcomeViewmodel();
+
+    const { arrowAnimatedStyle, onNavigationScreen, companyBrandingDetails, companyImage } =useWelcomeViewmodel();
 
     return (
         <View style={styles.np_container}>
@@ -37,9 +37,8 @@ const WelcomeScreen: React.FC = () => {
                 >
                     <View style={styles.np_content_container}>
                         <View style={styles.np_image_box}>
-                            <Image
-                                source={require('@images/stater_screen.webp')}
-                                style={styles.np_image}
+                            <ImageBox
+                                source={companyImage?.url ?? require('@images/stater_screen.webp')}
                             />
                         </View>
                         <View style={styles.np_stater_text_container}>

@@ -1,22 +1,25 @@
+/** React Imports */
+import { useCallback } from 'react';
+
+/**Liabaries */
+import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import useScrollHandler from '@hooks/useScrollHandler';
-import { useForm } from 'react-hook-form';
-import { RegisterRoleSchema } from '../RegisterSchema';
-import { useAuthActions } from '../../../../store/auth/auth.selector';
-import { navigate } from '../../../../navigation/navigationService';
-import { useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 
+/**Local Import */
+import { RegisterRoleSchema } from '../RegisterSchema';
+import { navigate } from '../../../../navigation/navigationService';
+import { useAuthActions } from '../../../../store/auth/auth.selector';
+
+/**Main export */
 const useSetRoleViewModel = () => {
+
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
     const { setVerificationStep, clearFormData } = useAuthActions();
 
-    /**
-     * Role Form Hook
-     */
-    const { control: roleControl, handleSubmit: roleSubmit } = useForm<{
-        role: string;
-    }>({
+    /**Role Form Hook*/
+    const { control: roleControl, handleSubmit: roleSubmit } = useForm<{ role: string; }>({
         resolver: yupResolver(RegisterRoleSchema),
         mode: 'onChange',
     });
@@ -26,9 +29,7 @@ const useSetRoleViewModel = () => {
         navigate('VerifyScreen');
     });
 
-    /**
-     * Clear store
-     */
+    /**Clear store*/
     useFocusEffect(
         useCallback(() => {
             clearFormData();

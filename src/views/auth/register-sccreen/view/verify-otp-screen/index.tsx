@@ -1,27 +1,27 @@
-import { View, Text } from 'react-native';
+/**React Imports */
 import React from 'react';
-import { VerifyOTPScreenStyles as styles } from './styles';
-import useVerifyOtpViewModel from '../../viewmodel/useVerifyOtpViewModel';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import { InputForm } from '@formsField/index';
-import { OtpBuilder } from '@formsCore/form-builders';
-import Button from '@comp/button/Button';
-import StatusButton from '@comp/status-button/StatusButton';
-import { goBack } from '../../../../../navigation/navigationService';
-import { colors } from '../../../../../theme';
+import { View, Text } from 'react-native';
 
+/**Local Import */
+import { OtpBuilder } from '@formsCore/form-builders';
+import { goBack } from '../../../../../navigation/navigationService';
+import useVerifyOtpViewModel from '../../viewmodel/useVerifyOtpViewModel';
+
+/**Components */
+import Button from '@comp/button/Button';
+import { InputForm } from '@formsField/index';
+import StatusButton from '@comp/status-button/StatusButton';
+import ContentLayout from '@layout/content-layout/ContentLayout';
+
+/**Styles */
+import { colors } from '../../../../../theme';
+import { VerifyOTPScreenStyles as styles } from './styles';
+
+/** Main Export */
 const VerifyOtpScreen: React.FC = () => {
-    const {
-        onScroll,
-        scrollRef,
-        scrollY,
-        headerText,
-        subtext,
-        otpControl,
-        onSubmit,
-        submitLoader,
-        type,
-    } = useVerifyOtpViewModel();
+
+    const { onScroll, scrollRef, scrollY, headerText, subtext, otpControl, onSubmit, submitLoader, type, } =
+        useVerifyOtpViewModel();
 
     return (
         <ContentLayout

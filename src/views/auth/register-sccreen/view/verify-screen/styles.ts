@@ -1,6 +1,10 @@
+/** React Import */
 import { StyleSheet } from 'react-native';
+
+/**Styles */
 import { colors, fonts, haddingFonts, ms } from '../../../../../theme';
 
+/** Main Export */
 export const VerifyScreenstyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),

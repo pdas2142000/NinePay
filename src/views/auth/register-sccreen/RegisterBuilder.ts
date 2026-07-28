@@ -1,14 +1,16 @@
-import {
-    ProfileDetailsBuilderItem,
-    RegisterBuilderItem,
-    Role,
-    VarificationFormValues,
-} from '@screens/auth/register-sccreen/model/register.model';
+/** Liabaries */
+import { Control } from 'react-hook-form';
+
+/** Local Import */
+import { ProfileDetailsBuilderItem, RegisterBuilderItem, Role, VarificationFormValues, }
+    from '@screens/auth/register-sccreen/model/register.model';
+
+/** Icons */
 import RoleIcon from '@svgs/register/role.svg';
 import EmailIcon from '@svgs/register/email.svg';
 import PhoneCallIcon from '@svgs/register/phone-call.svg';
-import { Control } from 'react-hook-form';
 
+/** Register Role Builder */
 export const RegisterRoleBuilder = (
     control: Control<{ role: string }>,
 ): RegisterBuilderItem[] => {
@@ -19,6 +21,7 @@ export const RegisterRoleBuilder = (
             type: 'dropdown',
             label: true,
             placeholder: true,
+            required: true,
             control: control,
             Icon: RoleIcon,
             size: 16,
@@ -27,6 +30,7 @@ export const RegisterRoleBuilder = (
     ];
 };
 
+/** Verification Fields Builder */
 export const VerificationFieldsBuilder = (
     control: Control<VarificationFormValues>,
 ): ProfileDetailsBuilderItem[] => {
@@ -37,6 +41,7 @@ export const VerificationFieldsBuilder = (
             type: 'text',
             label: true,
             placeholder: true,
+            required: true,
             control: control,
             Icon: PhoneCallIcon,
             size: 16,
@@ -50,6 +55,7 @@ export const VerificationFieldsBuilder = (
             type: 'text',
             label: true,
             placeholder: true,
+            required: true,
             control: control,
             Icon: EmailIcon,
             size: 16,
@@ -61,6 +67,7 @@ export const VerificationFieldsBuilder = (
             type: 'text',
             label: true,
             placeholder: true,
+            required: true,
             control: control,
             isImage: true,
             photo: require('@images/aadhaar.png'),
@@ -74,6 +81,7 @@ export const VerificationFieldsBuilder = (
             type: 'text',
             label: true,
             placeholder: true,
+            required: true,
             control: control,
             isImage: true,
             photo: require('@images/pan.png'),

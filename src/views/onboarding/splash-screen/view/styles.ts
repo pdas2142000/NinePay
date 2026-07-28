@@ -1,6 +1,10 @@
+/** React Imports */
 import { StyleSheet } from 'react-native';
-import { colors, isTab, ms } from '../../../theme';
 
+/** Styles   */
+import { colors, isTab, ms } from '../../../../theme';
+
+/** Main Export */
 export const splashScreenStyles = StyleSheet.create({
     np_container: {
         flex: 1,

@@ -1,6 +1,10 @@
+/** React Imports */
 import { StyleSheet } from 'react-native';
+
+/**Styles */
 import { colors, fonts, ms } from '../../../theme';
 
+/** Main Export */
 export const LoginScreenStyles = StyleSheet.create({
     np_forget_box: {
         alignItems: 'flex-end',
@@ -36,9 +40,9 @@ export const LoginScreenStyles = StyleSheet.create({
     },
     np_forgot_text: {
         fontSize: ms(14),
-        color: colors.np_orange + '8A',
+        color: colors.np_orange,
         fontFamily: fonts.Font_500,
-        textDecorationLine: 'underline',
+        // textDecorationLine: 'underline',
         textDecorationColor: colors.np_orange + '8A',
     },
     np_footer_container: {
@@ -57,7 +61,7 @@ export const LoginScreenStyles = StyleSheet.create({
         color: colors.np_primary,
         fontSize: ms(14),
         fontFamily: fonts.Font_600,
-        textDecorationLine: 'underline',
+        // textDecorationLine: 'underline',
         textDecorationColor: colors.np_primary,
     },
 });

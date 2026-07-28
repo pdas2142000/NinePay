@@ -1,37 +1,31 @@
+/*React Imports */
+import { useEffect } from 'react';
+
+/*Local Import */
 import { OtpSchema } from '@formsCore/form-schemas';
-import { yupResolver } from '@hookform/resolvers/yup';
 import useScrollHandler from '@hooks/useScrollHandler';
 import { OtpFormValues } from '@models/auth-models/otp.model';
-import { useRoute } from '@react-navigation/native';
-import { useForm } from 'react-hook-form';
-import {
-    startSmsHandling,
-    retrieveVerificationCode,
-} from '@eabdullazyanov/react-native-sms-user-consent';
-import { useEffect } from 'react';
-import {
-    useAadharOtpVerify,
-    useVerifyEmailIdRegister,
-    useVerifyMobileNumberRegister,
-} from '../api/register.query';
+import { useToast } from '@context/toast-context/ToastContext';
 import { navigate } from '../../../../navigation/navigationService';
 import { useAuthActions } from '../../../../store/auth/auth.selector';
-import { useToast } from '@context/toast-context/ToastContext';
 
+/**Liabaries */
+import { useForm } from 'react-hook-form';
+import { useRoute } from '@react-navigation/native';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { startSmsHandling, retrieveVerificationCode, } from '@eabdullazyanov/react-native-sms-user-consent';
+import { useAadharOtpVerify, useVerifyEmailIdRegister, useVerifyMobileNumberRegister, } from '../api/register.query';
+
+/** Main Export */
 const useVerifyOtpViewModel = () => {
+
     const route = useRoute<any>();
     const { type, value, headerText, subtext, responseData } = route.params;
-
-    /**
-     * Custom Hooks
-     */
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
     const { setVerificationStep } = useAuthActions();
     const { showToast } = useToast();
 
-    /**
-     * service api
-     */
+    /**service api*/
     const { mutate: verifyPhoneNumber, isPending: isPhoneVerifyPending } =
         useVerifyMobileNumberRegister(); // phone number verify request
     const { mutate: verifyEmailId, isPending: isEmailVerifyPending } =
@@ -39,9 +33,7 @@ const useVerifyOtpViewModel = () => {
     const { mutate: verifyAadhar, isPending: isAadharVerifyPending } =
         useAadharOtpVerify(); // aadhar verify request
 
-    /**
-     * Otp Form Hook
-     */
+    /**Otp Form Hook*/
     const {
         control: otpControl,
         handleSubmit: otpSubmit,
@@ -53,6 +45,7 @@ const useVerifyOtpViewModel = () => {
     });
 
     const onSubmit = otpSubmit((data) => {
+
         if (type === 'phone') {
             const payload = {
                 requestId: responseData.requestId,
@@ -138,9 +131,7 @@ const useVerifyOtpViewModel = () => {
         }
     });
 
-    /**
-     * Auto fill otp
-     */
+    /**Auto fill otp*/
 
     useEffect(() => {
         if (type !== 'phone') {
@@ -180,8 +171,8 @@ const useVerifyOtpViewModel = () => {
         type === 'phone'
             ? isPhoneVerifyPending
             : type === 'email'
-            ? isEmailVerifyPending
-            : isAadharVerifyPending;
+                ? isEmailVerifyPending
+                : isAadharVerifyPending;
 
     return {
         onScroll,
