@@ -17,8 +17,8 @@ import { SetRolesStyles as styles } from './styles';
 
 /** Main Export */
 const SetRolesScreen: React.FC = () => {
-
-    const { onScroll, scrollRef, scrollY, roleControl, onSubmit } = useSetRoleViewModel();
+    const { onScroll, scrollRef, scrollY, roleControl, onSubmit } =
+        useSetRoleViewModel();
 
     return (
         <ContentLayout
@@ -54,7 +54,7 @@ const SetRolesScreen: React.FC = () => {
                         <View style={styles.np_image_box}>
                             <ImageBox
                                 {...{
-                                    source: require('@images/role.jpg'),
+                                    source: require('@images/role.png'),
                                     resizeMode: 'cover',
                                 }}
                             />
@@ -71,7 +71,7 @@ const SetRolesScreen: React.FC = () => {
                                     styles.np_text,
                                 ]}
                             >
-                               This helps us personalize your experience
+                                This helps us personalize your experience
                                 {'\n'} and show you the right options.
                             </Text>
                         </View>
