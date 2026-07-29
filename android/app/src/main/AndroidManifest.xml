@@ -42,7 +42,7 @@
 
             <data
             android:scheme="https"
-            android:host="ninepay-deeplinking.vercel.app" />
+            android:host="uat-b2b.ninepay.in" />
         </intent-filter>
       </activity>
       <service
