@@ -1,43 +1,35 @@
-/**Liabary */
-import useScrollHandler from '@hooks/useScrollHandler';
-import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
+/*React Imports */
+import { useEffect, useState } from 'react';
 
 /**Local Import */
-import {
-    VarificationFormValues,
-    VerificationModelType,
-} from '../model/register.model';
 import { VerificationFieldsSchema } from '../RegisterSchema';
-import { navigate } from '../../../../navigation/navigationService';
-import { handleApiError, maskPhoneNumber } from '../../../../utils';
-import {
-    useAadharRegister,
-    useEmailIdRegister,
-    useMobileNumberRegister,
-    usePanVerify,
-} from '../api/register.query';
 import { useToast } from '@context/toast-context/ToastContext';
-import { useEffect, useState } from 'react';
 import { useAuthStore } from '../../../../store/auth/auth.store';
+import { handleApiError, maskPhoneNumber } from '../../../../utils';
+import { navigate } from '../../../../navigation/navigationService';
 import { useAuthActions } from '../../../../store/auth/auth.selector';
+import { VarificationFormValues, VerificationModelType, } from '../model/register.model';
+import { useAadharRegister, useEmailIdRegister, useMobileNumberRegister, usePanVerify, } from '../api/register.query';
 
+/**Liabary */
+import { useForm } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import useScrollHandler from '@hooks/useScrollHandler';
+
+/** Main Export */
 const useVerifyViewModel = () => {
+
     const [verificationType, setVerificationType] =
         useState<VerificationModelType | null>(null);
     const [termModel, setTermModel] = useState<boolean>(false);
 
-    /**
-     * Custom Hooks
-     */
+    /** Custom Hooks */
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
     const { showToast } = useToast();
     const { formData } = useAuthStore();
     const { setVerificationStep } = useAuthActions();
 
-    /**
-     * service api
-     */
+    /** service api*/
     const { mutate: mobileNumberRegister, isPending: isMobileNumberPending } =
         useMobileNumberRegister(); // phone number register request
     const { mutate: EmailIdRegister, isPending: isEmailIdPending } =
@@ -46,9 +38,7 @@ const useVerifyViewModel = () => {
         useAadharRegister(); // aadhar register request
     const { mutate: panVerify, isPending: isPanPending } = usePanVerify(); // pan verify request
 
-    /**
-     * Verifay Form Hook
-     */
+    /**Verifay Form Hook */
     const {
         control: verificationControl,
         getValues,
@@ -74,7 +64,6 @@ const useVerifyViewModel = () => {
                 showToast('error', 'Please verify your Aadhaar number first.');
                 return;
             }
-
             clearErrors('aadhaar_number');
         }
         let field: keyof VarificationFormValues;

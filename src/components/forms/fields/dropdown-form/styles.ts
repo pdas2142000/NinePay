@@ -11,6 +11,10 @@ export const DropdownFormStyles = StyleSheet.create({
         fontSize: isTab ? ms(15) : ms(13),
         marginBottom: ms(5),
     },
+    np_required_star: {
+        color: colors.np_error,
+        fontWeight: '600',
+    },
     np_wrapper: {
         height: isTab ? ms(44) : ms(45),
         borderRadius: ms(100),

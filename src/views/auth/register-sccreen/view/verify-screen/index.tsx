@@ -1,21 +1,24 @@
 /**React Imports */
-import { Text, View } from 'react-native';
 import React from 'react';
+import { Text, View } from 'react-native';
 
 /**Local Import */
 import useVerifyViewModel from '../../viewmodel/useVerifyViewModel';
-import { VerifyScreenstyles as styles } from './styles';
 import { VerificationFieldsBuilder } from '../../RegisterBuilder';
 
 /**Components */
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import { InputForm } from '@formsField/index';
 import Button from '@comp/button/Button';
+import { InputForm } from '@formsField/index';
 import ActionModal from '@comp/action-modal/ActionModal';
+import ContentLayout from '@layout/content-layout/ContentLayout';
 import TermsAndConditions from '../../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
+
+/**Styles */
+import { VerifyScreenstyles as styles } from './styles';
 
 /**Main Export */
 const VerifyScreen: React.FC = () => {
+
     const {
         onScroll,
         scrollRef,
@@ -45,8 +48,7 @@ const VerifyScreen: React.FC = () => {
                         Verify Personal Information
                     </Text>
                     <Text style={styles.np_sub_header_text}>
-                        Enter the verification details for your account to
-                        continue.
+                       This helps us keep your account safe and secure.
                     </Text>
                 </View>
                 <View style={styles.np_form_wrapper}>
@@ -70,7 +72,7 @@ const VerifyScreen: React.FC = () => {
                 </View>
                 <Button
                     {...{
-                        title: 'Final Submit',
+                        title: 'Continue',
                         onPress: FinalSubmit,
                     }}
                 />

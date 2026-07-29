@@ -1,16 +1,25 @@
-import { View, Text } from 'react-native';
+/** React Imports */
 import React from 'react';
-import { SetRolesStyles as styles } from './styles';
-import useSetRoleViewModel from '../../viewmodel/useSetRolesViewModel';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import ImageBox from '@comp/image-box/ImageBox';
-import DropdownForm from '@formsField/dropdown-form/DropdownForm';
-import { RegisterRoleBuilder } from '../../RegisterBuilder';
-import Button from '@comp/button/Button';
+import { View, Text } from 'react-native';
 
+/**Local Import */
+import { RegisterRoleBuilder } from '../../RegisterBuilder';
+import useSetRoleViewModel from '../../viewmodel/useSetRolesViewModel';
+
+/**Components */
+import Button from '@comp/button/Button';
+import ImageBox from '@comp/image-box/ImageBox';
+import ContentLayout from '@layout/content-layout/ContentLayout';
+import DropdownForm from '@formsField/dropdown-form/DropdownForm';
+
+/**Styles */
+import { SetRolesStyles as styles } from './styles';
+
+/** Main Export */
 const SetRolesScreen: React.FC = () => {
-    const { onScroll, scrollRef, scrollY, roleControl, onSubmit } =
-        useSetRoleViewModel();
+
+    const { onScroll, scrollRef, scrollY, roleControl, onSubmit } = useSetRoleViewModel();
+
     return (
         <ContentLayout
             {...{
@@ -39,7 +48,6 @@ const SetRolesScreen: React.FC = () => {
                                         <DropdownForm key={index} {...item} />
                                     );
                                 }
-
                                 return null;
                             },
                         )}
@@ -55,7 +63,7 @@ const SetRolesScreen: React.FC = () => {
                             <Text
                                 style={[styles.np_header_text, styles.np_text]}
                             >
-                                Select your role to get started
+                                Select Your Role to Get Started
                             </Text>
                             <Text
                                 style={[
@@ -63,7 +71,7 @@ const SetRolesScreen: React.FC = () => {
                                     styles.np_text,
                                 ]}
                             >
-                                This help us personalize your experience
+                               This helps us personalize your experience
                                 {'\n'} and show you the right options.
                             </Text>
                         </View>

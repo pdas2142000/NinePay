@@ -3,10 +3,7 @@ import * as yup from 'yup';
 
 /**Local Import */
 import Formfields from '../../../components/forms/core/formFields.json';
-import {
-    RegisterRoleFormValues,
-    VarificationFormValues,
-} from './model/register.model';
+import { RegisterRoleFormValues, VarificationFormValues } from './model/register.model';
 
 /**Main export */
 export const RegisterRoleSchema: yup.ObjectSchema<RegisterRoleFormValues> =

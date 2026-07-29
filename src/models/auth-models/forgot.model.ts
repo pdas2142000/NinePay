@@ -17,10 +17,10 @@ export interface ForgetBuilderItem {
     Icon?: any;
     size?: number;
     type?: string;
+    required?: boolean
 }
 
 export type ForgotResponse = {
     status: string;
     message: string;
 };
-

@@ -18,6 +18,7 @@ interface BaseField {
     control: Control<LoginFormValues>;
     parent?: string;
     label?: boolean;
+    required?: boolean;
     placeholder?: boolean;
     Icon?: any;
     size?: number;

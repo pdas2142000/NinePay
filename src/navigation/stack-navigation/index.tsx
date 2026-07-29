@@ -2,19 +2,22 @@
 import React from 'react';
 
 /** Screens */
-import SplashScreen from '../../views/onboarding/splash-screen';
+import SplashScreen from '../../views/onboarding/splash-screen/view';
+
+/** Local Import */
+import LockScreen from '@screens/onboarding/lock-screen';
+import { AuthStack, MainStack } from './StackNavigation';
+import { useBiometric } from '@context/BiometricContext';
+import { useAuth } from '../../context/auth-context/AuthContext';
 
 /** Liabary*/
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AuthStack, MainStack } from './StackNavigation';
-import { useAuth } from '../../context/auth-context/AuthContext';
-import { useBiometric } from '@context/BiometricContext';
-import LockScreen from '@screens/onboarding/lock-screen';
 
+/** Main Export */
 const AppNavigation: React.FC = () => {
+
     const { token, isLoading } = useAuth();
-    const { isUnlocked, isBiometricEnabled, isBiometricLoading } =
-        useBiometric();
+    const { isUnlocked, isBiometricEnabled, isBiometricLoading } = useBiometric();
 
     const shouldShowLockScreen = !!token && isBiometricEnabled && !isUnlocked;
 

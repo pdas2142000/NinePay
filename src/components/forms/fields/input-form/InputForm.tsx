@@ -43,6 +43,7 @@ interface CustomInputProps {
     isLoading?: boolean;
     length?: number;
     mode?: string;
+    required?: boolean;
     isVeifyBtnShow?: boolean;
     openVerifyModal?: () => void;
 }
@@ -63,6 +64,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
     isLoading,
     length,
     mode,
+    required = false,
     isVeifyBtnShow,
     openVerifyModal,
 }) => {
@@ -87,13 +89,11 @@ export const InputForm: React.FC<CustomInputProps> = ({
                     <View style={[styles.np_input_wrap]}>
                         {label ? (
                             <Text style={styles.np_form_label}>
-                                {FieldName?.label}{' '}
-                                {`${
-                                    name === 'transaction_id' &&
-                                    mode === 'CHEQUE'
-                                        ? '/ cheque number'
-                                        : ''
-                                }`}
+                                {FieldName?.label}
+                                {required && <Text style={styles.np_required_star}>*</Text>}
+                                {`${name === 'transaction_id' &&
+                                        mode === 'CHEQUE' ? '/ cheque number' : ''
+                                    }`}
                                 <Text />
                                 <Text style={{ color: colors.np_gray }}>
                                     {FieldName?.optional}
@@ -112,8 +112,8 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     backgroundColor: error
                                         ? colors.np_error + '12'
                                         : isDisabled || isVerified
-                                        ? colors.np_black + '12'
-                                        : colors.np_primary + '08',
+                                            ? colors.np_black + '12'
+                                            : colors.np_primary + '08',
                                 },
                             ]}
                         >

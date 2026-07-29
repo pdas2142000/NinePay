@@ -1,14 +1,19 @@
+/** React Imports */
 import React from 'react';
-import { Control } from 'react-hook-form';
 import { KeyboardTypeOptions } from 'react-native';
+
+/**Liabaries */
+import { Control } from 'react-hook-form';
+
+/**-------------------------------------------------Types( Request & Response )------------------------------- */
 
 interface RoleType {
     id: string;
     value: string;
 }
 export const Role: RoleType[] = [
-    { id: 'DISTRIBUTOR', value: 'Distributor' },
     { id: 'RETAILER', value: 'Retailer' },
+    { id: 'DISTRIBUTOR', value: 'Distributor' },
 ];
 
 export interface RegisterRoleFormValues {
@@ -25,6 +30,7 @@ export interface RegisterBuilderItem {
     options?: any;
     Icon?: React.ComponentType<any>;
     size?: number;
+    required?: boolean;
 }
 
 export interface VarificationFormValues {
@@ -48,6 +54,7 @@ export interface ProfileDetailsBuilderItem {
     keyboardType?: KeyboardTypeOptions;
     type?: string;
     isVeifyBtnShow?: boolean;
+    required?: boolean;
 }
 
 export type VerificationModelType =
@@ -87,7 +94,7 @@ export interface mobileResponse {
 export interface VerifayFiled {
     requestId: string;
     otp: string;
-} 
+}
 export interface VerifayAadharPayload {
     refId: string;
     otp: string;

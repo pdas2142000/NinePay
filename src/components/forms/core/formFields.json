@@ -1,7 +1,7 @@
 {
     "Login": {
         "userId": {
-            "label": "User ID / Phone*",
+            "label": "User ID / Phone",
             "placeholder": "enter your User ID or Phone Number",
             "validation": {
                 "pattern": "^(?:[6-9]\\d{9}|[a-zA-Z][a-zA-Z0-9_]{2,49})$"
@@ -13,7 +13,7 @@
             }
         },
         "password": {
-            "label": "Password*",
+            "label": "Password",
             "placeholder": "enter password",
             "validation": {
                 "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&_])[A-Za-z\\d@$!%*?&_]{8,}$",
@@ -28,7 +28,7 @@
     },
     "Forgot": {
         "userId": {
-            "label": "User ID / Phone*",
+            "label": "User ID / Phone",
             "placeholder": "enter your User ID or Phone Number",
             "validation": {
                 "max": 50
@@ -43,7 +43,7 @@
     "Register": {
         "role": {
             "label": "Role",
-            "placeholder": "select role",
+            "placeholder": "select your role",
             "errors": {
                 "required": "Please select a role"
             }

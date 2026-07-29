@@ -34,6 +34,7 @@ interface DropdownFormProps<T extends FieldValues> {
     Icon?: any;
     flag?: string;
     flagedData?: any;
+    required?: boolean;
     setSearch?: (text: string) => void;
 }
 
@@ -47,11 +48,12 @@ const DropdownForm = <T extends FieldValues>({
     Icon,
     flag,
     flagedData,
+    required = false,
 }: DropdownFormProps<T>) => {
-    const [ShowRoleModal, setShowRoleModal] = useState<boolean>(false);
-
+    
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
+    const [ShowRoleModal, setShowRoleModal] = useState<boolean>(false);
 
     const onModalClose = () => setShowRoleModal(false);
     const openRoleModal = () => setShowRoleModal(true);
@@ -71,6 +73,7 @@ const DropdownForm = <T extends FieldValues>({
                             {label ? (
                                 <Text style={styles.np_form_label}>
                                     {FieldName.label}
+                                    {required && <Text style={styles.np_required_star}>*</Text>}
                                 </Text>
                             ) : null}
                             <Pressable

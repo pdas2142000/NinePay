@@ -1,13 +1,8 @@
+/** Local Import */
 import { makeRequest } from '@comp/make-request/MakeRequest';
-import {
-    CompanyBrandingDetailsResponse,
-    CompanyDocumentsResponse,
-} from '../model/welcome.model';
+import { CompanyBrandingDetailsResponse, CompanyDocumentsResponse, } from '../model/welcome.model';
 
-/**
- * get company branding and all images api
- * @returns
- */
+/** Company branding images service */
 export const CompanyBrandingImageApi =
     async (): Promise<CompanyDocumentsResponse> => {
         return makeRequest<CompanyDocumentsResponse>({
@@ -17,10 +12,7 @@ export const CompanyBrandingImageApi =
         });
     };
 
-/**
- * get company branding details api
- * @returns
- */
+/** Company branding details service */
 export const CompanyBrandingDetailsApi =
     async (): Promise<CompanyBrandingDetailsResponse> => {
         return makeRequest<CompanyBrandingDetailsResponse>({

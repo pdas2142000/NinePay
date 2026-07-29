@@ -3,21 +3,21 @@ import { StyleSheet, View } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
-import { ForgetBuilder } from '../../../components/forms/core';
-import { InputForm } from '../../../components/forms/fields';
+import { goBack } from '../../../navigation/navigationService';
 import useForgotViewModel from '../../../viewmodels/auth-viewmodels/useForgotViewModel';
 
-/**Components */
-import Button from '../../../components/common/button/Button';
-import StatusButton from '@comp/status-button/StatusButton';
+/** Styles */
 import { colors, ms } from '../../../theme';
-import { goBack } from '../../../navigation/navigationService';
+
+/**Components */
+import StatusButton from '@comp/status-button/StatusButton';
+import { InputForm } from '../../../components/forms/fields';
+import Button from '../../../components/common/button/Button';
+import { ForgetBuilder } from '../../../components/forms/core';
 
 /*Main export*/
 const ForgotForm: React.FC = () => {
-    /**
-     * Screen business logic from ForgotPasswordViewModel
-     */
+
     const {
         control, // react-hook-form control
         handleSubmit, // form submit handler

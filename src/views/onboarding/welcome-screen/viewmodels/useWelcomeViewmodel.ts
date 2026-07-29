@@ -20,11 +20,7 @@ const useWelcomeViewmodel = () => {
     const { data: companyBrandingImage } = useCompanyBrandingImage();
     const { data: companyBrandingDetails } = useCompanyBrandingDetails();
 
-    console.log(
-        'companyBrandingImage',
-        companyBrandingImage,
-        companyBrandingDetails,
-    );
+    const companyImage = companyBrandingImage?.documents?.find((item) => item.documentType === 'ANDROID_WELCOME_IMAGE');
 
     /**
      * Button Arrow Animation
@@ -68,7 +64,13 @@ const useWelcomeViewmodel = () => {
         navigate('LoginScreen');
     }, []);
 
-    return { arrowAnimatedStyle, onNavigationScreen,companyBrandingDetails,companyBrandingImage };
+    return {
+        arrowAnimatedStyle,
+        onNavigationScreen,
+        companyBrandingDetails,
+        companyBrandingImage,
+        companyImage
+    };
 };
 
 export default useWelcomeViewmodel;
