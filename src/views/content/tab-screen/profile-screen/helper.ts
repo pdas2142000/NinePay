@@ -64,6 +64,18 @@ export const AccountMenuData = [
         },
     },
     {
+        id: 3,
+        menu: 'Payment Status',
+        size: ms(14),
+        icon: DocumentIcon,
+        isLine: true,
+        navIcon: true,
+        type: 'document',
+        onClickButton: () => {
+            navigate('PaymentStatusScreen');
+        },
+    },
+    {
         id: 4,
         menu: 'App Lock',
         size: ms(16),

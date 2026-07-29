@@ -12,7 +12,7 @@
         "aab:prod": "cd android && gradlew bundleProductionRelease",
         "clean": "cd android && gradlew clean && cd ..",
         "start:clean": "npx react-native start --reset-cache",
-        "ios": "react-native run-ios", 
+        "ios": "react-native run-ios",
         "lint": "eslint.",
         "start": "react-native start",
         "test": "jest"
@@ -45,7 +45,7 @@
         "react-native-asset": "^2.2.15",
         "react-native-audio-record": "^0.2.2",
         "react-native-biometrics": "^3.0.1",
-        "react-native-blob-util": "^0.24.7",
+        "react-native-blob-util": "^0.24.10",
         "react-native-calendars": "^1.1314.0",
         "react-native-config": "^1.6.1",
         "react-native-device-info": "^15.0.2",

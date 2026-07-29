@@ -101,4 +101,23 @@ export const AccountQRDetailsContentstyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         lineHeight: ms(18),
     },
+    np_status_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(5),
+    },
+    np_status_value_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    np_status_lable: {
+        color: colors.np_primary,
+        fontSize: ms(13),
+        fontFamily: fonts.Font_600,
+    },
+    np_status_value: {
+        color: colors.np_text,
+        fontSize: ms(14),
+        fontFamily: fonts.Font_600,
+    },
 });

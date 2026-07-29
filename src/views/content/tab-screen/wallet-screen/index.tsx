@@ -14,6 +14,7 @@ import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import AppFooter from '@comp/app-footer/AppFooter';
+import InternalError from '@comp/internal-error/InternalError';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
@@ -29,6 +30,7 @@ const WalletScreen: React.FC = () => {
         updatedTransactionHistory,
         transactionHistoryLoading,
         transactionHistoryData,
+        dashboardError,
     } = useWalletInfoViewModel();
 
     return (
@@ -47,6 +49,8 @@ const WalletScreen: React.FC = () => {
             <View style={styles.np_container}>
                 {WalletLoading ? (
                     <WalletSkeleton />
+                ) : dashboardError ? (
+                    <InternalError />
                 ) : isWalletApproved ? (
                     <View style={styles.np_content}>
                         <WalletInfoCard />

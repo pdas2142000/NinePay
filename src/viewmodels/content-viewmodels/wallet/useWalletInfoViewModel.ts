@@ -31,6 +31,7 @@ const useWalletInfoViewModel = () => {
         data: walletStatusData,
         refetch: refreshWalletStatus,
         isLoading: walletLoading,
+        isError: dashboardError,
     } = useWalletStatus(userId);
 
     /**
@@ -117,7 +118,8 @@ const useWalletInfoViewModel = () => {
         isWalletApproved,
         updatedTransactionHistory,
         transactionHistoryLoading,
-        transactionHistoryData
+        transactionHistoryData,
+        dashboardError
     };
 };
 

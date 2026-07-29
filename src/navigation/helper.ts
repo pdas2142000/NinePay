@@ -58,6 +58,7 @@ import VerifyScreen from '@screens/auth/register-sccreen/view/verify-screen';
 import SetRolesScreen from '@screens/auth/register-sccreen/view/set-roles-screen';
 import VerifyOtpScreen from '@screens/auth/register-sccreen/view/verify-otp-screen';
 import DocumentScreen from '@screens/content/stack-screen/document-screen/view';
+import PaymentStatusScreen from '@screens/content/stack-screen/payment-status-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -104,6 +105,7 @@ const MainStackScreens = [
     ['TransactionDetailsScreen', TransactionDetailsScreen],
     ['DetailsScreen', DetailsScreen],
     ['DocumentScreen', DocumentScreen],
+    ['PaymentStatusScreen', PaymentStatusScreen],
 ] as const;
 
 /**
