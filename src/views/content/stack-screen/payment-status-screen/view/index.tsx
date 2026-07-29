@@ -6,7 +6,15 @@ import ContentLayout from '@layout/content-layout/ContentLayout';
 import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
 import { AccountInfoRow } from '../../../../../components/modal-content/account-qr-details-content';
 
-const PaymentStatusScreen: React.FC = () => {
+interface PaymentStatusScreenProps {
+    route: {
+        params: {
+            orderId: string;
+        };
+    };
+}
+
+const PaymentStatusScreen: React.FC<PaymentStatusScreenProps> = ({ route }) => {
     const { onScroll, scrollRef, scrollY } = usePaymentStatusViewmodel();
     const accountDetails = [
         {
@@ -24,6 +32,8 @@ const PaymentStatusScreen: React.FC = () => {
             value: '28 Dec 2022, 10:00 AM',
         },
     ];
+    console.log('route.params.orderId', route.params.orderId);
+
     return (
         <ContentLayout
             {...{

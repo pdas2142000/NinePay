@@ -39,7 +39,7 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                     </View>
                     <View style={styles.np_bank_details}>
                         <Text style={styles.np_bank_name}>
-                            {selectAccountDetails?.bankName}
+                            {selectAccountDetails?.bankName} {''}
                         </Text>
                         <Text style={styles.np_account_type}>
                             {`${
