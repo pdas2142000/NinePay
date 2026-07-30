@@ -16,7 +16,7 @@ type WalletOption = {
     optionClick: () => void;
 };
 
-type modalType = 'ONLINE' | 'MANUAL' | 'SELECT_BANK' | 'SHOW_QR';
+type modalType = 'ONLINE' | 'MANUAL' | 'SELECT_BANK' | 'SHOW_QR' | 'NINEPAY_BANK';
 
 const useAddMOneyOptionsViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -70,7 +70,7 @@ const useAddMOneyOptionsViewModel = () => {
         {
             id: 'online',
             title: 'Add Money Online',
-            description: 'How it works',
+            description: 'How to use',
             Icon: AddMoneyOnlineIcon,
             onPress: () => openModal('ONLINE', 'Add Money Online'),
             optionClick: () => {
@@ -80,7 +80,7 @@ const useAddMOneyOptionsViewModel = () => {
         {
             id: 'cash',
             title: 'Deposit Cash & Add to Wallet',
-            description: 'How it works',
+            description: 'How to use',
             Icon: DepositeIcon,
             onPress: () => openModal('MANUAL', 'Deposit Cash & Add to Wallet'),
             optionClick: () => {

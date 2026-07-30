@@ -25,5 +25,41 @@ export const InfoBannerStyles = StyleSheet.create({
         color: colors.np_primary,
         lineHeight: ms(15),
     },
-    
+
+    // Design parttern one
+    np_info_box: {
+        borderRadius: ms(15),
+        borderWidth: ms(1),
+        borderColor: colors.np_primary + '0D',
+        backgroundColor: colors.np_primary + '08',
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(8),
+        paddingVertical: ms(7),
+        paddingHorizontal: ms(10),
+    },
+    np_image_box: {
+        width: ms(50),
+        height: ms(50),
+        borderRadius: ms(100),
+        overflow: 'hidden',
+        borderWidth: ms(1.5),
+        borderColor: colors.np_primary + '0D',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_status_text: {
+        color: colors.np_text,
+        fontSize: ms(13),
+        fontFamily: fonts.Font_600,
+        flexShrink: 1,
+        lineHeight: ms(18),
+    },
+    np_status_sub_text: {
+        color: colors.np_text + '80',
+        fontSize: ms(12),
+        fontFamily: fonts.Font_500,
+        flexShrink: 1,
+    },
+    np_banner_text_box: { flexShrink: 1, gap: ms(2) },
 });

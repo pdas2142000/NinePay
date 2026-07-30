@@ -12,25 +12,8 @@ export const AddMoneyOnlineStyles = StyleSheet.create({
     np_form_content_box: {
         flexGrow: 1,
     },
-    np_qr_footer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: ms(5),
-    },
-    np_account_type: {
-        color: colors.np_text + '80',
-        fontSize: ms(13),
-        fontFamily: fonts.Font_500,
-    },
-    np_qr_footer_text: {
-        color: colors.np_primary,
-        fontSize: ms(13),
-        fontFamily: fonts.Font_600,
-        lineHeight: ms(18),
-    },
     np_qr_footer_box: {
-        gap: ms(15),
+        // gap: ms(15),
     },
     np_button: {
         flexDirection: 'row',
@@ -93,4 +76,5 @@ export const AddMoneyOnlineStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         color: colors.np_primary,
     },
+    
 });

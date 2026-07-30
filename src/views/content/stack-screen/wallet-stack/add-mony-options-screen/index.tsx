@@ -23,6 +23,7 @@ import CompanyAccount from './CompanyAccount';
 import SelectionList from '@comp/selection-list';
 import Spinner from '@comp/spinner/Spinner';
 import AccountQRDetailsContent from '../../../../../components/modal-content/account-qr-details-content';
+import UseOfBankAccount from './UseOfBankAccount';
 
 /**Main Export */
 const AddMoneyOptionsScreen: React.FC = () => {
@@ -108,11 +109,34 @@ const AddMoneyOptionsScreen: React.FC = () => {
                     })}
                 </View>
                 <View style={styles.np_wallet_options_header_box}>
-                    <ListHeader
-                        {...{
-                            title: 'NinePay Bank Account',
-                        }}
-                    />
+                    <View style={styles.np_wallet_options_header}>
+                        <ListHeader
+                            {...{
+                                title: 'NinePay Bank Account',
+                            }}
+                        />
+                        <TouchableOpacity
+                            activeOpacity={0.8}
+                            style={[
+                                styles.np_list_info_box,
+                                { marginTop: ms(3) },
+                            ]}
+                            onPress={() =>
+                                openModal(
+                                    'NINEPAY_BANK',
+                                    'Use of NinePay Bank Account',
+                                )
+                            }
+                        >
+                            <InfoIcon
+                                {...IconProps(10)}
+                                fill={colors.np_primary}
+                            />
+                            <Text style={styles.np_list_description}>
+                                How to use
+                            </Text>
+                        </TouchableOpacity>
+                    </View>
                     {isAllOwnerBankLoading ? (
                         <Spinner
                             {...{
@@ -184,6 +208,8 @@ const AddMoneyOptionsScreen: React.FC = () => {
                                     handleCopy,
                                 }}
                             />
+                        ) : modalType === 'NINEPAY_BANK' ? (
+                            <UseOfBankAccount />
                         ) : null}
                     </View>
                 </ActionModal>
