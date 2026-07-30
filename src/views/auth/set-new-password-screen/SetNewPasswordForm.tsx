@@ -1,29 +1,25 @@
 /**React Imports */
-import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 /*Local Import*/
-import { SetNewPasswordFormStyles as styles } from './styles';
-import { SetNewPasswordBuilder } from '../../../components/forms/core';
 import { InputForm } from '../../../components/forms/fields';
-import useSetNewPasswordViewModel from '../../../viewmodels/auth-viewmodels/useSetNewPasswordViewModel';
-import { colors, ms } from '../../../theme';
 import { goBack } from '../../../navigation/navigationService';
-
-/**Types*/
+import { SetNewPasswordBuilder } from '../../../components/forms/core';
+import useSetNewPasswordViewModel from '../../../viewmodels/auth-viewmodels/useSetNewPasswordViewModel';
 import { SetNewPasswordFormProps } from '../../../models/auth-models/setNewPassword.model';
 
 /**Components */
 import Button from '../../../components/common/button/Button';
 import StatusButton from '@comp/status-button/StatusButton';
 
+/**Styles */
+import { colors, ms } from '../../../theme';
+import { SetNewPasswordFormStyles as styles } from './styles';
+
 /**Main Export */
-const SetNewPasswordForm: React.FC<SetNewPasswordFormProps> = ({
-    phoneNumber,
-}) => {
-    /**
-     * Screen business logic from SetNewPasswordViewModel
-     */
+const SetNewPasswordForm: React.FC<SetNewPasswordFormProps> = ({ phoneNumber, }) => {
+
     const {
         control, // react-hook-form control
         handleSubmit, // form submit handler

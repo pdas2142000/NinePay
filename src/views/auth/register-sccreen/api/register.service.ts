@@ -8,6 +8,7 @@ import {
     mobileType,
     NewUserRegisterPayloadType,
     PanVerifyResponse,
+    TermAndConditionPdfResponse,
     VerifayAadharOtp,
     verifayEmailResponse,
     VerifayFiled,
@@ -157,9 +158,9 @@ export const NewUserAgreeDeclarationApi = async (
  * @param data
  * @returns
  */
-export const TermAndConditionPdfApi = async (): Promise<void> => {
-    return makeRequest<void>({
-        service: 'onboard',
+export const TermAndConditionPdfApi = async (): Promise<TermAndConditionPdfResponse> => {
+    return makeRequest<TermAndConditionPdfResponse>({
+        service: 'wallet',
         method: 'get',
         url: '/api/v1/sign-up/terms-and-conditions',
     });

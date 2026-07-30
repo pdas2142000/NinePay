@@ -224,11 +224,11 @@ const useVerifyViewModel = () => {
     };
 
     const FinalSubmit = () => {
-        // const { phone, email, aadhaar_number, pan_number } = formData;
-        // if (!phone || !email || !aadhaar_number || !pan_number) {
-        //     showToast('error', 'All fields are mandatory');
-        //     return;
-        // }
+        const { phone, email, aadhaar_number, pan_number } = formData;
+        if (!phone || !email || !aadhaar_number || !pan_number) {
+            showToast('error', 'All fields are mandatory');
+            return;
+        }
         setTimeout(() => setTermModel(true), 500);
     };
 
