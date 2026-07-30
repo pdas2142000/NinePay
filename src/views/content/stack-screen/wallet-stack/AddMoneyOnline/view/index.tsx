@@ -21,6 +21,7 @@ import { colors, IconProps, ms } from '../../../../../../theme';
 import RupeeIcon from '@svgs/rupee.svg';
 import LockOutline from '@svgs/lock_out.svg';
 import ShieldCheck from '@svgs/shield-check.svg';
+import InfoBanner from '@comp/info-banner/InfoBanner';
 
 /**Main Export */
 const AddMoneyOnline: React.FC = () => {
@@ -71,6 +72,16 @@ const AddMoneyOnline: React.FC = () => {
                 />
             </View>
             <View style={styles.np_qr_footer_box}>
+                <InfoBanner
+                    {...{
+                        isDesignParttenOne: true,
+                        Icon: ShieldCheck,
+                        bannerColor: colors.np_primary,
+                        title: 'Your money safe with us.',
+                        subtext: 'All transactions are secure and encrypted.',
+                        iconSize: 25,
+                    }}
+                />
                 <Button
                     {...{
                         onPress: onSubmit,
@@ -108,17 +119,6 @@ const AddMoneyOnline: React.FC = () => {
                         </View>
                     </View>
                 </Button>
-                <View style={styles.np_qr_footer}>
-                    <ShieldCheck {...IconProps(17)} fill={colors.np_primary} />
-                    <Text
-                        style={[
-                            styles.np_account_type,
-                            styles.np_qr_footer_text,
-                        ]}
-                    >
-                        Safe and Secure Payment.
-                    </Text>
-                </View>
             </View>
         </ContentLayout>
     );

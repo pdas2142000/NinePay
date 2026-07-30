@@ -4,25 +4,74 @@ import React from 'react';
 
 /**Local Import */
 import { InfoBannerStyles as styles } from './style';
-import { colors } from '../../../theme';
+import { colors, IconProps } from '../../../theme';
 
 /**Components */
 import Pulse from '@comp/pluse/Pluse';
+import ImageBox from '@comp/image-box/ImageBox';
 
 /**Types */
 interface InfoBannerProps {
-    info: string;
+    info?: string;
+    isDesignParttenOne?: boolean;
+    Icon?: any;
+    bannerColor?: string;
+    iconSize?: number;
+    title?: string;
+    subtext?: string;
+    isImage?: boolean;
+    imageUrl?: string;
 }
 
 /**Main Export */
-const InfoBanner: React.FC<InfoBannerProps> = ({ info }) => {
-    return (
+const InfoBanner: React.FC<InfoBannerProps> = ({
+    info,
+    isDesignParttenOne,
+    Icon,
+    bannerColor,
+    iconSize = 20,
+    title,
+    subtext,
+    isImage,
+    imageUrl,
+}) => {
+    return isDesignParttenOne ? (
+        <View
+            style={[
+                styles.np_info_box,
+                {
+                    backgroundColor: bannerColor + '08',
+                    borderColor: bannerColor + '0D',
+                },
+            ]}
+        >
+            <View
+                style={[
+                    styles.np_image_box,
+                    { borderColor: bannerColor + '0D' },
+                ]}
+            >
+                {isImage ? (
+                    <ImageBox
+                        {...{
+                            source: imageUrl,
+                            resizeMode: 'contain',
+                        }}
+                    />
+                ) : (
+                    <Icon {...IconProps(iconSize)} fill={bannerColor} />
+                )}
+            </View>
+            <View style={styles.np_banner_text_box}>
+                {title && <Text style={styles.np_status_text}>{title}</Text>}
+                {subtext && (
+                    <Text style={styles.np_status_sub_text}>{subtext}</Text>
+                )}
+            </View>
+        </View>
+    ) : (
         <View style={styles.np_info_footer_box}>
-            <Pulse
-                {...{
-                    color: colors.np_primary,
-                }}
-            />
+            <Pulse color={colors.np_primary} />
             <View style={styles.np_info_text_box}>
                 <Text style={styles.np_info_footer_text}>{info}</Text>
             </View>
