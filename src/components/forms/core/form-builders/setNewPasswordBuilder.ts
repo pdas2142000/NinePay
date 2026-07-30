@@ -1,22 +1,19 @@
 /**React Imports */
 import { KeyboardTypeOptions } from 'react-native';
 
-/** Liabary */
-import { Control } from 'react-hook-form';
-
 /*Icons*/
 import OtpIcon from '@svgs/otp.svg';
 import PasswordIcon from '@svgs/password.svg';
 
-/**Local Import */
-import {
-    ForgetBuilderItem,
-    SetNewPassword,
-} from '../../../../models/auth-models/setNewPassword.model';
+/** Liabary */
+import { Control } from 'react-hook-form';
 
-export const SetNewPasswordBuilder = (
-    control: Control<SetNewPassword>,
-): ForgetBuilderItem[] => {
+/**Local Import */
+import { ForgetBuilderItem, SetNewPassword, } from '../../../../models/auth-models/setNewPassword.model';
+
+/** Set New Password Builder */
+export const SetNewPasswordBuilder = (control: Control<SetNewPassword>,): ForgetBuilderItem[] => {
+
     return [
         {
             name: 'otp',
@@ -24,6 +21,7 @@ export const SetNewPasswordBuilder = (
             type: 'text',
             label: true,
             placeholder: true,
+            required: true,
             control: control,
             Icon: OtpIcon,
             size: 20,
@@ -37,6 +35,7 @@ export const SetNewPasswordBuilder = (
             label: true,
             control: control,
             placeholder: true,
+            required: true,
             isPasswordShow: false,
             keyboardType: 'default' as KeyboardTypeOptions,
             Icon: PasswordIcon,
@@ -49,6 +48,7 @@ export const SetNewPasswordBuilder = (
             label: true,
             control: control,
             placeholder: true,
+            required: true,
             isPasswordShow: false,
             keyboardType: 'default' as KeyboardTypeOptions,
             Icon: PasswordIcon,

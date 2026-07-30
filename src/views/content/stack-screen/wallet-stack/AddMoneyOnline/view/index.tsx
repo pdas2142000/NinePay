@@ -1,18 +1,29 @@
-import { Text, View } from 'react-native';
+/**React Imports */
 import React from 'react';
-import { AddMoneyOnlineStyles as styles } from './styles';
-import WalletBanner from '@comp/wallet-banner/WalletBanner';
-import AmountInputForm from '@formsField/amount-input-form/AmountInputForm';
+import { Text, View } from 'react-native';
+
+/**Local Import */
+import QuickWithdraw from './QuickWithdraw';
 import { OnlineAmountBuilder } from '../builder';
 import AddMoneyOnlineViewModel from '../viewmodel/addMoneyOnlineViewModel';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import QuickWithdraw from './QuickWithdraw';
-import Button from '@comp/button/Button';
-import ShieldCheck from '@svgs/shield-check.svg';
-import { colors, IconProps, ms } from '../../../../../../theme';
-import LockOutline from '@svgs/lock_out.svg';
-import RupeeIcon from '@svgs/rupee.svg';
 
+/**Components */
+import Button from '@comp/button/Button';
+import WalletBanner from '@comp/wallet-banner/WalletBanner';
+import ContentLayout from '@layout/content-layout/ContentLayout';
+import AmountInputForm from '@formsField/amount-input-form/AmountInputForm';
+
+/**Styles */
+import { AddMoneyOnlineStyles as styles } from './styles';
+import { colors, IconProps, ms } from '../../../../../../theme';
+
+/**Icons */
+import RupeeIcon from '@svgs/rupee.svg';
+import LockOutline from '@svgs/lock_out.svg';
+import ShieldCheck from '@svgs/shield-check.svg';
+import InfoBanner from '@comp/info-banner/InfoBanner';
+
+/**Main Export */
 const AddMoneyOnline: React.FC = () => {
     const {
         control,
@@ -23,7 +34,10 @@ const AddMoneyOnline: React.FC = () => {
         handleAmountSelect,
         selectedAmount,
         amount,
+        onSubmit,
+        isAirpayInitialPending,
     } = AddMoneyOnlineViewModel();
+
     return (
         <ContentLayout
             {...{
@@ -58,10 +72,22 @@ const AddMoneyOnline: React.FC = () => {
                 />
             </View>
             <View style={styles.np_qr_footer_box}>
+                <InfoBanner
+                    {...{
+                        isDesignParttenOne: true,
+                        Icon: ShieldCheck,
+                        bannerColor: colors.np_primary,
+                        title: 'Your money safe with us.',
+                        subtext: 'All transactions are secure and encrypted.',
+                        iconSize: 25,
+                    }}
+                />
                 <Button
                     {...{
-                        onPress: () => {},
+                        onPress: onSubmit,
                         isCustom: true,
+                        loading: isAirpayInitialPending,
+                        disabled: isAirpayInitialPending,
                     }}
                 >
                     <View style={styles.np_button}>
@@ -93,17 +119,6 @@ const AddMoneyOnline: React.FC = () => {
                         </View>
                     </View>
                 </Button>
-                <View style={styles.np_qr_footer}>
-                    <ShieldCheck {...IconProps(17)} fill={colors.np_primary} />
-                    <Text
-                        style={[
-                            styles.np_account_type,
-                            styles.np_qr_footer_text,
-                        ]}
-                    >
-                        Safe and Secure Payment.
-                    </Text>
-                </View>
             </View>
         </ContentLayout>
     );

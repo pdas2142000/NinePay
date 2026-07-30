@@ -57,6 +57,7 @@ export type ContentStackParamList = {
     DetailsScreen: undefined;
     DocumentScreen: undefined;
     PaymentStatusScreen: undefined;
+    AirpayWebview: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();

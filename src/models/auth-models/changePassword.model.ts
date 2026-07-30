@@ -1,5 +1,7 @@
+/** React Imports */
 import { Control } from 'react-hook-form';
 import { KeyboardTypeOptions } from 'react-native';
+
 
 export type ChangePasswordFormProps = {
     isFourcedPassword?: boolean;
@@ -19,6 +21,7 @@ interface BaseField {
     type?: string;
     Icon?: any;
     size?: number;
+    required?: boolean
 }
 
 interface isPasswordShow extends BaseField {

@@ -17,7 +17,6 @@ import { LoginScreenStyles as styles } from './styles';
 
 /*Main export*/
 const LoginForm: React.FC = () => {
-
     /**Screen business logic from LoginViewModel*/
     const {
         control, // react-hook-form control

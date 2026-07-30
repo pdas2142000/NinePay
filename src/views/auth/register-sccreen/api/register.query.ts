@@ -1,4 +1,7 @@
+/** Liabaries */
 import { useMutation, useQuery } from '@tanstack/react-query';
+
+/** Local Import */
 import {
     NewUserAgreeDeclarationApi,
     NewUserRegisterApi,

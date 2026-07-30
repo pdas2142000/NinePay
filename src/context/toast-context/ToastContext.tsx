@@ -1,5 +1,7 @@
+/** React Imports */
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
+/** Types */
 type ToastType = 'success' | 'error' | 'info';
 
 interface ToastState {
@@ -14,9 +16,12 @@ interface ToastContextType {
     toast: ToastState;
 }
 
+/** Context */
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
+/** Main Export */
 export const ToastProvider = ({ children }: { children: ReactNode }) => {
+
     const [toast, setToast] = useState<ToastState>({
         visible: false,
         type: 'success',
@@ -55,6 +60,7 @@ export const ToastProvider = ({ children }: { children: ReactNode }) => {
     );
 };
 
+/** Hook */
 export const useToast = () => {
     const context = useContext(ToastContext);
 

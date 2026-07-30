@@ -110,7 +110,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                 <View style={styles.np_wallet_options_header_box}>
                     <ListHeader
                         {...{
-                            title: 'Company Bank Account',
+                            title: 'NinePay Bank Account',
                         }}
                     />
                     {isAllOwnerBankLoading ? (

@@ -16,6 +16,7 @@ interface BaseField {
     length?: number;
     keyboardType?: KeyboardTypeOptions;
     isDisabled: boolean;
+    required?: boolean;
 }
 
 type RegisterBuilderItem = BaseField;
@@ -31,12 +32,13 @@ export const OtpBuilder = (
             type: 'text',
             label: true,
             placeholder: true,
+            required: true,
             control: control,
             Icon: OtpIcon,
             size: 20,
             length: 6,
             keyboardType: 'numeric',
-            isDisabled: verifyType === 'phone' ? false : false,
+            isDisabled: verifyType === 'phone' ? true : false,
         },
     ];
 };

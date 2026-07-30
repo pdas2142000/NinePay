@@ -3,16 +3,14 @@ import React from 'react';
 
 /**Local Import */
 import ChangePasswordForm from './ChangePasswordForm';
+import { ChangePasswordScreenProps } from '../../../models/auth-models/changePassword.model';
 
 /**Components */
 import AuthLayout from '../../../components/layout/auth-layout';
 
-/**Types */
-import { ChangePasswordScreenProps } from '../../../models/auth-models/changePassword.model';
+/**Main Export */
+const ChangePasswordScreen: React.FC<ChangePasswordScreenProps> = ({ route, }) => {
 
-const ChangePasswordScreen: React.FC<ChangePasswordScreenProps> = ({
-    route,
-}) => {
     const {
         phoneNumber,
         isForgetPassword,
@@ -25,7 +23,7 @@ const ChangePasswordScreen: React.FC<ChangePasswordScreenProps> = ({
         <AuthLayout
             {...{
                 title: 'Change Password',
-                subText: 'Enter your new password and confirm your password',
+                subText: 'Choose a strong new password and confirm it to secure your account.',
                 isGoback: true,
             }}
         >

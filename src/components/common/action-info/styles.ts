@@ -8,13 +8,13 @@ export const ActionInfoStyles = StyleSheet.create({
 
     modalTitle: {
         fontSize: ms(15),
-        fontFamily: fonts.Font_500,
+        fontFamily: fonts.Font_600,
         color: colors.np_text,
         textAlign: 'center',
     },
 
     modalDescription: {
-        fontSize: ms(12),
+        fontSize: ms(13),
         color: colors.np_text + 'CC',
         fontFamily: fonts.Font_600,
         textAlign: 'center',

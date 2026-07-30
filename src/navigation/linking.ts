@@ -2,8 +2,7 @@ import { LinkingOptions } from '@react-navigation/native';
 import { RootStackParamList } from './navigationService';
 
 export const linking: LinkingOptions<RootStackParamList> = {
-    // prefixes: ['https://ninepay-deeplinking.vercel.app/'],
-    prefixes: ['https://uat-b2b.ninepay.in/'],
+    prefixes: ['https://uat-b2b.ninepay.in'],
     config: {
         screens: {
             LoginScreen: 'sign-in',
@@ -15,6 +14,7 @@ export const linking: LinkingOptions<RootStackParamList> = {
                     ServicesScreen: 'services',
                 },
             },
+            PaymentStatusScreen: 'airpay-payment-status',
         },
     },
 };

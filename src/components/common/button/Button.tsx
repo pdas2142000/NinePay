@@ -19,6 +19,7 @@ interface ButtonProps {
     height?: number;
     children?: React.ReactNode;
     isCustom?: boolean;
+    topMargin?: number;
 }
 
 /**Main Export*/
@@ -30,6 +31,7 @@ const Button: React.FC<ButtonProps> = ({
     height = 45,
     children,
     isCustom = false,
+    topMargin = 20,
 }) => {
     const isDisabled = disabled || loading;
 
@@ -48,7 +50,7 @@ const Button: React.FC<ButtonProps> = ({
             style={[
                 styles.np_button_wrapper,
                 isDisabled && styles.np_disabled,
-                { height },
+                { height, marginTop: topMargin },
             ]}
         >
             <LinearGradient

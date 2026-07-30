@@ -59,6 +59,7 @@ import SetRolesScreen from '@screens/auth/register-sccreen/view/set-roles-screen
 import VerifyOtpScreen from '@screens/auth/register-sccreen/view/verify-otp-screen';
 import DocumentScreen from '@screens/content/stack-screen/document-screen/view';
 import PaymentStatusScreen from '@screens/content/stack-screen/payment-status-screen/view';
+import AirpayWebview from '@screens/content/stack-screen/wallet-stack/AddMoneyOnline/view/airpay-webview';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -106,6 +107,7 @@ const MainStackScreens = [
     ['DetailsScreen', DetailsScreen],
     ['DocumentScreen', DocumentScreen],
     ['PaymentStatusScreen', PaymentStatusScreen],
+    ['AirpayWebview', AirpayWebview],
 ] as const;
 
 /**

@@ -1,25 +1,13 @@
 /**React Imports */
-import { View, Text, Pressable } from 'react-native';
 import React from 'react';
-import { colors, IconProps } from '../../../../../../theme';
+import { View, Text, Pressable } from 'react-native';
+
+/**Styles */
 import { AddMoneyOnlineStyles as styles } from './styles';
+import { colors, IconProps } from '../../../../../../theme';
 
 /**Local Import */
-
-interface QuickAmount {
-    id: string;
-    amount?: number;
-    title?: string;
-    icon: React.FC<any>;
-    size: number;
-    isCustom?: boolean;
-}
-
-type QuickWithdrawProps = {
-    selectedAmount: string;
-    QUICK_AMOUNTS: QuickAmount[];
-    handleAmountSelect: (item: QuickAmount) => void;
-};
+import { QuickWithdrawProps } from '../model/addMoneyOnline.model';
 
 /**Mian Export */
 const QuickWithdraw: React.FC<QuickWithdrawProps> = ({

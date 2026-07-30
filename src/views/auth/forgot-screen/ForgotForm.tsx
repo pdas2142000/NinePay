@@ -1,19 +1,19 @@
 /**React Imports */
-import { StyleSheet, View } from 'react-native';
 import React from 'react';
+import { StyleSheet, View } from 'react-native';
 
 /*Local Import*/
 import { goBack } from '../../../navigation/navigationService';
 import useForgotViewModel from '../../../viewmodels/auth-viewmodels/useForgotViewModel';
-
-/** Styles */
-import { colors, ms } from '../../../theme';
 
 /**Components */
 import StatusButton from '@comp/status-button/StatusButton';
 import { InputForm } from '../../../components/forms/fields';
 import Button from '../../../components/common/button/Button';
 import { ForgetBuilder } from '../../../components/forms/core';
+
+/** Styles */
+import { colors, ms } from '../../../theme';
 
 /*Main export*/
 const ForgotForm: React.FC = () => {
