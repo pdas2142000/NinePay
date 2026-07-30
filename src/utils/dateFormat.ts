@@ -1,12 +1,15 @@
 import dayjs from 'dayjs';
 import advancedFormat from 'dayjs/plugin/advancedFormat';
+import utc from 'dayjs/plugin/utc';
 
 dayjs.extend(advancedFormat);
+
+dayjs.extend(utc);
 
 export const formatDate = (date?: string, format: string = 'DD MMM YYYY') => {
     if (!date) return '';
 
-    return dayjs(date).format(format);
+    return dayjs.utc(date).local().format(format);
 };
 
 export const formatDateRange = (startDate?: string, endDate?: string) => {
