@@ -38,7 +38,7 @@ export const OtpBuilder = (
             size: 20,
             length: 6,
             keyboardType: 'numeric',
-            isDisabled: verifyType === 'phone' ? false : false,
+            isDisabled: verifyType === 'phone' ? true : false,
         },
     ];
 };
