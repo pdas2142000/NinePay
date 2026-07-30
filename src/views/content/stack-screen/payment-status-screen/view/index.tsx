@@ -13,10 +13,10 @@ import Button from '@comp/button/Button';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
+import ShareIcon from '@svgs/share.svg';
 import RupeeCheck from '@svgs/rupee.svg';
 import DownloadIcon from '@svgs/download.svg';
 import CopyIcon from '@svgs/copy-outline.svg';
-import ShareIcon from '@svgs/share.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
 
 /**Styles */
@@ -43,23 +43,29 @@ const PaymentStatusScreen: React.FC = () => {
                 <View style={styles.np_container_wrapper}>
                     <View style={styles.np_anim_box}>
                         <AnimatedLottie
-                            {...{
-                                source:
-                                    status === 'success'
-                                        ? require('../../../../../assets/animation/trans_success.json')
-                                        : require('../../../../../assets/animation/trans-failed.json'),
-                            }}
+                            source={
+                                status === 'SUCCESS'
+                                    ? require('../../../../../assets/animation/trans_success.json')
+                                    : status === 'INITIATED' ||
+                                      status === 'PENDING'
+                                    ? require('../../../../../assets/animation/trans_pending.json')
+                                    : require('../../../../../assets/animation/trans-failed.json')
+                            }
                         />
                     </View>
                     <View style={styles.np_text_box}>
                         <Text style={styles.np_header_text}>
-                            {status === 'success'
+                            {status === 'SUCCESS'
                                 ? 'Payment Successful!'
+                                : status === 'INITIATED' || status === 'PENDING'
+                                ? 'Payment Pending'
                                 : 'Payment Failed'}
                         </Text>
                         <Text style={styles.np_text}>
-                            {status === 'success'
+                            {status === 'SUCCESS'
                                 ? `Your payment has beed processed${'\n'}successfully`
+                                : status === 'INITIATED' || status === 'PENDING'
+                                ? `Payment initiated! Please wait while we${'\n'}process your transaction`
                                 : `Your payment could not be processed.${'\n'}Please try again.`}
                         </Text>
                     </View>
@@ -75,36 +81,38 @@ const PaymentStatusScreen: React.FC = () => {
                             />
                         ))}
                     </View>
-                    <View style={styles.np_info_wrapper_box}>
-                        <InfoBanner
-                            {...{
-                                isDesignParttenOne: true,
-                                title: 'HDFC Bank',
-                                subtext: '1236547895',
-                                isImage: true,
-                                imageUrl:
-                                    'https://i.pinimg.com/736x/1e/b4/93/1eb49385575175ab7f541d7000273a1b.jpg',
-                            }}
-                        />
-                        <InfoBanner
-                            {...{
-                                isDesignParttenOne: true,
-                                title:
-                                    status === 'success'
-                                        ? 'Your payment is safe and secure'
-                                        : 'Any deducted amount will be refunded within 3–7 business days.',
-                                bannerColor:
-                                    status === 'success'
-                                        ? colors.np_green
-                                        : colors.np_error,
-                                Icon:
-                                    status === 'success'
-                                        ? ShieldCheckIcon
-                                        : InfoIcon,
-                                iconSize: 25,
-                            }}
-                        />
-                    </View>
+                    {/* <InfoBanner
+                {...{
+                    isDesignParttenOne: true,
+                    title: 'HDFC Bank',
+                    subtext: '1236547895',
+                    isImage: true,
+                    imageUrl:
+                        'https://i.pinimg.com/736x/1e/b4/93/1eb49385575175ab7f541d7000273a1b.jpg',
+                }}
+            /> */}
+                    {(status === 'SUCCESS' || status === 'FAILED') && (
+                        <View style={styles.np_info_wrapper_box}>
+                            <InfoBanner
+                                {...{
+                                    isDesignParttenOne: true,
+                                    title:
+                                        status === 'SUCCESS'
+                                            ? 'Your payment is safe and secure'
+                                            : 'Any deducted amount will be refunded within 3–7 business days.',
+                                    bannerColor:
+                                        status === 'SUCCESS'
+                                            ? colors.np_green
+                                            : colors.np_error,
+                                    Icon:
+                                        status === 'SUCCESS'
+                                            ? ShieldCheckIcon
+                                            : InfoIcon,
+                                    iconSize: 25,
+                                }}
+                            />
+                        </View>
+                    )}
 
                     <View style={styles.np_action_button_box}>
                         <TouchableOpacity style={[styles.np_action_button]}>
@@ -161,8 +169,11 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                             <RupeeCheck
                                 {...IconProps(11)}
                                 fill={
-                                    item.status === 'success'
+                                    item.status === 'SUCCESS'
                                         ? colors.np_green
+                                        : item.status === 'INITIATED' ||
+                                          item.status === 'PENDING'
+                                        ? colors.np_orange
                                         : colors.np_error
                                 }
                             />
@@ -173,10 +184,11 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                                 styles.np_status_value,
                                 {
                                     color:
-                                        item.status === 'success'
+                                        item.status === 'SUCCESS'
                                             ? colors.np_green
-                                            : item.status === 'failed'
-                                            ? colors.np_error
+                                            : item.status === 'PENDING' ||
+                                              item.status === 'INITIATED'
+                                            ? colors.np_orange
                                             : colors.np_text,
                                 },
                             ]}

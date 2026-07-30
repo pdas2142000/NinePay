@@ -53,20 +53,20 @@ const WalletScreen: React.FC = () => {
                     <InternalError />
                 ) : isWalletApproved ? (
                     <View style={styles.np_content}>
-                        <WalletInfoCard />
-                        {/* Services Cards */}
-                        <ServiceCard />
-                        {/* Transactions */}
-                        <Transactions
-                            {...{
-                                updatedTransactionHistory,
-                                transactionHistoryLoading,
-                                transactionHistoryData,
-                            }}
-                        />
-
-                        {/* App Footer */}
-                        <AppFooter />
+                        <View>
+                            <WalletInfoCard />
+                            <ServiceCard />
+                        </View>
+                        <View>
+                            <Transactions
+                                {...{
+                                    updatedTransactionHistory,
+                                    transactionHistoryLoading,
+                                    transactionHistoryData,
+                                }}
+                            />
+                            <AppFooter />
+                        </View>
                     </View>
                 ) : (
                     <WalletActiveRequest

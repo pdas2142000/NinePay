@@ -36,11 +36,10 @@ export const useAirPayWebviewViewModel = () => {
             webViewRef.current?.stopLoading();
 
             // 3. Navigate directly to app screen
+            navigation.popToTop();
             navigation.replace('PaymentStatusScreen', {
                 orderId,
-                status: 'success',
             });
-
             return true;
         }
         return false;
@@ -72,9 +71,9 @@ export const useAirPayWebviewViewModel = () => {
     const onClosePayment = () => {
         setBackHanddleModel(false);
 
+        navigation.popToTop();
         navigation.replace('PaymentStatusScreen', {
             orderId,
-            status: 'success',
         });
     };
 

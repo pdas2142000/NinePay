@@ -117,7 +117,7 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
     np_status_value: {
         color: colors.np_text,
         fontSize: ms(13),
-        fontFamily: fonts.Font_700,
+        fontFamily: fonts.Font_600,
     },
     np_devider: {
         height: ms(1),

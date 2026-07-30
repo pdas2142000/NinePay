@@ -11,26 +11,50 @@ import {
     accountDetailsType,
     PaymentStatusRouteProp,
 } from '../model/paymentStatus.model';
+import { usePaymentStatus } from '../api/paymentStatus.query';
+import { useAuth } from '@context/auth-context/AuthContext';
+import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
+import { useEffect } from 'react';
+import { queryKeys } from '@services/config/queryKeys';
+import { formatDate, formatWithCommas } from '../../../../../utils';
 
 /**Mian Export */
 const usePaymentStatusViewmodel = () => {
-    const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const route = useRoute<PaymentStatusRouteProp>();
     const navigation = useNavigation<any>();
-    const { orderId, status } = route.params; // status is success or failed but when integreate payment staus api remove it both file
 
-    console.log('object', orderId, status);
+    const { invalidate } = useInvalidateQueries();
+    const { scrollY, onScroll, scrollRef } = useScrollHandler();
+    const { orderId } = route.params;
+    const { userId } = useAuth();
+    const {
+        data: statusData,
+        isLoading: statusLoading,
+        isSuccess,
+    } = usePaymentStatus({
+        userId: userId ?? '',
+        orderId,
+    });
+
+    useEffect(() => {
+        if (isSuccess && userId) {
+            invalidate(queryKeys.walletStatusKey(userId));
+            invalidate(queryKeys.TransactionHistoryKey(userId));
+        }
+    }, [isSuccess, userId, invalidate]);
+
+    const status = statusData?.transactionPaymentStatus;
 
     /**Account details */
     const accountDetails: accountDetailsType[] = [
         {
             label: 'Amount',
-            value: '1,050.00',
-            status: 'success',
+            value: formatWithCommas(statusData?.amount ?? 0),
+            status: statusData?.transactionPaymentStatus,
         },
         {
             label: 'Transaction ID',
-            value: '1234567890',
+            value: statusData?.orderId ?? '',
             isCopy: true,
             handleCopy: (text: string) => {
                 Clipboard.setString(text);
@@ -38,7 +62,14 @@ const usePaymentStatusViewmodel = () => {
         },
         {
             label: 'Date & Time',
-            value: '28 Dec 2022, 10:00 AM',
+            value: formatDate(
+                statusData?.createdAt ?? '',
+                'DD MMM YYYY, h:mm a',
+            ),
+        },
+        {
+            label: 'Status',
+            value: statusData?.statusMessage ?? '--',
         },
     ];
 
@@ -49,7 +80,15 @@ const usePaymentStatusViewmodel = () => {
         });
     };
 
-    return { scrollY, onScroll, scrollRef, accountDetails, status, GoBack };
+    return {
+        scrollY,
+        onScroll,
+        scrollRef,
+        accountDetails,
+        status,
+        GoBack,
+        statusLoading,
+    };
 };
 
 export default usePaymentStatusViewmodel;

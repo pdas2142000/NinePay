@@ -42,16 +42,17 @@ const Transactions: React.FC<TransactionsProps> = ({
 }) => {
     return (
         <>
-        <View style={styles.np_transactions_box} >
-            <ListHeader
-                {...{
-                    title: 'Recent Transactions',
-                    onPress: () => {
-                        navigate('HistoryScreen');
-                    },
-                    isRightView: (transactionHistoryData?.data.length ?? 0) > 5,
-                }}
-            />
+            <View style={styles.np_transactions_box}>
+                <ListHeader
+                    {...{
+                        title: 'Recent Transactions',
+                        onPress: () => {
+                            navigate('HistoryScreen');
+                        },
+                        isRightView:
+                            (transactionHistoryData?.data.length ?? 0) > 5,
+                    }}
+                />
             </View>
             <DataStateWrapper
                 isLoading={transactionHistoryLoading}
@@ -66,7 +67,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                 }
             >
                 <AnimatedFlatList
-                    data={updatedTransactionHistory || []}
+                    data={(updatedTransactionHistory || []).slice(0, 5)}
                     keyExtractor={(item) => item?.txnId?.toString()}
                     showsVerticalScrollIndicator={false}
                     renderItem={({ item }) => (

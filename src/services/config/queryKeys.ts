@@ -137,4 +137,9 @@ export const queryKeys = {
         ] as const,
     TrackWithdrawRequestBaseKey: (userId: string) =>
         ['track_withdraw_request', userId] as const,
+
+    /**
+     * Payment Status Query Keys
+     */
+    paymentStatusKey: (userId: string | null, orderId: string) => ['payment-status', userId, orderId] as const,
 };
