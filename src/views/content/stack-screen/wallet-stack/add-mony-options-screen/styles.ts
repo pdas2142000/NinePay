@@ -122,6 +122,7 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
         color: colors.np_text,
         fontSize: ms(15),
         fontFamily: fonts.Font_600,
+        textTransform: 'capitalize',
     },
     np_bank_wrapper: {
         flexDirection: 'row',

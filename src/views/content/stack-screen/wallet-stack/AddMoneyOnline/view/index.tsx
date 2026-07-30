@@ -23,7 +23,10 @@ const AddMoneyOnline: React.FC = () => {
         handleAmountSelect,
         selectedAmount,
         amount,
+        onSubmit,
+        isAirpayInitialPending,
     } = AddMoneyOnlineViewModel();
+
     return (
         <ContentLayout
             {...{
@@ -60,8 +63,10 @@ const AddMoneyOnline: React.FC = () => {
             <View style={styles.np_qr_footer_box}>
                 <Button
                     {...{
-                        onPress: () => {},
+                        onPress: onSubmit,
                         isCustom: true,
+                        loading: isAirpayInitialPending,
+                        disabled: isAirpayInitialPending,
                     }}
                 >
                     <View style={styles.np_button}>

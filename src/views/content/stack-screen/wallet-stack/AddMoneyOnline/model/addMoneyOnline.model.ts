@@ -16,3 +16,15 @@ export interface RechargeWalletOnlineBuilderItem {
     size?: number;
     keyboardType?: KeyboardTypeOptions;
 }
+
+export interface initialAirpayData {
+    amount: number;
+}
+
+export interface AirpayInitialApiPayload {
+    userId: string | null;
+    data: initialAirpayData;
+}
+export interface AirpayWebviewProps {
+    route: any;
+}
