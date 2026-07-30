@@ -5,9 +5,7 @@ import { Control } from 'react-hook-form';
 import { KeyboardTypeOptions } from 'react-native';
 
 /** Local Import */
-import {
-    ChangePasswordFormValues,
-    RegisterBuilderItem,
+import {ChangePasswordFormValues, RegisterBuilderItem,
 } from '../../../../models/auth-models/changePassword.model';
 
 /*Icons*/
@@ -25,6 +23,7 @@ export const ChangePasswordBuilder = (
             label: true,
             control: control,
             placeholder: true,
+            required: true,
             isPasswordShow: false,
             keyboardType: 'default' as KeyboardTypeOptions,
             Icon: PasswordIcon,
@@ -37,6 +36,7 @@ export const ChangePasswordBuilder = (
             label: true,
             control: control,
             placeholder: true,
+            required: true,
             isPasswordShow: false,
             keyboardType: 'default' as KeyboardTypeOptions,
             Icon: PasswordIcon,

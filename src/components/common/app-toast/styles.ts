@@ -1,7 +1,13 @@
+/** React Imports */
 import { Dimensions, StyleSheet } from 'react-native';
-import { colors, fonts, ms } from '../../../theme';
+
+/** Local Imports */
 const { width } = Dimensions.get('window');
 
+/** Styles   */
+import { colors, fonts, ms } from '../../../theme';
+
+/** Main Export */
 export const AppToastStyles = StyleSheet.create({
     np_toast_container: {
         position: 'absolute',
@@ -21,7 +27,7 @@ export const AppToastStyles = StyleSheet.create({
         paddingVertical: ms(10),
         paddingHorizontal: ms(18),
         borderRadius: ms(100),
-        backgroundColor: colors.np_black,
+        // backgroundColor: colors.np_black,
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',

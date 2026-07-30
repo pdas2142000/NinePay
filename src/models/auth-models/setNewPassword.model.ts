@@ -4,6 +4,7 @@ import { KeyboardTypeOptions } from 'react-native';
 /** Liabary */
 import { Control } from 'react-hook-form';
 
+
 export interface SetNewPasswordFormProps {
     phoneNumber: string;
 }
@@ -32,6 +33,7 @@ export interface ForgetBuilderItem {
     length?: number;
     keyboardType?: KeyboardTypeOptions;
     isPasswordShow?: boolean;
+    required?: boolean;
 }
 
 export interface SetNewPasswordScreenProps {

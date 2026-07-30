@@ -1,3 +1,4 @@
+/**-----------------------------------Type----------------------------------- */
 export interface OtpScreenProps {
     isFourcedPassword?: boolean;
     isForgotPassword?: boolean;

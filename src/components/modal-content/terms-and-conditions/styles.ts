@@ -1,6 +1,8 @@
+/** Styles */
 import { StyleSheet } from 'react-native';
 import { colors, fonts, haddingFonts, ms } from '../../../theme';
 
+/** Main Export */
 export const TermsAndConditionsStyles = StyleSheet.create({
     np_container: {
         flex: 1,
@@ -49,16 +51,22 @@ export const TermsAndConditionsStyles = StyleSheet.create({
     np_info_box: {
         marginTop: ms(20),
     },
-    np_pdf_container: {
-        flex: 1,
+    np_webview_box: {
         width: '100%',
+        height: ms(400),
+        borderRadius: ms(12),
+        overflow: 'hidden',
     },
-    np_pdf: {
-        flex: 1,
+    np_webview: {
         width: '100%',
-        minHeight: ms(400),
+        height: '100%',
+        backgroundColor: colors.np_white,
     },
-
+    np_loader: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
     loader: {
         position: 'absolute',
         top: '50%',

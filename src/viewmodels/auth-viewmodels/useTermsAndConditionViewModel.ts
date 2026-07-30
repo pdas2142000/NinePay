@@ -1,33 +1,32 @@
+/** React Imports */
 import { useState } from 'react';
-import { navigate } from '../../navigation/navigationService';
-import {
-    useNewUserAgreeDeclaration,
-    useNewUserRegister,
-    useTermAndConditionPdf,
-} from '@screens/auth/register-sccreen/api/register.query';
-import { useToast } from '@context/toast-context/ToastContext';
-import { NewUserRegisterPayloadType } from '@screens/auth/register-sccreen/model/register.model';
-import { useAuthStore } from '../../store/auth/auth.store';
+
+/** Local Imports */
 import { handleApiError } from '../../utils';
 import combineLoading from '../../utils/combineLoading';
+import { useAuthStore } from '../../store/auth/auth.store';
+import { navigate } from '../../navigation/navigationService';
+import { useToast } from '@context/toast-context/ToastContext';
+import { useNewUserAgreeDeclaration, useNewUserRegister, useTermAndConditionPdf, }
+    from '@screens/auth/register-sccreen/api/register.query';
+import { NewUserRegisterPayloadType } from '@screens/auth/register-sccreen/model/register.model';
 
+/** View Model */
 const useTermsAndConditionViewModel = () => {
-    const { formData } = useAuthStore();
 
+    const { formData } = useAuthStore();
     const [isChecked, setIsChecked] = useState<boolean>(false);
 
-    const { mutate: NewUserAgreeDeclarationApi, isPending: isAgreePending } =
-        useNewUserAgreeDeclaration();
-    const { mutate: newUserRegister, isPending: isNewUserPending } =
-        useNewUserRegister(); // New user request api after all verification complete
-    const { data: termAndConditionPdf, isLoading: isTermAndConditionLoading } =
-        useTermAndConditionPdf();
-
-    console.log('object', termAndConditionPdf);
+    const { mutate: NewUserAgreeDeclarationApi, isPending: isAgreePending } = useNewUserAgreeDeclaration();
+    const { mutate: newUserRegister, isPending: isNewUserPending } = useNewUserRegister();
+    // New user request api after all verification complete
+    const { data: termAndConditionPdf, isLoading: isTermAndConditionLoading } = useTermAndConditionPdf();
 
     const { showToast } = useToast();
 
     const onAgreementSubmit = () => {
+
+        /**Payload */
         const payload: NewUserRegisterPayloadType = {
             role: formData.role ?? '',
             fullName: formData?.aadhaar_number?.data?.name ?? '',
@@ -37,10 +36,7 @@ const useTermsAndConditionViewModel = () => {
             panNumber: formData?.pan_number?.panNumber ?? '',
             state: formData?.aadhaar_number?.data?.split_address?.state ?? '',
             city: formData?.aadhaar_number?.data?.split_address?.dist ?? '',
-            pincode:
-                String(
-                    formData?.aadhaar_number?.data?.split_address?.pincode,
-                ) ?? '',
+            pincode: String(formData?.aadhaar_number?.data?.split_address?.pincode,) ?? '',
             fullAddress: formData?.aadhaar_number?.data?.address ?? '',
             isEmailVerified: formData?.email?.isEmailVerified ?? false,
             isPhoneVerified: formData?.phone?.isPhoneVerified ?? false,
@@ -51,6 +47,7 @@ const useTermsAndConditionViewModel = () => {
 
         // 1. First register new user
         newUserRegister(payload, {
+
             onSuccess: (res) => {
                 const userId = res?.userId;
 
@@ -61,6 +58,7 @@ const useTermsAndConditionViewModel = () => {
 
                 // 2. After registration success, submit declaration
                 NewUserAgreeDeclarationApi(userId, {
+
                     onSuccess: () => {
                         showToast(
                             'success',
@@ -70,8 +68,7 @@ const useTermsAndConditionViewModel = () => {
                         // 3. Navigate only after declaration success
                         navigate('ThankYouScreen', {
                             title: 'Registration Successful',
-                            subtext:
-                                'Registration submitted successfully. Your account is now under review. You’ll receive a confirmation email from NinePay once your account is approved.',
+                            subtext: "Thank you for joining NinePay! Your account is now under review, and we'll notify you via email as soon as it's approved",
                             buttonName: 'Go To Login',
                             onNavigate: () => navigate('LoginScreen'),
                         });
@@ -103,6 +100,7 @@ const useTermsAndConditionViewModel = () => {
         onAgreementSubmit,
         isLoading: combineLoading(isAgreePending, isNewUserPending),
         isTermAndConditionLoading,
+        termAndConditionPdf,
     };
 };
 
