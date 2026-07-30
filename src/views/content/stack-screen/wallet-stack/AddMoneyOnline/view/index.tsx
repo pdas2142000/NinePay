@@ -1,18 +1,28 @@
-import { Text, View } from 'react-native';
+/**React Imports */
 import React from 'react';
-import { AddMoneyOnlineStyles as styles } from './styles';
-import WalletBanner from '@comp/wallet-banner/WalletBanner';
-import AmountInputForm from '@formsField/amount-input-form/AmountInputForm';
+import { Text, View } from 'react-native';
+
+/**Local Import */
+import QuickWithdraw from './QuickWithdraw';
 import { OnlineAmountBuilder } from '../builder';
 import AddMoneyOnlineViewModel from '../viewmodel/addMoneyOnlineViewModel';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import QuickWithdraw from './QuickWithdraw';
-import Button from '@comp/button/Button';
-import ShieldCheck from '@svgs/shield-check.svg';
-import { colors, IconProps, ms } from '../../../../../../theme';
-import LockOutline from '@svgs/lock_out.svg';
-import RupeeIcon from '@svgs/rupee.svg';
 
+/**Components */
+import Button from '@comp/button/Button';
+import WalletBanner from '@comp/wallet-banner/WalletBanner';
+import ContentLayout from '@layout/content-layout/ContentLayout';
+import AmountInputForm from '@formsField/amount-input-form/AmountInputForm';
+
+/**Styles */
+import { AddMoneyOnlineStyles as styles } from './styles';
+import { colors, IconProps, ms } from '../../../../../../theme';
+
+/**Icons */
+import RupeeIcon from '@svgs/rupee.svg';
+import LockOutline from '@svgs/lock_out.svg';
+import ShieldCheck from '@svgs/shield-check.svg';
+
+/**Main Export */
 const AddMoneyOnline: React.FC = () => {
     const {
         control,
