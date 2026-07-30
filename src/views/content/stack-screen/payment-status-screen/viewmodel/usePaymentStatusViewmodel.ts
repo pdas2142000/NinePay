@@ -14,7 +14,7 @@ import {
 import { usePaymentStatus } from '../api/paymentStatus.query';
 import { useAuth } from '@context/auth-context/AuthContext';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { queryKeys } from '@services/config/queryKeys';
 import { formatDate, formatWithCommas } from '../../../../../utils';
 
@@ -27,6 +27,10 @@ const usePaymentStatusViewmodel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { orderId } = route.params;
     const { userId } = useAuth();
+
+    const [status, setStatus] = useState<string | null>(null);
+
+    /**Service */
     const {
         data: statusData,
         isLoading: statusLoading,
@@ -37,13 +41,21 @@ const usePaymentStatusViewmodel = () => {
     });
 
     useEffect(() => {
+        if (statusData?.transactionPaymentStatus) {
+            setStatus(statusData.transactionPaymentStatus);
+        }
+
         if (isSuccess && userId) {
             invalidate(queryKeys.walletStatusKey(userId));
             invalidate(queryKeys.TransactionHistoryKey(userId));
         }
-    }, [isSuccess, userId, invalidate]);
+    }, [statusData, isSuccess, userId, invalidate]);
 
-    const status = statusData?.transactionPaymentStatus;
+    useEffect(() => {
+        return () => {
+            setStatus(null);
+        };
+    }, []);
 
     /**Account details */
     const accountDetails: accountDetailsType[] = [
@@ -74,6 +86,7 @@ const usePaymentStatusViewmodel = () => {
     ];
 
     const GoBack = () => {
+        setStatus(null);
         navigation.popToTop();
         navigation.navigate('BottomNavigation', {
             screen: 'WalletScreen',
