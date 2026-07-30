@@ -5,6 +5,10 @@ import { View } from 'react-native';
 /**Local Import */
 import useAirPayWebviewViewModel from '../../viewmodel/airpayWebviewViewModel';
 
+/**Component */
+import ActionModal from '@comp/action-modal/ActionModal';
+import ActionInfo from '@comp/action-info/ActionInfo';
+
 /**Liabary */
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
@@ -12,8 +16,6 @@ import { WebView } from 'react-native-webview';
 /**Styles */
 import { AirpayWebViewstyles as styles } from './styles';
 import { airpayInjectedScript } from '../../viewmodel/InjectedScript';
-import ActionModal from '@comp/action-modal/ActionModal';
-import ActionInfo from '@comp/action-info/ActionInfo';
 
 /**Main Export */
 const AirpayWebview: React.FC = () => {

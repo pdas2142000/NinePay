@@ -1,9 +1,15 @@
-import { useNavigation, useRoute } from '@react-navigation/native';
-import { AirpayWebviewRouteProp } from '../model/addMoneyOnline.model';
+/**React Imports */
 import { ComponentRef, useEffect, useRef, useState } from 'react';
-import { WebView } from 'react-native-webview';
-import { BackHandler } from 'react-native';
 
+/**Library */
+import { BackHandler } from 'react-native';
+import { WebView } from 'react-native-webview';
+import { useNavigation, useRoute } from '@react-navigation/native';
+
+/**Local Import */
+import { AirpayWebviewRouteProp } from '../model/addMoneyOnline.model';
+
+/**Main Export */
 export const useAirPayWebviewViewModel = () => {
     const route = useRoute<AirpayWebviewRouteProp>();
     const { paymentHtml } = route.params;
@@ -17,6 +23,10 @@ export const useAirPayWebviewViewModel = () => {
     const webViewRef = useRef<ComponentRef<typeof WebView>>(null);
     const navigation = useNavigation<any>();
 
+    /**
+     * Handle WebView URL interception
+     * Detect payment status redirect and navigate to payment status screen
+     */
     const shouldInterceptUrl = (url: string): boolean => {
         if (!url) return false;
 
@@ -36,11 +46,16 @@ export const useAirPayWebviewViewModel = () => {
         return false;
     };
 
+    /**
+     * Handle Android hardware back button press
+     * Show confirmation modal instead of closing payment directly
+     */
     const handleBackPress = () => {
         setBackHanddleModel(true);
         return true; // block default back navigation
     };
 
+    // Register hardware back handler
     useEffect(() => {
         const backHandler = BackHandler.addEventListener(
             'hardwareBackPress',
@@ -50,6 +65,10 @@ export const useAirPayWebviewViewModel = () => {
         return () => backHandler.remove();
     }, []);
 
+    /**
+     * Close payment flow from confirmation modal
+     * Navigate user to payment status screen
+     */
     const onClosePayment = () => {
         setBackHanddleModel(false);
 
@@ -67,7 +86,7 @@ export const useAirPayWebviewViewModel = () => {
         //model
         backHanddleModel,
         setBackHanddleModel,
-        onClosePayment
+        onClosePayment,
     };
 };
 
