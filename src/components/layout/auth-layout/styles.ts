@@ -31,14 +31,15 @@ export const AuthLayoutStyles = StyleSheet.create({
     },
     np_title: {
         fontFamily: haddingFonts.Font_600,
-        color: colors.np_text,
+        color: colors.np_black,
         fontSize: ms(25),
         textAlign: 'center',
     },
     np_sub_text: {
-        fontFamily: fonts.Font_500,
         color: colors.np_gray,
-        fontSize: ms(13),
+        fontFamily: fonts.Font_500,
+        fontSize: ms(14),
+        lineHeight: ms(18),
         textAlign: 'center',
     },
     np_footer_container: {

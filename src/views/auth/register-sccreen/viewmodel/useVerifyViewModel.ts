@@ -226,7 +226,7 @@ const useVerifyViewModel = () => {
     const FinalSubmit = () => {
         const { phone, email, aadhaar_number, pan_number } = formData;
         if (!phone || !email || !aadhaar_number || !pan_number) {
-            showToast('error', 'All fields are mandatory');
+            showToast('error', 'Please verify all fields to continue');
             return;
         }
         setTimeout(() => setTermModel(true), 500);

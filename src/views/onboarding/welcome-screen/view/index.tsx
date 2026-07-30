@@ -20,13 +20,13 @@ import { colors, IconProps, ms } from '../../../../theme';
 /*Main export*/
 const WelcomeScreen: React.FC = () => {
 
-    const { arrowAnimatedStyle, onNavigationScreen, companyBrandingDetails, companyImage } =useWelcomeViewmodel();
+    const { arrowAnimatedStyle, onNavigationScreen, companyBrandingDetails, companyImage } = useWelcomeViewmodel();
 
     return (
         <View style={styles.np_container}>
             <LinearGradient
-                colors={['#2F3790', '#41489A', '#2A3285']}
-                locations={[0, 0.5, 1]}
+                colors={['#242A73', '#040A56']}
+                locations={[0, 1]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 0, y: 1 }}
                 style={styles.np_content}
@@ -41,7 +41,7 @@ const WelcomeScreen: React.FC = () => {
                                 source={companyImage?.url ?? require('@images/stater_screen.webp')}
                             />
                         </View>
-                        <View style={styles.np_stater_text_container}>
+                        <View>
                             <Text style={styles.np_stater_header}>
                                 {companyBrandingDetails?.welcomeTitle
                                     ? `${companyBrandingDetails?.welcomeTitle}!`
