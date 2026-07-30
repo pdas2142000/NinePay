@@ -23,7 +23,10 @@ const useAirPayWebviewViewModel = () => {
 
             // REPLACE current WebView screen with PaymentStatusScreen directly
             // This destroys the WebView screen from navigation stack history
-            navigation.replace('PaymentStatusScreen', { orderId });
+            navigation.replace('PaymentStatusScreen', {
+                orderId,
+                status: 'success',
+            });
 
             return false;
         }

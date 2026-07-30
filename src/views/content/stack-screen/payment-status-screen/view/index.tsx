@@ -24,10 +24,8 @@ import { colors, IconProps } from '../../../../../theme';
 
 /**Main Export */
 const PaymentStatusScreen: React.FC = () => {
-    const { onScroll, scrollRef, scrollY, accountDetails } =
+    const { onScroll, scrollRef, scrollY, accountDetails, status, GoBack } =
         usePaymentStatusViewmodel();
-
-    const status = 'success';
 
     return (
         <ContentLayout
@@ -134,8 +132,8 @@ const PaymentStatusScreen: React.FC = () => {
             </View>
             <Button
                 {...{
-                    title: 'Go to Home',
-                    onPress: () => {},
+                    title: 'Done',
+                    onPress: GoBack,
                 }}
             />
         </ContentLayout>
