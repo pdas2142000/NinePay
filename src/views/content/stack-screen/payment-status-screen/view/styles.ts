@@ -20,7 +20,6 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
     },
     np_text_box: {
         alignSelf: 'center',
-        // gap: ms(5),
     },
     np_text: {
         fontSize: ms(14),
@@ -32,7 +31,7 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
     np_transaction_box: {
         marginTop: ms(20),
         backgroundColor: colors.np_white,
-        borderRadius: ms(10),
+        borderRadius: ms(15),
         boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.12)',
     },
 
@@ -124,5 +123,42 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
         height: ms(1),
         backgroundColor: colors.np_primary + '0D',
     },
-    
+    np_button_box: {
+        padding: ms(10),
+        backgroundColor: colors.np_white,
+        boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.12)',
+    },
+    np_action_button_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginTop: ms(15),
+    },
+    np_action_button: {
+        borderRadius: ms(15),
+        borderWidth: ms(1),
+        borderColor: colors.np_primary + '0D',
+        backgroundColor: colors.np_primary + '08',
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(8),
+        padding: ms(5),
+    },
+    np_action_icon_box: {
+        width: ms(40),
+        height: ms(40),
+        borderRadius: ms(100),
+        overflow: 'hidden',
+        borderWidth: ms(1.5),
+        borderColor: colors.np_primary + '0D',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_action_button_text: {
+        color: colors.np_text,
+        fontSize: ms(13),
+        fontFamily: fonts.Font_600,
+        flexShrink: 1,
+        lineHeight: ms(18),
+    },
 });
