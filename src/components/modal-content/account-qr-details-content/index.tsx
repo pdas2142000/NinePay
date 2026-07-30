@@ -3,7 +3,6 @@ import React from 'react';
 import { AccountQRDetailsContentstyles as styles } from './styles';
 import ImageBox from '@comp/image-box/ImageBox';
 import ShieldCheck from '@svgs/shield-check.svg';
-import RupeeCheck from '@svgs/rupee.svg';
 import { colors, IconProps, ms } from '../../../theme';
 import CopyIcon from '@svgs/copy-outline.svg';
 import { BankAccountResponseType } from '@models/content-models/wallet/wallet.model';
@@ -114,78 +113,22 @@ export const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
     value,
     showDivider = true,
     handleCopy,
-    type,
-    isCopy,
-    status,
 }) => {
     return (
         <>
             <View style={styles.np_account_header}>
-                {type === 'PAYMENT_STATUS' ? (
-                    <>
-                        <Text style={styles.np_status_lable}>{label}</Text>
-                        <View style={styles.np_status_box}>
-                            <View style={styles.np_status_value_box}>
-                                {label === 'Amount' && (
-                                    <RupeeCheck
-                                        {...IconProps(11)}
-                                        fill={
-                                            status === 'success'
-                                                ? colors.np_green
-                                                : colors.np_error
-                                        }
-                                    />
-                                )}
-                                <Text
-                                    style={[
-                                        styles.np_status_value,
-                                        {
-                                            color:
-                                                status === 'success'
-                                                    ? colors.np_green
-                                                    : status === 'failed'
-                                                    ? colors.np_error
-                                                    : colors.np_text,
-                                        },
-                                    ]}
-                                >
-                                    {value}
-                                </Text>
-                            </View>
-                            {isCopy && (
-                                <TouchableOpacity
-                                    activeOpacity={0.8}
-                                    onPress={() => handleCopy(value)}
-                                >
-                                    <CopyIcon
-                                        {...IconProps(16)}
-                                        fill={colors.np_text}
-                                    />
-                                </TouchableOpacity>
-                            )}
-                        </View>
-                    </>
-                ) : (
-                    <>
-                        <View style={styles.np_bank_details}>
-                            <Text style={styles.np_account_type}>{label}</Text>
-                            <Text style={styles.np_bank_name}>{value}</Text>
-                        </View>
-
-                        <TouchableOpacity
-                            style={styles.np_copy_button}
-                            activeOpacity={0.8}
-                            onPress={() => handleCopy(value)}
-                        >
-                            <CopyIcon
-                                {...IconProps(18)}
-                                fill={colors.np_primary}
-                            />
-                        </TouchableOpacity>
-                    </>
-                )}
+                <View style={styles.np_bank_details}>
+                    <Text style={styles.np_account_type}>{label}</Text>
+                    <Text style={styles.np_bank_name}>{value}</Text>
+                </View>
+                <TouchableOpacity
+                    style={styles.np_copy_button}
+                    activeOpacity={0.8}
+                    onPress={() => handleCopy(value)}
+                >
+                    <CopyIcon {...IconProps(18)} fill={colors.np_primary} />
+                </TouchableOpacity>
             </View>
-
             {showDivider && <View style={styles.np_devider} />}
         </>
     );

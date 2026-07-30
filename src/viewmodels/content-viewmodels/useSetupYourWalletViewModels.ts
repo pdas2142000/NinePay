@@ -87,13 +87,14 @@ const useSetupYourWalletViewModels = () => {
      * This function is used to get the form data from the form.
      * @returns
      */
-    const { control, handleSubmit, watch } = useForm<SetupYourWalletFormValue>({
-        resolver: yupResolver(SetupYourWalletSchema),
-        mode: 'onChange', // form validation
-        context: {
-            isActive, // context data
-        },
-    });
+    const { control, handleSubmit, watch, setValue } =
+        useForm<SetupYourWalletFormValue>({
+            resolver: yupResolver(SetupYourWalletSchema),
+            mode: 'onChange', // form validation
+            context: {
+                isActive, // context data
+            },
+        });
 
     /**
      * This function is used to get the value of the gstin field from the form.
@@ -271,8 +272,8 @@ const useSetupYourWalletViewModels = () => {
     };
 
     // useEffect(() => {
-    //     setValue('business_name', 'Suva Enterprise Pvt. Ltd.');
-    //     setValue('bank_account_name', 'Suvajit Dey');
+    //     setValue('business_name', 'Pratik Enterprise Pvt. Ltd.');
+    //     setValue('bank_account_name', 'Pratik Kumar Das');
     //     setValue('bank_account_number', '125856785052');
     //     setValue('bank_name', 'State Bank of India');
     //     setValue('bank_branch_address', 'Park Street Branch');
