@@ -13,7 +13,6 @@ const useAirPayWebviewViewModel = () => {
             ?.trim() ?? '';
 
     const webViewRef = useRef<WebView>(null);
-
     const navigation = useNavigation<any>();
 
     const handleUrlChange = (url: string) => {
