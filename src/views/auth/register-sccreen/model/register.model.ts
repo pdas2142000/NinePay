@@ -193,3 +193,7 @@ export type NewUserRegisterPayloadType = {
     dateOfBirth: string;
     photoLink: string;
 };
+
+export interface TermAndConditionPdfResponse {
+    url: string;
+}

@@ -1,18 +1,20 @@
 /**React Imports */
-import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
 
 /*Local Import*/
-import { OtpScreenStyles as styles } from './styles';
 import { OtpBuilder } from '../../../components/forms/core';
 import { OtpScreenProps } from '@models/auth-models/otp.model';
+import useOtpViewModel from '@viewmodels/auth-viewmodels/useOtpViewModel';
 
 /**Components */
-import { InputForm } from '../../../components/forms/fields';
 import Button from '@comp/button/Button';
-import useOtpViewModel from '@viewmodels/auth-viewmodels/useOtpViewModel';
 import InfoBanner from '@comp/info-banner/InfoBanner';
+import { InputForm } from '../../../components/forms/fields';
 import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
+
+/**Styles */
+import { OtpScreenStyles as styles } from './styles';
 
 /**Main export*/
 const OtpScreen: React.FC<OtpScreenProps> = ({
@@ -20,9 +22,8 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
     isForgotPassword,
     isOtpLoading,
 }) => {
-    /**
-     * OTP ViewModel
-     */
+
+    /**OTP ViewModel*/
     const {
         control, // react hook form control
         timer, // otp resend timer

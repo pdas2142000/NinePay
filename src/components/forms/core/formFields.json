@@ -140,7 +140,7 @@
     },
     "OTP": {
         "otp": {
-            "label": "OTP*",
+            "label": "OTP",
             "placeholder": "enter OTP",
             "errors": {
                 "required": "OTP is required"
@@ -149,7 +149,7 @@
     },
     "Change_Passwprd": {
         "password": {
-            "label": "New Password*",
+            "label": "New Password",
             "placeholder": "enter password",
             "validation": {
                 "min": 8
@@ -161,7 +161,7 @@
             }
         },
         "confirm_password": {
-            "label": "Confirm Password*",
+            "label": "Confirm Password",
             "placeholder": "confirm password",
             "validation": {
                 "min": 8
@@ -175,14 +175,14 @@
     },
     "Set_New_Password": {
         "otp": {
-            "label": "OTP*",
+            "label": "OTP",
             "placeholder": "enter OTP",
             "errors": {
                 "required": "OTP is required"
             }
         },
         "password": {
-            "label": "New Password*",
+            "label": "New Password",
             "placeholder": "enter password",
             "validation": {
                 "min": 8
@@ -194,7 +194,7 @@
             }
         },
         "confirm_password": {
-            "label": "Confirm Password*",
+            "label": "Confirm Password",
             "placeholder": "confirm password",
             "validation": {
                 "min": 8
@@ -614,7 +614,7 @@
                 "valid": "Amount must contain only numbers"
             }
         },
-        "select_bank":{
+        "select_bank": {
             "label": "Select Bank",
             "placeholder": "Select a bank",
             "errors": {

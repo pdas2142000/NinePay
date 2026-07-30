@@ -7,12 +7,12 @@ import AuthLayout from '../../../components/layout/auth-layout';
 
 /*Main export*/
 const ForgotScreen: React.FC = () => {
-    
+
     return (
         <AuthLayout
             {...{
                 title: 'Forgot Your Password?',
-                subText: 'Enter your registered mobile number or User ID to receive an OTP and reset your password.',
+                subText: 'Enter your registered User ID or phone number to receive an OTP and reset your password.',
             }}
         >
             <ForgotForm />

@@ -1,3 +1,4 @@
+/** React Imports */
 import { ImageSourcePropType } from 'react-native';
 
 export interface DocumentReviewProps {

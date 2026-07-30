@@ -54,7 +54,7 @@ const SetRolesScreen: React.FC = () => {
                         <View style={styles.np_image_box}>
                             <ImageBox
                                 {...{
-                                    source: require('@images/role.jpg'),
+                                    source: require('@images/role.png'),
                                     resizeMode: 'cover',
                                 }}
                             />
