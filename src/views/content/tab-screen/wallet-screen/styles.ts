@@ -8,7 +8,10 @@ export const WalletScreenStyles = StyleSheet.create({
     np_content: {
         flex: 1,
         paddingHorizontal: spacing.md,
-        gap: ms(10),
+    },
+    np_info_box: {
+        marginTop: ms(18),
+        marginBottom: ms(2),
     },
     np_services_box: {
         flexDirection: 'row',

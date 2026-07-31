@@ -94,16 +94,6 @@ const PaymentStatusScreen: React.FC = () => {
                                 />
                             ))}
                         </View>
-                        {/* <InfoBanner
-                {...{
-                    isDesignParttenOne: true,
-                    title: 'HDFC Bank',
-                    subtext: '1236547895',
-                    isImage: true,
-                    imageUrl:
-                        'https://i.pinimg.com/736x/1e/b4/93/1eb49385575175ab7f541d7000273a1b.jpg',
-                }}
-            /> */}
                         {(status === 'SUCCESS' || status === 'FAILED') && (
                             <View style={styles.np_info_wrapper_box}>
                                 <InfoBanner
