@@ -18,11 +18,11 @@ import TermsAndConditions from '../../../../../components/modal-content/terms-an
 
 /**Styles */
 import { VerifyScreenstyles as styles } from './styles';
-import { colors, IconProps } from '../../../../../theme';
+import { colors } from '../../../../../theme';
+import InfoBanner from '@comp/info-banner/InfoBanner';
 
 /**Main Export */
 const VerifyScreen: React.FC = () => {
-
     const {
         onScroll,
         scrollRef,
@@ -74,21 +74,21 @@ const VerifyScreen: React.FC = () => {
                         },
                     )}
                 </View>
+                <InfoBanner
+                    {...{
+                        isDesignParttenOne: true,
+                        title: 'Your data is safe and private. We never share it with anyone.',
+                        bannerColor: colors.np_primary,
+                        Icon: ShieldIcon,
+                        iconSize: 25,
+                    }}
+                />
                 <Button
                     {...{
                         title: 'Continue',
                         onPress: FinalSubmit,
                     }}
                 />
-                <View style={styles.np_security_badge_wrapper}>
-                    <ShieldIcon
-                        {...IconProps(18)}
-                        fill={colors.np_primary}
-                    />
-                    <Text style={styles.np_security_badge_text}>
-                        Your information is encrypted and securely stored. We never share your data with third parties.
-                    </Text>
-                </View>
             </View>
             <ActionModal
                 {...{
