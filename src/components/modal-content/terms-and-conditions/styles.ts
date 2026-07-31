@@ -58,8 +58,7 @@ export const TermsAndConditionsStyles = StyleSheet.create({
         overflow: 'hidden',
     },
     np_webview: {
-        width: '100%',
-        height: '100%',
+        flex: 1,
         backgroundColor: colors.np_white,
     },
     np_loader: {

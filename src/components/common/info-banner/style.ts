@@ -62,4 +62,12 @@ export const InfoBannerStyles = StyleSheet.create({
         flexShrink: 1,
     },
     np_banner_text_box: { flexShrink: 1, gap: ms(2) },
+
+    //banner two
+    np_info_wrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(8),
+        flexShrink: 1,
+    },
 });

@@ -23,20 +23,15 @@ import { TermsAndConditionsStyles as styles } from './styles';
 
 /*Main Export*/
 const TermsAndConditions: React.FC = () => {
-
     const {
         isChecked,
         setIsChecked,
         onAgreementSubmit,
         isLoading,
         isTermAndConditionLoading,
-        termAndConditionPdf
-    } = useTermsAndConditionViewModel();
-
-    const pdfUrl = termAndConditionPdf?.url ?? '';
-    const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(
+        htmlContent,
         pdfUrl,
-    )}`;
+    } = useTermsAndConditionViewModel();
 
     return (
         <View style={styles.np_container}>
@@ -46,8 +41,10 @@ const TermsAndConditions: React.FC = () => {
                 <>
                     <View style={styles.np_webview_box}>
                         <WebView
-                            source={{ uri: viewerUrl }}
+                            source={{ html: htmlContent }}
                             style={styles.np_webview}
+                            showsVerticalScrollIndicator={false}
+                            showsHorizontalScrollIndicator={false}
                             javaScriptEnabled
                             domStorageEnabled
                             startInLoadingState
@@ -57,7 +54,10 @@ const TermsAndConditions: React.FC = () => {
                                 </View>
                             )}
                             onError={(error) => {
-                                console.log('WebView Error:', error.nativeEvent);
+                                console.log(
+                                    'WebView Error:',
+                                    error.nativeEvent,
+                                );
                             }}
                         />
                     </View>
@@ -89,7 +89,7 @@ const TermsAndConditions: React.FC = () => {
                         </Pressable>
                         <Button
                             {...{
-                                title: 'Continue',
+                                title: 'Final Submit',
                                 onPress: onAgreementSubmit,
                                 loading: isLoading,
                                 disabled: isLoading || !isChecked,
@@ -98,9 +98,11 @@ const TermsAndConditions: React.FC = () => {
                     </View>
                 </>
             ) : (
-                <Text style={styles.text}>
-                    Unable to load Terms & Conditions. Please try again.
-                </Text>
+                <>
+                    <Text style={styles.text}>
+                        Unable to load Terms & Conditions. Please try again.
+                    </Text>
+                </>
             )}
         </View>
     );

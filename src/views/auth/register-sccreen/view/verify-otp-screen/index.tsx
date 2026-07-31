@@ -2,6 +2,9 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 
+/**Icons */
+import CheckCircleIcon from '@assets/svgs/check-circle.svg';
+
 /**Local Import */
 import { OtpBuilder } from '@formsCore/form-builders';
 import { goBack } from '../../../../../navigation/navigationService';
@@ -14,13 +17,13 @@ import StatusButton from '@comp/status-button/StatusButton';
 import ContentLayout from '@layout/content-layout/ContentLayout';
 
 /**Styles */
-import { colors } from '../../../../../theme';
+import { colors, IconProps } from '../../../../../theme';
 import { VerifyOTPScreenStyles as styles } from './styles';
 
 /** Main Export */
 const VerifyOtpScreen: React.FC = () => {
 
-    const { onScroll, scrollRef, scrollY, headerText, subtext, otpControl, onSubmit, submitLoader, type, } =
+    const { onScroll, scrollRef, scrollY, headerText, subtext, otpControl, onSubmit, submitLoader, type, OTP_HELP_POINTS } =
         useVerifyOtpViewModel();
 
     return (
@@ -29,9 +32,9 @@ const VerifyOtpScreen: React.FC = () => {
                 onScroll: onScroll,
                 scrollY: scrollY,
                 scrollRef: scrollRef,
-                isScreenBack: true,
                 contentStyle: styles.np_container,
                 navBackType: 'VERIFY_OTP',
+                hideHeader: true,
             }}
         >
             <View style={styles.np_container_wrapper}>
@@ -62,6 +65,20 @@ const VerifyOtpScreen: React.FC = () => {
                         }}
                     />
                 </View>
+            </View>
+            <View style={styles.np_otp_help_card}>
+                <Text style={styles.np_otp_help_title}>
+                    Didn't receive the OTP?
+                </Text>
+                {OTP_HELP_POINTS.map((point, index) => (
+                    <View key={index} style={styles.np_otp_help_point_row}>
+                        <CheckCircleIcon
+                            {...IconProps(14)}
+                            fill={colors.np_primary}
+                        />
+                        <Text style={styles.np_otp_help_point_text}>{point}</Text>
+                    </View>
+                ))}
             </View>
         </ContentLayout>
     );

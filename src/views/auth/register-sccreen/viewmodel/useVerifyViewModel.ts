@@ -8,8 +8,16 @@ import { useAuthStore } from '../../../../store/auth/auth.store';
 import { handleApiError, maskPhoneNumber } from '../../../../utils';
 import { navigate } from '../../../../navigation/navigationService';
 import { useAuthActions } from '../../../../store/auth/auth.selector';
-import { VarificationFormValues, VerificationModelType, } from '../model/register.model';
-import { useAadharRegister, useEmailIdRegister, useMobileNumberRegister, usePanVerify, } from '../api/register.query';
+import {
+    VarificationFormValues,
+    VerificationModelType,
+} from '../model/register.model';
+import {
+    useAadharRegister,
+    useEmailIdRegister,
+    useMobileNumberRegister,
+    usePanVerify,
+} from '../api/register.query';
 
 /**Liabary */
 import { useForm } from 'react-hook-form';
@@ -18,7 +26,6 @@ import useScrollHandler from '@hooks/useScrollHandler';
 
 /** Main Export */
 const useVerifyViewModel = () => {
-
     const [verificationType, setVerificationType] =
         useState<VerificationModelType | null>(null);
     const [termModel, setTermModel] = useState<boolean>(false);
@@ -226,7 +233,7 @@ const useVerifyViewModel = () => {
     const FinalSubmit = () => {
         const { phone, email, aadhaar_number, pan_number } = formData;
         if (!phone || !email || !aadhaar_number || !pan_number) {
-            showToast('error', 'All fields are mandatory');
+            showToast('error', 'Please verify all fields to continue');
             return;
         }
         setTimeout(() => setTermModel(true), 500);

@@ -13,21 +13,29 @@ import Button from '@comp/button/Button';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
+import ShareIcon from '@svgs/share.svg';
 import RupeeCheck from '@svgs/rupee.svg';
 import DownloadIcon from '@svgs/download.svg';
 import CopyIcon from '@svgs/copy-outline.svg';
-import ShareIcon from '@svgs/share.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
 
 /**Styles */
 import { PaymentStatusScreenStyles as styles } from './styles';
 import { colors, IconProps } from '../../../../../theme';
 import InfoBanner from '@comp/info-banner/InfoBanner';
+import PaymentSuccessSkeleton from './payment-status-skeleton/PaymentStatusSkeleton';
 
 /**Main Export */
 const PaymentStatusScreen: React.FC = () => {
-    const { onScroll, scrollRef, scrollY, accountDetails, status, GoBack } =
-        usePaymentStatusViewmodel();
+    const {
+        onScroll,
+        scrollRef,
+        scrollY,
+        accountDetails,
+        status,
+        GoBack,
+        statusLoading,
+    } = usePaymentStatusViewmodel();
 
     return (
         <>
@@ -40,107 +48,113 @@ const PaymentStatusScreen: React.FC = () => {
                     hideHeader: true,
                 }}
             >
-                <View style={styles.np_container_wrapper}>
-                    <View style={styles.np_anim_box}>
-                        <AnimatedLottie
-                            {...{
-                                source:
-                                    status === 'success'
+                {statusLoading ? (
+                    <PaymentSuccessSkeleton />
+                ) : (
+                    <View style={styles.np_container_wrapper}>
+                        <View style={styles.np_anim_box}>
+                            <AnimatedLottie
+                                source={
+                                    status === 'SUCCESS'
                                         ? require('../../../../../assets/animation/trans_success.json')
-                                        : require('../../../../../assets/animation/trans-failed.json'),
-                            }}
-                        />
-                    </View>
-                    <View style={styles.np_text_box}>
-                        <Text style={styles.np_header_text}>
-                            {status === 'success'
-                                ? 'Payment Successful!'
-                                : 'Payment Failed'}
-                        </Text>
-                        <Text style={styles.np_text}>
-                            {status === 'success'
-                                ? `Your payment has beed processed${'\n'}successfully`
-                                : `Your payment could not be processed.${'\n'}Please try again.`}
-                        </Text>
-                    </View>
-                    <View style={styles.np_transaction_box}>
-                        {accountDetails.map((item, index) => (
-                            <AccountInfoRow
-                                key={item.label}
-                                {...{
-                                    item,
-                                    showDivider:
-                                        index !== accountDetails.length - 1,
-                                }}
+                                        : status === 'INITIATED' ||
+                                          status === 'PENDING'
+                                        ? require('../../../../../assets/animation/trans_pending.json')
+                                        : require('../../../../../assets/animation/trans-failed.json')
+                                }
                             />
-                        ))}
-                    </View>
-                    <View style={styles.np_info_wrapper_box}>
-                        <InfoBanner
-                            {...{
-                                isDesignParttenOne: true,
-                                title: 'HDFC Bank',
-                                subtext: '1236547895',
-                                isImage: true,
-                                imageUrl:
-                                    'https://i.pinimg.com/736x/1e/b4/93/1eb49385575175ab7f541d7000273a1b.jpg',
-                            }}
-                        />
-                        <InfoBanner
-                            {...{
-                                isDesignParttenOne: true,
-                                title:
-                                    status === 'success'
-                                        ? 'Your payment is safe and secure'
-                                        : 'Any deducted amount will be refunded within 3–7 business days.',
-                                bannerColor:
-                                    status === 'success'
-                                        ? colors.np_green
-                                        : colors.np_error,
-                                Icon:
-                                    status === 'success'
-                                        ? ShieldCheckIcon
-                                        : InfoIcon,
-                                iconSize: 25,
-                            }}
-                        />
-                    </View>
+                        </View>
+                        <View style={styles.np_text_box}>
+                            <Text style={styles.np_header_text}>
+                                {status === 'SUCCESS'
+                                    ? 'Payment Successful!'
+                                    : status === 'INITIATED' ||
+                                      status === 'PENDING'
+                                    ? 'Payment Pending'
+                                    : 'Payment Failed'}
+                            </Text>
+                            <Text style={styles.np_text}>
+                                {status === 'SUCCESS'
+                                    ? `Your payment has beed processed${'\n'}successfully`
+                                    : status === 'INITIATED' ||
+                                      status === 'PENDING'
+                                    ? `Payment initiated! Please wait while we${'\n'}process your transaction`
+                                    : `Your payment could not be processed.${'\n'}Please try again.`}
+                            </Text>
+                        </View>
+                        <View style={styles.np_transaction_box}>
+                            {accountDetails.map((item, index) => (
+                                <AccountInfoRow
+                                    key={item.label}
+                                    {...{
+                                        item,
+                                        showDivider:
+                                            index !== accountDetails.length - 1,
+                                    }}
+                                />
+                            ))}
+                        </View>
+                        {(status === 'SUCCESS' || status === 'FAILED') && (
+                            <View style={styles.np_info_wrapper_box}>
+                                <InfoBanner
+                                    {...{
+                                        isDesignParttenOne: true,
+                                        title:
+                                            status === 'SUCCESS'
+                                                ? 'Your payment is safe and secure'
+                                                : 'Any deducted amount will be refunded within 3–7 business days.',
+                                        bannerColor:
+                                            status === 'SUCCESS'
+                                                ? colors.np_green
+                                                : colors.np_error,
+                                        Icon:
+                                            status === 'SUCCESS'
+                                                ? ShieldCheckIcon
+                                                : InfoIcon,
+                                        iconSize: 25,
+                                    }}
+                                />
+                            </View>
+                        )}
 
-                    <View style={styles.np_action_button_box}>
-                        <TouchableOpacity style={[styles.np_action_button]}>
-                            <View style={styles.np_action_icon_box}>
-                                <DownloadIcon
-                                    {...IconProps(22)}
-                                    fill={colors.np_primary}
-                                />
-                            </View>
-                            <Text style={styles.np_action_button_text}>
-                                Download Invoice
-                            </Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity style={styles.np_action_button}>
-                            <View style={styles.np_action_icon_box}>
-                                <ShareIcon
-                                    {...IconProps(18)}
-                                    fill={colors.np_primary}
-                                />
-                            </View>
-                            <Text style={styles.np_action_button_text}>
-                                Share Invoice
-                            </Text>
-                        </TouchableOpacity>
+                        <View style={styles.np_action_button_box}>
+                            <TouchableOpacity style={[styles.np_action_button]}>
+                                <View style={styles.np_action_icon_box}>
+                                    <DownloadIcon
+                                        {...IconProps(22)}
+                                        fill={colors.np_primary}
+                                    />
+                                </View>
+                                <Text style={styles.np_action_button_text}>
+                                    Download Invoice
+                                </Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity style={styles.np_action_button}>
+                                <View style={styles.np_action_icon_box}>
+                                    <ShareIcon
+                                        {...IconProps(18)}
+                                        fill={colors.np_primary}
+                                    />
+                                </View>
+                                <Text style={styles.np_action_button_text}>
+                                    Share Invoice
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
                     </View>
-                </View>
+                )}
             </ContentLayout>
-            <View style={styles.np_button_box}>
-                <Button
-                    {...{
-                        title: 'Done',
-                        onPress: GoBack,
-                        topMargin: 0,
-                    }}
-                />
-            </View>
+            {!statusLoading && (
+                <View style={styles.np_button_box}>
+                    <Button
+                        {...{
+                            title: 'Done',
+                            onPress: GoBack,
+                            topMargin: 0,
+                        }}
+                    />
+                </View>
+            )}
         </>
     );
 };
@@ -161,8 +175,11 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                             <RupeeCheck
                                 {...IconProps(11)}
                                 fill={
-                                    item.status === 'success'
+                                    item.status === 'SUCCESS'
                                         ? colors.np_green
+                                        : item.status === 'INITIATED' ||
+                                          item.status === 'PENDING'
+                                        ? colors.np_orange
                                         : colors.np_error
                                 }
                             />
@@ -173,9 +190,12 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                                 styles.np_status_value,
                                 {
                                     color:
-                                        item.status === 'success'
+                                        item.status === 'SUCCESS'
                                             ? colors.np_green
-                                            : item.status === 'failed'
+                                            : item.status === 'PENDING' ||
+                                              item.status === 'INITIATED'
+                                            ? colors.np_orange
+                                            : item.status === 'FAILED'
                                             ? colors.np_error
                                             : colors.np_text,
                                 },

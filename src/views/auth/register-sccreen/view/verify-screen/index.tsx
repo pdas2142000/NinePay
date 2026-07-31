@@ -2,9 +2,12 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 
+/**Icons */
+import ShieldIcon from '@assets/svgs/shield-check.svg';
+
 /**Local Import */
-import useVerifyViewModel from '../../viewmodel/useVerifyViewModel';
 import { VerificationFieldsBuilder } from '../../RegisterBuilder';
+import useVerifyViewModel from '../../viewmodel/useVerifyViewModel';
 
 /**Components */
 import Button from '@comp/button/Button';
@@ -15,10 +18,11 @@ import TermsAndConditions from '../../../../../components/modal-content/terms-an
 
 /**Styles */
 import { VerifyScreenstyles as styles } from './styles';
+import { colors } from '../../../../../theme';
+import InfoBanner from '@comp/info-banner/InfoBanner';
 
 /**Main Export */
 const VerifyScreen: React.FC = () => {
-
     const {
         onScroll,
         scrollRef,
@@ -48,7 +52,7 @@ const VerifyScreen: React.FC = () => {
                         Verify Personal Information
                     </Text>
                     <Text style={styles.np_sub_header_text}>
-                       This helps us keep your account safe and secure.
+                        This helps us keep your account safe and secure.
                     </Text>
                 </View>
                 <View style={styles.np_form_wrapper}>
@@ -70,6 +74,15 @@ const VerifyScreen: React.FC = () => {
                         },
                     )}
                 </View>
+                <InfoBanner
+                    {...{
+                        isDesignParttenOne: true,
+                        title: 'Your data is safe and private. We never share it with anyone.',
+                        bannerColor: colors.np_primary,
+                        Icon: ShieldIcon,
+                        iconSize: 25,
+                    }}
+                />
                 <Button
                     {...{
                         title: 'Continue',

@@ -2,9 +2,8 @@
 import { Dimensions, StyleSheet } from 'react-native';
 
 /*Local Import*/
-import { colors, fonts, ms, spacing } from '../../../../theme';
-
 const { height } = Dimensions.get('window');
+import { colors, fonts, ms, spacing } from '../../../../theme';
 
 export const WelcomeScreenStyles = StyleSheet.create({
     np_container: {
@@ -25,9 +24,6 @@ export const WelcomeScreenStyles = StyleSheet.create({
         height: '100%',
         resizeMode: 'cover',
     },
-    np_stater_text_container: {
-        gap: ms(10),
-    },
     np_stater_header: {
         fontFamily: fonts.Font_700,
         color: colors.np_white,
@@ -37,6 +33,7 @@ export const WelcomeScreenStyles = StyleSheet.create({
         fontFamily: fonts.Font_400,
         fontSize: ms(14),
         color: colors.np_white,
+        marginTop: ms(3),
     },
     np_btn: {
         borderWidth: ms(1),
@@ -50,23 +47,25 @@ export const WelcomeScreenStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         gap: ms(5),
-        marginTop: ms(8),
-        justifyContent: 'center',
+        marginTop: ms(20),
+        justifyContent: 'space-between',
     },
     np_btn_text: {
-        fontFamily: fonts.Font_600,
+        fontFamily: fonts.Font_700,
         fontSize: ms(14),
-        color: colors.np_text,
+        color: colors.np_primary,
+        marginLeft: ms(10),
     },
     np_btn_icon: {
-        width: ms(30),
-        height: ms(30),
+        width: ms(35),
+        height: ms(35),
         backgroundColor: colors.np_primary,
         borderRadius: ms(100),
         alignItems: 'center',
         justifyContent: 'center',
         elevation: 3,
         shadowColor: colors.np_black,
+        marginRight: ms(2),
     },
     np_content_container: {
         flexGrow: 1,
@@ -79,6 +78,6 @@ export const WelcomeScreenStyles = StyleSheet.create({
         textAlign: 'center',
         fontFamily: fonts.Font_500,
         fontSize: ms(13),
-        color: colors.np_white + 'D9',
+        color: colors.np_white + 'BF',
     },
 });

@@ -11,6 +11,7 @@ interface RoleType {
     id: string;
     value: string;
 }
+
 export const Role: RoleType[] = [
     { id: 'RETAILER', value: 'Retailer' },
     { id: 'DISTRIBUTOR', value: 'Distributor' },

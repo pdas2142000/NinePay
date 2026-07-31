@@ -10,11 +10,17 @@ import Transactions from './transactions/Transactions';
 import useWalletInfoViewModel from '@viewmodels/content-viewmodels/wallet/useWalletInfoViewModel';
 import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
 import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
+import { colors } from '../../../../theme';
+import { navigate } from '../../../../navigation/navigationService';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 import AppFooter from '@comp/app-footer/AppFooter';
 import InternalError from '@comp/internal-error/InternalError';
+import InfoBanner from '@comp/info-banner/InfoBanner';
+
+/**Icons */
+import TrackIcon from '@svgs/track.svg';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
@@ -54,9 +60,21 @@ const WalletScreen: React.FC = () => {
                 ) : isWalletApproved ? (
                     <View style={styles.np_content}>
                         <WalletInfoCard />
-                        {/* Services Cards */}
                         <ServiceCard />
-                        {/* Transactions */}
+                        <View style={styles.np_info_box}>
+                            <InfoBanner
+                                {...{
+                                    isDesignParttenTwo: true,
+                                    title: 'Track the status of all your requests in one place.',
+                                    bannerColor: colors.np_primary,
+                                    Icon: TrackIcon,
+                                    iconSize: 20,
+                                    onClickBanner: () => {
+                                        navigate('TrackRequestScreen');
+                                    },
+                                }}
+                            />
+                        </View>
                         <Transactions
                             {...{
                                 updatedTransactionHistory,
@@ -64,8 +82,6 @@ const WalletScreen: React.FC = () => {
                                 transactionHistoryData,
                             }}
                         />
-
-                        {/* App Footer */}
                         <AppFooter />
                     </View>
                 ) : (

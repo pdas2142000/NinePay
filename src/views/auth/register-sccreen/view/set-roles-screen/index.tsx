@@ -17,8 +17,8 @@ import { SetRolesStyles as styles } from './styles';
 
 /** Main Export */
 const SetRolesScreen: React.FC = () => {
-    const { onScroll, scrollRef, scrollY, roleControl, onSubmit } =
-        useSetRoleViewModel();
+
+    const { onScroll, scrollRef, scrollY, roleControl, onSubmit } =useSetRoleViewModel();
 
     return (
         <ContentLayout
@@ -61,7 +61,7 @@ const SetRolesScreen: React.FC = () => {
                         </View>
                         <View style={styles.np_text_box}>
                             <Text
-                                style={[styles.np_header_text, styles.np_text]}
+                                style={[styles.np_role_header_text, styles.np_text]}
                             >
                                 Select Your Role to Get Started
                             </Text>

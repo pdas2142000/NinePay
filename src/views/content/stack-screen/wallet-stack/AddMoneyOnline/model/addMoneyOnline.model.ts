@@ -37,7 +37,7 @@ export type AirpayWebviewRouteProp = RouteProp<
     'AirpayWebview'
 >;
 
-interface QuickAmount {
+export interface QuickAmount {
     id: string;
     amount?: number;
     title?: string;

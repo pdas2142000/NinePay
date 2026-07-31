@@ -158,10 +158,11 @@ export const NewUserAgreeDeclarationApi = async (
  * @param data
  * @returns
  */
-export const TermAndConditionPdfApi = async (): Promise<TermAndConditionPdfResponse> => {
-    return makeRequest<TermAndConditionPdfResponse>({
-        service: 'wallet',
-        method: 'get',
-        url: '/api/v1/sign-up/terms-and-conditions',
-    });
-};
+export const TermAndConditionPdfApi =
+    async (): Promise<TermAndConditionPdfResponse> => {
+        return makeRequest<TermAndConditionPdfResponse>({
+            service: 'wallet',
+            method: 'get',
+            url: 'api/v1/public/terms-and-conditions/presigned-url',
+        });
+    };

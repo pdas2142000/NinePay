@@ -1,27 +1,28 @@
-import { yupResolver } from '@hookform/resolvers/yup';
+/**React Imports */
+import { useEffect, useState } from 'react';
+
+/**Liabary */
 import { useForm } from 'react-hook-form';
-import { OnlineAddMoneySchema } from '../schema';
+import { yupResolver } from '@hookform/resolvers/yup';
 import useScrollHandler from '@hooks/useScrollHandler';
-import { RechargeWalletOnlineformValue } from '../model/addMoneyOnline.model';
+
+/**Local Import */
+import {
+    QuickAmount,
+    RechargeWalletOnlineformValue,
+} from '../model/addMoneyOnline.model';
+import { OnlineAddMoneySchema } from '../schema';
+import { useAuth } from '@context/auth-context/AuthContext';
+import { useAirpayInitial } from '../api/addMoneyOnline.query';
+import { navigate } from '../../../../../../navigation/navigationService';
+
+/**Icons */
 import BoltIcon from '@svgs/wallet/bolt.svg';
-import RocketLunchIcon from '@svgs/wallet/rocket-lunch.svg';
+import EditIcon from '@svgs/wallet/edit.svg';
 import StarIcon from '@svgs/wallet/star.svg';
 import CrownIcon from '@svgs/wallet/crown.svg';
 import CoinIcon from '@svgs/wallet/wallet.svg';
-import EditIcon from '@svgs/wallet/edit.svg';
-import { useEffect, useState } from 'react';
-import { useAirpayInitial } from '../api/addMoneyOnline.query';
-import { useAuth } from '@context/auth-context/AuthContext';
-import { navigate } from '../../../../../../navigation/navigationService';
-
-type QuickAmount = {
-    id: string;
-    amount?: number;
-    title?: string;
-    icon: React.FC<any>;
-    size: number;
-    isCustom?: boolean;
-};
+import RocketLunchIcon from '@svgs/wallet/rocket-lunch.svg';
 
 export const QUICK_AMOUNTS: QuickAmount[] = [
     {
@@ -74,7 +75,7 @@ const AddMoneyOnlineViewModel = () => {
             resolver: yupResolver(OnlineAddMoneySchema), // form validation
             mode: 'onChange', // form validation
             defaultValues: {
-                amount: '2',
+                amount: '10',
             },
         });
 

@@ -11,15 +11,16 @@ export const VerifyOTPScreenStyles = StyleSheet.create({
     },
     np_container_wrapper: {
         flex: 1,
+        marginTop: ms(20),
     },
     np_content_header: {
         marginTop: ms(5),
         gap: ms(2),
     },
     np_header_text: {
-        color: colors.np_text,
+        color: colors.np_black,
         fontFamily: haddingFonts.Font_600,
-        fontSize: ms(20),
+        fontSize: ms(23),
     },
     np_sub_header_text: {
         color: colors.np_gray,
@@ -30,5 +31,35 @@ export const VerifyOTPScreenStyles = StyleSheet.create({
     np_form_wrapper: {
         flexGrow: 1,
         paddingTop: ms(20),
+    },
+    np_button_wrapper: {
+        width: '100%',
+        marginTop: ms(24),
+        gap: ms(12),
+    },
+    np_otp_help_card: {
+        marginTop: ms(28),
+        padding: ms(16),
+        borderRadius: ms(16),
+        backgroundColor: colors.np_primary + '08',
+        gap: ms(10),
+    },
+    np_otp_help_title: {
+        color: colors.np_black,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(14),
+        marginBottom: ms(2),
+    },
+    np_otp_help_point_row: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        gap: ms(8),
+    },
+    np_otp_help_point_text: {
+        flex: 1,
+        color: colors.np_gray,
+        fontFamily: fonts.Font_500,
+        fontSize: ms(12.5),
+        lineHeight: ms(17),
     },
 });

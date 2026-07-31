@@ -17,9 +17,9 @@ export const VerifyScreenstyles = StyleSheet.create({
         gap: ms(2),
     },
     np_header_text: {
-        color: colors.np_text,
+        color: colors.np_black,
         fontFamily: haddingFonts.Font_600,
-        fontSize: ms(20),
+        fontSize: ms(23),
     },
     np_sub_header_text: {
         color: colors.np_gray,

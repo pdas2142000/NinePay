@@ -50,19 +50,19 @@ export const AccountMenuData = [
             navigate('NotificationScreen');
         },
     },
-    {
-        id: 3,
-        menu: 'Documents',
-        size: ms(14),
-        icon: DocumentIcon,
-        isLine: true,
-        navIcon: true,
-        type: 'document',
+    // {
+    //     id: 3,
+    //     menu: 'Documents',
+    //     size: ms(14),
+    //     icon: DocumentIcon,
+    //     isLine: true,
+    //     navIcon: true,
+    //     type: 'document',
 
-        onClickButton: () => {
-            navigate('DocumentScreen');
-        },
-    },
+    //     onClickButton: () => {
+    //         navigate('DocumentScreen');
+    //     },
+    // },
     {
         id: 4,
         menu: 'App Lock',

@@ -1,4 +1,5 @@
 /**React Imports */
+import React, { useState } from 'react';
 import {
     View,
     Text,
@@ -9,23 +10,24 @@ import {
     ActivityIndicator,
 } from 'react-native';
 
-import React, { useState } from 'react';
-
-/*Local Import*/
-import { InputFormStyles as styles } from './styles';
-import Formfields from '../../core/formFields.json';
-import { colors, IconProps, isTab, ms } from '../../../../theme';
+/*Icons*/
+import EyeIcon from '@svgs/eye.svg';
+import EyeSlashIcon from '@svgs/eye_slash.svg';
+import VerifyCheckIcon from '@svgs/verify_check.svg';
 
 /**Liabary */
 import { Controller } from 'react-hook-form';
 
-/*Icons*/
-import EyeIcon from '@svgs/eye.svg';
-import EyeSlashIcon from '@svgs/eye_slash.svg';
-
+/*Local Import*/
+import Formfields from '../../core/formFields.json';
 import { useAuthScreen } from '../../../../store/auth/auth.selector';
-import VerifyCheckIcon from '@svgs/verify_check.svg';
+
+/**Components */
 import Spinner from '@comp/spinner/Spinner';
+
+/**Styles */
+import { InputFormStyles as styles } from './styles';
+import { colors, IconProps, isTab, ms } from '../../../../theme';
 
 /*Types*/
 interface CustomInputProps {
@@ -69,7 +71,6 @@ export const InputForm: React.FC<CustomInputProps> = ({
     openVerifyModal,
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
-    const [isFocused, setIsFocused] = useState(false);
     const { formData } = useAuthScreen();
 
     const Fields: Record<string, any> = Formfields;
@@ -92,7 +93,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 {FieldName?.label}
                                 {required && <Text style={styles.np_required_star}>*</Text>}
                                 {`${name === 'transaction_id' &&
-                                        mode === 'CHEQUE' ? '/ cheque number' : ''
+                                    mode === 'CHEQUE' ? '/ cheque number' : ''
                                     }`}
                                 <Text />
                                 <Text style={{ color: colors.np_gray }}>
@@ -147,11 +148,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 ]}
                                 placeholder={FieldName?.placeholder || ''}
                                 value={value || ''}
-                                onFocus={() => setIsFocused(true)}
-                                onBlur={() => {
-                                    setIsFocused(false);
-                                    onBlur();
-                                }}
+                                onBlur={onBlur}
                                 onChangeText={(text) => {
                                     if (name === 'pincode') {
                                         const formattedText = text.replace(
@@ -226,7 +223,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     <TouchableOpacity
                                         style={styles.np_verify_btn}
                                         onPress={openVerifyModal}
-                                        disabled={!isFocused}
+                                        disabled={!value || isLoading}
                                         activeOpacity={0.7}
                                     >
                                         {isLoading ? (
@@ -239,7 +236,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                             <Text
                                                 style={[
                                                     styles.np_verify_btn_text,
-                                                    isFocused && {
+                                                    !!value && {
                                                         color: colors.np_primary,
                                                     },
                                                 ]}
