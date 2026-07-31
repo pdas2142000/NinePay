@@ -10,7 +10,7 @@ import {
 } from '@models/content-models/history/history.modal';
 import { colors, IconProps } from '../../../../../theme';
 import {
-    dateFormatter,
+    formatDate,
     formatWithCommas,
     timeFormatter,
 } from '../../../../../utils';
@@ -45,7 +45,7 @@ const Transactions: React.FC<TransactionsProps> = ({
             <View style={styles.np_transactions_box}>
                 <ListHeader
                     {...{
-                        title: 'Recent Transactions',
+                        title: 'Successful Transactions',
                         onPress: () => {
                             navigate('HistoryScreen');
                         },
@@ -125,7 +125,10 @@ const Transactions: React.FC<TransactionsProps> = ({
                                     </View>
                                     <View style={styles.np_issue_box}>
                                         <Text style={styles.np_issue_date_time}>
-                                            {dateFormatter(item?.createdAt)}
+                                            {formatDate(
+                                                item?.createdAt,
+                                                'Do MMM YYYY',
+                                            )}
                                         </Text>
                                         <View style={styles.np_dot} />
                                         <Text style={styles.np_issue_date_time}>
@@ -140,36 +143,6 @@ const Transactions: React.FC<TransactionsProps> = ({
                     itemSpacing={15}
                 />
             </DataStateWrapper>
-            {/* {transactionHistoryLoading ? (
-                <LoaderBox />
-            ) : (transactionHistoryData?.data?.length ?? 0) > 0 ? (
-                <View style={styles.np_transactions_list_container}>
-                    {transactionHistoryData?.data
-                        ?.slice(0, 5)
-                        ?.map((item, index) => {
-                            return (
-                                <AnimateView
-                                    key={index}
-                                    translateY={20}
-                                    opacityValue={1}
-                                    initialScale={0.96}
-                                    scale={1}
-                                    duration={450}
-                                    delay={index * 100}
-                                >
-                                    
-                                    <Text>helo</Text>
-                                </AnimateView>
-                            );
-                        })}
-                </View>
-            ) : (
-                <NotFound
-                    {...{
-                        title: 'No transactions found. Your transaction history will appear here once transactions are available',
-                    }}
-                />
-            )} */}
         </>
     );
 };

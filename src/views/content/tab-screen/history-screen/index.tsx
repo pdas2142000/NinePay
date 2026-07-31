@@ -8,11 +8,7 @@ import useHistoryScreenViewModel from '@viewmodels/content-viewmodels/history/us
 import { colors, IconProps } from '../../../../theme';
 import HistorySkeleton from './history-skeleton/HistorySkeleton';
 import { navigate } from '../../../../navigation/navigationService';
-import {
-    dateFormatter,
-    formatWithCommas,
-    timeFormatter,
-} from '../../../../utils';
+import { formatDate, formatWithCommas, timeFormatter } from '../../../../utils';
 
 /**Components */
 import HistoryFilterContent from '../../../../components/modal-content/history-filter-content/HistoryFilterContent';
@@ -184,8 +180,9 @@ const HistoryScreen: React.FC = () => {
                                                             styles.np_issue_date_time
                                                         }
                                                     >
-                                                        {dateFormatter(
+                                                        {formatDate(
                                                             item?.createdAt,
+                                                            'Do MMM YYYY',
                                                         )}
                                                     </Text>
                                                     <View
