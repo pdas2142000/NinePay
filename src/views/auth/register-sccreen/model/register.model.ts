@@ -7,17 +7,11 @@ import { Control } from 'react-hook-form';
 
 /**-------------------------------------------------Types( Request & Response )------------------------------- */
 
-export const OTP_HELP_POINTS = [
-    'Make sure the mobile number you entered is correct',
-    'Check your network signal or Wi-Fi connection',
-    'SMS delivery may take a few moments — please wait',
-    'Entered the wrong number? Tap "Go Back" to re-enter it',
-];
-
 interface RoleType {
     id: string;
     value: string;
 }
+
 export const Role: RoleType[] = [
     { id: 'RETAILER', value: 'Retailer' },
     { id: 'DISTRIBUTOR', value: 'Distributor' },

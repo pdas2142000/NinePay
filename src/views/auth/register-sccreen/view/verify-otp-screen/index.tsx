@@ -7,7 +7,6 @@ import CheckCircleIcon from '@assets/svgs/check-circle.svg';
 
 /**Local Import */
 import { OtpBuilder } from '@formsCore/form-builders';
-import { OTP_HELP_POINTS } from '../../model/register.model';
 import { goBack } from '../../../../../navigation/navigationService';
 import useVerifyOtpViewModel from '../../viewmodel/useVerifyOtpViewModel';
 
@@ -24,7 +23,7 @@ import { VerifyOTPScreenStyles as styles } from './styles';
 /** Main Export */
 const VerifyOtpScreen: React.FC = () => {
 
-    const { onScroll, scrollRef, scrollY, headerText, subtext, otpControl, onSubmit, submitLoader, type, } =
+    const { onScroll, scrollRef, scrollY, headerText, subtext, otpControl, onSubmit, submitLoader, type, OTP_HELP_POINTS } =
         useVerifyOtpViewModel();
 
     return (
@@ -33,9 +32,9 @@ const VerifyOtpScreen: React.FC = () => {
                 onScroll: onScroll,
                 scrollY: scrollY,
                 scrollRef: scrollRef,
-                isScreenBack: true,
                 contentStyle: styles.np_container,
                 navBackType: 'VERIFY_OTP',
+                hideHeader: true,
             }}
         >
             <View style={styles.np_container_wrapper}>
