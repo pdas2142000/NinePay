@@ -17,9 +17,9 @@ export const VerifyScreenstyles = StyleSheet.create({
         gap: ms(2),
     },
     np_header_text: {
-        color: colors.np_text,
+        color: colors.np_black,
         fontFamily: haddingFonts.Font_600,
-        fontSize: ms(20),
+        fontSize: ms(24),
     },
     np_sub_header_text: {
         color: colors.np_gray,
@@ -30,5 +30,17 @@ export const VerifyScreenstyles = StyleSheet.create({
     np_form_wrapper: {
         flexGrow: 1,
         paddingTop: ms(20),
+    },
+    np_security_badge_wrapper: {
+        gap: ms(10),
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: ms(10),
+    },
+    np_security_badge_text: {
+        color: colors.np_gray,
+        fontFamily: fonts.Font_500,
+        fontSize: ms(12),
+        flex: 1,
     },
 });

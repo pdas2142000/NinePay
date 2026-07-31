@@ -17,13 +17,18 @@ export const SetRolesStyles = StyleSheet.create({
         gap: ms(2),
     },
     np_header_text: {
-        color: colors.np_text,
+        color: colors.np_black,
+        fontFamily: haddingFonts.Font_600,
+        fontSize: ms(24),
+    },
+    np_role_header_text: {
+        color: colors.np_primary,
         fontFamily: haddingFonts.Font_600,
         fontSize: ms(20),
     },
     np_sub_header_text: {
         color: colors.np_gray,
-        fontFamily: fonts.Font_500,
+        fontFamily: fonts.Font_400,
         fontSize: ms(14),
         lineHeight: ms(18),
     },

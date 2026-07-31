@@ -2,8 +2,12 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 
+/**Icons */
+import CheckCircleIcon from '@assets/svgs/check-circle.svg';
+
 /**Local Import */
 import { OtpBuilder } from '@formsCore/form-builders';
+import { OTP_HELP_POINTS } from '../../model/register.model';
 import { goBack } from '../../../../../navigation/navigationService';
 import useVerifyOtpViewModel from '../../viewmodel/useVerifyOtpViewModel';
 
@@ -14,7 +18,7 @@ import StatusButton from '@comp/status-button/StatusButton';
 import ContentLayout from '@layout/content-layout/ContentLayout';
 
 /**Styles */
-import { colors } from '../../../../../theme';
+import { colors, IconProps } from '../../../../../theme';
 import { VerifyOTPScreenStyles as styles } from './styles';
 
 /** Main Export */
@@ -62,6 +66,20 @@ const VerifyOtpScreen: React.FC = () => {
                         }}
                     />
                 </View>
+            </View>
+            <View style={styles.np_otp_help_card}>
+                <Text style={styles.np_otp_help_title}>
+                    Didn't receive the OTP?
+                </Text>
+                {OTP_HELP_POINTS.map((point, index) => (
+                    <View key={index} style={styles.np_otp_help_point_row}>
+                        <CheckCircleIcon
+                            {...IconProps(14)}
+                            fill={colors.np_primary}
+                        />
+                        <Text style={styles.np_otp_help_point_text}>{point}</Text>
+                    </View>
+                ))}
             </View>
         </ContentLayout>
     );

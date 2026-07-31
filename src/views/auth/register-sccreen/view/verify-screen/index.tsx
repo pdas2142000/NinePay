@@ -2,9 +2,12 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 
+/**Icons */
+import ShieldIcon from '@assets/svgs/shield-check.svg';
+
 /**Local Import */
-import useVerifyViewModel from '../../viewmodel/useVerifyViewModel';
 import { VerificationFieldsBuilder } from '../../RegisterBuilder';
+import useVerifyViewModel from '../../viewmodel/useVerifyViewModel';
 
 /**Components */
 import Button from '@comp/button/Button';
@@ -15,6 +18,7 @@ import TermsAndConditions from '../../../../../components/modal-content/terms-an
 
 /**Styles */
 import { VerifyScreenstyles as styles } from './styles';
+import { colors, IconProps } from '../../../../../theme';
 
 /**Main Export */
 const VerifyScreen: React.FC = () => {
@@ -48,7 +52,7 @@ const VerifyScreen: React.FC = () => {
                         Verify Personal Information
                     </Text>
                     <Text style={styles.np_sub_header_text}>
-                       This helps us keep your account safe and secure.
+                        This helps us keep your account safe and secure.
                     </Text>
                 </View>
                 <View style={styles.np_form_wrapper}>
@@ -76,6 +80,15 @@ const VerifyScreen: React.FC = () => {
                         onPress: FinalSubmit,
                     }}
                 />
+                <View style={styles.np_security_badge_wrapper}>
+                    <ShieldIcon
+                        {...IconProps(18)}
+                        fill={colors.np_primary}
+                    />
+                    <Text style={styles.np_security_badge_text}>
+                        Your information is encrypted and securely stored. We never share your data with third parties.
+                    </Text>
+                </View>
             </View>
             <ActionModal
                 {...{
