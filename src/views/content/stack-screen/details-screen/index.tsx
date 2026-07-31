@@ -16,6 +16,7 @@ import PreviewImageBox from '../../../../components/modal-content/preview-image-
 import DetailsSkeleton from './details-skeleton/DetailsSkeleton';
 import NotFound from '@comp/not-found/NotFound';
 import DataStateWrapper from '@comp/view-state/ViewState';
+import { formatText } from '../../../../utils';
 
 const DetailsScreen: React.FC = () => {
     const {
@@ -32,7 +33,6 @@ const DetailsScreen: React.FC = () => {
         singleDocumentData,
         isPending,
         openModal,
-        extractArratDocument,
         documentId,
         WalletInfo,
         isDetailsLoading,
@@ -77,10 +77,6 @@ const DetailsScreen: React.FC = () => {
                             <PersonalDetails
                                 {...{
                                     userResponseData,
-                                    isPending,
-                                    openModal,
-                                    extractArratDocument,
-                                    documentId,
                                 }}
                             />
                         ) : (
@@ -100,7 +96,7 @@ const DetailsScreen: React.FC = () => {
                 {...{
                     isModalVisible: isDocumentReviewModal,
                     setIsModalVisible: setIsDocumentReviewModal,
-                    header: selectedItem?.lable,
+                    header: formatText(selectedItem?.documentType),
                     onCloseModal: () => setIsDocumentReviewModal(false),
                     isModalCenter: true,
                 }}

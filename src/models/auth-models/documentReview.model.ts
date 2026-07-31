@@ -12,6 +12,7 @@ export interface DocumentDataType {
     image: ImageSourcePropType;
     reviewImage: ImageSourcePropType;
     documentId?: string;
+    documentType: string;
 }
 
 export type UploadDocumentType = {

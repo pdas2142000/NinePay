@@ -1,29 +1,20 @@
 /**React Imports */
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text } from 'react-native';
 import React from 'react';
 
 /**Local Imports */
 import { extendedReviewData } from '@models/auth-models/documentReview.model';
 import { DetailsScreenStyles as styles } from '../styles';
 import { IconProps, colors, ms } from '../../../../../theme';
-import { formatText } from '../../../../../utils';
+import { dateFormatter, formatText } from '../../../../../utils';
 import { PersonalDetailsProps } from '@models/content-models/details/details.model';
 
-/**Components */
-import ImageBox from '@comp/image-box/ImageBox';
-import Spinner from '@comp/spinner/Spinner';
-
 /**Icon */
-import EyeIcon from '@svgs/eye.svg';
-import { DocumentData, userInfo } from '../helper';
+import { userInfo } from '../helper';
 import ListHeader from '@comp/list-header/ListHeader';
 
 const PersonalDetails: React.FC<PersonalDetailsProps> = ({
     userResponseData,
-    isPending,
-    openModal,
-    extractArratDocument,
-    documentId,
 }) => {
     const Data = userResponseData as extendedReviewData;
 
@@ -87,14 +78,21 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                     />
                 </View>
                 <View style={styles.np_document_review_body_info}>
-                    <UserInfoBox
-                        label={'Address'}
-                        value={formatText(Data?.fullAddress) ?? 'N/A'}
-                    />
+                    {Data?.displayId && (
+                        <UserInfoBox
+                            label={'ID'}
+                            value={Data?.displayId ?? 'N/A'}
+                        />
+                    )}
                     {Data?.dateOfBirth && (
                         <UserInfoBox
                             label={'Date of Birth'}
-                            value={formatText(Data?.dateOfBirth) ?? 'N/A'}
+                            value={
+                                dateFormatter(
+                                    Data?.dateOfBirth,
+                                    'Do MMM YYYY',
+                                ) ?? 'N/A'
+                            }
                         />
                     )}
                     {Data?.gender && (
@@ -104,69 +102,10 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                         />
                     )}
                 </View>
-            </View>
-            <View style={{ marginTop: ms(20), marginBottom: ms(10) }}>
-                <ListHeader
-                    {...{
-                        title: 'Document Information:',
-                    }}
+                <UserInfoBox
+                    label={'Address'}
+                    value={formatText(Data?.fullAddress) ?? 'N/A'}
                 />
-                <View style={[styles.np_document_review]}>
-                    {DocumentData(extractArratDocument)?.map((item, index) => {
-                        return (
-                            <TouchableOpacity
-                                key={index}
-                                style={styles.np_document_image_container}
-                                activeOpacity={0.8}
-                                onPress={() =>
-                                    item?.documentId &&
-                                    openModal(item, item.documentId)
-                                }
-                            >
-                                <View style={styles.np_document_info_box}>
-                                    <View style={styles.np_logo_box}>
-                                        <ImageBox
-                                            {...{
-                                                source: item?.image,
-                                                resizeMode: 'contain',
-                                            }}
-                                        />
-                                    </View>
-                                    <View>
-                                        <Text style={[styles.np_info_text]}>
-                                            {item?.lable}
-                                        </Text>
-                                        <Text style={styles.np_info_label}>
-                                            Uploaded Document
-                                        </Text>
-                                    </View>
-                                </View>
-                                <TouchableOpacity
-                                    activeOpacity={0.8}
-                                    style={styles.np_preview_box}
-                                    onPress={() =>
-                                        item?.documentId &&
-                                        openModal(item, item.documentId)
-                                    }
-                                >
-                                    {isPending &&
-                                    documentId === item?.documentId ? (
-                                        <Spinner
-                                            {...{
-                                                size: 20,
-                                            }}
-                                        />
-                                    ) : (
-                                        <EyeIcon
-                                            {...IconProps(18)}
-                                            fill={colors.np_secondary + 'B3'}
-                                        />
-                                    )}
-                                </TouchableOpacity>
-                            </TouchableOpacity>
-                        );
-                    })}
-                </View>
             </View>
         </>
     );

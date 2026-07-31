@@ -1,5 +1,5 @@
 /**React Imports */
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 /**Local Imports */
 import {
@@ -21,7 +21,6 @@ import { useWallet } from '@context/wallet-context/WalletContext';
 /**Services */
 import {
     useGetSingleDocument,
-    useGetUserDocuments,
     useGetUserInformation,
 } from '@services/auth/auth.query';
 import { useWalletInfo } from '@services/content/wallet/wallet.query';
@@ -51,7 +50,6 @@ const useDetailsViewModel = () => {
         isLoading: isUserLoading,
         isError: isUserError,
     } = useGetUserInformation(userId ?? '');
-    const { data: uplodedDocumentsData } = useGetUserDocuments(userId ?? '');
     const { data: singleDocumentData, isPending } = useGetSingleDocument(
         documentId ?? '',
         apiType ?? '',
@@ -67,19 +65,6 @@ const useDetailsViewModel = () => {
         selectedType === 'MY_DETAILS' ? isUserLoading : walletInfoLoading;
     const isError =
         selectedType === 'MY_DETAILS' ? isUserError : walletInfoError;
-
-    /**
-     * Extract Uploaded Documents
-     */
-    const extractArratDocument = useMemo(
-        () =>
-            uplodedDocumentsData?.documents?.map((item: any) => ({
-                fileName: item.originalFilename,
-                documentId: item.documentId,
-                documentType: item.documentType,
-            })) ?? [],
-        [uplodedDocumentsData],
-    );
 
     /**
      * Tab Data
@@ -120,7 +105,6 @@ const useDetailsViewModel = () => {
         setIsDocumentReviewModal,
         selectedItem,
         openModal,
-        extractArratDocument,
         singleDocumentData,
         isPending,
         documentId,
