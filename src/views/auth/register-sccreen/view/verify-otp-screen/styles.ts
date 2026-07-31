@@ -11,6 +11,7 @@ export const VerifyOTPScreenStyles = StyleSheet.create({
     },
     np_container_wrapper: {
         flex: 1,
+        marginTop: ms(20),
     },
     np_content_header: {
         marginTop: ms(5),

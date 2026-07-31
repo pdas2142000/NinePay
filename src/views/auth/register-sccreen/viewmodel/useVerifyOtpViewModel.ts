@@ -25,6 +25,13 @@ const useVerifyOtpViewModel = () => {
     const { setVerificationStep } = useAuthActions();
     const { showToast } = useToast();
 
+    const OTP_HELP_POINTS = [
+        'Make sure the mobile number you entered is correct',
+        'Check your network signal or Wi-Fi connection',
+        'SMS/Mail delivery may take a few moments— please wait',
+        `Entered the wrong ${type === 'phone' ? 'number' : type === 'email' ? 'email' : 'Aadhaar number'}? Tap "Go Back" to re-enter it`,
+    ];
+
     /**service api*/
     const { mutate: verifyPhoneNumber, isPending: isPhoneVerifyPending } =
         useVerifyMobileNumberRegister(); // phone number verify request
@@ -192,6 +199,9 @@ const useVerifyOtpViewModel = () => {
 
         // Loader
         submitLoader,
+
+        // Constants
+        OTP_HELP_POINTS
     };
 };
 
