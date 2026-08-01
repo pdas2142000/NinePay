@@ -186,7 +186,6 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                                 }
                             />
                         )}
-
                         <Text
                             style={[
                                 styles.np_status_value,

@@ -20,13 +20,8 @@ import DownloadIcon from '@svgs/download.svg';
 
 /**Mian Export */
 const DocumentScreen: React.FC = () => {
-    const {
-        onScroll,
-        scrollRef,
-        scrollY,
-        documentList,
-        downloadDocument,
-    } = useDocumentViewModel();
+    const { onScroll, scrollRef, scrollY, documentList, downloadDocument } =
+        useDocumentViewModel();
     return (
         <ContentLayout
             {...{

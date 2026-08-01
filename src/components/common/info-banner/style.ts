@@ -70,4 +70,9 @@ export const InfoBannerStyles = StyleSheet.create({
         gap: ms(8),
         flexShrink: 1,
     },
+    np_info_image_box: {
+        width: ms(50),
+        height: ms(50),
+        overflow: 'hidden',
+    },
 });

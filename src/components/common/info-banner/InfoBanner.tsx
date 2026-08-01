@@ -26,6 +26,7 @@ interface InfoBannerProps {
     isImage?: boolean;
     imageUrl?: string;
     onClickBanner?: () => void;
+    isRightImageShow?: boolean;
 }
 
 /**Main Export */
@@ -41,6 +42,7 @@ const InfoBanner: React.FC<InfoBannerProps> = ({
     isImage,
     imageUrl,
     onClickBanner,
+    isRightImageShow,
 }) => {
     return isDesignParttenOne ? (
         <View
@@ -83,6 +85,7 @@ const InfoBanner: React.FC<InfoBannerProps> = ({
                 {
                     backgroundColor: bannerColor + '08',
                     borderColor: bannerColor + '0D',
+                    justifyContent: 'space-between',
                 },
             ]}
             onPress={onClickBanner}
@@ -115,7 +118,18 @@ const InfoBanner: React.FC<InfoBannerProps> = ({
                     )}
                 </View>
             </View>
-            <RightIcon {...IconProps(15)} fill={colors.np_primary} />
+            {isRightImageShow ? (
+                <View style={styles.np_info_image_box}>
+                    <ImageBox
+                        {...{
+                            source: imageUrl,
+                            resizeMode: 'cover',
+                        }}
+                    />
+                </View>
+            ) : (
+                <RightIcon {...IconProps(15)} fill={colors.np_primary} />
+            )}
         </TouchableOpacity>
     ) : (
         <View style={styles.np_info_footer_box}>
