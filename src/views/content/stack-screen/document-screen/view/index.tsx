@@ -1,22 +1,32 @@
 /**React Imports */
 import React from 'react';
-import { Text, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 
 /**Local Import */
 import useDocumentViewModel from '../viewmodel/useDocumentViewModel';
 
 /**Components */
+import ListItem from '@comp/list-item/ListItem';
+import ListItemData from '@comp/listItem-data/ListItemData';
 import ContentLayout from '@layout/content-layout/ContentLayout';
+import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
 
 /**Styles */
+import { colors, IconProps } from '../../../../../theme';
 import { DocumentScreenStyles as styles } from './styles';
-import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
-import ListItem from '@comp/list-item/ListItem';
+
+/**Icons */
+import DownloadIcon from '@svgs/download.svg';
 
 /**Mian Export */
 const DocumentScreen: React.FC = () => {
-    const { onScroll, scrollRef, scrollY, documentList } =
-        useDocumentViewModel();
+    const {
+        onScroll,
+        scrollRef,
+        scrollY,
+        documentList,
+        downloadDocument,
+    } = useDocumentViewModel();
     return (
         <ContentLayout
             {...{
@@ -36,28 +46,44 @@ const DocumentScreen: React.FC = () => {
                     renderItem={({ item }) => (
                         <ListItem
                             {...{
-                                // onPress: () => {
-                                //     openModal(item, 'VIEW_NOTIFICATION');
-                                // },
                                 isLeftBoxShow: true,
                                 data: item,
                             }}
                         >
-                            <Text>helo</Text>
-                            {/* <ListItemData
+                            <ListItemData
                                 {...{
-                                    title: item?.title,
-                                    discription: item?.message,
-                                    dateTime: timeFormatter(item?.createdAt),
+                                    title: item?.name,
                                 }}
                             >
-                                {modalType === 'VIEW_NOTIFICATION' &&
-                                readingId === item.notificationId ? (
-                                    <Spinner size={16} />
-                                ) : !item.read ? (
-                                    <Pulse color={colors.np_primary} />
-                                ) : null}
-                            </ListItemData> */}
+                                <View>
+                                    <TouchableOpacity
+                                        style={styles.np_box_button}
+                                        onPress={async () => {
+                                            const result =
+                                                await downloadDocument(
+                                                    item.url,
+                                                    item.documentType, // optional custom file name
+                                                );
+
+                                            if (result.success) {
+                                                console.log(
+                                                    'Downloaded:',
+                                                    result.filePath,
+                                                );
+                                                // Show success toast here
+                                            } else {
+                                                console.log(result.error);
+                                                // Show error toast here
+                                            }
+                                        }}
+                                    >
+                                        <DownloadIcon
+                                            {...IconProps(20)}
+                                            fill={colors.np_primary}
+                                        />
+                                    </TouchableOpacity>
+                                </View>
+                            </ListItemData>
                         </ListItem>
                     )}
                     scrollEnabled={false}

@@ -11,9 +11,7 @@ const TransactionDetailsViewModel = () => {
     const transactionDetailsArray = [
         {
             label: 'Transaction ID',
-            value:
-                TransactionDetails.txnCustomId ??
-                TransactionDetails?.txnCustomeId,
+            value: TransactionDetails.externalCustomId,
             isCopy: true,
         },
         {

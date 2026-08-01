@@ -9,6 +9,7 @@ export type TransactionHistoryItem = {
     createdAt: string;
     previousBalance: number;
     txnCustomeId: string;
+    externalCustomId: string;
     txnId: string;
     txnStatus: 'SUCCESS' | 'FAILED' | 'PENDING' | 'CREATED' | 'REJECTED';
     txnType: 'CREDIT' | 'DEBIT';

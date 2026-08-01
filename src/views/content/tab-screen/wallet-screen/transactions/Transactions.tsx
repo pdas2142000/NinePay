@@ -85,7 +85,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                             <ListItemData
                                 {...{
                                     title: item?.walletType,
-                                    discription: item?.txnCustomeId ?? '',
+                                    discription: item?.externalCustomId ?? '',
                                     lineNo: 1,
                                     type: 'history',
                                     other: `${item?.txnType} ${item?.txnStatus}`,
