@@ -50,7 +50,7 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                         </Text>
                     </View>
                 </View>
-                <DownIcon {...IconProps(20)} fill={colors.np_text} />
+                <DownIcon {...IconProps(18)} fill={colors.np_text} />
             </TouchableOpacity>
             <View style={[styles.np_devider, { marginTop: ms(5) }]} />
             <View style={styles.np_account_header}>

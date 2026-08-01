@@ -100,7 +100,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                                         </TouchableOpacity>
                                     </View>
                                     <RightIcon
-                                        {...IconProps(20)}
+                                        {...IconProps(18)}
                                         fill={colors.np_text}
                                     />
                                 </View>

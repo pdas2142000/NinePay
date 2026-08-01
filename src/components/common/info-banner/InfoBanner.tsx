@@ -128,7 +128,7 @@ const InfoBanner: React.FC<InfoBannerProps> = ({
                     />
                 </View>
             ) : (
-                <RightIcon {...IconProps(15)} fill={colors.np_primary} />
+                <RightIcon {...IconProps(18)} fill={colors.np_primary} />
             )}
         </TouchableOpacity>
     ) : (

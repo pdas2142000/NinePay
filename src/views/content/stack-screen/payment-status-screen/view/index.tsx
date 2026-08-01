@@ -21,7 +21,7 @@ import ShieldCheckIcon from '@svgs/shield-check.svg';
 
 /**Styles */
 import { PaymentStatusScreenStyles as styles } from './styles';
-import { colors, IconProps } from '../../../../../theme';
+import { colors, IconProps, ms } from '../../../../../theme';
 import InfoBanner from '@comp/info-banner/InfoBanner';
 import PaymentSuccessSkeleton from './payment-status-skeleton/PaymentStatusSkeleton';
 
@@ -173,7 +173,7 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                     <View style={styles.np_status_value_box}>
                         {item.label === 'Amount' && (
                             <RupeeCheck
-                                {...IconProps(11)}
+                                {...IconProps(11.5)}
                                 fill={
                                     item.status === 'SUCCESS'
                                         ? colors.np_green
@@ -199,6 +199,14 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                                             : item.status === 'FAILED'
                                             ? colors.np_error
                                             : colors.np_text,
+                                    fontSize:
+                                        item.label === 'Amount'
+                                            ? ms(15)
+                                            : ms(13),
+                                    marginTop:
+                                        item.label === 'Amount'
+                                            ? ms(-2)
+                                            : ms(0),
                                 },
                             ]}
                         >

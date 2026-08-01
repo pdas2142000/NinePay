@@ -55,7 +55,7 @@ const WalletScreen: React.FC = () => {
             <View style={styles.np_container}>
                 {WalletLoading ? (
                     <WalletSkeleton />
-                ) : dashboardError ? (
+                ) : dashboardError ? ( 
                     <InternalError />
                 ) : isWalletApproved ? (
                     <View style={styles.np_content}>

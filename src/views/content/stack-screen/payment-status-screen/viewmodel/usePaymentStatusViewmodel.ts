@@ -67,8 +67,16 @@ const usePaymentStatusViewmodel = () => {
             status: statusData?.transactionPaymentStatus,
         },
         {
+            label: 'Status',
+            value: statusData?.statusMessage ?? '--',
+        },
+        {
+            label: 'Payment Mode',
+            value: statusData?.chmod ?? '--',
+        },
+        {
             label: 'Transaction ID',
-            value: statusData?.orderId ?? '',
+            value: statusData?.orderId ?? '--',
             isCopy: true,
             handleCopy: (text: string) => {
                 Clipboard.setString(text);
@@ -80,10 +88,6 @@ const usePaymentStatusViewmodel = () => {
                 statusData?.createdAt ?? '',
                 'DD MMM YYYY, h:mm a',
             ),
-        },
-        {
-            label: 'Status',
-            value: statusData?.statusMessage ?? '--',
         },
     ];
 
