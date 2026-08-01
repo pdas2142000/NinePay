@@ -20,8 +20,6 @@ const WalletInfoCard: React.FC = () => {
     const { isBalanceVisible, handleToggleBalance, services, walletDetails } =
         useWalletViewModel();
 
-    console.log('walletDetails', walletDetails);
-
     return (
         <View style={[styles.np_wallet_card_container]}>
             <View style={styles.np_card_header_box}>

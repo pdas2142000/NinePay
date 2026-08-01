@@ -180,7 +180,9 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                                         : item.status === 'INITIATED' ||
                                           item.status === 'PENDING'
                                         ? colors.np_orange
-                                        : colors.np_error
+                                        : item.status === 'FAILED'
+                                        ? colors.np_error
+                                        : colors.np_text
                                 }
                             />
                         )}

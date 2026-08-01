@@ -40,7 +40,7 @@ const usePaymentStatusViewmodel = () => {
         orderId,
     });
 
-    console.log('object', statusData);
+    console.log('statusData', statusData);
 
     useEffect(() => {
         if (statusData?.transactionPaymentStatus) {

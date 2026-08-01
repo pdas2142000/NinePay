@@ -2,7 +2,12 @@ import { RouteProp } from '@react-navigation/native';
 export interface accountDetailsType {
     label: string;
     value: string;
-    status?: 'SUCCESS' | 'FAILED' | 'INITIATED' | 'PENDING';
+    status?:
+        | 'SUCCESS'
+        | 'FAILED'
+        | 'INITIATED'
+        | 'PENDING'
+        | 'PAYMENT_FORM_CREATED';
     isCopy?: boolean;
     handleCopy?: (text: string) => void;
 }
@@ -15,7 +20,6 @@ export interface AccountInfoRowProps {
 type RootStackParamList = {
     PaymentStatus: {
         orderId: string;
-        status: string;
     };
 };
 
@@ -40,7 +44,12 @@ export interface AirpayTransactionResponse {
     billedAmount: number;
     currencyCode: string;
     isoCurrency: string;
-    transactionPaymentStatus: 'SUCCESS' | 'FAILED' | 'INITIATED' | 'PENDING';
+    transactionPaymentStatus:
+        | 'SUCCESS'
+        | 'FAILED'
+        | 'INITIATED'
+        | 'PENDING'
+        | 'PAYMENT_FORM_CREATED';
     transactionStatus: number;
     statusMessage: string;
     chmod: string;

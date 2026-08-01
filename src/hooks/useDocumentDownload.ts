@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { PermissionsAndroid, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
 export type DownloadProgress = {
@@ -17,13 +17,15 @@ export type DownloadResult = {
     error?: unknown;
 };
 
-const FOLDER_NAME = 'ninepay'; // Custom directory inside Downloads
-
 const formatBytes = (bytes: number): string => {
-    if (!bytes || bytes <= 0) return '0 B';
+    if (!bytes || bytes <= 0) {
+        return '0 B';
+    }
+
     const units = ['B', 'KB', 'MB', 'GB', 'TB'];
     const index = Math.floor(Math.log(bytes) / Math.log(1024));
     const value = bytes / Math.pow(1024, index);
+
     return `${value.toFixed(index === 0 ? 0 : 2)} ${units[index]}`;
 };
 
@@ -31,17 +33,23 @@ const getFileName = (url: string): string => {
     try {
         const cleanUrl = url.split('?')[0].split('#')[0];
         const fileName = cleanUrl.split('/').pop();
-        if (fileName && decodeURIComponent(fileName).includes('.')) {
-            return decodeURIComponent(fileName);
+
+        if (fileName) {
+            const decodedName = decodeURIComponent(fileName);
+            if (decodedName.includes('.')) {
+                return decodedName;
+            }
         }
     } catch (error) {
         console.log('File name parsing error:', error);
     }
+
     return `document_${Date.now()}.pdf`;
 };
 
 const getMimeType = (fileName: string) => {
     const extension = fileName.split('.').pop()?.toLowerCase();
+
     switch (extension) {
         case 'pdf':
             return 'application/pdf';
@@ -57,25 +65,9 @@ const getMimeType = (fileName: string) => {
     }
 };
 
-const requestStoragePermission = async () => {
-    if (Platform.OS !== 'android') return true;
-    if (Platform.Version < 30) {
-        const granted = await PermissionsAndroid.request(
-            PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
-            {
-                title: 'Storage Permission Required',
-                message:
-                    'App needs permission to save files to the Downloads folder',
-                buttonPositive: 'OK',
-            },
-        );
-        return granted === PermissionsAndroid.RESULTS.GRANTED;
-    }
-    return true;
-};
-
 const useDocumentDownload = () => {
     const [isDownloading, setIsDownloading] = useState(false);
+
     const [progress, setProgress] = useState<DownloadProgress>({
         progress: 0,
         downloadedBytes: 0,
@@ -84,6 +76,7 @@ const useDocumentDownload = () => {
         totalSize: '0 B',
     });
 
+    const [downloadedFilePath, setDownloadedFilePath] = useState('');
     const downloadTaskRef = useRef<any>(null);
 
     const resetProgress = useCallback(() => {
@@ -96,72 +89,42 @@ const useDocumentDownload = () => {
         });
     }, []);
 
-    /**
-     * Requirement 3 & 4: Check if file still exists on disk.
-     * If user renamed or deleted the file, this returns false.
-     */
-    const checkFileExists = useCallback(
-        async (filePath: string): Promise<boolean> => {
-            if (!filePath) return false;
-            try {
-                const { fs } = ReactNativeBlobUtil;
-                return await fs.exists(filePath);
-            } catch (error) {
-                console.error('Check file error:', error);
-                return false;
-            }
-        },
-        [],
-    );
-
-    /**
-     * Delete file from inside the app
-     */
-    const deleteFile = useCallback(
-        async (filePath: string): Promise<boolean> => {
-            try {
-                const { fs } = ReactNativeBlobUtil;
-                if (await fs.exists(filePath)) {
-                    await fs.unlink(filePath);
-                    return true;
-                }
-            } catch (error) {
-                console.error('Delete file error:', error);
-            }
-            return false;
-        },
-        [],
-    );
-
-    /**
-     * Requirement 1: Save document in Download/ninepay folder
-     */
     const downloadDocument = useCallback(
         async (
             fileUrl: string,
             customFileName?: string,
         ): Promise<DownloadResult> => {
             try {
-                if (!fileUrl) throw new Error('File URL is missing');
-
-                const hasPermission = await requestStoragePermission();
-                if (!hasPermission)
-                    throw new Error('Storage permission denied');
+                if (!fileUrl) {
+                    throw new Error('File URL is missing');
+                }
 
                 setIsDownloading(true);
+                setDownloadedFilePath('');
                 resetProgress();
 
                 const fileName = customFileName || getFileName(fileUrl);
                 const mimeType = getMimeType(fileName);
                 const { fs } = ReactNativeBlobUtil;
 
+                /**
+                 * Android Configuration
+                 */
                 if (Platform.OS === 'android') {
-                    // 1. Download to temporary cache
-                    const tempFilePath = `${fs.dirs.CacheDir}/${fileName}`;
+                    // Setting path inside public DownloadDir directly
+                    const publicDownloadPath = `${fs.dirs.DownloadDir}/${fileName}`;
 
                     const task = ReactNativeBlobUtil.config({
-                        path: tempFilePath,
                         fileCache: true,
+                        addAndroidDownloads: {
+                            useDownloadManager: true,
+                            notification: true,
+                            title: fileName,
+                            description: 'Downloading document...',
+                            mime: mimeType,
+                            mediaScannable: true,
+                            path: publicDownloadPath,
+                        },
                     }).fetch('GET', fileUrl);
 
                     downloadTaskRef.current = task;
@@ -169,6 +132,7 @@ const useDocumentDownload = () => {
                     task.progress({ interval: 250 }, (received, total) => {
                         const downloadedBytes = Number(received);
                         const totalBytes = Number(total);
+
                         const percentage =
                             totalBytes > 0
                                 ? (downloadedBytes / totalBytes) * 100
@@ -192,22 +156,7 @@ const useDocumentDownload = () => {
                         );
                     }
 
-                    // Requirement 1: Store inside Download/ninepay
-                    const publicPath =
-                        await ReactNativeBlobUtil.MediaCollection.copyToMediaStore(
-                            {
-                                name: fileName,
-                                parentFolder: FOLDER_NAME, // Saves to Download/ninepay
-                                mimeType: mimeType,
-                            },
-                            'Download',
-                            tempFilePath,
-                        );
-
-                    // Clean up temp file
-                    if (await fs.exists(tempFilePath)) {
-                        await fs.unlink(tempFilePath);
-                    }
+                    const filePath = response.path();
 
                     setProgress((prev) => ({
                         ...prev,
@@ -217,20 +166,20 @@ const useDocumentDownload = () => {
                         downloadedSize: prev.totalSize || prev.downloadedSize,
                     }));
 
+                    setDownloadedFilePath(filePath);
+
                     return {
                         success: true,
-                        filePath: publicPath,
+                        filePath,
                         fileName,
                     };
                 }
 
-                // iOS Implementation
-                const iosDir = `${fs.dirs.DocumentDir}/${FOLDER_NAME}`;
-                if (!(await fs.isDir(iosDir))) {
-                    await fs.mkdir(iosDir);
-                }
+                /**
+                 * iOS Configuration
+                 */
+                const filePath = `${fs.dirs.DocumentDir}/${fileName}`;
 
-                const filePath = `${iosDir}/${fileName}`;
                 if (await fs.exists(filePath)) {
                     await fs.unlink(filePath);
                 }
@@ -245,6 +194,7 @@ const useDocumentDownload = () => {
                 task.progress({ interval: 250 }, (received, total) => {
                     const downloadedBytes = Number(received);
                     const totalBytes = Number(total);
+
                     const percentage =
                         totalBytes > 0
                             ? (downloadedBytes / totalBytes) * 100
@@ -275,6 +225,8 @@ const useDocumentDownload = () => {
                     downloadedSize: prev.totalSize || prev.downloadedSize,
                 }));
 
+                setDownloadedFilePath(filePath);
+
                 return {
                     success: true,
                     filePath,
@@ -282,6 +234,7 @@ const useDocumentDownload = () => {
                 };
             } catch (error) {
                 console.error('Document download error:', error);
+
                 return {
                     success: false,
                     filePath: '',
@@ -312,14 +265,13 @@ const useDocumentDownload = () => {
     return {
         downloadDocument,
         cancelDownload,
-        checkFileExists,
-        deleteFile,
         isDownloading,
         progress: progress.progress,
         downloadedBytes: progress.downloadedBytes,
         totalBytes: progress.totalBytes,
         downloadedSize: progress.downloadedSize,
         totalSize: progress.totalSize,
+        downloadedFilePath,
     };
 };
 
