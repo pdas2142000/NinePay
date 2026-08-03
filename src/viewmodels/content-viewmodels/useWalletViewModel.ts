@@ -28,29 +28,33 @@ const useWalletViewModel = () => {
             icon: AddIcon,
             size: 20,
             screenName: 'AddMoneyOptionsScreen',
+            isWIP: false,
         },
         {
             id: 4,
             title: 'Withdraw',
             icon: WithdrawIcon,
             size: 20,
-            screenName: 'WalletFundsScreen',
+            // screenName: 'WalletFundsScreen',
             param: {
                 headerName: 'Withdraw',
                 type: 'WITHDRAW',
             },
+            isWIP: true,
         },
         {
             id: 1,
             title: 'Self Transfer',
             icon: SelfTransferIcon,
             size: 19,
+            isWIP: true,
         },
         {
             id: 2,
             title: 'Money Transfer',
             icon: MoneyTransferIcon,
             size: 20,
+            isWIP: true,
         },
     ];
 

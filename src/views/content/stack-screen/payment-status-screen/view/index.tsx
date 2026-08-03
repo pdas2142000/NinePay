@@ -24,6 +24,7 @@ import { PaymentStatusScreenStyles as styles } from './styles';
 import { colors, IconProps, ms } from '../../../../../theme';
 import InfoBanner from '@comp/info-banner/InfoBanner';
 import PaymentSuccessSkeleton from './payment-status-skeleton/PaymentStatusSkeleton';
+import { useToast } from '@context/toast-context/ToastContext';
 
 /**Main Export */
 const PaymentStatusScreen: React.FC = () => {
@@ -37,6 +38,7 @@ const PaymentStatusScreen: React.FC = () => {
         statusLoading,
         type,
     } = usePaymentStatusViewmodel();
+    const { showToast } = useToast();
 
     return (
         <>
@@ -118,7 +120,12 @@ const PaymentStatusScreen: React.FC = () => {
                             </View>
                         )}
                         <View style={styles.np_action_button_box}>
-                            <TouchableOpacity style={[styles.np_action_button]}>
+                            <TouchableOpacity
+                                style={[styles.np_action_button]}
+                                onPress={() =>
+                                    showToast('info', 'Work in progress')
+                                }
+                            >
                                 <View style={styles.np_action_icon_box}>
                                     <DownloadIcon
                                         {...IconProps(22)}
@@ -129,7 +136,12 @@ const PaymentStatusScreen: React.FC = () => {
                                     Download Invoice
                                 </Text>
                             </TouchableOpacity>
-                            <TouchableOpacity style={styles.np_action_button}>
+                            <TouchableOpacity
+                                style={styles.np_action_button}
+                                onPress={() =>
+                                    showToast('info', 'Work in progress')
+                                }
+                            >
                                 <View style={styles.np_action_icon_box}>
                                     <ShareIcon
                                         {...IconProps(18)}
