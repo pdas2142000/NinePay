@@ -2,8 +2,12 @@
 import { Control } from 'react-hook-form';
 
 /** Local Import */
-import { ProfileDetailsBuilderItem, RegisterBuilderItem, Role, VarificationFormValues, }
-    from '@screens/auth/register-sccreen/model/register.model';
+import {
+    ProfileDetailsBuilderItem,
+    RegisterBuilderItem,
+    Role,
+    VarificationFormValues,
+} from '@screens/auth/register-sccreen/model/register.model';
 
 /** Icons */
 import RoleIcon from '@svgs/register/role.svg';
@@ -36,32 +40,6 @@ export const VerificationFieldsBuilder = (
 ): ProfileDetailsBuilderItem[] => {
     return [
         {
-            name: 'phone',
-            parent: 'Register',
-            type: 'text',
-            label: true,
-            placeholder: true,
-            required: true,
-            control: control,
-            Icon: PhoneCallIcon,
-            size: 16,
-            keyboardType: 'phone-pad',
-            length: 10,
-            isVeifyBtnShow: true,
-        },
-        {
-            name: 'email',
-            parent: 'Register',
-            type: 'text',
-            label: true,
-            placeholder: true,
-            required: true,
-            control: control,
-            Icon: EmailIcon,
-            size: 16,
-            isVeifyBtnShow: true,
-        },
-        {
             name: 'aadhaar_number',
             parent: 'Register',
             type: 'text',
@@ -86,6 +64,32 @@ export const VerificationFieldsBuilder = (
             isImage: true,
             photo: require('@images/pan.png'),
             length: 10,
+            isVeifyBtnShow: true,
+        },
+        {
+            name: 'phone',
+            parent: 'Register',
+            type: 'text',
+            label: true,
+            placeholder: true,
+            required: true,
+            control: control,
+            Icon: PhoneCallIcon,
+            size: 16,
+            keyboardType: 'phone-pad',
+            length: 10,
+            isVeifyBtnShow: true,
+        },
+        {
+            name: 'email',
+            parent: 'Register',
+            type: 'text',
+            label: true,
+            placeholder: true,
+            required: true,
+            control: control,
+            Icon: EmailIcon,
+            size: 16,
             isVeifyBtnShow: true,
         },
     ];

@@ -65,6 +65,12 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
                         }}
                     />
                 </View>
+                <InfoBox
+                    {...{
+                        title: 'Transaction ID',
+                        value: rechargeDetailsData?.transactionId ?? '--',
+                    }}
+                />
             </View>
             <View style={styles.np_info_container}>
                 <View style={styles.np_header_box}>

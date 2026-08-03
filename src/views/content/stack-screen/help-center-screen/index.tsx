@@ -29,18 +29,20 @@ const HelpCenterScreen: React.FC = () => {
         scrollToTop,
         singleTicketData,
         draftId,
+        onBackNavigate,
     } = useHelpCenterViewModel();
 
     return (
         <ContentLayout
             {...{
                 screenName: 'Help Center',
+                isScreenBack: true,
                 onScroll: onScroll,
                 scrollY: scrollY,
                 scrollRef: scrollRef,
-                enableRefresh: false,
                 contentStyle: styles.np_container,
-                isScreenBack: true,
+                isNestedBack: true,
+                nestedBackHandler: onBackNavigate,
             }}
         >
             <View style={styles.np_form_content_box}>
