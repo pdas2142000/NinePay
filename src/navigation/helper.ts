@@ -13,8 +13,6 @@ import HelpCenterScreen from '@screens/content/stack-screen/help-center-screen';
 import WalletFundsScreen from '@screens/content/stack-screen/wallet-stack/wallet-fund-screen';
 import AddMoneyOptionsScreen from '@screens/content/stack-screen/wallet-stack/add-mony-options-screen';
 import DepositCashAddToWalletScreen from '@screens/content/stack-screen/wallet-stack/deposit-cash-add-wallet-screen';
-import TrackRequestScreen from '@screens/content/stack-screen/track-request-screen';
-import TrackRequestSingleScreen from '@screens/content/stack-screen/track-request-signle-screen';
 import ContactUsScreen from '@screens/content/stack-screen/contact-us-screen';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import NotificationScreen from '@screens/content/stack-screen/notification-screen';
@@ -60,6 +58,8 @@ import DocumentScreen from '@screens/content/stack-screen/document-screen/view';
 import PaymentStatusScreen from '@screens/content/stack-screen/payment-status-screen/view';
 import AirpayWebview from '@screens/content/stack-screen/wallet-stack/AddMoneyOnline/view/airpay-webview';
 import TransactionHistoryScreen from '@screens/content/stack-screen/transaction-histroy-screen/view';
+import TrackRequestScreen from '@screens/content/stack-screen/track-request-screen/view';
+import TrackRequestSingleScreen from '@screens/content/stack-screen/track-request-signle-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',

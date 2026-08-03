@@ -16,8 +16,8 @@ import { ContactUsScreenStyles as styles } from './styles';
 
 /**Mian Export */
 const ContactUsScreen: React.FC = () => {
-
-    const { scrollY, onScroll, scrollRef, contactOption, handdleClickAction } = useContactUsViewModel();
+    const { scrollY, onScroll, scrollRef, contactOption, handdleClickAction } =
+        useContactUsViewModel();
 
     return (
         <ContentLayout
@@ -34,7 +34,8 @@ const ContactUsScreen: React.FC = () => {
                 <View style={styles.np_info_box}>
                     <Text style={styles.np_title}>We're Here to Help 👋</Text>
                     <Text style={styles.np_description}>
-                        Have questions or need support? Choose an option below to reach us.
+                        Have questions or need support? Choose an option below
+                        to reach us.
                     </Text>
                 </View>
                 <View style={styles.np_list_box}>
