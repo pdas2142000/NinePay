@@ -4,9 +4,12 @@ type TrackRequestRouteParams = {
     type: string;
 };
 
+export type RequestTabType = 'SUPPORT' | 'RECHARGE' | 'WITHDRAWAL';
+
 export interface RequestListDataProps {
     ListData?: any[];
     getStatusColor: (status: string) => string;
+    type: RequestTabType;
 }
 
 export type TrackRequestRouteProp = RouteProp<
@@ -42,8 +45,6 @@ export interface SupportTicketListResponse {
     currentPage: number;
     totalElements: number;
 }
-
-export type RequestTabType = 'SUPPORT' | 'RECHARGE' | 'WITHDRAWAL';
 
 export interface RechargeRequestItem {
     amount: number;

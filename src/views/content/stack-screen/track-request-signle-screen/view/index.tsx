@@ -7,6 +7,7 @@ import DataStateWrapper from '@comp/view-state/ViewState';
 import TicketListSkeleton from '../../track-request-screen/view/ticket-request-skeleton/TicketRequestSkeleton';
 import NotFound from '@comp/not-found/NotFound';
 import InternalError from '@comp/internal-error/InternalError';
+import { RequestTabType } from '../model/trackRequestSingle.model';
 
 const TrackRequestSingleScreen: React.FC = () => {
     const {
@@ -19,6 +20,7 @@ const TrackRequestSingleScreen: React.FC = () => {
         isError,
         isLoading,
         isDataLength,
+        type,
     } = useTrackRequestSingleScreenViewModel();
     return (
         <ContentLayout
@@ -50,6 +52,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                     {...{
                         ListData,
                         getStatusColor,
+                        type: type as RequestTabType,
                     }}
                 />
             </DataStateWrapper>

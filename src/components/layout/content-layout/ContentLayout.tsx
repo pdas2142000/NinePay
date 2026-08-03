@@ -48,6 +48,8 @@ interface ContentLayoutProps {
     loadingMore?: boolean;
     hasNextPage?: boolean;
     navBackType?: string;
+    isNestedBack?: boolean;
+    nestedBackHandler?: () => void;
 }
 
 const ContentLayout: React.FC<ContentLayoutProps> = ({
@@ -72,7 +74,9 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     onLoadMore,
     loadingMore,
     hasNextPage,
-    navBackType
+    navBackType,
+    isNestedBack,
+    nestedBackHandler,
 }) => {
     const defaultScrollY = useSharedValue(0);
     return (
@@ -94,6 +98,8 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                         screenHeaderScrollValue={scrollY ?? defaultScrollY}
                         bottomContent={headerBottomContent}
                         navBackType={navBackType}
+                        isNestedBack={isNestedBack}
+                        nestedBackHandler={nestedBackHandler}
                     >
                         {headerChildren}
                     </Header>

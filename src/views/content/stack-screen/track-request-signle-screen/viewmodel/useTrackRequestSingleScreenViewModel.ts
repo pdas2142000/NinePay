@@ -90,6 +90,7 @@ const useTrackRequestSingleScreenViewModel = () => {
         scrollRef,
         screenName: header,
         getStatusColor,
+        type,
 
         /**Service */
         ListData,

@@ -10,7 +10,9 @@ import { RequestListDataProps } from '../../model/trackRequestSingle.model';
 const RequestListData: React.FC<RequestListDataProps> = ({
     ListData,
     getStatusColor,
+    type,
 }) => {
+    // item?.rechargeRequestId
     return (
         <AnimatedFlatList
             data={ListData || []}
@@ -21,11 +23,16 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                     <ListItem
                         {...{
                             onPress: () => {
-                                navigate('TrackRequestSingleScreen', {
-                                    id: item?.ticketId,
+                                navigate('TrackDetailsScreen', {
+                                    id:
+                                        type === 'RECHARGE'
+                                            ? item?.rechargeRequestId 
+                                            : type === 'SUPPORT'
+                                            ? item?.ticketId
+                                            : null,
                                     ref: item?.ticketRef,
-                                    type: 'support',
-                                });
+                                    type,
+                                }); 
                             },
                         }}
                     >

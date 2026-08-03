@@ -25,6 +25,8 @@ interface HeaderProps {
     screenHeaderScrollValue?: any;
     bottomContent?: React.ReactNode;
     navBackType?: string;
+    isNestedBack?: boolean;
+    nestedBackHandler?: any;
 }
 
 /**Main Export */
@@ -35,6 +37,8 @@ const Header: React.FC<HeaderProps> = ({
     screenHeaderScrollValue,
     bottomContent,
     navBackType,
+    isNestedBack,
+    nestedBackHandler,
 }) => {
     const navigation = useNavigation<any>();
 
@@ -72,10 +76,13 @@ const Header: React.FC<HeaderProps> = ({
                 index: 0,
                 routes: [{ name: 'VerifyScreen' }],
             });
+        } else if (isNestedBack) {
+            nestedBackHandler();
+            console.log('sfgsdf');
         } else {
             navigation.goBack();
         }
-    }, [navBackType, navigation]);
+    }, [navBackType, navigation, isNestedBack, nestedBackHandler]);
 
     useEffect(() => {
         const backHandler = BackHandler.addEventListener(

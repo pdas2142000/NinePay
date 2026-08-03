@@ -22,9 +22,18 @@ import { VerifyOTPScreenStyles as styles } from './styles';
 
 /** Main Export */
 const VerifyOtpScreen: React.FC = () => {
-
-    const { onScroll, scrollRef, scrollY, headerText, subtext, otpControl, onSubmit, submitLoader, type, OTP_HELP_POINTS } =
-        useVerifyOtpViewModel();
+    const {
+        onScroll,
+        scrollRef,
+        scrollY,
+        headerText,
+        subtext,
+        otpControl,
+        onSubmit,
+        submitLoader,
+        type,
+        OTP_HELP_POINTS,
+    } = useVerifyOtpViewModel();
 
     return (
         <ContentLayout
@@ -76,7 +85,9 @@ const VerifyOtpScreen: React.FC = () => {
                             {...IconProps(14)}
                             fill={colors.np_primary}
                         />
-                        <Text style={styles.np_otp_help_point_text}>{point}</Text>
+                        <Text style={styles.np_otp_help_point_text}>
+                            {point}
+                        </Text>
                     </View>
                 ))}
             </View>
