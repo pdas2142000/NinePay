@@ -53,7 +53,6 @@ export type ContentStackParamList = {
     TrackRequestSingleScreen: undefined;
     ContactUsScreen: undefined;
     NotificationScreen: undefined;
-    TransactionDetailsScreen: undefined;
     DetailsScreen: undefined;
     DocumentScreen: undefined;
     PaymentStatusScreen: undefined;

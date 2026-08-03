@@ -125,7 +125,11 @@ export const WalletScreenStyles = StyleSheet.create({
         marginTop: ms(15),
         marginBottom: ms(15),
     },
-    np_list_right_box: {},
+    np_list_right_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(1),
+    },
     np_list_icon_box: {
         width: ms(40),
         height: ms(40),
@@ -167,17 +171,7 @@ export const WalletScreenStyles = StyleSheet.create({
         fontSize: ms(12),
         fontFamily: fonts.Font_400,
     },
-    np_amount_box_container: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'flex-end',
-        gap: ms(5),
-    },
-    np_amount_box_transaction: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'flex-end',
-    },
+
     np_amount: {
         color: colors.np_primary,
         fontSize: ms(14),

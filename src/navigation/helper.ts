@@ -18,7 +18,6 @@ import TrackRequestSingleScreen from '@screens/content/stack-screen/track-reques
 import ContactUsScreen from '@screens/content/stack-screen/contact-us-screen';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import NotificationScreen from '@screens/content/stack-screen/notification-screen';
-import TransactionDetailsScreen from '@screens/content/stack-screen/transaction-details-screen';
 import DetailsScreen from '@screens/content/stack-screen/details-screen';
 
 //Distributor
@@ -60,6 +59,7 @@ import VerifyOtpScreen from '@screens/auth/register-sccreen/view/verify-otp-scre
 import DocumentScreen from '@screens/content/stack-screen/document-screen/view';
 import PaymentStatusScreen from '@screens/content/stack-screen/payment-status-screen/view';
 import AirpayWebview from '@screens/content/stack-screen/wallet-stack/AddMoneyOnline/view/airpay-webview';
+import TransactionHistoryScreen from '@screens/content/stack-screen/transaction-histroy-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -103,11 +103,11 @@ const MainStackScreens = [
     ['TrackRequestSingleScreen', TrackRequestSingleScreen],
     ['ContactUsScreen', ContactUsScreen],
     ['NotificationScreen', NotificationScreen],
-    ['TransactionDetailsScreen', TransactionDetailsScreen],
     ['DetailsScreen', DetailsScreen],
     ['DocumentScreen', DocumentScreen],
     ['PaymentStatusScreen', PaymentStatusScreen],
     ['AirpayWebview', AirpayWebview],
+    ['TransactionHistoryScreen', TransactionHistoryScreen],
 ] as const;
 
 /**

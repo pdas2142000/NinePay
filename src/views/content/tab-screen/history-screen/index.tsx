@@ -7,7 +7,6 @@ import { HistoryScreenStyles as styles } from './styles';
 import useHistoryScreenViewModel from '@viewmodels/content-viewmodels/history/useHistoryScreenViewModel';
 import { colors, IconProps } from '../../../../theme';
 import HistorySkeleton from './history-skeleton/HistorySkeleton';
-import { navigate } from '../../../../navigation/navigationService';
 import { formatDate, formatWithCommas, timeFormatter } from '../../../../utils';
 
 /**Components */
@@ -113,14 +112,6 @@ const HistoryScreen: React.FC = () => {
                                 return (
                                     <ListItem
                                         {...{
-                                            onPress: () => {
-                                                navigate(
-                                                    'TransactionDetailsScreen',
-                                                    {
-                                                        Data: item,
-                                                    },
-                                                );
-                                            },
                                             data: item,
                                             isLeftBoxShow: true,
                                         }}
@@ -129,7 +120,8 @@ const HistoryScreen: React.FC = () => {
                                             {...{
                                                 title: item?.walletType,
                                                 discription:
-                                                    item?.externalCustomId ?? '',
+                                                    item?.externalCustomId ??
+                                                    '',
                                                 lineNo: 1,
                                                 type: 'history',
                                                 other: `${item?.txnType} ${item?.txnStatus}`,

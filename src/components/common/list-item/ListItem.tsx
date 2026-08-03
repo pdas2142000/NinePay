@@ -16,6 +16,10 @@ interface ListItemProps {
     data?: any;
     isImage?: boolean;
     imageUrl?: string;
+    isIconShow?: boolean;
+    iconSize?: number;
+    iconColor?: string;
+    BoxIcon?: any;
 }
 
 /**Main Export */
@@ -27,6 +31,10 @@ const ListItem: React.FC<ListItemProps> = ({
     data,
     isImage,
     imageUrl,
+    isIconShow,
+    iconSize = 20,
+    iconColor = colors.np_primary,
+    BoxIcon,
 }) => {
     const Icon = data?.Icon;
     const size = data?.size ?? 20;
@@ -53,6 +61,8 @@ const ListItem: React.FC<ListItemProps> = ({
                                 resizeMode: 'contain',
                             }}
                         />
+                    ) : isIconShow ? (
+                        <BoxIcon {...IconProps(iconSize)} fill={iconColor} />
                     ) : (
                         <Icon {...IconProps(size)} fill={color} />
                     )}

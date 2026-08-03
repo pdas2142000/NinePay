@@ -20,6 +20,7 @@ export interface AccountInfoRowProps {
 type RootStackParamList = {
     PaymentStatus: {
         orderId: string;
+        type: 'VIEW_TRANSACTION';
     };
 };
 

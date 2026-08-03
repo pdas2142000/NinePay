@@ -157,7 +157,6 @@ export interface BusinessDetails {
     isGstRegistered: boolean;
     isShopRegistered: boolean;
     createdAt: string;
-    
 }
 
 export interface WalletDocument {
@@ -198,4 +197,51 @@ export interface BankAccountResponseType {
     upiId: string;
     accountType: 'SAVINGS' | 'CURRENT';
     isPrimary: boolean;
+}
+
+export interface MergedTransactionType {
+    amount?: number;
+    paymentMode?: string;
+    transactionId?: string;
+    rechargeRequestId?: string;
+    isReceiptUploaded?: boolean;
+    status?: string | null;
+    walletId?: string;
+    customeRechargeRequestId?: string;
+    email?: string;
+    phone?: string;
+    role?: string;
+    createdAt?: string;
+
+    companyBankName?: string | null;
+    companyBankLogoUrl?: string | null;
+
+    // Airpay Response
+    merchantId?: number;
+    apTransactionId?: number;
+    transactionStatus?: string | null;
+    message?: string;
+    apSecureHash?: number;
+    orderId?: string;
+    chmod?: string;
+    currencyCode?: number;
+    risk?: number;
+    transactionType?: number;
+    transactionPaymentStatus?: string;
+    transactionTime?: string;
+    reason?: string | null;
+    merchantName?: string | null;
+    customvar?: string;
+    billedAmount?: number;
+    customerVpa?: string | null;
+
+    method?: string;
+    action?: string;
+    userId?: string;
+    isoCurrency?: string;
+    checksum?: string;
+    encryptedRequest?: string;
+    paymentActionUrl?: string;
+
+    updatedAt?: string;
 }

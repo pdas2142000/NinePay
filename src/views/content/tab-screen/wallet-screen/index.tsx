@@ -6,7 +6,6 @@ import React from 'react';
 import { WalletScreenStyles as styles } from './styles';
 import WalletInfoCard from './wallet-info-card/WalletInfoCard';
 import ServiceCard from './service-cards/ServiceCard';
-import Transactions from './transactions/Transactions';
 import useWalletInfoViewModel from '@viewmodels/content-viewmodels/wallet/useWalletInfoViewModel';
 import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
 import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
@@ -21,6 +20,7 @@ import InfoBanner from '@comp/info-banner/InfoBanner';
 
 /**Icons */
 import TrackIcon from '@svgs/track.svg';
+import Transactions from './transactions/Transactions';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
@@ -33,7 +33,6 @@ const WalletScreen: React.FC = () => {
         refreshing,
         walletDetails,
         isWalletApproved,
-        updatedTransactionHistory,
         transactionHistoryLoading,
         transactionHistoryData,
         dashboardError,
@@ -55,7 +54,7 @@ const WalletScreen: React.FC = () => {
             <View style={styles.np_container}>
                 {WalletLoading ? (
                     <WalletSkeleton />
-                ) : dashboardError ? ( 
+                ) : dashboardError ? (
                     <InternalError />
                 ) : isWalletApproved ? (
                     <View style={styles.np_content}>
@@ -77,7 +76,6 @@ const WalletScreen: React.FC = () => {
                         </View>
                         <Transactions
                             {...{
-                                updatedTransactionHistory,
                                 transactionHistoryLoading,
                                 transactionHistoryData,
                             }}

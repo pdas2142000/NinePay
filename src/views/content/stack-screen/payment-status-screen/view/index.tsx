@@ -35,6 +35,7 @@ const PaymentStatusScreen: React.FC = () => {
         status,
         GoBack,
         statusLoading,
+        type,
     } = usePaymentStatusViewmodel();
 
     return (
@@ -116,7 +117,6 @@ const PaymentStatusScreen: React.FC = () => {
                                 />
                             </View>
                         )}
-
                         <View style={styles.np_action_button_box}>
                             <TouchableOpacity style={[styles.np_action_button]}>
                                 <View style={styles.np_action_icon_box}>
@@ -148,7 +148,10 @@ const PaymentStatusScreen: React.FC = () => {
                 <View style={styles.np_button_box}>
                     <Button
                         {...{
-                            title: 'Done',
+                            title:
+                                type === 'VIEW_TRANSACTION'
+                                    ? 'Go Back'
+                                    : 'Done',
                             onPress: GoBack,
                             topMargin: 0,
                         }}

@@ -141,5 +141,23 @@ export const queryKeys = {
     /**
      * Payment Status Query Keys
      */
-    paymentStatusKey: (userId: string | null, orderId: string) => ['payment-status', userId, orderId] as const,
+    paymentStatusKey: (userId: string | null, orderId: string) =>
+        ['payment-status', userId, orderId] as const,
+
+    /**
+     * Transaction History Related Query Keys
+     * @param userId
+     * @param selectedType
+     * @param filterData
+     * @returns
+     */
+    AirpayTransactionHistoryKey: (userId: string, filterData?: FilterData) =>
+        ['airpay_transaction_history', userId, filterData] as const,
+
+    /**
+     * Transaction History Related Query Keys
+     * @param userId
+     */
+    PGTransactionHistoryKey: (userId: string) =>
+        ['transaction_history_airpay', userId] as const,
 };

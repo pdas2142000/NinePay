@@ -25,7 +25,7 @@ const usePaymentStatusViewmodel = () => {
 
     const { invalidate } = useInvalidateQueries();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
-    const { orderId } = route.params;
+    const { orderId, type } = route.params;
     const { userId } = useAuth();
 
     const [status, setStatus] = useState<string | null>(null);
@@ -39,8 +39,6 @@ const usePaymentStatusViewmodel = () => {
         userId: userId ?? '',
         orderId,
     });
-
-    console.log('statusData', statusData);
 
     useEffect(() => {
         if (statusData?.transactionPaymentStatus) {
@@ -93,10 +91,15 @@ const usePaymentStatusViewmodel = () => {
 
     const GoBack = () => {
         setStatus(null);
-        navigation.popToTop();
-        navigation.navigate('BottomNavigation', {
-            screen: 'WalletScreen',
-        });
+        if (type === 'VIEW_TRANSACTION') {
+            navigation.goBack();
+            return;
+        } else {
+            navigation.popToTop();
+            navigation.navigate('BottomNavigation', {
+                screen: 'WalletScreen',
+            });
+        }
     };
 
     return {
@@ -107,6 +110,7 @@ const usePaymentStatusViewmodel = () => {
         status,
         GoBack,
         statusLoading,
+        type,
     };
 };
 
