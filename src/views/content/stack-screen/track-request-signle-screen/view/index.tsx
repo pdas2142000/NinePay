@@ -1,12 +1,25 @@
-import { View, Text } from 'react-native';
 import React from 'react';
 import useTrackRequestSingleScreenViewModel from '../viewmodel/useTrackRequestSingleScreenViewModel';
 import ContentLayout from '@layout/content-layout/ContentLayout';
 import { TrackRequestSingleScreenStyles as styles } from './styles';
+import RequestListData from './request-list-data/RequestListData';
+import DataStateWrapper from '@comp/view-state/ViewState';
+import TicketListSkeleton from '../../track-request-screen/view/ticket-request-skeleton/TicketRequestSkeleton';
+import NotFound from '@comp/not-found/NotFound';
+import InternalError from '@comp/internal-error/InternalError';
 
 const TrackRequestSingleScreen: React.FC = () => {
-    const { onScroll, scrollRef, scrollY, screenName } =
-        useTrackRequestSingleScreenViewModel();
+    const {
+        onScroll,
+        scrollRef,
+        scrollY,
+        screenName,
+        getStatusColor,
+        ListData,
+        isError,
+        isLoading,
+        isDataLength,
+    } = useTrackRequestSingleScreenViewModel();
     return (
         <ContentLayout
             {...{
@@ -18,9 +31,28 @@ const TrackRequestSingleScreen: React.FC = () => {
                 isScreenBack: true,
             }}
         >
-            <View>
-                <Text>index</Text>
-            </View>
+            <DataStateWrapper
+                isLoading={isLoading}
+                isError={isError}
+                isEmpty={isDataLength}
+                errorComponent={<InternalError />}
+                loadingComponent={<TicketListSkeleton />}
+                emptyComponent={
+                    <NotFound
+                        {...{
+                            title: 'No requests yet. Create a new request whenever you need assistance.',
+                            containerStyle: styles.np_empty_container,
+                        }}
+                    />
+                }
+            >
+                <RequestListData
+                    {...{
+                        ListData,
+                        getStatusColor,
+                    }}
+                />
+            </DataStateWrapper>
         </ContentLayout>
     );
 };

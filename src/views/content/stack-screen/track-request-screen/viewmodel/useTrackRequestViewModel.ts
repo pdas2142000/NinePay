@@ -22,7 +22,10 @@ const useTrackRequestViewModel = () => {
             action: () =>
                 navigate('TrackRequestSingleScreen', {
                     header: 'Support Request',
+                    type: 'SUPPORT',
                 }),
+            size: 20,
+            type: 'SUPPORT',
         },
         {
             id: 2,
@@ -32,7 +35,10 @@ const useTrackRequestViewModel = () => {
             action: () =>
                 navigate('TrackRequestSingleScreen', {
                     header: 'Recharge Request',
+                    type: 'RECHARGE',
                 }),
+            size: 20,
+            type: 'RECHARGE',
         },
         {
             id: 3,
@@ -42,7 +48,10 @@ const useTrackRequestViewModel = () => {
             action: () =>
                 navigate('TrackRequestSingleScreen', {
                     header: 'Withdrawal Request',
+                    type: 'WITHDRAWAL',
                 }),
+            size: 20,
+            type: 'WITHDRAWAL',
         },
     ];
 

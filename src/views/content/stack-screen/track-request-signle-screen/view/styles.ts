@@ -6,4 +6,7 @@ export const TrackRequestSingleScreenStyles = StyleSheet.create({
         paddingHorizontal: ms(16),
         marginTop: ms(15),
     },
+    np_empty_container: {
+        marginTop: ms(-30),
+    },
 });

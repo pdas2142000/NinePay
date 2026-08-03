@@ -6,6 +6,8 @@ export interface ServiceRequestType {
     subText: string;
     Icon: ComponentType<any>;
     action: () => void;
+    size: number;
+    type: 'SUPPORT' | 'RECHARGE' | 'WITHDRAWAL';
 }
 
 export interface listItemDataProps {

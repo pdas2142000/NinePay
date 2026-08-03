@@ -1,0 +1,43 @@
+import {
+    RechargeRequestResponse,
+    SupportTicketListResponse,
+} from '../model/trackRequestSingle.model';
+import { makeRequest } from '@comp/make-request/MakeRequest';
+
+/**
+ * Fetches support ticket requests for a specific user.
+ *
+ * Supports optional filtering by ticket status, category,
+ * and date range (startDate → endDate).
+ *
+ * @param userId - Unique identifier of the user
+ * @param filterData - Optional filters for ticket search
+ * @returns Promise containing paginated support ticket list response
+ */
+export const getSupportRequest = async (
+    userId: string,
+): Promise<SupportTicketListResponse> => {
+    return makeRequest<SupportTicketListResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/support/${userId}`,
+        params: {
+            size: '20',
+        },
+    });
+};
+
+/**
+ * Fetches recharge request details for a specific user.
+ * @param userId
+ * @returns
+ */
+export const getRechargeRequest = async (
+    userId: string,
+): Promise<RechargeRequestResponse> => {
+    return makeRequest<RechargeRequestResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/wallet/recharge/details/${userId}/all`,
+    });
+};

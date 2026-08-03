@@ -44,17 +44,8 @@ export const queryKeys = {
      * @param userId
      * @returns
      */
-    TrackRequestKey: (
-        userId: string,
-        filterData?: TrackRequestFilterData,
-        activeToggle?: RequestTabType,
-    ) =>
-        [
-            'track_request',
-            userId,
-            filterData,
-            activeToggle === 'SUPPORT',
-        ] as const,
+    TrackRequestKey: (userId: string, activeToggle?: RequestTabType) =>
+        ['track_request', userId, activeToggle === 'SUPPORT'] as const,
     TrackRequestBaseKey: (userId: string) => ['track_request', userId] as const,
 
     /**

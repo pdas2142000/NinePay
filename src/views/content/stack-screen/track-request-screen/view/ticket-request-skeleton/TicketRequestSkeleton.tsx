@@ -1,6 +1,6 @@
 import { Skeleton } from '@comp/skeleton/Skeleton';
 import { StyleSheet, View } from 'react-native';
-import { colors, ms } from '../../../../../theme';
+import { colors, ms } from '../../../../../../theme';
 
 const TicketSkeletonItem = () => {
     return (
