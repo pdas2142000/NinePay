@@ -7,7 +7,7 @@ export interface ServiceRequestType {
     Icon: ComponentType<any>;
     action: () => void;
     size: number;
-    type: 'SUPPORT' | 'RECHARGE' | 'WITHDRAWAL';
+    type?: 'SUPPORT' | 'RECHARGE' | 'WITHDRAWAL';
 }
 
 export interface listItemDataProps {

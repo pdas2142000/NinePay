@@ -41,7 +41,10 @@ const Transactions: React.FC<TransactionsProps> = ({
                     {...{
                         title: 'Recent Transactions',
                         onPress: () => {
-                            navigate('TransactionHistoryScreen');
+                            navigate('TrackRequestSingleScreen', {
+                                header: 'Recharge Request',
+                                type: 'RECHARGE',
+                            });
                         },
                         isRightView: (transactionHistoryData?.length ?? 0) > 5,
                     }}
