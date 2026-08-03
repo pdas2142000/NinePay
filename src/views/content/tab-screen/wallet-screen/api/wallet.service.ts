@@ -19,7 +19,7 @@ export const PGTransactionHistoryApi = async (
             size: '10',
         },
     });
-};
+}; 
 
 /**
  * Recharge request API

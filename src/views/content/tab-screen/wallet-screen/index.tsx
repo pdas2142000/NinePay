@@ -10,6 +10,7 @@ import useWalletInfoViewModel from '@viewmodels/content-viewmodels/wallet/useWal
 import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
 import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
 import { colors } from '../../../../theme';
+import Transactions from './transactions/Transactions';
 import { navigate } from '../../../../navigation/navigationService';
 
 /**Components */
@@ -19,8 +20,7 @@ import InternalError from '@comp/internal-error/InternalError';
 import InfoBanner from '@comp/info-banner/InfoBanner';
 
 /**Icons */
-import TrackIcon from '@svgs/track.svg';
-import Transactions from './transactions/Transactions';
+import WalletIcon from '@svgs/wallet.svg';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
@@ -64,12 +64,12 @@ const WalletScreen: React.FC = () => {
                             <InfoBanner
                                 {...{
                                     isDesignParttenTwo: true,
-                                    title: 'Track the status of all your requests in one place.',
+                                    title: 'Check your wallet history with all credits and debits.',
                                     bannerColor: colors.np_primary,
-                                    Icon: TrackIcon,
+                                    Icon: WalletIcon,
                                     iconSize: 20,
                                     onClickBanner: () => {
-                                        navigate('TrackRequestScreen');
+                                        navigate('WalletHistoryScreen');
                                     },
                                 }}
                             />

@@ -61,6 +61,7 @@ import TransactionHistoryScreen from '@screens/content/stack-screen/transaction-
 import TrackRequestScreen from '@screens/content/stack-screen/track-request-screen/view';
 import TrackRequestSingleScreen from '@screens/content/stack-screen/track-request-signle-screen/view';
 import TrackDetailsScreen from '@screens/content/stack-screen/track-details-screen/view';
+import WalletHistoryScreen from '@screens/content/stack-screen/wallet-history-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -110,6 +111,7 @@ const MainStackScreens = [
     ['PaymentStatusScreen', PaymentStatusScreen],
     ['AirpayWebview', AirpayWebview],
     ['TransactionHistoryScreen', TransactionHistoryScreen],
+    ['WalletHistoryScreen', WalletHistoryScreen],
 ] as const;
 
 /**

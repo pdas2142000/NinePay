@@ -39,7 +39,7 @@ const Transactions: React.FC<TransactionsProps> = ({
             <View style={styles.np_transactions_box}>
                 <ListHeader
                     {...{
-                        title: 'Recent Transactions',
+                        title: 'Recent TopUp',
                         onPress: () => {
                             navigate('TrackRequestSingleScreen', {
                                 header: 'Recharge Request',

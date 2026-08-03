@@ -68,11 +68,11 @@ const PaymentStatusScreen: React.FC = () => {
                         <View style={styles.np_text_box}>
                             <Text style={styles.np_header_text}>
                                 {status === 'SUCCESS'
-                                    ? 'Payment Successful!'
+                                    ? 'Transaction Successful!'
                                     : status === 'INITIATED' ||
                                       status === 'PENDING'
-                                    ? 'Payment Pending'
-                                    : 'Payment Failed'}
+                                    ? 'Transaction Pending'
+                                    : 'Transaction Failed'}
                             </Text>
                             <Text style={styles.np_text}>
                                 {status === 'SUCCESS'
@@ -120,7 +120,7 @@ const PaymentStatusScreen: React.FC = () => {
                         <View style={styles.np_action_button_box}>
                             <TouchableOpacity style={[styles.np_action_button]}>
                                 <View style={styles.np_action_icon_box}>
-                                    <DownloadIcon
+                                    <DownloadIcon 
                                         {...IconProps(22)}
                                         fill={colors.np_primary}
                                     />
@@ -143,6 +143,7 @@ const PaymentStatusScreen: React.FC = () => {
                         </View>
                     </View>
                 )}
+                
             </ContentLayout>
             {!statusLoading && (
                 <View style={styles.np_button_box}>
