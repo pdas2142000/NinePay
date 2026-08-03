@@ -11,8 +11,6 @@ import MoneyIcon from '@svgs/shield-check.svg';
 import ViewIcon from '@svgs/view.svg';
 import ViewSlashIcon from '@svgs/view_slash.svg';
 import RupeeIcon from '@svgs/rupee.svg';
-// import AddIcon from '@svgs/wallet/add.svg';
-// import WithdrawIcon from '@svgs/wallet/withdraw.svg';
 
 /**Components */
 import ServiceCardButton from '@comp/service-card-button/ServiceCardButton';
@@ -63,30 +61,6 @@ const WalletInfoCard: React.FC = () => {
                             data: services,
                         }}
                     />
-                    {/* <View style={styles.np_action_button_box}>
-                        <TouchableOpacity style={[styles.np_action_button]}>
-                            <View style={styles.np_action_icon_box}>
-                                <AddIcon
-                                    {...IconProps(22)}
-                                    fill={colors.np_primary}
-                                />
-                            </View>
-                            <Text style={styles.np_action_button_text}>
-                                Download Invoice
-                            </Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity style={styles.np_action_button}>
-                            <View style={styles.np_action_icon_box}>
-                                <WithdrawIcon
-                                    {...IconProps(18)}
-                                    fill={colors.np_primary}
-                                />
-                            </View>
-                            <Text style={styles.np_action_button_text}>
-                                Share Invoice
-                            </Text>
-                        </TouchableOpacity>
-                    </View> */}
                 </View>
             </View>
         </View>

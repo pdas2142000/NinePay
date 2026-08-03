@@ -12,6 +12,6 @@ export const PaymentStatusApi = async (
     return makeRequest<AirpayTransactionResponse>({
         service: 'wallet',
         method: 'get',
-        url: `/api/v1/wallet/topups/airpay/${userId}/${orderId}/status`,
+        url: `/api/v1/users/airpay/${userId}/${orderId}/status`,
     });
 };

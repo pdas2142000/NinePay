@@ -120,7 +120,7 @@ const PaymentStatusScreen: React.FC = () => {
                         <View style={styles.np_action_button_box}>
                             <TouchableOpacity style={[styles.np_action_button]}>
                                 <View style={styles.np_action_icon_box}>
-                                    <DownloadIcon 
+                                    <DownloadIcon
                                         {...IconProps(22)}
                                         fill={colors.np_primary}
                                     />
@@ -143,7 +143,6 @@ const PaymentStatusScreen: React.FC = () => {
                         </View>
                     </View>
                 )}
-                
             </ContentLayout>
             {!statusLoading && (
                 <View style={styles.np_button_box}>

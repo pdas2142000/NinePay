@@ -11,6 +11,6 @@ export const AirpayInitialApi = async (
     return makeRequest<string>({
         service: 'wallet',
         method: 'GET',
-        url: `/api/v1/wallet/topups/test-redirect?amount=${amount}&userId=${userId}`,
+        url: `/api/v1/users/wallet/topups/test-redirect?amount=${amount}&userId=${userId}`,
     });
 };

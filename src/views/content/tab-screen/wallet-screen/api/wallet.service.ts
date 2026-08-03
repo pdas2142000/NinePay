@@ -13,13 +13,13 @@ export const PGTransactionHistoryApi = async (
     return makeRequest<AirpayTransactionHistoryResponse>({
         service: 'wallet',
         method: 'get',
-        url: 'api/v1/wallet/topups/airpay-transactions',
+        url: 'api/v1/users/airpay-transactions',
         params: {
             userId: userId,
             size: '10',
         },
     });
-}; 
+};
 
 /**
  * Recharge request API
