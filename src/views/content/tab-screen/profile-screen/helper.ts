@@ -64,6 +64,19 @@ export const AccountMenuData = [
         },
     },
     {
+        id: 3,
+        menu: 'Transaction history',
+        size: ms(14),
+        icon: DocumentIcon,
+        isLine: true,
+        navIcon: true,
+        type: 'document',
+
+        onClickButton: () => {
+            navigate('TransactionHistoryScreen');
+        },
+    },
+    {
         id: 4,
         menu: 'App Lock',
         size: ms(16),

@@ -64,7 +64,7 @@ const WalletScreen: React.FC = () => {
                             <InfoBanner
                                 {...{
                                     isDesignParttenTwo: true,
-                                    title: 'Check your wallet history with all credits and debits.',
+                                    title: 'Check your wallet transactions with all credits and debits.',
                                     bannerColor: colors.np_primary,
                                     Icon: WalletIcon,
                                     iconSize: 20,

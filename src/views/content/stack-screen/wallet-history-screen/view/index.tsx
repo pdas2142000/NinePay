@@ -32,12 +32,11 @@ const WalletHistoryScreen: React.FC = () => {
     return (
         <ContentLayout
             {...{
-                screenName: 'Wallet History',
+                screenName: 'Wallet Transactions',
                 onScroll: onScroll,
                 scrollY: scrollY,
                 scrollRef: scrollRef,
                 isScreenBack: true,
-                // isScrollWhenLoading: WalletLoading,
                 contentStyle: styles.np_container,
                 enableRefresh: true,
                 onRefresh: onRefresh,
@@ -64,16 +63,26 @@ const WalletHistoryScreen: React.FC = () => {
                         keyExtractor={(item) => item?.txnId?.toString()}
                         showsVerticalScrollIndicator={false}
                         renderItem={({ item }) => {
+                            const TransactionInfo = {
+                                status: item?.txnStatus,
+                                referenceId: item?.externalCustomId,
+                                transactionId: item?.txnCustomeId,
+                                transactionType: item?.txnType,
+                                amount: item?.amount,
+                                date: item?.createdAt,
+                                updatedBalance: item?.updatedBalance,
+                            };
                             return (
                                 <ListItem
                                     {...{
                                         onPress: () => {
-                                            navigate('PaymentStatusScreen', {
-                                                orderId:
-                                                    item?.externalCustomId ??
-                                                    '',
-                                                type: 'VIEW_TRANSACTION',
-                                            });
+                                            navigate(
+                                                'TransactionHistoryScreen',
+                                                {
+                                                    transactionInfo:
+                                                        TransactionInfo,
+                                                },
+                                            );
                                         },
                                         data: item,
                                         isLeftBoxShow: true,

@@ -11,11 +11,11 @@ import ContentLayout from '@layout/content-layout/ContentLayout';
 import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
 import Button from '@comp/button/Button';
 
-/**Icons */
+/**Icons */ 
 import InfoIcon from '@svgs/info.svg';
 import ShareIcon from '@svgs/share.svg';
-import RupeeCheck from '@svgs/rupee.svg';
 import DownloadIcon from '@svgs/download.svg';
+import RupeeCheck from '@svgs/rupee.svg';
 import CopyIcon from '@svgs/copy-outline.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
 

@@ -34,7 +34,6 @@ const Transactions: React.FC<TransactionsProps> = ({
     transactionHistoryLoading,
     transactionHistoryData,
 }) => {
-    console.log('transactionHistoryData', transactionHistoryData);
     return (
         <>
             <View style={styles.np_transactions_box}>

@@ -1,42 +1,50 @@
+import { useToast } from '@context/toast-context/ToastContext';
 import useScrollHandler from '@hooks/useScrollHandler';
-import { usePGTransactionHistory } from '../api/transactionHistory.query';
-import { useAuth } from '@context/auth-context/AuthContext';
-import { usePullToRefresh } from '@hooks/usePullToRefresh';
+import { useRoute } from '@react-navigation/native';
+import {
+    accountDetailsType,
+    TransactionHistoryRouteProp,
+} from '../model/transactionHistory.model';
+import { formatDate, formatText } from '../../../../../utils';
 
 const useTransactionHistoryViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
-    const { userId } = useAuth();
+    const { showToast } = useToast();
+    const route = useRoute<TransactionHistoryRouteProp>();
+    const { transactionInfo } = route.params || {};
 
-    const {
-        data: transactionHistory,
-        isLoading: isPGTransactionHistoryLoading,
-        refetch: PGTransactionHistoryRefetch,
-        isError: PGTransactionHistoryError,
-        hasNextPage: PGTransactionHistoryHasNextPage,
-        fetchNextPage: PGTransactionHistoryFetchNextPage,
-        isFetchingNextPage: PGTransactionHistoryIsFetchingNextPage,
-    } = usePGTransactionHistory(userId ?? null);
-
-    const PGTransactions =
-        transactionHistory?.pages.flatMap((page) => page.content) ?? [];
-
-    /**Refresh */
-    const { refreshing, onRefresh } = usePullToRefresh([
-        PGTransactionHistoryRefetch,
-    ]);
+    const accountDetails: accountDetailsType[] = [
+        {
+            label: 'Status',
+            value: formatText(transactionInfo?.status) ?? '--',
+        },
+        {
+            label: 'Refrance ID',
+            value: transactionInfo?.referenceId ?? '--',
+        },
+        {
+            label: 'Transaction ID',
+            value: transactionInfo?.transactionId ?? '--',
+        },
+        {
+            label: 'Transaction Type',
+            value: formatText(transactionInfo?.transactionType) ?? '--',
+        },
+        {
+            label: 'Date & Time',
+            value:
+                formatDate(transactionInfo?.date, 'Do MMM YYYY, HH:mm A') ??
+                '--',
+        },
+    ];
 
     return {
         scrollY,
         onScroll,
         scrollRef,
-        PGTransactions,
-        isPGTransactionHistoryLoading,
-        refreshing,
-        onRefresh,
-        PGTransactionHistoryHasNextPage,
-        PGTransactionHistoryFetchNextPage,
-        PGTransactionHistoryIsFetchingNextPage,
-        PGTransactionHistoryError,
+        accountDetails,
+        showToast,
+        transactionInfo,
     };
 };
 
