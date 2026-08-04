@@ -23,31 +23,56 @@ const TrackRequestSingleScreen: React.FC = () => {
         isLoading,
         isDataLength,
         type,
+
+        /**menual data */
+        manualData,
+        manualLoading,
+        manualError,
+
+        /**online data */
+        onlineData,
+        onlineLoading,
+        onlineError,
     } = useTrackRequestSingleScreenViewModel();
 
-    const renderRequestSection = (title: string, marginTop = 0) => (
-        <>
-            <View
-                style={[
-                    styles.np_recharge_header_box,
-                    marginTop > 0 && { marginTop },
-                ]}
-            >
+    const renderRechargeSection = (
+        title: string,
+        data: any[],
+        loading: boolean,
+        error: boolean,
+        marginTop = 0,
+        headerType: string,
+    ) => (
+        <View style={{ marginTop }}>
+            <View style={styles.np_recharge_header_box}>
                 <ListHeader
                     title={title}
-                    onPress={() => {
-                        // navigate(...)
-                    }}
-                    isRightView={(ListData?.length ?? 0) > 3}
+                    onPress={() => {}}
+                    isRightView={data.length > 5}
                 />
             </View>
 
-            <RequestListData
-                ListData={ListData?.slice(0, 3) ?? []}
-                getStatusColor={getStatusColor}
-                type={type as RequestTabType}
-            />
-        </>
+            <DataStateWrapper
+                isLoading={loading}
+                isError={error}
+                isEmpty={!loading && data.length === 0}
+                loadingComponent={<TicketListSkeleton />}
+                errorComponent={<InternalError />}
+                emptyComponent={
+                    <NotFound
+                        title="No requests found."
+                        containerStyle={styles.np_empty_container}
+                    />
+                }
+            >
+                <RequestListData
+                    ListData={data.slice(0, 5)}
+                    getStatusColor={getStatusColor}
+                    type={type as RequestTabType}
+                    headerType={headerType}
+                />
+            </DataStateWrapper>
+        </View>
     );
 
     return (
@@ -78,8 +103,25 @@ const TrackRequestSingleScreen: React.FC = () => {
             >
                 {type === 'RECHARGE' ? (
                     <View>
-                        {renderRequestSection('Online TopUp')}
-                        {renderRequestSection('Manual TopUp', 20)}
+                        <>
+                            {renderRechargeSection(
+                                'Online TopUp',
+                                onlineData,
+                                onlineLoading,
+                                onlineError,
+                                0,
+                                'online',
+                            )}
+
+                            {renderRechargeSection(
+                                'Manual TopUp',
+                                manualData,
+                                manualLoading,
+                                manualError,
+                                20,
+                                'manual',
+                            )}
+                        </>
                     </View>
                 ) : (
                     <RequestListData

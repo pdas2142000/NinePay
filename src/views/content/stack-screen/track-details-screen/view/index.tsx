@@ -45,7 +45,9 @@ const TrackDetailsScreen: React.FC = () => {
         setShowModal,
         backToProfile,
         onBackNavigate,
+        headerType,
     } = useTrackDetailsViewmodel();
+
     return (
         <>
             <ContentLayout
@@ -84,62 +86,69 @@ const TrackDetailsScreen: React.FC = () => {
                                 {...{
                                     rechargeDetailsData,
                                     getStatusColor,
+                                    headerType,
                                 }}
                             />
                         )}
 
-                        <View style={styles.np_info_container}>
-                            <View style={styles.np_header_box}>
-                                <ClipIcon
-                                    {...IconProps(15)}
-                                    fill={colors.np_primary}
-                                />
-                                <Text style={styles.np_header_text}>
-                                    Attachments
-                                </Text>
-                            </View>
-                            {attachmentData?.length === 0 ? (
-                                <View style={styles.np_no_attachment}>
-                                    <View style={styles.np_no_attachment_anim}>
-                                        <AnimatedLottie
-                                            {...{
-                                                source: require('../../../../../assets/animation/no_attachment.json'),
-                                            }}
-                                        />
-                                    </View>
-                                    <Text style={styles.np_no_attachment_text}>
-                                        There are no attachments for this
-                                        request.
+                        {headerType !== 'online' && (
+                            <View style={styles.np_info_container}>
+                                <View style={styles.np_header_box}>
+                                    <ClipIcon
+                                        {...IconProps(15)}
+                                        fill={colors.np_primary}
+                                    />
+                                    <Text style={styles.np_header_text}>
+                                        Attachments
                                     </Text>
                                 </View>
-                            ) : (
-                                attachmentData?.map((item, index) => {
-                                    return (
-                                        <ListItem
-                                            key={index}
-                                            {...{
-                                                isLeftBoxShow: true,
-                                                data: item,
-                                                onPress: () => {
-                                                    openModel(
-                                                        item?.label,
-                                                        item,
-                                                    );
-                                                },
-                                            }}
+                                {attachmentData?.length === 0 ? (
+                                    <View style={styles.np_no_attachment}>
+                                        <View
+                                            style={styles.np_no_attachment_anim}
                                         >
-                                            <ListData
+                                            <AnimatedLottie
                                                 {...{
-                                                    data: item,
-                                                    isFetching,
-                                                    loadingAttachmentId,
+                                                    source: require('../../../../../assets/animation/no_attachment.json'),
                                                 }}
                                             />
-                                        </ListItem>
-                                    );
-                                })
-                            )}
-                        </View>
+                                        </View>
+                                        <Text
+                                            style={styles.np_no_attachment_text}
+                                        >
+                                            There are no attachments for this
+                                            request.
+                                        </Text>
+                                    </View>
+                                ) : (
+                                    attachmentData?.map((item, index) => {
+                                        return (
+                                            <ListItem
+                                                key={index}
+                                                {...{
+                                                    isLeftBoxShow: true,
+                                                    data: item,
+                                                    onPress: () => {
+                                                        openModel(
+                                                            item?.label,
+                                                            item,
+                                                        );
+                                                    },
+                                                }}
+                                            >
+                                                <ListData
+                                                    {...{
+                                                        data: item,
+                                                        isFetching,
+                                                        loadingAttachmentId,
+                                                    }}
+                                                />
+                                            </ListItem>
+                                        );
+                                    })
+                                )}
+                            </View>
+                        )}
                     </View>
                 </DataStateWrapper>
                 {isDraftStatus && (

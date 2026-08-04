@@ -1,5 +1,6 @@
 import { makeRequest } from '@comp/make-request/MakeRequest';
 import {
+    AirpaySingleTransactionResponse,
     RechargeTicketDetailsResponse,
     SupportTicketDetailsResponse,
 } from '../model/trackDetails.model';
@@ -48,5 +49,20 @@ export const getAttachment = async (
         service: 'wallet',
         method: 'get',
         url: url,
+    });
+};
+
+/**
+ * Payment status api service
+ * @returns
+ */
+export const AirpaySingleTransactionApi = async (
+    userId: string | null,
+    orderId: string,
+): Promise<AirpaySingleTransactionResponse> => {
+    return makeRequest<AirpaySingleTransactionResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/airpay/${userId}/${orderId}/status`,
     });
 };

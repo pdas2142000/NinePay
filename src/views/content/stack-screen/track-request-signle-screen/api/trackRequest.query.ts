@@ -1,6 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { RequestTabType } from '../model/trackRequestSingle.model';
-import { getRechargeRequest, getSupportRequest } from './trackRequest.service';
+import {
+    getRechargeRequest,
+    getSupportRequest,
+    PGTransactionRequestHistoryApi,
+} from './trackRequest.service';
 
 /**
  * Fetch support tickets with infinite pagination.
@@ -34,5 +38,16 @@ export const useRechargeRequest = (
         queryKey: ['recharge_request', userId, 'RECHARGE'],
         queryFn: () => getRechargeRequest(userId!),
         enabled: !!userId && activeToggle === 'RECHARGE',
+    });
+};
+
+/**
+ * Get PG transaction request history
+ */
+export const usePGTransactionRequestHistory = (userId: string | null) => {
+    return useQuery({
+        queryKey: ['pg_transaction_request_history', userId],
+        queryFn: () => PGTransactionRequestHistoryApi(userId),
+        enabled: !!userId,
     });
 };

@@ -11,6 +11,7 @@ const RequestListData: React.FC<RequestListDataProps> = ({
     ListData,
     getStatusColor,
     type,
+    headerType,
 }) => {
     return (
         <AnimatedFlatList
@@ -25,12 +26,14 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                                 navigate('TrackDetailsScreen', {
                                     id:
                                         type === 'RECHARGE'
-                                            ? item?.rechargeRequestId
+                                            ? item?.rechargeRequestId ??
+                                              item?.orderId
                                             : type === 'SUPPORT'
                                             ? item?.ticketId
                                             : null,
                                     ref: item?.ticketRef,
                                     type,
+                                    headerType,
                                 });
                             },
                         }}
@@ -38,12 +41,15 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                         <ListItemData
                             {...{
                                 title: formatText(
-                                    item?.category ?? item?.paymentMode,
+                                    item?.category ??
+                                        item?.paymentMode ??
+                                        item?.chmod,
                                 ),
                                 discription: formatText(
                                     item?.subCategory ??
-                                        item?.customeRechargeRequestId,
-                                ),
+                                        item?.customeRechargeRequestId ??
+                                        item?.orderId,
+                                ).toUpperCase(),
                                 other: formatDate(
                                     item?.createdAt,
                                     'Do MMMM YYYY',
@@ -52,8 +58,14 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                         >
                             <PluseButton
                                 {...{
-                                    color: getStatusColor(item?.status),
-                                    value: formatText(item?.status),
+                                    color: getStatusColor(
+                                        item?.status ??
+                                            item?.transactionPaymentStatus,
+                                    ),
+                                    value: formatText(
+                                        item?.status ??
+                                            item?.transactionPaymentStatus,
+                                    ),
                                 }}
                             />
                         </ListItemData>

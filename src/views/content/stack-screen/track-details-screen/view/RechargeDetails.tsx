@@ -12,7 +12,12 @@ import { RechargeDetailsProps } from '../model/trackDetails.model';
 const RechargeDetails: React.FC<RechargeDetailsProps> = ({
     getStatusColor,
     rechargeDetailsData,
+    headerType,
 }) => {
+    console.log('headerType', headerType);
+    console.log('rechargeDetailsData', rechargeDetailsData);
+    const type = headerType === 'manual';
+
     return (
         <>
             <View style={styles.np_status_container}>
@@ -20,10 +25,14 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
                     <PluseButton
                         {...{
                             value: formatText(
-                                rechargeDetailsData?.status ?? '--',
+                                rechargeDetailsData?.status ??
+                                    rechargeDetailsData?.transactionPaymentStatus ??
+                                    '--',
                             ),
                             color: getStatusColor(
-                                rechargeDetailsData?.status ?? '--',
+                                rechargeDetailsData?.status ??
+                                    rechargeDetailsData?.transactionPaymentStatus ??
+                                    '--',
                             ),
                         }}
                     />
@@ -45,9 +54,10 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
                 </View>
                 <InfoBox
                     {...{
-                        title: 'Recharge Request ID',
+                        title: type ? 'Recharge Request ID' : 'Transaction ID',
                         value:
                             rechargeDetailsData?.customeRechargeRequestId ??
+                            rechargeDetailsData?.orderId ??
                             '--',
                     }}
                 />
@@ -61,61 +71,73 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
                     <InfoBox
                         {...{
                             title: 'Payment Mode',
-                            value: rechargeDetailsData?.paymentMode ?? '--',
+                            value:
+                                rechargeDetailsData?.paymentMode ??
+                                rechargeDetailsData?.chmod ??
+                                '--',
                         }}
                     />
                 </View>
                 <InfoBox
                     {...{
-                        title: 'Transaction ID',
-                        value: rechargeDetailsData?.transactionId ?? '--',
+                        title: type ? 'Transaction ID' : 'Status message',
+                        value:
+                            rechargeDetailsData?.transactionId ??
+                            rechargeDetailsData?.statusMessage ??
+                            '--',
                     }}
                 />
             </View>
-            <View style={styles.np_info_container}>
-                <View style={styles.np_header_box}>
-                    <DmtIcon {...IconProps(14)} fill={colors.np_primary} />
-                    <Text style={styles.np_header_text}>Bank Information</Text>
+            {headerType === 'manual' && (
+                <View style={styles.np_info_container}>
+                    <View style={styles.np_header_box}>
+                        <DmtIcon {...IconProps(14)} fill={colors.np_primary} />
+                        <Text style={styles.np_header_text}>
+                            Bank Information
+                        </Text>
+                    </View>
+                    <InfoBox
+                        {...{
+                            title: 'Bank Name',
+                            value: rechargeDetailsData?.companyBankName ?? '--',
+                        }}
+                    />
+                    <View style={styles.np_wrapper_info_box}>
+                        <InfoBox
+                            {...{
+                                title: 'Account Number',
+                                value:
+                                    rechargeDetailsData?.companyAccountNumber ??
+                                    '--',
+                            }}
+                        />
+                        <InfoBox
+                            {...{
+                                title: 'IFSC Code',
+                                value:
+                                    rechargeDetailsData?.companyIfscCode ??
+                                    '--',
+                            }}
+                        />
+                    </View>
+                    <View style={styles.np_wrapper_info_box}>
+                        <InfoBox
+                            {...{
+                                title: 'Account holder name',
+                                value:
+                                    rechargeDetailsData?.companyAccountHolderName ??
+                                    '--',
+                            }}
+                        />
+                        <InfoBox
+                            {...{
+                                title: 'Branch name',
+                                value: rechargeDetailsData?.branchName ?? '--',
+                            }}
+                        />
+                    </View>
                 </View>
-                <InfoBox
-                    {...{
-                        title: 'Bank Name',
-                        value: rechargeDetailsData?.companyBankName ?? '--',
-                    }}
-                />
-                <View style={styles.np_wrapper_info_box}>
-                    <InfoBox
-                        {...{
-                            title: 'Account Number',
-                            value:
-                                rechargeDetailsData?.companyAccountNumber ??
-                                '--',
-                        }}
-                    />
-                    <InfoBox
-                        {...{
-                            title: 'IFSC Code',
-                            value: rechargeDetailsData?.companyIfscCode ?? '--',
-                        }}
-                    />
-                </View>
-                <View style={styles.np_wrapper_info_box}>
-                    <InfoBox
-                        {...{
-                            title: 'Account holder name',
-                            value:
-                                rechargeDetailsData?.companyAccountHolderName ??
-                                '--',
-                        }}
-                    />
-                    <InfoBox
-                        {...{
-                            title: 'Branch name',
-                            value: rechargeDetailsData?.branchName ?? '--',
-                        }}
-                    />
-                </View>
-            </View>
+            )}
         </>
     );
 };

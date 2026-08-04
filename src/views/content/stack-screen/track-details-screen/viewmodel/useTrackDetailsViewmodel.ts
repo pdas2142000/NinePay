@@ -6,6 +6,7 @@ import {
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
 import {
+    useAirpaySingleStatus,
     useAttachment,
     useRechargeDetails,
     useSupportTicketDetails,
@@ -19,11 +20,13 @@ import { formatFileSize } from '../../../../../utils';
 import { colors } from '../../../../../theme';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import { navigate } from '../../../../../navigation/navigationService';
+import { useAuth } from '@context/auth-context/AuthContext';
 
 const useTrackDetailsViewmodel = () => {
     const route = useRoute<TrackDetailsRouteProp>();
-    const { id, ref, type, backToProfile } = route.params;
+    const { id, ref, type, backToProfile, headerType } = route.params;
     const navigation = useNavigation<any>();
+    const { userId } = useAuth();
 
     const [showModal, setShowModal] = useState<boolean>(false);
     const [selectedAttachment, setSelectedAttachment] =
@@ -54,7 +57,14 @@ const useTrackDetailsViewmodel = () => {
         refetch: rechargeRefetch,
         isLoading: rechargeLoading,
         isError: rechargeError,
-    } = useRechargeDetails(id, type);
+    } = useRechargeDetails(id, type, headerType);
+
+    const {
+        data: airpayDetailsData,
+        refetch: airpayRefetch,
+        isLoading: airpayLoading,
+        isError: airpayError,
+    } = useAirpaySingleStatus({ userId, orderId: id, headerType });
 
     /**
      * Attachments
@@ -134,6 +144,8 @@ const useTrackDetailsViewmodel = () => {
                 return colors.np_primary;
             case 'RESOLVED':
                 return colors.np_green;
+            case 'SUCCESS':
+                return colors.np_green;
             case 'REJECTED':
                 return colors.np_error;
             case 'DRAFT':
@@ -144,9 +156,26 @@ const useTrackDetailsViewmodel = () => {
     };
 
     /** Type data menupulation*/
-    const refetch = type === 'RECHARGE' ? rechargeRefetch : supportRefetch;
-    const isLoading = type === 'RECHARGE' ? rechargeLoading : supportLoading;
-    const isError = type === 'RECHARGE' ? rechargeError : supportError;
+    const refetch =
+        type === 'RECHARGE'
+            ? headerType === 'online'
+                ? airpayRefetch
+                : rechargeRefetch
+            : supportRefetch;
+
+    const isLoading =
+        type === 'RECHARGE'
+            ? headerType === 'online'
+                ? airpayLoading
+                : rechargeLoading
+            : supportLoading;
+
+    const isError =
+        type === 'RECHARGE'
+            ? headerType === 'online'
+                ? airpayError
+                : rechargeError
+            : supportError;
 
     /**Refresh */
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
@@ -202,10 +231,12 @@ const useTrackDetailsViewmodel = () => {
         showModal,
         setShowModal,
         supportDetailsData,
-        rechargeDetailsData,
+        rechargeDetailsData:
+            headerType === 'online' ? airpayDetailsData : rechargeDetailsData,
         selectedAttachment,
         backToProfile,
         onBackNavigate,
+        headerType,
     };
 };
 

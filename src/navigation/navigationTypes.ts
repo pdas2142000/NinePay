@@ -56,6 +56,7 @@ export type ContentStackParamList = {
         ref?: string | null;
         type: string;
         backToProfile?: boolean;
+        headerType?: string;
     };
     ContactUsScreen: undefined;
     NotificationScreen: undefined;

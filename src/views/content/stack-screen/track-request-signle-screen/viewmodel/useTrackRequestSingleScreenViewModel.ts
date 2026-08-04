@@ -13,6 +13,7 @@ import {
 } from '../model/trackRequestSingle.model';
 import {
     useGetSupportRequest,
+    usePGTransactionRequestHistory,
     useRechargeRequest,
 } from '../api/trackRequest.query';
 import { useAuth } from '@context/auth-context/AuthContext';
@@ -43,24 +44,36 @@ const useTrackRequestSingleScreenViewModel = () => {
         isError: isRechargeError,
     } = useRechargeRequest(userId, type as RequestTabType); // Recharge request data
 
+    const {
+        data: PGTransactionRequestHistory,
+        isLoading: PGTransactionHistoryLoading,
+        isError: PGTransactionHistoryError,
+    } = usePGTransactionRequestHistory(userId ?? null);
+
     const getStatusColor = (status: string) => {
         switch (status) {
+            case 'RESOLVED':
+                return colors.np_green;
+            case 'APPROVED':
+                return colors.np_green;
+            case 'SUCCESS':
+                return colors.np_green;
             case 'PENDING':
+                return colors.np_orange;
+            case 'INITIATED':
                 return colors.np_orange;
             case 'SUBMITTED':
                 return colors.np_orange;
             case 'IN_PROGRESS':
                 return colors.np_primary;
-            case 'RESOLVED':
-                return colors.np_green;
-            case 'APPROVED':
-                return colors.np_green;
             case 'REJECTED':
+                return colors.np_error;
+            case 'FAILED':
                 return colors.np_error;
             case 'DRAFT':
                 return '#6366F1';
             default:
-                return colors.np_gray;
+                return colors.np_error;
         }
     };
 
@@ -97,6 +110,16 @@ const useTrackRequestSingleScreenViewModel = () => {
         isError,
         isLoading,
         isDataLength,
+
+        // Manual
+        manualData: getRechargeData?.content ?? [],
+        manualLoading: isRechargeLoading,
+        manualError: isRechargeError,
+
+        // Online
+        onlineData: PGTransactionRequestHistory?.content ?? [],
+        onlineLoading: PGTransactionHistoryLoading,
+        onlineError: PGTransactionHistoryError,
     };
 };
 

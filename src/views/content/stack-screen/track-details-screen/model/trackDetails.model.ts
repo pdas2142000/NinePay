@@ -8,6 +8,7 @@ export type TrackDetailsRouteProp = RouteProp<
             ref: string;
             type: RequestTabType;
             backToProfile?: boolean;
+            headerType?: string;
         };
     },
     'TrackDetailsScreen'
@@ -102,10 +103,51 @@ export interface listItemDataProps {
 
 export interface RechargeDetailsProps {
     getStatusColor: (status: string) => string;
-    rechargeDetailsData: RechargeTicketDetailsResponse;
+    rechargeDetailsData: any;
+    headerType?: string;
 }
 
 export interface SupportDetailsProps {
     supportDetailsData: SupportTicketDetailsResponse;
     getStatusColor: (status: string) => string;
+}
+
+export interface AirpaySingleTransactionProps {
+    userId: string | null;
+    orderId: string;
+    headerType?: string;
+}
+
+export interface AirpaySingleTransactionResponse {
+    airpayTopupId: string;
+    userId: string;
+    walletId: string;
+    orderId: string;
+    airpayTransactionId: string;
+    merchantId: string;
+    amount: number;
+    billedAmount: number;
+    currencyCode: string;
+    isoCurrency: string;
+    transactionPaymentStatus:
+        | 'SUCCESS'
+        | 'FAILED'
+        | 'INITIATED'
+        | 'PENDING'
+        | 'PAYMENT_FORM_CREATED';
+    transactionStatus: number;
+    statusMessage: string;
+    chmod: string;
+    risk: string;
+    transactionType: number;
+    transactionReason: string;
+    customVar: string;
+    apSecureHash: string;
+    paymentMethod: string;
+    transactionTime: string;
+    paidAt: string;
+    failedAt: string;
+    verifiedAt: string;
+    createdAt: string;
+    updatedAt: string;
 }

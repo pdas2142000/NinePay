@@ -1,4 +1,5 @@
 import {
+    AirpayTransactionRequestHistoryResponse,
     RechargeRequestResponse,
     SupportTicketListResponse,
 } from '../model/trackRequestSingle.model';
@@ -39,5 +40,24 @@ export const getRechargeRequest = async (
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/wallet/recharge/details/${userId}/all`,
+    });
+};
+
+/**
+ * Fetches the transaction history for a given user ID.
+ * @param userId - The ID of the user for whom to fetch the transaction history.
+ * @returns
+ */
+export const PGTransactionRequestHistoryApi = async (
+    userId: string | null,
+): Promise<AirpayTransactionRequestHistoryResponse> => {
+    return makeRequest<AirpayTransactionRequestHistoryResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: 'api/v1/users/airpay-transactions',
+        params: {
+            userId: userId,
+            size: '10',
+        },
     });
 };

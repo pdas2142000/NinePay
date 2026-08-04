@@ -4,7 +4,7 @@ import { AirpayTransactionResponse } from '../model/paymentStatus.model';
 /**
  * Payment status api service
  * @returns
- */
+ */ 
 export const PaymentStatusApi = async (
     userId: string | null,
     orderId: string,
