@@ -1,6 +1,6 @@
 /**React Imports */
 import { View, Text, TouchableOpacity, BackHandler } from 'react-native';
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback } from 'react';
 
 /**Local Import */
 import { HeaderStyles as styles } from './styles';
@@ -15,7 +15,7 @@ import Animated, {
     interpolate,
     useAnimatedStyle,
 } from 'react-native-reanimated';
-import { useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 
 /**Types */
 interface HeaderProps {
@@ -78,15 +78,19 @@ const Header: React.FC<HeaderProps> = ({
             });
         } else if (isNestedBack) {
             nestedBackHandler();
-            console.log('sfgsdf');
         } else {
             navigation.goBack();
         }
     }, [navBackType, navigation, isNestedBack, nestedBackHandler]);
 
-    useEffect(() => {
-        const backHandler = BackHandler.addEventListener(
-            'hardwareBackPress',
+    useFocusEffect(
+        useCallback(() => {
+            if (!isScreenBack && !navBackType && !isNestedBack) {
+                return;
+            }
+
+            const backHandler = BackHandler.addEventListener(
+                'hardwareBackPress',
             () => {
                 handdleBack();
                 return true;
@@ -94,7 +98,8 @@ const Header: React.FC<HeaderProps> = ({
         );
 
         return () => backHandler.remove();
-    }, [handdleBack]);
+        }, [handdleBack, isNestedBack, isScreenBack, navBackType]),
+    );
 
     return (
         <Animated.View style={[styles.np_screen_header_box, animatedStyle]}>

@@ -5,6 +5,7 @@ export const ThankYouScreenStyles = StyleSheet.create({
     np_container: {
         flex: 1,
         padding: ms(16),
+        backgroundColor: colors.np_background,
     },
     np_content: {
         flexGrow: 1,

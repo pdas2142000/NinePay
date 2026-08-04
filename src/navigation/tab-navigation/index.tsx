@@ -1,4 +1,11 @@
-import { KeyboardAvoidingView, Platform } from 'react-native';
+import {
+    BackHandler,
+    KeyboardAvoidingView,
+    Platform,
+    ToastAndroid,
+} from 'react-native';
+import React, { useCallback, useRef } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { Tab } from '../navigationTypes';
 import { getBottomTabScreens } from '../helper';
 import { MyTabBar } from './customeTab/CustomeTab';
@@ -6,9 +13,35 @@ import { useAuth } from '@context/auth-context/AuthContext';
 
 export const BottomNavigation: React.FC = () => {
     const { Role } = useAuth();
+    const lastBackPressAt = useRef(0);
 
     const isDistributor = Role?.includes('DISTRIBUTOR') ?? false;
     const bottomTabScreens = getBottomTabScreens(isDistributor);
+
+    useFocusEffect(
+        useCallback(() => {
+            const backHandler = BackHandler.addEventListener(
+                'hardwareBackPress',
+                () => {
+                    const now = Date.now();
+
+                    if (now - lastBackPressAt.current < 2000) {
+                        BackHandler.exitApp();
+                        return true;
+                    }
+
+                    lastBackPressAt.current = now;
+                    ToastAndroid.show(
+                        'Press back again to exit',
+                        ToastAndroid.SHORT,
+                    );
+                    return true;
+                },
+            );
+
+            return () => backHandler.remove();
+        }, []),
+    );
 
     return (
         <KeyboardAvoidingView
@@ -18,6 +51,7 @@ export const BottomNavigation: React.FC = () => {
         >
             <Tab.Navigator
                 id={undefined}
+                backBehavior="none"
                 // eslint-disable-next-line react/no-unstable-nested-components
                 tabBar={(props) => (
                     <MyTabBar {...props} tabs={bottomTabScreens} />

@@ -95,9 +95,14 @@ const usePaymentStatusViewmodel = () => {
             navigation.goBack();
             return;
         } else {
-            navigation.popToTop();
-            navigation.navigate('BottomNavigation', {
-                screen: 'WalletScreen',
+            navigation.reset({
+                index: 0,
+                routes: [
+                    {
+                        name: 'BottomNavigation',
+                        params: { screen: 'WalletScreen' },
+                    },
+                ],
             });
         }
     };

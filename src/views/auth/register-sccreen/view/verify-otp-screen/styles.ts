@@ -8,6 +8,7 @@ import { colors, fonts, haddingFonts, ms } from '../../../../../theme';
 export const VerifyOTPScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
+        gap: ms(20),
     },
     np_container_wrapper: {
         flex: 1,
@@ -38,10 +39,11 @@ export const VerifyOTPScreenStyles = StyleSheet.create({
         gap: ms(12),
     },
     np_otp_help_card: {
-        marginTop: ms(28),
         padding: ms(16),
-        borderRadius: ms(16),
+        borderRadius: ms(15),
         backgroundColor: colors.np_primary + '08',
+        borderWidth: ms(1),
+        borderColor: colors.np_primary + '0D',
         gap: ms(10),
     },
     np_otp_help_title: {
@@ -52,7 +54,6 @@ export const VerifyOTPScreenStyles = StyleSheet.create({
     },
     np_otp_help_point_row: {
         flexDirection: 'row',
-        alignItems: 'flex-start',
         gap: ms(8),
     },
     np_otp_help_point_text: {
@@ -61,5 +62,6 @@ export const VerifyOTPScreenStyles = StyleSheet.create({
         fontFamily: fonts.Font_500,
         fontSize: ms(12.5),
         lineHeight: ms(17),
+        marginTop: ms(-4),
     },
 });

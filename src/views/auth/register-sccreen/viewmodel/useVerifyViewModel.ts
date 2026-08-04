@@ -211,7 +211,7 @@ const useVerifyViewModel = () => {
                         navigate('ThankYouScreen', {
                             title: 'Pan Number Verified',
                             subtext: `Your Pan number has been verified successfully.`,
-                            buttonName: 'Back To Final Submit',
+                            buttonName: 'Continue',
                             onNavigate: () => navigate('VerifyScreen'),
                             type: 'pan',
                         });

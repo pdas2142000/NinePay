@@ -51,7 +51,11 @@ export type ContentStackParamList = {
     AddMoneyOnline: undefined;
     TrackRequestScreen: undefined;
     TrackRequestSingleScreen: undefined;
-    TrackDetailsScreen: undefined;
+    TrackDetailsScreen: {
+        id: string | null;
+        ref?: string | null;
+        type: string;
+    };
     ContactUsScreen: undefined;
     NotificationScreen: undefined;
     DetailsScreen: undefined;

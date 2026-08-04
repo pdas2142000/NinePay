@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 /**Services */
-import { navigate } from '../../../navigation/navigationService';
+import { navigate, replace } from '../../../navigation/navigationService';
 
 /**Local Import */
 import {
@@ -193,11 +193,12 @@ const useAttachmentViewModal = (
                             subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
                             buttonName: 'Track Status',
                             onNavigate: () =>
-                                navigate('TrackDetailsScreen', {
+                                replace('TrackDetailsScreen', {
                                     id: res?.ticketId,
                                     ref: res?.ticketRef,
                                     type: 'SUPPORT',
                                 }), 
+                            type: 'help-center',
                         });
                     },
                 },
@@ -221,11 +222,12 @@ const useAttachmentViewModal = (
                         subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
                         buttonName: 'Track Status',
                         onNavigate: () =>
-                            navigate('TrackDetailsScreen', {
+                            replace('TrackDetailsScreen', {
                                 id: res?.ticketId,
                                 ref: res?.ticketRef,
                                 type: 'SUPPORT',
                             }),
+                        type: 'help-center',
                     });
                 },
             },

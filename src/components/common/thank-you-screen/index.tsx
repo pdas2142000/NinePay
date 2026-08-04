@@ -1,6 +1,6 @@
 /**React Imports */
-import { View, Text } from 'react-native';
-import React from 'react';
+import { View, Text, BackHandler } from 'react-native';
+import React, { useCallback } from 'react';
 
 /**Local Import*/
 import { colors, IconProps } from '../../../theme';
@@ -8,6 +8,7 @@ import { ThankYouScreenStyles as styles } from './styles';
 
 /** Liabary */
 import LottieView from 'lottie-react-native';
+import { useFocusEffect } from '@react-navigation/native';
 
 /** Components */
 import Button from '../button/Button';
@@ -36,6 +37,28 @@ interface ThankYouScreenProps {
 const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
     const { title, subtext, buttonName, onNavigate, type } = route.params || {};
     const { formData } = useAuthStore();
+    const handleNavigate = useCallback(() => onNavigate?.(), [onNavigate]);
+
+    useFocusEffect(
+        useCallback(() => {
+            if (
+                (type !== 'register' && type !== 'help-center') ||
+                !onNavigate
+            ) {
+                return;
+            }
+
+            const backHandler = BackHandler.addEventListener(
+                'hardwareBackPress',
+                () => {
+                    handleNavigate();
+                    return true;
+                },
+            );
+
+            return () => backHandler.remove();
+        }, [handleNavigate, onNavigate, type]),
+    );
 
     return (
         <View style={styles.np_container}>
@@ -126,7 +149,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
                 <Button
                     {...{
                         title: buttonName || 'Continue',
-                        onPress: onNavigate,
+                        onPress: handleNavigate,
                         loading: false,
                         disabled: false,
                     }}

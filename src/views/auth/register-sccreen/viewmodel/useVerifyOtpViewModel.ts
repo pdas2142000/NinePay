@@ -6,19 +6,25 @@ import { OtpSchema } from '@formsCore/form-schemas';
 import useScrollHandler from '@hooks/useScrollHandler';
 import { OtpFormValues } from '@models/auth-models/otp.model';
 import { useToast } from '@context/toast-context/ToastContext';
-import { navigate } from '../../../../navigation/navigationService';
+import { goBack, replace } from '../../../../navigation/navigationService';
 import { useAuthActions } from '../../../../store/auth/auth.selector';
 
 /**Liabaries */
 import { useForm } from 'react-hook-form';
 import { useRoute } from '@react-navigation/native';
 import { yupResolver } from '@hookform/resolvers/yup';
-import { startSmsHandling, retrieveVerificationCode, } from '@eabdullazyanov/react-native-sms-user-consent';
-import { useAadharOtpVerify, useVerifyEmailIdRegister, useVerifyMobileNumberRegister, } from '../api/register.query';
+import {
+    startSmsHandling,
+    retrieveVerificationCode,
+} from '@eabdullazyanov/react-native-sms-user-consent';
+import {
+    useAadharOtpVerify,
+    useVerifyEmailIdRegister,
+    useVerifyMobileNumberRegister,
+} from '../api/register.query';
 
 /** Main Export */
 const useVerifyOtpViewModel = () => {
-
     const route = useRoute<any>();
     const { type, value, headerText, subtext, responseData } = route.params;
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
@@ -26,10 +32,22 @@ const useVerifyOtpViewModel = () => {
     const { showToast } = useToast();
 
     const OTP_HELP_POINTS = [
-        'Make sure the mobile number you entered is correct',
+        `Make sure the ${
+            type === 'phone'
+                ? 'mobile number'
+                : type === 'email'
+                ? 'email'
+                : 'Aadhaar number'
+        } you entered is correct`,
         'Check your network signal or Wi-Fi connection',
         'SMS/Mail delivery may take a few moments— please wait',
-        `Entered the wrong ${type === 'phone' ? 'number' : type === 'email' ? 'email' : 'Aadhaar number'}? Tap "Go Back" to re-enter it`,
+        `Entered the wrong ${
+            type === 'phone'
+                ? 'mobile number'
+                : type === 'email'
+                ? 'email'
+                : 'Aadhaar number'
+        }? Tap "Go Back" to re-enter it`,
     ];
 
     /**service api*/
@@ -45,14 +63,13 @@ const useVerifyOtpViewModel = () => {
         control: otpControl,
         handleSubmit: otpSubmit,
         reset: otpReset,
-        setValue: otpSetValue,
+        setValue,
     } = useForm<OtpFormValues>({
         resolver: yupResolver(OtpSchema),
         mode: 'onChange',
     });
 
     const onSubmit = otpSubmit((data) => {
-
         if (type === 'phone') {
             const payload = {
                 requestId: responseData.requestId,
@@ -66,11 +83,11 @@ const useVerifyOtpViewModel = () => {
                             phoneNumber: value,
                         });
                         otpReset();
-                        navigate('ThankYouScreen', {
+                        replace('ThankYouScreen', {
                             title: 'Phone Number Verified',
                             subtext: `Your Phone number has been verified successfully.`,
                             buttonName: 'Continue',
-                            onNavigate: () => navigate('VerifyScreen'),
+                            onNavigate: goBack,
                             type: 'register',
                         });
                     } else {
@@ -94,11 +111,11 @@ const useVerifyOtpViewModel = () => {
                             email: value,
                         });
                         otpReset();
-                        navigate('ThankYouScreen', {
+                        replace('ThankYouScreen', {
                             title: 'Email Id Verified',
                             subtext: `Your Email Id has been verified successfully.`,
                             buttonName: 'Continue',
-                            onNavigate: () => navigate('VerifyScreen'),
+                            onNavigate: goBack,
                             type: 'register',
                         });
                     } else showToast('error', 'Invalid OTP');
@@ -120,11 +137,11 @@ const useVerifyOtpViewModel = () => {
                             adhaarNumber: value,
                         });
                         otpReset();
-                        navigate('ThankYouScreen', {
+                        replace('ThankYouScreen', {
                             title: 'Aadhaar Number Verified',
                             subtext: `Your Aadhaar number has been verified successfully.`,
                             buttonName: 'Continue',
-                            onNavigate: () => navigate('VerifyScreen'),
+                            onNavigate: goBack,
                             type: 'register',
                         });
                     } else {
@@ -141,9 +158,6 @@ const useVerifyOtpViewModel = () => {
     /**Auto fill otp*/
 
     useEffect(() => {
-        if (type !== 'phone') {
-            return;
-        }
         /**
          * Start SMS Consent Listener
          */
@@ -164,7 +178,7 @@ const useVerifyOtpViewModel = () => {
                  */
                 const extractedOtp = retrieveVerificationCode(cleanedSms, 6);
                 if (extractedOtp) {
-                    otpSetValue('otp', extractedOtp);
+                    setValue('otp', extractedOtp);
                 }
             }
         });
@@ -172,14 +186,14 @@ const useVerifyOtpViewModel = () => {
         return () => {
             stopListening();
         };
-    }, [type, otpSetValue]);
+    }, [type, setValue]);
 
     const submitLoader =
         type === 'phone'
             ? isPhoneVerifyPending
             : type === 'email'
-                ? isEmailVerifyPending
-                : isAadharVerifyPending;
+            ? isEmailVerifyPending
+            : isAadharVerifyPending;
 
     return {
         onScroll,
@@ -201,7 +215,7 @@ const useVerifyOtpViewModel = () => {
         submitLoader,
 
         // Constants
-        OTP_HELP_POINTS
+        OTP_HELP_POINTS,
     };
 };
 

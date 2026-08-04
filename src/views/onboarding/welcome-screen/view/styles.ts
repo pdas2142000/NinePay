@@ -41,7 +41,6 @@ export const WelcomeScreenStyles = StyleSheet.create({
         backgroundColor: colors.np_white,
         borderStyle: 'solid',
         borderRadius: ms(100),
-        width: ms(130),
         height: ms(40),
         alignSelf: 'flex-start',
         flexDirection: 'row',

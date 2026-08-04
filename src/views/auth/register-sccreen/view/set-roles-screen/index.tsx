@@ -21,7 +21,7 @@ const SetRolesScreen: React.FC = () => {
     const { onScroll, scrollRef, scrollY, roleControl, onSubmit } =useSetRoleViewModel();
 
     return (
-        <ContentLayout
+        <ContentLayout 
             {...{
                 onScroll: onScroll,
                 scrollY: scrollY,

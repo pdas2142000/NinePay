@@ -14,12 +14,13 @@ import { useAuthActions } from '../../../../store/auth/auth.selector';
 
 /**Main export */
 const useSetRoleViewModel = () => {
-
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
     const { setVerificationStep, clearFormData } = useAuthActions();
 
     /**Role Form Hook*/
-    const { control: roleControl, handleSubmit: roleSubmit } = useForm<{ role: string; }>({
+    const { control: roleControl, handleSubmit: roleSubmit } = useForm<{
+        role: string;
+    }>({
         resolver: yupResolver(RegisterRoleSchema),
         mode: 'onChange',
     });
@@ -35,6 +36,7 @@ const useSetRoleViewModel = () => {
             clearFormData();
         }, [clearFormData]),
     );
+
 
     return {
         onScroll,

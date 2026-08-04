@@ -79,17 +79,19 @@ const VerifyOtpScreen: React.FC = () => {
                 <Text style={styles.np_otp_help_title}>
                     Didn't receive the OTP?
                 </Text>
-                {OTP_HELP_POINTS.map((point, index) => (
-                    <View key={index} style={styles.np_otp_help_point_row}>
-                        <CheckCircleIcon
-                            {...IconProps(14)}
-                            fill={colors.np_primary}
-                        />
-                        <Text style={styles.np_otp_help_point_text}>
-                            {point}
-                        </Text>
-                    </View>
-                ))}
+                <View style={{ gap: 10 }}>
+                    {OTP_HELP_POINTS.map((point, index) => (
+                        <View key={index} style={styles.np_otp_help_point_row}>
+                            <CheckCircleIcon
+                                {...IconProps(14)}
+                                fill={colors.np_primary}
+                            />
+                            <Text style={styles.np_otp_help_point_text}>
+                                {point}
+                            </Text>
+                        </View>
+                    ))}
+                </View>
             </View>
         </ContentLayout>
     );

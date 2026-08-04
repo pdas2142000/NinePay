@@ -19,8 +19,12 @@ import { colors, IconProps, ms } from '../../../../theme';
 
 /*Main export*/
 const WelcomeScreen: React.FC = () => {
-
-    const { arrowAnimatedStyle, onNavigationScreen, companyBrandingDetails, companyImage } = useWelcomeViewmodel();
+    const {
+        arrowAnimatedStyle,
+        onNavigationScreen,
+        companyBrandingDetails,
+        companyImage,
+    } = useWelcomeViewmodel();
 
     return (
         <View style={styles.np_container}>
@@ -38,7 +42,10 @@ const WelcomeScreen: React.FC = () => {
                     <View style={styles.np_content_container}>
                         <View style={styles.np_image_box}>
                             <ImageBox
-                                source={companyImage?.url ?? require('@images/stater_screen.webp')}
+                                source={
+                                    companyImage?.url ??
+                                    require('@images/stater_screen.webp')
+                                }
                             />
                         </View>
                         <View>
