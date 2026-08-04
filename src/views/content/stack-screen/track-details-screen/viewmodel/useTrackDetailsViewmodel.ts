@@ -22,8 +22,8 @@ import { navigate } from '../../../../../navigation/navigationService';
 
 const useTrackDetailsViewmodel = () => {
     const route = useRoute<TrackDetailsRouteProp>();
-    const { id, ref, type } = route.params;
-    const Navigation = useNavigation<any>();
+    const { id, ref, type, backToProfile } = route.params;
+    const navigation = useNavigation<any>();
 
     const [showModal, setShowModal] = useState<boolean>(false);
     const [selectedAttachment, setSelectedAttachment] =
@@ -171,8 +171,8 @@ const useTrackDetailsViewmodel = () => {
     };
 
     const onBackNavigate = () => {
-        Navigation.popToTop();
-        Navigation.navigate('ProfileScreen');
+        navigation.popToTop();
+        navigation.navigate('ProfileScreen');
     };
 
     return {
@@ -204,6 +204,7 @@ const useTrackDetailsViewmodel = () => {
         supportDetailsData,
         rechargeDetailsData,
         selectedAttachment,
+        backToProfile,
         onBackNavigate,
     };
 };

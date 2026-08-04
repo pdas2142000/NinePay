@@ -7,6 +7,7 @@ export type TrackDetailsRouteProp = RouteProp<
             id: string;
             ref: string;
             type: RequestTabType;
+            backToProfile?: boolean;
         };
     },
     'TrackDetailsScreen'

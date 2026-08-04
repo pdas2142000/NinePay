@@ -43,6 +43,7 @@ const TrackDetailsScreen: React.FC = () => {
         getStatusColor,
         showModal,
         setShowModal,
+        backToProfile,
         onBackNavigate,
     } = useTrackDetailsViewmodel();
     return (
@@ -59,7 +60,7 @@ const TrackDetailsScreen: React.FC = () => {
                     refreshing: refreshing,
                     enableRefresh: true,
                     isScrollWhenLoading: isLoading,
-                    isNestedBack: true,
+                    isNestedBack: backToProfile,
                     nestedBackHandler: onBackNavigate,
                 }}
             >

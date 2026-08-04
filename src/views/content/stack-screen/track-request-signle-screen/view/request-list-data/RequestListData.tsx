@@ -12,7 +12,6 @@ const RequestListData: React.FC<RequestListDataProps> = ({
     getStatusColor,
     type,
 }) => {
-    // item?.rechargeRequestId
     return (
         <AnimatedFlatList
             data={ListData || []}
@@ -26,13 +25,13 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                                 navigate('TrackDetailsScreen', {
                                     id:
                                         type === 'RECHARGE'
-                                            ? item?.rechargeRequestId 
+                                            ? item?.rechargeRequestId
                                             : type === 'SUPPORT'
                                             ? item?.ticketId
                                             : null,
                                     ref: item?.ticketRef,
                                     type,
-                                }); 
+                                });
                             },
                         }}
                     >

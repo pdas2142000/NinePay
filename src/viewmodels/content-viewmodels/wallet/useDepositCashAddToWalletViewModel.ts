@@ -30,6 +30,8 @@ import {
 /**Context */
 import { useAuth } from '@context/auth-context/AuthContext';
 import { useToast } from '@context/toast-context/ToastContext';
+import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
+import { queryKeys } from '@services/config/queryKeys';
 
 /**Main Export */
 const useDepositCashAddToWalletViewModel = () => {
@@ -47,6 +49,7 @@ const useDepositCashAddToWalletViewModel = () => {
     const { mutate: DepositRecieptMutate, isPending: DepositRecieptPending } =
         useDepositRecipt();
     const { data: AllOwnerBank } = useGetAllOwnerBank();
+    const { invalidate } = useInvalidateQueries();
 
     /**
      * form control and validation using react-hook-form and yup
@@ -131,6 +134,7 @@ const useDepositCashAddToWalletViewModel = () => {
                 onSuccess: (res) => {
                     reset();
                     showToast('success', 'Deposit Slip uploaded successfully');
+                    invalidate(queryKeys.TrackRechargeRequestKey(userId ?? ''));
                     setTimeout(() => {
                         navigate('ThankYouScreen', {
                             title: 'Request Submitted',
@@ -140,6 +144,7 @@ const useDepositCashAddToWalletViewModel = () => {
                                 navigate('TrackDetailsScreen', {
                                     id: res?.rechargeRequestId,
                                     type: 'RECHARGE',
+                                    backToProfile: true,
                                 }),
                         });
                         setShowModal(false);

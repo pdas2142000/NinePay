@@ -8,6 +8,8 @@ import TicketListSkeleton from '../../track-request-screen/view/ticket-request-s
 import NotFound from '@comp/not-found/NotFound';
 import InternalError from '@comp/internal-error/InternalError';
 import { RequestTabType } from '../model/trackRequestSingle.model';
+import { View } from 'react-native';
+import ListHeader from '@comp/list-header/ListHeader';
 
 const TrackRequestSingleScreen: React.FC = () => {
     const {
@@ -22,16 +24,44 @@ const TrackRequestSingleScreen: React.FC = () => {
         isDataLength,
         type,
     } = useTrackRequestSingleScreenViewModel();
+
+    const renderRequestSection = (title: string, marginTop = 0) => (
+        <>
+            <View
+                style={[
+                    styles.np_recharge_header_box,
+                    marginTop > 0 && { marginTop },
+                ]}
+            >
+                <ListHeader
+                    title={title}
+                    onPress={() => {
+                        // navigate(...)
+                    }}
+                    isRightView={(ListData?.length ?? 0) > 3}
+                />
+            </View>
+
+            <RequestListData
+                ListData={ListData?.slice(0, 3) ?? []}
+                getStatusColor={getStatusColor}
+                type={type as RequestTabType}
+            />
+        </>
+    );
+
     return (
         <ContentLayout
-            {...{
-                screenName: screenName ?? '--',
-                onScroll: onScroll,
-                scrollY: scrollY,
-                scrollRef: scrollRef,
-                contentStyle: styles.np_container,
-                isScreenBack: true,
-            }}
+            screenName={screenName ?? '--'}
+            onScroll={onScroll}
+            scrollY={scrollY}
+            scrollRef={scrollRef}
+            contentStyle={
+                type === 'RECHARGE'
+                    ? styles.np_recharge_container
+                    : styles.np_container
+            }
+            isScreenBack
         >
             <DataStateWrapper
                 isLoading={isLoading}
@@ -41,20 +71,23 @@ const TrackRequestSingleScreen: React.FC = () => {
                 loadingComponent={<TicketListSkeleton />}
                 emptyComponent={
                     <NotFound
-                        {...{
-                            title: 'No requests yet. Create a new request whenever you need assistance.',
-                            containerStyle: styles.np_empty_container,
-                        }}
+                        title="No requests yet. Create a new request whenever you need assistance."
+                        containerStyle={styles.np_empty_container}
                     />
                 }
             >
-                <RequestListData
-                    {...{
-                        ListData,
-                        getStatusColor,
-                        type: type as RequestTabType,
-                    }}
-                />
+                {type === 'RECHARGE' ? (
+                    <View>
+                        {renderRequestSection('Online TopUp')}
+                        {renderRequestSection('Manual TopUp', 20)}
+                    </View>
+                ) : (
+                    <RequestListData
+                        ListData={ListData}
+                        getStatusColor={getStatusColor}
+                        type={type as RequestTabType}
+                    />
+                )}
             </DataStateWrapper>
         </ContentLayout>
     );

@@ -197,6 +197,7 @@ const useAttachmentViewModal = (
                                     id: res?.ticketId,
                                     ref: res?.ticketRef,
                                     type: 'SUPPORT',
+                                    backToProfile: true,
                                 }), 
                             type: 'help-center',
                         });
@@ -226,6 +227,7 @@ const useAttachmentViewModal = (
                                 id: res?.ticketId,
                                 ref: res?.ticketRef,
                                 type: 'SUPPORT',
+                                backToProfile: true,
                             }),
                         type: 'help-center',
                     });
