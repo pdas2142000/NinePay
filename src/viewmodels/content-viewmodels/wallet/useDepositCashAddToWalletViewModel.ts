@@ -144,6 +144,7 @@ const useDepositCashAddToWalletViewModel = () => {
                                 navigate('TrackDetailsScreen', {
                                     id: res?.rechargeRequestId,
                                     type: 'RECHARGE',
+                                    headerType: 'manual',
                                     backToProfile: true,
                                 }),
                         });
