@@ -91,13 +91,13 @@ const Header: React.FC<HeaderProps> = ({
 
             const backHandler = BackHandler.addEventListener(
                 'hardwareBackPress',
-            () => {
-                handdleBack();
-                return true;
-            },
-        );
+                () => {
+                    handdleBack();
+                    return true;
+                },
+            );
 
-        return () => backHandler.remove();
+            return () => backHandler.remove();
         }, [handdleBack, isNestedBack, isScreenBack, navBackType]),
     );
 
