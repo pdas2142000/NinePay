@@ -56,6 +56,7 @@ interface DropdownItem {
 type DepositMode = 'UPI' | 'RTGS' | 'NEFT' | 'CHEQUE' | 'BANK_ACCOUNT' | 'CDM';
 
 export interface RechargeWalletformValue {
+    select_bank: string;
     amount: string;
     deposit_mode: DepositMode;
     transaction_date: {
@@ -81,6 +82,7 @@ export interface RechargeWalletBuilderItem {
     dateType?: PickerType;
     keyboardType?: KeyboardTypeOptions;
     length?: number;
+    flag?: string;
 }
 export interface DepositSlipBuilderItem {
     name: keyof DepositSlipformValue;
@@ -181,4 +183,65 @@ export interface WalletInfoResponse {
     bankDetails: BankDetails;
     businessDetails: BusinessDetails;
     documents: WalletDocument[];
+}
+
+export interface BankAccountResponseType {
+    companyBankAccountId: string;
+    bankLogoUrl: string;
+    qrCodeUrl: string;
+    bankName: string;
+    branchName: string;
+    accountHolderName: string;
+    accountNumber: string;
+    ifscCode: string;
+    upiId: string;
+    accountType: 'SAVINGS' | 'CURRENT';
+    isPrimary: boolean;
+}
+
+export interface MergedTransactionType {
+    amount?: number;
+    paymentMode?: string;
+    transactionId?: string;
+    rechargeRequestId?: string;
+    isReceiptUploaded?: boolean;
+    status?: string | null;
+    walletId?: string;
+    customeRechargeRequestId?: string;
+    email?: string;
+    phone?: string;
+    role?: string;
+    createdAt?: string;
+
+    companyBankName?: string | null;
+    companyBankLogoUrl?: string | null;
+
+    // Airpay Response
+    merchantId?: number;
+    apTransactionId?: number;
+    transactionStatus?: string | null;
+    message?: string;
+    apSecureHash?: number;
+    orderId?: string;
+    chmod?: string;
+    currencyCode?: number;
+    risk?: number;
+    transactionType?: number;
+    transactionPaymentStatus?: string;
+    transactionTime?: string;
+    reason?: string | null;
+    merchantName?: string | null;
+    customvar?: string;
+    billedAmount?: number;
+    customerVpa?: string | null;
+
+    method?: string;
+    action?: string;
+    userId?: string;
+    isoCurrency?: string;
+    checksum?: string;
+    encryptedRequest?: string;
+    paymentActionUrl?: string;
+
+    updatedAt?: string;
 }

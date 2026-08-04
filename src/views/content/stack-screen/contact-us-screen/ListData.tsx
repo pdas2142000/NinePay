@@ -9,7 +9,7 @@ import { ContactUsScreenStyles as styles } from './styles';
 
 /**Icons */
 import RightIcon from '@svgs/angle-right.svg';
-
+ 
 /**Mian Export */
 const ListData: React.FC<listItemDataProps> = ({ data }) => {
     return (

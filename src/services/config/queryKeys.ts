@@ -44,17 +44,8 @@ export const queryKeys = {
      * @param userId
      * @returns
      */
-    TrackRequestKey: (
-        userId: string,
-        filterData?: TrackRequestFilterData,
-        activeToggle?: RequestTabType,
-    ) =>
-        [
-            'track_request',
-            userId,
-            filterData,
-            activeToggle === 'SUPPORT',
-        ] as const,
+    TrackRequestKey: (userId: string, activeToggle?: RequestTabType) =>
+        ['track_request', userId, activeToggle === 'SUPPORT'] as const,
     TrackRequestBaseKey: (userId: string) => ['track_request', userId] as const,
 
     /**
@@ -64,6 +55,13 @@ export const queryKeys = {
      */
     SingleTrackRequestKey: (ticketId: string) =>
         ['single_track_request', ticketId] as const,
+    /**
+     * Single Recharge Track Request Related Query Keys
+     * @param ticketId
+     * @returns
+     */
+    SingleRechargeTrackRequestKey: (rechargeId: string) =>
+        ['single_recharge_request', rechargeId] as const,
 
     /**
      * Attachment Related Query Keys
@@ -130,4 +128,27 @@ export const queryKeys = {
         ] as const,
     TrackWithdrawRequestBaseKey: (userId: string) =>
         ['track_withdraw_request', userId] as const,
+
+    /**
+     * Payment Status Query Keys
+     */
+    paymentStatusKey: (userId: string | null, orderId: string) =>
+        ['payment-status', userId, orderId] as const,
+
+    /**
+     * Transaction History Related Query Keys
+     * @param userId
+     * @param selectedType
+     * @param filterData
+     * @returns
+     */
+    AirpayTransactionHistoryKey: (userId: string, filterData?: FilterData) =>
+        ['airpay_transaction_history', userId, filterData] as const,
+
+    /**
+     * Transaction History Related Query Keys
+     * @param userId
+     */
+    PGTransactionHistoryKey: (userId: string) =>
+        ['transaction_history_airpay', userId] as const,
 };

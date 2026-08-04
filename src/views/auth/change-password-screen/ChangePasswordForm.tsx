@@ -1,28 +1,21 @@
 /**React Imports */
-import { View } from 'react-native';
 import React from 'react';
+import { View } from 'react-native';
 
 /*Local Import*/
+import ActionModal from '@comp/action-modal/ActionModal';
 import { ChangePasswordBuilder } from '@formsCore/form-builders';
 import useChangePasswordViewModel from '@viewmodels/auth-viewmodels/useChangePasswordViewModel';
 import { ChangePasswordFormProps } from '@models/auth-models/changePassword.model';
-import OtpScreen from '../otp-screen';
 
 /**Components */
-import { InputForm } from '@formsField/input-form/InputForm';
+import OtpScreen from '../otp-screen';
 import Button from '@comp/button/Button';
-import ActionModal from '@comp/action-modal/ActionModal';
+import { InputForm } from '@formsField/input-form/InputForm';
 
 /*Main export*/
-const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
-    phoneNumber,
-    isFourcedPassword,
-    session,
-    username,
-}) => {
-    /**
-     * Screen business logic from ChangePasswordViewModel
-     */
+const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({isFourcedPassword,}) => {
+  
     const {
         control, // react-hook-form control
         handleSubmit, // form submit handler
@@ -32,10 +25,7 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
         onModalClose, // close OTP modal handler
         isPending,
     } = useChangePasswordViewModel({
-        phoneNumber,
         isFourcedPassword, // flag indicating forced password change flow
-        session,
-        username,
     });
 
     return (

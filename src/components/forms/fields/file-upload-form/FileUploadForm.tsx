@@ -1,5 +1,11 @@
 /**React Imports */
-import { View, Text, TouchableOpacity } from 'react-native';
+import {
+    View,
+    Text,
+    TouchableOpacity,
+    Image,
+    NativeModules,
+} from 'react-native';
 import React, { useState } from 'react';
 
 /*Local Import*/
@@ -11,10 +17,10 @@ import { colors, IconProps } from '../../../../theme';
 import { Controller } from 'react-hook-form';
 
 /*Icons*/
-import EyeIcon from '@svgs/eye.svg';
+// import EyeIcon from '@svgs/eye.svg';
 import LockIcon from '@svgs/lock.svg';
 import UploadIcon from '@svgs/register/cloud.svg';
-import PictureIcon from '@svgs/register/picture.svg';
+// import PictureIcon from '@svgs/register/picture.svg';
 import EditIcon from '@svgs/register/pencil.svg';
 import TrashIcon from '@svgs/register/trash.svg';
 
@@ -26,6 +32,9 @@ import {
     openGallery,
 } from '../../../../services/media/image.service';
 import { formatFileSize } from '../../../../utils/formatFileSize';
+import { useBiometric } from '@context/BiometricContext';
+
+const { ImageTimestamp } = NativeModules;
 
 /*Types*/
 interface FileUploadFormProps {
@@ -36,10 +45,10 @@ interface FileUploadFormProps {
     children?: React.ReactNode;
     previewImage?: any;
     imageMode?: any;
+    disabled?: boolean;
+    isOptional?: boolean;
     isUploaded?: boolean;
-    onResetStatus?: () => void;
-    previousUploaded?: boolean;
-    uploadedDocument?: any;
+    onResetUpload?: () => void;
 }
 
 /** Main export*/
@@ -51,18 +60,18 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     children,
     previewImage,
     imageMode,
-    onResetStatus,
-    previousUploaded,
+    disabled,
+    isOptional,
     isUploaded,
-    uploadedDocument,
+    onResetUpload,
 }) => {
     const [ShowPreviewModal, setShowPreviewModal] = useState<boolean>(false);
     const [ModalType, setModalType] = useState<string>('');
 
+    const { setSkipAppLock } = useBiometric();
+
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
-
-    const isDisabled = !previousUploaded && !isUploaded;
 
     const onModalOpen = (type: string) => {
         setModalType(type);
@@ -80,23 +89,74 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             ? 'Choose Upload Option '
             : 'Edit Document';
 
-    const handleCamera = async (onChange: (value: any) => void) => {
+    const handleCamera = async (
+        onChange: (value: any) => void,
+        shopPhotoFiledName?: string,
+    ) => {
         try {
-            const image = await openCamera();
-            onChange(image);
+            setSkipAppLock(true);
+            const image = await openCamera(shopPhotoFiledName === 'shop_photo');
+
+            // user cancelled
+            if (!image) {
+                return;
+            }
+            let finalImage = { ...image };
+
+            // Check if this component instance is processing 'shop_photo'
+            if (name === 'shop_photo') {
+                try {
+                    // Apply native timestamp onto the image path
+                    const stampedPath = await ImageTimestamp.addTimestamp(
+                        image.path,
+                    );
+
+                    // Update the path variables inside the image object
+                    finalImage.path = stampedPath;
+                } catch (timestampError) {
+                    console.log(
+                        'Failed to apply timestamp, fallback to raw image:',
+                        timestampError,
+                    );
+                    // Fallback to original image if native module throws an unexpected error
+                    finalImage = image;
+                }
+            }
+            // replace previous image
+            onChange(finalImage);
+
+            /** reset upload */
+            onResetUpload?.();
+
             setShowPreviewModal(false);
         } catch (error) {
             console.log(error);
+        } finally {
+            setSkipAppLock(false);
         }
     };
 
     const handleGallery = async (onChange: (value: any) => void) => {
         try {
+            setSkipAppLock(true);
             const image = await openGallery();
+
+            // user cancelled
+            if (!image) {
+                return;
+            }
+
+            // replace old image only after success
             onChange(image);
+
+            /** reset upload */
+            onResetUpload?.();
+
             setShowPreviewModal(false);
         } catch (error) {
             console.log(error);
+        } finally {
+            setSkipAppLock(false);
         }
     };
 
@@ -105,43 +165,30 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             name={name}
             control={control}
             render={({ field: { onChange, value }, fieldState: { error } }) => {
-                const displayFileName =
-                    value?.filename || uploadedDocument?.filename;
-
-                const displayFileSize = value?.size || uploadedDocument?.size;
-
-                const displayMimeType =
-                    value?.mime || uploadedDocument?.mimeType;
-
-                const hasFile = value || uploadedDocument;
                 return (
                     <>
                         <View style={styles.np_container}>
                             {/* lable */}
                             <View style={styles.np_lable_box}>
                                 {label ? (
-                                    <Text style={styles.np_lable_text}>
-                                        {FieldName?.label}
-                                    </Text>
+                                    <>
+                                        <Text style={styles.np_lable_text}>
+                                            {FieldName?.label}
+                                        </Text>
+                                        <Text style={styles.np_optional_text}>
+                                            {isOptional
+                                                ? '(Optional)'
+                                                : '(Required)'}
+                                        </Text>
+                                    </>
                                 ) : null}
-                                <View style={styles.np_lable_icon_box}>
-                                    <TouchableOpacity
-                                        activeOpacity={0.8}
-                                        style={styles.np_preview_box}
-                                        onPress={() => onModalOpen('preview')}
-                                    >
-                                        <EyeIcon
-                                            {...IconProps(18)}
-                                            fill={colors.np_secondary + 'B3'}
-                                        />
-                                    </TouchableOpacity>
-                                </View>
                             </View>
                             {/* input box */}
                             <View
                                 style={[
                                     styles.np_input_box,
                                     {
+                                        opacity: disabled ? 0.5 : 1,
                                         borderColor: error
                                             ? colors.np_error
                                             : colors.np_text + '1A',
@@ -156,12 +203,30 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                     <TouchableOpacity
                                         activeOpacity={0.8}
                                         style={styles.np_image_box}
-                                        onPress={() => onModalOpen('upload')}
+                                        onPress={() => {
+                                            if (disabled) {
+                                                return;
+                                            }
+                                            if (name === 'shop_photo') {
+                                                handleCamera(onChange, name);
+                                            } else {
+                                                onModalOpen('upload');
+                                            }
+                                        }}
                                     >
-                                        {hasFile ? (
-                                            <PictureIcon
-                                                {...IconProps(25)}
-                                                fill={colors.np_primary}
+                                        {value ? (
+                                            // <PictureIcon
+                                            //     {...IconProps(25)}
+                                            //     fill={colors.np_primary}
+                                            // />
+                                            <Image
+                                                source={{
+                                                    uri:
+                                                        value?.path ||
+                                                        value?.uri,
+                                                }}
+                                                style={styles.np_uploaded_image}
+                                                resizeMode="cover"
                                             />
                                         ) : (
                                             <UploadIcon
@@ -173,9 +238,16 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                     <View style={styles.np_image_info_box}>
                                         <TouchableOpacity
                                             activeOpacity={0.8}
-                                            onPress={() =>
-                                                onModalOpen('upload')
-                                            }
+                                            onPress={() => {
+                                                if (disabled) {
+                                                    return;
+                                                }
+                                                if (name === 'shop_photo') {
+                                                    handleCamera(onChange);
+                                                } else {
+                                                    onModalOpen('upload');
+                                                }
+                                            }}
                                         >
                                             <Text
                                                 style={[
@@ -186,12 +258,12 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                                 numberOfLines={1}
                                                 ellipsizeMode="middle"
                                             >
-                                                {displayFileName ||
+                                                {value?.filename ||
                                                     'Click to upload'}
                                             </Text>
                                         </TouchableOpacity>
                                         <View>
-                                            {hasFile ? (
+                                            {value ? (
                                                 <View
                                                     style={styles.np_image_info}
                                                 >
@@ -205,7 +277,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                                         ]}
                                                     >
                                                         {
-                                                            displayMimeType?.split(
+                                                            value?.mime?.split(
                                                                 '/',
                                                             )[1]
                                                         }
@@ -223,7 +295,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                                         ]}
                                                     >
                                                         {formatFileSize(
-                                                            displayFileSize,
+                                                            value?.size,
                                                         )}
                                                     </Text>
                                                 </View>
@@ -240,7 +312,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         </View>
                                     </View>
                                 </View>
-                                {hasFile && (
+                                {value && (
                                     <View
                                         style={[
                                             styles.np_lable_icon_box,
@@ -250,9 +322,11 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                         <TouchableOpacity
                                             activeOpacity={0.8}
                                             style={styles.np_preview_box}
-                                            onPress={() =>
-                                                onModalOpen('upload')
-                                            }
+                                            onPress={() => {
+                                                if (!disabled) {
+                                                    onModalOpen('upload');
+                                                }
+                                            }}
                                         >
                                             <EditIcon
                                                 {...IconProps(15)}
@@ -276,7 +350,6 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                                     },
                                                 ]}
                                                 onPress={() => {
-                                                    onResetStatus?.();
                                                     onChange(null);
                                                 }}
                                             >
@@ -296,7 +369,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                 </Text>
                             )}
                             {children}
-                            {isDisabled && (
+                            {disabled && !isOptional && (
                                 <View style={styles.np_desable_box}>
                                     <View style={styles.np_lock_box}>
                                         <LockIcon
@@ -313,6 +386,8 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                 </View>
                             )}
                         </View>
+
+                        {/* modal */}
                         <ActionModal
                             {...{
                                 isModalVisible: ShowPreviewModal,
@@ -337,7 +412,6 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                             activeOpacity={0.8}
                                             style={styles.np_button}
                                             onPress={() => {
-                                                onResetStatus?.();
                                                 handleGallery(onChange);
                                             }}
                                         >
@@ -349,7 +423,6 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                             activeOpacity={0.8}
                                             style={styles.np_button}
                                             onPress={() => {
-                                                onResetStatus?.();
                                                 handleCamera(onChange);
                                             }}
                                         >

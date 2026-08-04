@@ -9,6 +9,10 @@ export const WalletScreenStyles = StyleSheet.create({
         flex: 1,
         paddingHorizontal: spacing.md,
     },
+    np_info_box: {
+        marginTop: ms(18),
+        marginBottom: ms(2),
+    },
     np_services_box: {
         flexDirection: 'row',
         justifyContent: 'space-between',
@@ -31,15 +35,15 @@ export const WalletScreenStyles = StyleSheet.create({
         width: ms(40),
         height: ms(40),
         borderRadius: ms(12),
-        backgroundColor: colors.np_primary + '1A',
+        backgroundColor: colors.np_green + '1A',
+        borderColor: colors.np_green + '26',
         borderWidth: ms(1),
-        borderColor: colors.np_primary + '26',
         alignItems: 'center',
         justifyContent: 'center',
     },
     np_payout_box: {
-        backgroundColor: colors.np_green + '1A',
-        borderColor: colors.np_green + '26',
+        backgroundColor: colors.np_orange + '1A',
+        borderColor: colors.np_orange + '26',
     },
     np_reserved_amount_box: {
         backgroundColor: colors.np_primary + '1A',
@@ -58,18 +62,20 @@ export const WalletScreenStyles = StyleSheet.create({
     },
     np_payin_left: {
         marginLeft: ms(-10),
+        backgroundColor: colors.np_green + '1A',
+        borderColor: colors.np_green + '26',
     },
     np_reserved_amount_text: {
-        color: colors.np_primary,
+        color: colors.np_green,
         fontFamily: fonts.Font_600,
         fontSize: ms(11),
     },
     np_payout_text_box: {
-        backgroundColor: colors.np_green + '1A',
-        borderColor: colors.np_green + '26',
+        backgroundColor: colors.np_orange + '1A',
+        borderColor: colors.np_orange + '26',
     },
     np_payout_text: {
-        color: colors.np_green,
+        color: colors.np_orange,
     },
     np_amount_box: {
         flexDirection: 'row',
@@ -113,20 +119,17 @@ export const WalletScreenStyles = StyleSheet.create({
         fontSize: ms(10),
         color: colors.np_primary,
     },
-    np_celebration_box: {
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-    },
-    np_celebration: {
-        width: '100%',
-        height: '100%',
-    },
 
     /**Transactions Styles */
-    np_list_right_box: {},
+    np_transactions_box: {
+        marginTop: ms(15),
+        marginBottom: ms(15),
+    },
+    np_list_right_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(1),
+    },
     np_list_icon_box: {
         width: ms(40),
         height: ms(40),
@@ -168,17 +171,7 @@ export const WalletScreenStyles = StyleSheet.create({
         fontSize: ms(12),
         fontFamily: fonts.Font_400,
     },
-    np_amount_box_container: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'flex-end',
-        gap: ms(5),
-    },
-    np_amount_box_transaction: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'flex-end',
-    },
+
     np_amount: {
         color: colors.np_primary,
         fontSize: ms(14),

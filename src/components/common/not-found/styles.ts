@@ -10,13 +10,13 @@ export const NotFoundStyles = StyleSheet.create({
         backgroundColor: colors.np_background,
     },
     np_anim_box: {
-        width: ms(200),
-        height: ms(180),
+        width: ms(160),
+        height: ms(160),
         overflow: 'hidden',
     },
     np_text: {
-        fontSize: ms(15),
-        fontFamily: fonts.Font_500,
+        fontSize: ms(13),
+        fontFamily: fonts.Font_600,
         color: colors.np_text + '80',
         textAlign: 'center',
         lineHeight: ms(20),

@@ -2,12 +2,10 @@
 import ChangePasswordScreen from '@screens/auth/change-password-screen';
 import ForgotScreen from '@screens/auth/forgot-screen';
 import LoginScreen from '@screens/auth/login-screen';
-import RegisterScreen from '@screens/auth/register-sccreen';
 import HomeScreen from '@screens/content/tab-screen/home-screen';
 import SetNewPasswordScreen from '@screens/auth/set-new-password-screen';
 import ServicesScreen from '@screens/content/tab-screen/services-screen';
 import ProfileScreen from '@screens/content/tab-screen/profile-screen';
-import WelcomeScreen from '@screens/onboarding/welcome-screen';
 import WalletScreen from '@screens/content/tab-screen/wallet-screen';
 import SetupYourWalletScreen from '@screens/content/stack-screen/setup-your-wallet-screen';
 import HistoryScreen from '@screens/content/tab-screen/history-screen';
@@ -15,11 +13,10 @@ import HelpCenterScreen from '@screens/content/stack-screen/help-center-screen';
 import WalletFundsScreen from '@screens/content/stack-screen/wallet-stack/wallet-fund-screen';
 import AddMoneyOptionsScreen from '@screens/content/stack-screen/wallet-stack/add-mony-options-screen';
 import DepositCashAddToWalletScreen from '@screens/content/stack-screen/wallet-stack/deposit-cash-add-wallet-screen';
-import TrackRequestScreen from '@screens/content/stack-screen/track-request-screen';
-import TrackRequestSingleScreen from '@screens/content/stack-screen/track-request-signle-screen';
 import ContactUsScreen from '@screens/content/stack-screen/contact-us-screen';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import NotificationScreen from '@screens/content/stack-screen/notification-screen';
+import DetailsScreen from '@screens/content/stack-screen/details-screen';
 
 //Distributor
 import DistributorHomeScreen from '@screens/distributor/tab-screen/home-screen';
@@ -52,8 +49,19 @@ import HistoryIcon from '@svgs/history.svg';
 import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
-import TransactionDetailsScreen from '@screens/content/stack-screen/transaction-details-screen';
-import DetailsScreen from '@screens/content/stack-screen/details-screen';
+import WelcomeScreen from '@screens/onboarding/welcome-screen/view';
+import AddMoneyOnline from '@screens/content/stack-screen/wallet-stack/AddMoneyOnline/view';
+import VerifyScreen from '@screens/auth/register-sccreen/view/verify-screen';
+import SetRolesScreen from '@screens/auth/register-sccreen/view/set-roles-screen';
+import VerifyOtpScreen from '@screens/auth/register-sccreen/view/verify-otp-screen';
+import DocumentScreen from '@screens/content/stack-screen/document-screen/view';
+import PaymentStatusScreen from '@screens/content/stack-screen/payment-status-screen/view';
+import AirpayWebview from '@screens/content/stack-screen/wallet-stack/AddMoneyOnline/view/airpay-webview';
+import TransactionHistoryScreen from '@screens/content/stack-screen/transaction-histroy-screen/view';
+import TrackRequestScreen from '@screens/content/stack-screen/track-request-screen/view';
+import TrackRequestSingleScreen from '@screens/content/stack-screen/track-request-signle-screen/view';
+import TrackDetailsScreen from '@screens/content/stack-screen/track-details-screen/view';
+import WalletHistoryScreen from '@screens/content/stack-screen/wallet-history-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -63,11 +71,13 @@ const AuthStackScreens = [
     ['WelcomeScreen', WelcomeScreen],
     ['LoginScreen', LoginScreen],
     ['ForgotScreen', ForgotScreen],
-    ['RegisterScreen', RegisterScreen],
     ['ThankYouScreen', ThankYouScreen],
     ['ChangePasswordScreen', ChangePasswordScreen],
     ['SetNewPasswordScreen', SetNewPasswordScreen],
     ['ContactUsScreen', ContactUsScreen],
+    ['VerifyScreen', VerifyScreen],
+    ['SetRolesScreen', SetRolesScreen],
+    ['VerifyOtpScreen', VerifyOtpScreen],
 ] as const;
 
 /**
@@ -90,12 +100,18 @@ const MainStackScreens = [
     ['WalletFundsScreen', WalletFundsScreen],
     ['AddMoneyOptionsScreen', AddMoneyOptionsScreen],
     ['DepositCashAddToWalletScreen', DepositCashAddToWalletScreen],
+    ['AddMoneyOnline', AddMoneyOnline],
     ['TrackRequestScreen', TrackRequestScreen],
     ['TrackRequestSingleScreen', TrackRequestSingleScreen],
+    ['TrackDetailsScreen', TrackDetailsScreen],
     ['ContactUsScreen', ContactUsScreen],
     ['NotificationScreen', NotificationScreen],
-    ['TransactionDetailsScreen', TransactionDetailsScreen],
     ['DetailsScreen', DetailsScreen],
+    ['DocumentScreen', DocumentScreen],
+    ['PaymentStatusScreen', PaymentStatusScreen],
+    ['AirpayWebview', AirpayWebview],
+    ['TransactionHistoryScreen', TransactionHistoryScreen],
+    ['WalletHistoryScreen', WalletHistoryScreen],
 ] as const;
 
 /**

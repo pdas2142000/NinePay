@@ -6,15 +6,21 @@ import React from 'react';
 import { WalletScreenStyles as styles } from './styles';
 import WalletInfoCard from './wallet-info-card/WalletInfoCard';
 import ServiceCard from './service-cards/ServiceCard';
-import Transactions from './transactions/Transactions';
 import useWalletInfoViewModel from '@viewmodels/content-viewmodels/wallet/useWalletInfoViewModel';
 import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
 import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
+import { colors } from '../../../../theme';
+import Transactions from './transactions/Transactions';
+import { navigate } from '../../../../navigation/navigationService';
 
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
-import AnimateView from '@comp/animate-view/AnimateView';
 import AppFooter from '@comp/app-footer/AppFooter';
+import InternalError from '@comp/internal-error/InternalError';
+import InfoBanner from '@comp/info-banner/InfoBanner';
+
+/**Icons */
+import WalletIcon from '@svgs/wallet.svg';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
@@ -27,9 +33,9 @@ const WalletScreen: React.FC = () => {
         refreshing,
         walletDetails,
         isWalletApproved,
-        updatedTransactionHistory,
         transactionHistoryLoading,
         transactionHistoryData,
+        dashboardError,
     } = useWalletInfoViewModel();
 
     return (
@@ -48,29 +54,32 @@ const WalletScreen: React.FC = () => {
             <View style={styles.np_container}>
                 {WalletLoading ? (
                     <WalletSkeleton />
+                ) : dashboardError ? (
+                    <InternalError />
                 ) : isWalletApproved ? (
                     <View style={styles.np_content}>
-                        <AnimateView
-                            {...{
-                                translateY: -20,
-                                duration: 450,
-                                delay: 100,
-                            }}
-                        >
-                            <WalletInfoCard />
-                        </AnimateView>
-                        {/* Services Cards */}
+                        <WalletInfoCard />
                         <ServiceCard />
-                        {/* Transactions */}
+                        <View style={styles.np_info_box}>
+                            <InfoBanner
+                                {...{
+                                    isDesignParttenTwo: true,
+                                    title: 'Check your wallet history with all credits and debits.',
+                                    bannerColor: colors.np_primary,
+                                    Icon: WalletIcon,
+                                    iconSize: 20,
+                                    onClickBanner: () => {
+                                        navigate('WalletHistoryScreen');
+                                    },
+                                }}
+                            />
+                        </View>
                         <Transactions
                             {...{
-                                updatedTransactionHistory,
                                 transactionHistoryLoading,
                                 transactionHistoryData,
                             }}
                         />
-
-                        {/* App Footer */}
                         <AppFooter />
                     </View>
                 ) : (

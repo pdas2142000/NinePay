@@ -15,6 +15,8 @@ import ActionModal from '@comp/action-modal/ActionModal';
 import PreviewImageBox from '../../../../components/modal-content/preview-image-box/PreviewImageBox';
 import DetailsSkeleton from './details-skeleton/DetailsSkeleton';
 import NotFound from '@comp/not-found/NotFound';
+import DataStateWrapper from '@comp/view-state/ViewState';
+import { formatText } from '../../../../utils';
 
 const DetailsScreen: React.FC = () => {
     const {
@@ -31,11 +33,10 @@ const DetailsScreen: React.FC = () => {
         singleDocumentData,
         isPending,
         openModal,
-        extractArratDocument,
         documentId,
         WalletInfo,
         isDetailsLoading,
-        isWalletApprove,
+        isError,
     } = useDetailsViewModel();
 
     return (
@@ -58,41 +59,44 @@ const DetailsScreen: React.FC = () => {
                     ),
                 }}
             >
-                {isDetailsLoading ? (
-                    <DetailsSkeleton />
-                ) : selectedType === 'MY_DETAILS' ? (
-                    <PersonalDetails
-                        {...{
-                            userResponseData,
-                            isPending,
-                            openModal,
-                            extractArratDocument,
-                            documentId,
-                        }}
-                    />
-                ) : isWalletApprove ? (
-                    <ShopDetails
-                        {...{
-                            WalletInfo,
-                            openModal,
-                            isPending,
-                            documentId,
-                        }}
-                    />
-                ) : (
-                    <NotFound
-                        {...{
-                            title: "Your wallet isn't active yet. Please complete the verification process to activate it",
-                            containerStyle: styles.np_empty_container,
-                        }}
-                    />
-                )}
+                {
+                    <DataStateWrapper
+                        isLoading={isDetailsLoading}
+                        isError={isError}
+                        loadingComponent={<DetailsSkeleton />}
+                        emptyComponent={
+                            <NotFound
+                                {...{
+                                    title: "Your wallet isn't active yet. Please complete the verification process to activate it",
+                                    containerStyle: styles.np_empty_container,
+                                }}
+                            />
+                        }
+                    >
+                        {selectedType === 'MY_DETAILS' ? (
+                            <PersonalDetails
+                                {...{
+                                    userResponseData,
+                                }}
+                            />
+                        ) : (
+                            <ShopDetails
+                                {...{
+                                    WalletInfo,
+                                    openModal,
+                                    isPending,
+                                    documentId,
+                                }}
+                            />
+                        )}
+                    </DataStateWrapper>
+                }
             </ContentLayout>
             <ActionModal
                 {...{
                     isModalVisible: isDocumentReviewModal,
                     setIsModalVisible: setIsDocumentReviewModal,
-                    header: selectedItem?.lable,
+                    header: formatText(selectedItem?.documentType),
                     onCloseModal: () => setIsDocumentReviewModal(false),
                     isModalCenter: true,
                 }}

@@ -1,5 +1,10 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { DepositMenuallyDetails, DepositSlip, walletInfo } from './wallet.api';
+import {
+    DepositMenuallyDetails,
+    DepositSlip,
+    ownerBanks,
+    walletInfo,
+} from './wallet.api';
 import {
     DepositMoneyMutationPayload,
     DepositMoneyResponse,
@@ -34,5 +39,12 @@ export const useWalletInfo = (submissionId: string | null) => {
     return useQuery({
         queryKey: queryKeys.WalletInfoKey(submissionId ?? ''),
         queryFn: () => walletInfo(submissionId),
+    });
+};
+
+export const useGetAllOwnerBank = () => {
+    return useQuery({
+        queryKey: ['all_owner_bank'],
+        queryFn: () => ownerBanks(),
     });
 };

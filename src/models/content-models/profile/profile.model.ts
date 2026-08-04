@@ -36,12 +36,21 @@ export interface userDetailsType {
 }
 
 export type ProfileMenuProps = {
-    Data: any;
+    Data: AccountMenuItem[];
     title: string;
-    isDenger?: boolean;
-    setModalType?: any;
-    setIsModalVisible?: any;
 };
+
+export interface AccountMenuItem {
+    id: number;
+    menu: string;
+    size: number;
+    icon: React.ComponentType<any>;
+    isLine: boolean;
+    navIcon: boolean;
+    type: string;
+    screenName?: string;
+    onClickButton?: () => void;
+}
 
 export type LogoutPayload = {
     userId: string;

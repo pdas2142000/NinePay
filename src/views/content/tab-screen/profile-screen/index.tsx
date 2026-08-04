@@ -5,7 +5,7 @@ import React from 'react';
 /*Local Import*/
 import { ProfileScreenStyles as styles } from './styles';
 import ProfileMenu from './profile-menu/ProfileMenu';
-import { AccountMenuData, SupportData } from './helper';
+import { AccountMenuData, LegalData, SupportData } from './helper';
 import { colors, IconProps } from '../../../../theme';
 import useProfileViewModels from '@viewmodels/content-viewmodels/useProfileViewModels';
 import ProfileSkeleton from './profile-skeleton/ProfileSkeleton';
@@ -59,7 +59,7 @@ const ProfileScreen: React.FC = () => {
                     enableRefresh: true,
                     headerChildren: (
                         <Text style={styles.np_app_version_text}>
-                            Version: {appVersion}
+                            App Version: {appVersion}
                         </Text>
                     ),
                 }}
@@ -168,6 +168,12 @@ const ProfileScreen: React.FC = () => {
                                 {...{
                                     Data: SupportData,
                                     title: 'Support',
+                                }}
+                            />
+                            <ProfileMenu
+                                {...{
+                                    Data: LegalData,
+                                    title: 'Legal',
                                 }}
                             />
                         </View>

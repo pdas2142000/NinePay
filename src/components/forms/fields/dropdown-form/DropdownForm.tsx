@@ -16,6 +16,9 @@ import DownIcon from '@svgs/down.svg';
 
 /**Components */
 import ActionModal from '../../../common/action-modal/ActionModal';
+import SelectionList from '@comp/selection-list';
+import NotFound from '@comp/not-found/NotFound';
+import DataStateWrapper from '@comp/view-state/ViewState';
 
 interface DropdownItem {
     id: string;
@@ -29,6 +32,10 @@ interface DropdownFormProps<T extends FieldValues> {
     label?: boolean;
     options: DropdownItem[];
     Icon?: any;
+    flag?: string;
+    flagedData?: any;
+    required?: boolean;
+    setSearch?: (text: string) => void;
 }
 
 /*Main export*/
@@ -39,11 +46,14 @@ const DropdownForm = <T extends FieldValues>({
     label,
     options,
     Icon,
+    flag,
+    flagedData,
+    required = false,
 }: DropdownFormProps<T>) => {
-    const [ShowRoleModal, setShowRoleModal] = useState<boolean>(false);
-
+    
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
+    const [ShowRoleModal, setShowRoleModal] = useState<boolean>(false);
 
     const onModalClose = () => setShowRoleModal(false);
     const openRoleModal = () => setShowRoleModal(true);
@@ -54,12 +64,16 @@ const DropdownForm = <T extends FieldValues>({
             control={control}
             render={({ field: { onChange, value }, fieldState: { error } }) => {
                 const selectedValue = options.find((item) => item.id === value);
+                const selectedBank = flagedData?.find(
+                    (item: any) => item.companyBankAccountId === value,
+                );
                 return (
                     <>
                         <View style={styles.np_dropdown_form}>
                             {label ? (
                                 <Text style={styles.np_form_label}>
                                     {FieldName.label}
+                                    {required && <Text style={styles.np_required_star}>*</Text>}
                                 </Text>
                             ) : null}
                             <Pressable
@@ -85,9 +99,29 @@ const DropdownForm = <T extends FieldValues>({
                                         />
                                     )}
                                     <View style={styles.np_text_box}>
-                                        {selectedValue?.value ? (
+                                        {flag === 'show_info' ? (
+                                            selectedBank ? (
+                                                <Text style={styles.np_text}>
+                                                    {selectedBank.bankName}
+                                                </Text>
+                                            ) : (
+                                                <Text
+                                                    style={[
+                                                        styles.np_text,
+                                                        {
+                                                            color:
+                                                                colors.np_text +
+                                                                '80',
+                                                        },
+                                                    ]}
+                                                >
+                                                    {FieldName?.placeholder ||
+                                                        'Select Bank'}
+                                                </Text>
+                                            )
+                                        ) : selectedValue ? (
                                             <Text style={styles.np_text}>
-                                                {selectedValue?.value}
+                                                {selectedValue.value}
                                             </Text>
                                         ) : (
                                             <Text
@@ -101,7 +135,7 @@ const DropdownForm = <T extends FieldValues>({
                                                 ]}
                                             >
                                                 {FieldName?.placeholder ||
-                                                    'select role'}
+                                                    'Select'}
                                             </Text>
                                         )}
                                     </View>
@@ -126,17 +160,67 @@ const DropdownForm = <T extends FieldValues>({
                                 setIsModalVisible: setShowRoleModal,
                                 header: FieldName.label,
                                 onCloseModal: onModalClose,
-                                isModalCenter: false,
+                                isModalCenter:
+                                    flag === 'show_info' ? false : true,
                             }}
                         >
-                            <DropdownContent
-                                {...{
-                                    onChange,
-                                    setShowRoleModal,
-                                    selectItem: selectedValue,
-                                    options,
-                                }}
-                            />
+                            {flag === 'show_info' ? (
+                                <View style={styles.np_list_box}>
+                                    <DataStateWrapper
+                                        isEmpty={flagedData?.length === 0}
+                                        emptyComponent={
+                                            <NotFound
+                                                {...{
+                                                    title: 'No banks are available at the moment',
+                                                }}
+                                            />
+                                        }
+                                    >
+                                        <View style={styles.np_list_item_box}>
+                                            {flagedData?.map(
+                                                (item: any, index: number) => {
+                                                    return (
+                                                        <SelectionList
+                                                            key={index}
+                                                            {...{
+                                                                imageUrl:
+                                                                    item?.bankLogoUrl,
+                                                                title: item?.bankName,
+                                                                subTitle:
+                                                                    item?.accountNumber,
+                                                                isSelected:
+                                                                    value ===
+                                                                    item.companyBankAccountId,
+                                                                onPress: () => {
+                                                                    onChange(
+                                                                        item.companyBankAccountId,
+                                                                    );
+                                                                    setTimeout(
+                                                                        () =>
+                                                                            setShowRoleModal(
+                                                                                false,
+                                                                            ),
+                                                                        300,
+                                                                    );
+                                                                },
+                                                            }}
+                                                        />
+                                                    );
+                                                },
+                                            )}
+                                        </View>
+                                    </DataStateWrapper>
+                                </View>
+                            ) : (
+                                <DropdownContent
+                                    {...{
+                                        onChange,
+                                        setShowRoleModal,
+                                        selectItem: selectedValue,
+                                        options,
+                                    }}
+                                />
+                            )}
                         </ActionModal>
                     </>
                 );

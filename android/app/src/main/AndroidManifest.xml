@@ -18,7 +18,8 @@
       android:allowBackup="false"
       android:theme="@style/AppTheme"
       android:usesCleartextTraffic="true"
-      android:supportsRtl="true">
+      android:supportsRtl="true"
+      android:requestLegacyExternalStorage="true">
       <meta-data
         android:name="com.google.firebase.messaging.default_notification_icon"
         android:resource="@drawable/ic_notification" />
@@ -42,7 +43,7 @@
 
             <data
             android:scheme="https"
-            android:host="ninepay-deeplinking.vercel.app" />
+            android:host="uat-b2b.ninepay.in" />
         </intent-filter>
       </activity>
       <service

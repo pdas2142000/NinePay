@@ -1,13 +1,10 @@
 /**React Imports */
-import { View, Text, TouchableOpacity } from 'react-native';
-import React from 'react';
+import { View, Text, TouchableOpacity, BackHandler } from 'react-native';
+import React, { useCallback } from 'react';
 
 /**Local Import */
 import { HeaderStyles as styles } from './styles';
 import { colors, IconProps } from '../../../theme';
-
-/**Services */
-import { goBack } from '../../../navigation/navigationService';
 
 /**Icons */
 import LeftIcon from '@svgs/left.svg';
@@ -18,6 +15,7 @@ import Animated, {
     interpolate,
     useAnimatedStyle,
 } from 'react-native-reanimated';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 
 /**Types */
 interface HeaderProps {
@@ -26,6 +24,9 @@ interface HeaderProps {
     isScreenBack?: boolean;
     screenHeaderScrollValue?: any;
     bottomContent?: React.ReactNode;
+    navBackType?: string;
+    isNestedBack?: boolean;
+    nestedBackHandler?: any;
 }
 
 /**Main Export */
@@ -35,7 +36,12 @@ const Header: React.FC<HeaderProps> = ({
     isScreenBack,
     screenHeaderScrollValue,
     bottomContent,
+    navBackType,
+    isNestedBack,
+    nestedBackHandler,
 }) => {
+    const navigation = useNavigation<any>();
+
     const animatedStyle = useAnimatedStyle(() => {
         return {
             shadowOpacity: interpolate(
@@ -54,20 +60,67 @@ const Header: React.FC<HeaderProps> = ({
         };
     });
 
+    const handdleBack = useCallback(() => {
+        if (navBackType === 'ROLE') {
+            navigation.reset({
+                index: 0,
+                routes: [{ name: 'LoginScreen' }],
+            });
+        } else if (navBackType === 'VERIFY_FILED') {
+            navigation.reset({
+                index: 0,
+                routes: [{ name: 'SetRolesScreen' }],
+            });
+        } else if (navBackType === 'VERIFY_OTP') {
+            navigation.reset({
+                index: 0,
+                routes: [{ name: 'VerifyScreen' }],
+            });
+        } else if (isNestedBack) {
+            nestedBackHandler();
+        } else {
+            navigation.goBack();
+        }
+    }, [navBackType, navigation, isNestedBack, nestedBackHandler]);
+
+    useFocusEffect(
+        useCallback(() => {
+            if (!isScreenBack && !navBackType && !isNestedBack) {
+                return;
+            }
+
+            const backHandler = BackHandler.addEventListener(
+                'hardwareBackPress',
+                () => {
+                    handdleBack();
+                    return true;
+                },
+            );
+
+            return () => backHandler.remove();
+        }, [handdleBack, isNestedBack, isScreenBack, navBackType]),
+    );
+
     return (
         <Animated.View style={[styles.np_screen_header_box, animatedStyle]}>
             <View style={styles.np_screen_header_inner_box}>
                 {isScreenBack && (
                     <TouchableOpacity
-                        onPress={() => goBack()}
+                        onPress={handdleBack}
                         style={styles.np_icon_box}
                     >
                         <LeftIcon {...IconProps(23)} fill={colors.np_primary} />
                     </TouchableOpacity>
                 )}
                 <View style={styles.np_screen_header_text_box}>
-                    <Text style={styles.np_screen_header_text}>{title}</Text>
-                    <View style={styles.np_screen_header_child} >{children}</View>
+                    {title && (
+                        <Text style={styles.np_screen_header_text}>
+                            {title}
+                        </Text>
+                    )}
+                    <View style={styles.np_screen_header_child}>
+                        {children}
+                    </View>
                 </View>
             </View>
             {bottomContent && (

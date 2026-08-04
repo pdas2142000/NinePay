@@ -84,26 +84,41 @@ export const WalletInfoCardStyle = StyleSheet.create({
         borderColor: colors.np_primary + '1A',
         gap: ms(5),
     },
-    np_reserved_amount_box: {
-        backgroundColor: colors.np_orange + '26',
-        borderRadius: ms(100),
-        borderWidth: ms(1),
-        borderColor: colors.np_orange + '80',
-        paddingVertical: ms(5),
-        paddingHorizontal: ms(10),
-        gap: ms(10),
-        alignSelf: 'center',
-        display: 'flex',
+    np_services_box: {
+        marginTop: ms(5),
+    },
+    np_action_button_box: {
         flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        marginTop: ms(15),
+    },
+     np_action_button: {
+        borderRadius: ms(15),
+        borderWidth: ms(1),
+        
+        borderColor: colors.np_primary + '0D',
+        backgroundColor: colors.np_primary + '08',
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(8),
+        padding: ms(5),
+    },
+    np_action_icon_box: {
+        width: ms(40),
+        height: ms(40),
+        borderRadius: ms(100),
+        overflow: 'hidden',
+        borderWidth: ms(1.5),
+        borderColor: colors.np_primary + '0D',
         alignItems: 'center',
         justifyContent: 'center',
     },
-    np_reserved_amount_text: {
-        color: colors.np_orange,
+    np_action_button_text: {
+        color: colors.np_text,
+        fontSize: ms(13),
         fontFamily: fonts.Font_600,
-        fontSize: ms(11),
-    },
-    np_services_box: {
-        marginTop: ms(5),
+        flexShrink: 1,
+        lineHeight: ms(18),
     },
 });

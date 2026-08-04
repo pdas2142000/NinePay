@@ -9,11 +9,9 @@ import UserIdIcon from '@svgs/user-id.svg';
 import PasswordIcon from '@svgs/password.svg';
 
 /*Types*/
-import {
-    LoginBuilderItem,
-    LoginFormValues,
-} from '../../../../models/auth-models/login.model';
+import {LoginBuilderItem, LoginFormValues,} from '../../../../models/auth-models/login.model';
 
+/** Login form builder */
 export const LoginBuilder = (
     control: Control<LoginFormValues>,
 ): LoginBuilderItem[] => {
@@ -24,6 +22,7 @@ export const LoginBuilder = (
             type: 'text',
             label: true,
             placeholder: true,
+            required: true,
             control: control,
             Icon: UserIdIcon,
             size: 18,
@@ -35,6 +34,7 @@ export const LoginBuilder = (
             label: true,
             control: control,
             placeholder: true,
+            required: true,
             isPasswordShow: false,
             keyboardType: 'default' as KeyboardTypeOptions,
             Icon: PasswordIcon,

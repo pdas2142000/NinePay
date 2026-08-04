@@ -4,16 +4,8 @@ import React from 'react';
 
 /*Local Import*/
 import { WalletScreenStyles as styles } from '../styles';
-import {
-    TransactionHistoryItem,
-    TransactionHistoryResponse,
-} from '@models/content-models/history/history.modal';
 import { colors, IconProps } from '../../../../../theme';
-import {
-    dateFormatter,
-    formatWithCommas,
-    timeFormatter,
-} from '../../../../../utils';
+import { formatDate } from '../../../../../utils';
 import { navigate } from '../../../../../navigation/navigationService';
 
 /**Components */
@@ -27,33 +19,40 @@ import ListItemData from '@comp/listItem-data/ListItemData';
 
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
+import PendingIcon from '@svgs/pending.svg';
+import FailedIcon from '@svgs/circle-cross.svg';
+import ArrowDownIcon from '@svgs/arrow-down.svg';
+import { MergedTransactionType } from '@models/content-models/wallet/wallet.model';
 
 type TransactionsProps = {
-    updatedTransactionHistory?: TransactionHistoryItem[];
     transactionHistoryLoading: boolean;
-    transactionHistoryData?: TransactionHistoryResponse;
+    transactionHistoryData?: MergedTransactionType[] | null;
 };
 
 /**Main Export */
 const Transactions: React.FC<TransactionsProps> = ({
-    updatedTransactionHistory,
     transactionHistoryLoading,
     transactionHistoryData,
 }) => {
     return (
         <>
-            <ListHeader
-                {...{
-                    title: 'Recent Transactions',
-                    onPress: () => {
-                        navigate('HistoryScreen');
-                    },
-                    isRightView: (transactionHistoryData?.data.length ?? 0) > 5,
-                }}
-            />
+            <View style={styles.np_transactions_box}>
+                <ListHeader
+                    {...{
+                        title: 'Recent TopUp',
+                        onPress: () => {
+                            navigate('TrackRequestSingleScreen', {
+                                header: 'Recharge Request',
+                                type: 'RECHARGE',
+                            });
+                        },
+                        isRightView: (transactionHistoryData?.length ?? 0) > 5,
+                    }}
+                />
+            </View>
             <DataStateWrapper
                 isLoading={transactionHistoryLoading}
-                isEmpty={transactionHistoryData?.data?.length === 0}
+                isEmpty={transactionHistoryData?.length === 0}
                 loadingComponent={<LoaderBox />}
                 emptyComponent={
                     <NotFound
@@ -64,109 +63,90 @@ const Transactions: React.FC<TransactionsProps> = ({
                 }
             >
                 <AnimatedFlatList
-                    data={updatedTransactionHistory || []}
-                    keyExtractor={(item) => item?.txnId?.toString()}
+                    data={(transactionHistoryData || []).slice(0, 10)}
+                    keyExtractor={(_, index) => index.toString()}
                     showsVerticalScrollIndicator={false}
-                    renderItem={({ item }) => (
-                        <ListItem
-                            {...{
-                                onPress: () => {
-                                    navigate('TransactionDetailsScreen', {
-                                        Data: item,
-                                    });
-                                },
-                                data: item,
-                                isLeftBoxShow: true,
-                            }}
-                        >
-                            <ListItemData
+                    renderItem={({ item }: any) => {
+                        const status =
+                            item?.transactionPaymentStatus || item?.status;
+
+                        return (
+                            <ListItem
                                 {...{
-                                    title: item?.walletType,
-                                    discription: item?.txnCustomId,
-                                    lineNo: 1,
-                                    type: 'history',
-                                    other: `${item?.txnType} ${item?.txnStatus}`,
+                                    onPress: () => {
+                                        navigate('PaymentStatusScreen', {
+                                            orderId: item?.orderId ?? '',
+                                            type: 'VIEW_TRANSACTION',
+                                        });
+                                    },
+                                    data: item,
+                                    isLeftBoxShow: true,
+                                    isIconShow: true,
+                                    BoxIcon:
+                                        status === 'SUCCESS'
+                                            ? ArrowDownIcon
+                                            : status === 'PENDING'
+                                            ? PendingIcon
+                                            : FailedIcon,
+                                    iconColor:
+                                        status === 'SUCCESS'
+                                            ? colors.np_green
+                                            : status === 'PENDING'
+                                            ? colors.np_orange
+                                            : colors.np_error,
+                                    iconSize: status === 'PENDING' ? 20 : 23,
                                 }}
                             >
-                                <View style={styles.np_list_right_box}>
-                                    <View
-                                        style={styles.np_amount_box_container}
-                                    >
-                                        <View
-                                            style={
-                                                styles.np_amount_box_transaction
+                                <ListItemData
+                                    {...{
+                                        title:
+                                            item?.orderId ??
+                                            item?.transactionId ??
+                                            'N/A',
+                                        discription: formatDate(
+                                            item?.createdAt,
+                                            'Do MMM YYYY, h:mm A',
+                                        ),
+                                        lineNo: 1,
+                                        type: 'history',
+                                    }}
+                                >
+                                    <View style={styles.np_list_right_box}>
+                                        <RupeeIcon
+                                            {...IconProps(10.5)}
+                                            fill={
+                                                status === 'SUCCESS'
+                                                    ? colors.np_green
+                                                    : status === 'PENDING'
+                                                    ? colors.np_orange
+                                                    : colors.np_error
                                             }
+                                        />
+                                        <Text
+                                            style={[
+                                                styles.np_amount,
+                                                {
+                                                    color:
+                                                        status === 'SUCCESS'
+                                                            ? colors.np_green
+                                                            : status ===
+                                                              'PENDING'
+                                                            ? colors.np_orange
+                                                            : colors.np_error,
+                                                },
+                                            ]}
                                         >
-                                            <RupeeIcon
-                                                {...IconProps(10)}
-                                                fill={
-                                                    item?.color ??
-                                                    colors.np_primary
-                                                }
-                                            />
-                                            <Text
-                                                style={[
-                                                    styles.np_amount,
-                                                    {
-                                                        color:
-                                                            item?.color ??
-                                                            colors.np_primary,
-                                                    },
-                                                ]}
-                                            >
-                                                {formatWithCommas(
-                                                    item?.amount ?? 0,
-                                                )}
-                                            </Text>
-                                        </View>
-                                    </View>
-                                    <View style={styles.np_issue_box}>
-                                        <Text style={styles.np_issue_date_time}>
-                                            {dateFormatter(item?.createdAt)}
-                                        </Text>
-                                        <View style={styles.np_dot} />
-                                        <Text style={styles.np_issue_date_time}>
-                                            {timeFormatter(item?.createdAt)}
+                                            {item?.amount}
                                         </Text>
                                     </View>
-                                </View>
-                            </ListItemData>
-                        </ListItem>
-                    )}
+                                </ListItemData>
+                            </ListItem>
+                        );
+                    }}
                     scrollEnabled={false}
                     itemSpacing={15}
                 />
             </DataStateWrapper>
-            {/* {transactionHistoryLoading ? (
-                <LoaderBox />
-            ) : (transactionHistoryData?.data?.length ?? 0) > 0 ? (
-                <View style={styles.np_transactions_list_container}>
-                    {transactionHistoryData?.data
-                        ?.slice(0, 5)
-                        ?.map((item, index) => {
-                            return (
-                                <AnimateView
-                                    key={index}
-                                    translateY={20}
-                                    opacityValue={1}
-                                    initialScale={0.96}
-                                    scale={1}
-                                    duration={450}
-                                    delay={index * 100}
-                                >
-                                    
-                                    <Text>helo</Text>
-                                </AnimateView>
-                            );
-                        })}
-                </View>
-            ) : (
-                <NotFound
-                    {...{
-                        title: 'No transactions found. Your transaction history will appear here once transactions are available',
-                    }}
-                />
-            )} */}
         </>
     );
 };

@@ -1,17 +1,20 @@
 /**React Imports */
-import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
 
 /*Local Import*/
-import { OtpScreenStyles as styles } from './styles';
 import { OtpBuilder } from '../../../components/forms/core';
 import { OtpScreenProps } from '@models/auth-models/otp.model';
+import useOtpViewModel from '@viewmodels/auth-viewmodels/useOtpViewModel';
 
 /**Components */
-import { InputForm } from '../../../components/forms/fields';
 import Button from '@comp/button/Button';
-import useOtpViewModel from '@viewmodels/auth-viewmodels/useOtpViewModel';
 import InfoBanner from '@comp/info-banner/InfoBanner';
+import { InputForm } from '../../../components/forms/fields';
+import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
+
+/**Styles */
+import { OtpScreenStyles as styles } from './styles';
 
 /**Main export*/
 const OtpScreen: React.FC<OtpScreenProps> = ({
@@ -19,9 +22,8 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
     isForgotPassword,
     isOtpLoading,
 }) => {
-    /**
-     * OTP ViewModel
-     */
+
+    /**OTP ViewModel*/
     const {
         control, // react hook form control
         timer, // otp resend timer
@@ -39,57 +41,67 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
     return (
         <View style={styles.np_container}>
             {isOtpLoading ? (
-                <Text style={styles.np_text}>Please wait, sending OTP...</Text>
+                <View style={styles.np_loader_box}>
+                    <View style={styles.np_anim_box}>
+                        <AnimatedLottie
+                            {...{
+                                source: require('../../../assets/animation/verify.json'),
+                            }}
+                        />
+                    </View>
+                    <Text style={[styles.np_text, styles.np_loader_text]}>
+                        Your OTP is on its way. It usually arrives within 30
+                        seconds.
+                    </Text>
+                </View>
             ) : (
-                <Text style={styles.np_text}>
-                    We’ve sent a verification code to your registered mobile
-                    number ending in {maskedNumber}. Please enter the OTP below
-                    to continue.
-                </Text>
-            )}
-            {OtpBuilder(control).map((item, index) => {
-                if (item.type === 'text') {
-                    return <InputForm key={index} {...item} />;
-                }
-            })}
-            {!isOtpLoading &&
-                (isFourcedPassword ? (
-                    <InfoBanner
+                <>
+                    <Text style={styles.np_text}>
+                        We’ve sent a verification code to your registered mobile
+                        number ending in {maskedNumber}. Please enter the OTP
+                        below to continue.
+                    </Text>
+                    {OtpBuilder(control, 'phone').map((item, index) => {
+                        if (item.type === 'text') {
+                            return <InputForm key={index} {...item} />;
+                        }
+                    })}
+                    {isFourcedPassword ? (
+                        <InfoBanner info="This OTP is valid for one-time verification only. If you enter an incorrect OTP, please log in again using your new password." />
+                    ) : (
+                        <View style={styles.np_resend_box}>
+                            <Text style={styles.np_resend_text}>
+                                Don't receive OTP?
+                            </Text>
+
+                            {isResendDisabled ? (
+                                <Text style={styles.np_resend_text_link}>
+                                    Resend in {timer}s
+                                </Text>
+                            ) : (
+                                <TouchableOpacity
+                                    activeOpacity={0.8}
+                                    onPress={handleResendOtp}
+                                >
+                                    <Text style={styles.np_resend_text_link}>
+                                        {isResendPending
+                                            ? 'Loading...'
+                                            : 'Resend OTP'}
+                                    </Text>
+                                </TouchableOpacity>
+                            )}
+                        </View>
+                    )}
+                    <Button
                         {...{
-                            info: 'This OTP is valid for one-time verification only. If you enter an incorrect OTP, please log in again using your new password.',
+                            title: 'Verify OTP',
+                            onPress: handleSubmit(onSubmit),
+                            loading: isPending,
+                            disabled: isOtpLoading || isPending,
                         }}
                     />
-                ) : (
-                    <View style={styles.np_resend_box}>
-                        <Text style={styles.np_resend_text}>
-                            Don't receive OTP?
-                        </Text>
-                        {isResendDisabled ? (
-                            <Text style={styles.np_resend_text_link}>
-                                Resend in {timer}s
-                            </Text>
-                        ) : (
-                            <TouchableOpacity
-                                activeOpacity={0.8}
-                                onPress={handleResendOtp}
-                            >
-                                <Text style={styles.np_resend_text_link}>
-                                    {isResendPending
-                                        ? 'Loading...'
-                                        : 'Resend OTP'}
-                                </Text>
-                            </TouchableOpacity>
-                        )}
-                    </View>
-                ))}
-            <Button
-                {...{
-                    title: 'Verify OTP',
-                    onPress: handleSubmit(onSubmit),
-                    loading: isPending,
-                    disabled: isOtpLoading || isPending,
-                }}
-            />
+                </>
+            )}
         </View>
     );
 };

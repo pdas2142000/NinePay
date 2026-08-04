@@ -9,4 +9,5 @@ export interface Service {
     param?: {
         [key: string]: any;
     };
+    isWIP?: boolean;
 }

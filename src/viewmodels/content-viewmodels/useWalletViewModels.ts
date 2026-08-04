@@ -147,7 +147,6 @@ const useWalletViewModels = (
             title: 'Your Wallet Setup Request Has Been Submitted',
             subtext:
                 'Your documents are under review. Your wallet will be activated after verification',
-            isHome: true,
         });
     };
 

@@ -6,6 +6,7 @@ import {
 import {
     LoginFormValues,
     LoginResponseType,
+    ResendFormValues,
 } from '../../models/auth-models/login.model';
 import {
     SetNewPasswordPayload,
@@ -17,14 +18,9 @@ import {
     UserDocumentsResponse,
     UserReviewResponse,
 } from '../../models/auth-models/documentReview.model';
-import {
-    ProfileDetailsFormValues,
-    UserProfileResponse,
-} from '../../models/auth-models/profileDetails.model';
 import { locationApi } from '../../services/config/api';
 import { ChangePasswordPayloadProps } from '../../models/auth-models/changePassword.model';
 import { makeRequest } from '@comp/make-request/MakeRequest';
-import { DocumentResponse } from '../../models/auth-models/uploadDocument.model';
 import { RegisterDeviceRequest } from '@models/auth-models/otp.model';
 
 /**
@@ -35,45 +31,6 @@ import { RegisterDeviceRequest } from '@models/auth-models/otp.model';
 export const getLocationByPincode = async (pincode: string) => {
     const response = await locationApi.get(`/${pincode}`);
     return response.data;
-};
-
-/**
- * user registration personal details
- * @param data
- * @returns
- */
-export const registerUserPersonalDetails = async (
-    data: ProfileDetailsFormValues,
-): Promise<UserProfileResponse> => {
-    return makeRequest({
-        service: 'onboard',
-        method: 'post',
-        url: '/api/v1/users',
-        data,
-    });
-};
-
-/**
- * upload documents
- * @param formData
- * @param userId
- * @param documentType
- * @returns
- */
-export const documentUpload = async (
-    formData: FormData,
-    userId: string,
-    documentType: string,
-): Promise<DocumentResponse> => {
-    return makeRequest<DocumentResponse>({
-        service: 'onboard',
-        method: 'post',
-        url: `/api/v1/kyc/${userId}/documents`,
-        params: {
-            documentType,
-        },
-        data: formData,
-    });
 };
 
 /**
@@ -120,7 +77,7 @@ export const userSingleDocument = async (
         method: 'get',
         url:
             apiType === 'shop'
-                ? `/api/v1/admin/wallet-kyc/document/${id}/presigned-url`
+                ? `/api/v1/users/wallet-profile/document/${id}/presigned-url`
                 : `/api/v1/kyc/document/${id}/presigned-url`,
     });
 };
@@ -152,6 +109,22 @@ export const loginUser = async (
         service: 'onboard',
         method: 'post',
         url: '/api/v1/auth/login',
+        data,
+    });
+};
+
+/**
+ * Resend otp
+ * @param data
+ * @returns
+ */
+export const ResendOTPUser = async (
+    data: ResendFormValues,
+): Promise<LoginResponseType> => {
+    return makeRequest<LoginResponseType>({
+        service: 'onboard',
+        method: 'post',
+        url: '/api/v1/auth/resend-otp',
         data,
     });
 };

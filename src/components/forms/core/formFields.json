@@ -1,7 +1,7 @@
 {
     "Login": {
         "userId": {
-            "label": "User ID / Phone*",
+            "label": "User ID / Phone",
             "placeholder": "enter your User ID or Phone Number",
             "validation": {
                 "pattern": "^(?:[6-9]\\d{9}|[a-zA-Z][a-zA-Z0-9_]{2,49})$"
@@ -13,7 +13,7 @@
             }
         },
         "password": {
-            "label": "Password*",
+            "label": "Password",
             "placeholder": "enter password",
             "validation": {
                 "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&_])[A-Za-z\\d@$!%*?&_]{8,}$",
@@ -28,7 +28,7 @@
     },
     "Forgot": {
         "userId": {
-            "label": "User ID / Phone*",
+            "label": "User ID / Phone",
             "placeholder": "enter your User ID or Phone Number",
             "validation": {
                 "max": 50
@@ -41,37 +41,15 @@
         }
     },
     "Register": {
-        "fullname": {
-            "label": "Full Name*",
-            "placeholder": "enter your full name as per aadhaar",
-            "validation": {
-                "min": 2,
-                "max": 255
-            },
+        "role": {
+            "label": "Role",
+            "placeholder": "select your role",
             "errors": {
-                "required": "Full name is required",
-                "min": "Name must be at least 2 characters",
-                "max": "Name must be less than 255 characters",
-                "valid": "Name must contain only alphabets"
-            }
-        },
-        "confirm_fullname": {
-            "label": "Confirm Full Name*",
-            "placeholder": "enter your full name as per aadhaar",
-            "validation": {
-                "min": 2,
-                "max": 255
-            },
-            "errors": {
-                "required": "Full name is required",
-                "match": "Name do not match",
-                "min": "Name must be at least 2 characters",
-                "max": "Name must be less than 255 characters",
-                "valid": "Name must contain only alphabets"
+                "required": "Please select a role"
             }
         },
         "email": {
-            "label": "Email*",
+            "label": "Email",
             "placeholder": "e.g. name@gmail.com",
             "validation": {
                 "max": 250
@@ -79,24 +57,11 @@
             "errors": {
                 "required": "Email is required",
                 "valid": "Enter a valid email address",
-                "max": "Email must be less than 250 characters"
-            }
-        },
-        "confirm_email": {
-            "label": "Confirm Email*",
-            "placeholder": "e.g. name@gmail.com",
-            "validation": {
-                "max": 250
-            },
-            "errors": {
-                "required": "Email is required",
-                "valid": "Enter a valid email address",
-                "match": "Emails do not match",
                 "max": "Email must be less than 250 characters"
             }
         },
         "phone": {
-            "label": "Phone Number*",
+            "label": "Phone Number",
             "placeholder": "e.g. 9999999999",
             "validation": {
                 "max": 10
@@ -106,80 +71,8 @@
                 "valid": "Enter a valid 10-digit mobile number"
             }
         },
-        "role": {
-            "label": "Role*",
-            "placeholder": "select role",
-            "errors": {
-                "required": "Please select a role"
-            }
-        },
-        "district": {
-            "label": "District*",
-            "placeholder": "enter district",
-            "validation": {
-                "min": 3,
-                "max": 100
-            },
-            "errors": {
-                "required": "District is required",
-                "min": "District must be at least 3 characters",
-                "max": "District must be less than 100 characters",
-                "valid": "District must contain only alphabets"
-            }
-        },
-        "state": {
-            "label": "State*",
-            "placeholder": "enter state",
-            "validation": {
-                "min": 3,
-                "max": 100
-            },
-            "errors": {
-                "required": "State is required",
-                "min": "State must be at least 3 characters",
-                "max": "State must be less than 100 characters",
-                "valid": "State must contain only alphabets"
-            }
-        },
-        "pincode": {
-            "label": "Pincode*",
-            "placeholder": "enter 6-digit pincode(e.g. 700100)",
-            "validation": {
-                "max": 6
-            },
-            "errors": {
-                "required": "Pincode is required",
-                "valid": "Enter a valid 6-digit pincode"
-            }
-        },
-        "full_address": {
-            "label": "Full Address*",
-            "placeholder": "enter your complete address",
-            "validation": {
-                "min": 2,
-                "max": 255
-            },
-            "errors": {
-                "required": "Address is required",
-                "min": "Address must be at least 2 characters",
-                "max": "Address must be less than 255 characters",
-                "valid": "Please enter a valid address using letters and numbers only"
-            }
-        },
-        "gstin": {
-            "label": "GST No.",
-            "placeholder": "enter GST number",
-            "validation": {
-                "max": 15
-            },
-            "errors": {
-                "required": "Address is required",
-                "valid": "Enter a valid GST number",
-                "max": "GST must be less than 15 characters"
-            }
-        },
         "pan_number": {
-            "label": "PAN Number*",
+            "label": "PAN Number",
             "placeholder": "e.g. ABCDE1234F",
             "validation": {
                 "max": 10
@@ -191,7 +84,7 @@
             }
         },
         "aadhaar_number": {
-            "label": "Aadhaar Number*",
+            "label": "Aadhaar Number",
             "placeholder": "e.g. 123456789012",
             "validation": {
                 "max": 12
@@ -247,7 +140,7 @@
     },
     "OTP": {
         "otp": {
-            "label": "OTP*",
+            "label": "OTP",
             "placeholder": "enter OTP",
             "errors": {
                 "required": "OTP is required"
@@ -256,7 +149,7 @@
     },
     "Change_Passwprd": {
         "password": {
-            "label": "New Password*",
+            "label": "New Password",
             "placeholder": "enter password",
             "validation": {
                 "min": 8
@@ -268,7 +161,7 @@
             }
         },
         "confirm_password": {
-            "label": "Confirm Password*",
+            "label": "Confirm Password",
             "placeholder": "confirm password",
             "validation": {
                 "min": 8
@@ -282,14 +175,14 @@
     },
     "Set_New_Password": {
         "otp": {
-            "label": "OTP*",
+            "label": "OTP",
             "placeholder": "enter OTP",
             "errors": {
                 "required": "OTP is required"
             }
         },
         "password": {
-            "label": "New Password*",
+            "label": "New Password",
             "placeholder": "enter password",
             "validation": {
                 "min": 8
@@ -301,7 +194,7 @@
             }
         },
         "confirm_password": {
-            "label": "Confirm Password*",
+            "label": "Confirm Password",
             "placeholder": "confirm password",
             "validation": {
                 "min": 8
@@ -690,11 +583,7 @@
                 "required": "Please enter the transaction ID",
                 "min": "Transaction ID must be at least 2 characters long",
                 "max": "Transaction ID cannot exceed 1000 characters",
-                "valid": "Transaction ID contains invalid characters",
-                "cheque_required": "Please enter the cheque number",
-                "cheque_min": "Cheque number must be at least 6 min",
-                "cheque_max": "Cheque number must be at least 6 min",
-                "cheque_valid": "Cheque number contains invalid characters"
+                "valid": "Transaction ID contains invalid characters"
             }
         },
         "note": {
@@ -723,6 +612,13 @@
                 "min": "Amount must be at least ₹10",
                 "max": "Amount cannot exceed ₹1,00,000",
                 "valid": "Amount must contain only numbers"
+            }
+        },
+        "select_bank": {
+            "label": "Select Bank",
+            "placeholder": "Select a bank",
+            "errors": {
+                "required": "Please select a bank"
             }
         }
     },

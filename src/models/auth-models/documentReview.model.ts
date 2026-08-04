@@ -1,3 +1,4 @@
+/** React Imports */
 import { ImageSourcePropType } from 'react-native';
 
 export interface DocumentReviewProps {
@@ -11,6 +12,7 @@ export interface DocumentDataType {
     image: ImageSourcePropType;
     reviewImage: ImageSourcePropType;
     documentId?: string;
+    documentType: string;
 }
 
 export type UploadDocumentType = {
@@ -59,6 +61,9 @@ export interface UserReviewResponse {
     state: string;
     updatedAt: string;
     userId: string;
+    dateOfBirth: string;
+    gender: string;
+    photo: string;
 }
 
 export interface extendedReviewData extends UserReviewResponse {

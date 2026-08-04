@@ -5,22 +5,19 @@ import useScrollHandler from '../../../hooks/useScrollHandler';
 import combineLoading from '../../../utils/combineLoading';
 import { useEffect } from 'react';
 import { useWallet } from '@context/wallet-context/WalletContext';
-import { useTransactionHistory } from '../../../services/content/history/history.query';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
-import { colors } from '../../../theme';
 
-/**Iocn */
-import ArrowUpIcon from '@svgs/arrow-up.svg';
-import PendingIcon from '@svgs/pending.svg';
-import FailedIcon from '@svgs/circle-cross.svg';
-import ArrowDownIcon from '@svgs/arrow-down.svg';
+import {
+    useRechargeRequest,
+    usePGTransactionHistory,
+} from '@screens/content/tab-screen/wallet-screen/api/wallet.query';
 
 const useWalletInfoViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { setWalletDetails, walletDetails } = useWallet();
     const { userId } = useAuth();
 
-    useScrollToTopOnFocus(scrollRef); 
+    useScrollToTopOnFocus(scrollRef);
 
     const isWalletApproved = walletDetails?.walletUserStatus === 'APPROVED';
 
@@ -31,57 +28,23 @@ const useWalletInfoViewModel = () => {
         data: walletStatusData,
         refetch: refreshWalletStatus,
         isLoading: walletLoading,
+        isError: dashboardError,
     } = useWalletStatus(userId);
 
     /**
      * Transaction History
      */
-    const {
-        data: transactionHistoryData,
-        isLoading: transactionHistoryLoading,
-        refetch: refetchTransactionHistory,
-    } = useTransactionHistory({ userId });
+    const { data: PGTransation, isLoading: transactionHistoryLoading } =
+        usePGTransactionHistory(userId ?? null);
+    const { data: RechargeRequestData, isLoading: RechargeRequestLoading } =
+        useRechargeRequest(userId ?? null);
 
-    const updatedTransactionHistory = transactionHistoryData?.data?.map(
-        (item) => ({
-            ...item,
-            Icon:
-                item.txnStatus === 'FAILED'
-                    ? FailedIcon
-                    : item.txnStatus === 'REJECTED'
-                    ? FailedIcon
-                    : item.txnStatus === 'PENDING'
-                    ? PendingIcon
-                    : item.txnStatus === 'SUCCESS' && item.txnType === 'CREDIT'
-                    ? ArrowDownIcon
-                    : item.txnStatus === 'SUCCESS' && item.txnType === 'DEBIT'
-                    ? ArrowUpIcon
-                    : null,
-            size:
-                item.txnStatus === 'FAILED'
-                    ? 22
-                    : item.txnStatus === 'REJECTED'
-                    ? 22
-                    : item.txnStatus === 'PENDING'
-                    ? 20
-                    : item.txnType === 'CREDIT'
-                    ? 25
-                    : item.txnType === 'DEBIT'
-                    ? 25
-                    : null,
-            color:
-                item.txnStatus === 'FAILED'
-                    ? colors.np_error
-                    : item.txnStatus === 'REJECTED'
-                    ? colors.np_error
-                    : item.txnStatus === 'PENDING'
-                    ? colors.np_orange
-                    : item.txnStatus === 'SUCCESS' && item.txnType === 'CREDIT'
-                    ? colors.np_green
-                    : item.txnStatus === 'SUCCESS' && item.txnType === 'DEBIT'
-                    ? colors.np_error
-                    : null,
-        }),
+    const AllTransactions = [
+        ...(PGTransation?.content ?? []),
+        ...(RechargeRequestData?.content ?? []),
+    ].sort(
+        (a, b) =>
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
     );
 
     /**
@@ -94,7 +57,7 @@ const useWalletInfoViewModel = () => {
      */
     const { refreshing, onRefresh } = usePullToRefresh([
         refreshWalletStatus,
-        refetchTransactionHistory,
+        // PGTransactionHistoryRefetch,
     ]);
 
     /**
@@ -115,9 +78,12 @@ const useWalletInfoViewModel = () => {
         refreshing,
         walletDetails,
         isWalletApproved,
-        updatedTransactionHistory,
-        transactionHistoryLoading,
-        transactionHistoryData
+        transactionHistoryLoading: combineLoading(
+            transactionHistoryLoading,
+            RechargeRequestLoading,
+        ),
+        transactionHistoryData: AllTransactions,
+        dashboardError,
     };
 };
 

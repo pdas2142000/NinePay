@@ -8,7 +8,6 @@ import { colors, IconProps } from '../../../theme';
 
 /**Icons */
 import RightIcon from '@svgs/angle-right.svg';
-import AnimateView from '../animate-view/AnimateView';
 
 /**Types */
 interface ListHeaderProps {
@@ -25,38 +24,18 @@ const ListHeader: React.FC<ListHeaderProps> = ({
 }) => {
     return (
         <View style={styles.np_transactions_header}>
-            <AnimateView
-                {...{
-                    translateX: -20,
-                    opacityValue: 1,
-                    duration: 450,
-                    delay: 100,
-                }}
-            >
-                <Text style={styles.np_box_title}>
-                    {title || 'Recent Transactions'}
-                </Text>
-            </AnimateView>
+            <Text style={styles.np_box_title}>
+                {title || 'Recent Transactions'}
+                {''}
+            </Text>
             {isRightView && (
-                <AnimateView
-                    {...{
-                        translateX: 20,
-                        opacityValue: 1,
-                        duration: 450,
-                        delay: 200,
-                    }}
+                <TouchableOpacity
+                    style={styles.np_box_button}
+                    onPress={onPress}
                 >
-                    <TouchableOpacity
-                        style={styles.np_box_button}
-                        onPress={onPress}
-                    >
-                        <Text style={styles.np_box_text}>See all</Text>
-                        <RightIcon
-                            {...IconProps(15)}
-                            fill={colors.np_primary}
-                        />
-                    </TouchableOpacity>
-                </AnimateView>
+                    <Text style={styles.np_box_text}>See all</Text>
+                    <RightIcon {...IconProps(15)} fill={colors.np_primary} />
+                </TouchableOpacity>
             )}
         </View>
     );

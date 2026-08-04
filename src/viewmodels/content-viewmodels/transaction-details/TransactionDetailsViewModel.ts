@@ -1,6 +1,6 @@
 import useScrollHandler from '@hooks/useScrollHandler';
 import { useRoute } from '@react-navigation/native';
-import { formatDate, formatText } from '../../../utils';
+import { formatDate, formatText, timeFormatter } from '../../../utils';
 import { colors } from '../../../theme';
 
 const TransactionDetailsViewModel = () => {
@@ -11,7 +11,7 @@ const TransactionDetailsViewModel = () => {
     const transactionDetailsArray = [
         {
             label: 'Transaction ID',
-            value: TransactionDetails.txnCustomId,
+            value: TransactionDetails.externalCustomId,
             isCopy: true,
         },
         {
@@ -27,8 +27,8 @@ const TransactionDetailsViewModel = () => {
             value: formatText(TransactionDetails.sourceType),
         },
         {
-            label: 'Wallet Type',
-            value: formatText(TransactionDetails.walletType),
+            label: 'TXN Type',
+            value: formatText(TransactionDetails?.txnType),
         },
         {
             label: 'Amount',
@@ -36,7 +36,9 @@ const TransactionDetailsViewModel = () => {
         },
         {
             label: 'Date & Time',
-            value: formatDate(TransactionDetails.createdAt),
+            value: `${formatDate(TransactionDetails.createdAt)} ${timeFormatter(
+                TransactionDetails.createdAt,
+            )}`,
         },
         {
             label: 'Remarks',

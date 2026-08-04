@@ -20,7 +20,7 @@ export const ActionModalStyles = StyleSheet.create({
     },
     np_modal_content: {
         width: '100%',
-        maxHeight: SCREEN_HEIGHT * 0.8,
+        maxHeight: SCREEN_HEIGHT * 0.9,
         backgroundColor: colors.np_white,
         overflow: 'hidden',
         borderTopLeftRadius: ms(12),
@@ -30,7 +30,7 @@ export const ActionModalStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        paddingHorizontal: ms(10),
+        paddingHorizontal: ms(16),
         paddingVertical: ms(7),
         backgroundColor: colors.np_white,
         elevation: 3,

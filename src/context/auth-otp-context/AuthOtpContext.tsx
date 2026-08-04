@@ -5,6 +5,7 @@ interface AuthData {
     password: string;
     sessionId: string;
     phoneNumber: string;
+    resendTime: number;
 }
 
 interface AuthOtpContextType {
@@ -20,6 +21,7 @@ const initialAuthData: AuthData = {
     password: '',
     sessionId: '',
     phoneNumber: '',
+    resendTime: 0,
 };
 
 const AuthOtpContext = createContext<AuthOtpContextType | null>(null);

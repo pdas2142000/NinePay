@@ -5,6 +5,24 @@ export const OtpScreenStyles = StyleSheet.create({
     np_container: {
         padding: ms(16),
     },
+    np_loader_text: {
+        color: colors.np_primary,
+        marginBottom: ms(0),
+        fontFamily: fonts.Font_600,
+        fontSize: ms(15),
+    },
+    np_loader_box: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingVertical: ms(10),
+        gap: ms(10),
+    },
+    np_anim_box: {
+        width: ms(180),
+        height: ms(180),
+        overflow: 'hidden',
+    },
     np_text: {
         textAlign: 'center',
         fontFamily: fonts.Font_500,
@@ -30,5 +48,4 @@ export const OtpScreenStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         fontSize: ms(14),
     },
-    
 });

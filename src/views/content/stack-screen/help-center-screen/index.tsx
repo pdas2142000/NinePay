@@ -11,7 +11,7 @@ import { colors, IconProps } from '../../../../theme';
 /**Components */
 import ContentLayout from '../../../../components/layout/content-layout/ContentLayout';
 
-/**Icons */ 
+/**Icons */
 import LockIcon from '@svgs/lock.svg';
 import useHelpCenterViewModel from '@viewmodels/content-viewmodels/help-center/useHelpCenterViewModel';
 
@@ -28,19 +28,21 @@ const HelpCenterScreen: React.FC = () => {
         scrollRef,
         scrollToTop,
         singleTicketData,
-        draftId
+        draftId,
+        onBackNavigate,
     } = useHelpCenterViewModel();
 
     return (
         <ContentLayout
             {...{
                 screenName: 'Help Center',
+                isScreenBack: true,
                 onScroll: onScroll,
                 scrollY: scrollY,
                 scrollRef: scrollRef,
-                enableRefresh: false,
                 contentStyle: styles.np_container,
-                isScreenBack: true,
+                isNestedBack: true,
+                nestedBackHandler: onBackNavigate,
             }}
         >
             <View style={styles.np_form_content_box}>
@@ -84,10 +86,10 @@ const HelpCenterScreen: React.FC = () => {
                                 issueFormRef.current?.() ??
                                 Promise.resolve(false),
                             scrollToIssueForm: scrollToTop,
-                            draftId
+                            draftId,
                         }}
                     />
-                    {isAttachmentDisabled && (
+                    {isAttachmentDisabled && !draftId && (
                         <View style={styles.np_desable_box}>
                             <View style={styles.np_lock_box}>
                                 <LockIcon

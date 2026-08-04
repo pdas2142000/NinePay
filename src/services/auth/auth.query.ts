@@ -2,13 +2,12 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import {
     AddFCM,
     agreeDeclaration,
-    documentUpload,
     ForcePasswordChange,
     ForgetPasswordUser,
     getLocationByPincode,
     loginUser,
     OtpVerification,
-    registerUserPersonalDetails,
+    ResendOTPUser,
     SetNewPassword,
     userDocuments,
     userInformation,
@@ -18,14 +17,12 @@ import {
     UserDocumentsResponse,
     UserReviewResponse,
 } from '@models/auth-models/documentReview.model';
-import {
-    UploadDocumentPayload,
-    UseUploadDocumentsProps,
-} from '@models/auth-models/uploadDocument.model';
-import { ProfileDetailsFormValues } from '@models/auth-models/profileDetails.model';
 import { ForgotPayload } from '@models/auth-models/forgot.model';
 import { SetNewPasswordPayload } from '@models/auth-models/setNewPassword.model';
-import { LoginFormValues } from '@models/auth-models/login.model';
+import {
+    LoginFormValues,
+    ResendFormValues,
+} from '@models/auth-models/login.model';
 import { ChangePasswordPayloadProps } from '@models/auth-models/changePassword.model';
 import { RegisterDeviceRequest } from '@models/auth-models/otp.model';
 
@@ -39,34 +36,6 @@ export const useLocation = (pincode: string) => {
         enabled: pincode?.length === 6,
         staleTime: 1000 * 60 * 5,
         retry: false,
-    });
-};
-
-/**
- * user registration personal details
- * @returns
- */
-export const useRegisterUserPersonalDetails = () => {
-    return useMutation({
-        mutationFn: (data: ProfileDetailsFormValues) =>
-            registerUserPersonalDetails(data),
-    });
-};
-
-/**
- * upload documents
- * @param param0
- * @returns
- */
-export const useUploadDocuments = ({ userId }: UseUploadDocumentsProps) => {
-    return useMutation({
-        mutationFn: ({ formData, documentType }: UploadDocumentPayload) => {
-            if (!userId) {
-                throw new Error('User ID not found');
-            }
-
-            return documentUpload(formData, userId, documentType);
-        },
     });
 };
 
@@ -101,10 +70,10 @@ export const useGetUserInformation = (userId: string) => {
  * @param id
  * @returns
  */
-export const useGetSingleDocument = (id: string,apiType?:string) => {
+export const useGetSingleDocument = (id: string, apiType?: string) => {
     return useQuery<Blob>({
         queryKey: ['single_document', id, apiType],
-        queryFn: () => userSingleDocument(id,apiType),
+        queryFn: () => userSingleDocument(id, apiType),
         enabled: !!id,
     });
 };
@@ -146,6 +115,16 @@ export const useLoginUserQuery = () => {
 };
 
 /**
+ * Resend otp
+ * @returns
+ */
+export const useResendOTPQuery = () => {
+    return useMutation({
+        mutationFn: (data: ResendFormValues) => ResendOTPUser(data),
+    });
+};
+
+/**
  * Login user
  * @returns
  */
@@ -162,7 +141,7 @@ export const useOtpVerificationQuery = () => {
     });
 };
 
-export const useAddFCM = () => { 
+export const useAddFCM = () => {
     return useMutation({
         mutationFn: (data: RegisterDeviceRequest) => AddFCM(data),
     });

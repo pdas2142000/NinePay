@@ -4,7 +4,7 @@ import {
     TicketIdState,
 } from '@models/content-models/help-center/helpCenter.model';
 import { useCallback, useRef, useState } from 'react';
-import { useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { useSingleTicketDetails } from '@services/content/track-request/trackRequest.query';
 
 const useHelpCenterViewModel = () => {
@@ -15,6 +15,8 @@ const useHelpCenterViewModel = () => {
         id: null,
         ref: null,
     });
+
+    const Navigation = useNavigation<any>();
 
     /**
      * Ref for issue form validation
@@ -31,7 +33,9 @@ const useHelpCenterViewModel = () => {
      */
     const DraftTicketId = params?.ticketId as string | null;
 
-    const { data: singleTicketData } = useSingleTicketDetails(DraftTicketId ?? '');
+    const { data: singleTicketData } = useSingleTicketDetails(
+        DraftTicketId ?? '',
+    );
 
     const scrollToTop = useCallback(() => {
         scrollRef.current?.scrollTo({
@@ -39,6 +43,11 @@ const useHelpCenterViewModel = () => {
             animated: true,
         });
     }, [scrollRef]);
+
+    const onBackNavigate = () => {
+        Navigation.popToTop();
+        Navigation.navigate('ProfileScreen');
+    };
 
     return {
         scrollY,
@@ -52,6 +61,7 @@ const useHelpCenterViewModel = () => {
         scrollToTop,
         singleTicketData,
         draftId: DraftTicketId,
+        onBackNavigate,
     };
 };
 

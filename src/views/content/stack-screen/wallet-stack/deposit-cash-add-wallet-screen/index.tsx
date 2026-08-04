@@ -38,6 +38,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
         isPending,
         DepositRecieptPending,
         depositMode,
+        AllOwnerBank,
     } = useDepositCashAddToWalletViewModel();
 
     return (
@@ -74,7 +75,10 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                                         return (
                                             <DropdownForm
                                                 key={index}
-                                                {...item}
+                                                {...{
+                                                    ...item,
+                                                    flagedData: AllOwnerBank,
+                                                }}
                                             />
                                         );
                                     }

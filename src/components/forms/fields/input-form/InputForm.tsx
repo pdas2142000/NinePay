@@ -1,4 +1,5 @@
 /**React Imports */
+import React, { useState } from 'react';
 import {
     View,
     Text,
@@ -9,19 +10,24 @@ import {
     ActivityIndicator,
 } from 'react-native';
 
-import React, { useState } from 'react';
-
-/*Local Import*/
-import { InputFormStyles as styles } from './styles';
-import Formfields from '../../core/formFields.json';
-import { colors, IconProps, isTab, ms } from '../../../../theme';
+/*Icons*/
+import EyeIcon from '@svgs/eye.svg';
+import EyeSlashIcon from '@svgs/eye_slash.svg';
+import VerifyCheckIcon from '@svgs/verify_check.svg';
 
 /**Liabary */
 import { Controller } from 'react-hook-form';
 
-/*Icons*/
-import EyeIcon from '@svgs/eye.svg';
-import EyeSlashIcon from '@svgs/eye_slash.svg';
+/*Local Import*/
+import Formfields from '../../core/formFields.json';
+import { useAuthScreen } from '../../../../store/auth/auth.selector';
+
+/**Components */
+import Spinner from '@comp/spinner/Spinner';
+
+/**Styles */
+import { InputFormStyles as styles } from './styles';
+import { colors, IconProps, isTab, ms } from '../../../../theme';
 
 /*Types*/
 interface CustomInputProps {
@@ -39,6 +45,9 @@ interface CustomInputProps {
     isLoading?: boolean;
     length?: number;
     mode?: string;
+    required?: boolean;
+    isVeifyBtnShow?: boolean;
+    openVerifyModal?: () => void;
 }
 
 /*Main export*/
@@ -57,11 +66,17 @@ export const InputForm: React.FC<CustomInputProps> = ({
     isLoading,
     length,
     mode,
+    required = false,
+    isVeifyBtnShow,
+    openVerifyModal,
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
+    const { formData } = useAuthScreen();
 
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
+
+    const isVerified = Boolean(formData?.[name as keyof typeof formData]);
 
     return (
         <Controller
@@ -75,13 +90,11 @@ export const InputForm: React.FC<CustomInputProps> = ({
                     <View style={[styles.np_input_wrap]}>
                         {label ? (
                             <Text style={styles.np_form_label}>
-                                {FieldName?.label}{' '}
-                                {`${
-                                    name === 'transaction_id' &&
-                                    mode === 'CHEQUE'
-                                        ? '/ cheque number'
-                                        : ''
-                                }`}
+                                {FieldName?.label}
+                                {required && <Text style={styles.np_required_star}>*</Text>}
+                                {`${name === 'transaction_id' &&
+                                    mode === 'CHEQUE' ? '/ cheque number' : ''
+                                    }`}
                                 <Text />
                                 <Text style={{ color: colors.np_gray }}>
                                     {FieldName?.optional}
@@ -99,9 +112,9 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     borderStyle: error ? 'dashed' : 'solid',
                                     backgroundColor: error
                                         ? colors.np_error + '12'
-                                        : isDisabled
-                                        ? colors.np_black + '12'
-                                        : colors.np_primary + '08',
+                                        : isDisabled || isVerified
+                                            ? colors.np_black + '12'
+                                            : colors.np_primary + '08',
                                 },
                             ]}
                         >
@@ -168,7 +181,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 secureTextEntry={
                                     type === 'password' && !isPasswordVisible
                                 }
-                                editable={!isDisabled}
+                                editable={!isDisabled && !isVerified}
                                 maxLength={length || undefined}
                             />
                             {type === 'password' && (
@@ -205,6 +218,41 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                         />
                                     </View>
                                 )}
+                            {isVeifyBtnShow &&
+                                (!isVerified ? (
+                                    <TouchableOpacity
+                                        style={styles.np_verify_btn}
+                                        onPress={openVerifyModal}
+                                        disabled={!value || isLoading}
+                                        activeOpacity={0.7}
+                                    >
+                                        {isLoading ? (
+                                            <Spinner
+                                                {...{
+                                                    size: 15,
+                                                }}
+                                            />
+                                        ) : (
+                                            <Text
+                                                style={[
+                                                    styles.np_verify_btn_text,
+                                                    !!value && {
+                                                        color: colors.np_primary,
+                                                    },
+                                                ]}
+                                            >
+                                                Verify
+                                            </Text>
+                                        )}
+                                    </TouchableOpacity>
+                                ) : (
+                                    <View style={styles.np_verify_btn}>
+                                        <VerifyCheckIcon
+                                            {...IconProps(20)}
+                                            fill={colors.np_green}
+                                        />
+                                    </View>
+                                ))}
                         </View>
                         {error && (
                             <Text style={styles.np_error}>

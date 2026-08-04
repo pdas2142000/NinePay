@@ -6,7 +6,6 @@ import React from 'react';
 import { DetailsScreenStyles as styles } from '../styles';
 
 /**Local Imports */
-import { userInfo } from '@screens/auth/register-sccreen/helper';
 import { colors, IconProps, ms } from '../../../../../theme';
 import { formatDate, formatText } from '../../../../../utils';
 import { ShopDetailsProps } from '@models/content-models/details/details.model';
@@ -15,6 +14,8 @@ import { ShopDetailsProps } from '@models/content-models/details/details.model';
 import EyeIcon from '@svgs/eye.svg';
 import PhotoIcon from '@svgs/register/picture.svg';
 import Spinner from '@comp/spinner/Spinner';
+import { userInfo } from '../helper';
+import ListHeader from '@comp/list-header/ListHeader';
 
 const ShopDetails: React.FC<ShopDetailsProps> = ({
     WalletInfo,
@@ -26,11 +27,11 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
 
     return (
         <>
-            <View style={styles.np_review_header_info}>
-                <Text style={styles.np_review_header_title}>
-                    Business Information
-                </Text>
-            </View>
+            <ListHeader
+                {...{
+                    title: 'Shop Information:',
+                }}
+            />
             <View style={styles.np_document_review}>
                 <View style={styles.np_document_view}>
                     {WalletInfo &&
@@ -95,11 +96,11 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                 />
             </View>
             <View style={{ marginTop: ms(20), marginBottom: ms(10) }}>
-                <View style={styles.np_review_header_info}>
-                    <Text style={styles.np_review_header_title}>
-                        Document Information
-                    </Text>
-                </View>
+                <ListHeader
+                    {...{
+                        title: 'Shop Documents:',
+                    }}
+                />
                 <View style={[styles.np_document_review]}>
                     {WalletInfo?.documents?.map((item, index) => {
                         return (

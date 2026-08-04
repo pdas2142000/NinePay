@@ -30,15 +30,16 @@ import { jwtDecode } from 'jwt-decode';
 /**Services */
 import {
     useAddFCM,
-    useLoginUserQuery,
     useOtpVerificationQuery,
+    useResendOTPQuery,
 } from '@services/auth/auth.query';
 import { getFCMTokenOnly } from '@services/media/notification.service';
+import { ResendFormValues } from '@models/auth-models/login.model';
 
 /**Main Export */
 const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
     const [fcmToken, SetFcmToken] = useState<string>('');
-    console.log('fcmToken', fcmToken);
+
     /**
      * Form Hook
      */
@@ -50,14 +51,14 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
     const { mutate, isPending: isOtpVerificationPending } =
         useOtpVerificationQuery();
     const { mutate: ResendOtp, isPending: isResendPending } =
-        useLoginUserQuery();
+        useResendOTPQuery();
     const { mutate: AddFCM, isPending: isAddFCMPending } = useAddFCM();
     const { authData, setAuthData, clearAuthData } = useAuthOtpContext();
 
     /**
      * States
      */
-    const [timer, setTimer] = useState<number>(60);
+    const [timer, setTimer] = useState<number>(authData?.resendTime || 60);
     const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
 
     /**
@@ -85,9 +86,9 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
      * Resend OTP
      */
     const handleResendOtp = () => {
-        const payload: any = {
+        const payload: ResendFormValues = {
             username: authData?.username,
-            password: authData?.password,
+            session: authData?.sessionId,
         };
 
         ResendOtp(payload, {
@@ -97,7 +98,7 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
                     sessionId: res.session,
                 }));
                 showToast('success', 'Resend OTP successful');
-                setTimer(60);
+                setTimer(authData?.resendTime || 60);
                 setIsResendDisabled(true);
             },
             onError: (error) => {

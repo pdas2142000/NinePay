@@ -1,18 +1,23 @@
 /**React Imports */
-import { View, Text } from 'react-native';
+import { View, Text, BackHandler } from 'react-native';
 import React, { useCallback } from 'react';
 
 /**Local Import*/
+import { colors, IconProps } from '../../../theme';
 import { ThankYouScreenStyles as styles } from './styles';
 
 /** Liabary */
 import LottieView from 'lottie-react-native';
+import { useFocusEffect } from '@react-navigation/native';
 
 /** Components */
 import Button from '../button/Button';
 import AnimateView from '../animate-view/AnimateView';
-import { replace } from '../../../navigation/navigationService';
-import { StackActions, useNavigation } from '@react-navigation/native';
+
+import ShildIcon from '@svgs/shield.svg';
+import CheckedIcon from '@svgs/check-circle.svg';
+import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
+import { useAuthStore } from '../../../store/auth/auth.store';
 
 /**Types */
 interface ThankYouScreenProps {
@@ -20,46 +25,118 @@ interface ThankYouScreenProps {
         params: {
             title: string;
             subtext: string;
-            isHome?: boolean;
             screenName?: string;
             buttonName?: string;
+            onNavigate?: any;
+            type?: string;
         };
     };
 }
 
 /*Main Export*/
 const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
-    const { title, subtext, isHome, screenName, buttonName } =
-        route.params || {}; 
+    const { title, subtext, buttonName, onNavigate, type } = route.params || {};
+    const { formData } = useAuthStore();
+    const handleNavigate = useCallback(() => onNavigate?.(), [onNavigate]);
 
-    const Navigation = useNavigation();
+    useFocusEffect(
+        useCallback(() => {
+            if (
+                (type !== 'register' && type !== 'help-center') ||
+                !onNavigate
+            ) {
+                return;
+            }
 
-    const onNavigationScreen = useCallback(() => {
-        if (isHome) {
-            replace('BottomNavigation');
-        } else if (screenName === 'WalletScreen') {
-            Navigation.dispatch(
-                StackActions.replace('BottomNavigation', {
-                    screen: 'WalletScreen',
-                }),
+            const backHandler = BackHandler.addEventListener(
+                'hardwareBackPress',
+                () => {
+                    handleNavigate();
+                    return true;
+                },
             );
-        } else {
-            replace('LoginScreen');
-        }
-    }, [isHome, screenName, Navigation]);
+
+            return () => backHandler.remove();
+        }, [handleNavigate, onNavigate, type]),
+    );
 
     return (
         <View style={styles.np_container}>
             <View style={styles.np_content}>
                 <AnimateView delay={100} initialScale={0.7} scale={1}>
-                    <View style={styles.np_anim_box}>
-                        <LottieView
-                            source={require('../../../assets/animation/check.json')}
-                            autoPlay
-                            loop
-                            style={styles.np_animation}
-                        />
-                    </View>
+                    {type === 'pan' ? (
+                        <>
+                            <View
+                                style={[
+                                    styles.np_icon_box,
+                                    {
+                                        backgroundColor: colors.np_green + '0D',
+                                        borderColor: colors.np_green + '0D',
+                                    },
+                                ]}
+                            >
+                                <ShildIcon
+                                    {...IconProps(40)}
+                                    fill={colors.np_green}
+                                />
+                                <View style={styles.np_overlay}>
+                                    <CheckedIcon
+                                        {...IconProps(17)}
+                                        fill={colors.np_green}
+                                    />
+                                </View>
+                            </View>
+                            <View style={styles.np_verifacation_box}>
+                                <Text style={styles.np_verifacation_text}>
+                                    {formData?.pan_number?.panNumber}
+                                </Text>
+                                <View style={styles.np_overflow_box}>
+                                    <View
+                                        style={[
+                                            styles.np_anim_box_pan,
+                                            styles.np_naim_left,
+                                        ]}
+                                    >
+                                        <AnimatedLottie
+                                            {...{
+                                                source: require('../../../assets/animation/verify_badge.json'),
+                                            }}
+                                        />
+                                    </View>
+                                    <View
+                                        style={[
+                                            styles.np_anim_box_pan,
+                                            styles.np_naim_right,
+                                        ]}
+                                    >
+                                        <AnimatedLottie
+                                            {...{
+                                                source: require('../../../assets/animation/verify_badge.json'),
+                                            }}
+                                        />
+                                    </View>
+                                </View>
+                            </View>
+                        </>
+                    ) : (
+                        <View style={styles.np_anim_box}>
+                            {type === 'register' ? (
+                                <LottieView
+                                    source={require('../../../assets/animation/verifyed.json')}
+                                    autoPlay
+                                    loop
+                                    style={styles.np_animation}
+                                />
+                            ) : (
+                                <LottieView
+                                    source={require('../../../assets/animation/check.json')}
+                                    autoPlay
+                                    loop
+                                    style={styles.np_animation}
+                                />
+                            )}
+                        </View>
+                    )}
                 </AnimateView>
                 <AnimateView delay={300} translateY={25}>
                     <View style={styles.np_text_box}>
@@ -72,7 +149,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
                 <Button
                     {...{
                         title: buttonName || 'Continue',
-                        onPress: onNavigationScreen,
+                        onPress: handleNavigate,
                         loading: false,
                         disabled: false,
                     }}

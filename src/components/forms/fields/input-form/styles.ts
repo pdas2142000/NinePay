@@ -11,6 +11,10 @@ export const InputFormStyles = StyleSheet.create({
         fontSize: isTab ? ms(15) : ms(13),
         marginBottom: ms(5),
     },
+    np_required_star: {
+        color: colors.np_error,
+        fontWeight: '600',
+    },
     np_wrapper: {
         height: isTab ? ms(44) : ms(45),
         borderRadius: ms(100),
@@ -56,5 +60,14 @@ export const InputFormStyles = StyleSheet.create({
         fontSize: isTab ? ms(12) : ms(12),
         paddingTop: ms(4),
         fontFamily: fonts.Font_500,
+    },
+    np_verify_btn: {
+        marginRight: ms(10),
+        padding: ms(2),
+    },
+    np_verify_btn_text: {
+        color: colors.np_text + '80',
+        fontSize: ms(13),
+        fontFamily: fonts.Font_700,
     },
 });

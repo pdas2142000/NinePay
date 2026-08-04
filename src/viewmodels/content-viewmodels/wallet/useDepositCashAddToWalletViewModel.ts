@@ -6,14 +6,12 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
-import {
-    DepositSlipSchema,
-    RechargeWalletSchema,
-} from '../../../components/forms/core/form-schemas/rechargeWalletSchema';
+import { DepositSlipSchema } from '../../../components/forms/core/form-schemas/rechargeWalletSchema';
 
 import {
     useDepositMoneyDetailsMutation,
     useDepositRecipt,
+    useGetAllOwnerBank,
 } from '@services/content/wallet/wallet.query';
 import { handleApiError } from '../../../utils/handleApiError';
 import { navigate } from '../../../navigation/navigationService';
@@ -40,11 +38,15 @@ const useDepositCashAddToWalletViewModel = () => {
 
     const { userId } = useAuth();
     const { showToast } = useToast();
-
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+
+    /**
+     * services
+     */
     const { mutate, isPending, reset } = useDepositMoneyDetailsMutation();
     const { mutate: DepositRecieptMutate, isPending: DepositRecieptPending } =
         useDepositRecipt();
+    const { data: AllOwnerBank } = useGetAllOwnerBank();
 
     /**
      * form control and validation using react-hook-form and yup
@@ -52,7 +54,6 @@ const useDepositCashAddToWalletViewModel = () => {
      */
     const { control, handleSubmit, watch } = useForm<RechargeWalletformValue>({
         mode: 'onChange',
-        resolver: yupResolver(RechargeWalletSchema) as any,
     });
 
     const depositMode = watch('deposit_mode');
@@ -78,13 +79,14 @@ const useDepositCashAddToWalletViewModel = () => {
             return;
         }
         slipReset();
+        reset();
         const payload: DepositMoneyPayload = {
             amount: Number(data.amount),
             paymentMode: data.deposit_mode as PaymentMode,
             transactionId: data.transaction_id,
             remarks: data.note,
             paymentDate: data?.transaction_date?.date ?? '',
-            companyBankAccountId: '7b619cfd-f20e-43b9-a060-f5284194dd48',
+            companyBankAccountId: data?.select_bank,
         };
 
         mutate(
@@ -127,14 +129,18 @@ const useDepositCashAddToWalletViewModel = () => {
             },
             {
                 onSuccess: (res) => {
-                    showToast('success', 'Deposit Slip uploaded successfully');
                     reset();
+                    showToast('success', 'Deposit Slip uploaded successfully');
                     setTimeout(() => {
-                        reset();
                         navigate('ThankYouScreen', {
                             title: 'Request Submitted',
                             subtext: `Thanks! We’ve received your add money request. Your reference ID is "${res?.customeRequestId}".Please keep this for future reference.`,
-                            screenName: 'WalletScreen',
+                            buttonName: 'Track Status',
+                            onNavigate: () =>
+                                navigate('TrackDetailsScreen', {
+                                    id: res?.rechargeRequestId,
+                                    type: 'RECHARGE',
+                                }),
                         });
                         setShowModal(false);
                     }, 1000);
@@ -159,6 +165,7 @@ const useDepositCashAddToWalletViewModel = () => {
         isPending,
         DepositRecieptPending,
         depositMode,
+        AllOwnerBank,
     };
 };
 

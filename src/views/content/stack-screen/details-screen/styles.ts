@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, haddingFonts, ms } from '../../../../theme';
+import { colors, fonts, ms } from '../../../../theme';
 
 export const DetailsScreenStyles = StyleSheet.create({
     np_container: {
@@ -11,14 +11,6 @@ export const DetailsScreenStyles = StyleSheet.create({
     },
 
     //Personal details styles
-    np_review_header_info: {
-        marginBottom: ms(10),
-    },
-    np_review_header_title: {
-        fontFamily: haddingFonts.Font_600,
-        fontSize: ms(13),
-        color: colors.np_text,
-    },
     np_document_review: {
         backgroundColor: colors.np_white,
         borderRadius: ms(15),
@@ -26,6 +18,7 @@ export const DetailsScreenStyles = StyleSheet.create({
         borderWidth: ms(0.8),
         borderColor: colors.np_text + '26',
         gap: ms(15),
+        marginTop: ms(10),
     },
     np_document_view: {
         flex: 1,
@@ -41,7 +34,6 @@ export const DetailsScreenStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         fontSize: ms(13),
         color: colors.np_text,
-        textTransform: 'capitalize',
     },
     np_icon_box: {
         backgroundColor: colors.np_primary + '0D',
@@ -64,7 +56,6 @@ export const DetailsScreenStyles = StyleSheet.create({
     np_document_review_body_info: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        gap: ms(10),
     },
     np_document_image_container: {
         borderWidth: ms(0.8),

@@ -9,6 +9,7 @@ import {
     navigate,
     RootStackParamList,
 } from '../../../navigation/navigationService';
+import { useToast } from '@context/toast-context/ToastContext';
 
 /***Types */
 interface ServiceCardButtonProps {
@@ -21,6 +22,7 @@ interface ServiceCardButtonProps {
         param?: {
             [key: string]: any;
         };
+        isWIP?: boolean;
     }[];
 }
 
@@ -34,6 +36,9 @@ const ServiceCardButton: React.FC<ServiceCardButtonProps> = ({ data }) => {
             navigate(screenName, params);
         }
     };
+
+    const { showToast } = useToast();
+
     return (
         <View style={styles.np_container}>
             {data.map((item) => {
@@ -44,9 +49,12 @@ const ServiceCardButton: React.FC<ServiceCardButtonProps> = ({ data }) => {
                         key={item.id}
                         activeOpacity={0.5}
                         style={styles.np_action_card}
-                        onPress={() =>
-                            NavigateToScreen(item?.screenName, item?.param)
-                        }
+                        onPress={() => {
+                            NavigateToScreen(item?.screenName, item?.param);
+                            if (item?.isWIP) {
+                                showToast('info', 'Work in progress');
+                            }
+                        }}
                     >
                         <Icon
                             {...IconProps(item.size)}

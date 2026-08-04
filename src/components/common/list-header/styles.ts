@@ -6,8 +6,6 @@ export const ListHeaderStyles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginTop: ms(25),
-        marginBottom: ms(15),
     },
     np_box_title: {
         color: colors.np_text,

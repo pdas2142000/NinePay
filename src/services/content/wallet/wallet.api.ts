@@ -1,5 +1,6 @@
 import { makeRequest } from '../../../components/common/make-request/MakeRequest';
 import {
+    BankAccountResponseType,
     DepositMoneyPayload,
     DepositMoneyResponse,
     DocumentResponse,
@@ -40,6 +41,14 @@ export const walletInfo = (
     return makeRequest<WalletInfoResponse>({
         service: 'wallet',
         method: 'get',
-        url: `/api/v1/admin/wallet-kyc/submissions/${submissionId}`,
+        url: `/api/v1/users/wallet-profile/submissions/${submissionId}`,
+    });
+};
+
+export const ownerBanks = (): Promise<BankAccountResponseType[]> => {
+    return makeRequest<BankAccountResponseType[]>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/wallet/bank-accounts/active`,
     });
 };

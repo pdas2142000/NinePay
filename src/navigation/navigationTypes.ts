@@ -14,17 +14,22 @@ import {
 export type AuthStackParamList = {
     LoginScreen: undefined;
     WelcomeScreen: undefined;
-    RegisterScreen: undefined;
     ForgotScreen: undefined;
     ThankYouScreen: {
         title?: string;
         subtext?: string;
-        isHome?: boolean;
+        screenName?: string;
+        buttonName?: string;
+        onNavigate?: any;
+        type?: string;
     };
     ChangePasswordScreen: undefined;
     SetNewPasswordScreen: undefined;
     OtpConsent: undefined;
     ContactUsScreen: undefined;
+    VerifyScreen: undefined;
+    SetRolesScreen: undefined;
+    VerifyOtpScreen: undefined;
 };
 export type ContentStackParamList = {
     BottomNavigation: undefined;
@@ -34,18 +39,30 @@ export type ContentStackParamList = {
     ThankYouScreen: {
         title?: string;
         subtext?: string;
-        isHome?: boolean;
+        screenName?: string;
+        buttonName?: string;
+        onNavigate?: any;
+        type?: string;
     };
     HelpCenterScreen: undefined;
     WalletFundsScreen: undefined;
     AddMoneyOptionsScreen: undefined;
     DepositCashAddToWalletScreen: undefined;
+    AddMoneyOnline: undefined;
     TrackRequestScreen: undefined;
     TrackRequestSingleScreen: undefined;
+    TrackDetailsScreen: {
+        id: string | null;
+        ref?: string | null;
+        type: string;
+    };
     ContactUsScreen: undefined;
     NotificationScreen: undefined;
-    TransactionDetailsScreen: undefined;
     DetailsScreen: undefined;
+    DocumentScreen: undefined;
+    PaymentStatusScreen: undefined;
+    AirpayWebview: undefined;
+    WalletHistoryScreen: undefined;
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();

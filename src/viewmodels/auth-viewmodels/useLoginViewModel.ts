@@ -48,7 +48,7 @@ const useLoginViewModel = () => {
             password: data.password,
         };
         if (!data.password.startsWith('Nine@')) {
-            setOtpModal(true);
+            setTimeout(() => setOtpModal(true), 500);
         }
         mutate(payload, {
             onSuccess: async (res) => {
@@ -57,6 +57,7 @@ const useLoginViewModel = () => {
                     sessionId: res?.session,
                     phoneNumber: res?.username,
                     password: data?.password,
+                    resendTime: res?.resendCooldownSeconds,
                 });
                 try {
                     /**
@@ -74,10 +75,7 @@ const useLoginViewModel = () => {
                     );
                     if (forcedPassword) {
                         navigate('ChangePasswordScreen', {
-                            phoneNumber: data.userId,
                             isFourcedPassword: forcedPassword,
-                            session: res?.session,
-                            username: res?.username,
                         });
                     }
                 } catch (error) {
