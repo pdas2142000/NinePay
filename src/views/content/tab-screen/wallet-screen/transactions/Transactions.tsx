@@ -34,6 +34,7 @@ const Transactions: React.FC<TransactionsProps> = ({
     transactionHistoryLoading,
     transactionHistoryData,
 }) => {
+    console.log('transactionHistoryData', transactionHistoryData);
     return (
         <>
             <View style={styles.np_transactions_box}>
@@ -69,14 +70,18 @@ const Transactions: React.FC<TransactionsProps> = ({
                     renderItem={({ item }: any) => {
                         const status =
                             item?.transactionPaymentStatus || item?.status;
-
                         return (
                             <ListItem
                                 {...{
                                     onPress: () => {
-                                        navigate('PaymentStatusScreen', {
-                                            orderId: item?.orderId ?? '',
-                                            type: 'VIEW_TRANSACTION',
+                                        navigate('TrackDetailsScreen', {
+                                            id:
+                                                item?.rechargeRequestId ??
+                                                item?.orderId,
+                                            type: 'RECHARGE',
+                                            headerType: item?.chmod
+                                                ? 'online'
+                                                : 'manual',
                                         });
                                     },
                                     data: item,
