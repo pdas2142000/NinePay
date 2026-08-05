@@ -22,7 +22,6 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
     isForgotPassword,
     isOtpLoading,
 }) => {
-
     /**OTP ViewModel*/
     const {
         control, // react hook form control
@@ -71,7 +70,7 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
                     ) : (
                         <View style={styles.np_resend_box}>
                             <Text style={styles.np_resend_text}>
-                                Don't receive OTP?
+                                Didn't receive OTP?
                             </Text>
 
                             {isResendDisabled ? (

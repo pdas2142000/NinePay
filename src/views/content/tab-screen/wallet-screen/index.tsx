@@ -4,8 +4,6 @@ import React from 'react';
 
 /**Local Import */
 import { WalletScreenStyles as styles } from './styles';
-import WalletInfoCard from './wallet-info-card/WalletInfoCard';
-import ServiceCard from './service-cards/ServiceCard';
 import useWalletInfoViewModel from '@viewmodels/content-viewmodels/wallet/useWalletInfoViewModel';
 import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
 import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
@@ -21,6 +19,7 @@ import InfoBanner from '@comp/info-banner/InfoBanner';
 
 /**Icons */
 import WalletIcon from '@svgs/wallet.svg';
+import WalletInfoCard from './wallet-info-card/WalletInfoCard';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
@@ -59,7 +58,7 @@ const WalletScreen: React.FC = () => {
                 ) : isWalletApproved ? (
                     <View style={styles.np_content}>
                         <WalletInfoCard />
-                        <ServiceCard />
+                        {/* <ServiceCard /> */}
                         <View style={styles.np_info_box}>
                             <InfoBanner
                                 {...{

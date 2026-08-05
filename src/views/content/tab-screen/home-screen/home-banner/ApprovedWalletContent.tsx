@@ -133,7 +133,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                 <View style={styles.np_reserved_container}>
                     <ReservedIcon {...IconProps(14)} fill={colors.np_white} />
                     <Text style={styles.np_reserved_text}>
-                        Include Reserved Amount
+                        Including Reserved Amount
                     </Text>
                 </View>
             </AnimateView>

@@ -70,7 +70,7 @@ const ServiceCard: React.FC = () => {
                             styles.np_payout_text,
                         ]}
                     >
-                        Locked Balance
+                        Reserved Balance
                     </Text>
                 </View>
                 {/* Amount */}

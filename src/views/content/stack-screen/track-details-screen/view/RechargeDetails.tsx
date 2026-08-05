@@ -2,7 +2,7 @@ import { View, Text } from 'react-native';
 import React from 'react';
 import { TrackDetailsScreenStyles as styles } from './styles';
 import PluseButton from '@comp/pluse-button/PluseButton';
-import { formatDate, formatText } from '../../../../../utils';
+import { formatDate, formatText, formatWithCommas } from '../../../../../utils';
 import InfoBox from '@comp/info-box';
 import { colors, IconProps } from '../../../../../theme';
 import CategoryIcon from '@svgs/category.svg';
@@ -65,7 +65,9 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
                     <InfoBox
                         {...{
                             title: 'Amount',
-                            value: String(rechargeDetailsData?.amount ?? '--'),
+                            value: formatWithCommas(
+                                rechargeDetailsData?.amount,
+                            ),
                         }}
                     />
                     <InfoBox

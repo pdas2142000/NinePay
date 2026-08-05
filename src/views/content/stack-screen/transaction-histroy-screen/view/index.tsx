@@ -108,8 +108,6 @@ const TransactionHistoryScreen: React.FC = () => {
                         <AnimatedLottie
                             {...{
                                 source: require('../../../../../assets/animation/celebration.json'),
-                                // source: require('../../../../../assets/animation/celebration2.json'),
-                                // source: require('../../../../../assets/animation/celebration3.json'),
                             }}
                         />
                     </View>

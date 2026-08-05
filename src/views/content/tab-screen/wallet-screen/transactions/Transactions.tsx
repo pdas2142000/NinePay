@@ -5,8 +5,9 @@ import React from 'react';
 /*Local Import*/
 import { WalletScreenStyles as styles } from '../styles';
 import { colors, IconProps } from '../../../../../theme';
-import { formatDate } from '../../../../../utils';
+import { formatDate, formatWithCommas } from '../../../../../utils';
 import { navigate } from '../../../../../navigation/navigationService';
+import { MergedTransactionType } from '@models/content-models/wallet/wallet.model';
 
 /**Components */
 import ListHeader from '@comp/list-header/ListHeader';
@@ -21,8 +22,7 @@ import ListItemData from '@comp/listItem-data/ListItemData';
 import RupeeIcon from '@svgs/rupee.svg';
 import PendingIcon from '@svgs/pending.svg';
 import FailedIcon from '@svgs/circle-cross.svg';
-import ArrowDownIcon from '@svgs/arrow-down.svg';
-import { MergedTransactionType } from '@models/content-models/wallet/wallet.model';
+import SuccessIcon from '@svgs/verify_check.svg';
 
 type TransactionsProps = {
     transactionHistoryLoading: boolean;
@@ -39,7 +39,7 @@ const Transactions: React.FC<TransactionsProps> = ({
             <View style={styles.np_transactions_box}>
                 <ListHeader
                     {...{
-                        title: 'Recent TopUp',
+                        title: 'Recent Activitys',
                         onPress: () => {
                             navigate('TrackRequestSingleScreen', {
                                 header: 'Recharge Request',
@@ -88,7 +88,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                                     isIconShow: true,
                                     BoxIcon:
                                         status === 'SUCCESS'
-                                            ? ArrowDownIcon
+                                            ? SuccessIcon
                                             : status === 'PENDING'
                                             ? PendingIcon
                                             : FailedIcon,
@@ -98,7 +98,11 @@ const Transactions: React.FC<TransactionsProps> = ({
                                             : status === 'PENDING'
                                             ? colors.np_orange
                                             : colors.np_error,
-                                    iconSize: status === 'PENDING' ? 20 : 23,
+                                    iconSize:
+                                        status === 'PENDING' ||
+                                        status === 'SUCCESS'
+                                            ? 20
+                                            : 23,
                                 }}
                             >
                                 <ListItemData
@@ -140,7 +144,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                                                 },
                                             ]}
                                         >
-                                            {item?.amount}
+                                            {formatWithCommas(item?.amount)}
                                         </Text>
                                     </View>
                                 </ListItemData>

@@ -45,7 +45,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
         <>
             <ContentLayout
                 {...{
-                    screenName: 'Deposit Cash & Add to Wallet',
+                    screenName: 'Add Money Offline',
                     onScroll: onScroll,
                     scrollY: scrollY,
                     scrollRef: scrollRef,
