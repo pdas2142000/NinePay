@@ -23,11 +23,14 @@ import LinearGradient from 'react-native-linear-gradient';
 /**Components */
 import ImageBox from '@comp/image-box/ImageBox';
 import Pulse from '@comp/pluse/Pluse';
+import { useToast } from '@context/toast-context/ToastContext';
 
 /**Main Export */
 const WalletInfoCard: React.FC = () => {
     const { isBalanceVisible, handleToggleBalance, walletDetails } =
         useWalletViewModel();
+    const { showToast } = useToast();
+    console.log('object', walletDetails?.payInLockedBalance);
 
     return (
         <View style={[styles.np_wallet_card_container]}>
@@ -148,7 +151,8 @@ const WalletInfoCard: React.FC = () => {
                     activeOpacity={0.9}
                     style={styles.np_action_wrapper}
                     onPress={() => {
-                        navigate('WalletFundsScreen');
+                        // navigate('WalletFundsScreen');
+                        showToast('info', 'Work in progress');
                     }}
                 >
                     <LinearGradient
@@ -208,7 +212,8 @@ const WalletInfoCard: React.FC = () => {
                                     <Text
                                         style={styles.np_summary_amount_title}
                                     >
-                                        1000
+                                        {walletDetails?.payInAvailableBalance ??
+                                            0}
                                     </Text>
                                 </Text>
                             </View>
@@ -235,7 +240,7 @@ const WalletInfoCard: React.FC = () => {
                                             { color: colors.np_orange },
                                         ]}
                                     >
-                                        50
+                                        {walletDetails?.payInLockedBalance ?? 0}
                                     </Text>
                                 </Text>
                             </View>

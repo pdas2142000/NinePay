@@ -20,7 +20,7 @@ import DownloadIcon from '@svgs/download.svg';
 
 /**Mian Export */
 const DocumentScreen: React.FC = () => {
-    const { onScroll, scrollRef, scrollY, documentList, downloadDocument } =
+    const { onScroll, scrollRef, scrollY, documentList } =
         useDocumentViewModel();
     return (
         <ContentLayout
@@ -53,24 +53,6 @@ const DocumentScreen: React.FC = () => {
                                 <View>
                                     <TouchableOpacity
                                         style={styles.np_box_button}
-                                        onPress={async () => {
-                                            const result =
-                                                await downloadDocument(
-                                                    item.url,
-                                                    item.documentType, // optional custom file name
-                                                );
-
-                                            if (result.success) {
-                                                console.log(
-                                                    'Downloaded:',
-                                                    result.filePath,
-                                                );
-                                                // Show success toast here
-                                            } else {
-                                                console.log(result.error);
-                                                // Show error toast here
-                                            }
-                                        }}
                                     >
                                         <DownloadIcon
                                             {...IconProps(20)}

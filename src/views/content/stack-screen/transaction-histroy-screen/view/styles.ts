@@ -3,8 +3,9 @@ import { colors, fonts, haddingFonts, ms } from '../../../../../theme';
 
 export const TransactionHistoryScreenStyles = StyleSheet.create({
     np_container: {
-        paddingHorizontal: ms(16),
-        marginTop: ms(10),
+        backgroundColor: colors.np_background,
+        gap: ms(20),
+        padding: ms(16),
     },
     np_detail_wrapper: {
         gap: ms(20),
@@ -134,6 +135,8 @@ export const TransactionHistoryScreenStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
+        paddingHorizontal: ms(16),
+        marginTop: ms(-18),
     },
     np_action_button: {
         borderRadius: ms(15),

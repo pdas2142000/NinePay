@@ -37,7 +37,7 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
 
     np_info_wrapper_box: {
         marginTop: ms(20),
-        gap: ms(15),
+        gap: ms(10),
     },
     np_info_box: {
         borderRadius: ms(10),
@@ -128,25 +128,46 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
         backgroundColor: colors.np_white,
         boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.12)',
     },
-    np_action_button_box: {
+
+    //help center design
+    np_help_status_box: {
+        borderRadius: ms(15),
+        boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.12)',
+        backgroundColor: colors.np_white,
+        padding: ms(15),
+        position: 'relative',
+        overflow: 'hidden',
+        marginTop: ms(20),
+    },
+    np_help_box: {
+        alignItems: 'center',
+    },
+    np_help_text: {
+        fontFamily: fonts.Font_700,
+        fontSize: ms(14),
+        color: colors.np_primary,
+        textAlign: 'center',
+    },
+    np_help_sub_text: {
+        fontFamily: fonts.Font_500,
+        fontSize: ms(12),
+        color: colors.np_text + '80',
+        textAlign: 'center',
+    },
+    np_contact_box: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        marginTop: ms(15),
+        marginTop: ms(10),
     },
-    np_action_button: {
-        borderRadius: ms(15),
-        borderWidth: ms(1),
-        borderColor: colors.np_primary + '0D',
-        backgroundColor: colors.np_primary + '08',
+    np_contact_button: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: ms(8),
-        padding: ms(5),
+        gap: ms(6),
     },
-    np_action_icon_box: {
-        width: ms(40),
-        height: ms(40),
+    np_contact_icon_box: {
+        width: ms(28),
+        height: ms(28),
         borderRadius: ms(100),
         overflow: 'hidden',
         borderWidth: ms(1.5),
@@ -154,11 +175,23 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
-    np_action_button_text: {
+    np_contact_button_text: {
         color: colors.np_text,
-        fontSize: ms(13),
+        fontSize: ms(12),
         fontFamily: fonts.Font_600,
         flexShrink: 1,
         lineHeight: ms(18),
+    },
+    np_contact_button_subtext: {
+        color: colors.np_text + '80',
+        fontSize: ms(12),
+        fontFamily: fonts.Font_500,
+        flexShrink: 1,
+        lineHeight: ms(18),
+    },
+    np_line: {
+        width: ms(1.5),
+        height: ms(25),
+        backgroundColor: colors.np_text + '1A',
     },
 });

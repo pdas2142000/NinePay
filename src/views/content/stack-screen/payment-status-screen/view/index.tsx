@@ -1,6 +1,6 @@
 /** React Imports */
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Linking, Text, TouchableOpacity, View } from 'react-native';
 
 /**Local Import */
 import { AccountInfoRowProps } from '../model/paymentStatus.model';
@@ -11,20 +11,21 @@ import ContentLayout from '@layout/content-layout/ContentLayout';
 import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
 import Button from '@comp/button/Button';
 
-/**Icons */ 
+/**Icons */
 import InfoIcon from '@svgs/info.svg';
-import ShareIcon from '@svgs/share.svg';
-import DownloadIcon from '@svgs/download.svg';
 import RupeeCheck from '@svgs/rupee.svg';
 import CopyIcon from '@svgs/copy-outline.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
+import EmailIcon from '@svgs/register/email.svg';
+import CallIcon from '@svgs/register/phone-call.svg';
+import WalletIcon from '@svgs/wallet.svg';
 
 /**Styles */
 import { PaymentStatusScreenStyles as styles } from './styles';
 import { colors, IconProps, ms } from '../../../../../theme';
 import InfoBanner from '@comp/info-banner/InfoBanner';
 import PaymentSuccessSkeleton from './payment-status-skeleton/PaymentStatusSkeleton';
-import { useToast } from '@context/toast-context/ToastContext';
+import { navigate } from '../../../../../navigation/navigationService';
 
 /**Main Export */
 const PaymentStatusScreen: React.FC = () => {
@@ -38,7 +39,6 @@ const PaymentStatusScreen: React.FC = () => {
         statusLoading,
         type,
     } = usePaymentStatusViewmodel();
-    const { showToast } = useToast();
 
     return (
         <>
@@ -117,41 +117,92 @@ const PaymentStatusScreen: React.FC = () => {
                                         iconSize: 25,
                                     }}
                                 />
+                                <InfoBanner
+                                    {...{
+                                        isDesignParttenTwo: true,
+                                        title: 'Check your wallet transactions with all credits and debits.',
+                                        bannerColor: colors.np_primary,
+                                        Icon: WalletIcon,
+                                        iconSize: 20,
+                                        onClickBanner: () => {
+                                            navigate('WalletHistoryScreen');
+                                        },
+                                    }}
+                                />
                             </View>
                         )}
-                        <View style={styles.np_action_button_box}>
-                            <TouchableOpacity
-                                style={[styles.np_action_button]}
-                                onPress={() =>
-                                    showToast('info', 'Work in progress')
-                                }
-                            >
-                                <View style={styles.np_action_icon_box}>
-                                    <DownloadIcon
-                                        {...IconProps(22)}
-                                        fill={colors.np_primary}
-                                    />
-                                </View>
-                                <Text style={styles.np_action_button_text}>
-                                    Download Invoice
+                        <View style={[styles.np_help_status_box]}>
+                            <View style={styles.np_help_box}>
+                                <Text style={styles.np_help_text}>
+                                    Need Help?
                                 </Text>
-                            </TouchableOpacity>
-                            <TouchableOpacity
-                                style={styles.np_action_button}
-                                onPress={() =>
-                                    showToast('info', 'Work in progress')
-                                }
-                            >
-                                <View style={styles.np_action_icon_box}>
-                                    <ShareIcon
-                                        {...IconProps(18)}
-                                        fill={colors.np_primary}
-                                    />
-                                </View>
-                                <Text style={styles.np_action_button_text}>
-                                    Share Invoice
+                                <Text style={styles.np_help_sub_text}>
+                                    We're here to help
                                 </Text>
-                            </TouchableOpacity>
+                            </View>
+                            <View style={styles.np_contact_box}>
+                                <TouchableOpacity
+                                    style={styles.np_contact_button}
+                                    onPress={() =>
+                                        Linking.openURL(
+                                            'mailto:support@ninepay.in',
+                                        )
+                                    }
+                                >
+                                    <View style={styles.np_contact_icon_box}>
+                                        <EmailIcon
+                                            {...IconProps(14)}
+                                            fill={colors.np_primary}
+                                        />
+                                    </View>
+                                    <View>
+                                        <Text
+                                            style={
+                                                styles.np_contact_button_text
+                                            }
+                                        >
+                                            Email Us
+                                        </Text>
+                                        <Text
+                                            style={
+                                                styles.np_contact_button_subtext
+                                            }
+                                        >
+                                            support@ninepay
+                                        </Text>
+                                    </View>
+                                </TouchableOpacity>
+                                <View style={styles.np_line} />
+                                <TouchableOpacity
+                                    style={styles.np_contact_button}
+                                    onPress={() =>
+                                        Linking.openURL('tel:+917044846816')
+                                    }
+                                >
+                                    <View style={styles.np_contact_icon_box}>
+                                        <CallIcon
+                                            {...IconProps(14)}
+                                            fill={colors.np_primary}
+                                        />
+                                    </View>
+                                    <View>
+                                        <Text
+                                            style={
+                                                styles.np_contact_button_text
+                                            }
+                                        >
+                                            Phone Call
+                                        </Text>
+                                        <Text
+                                            style={
+                                                styles.np_contact_button_subtext
+                                            }
+                                        >
+                                            +91-7044846816
+                                        </Text>
+                                    </View>
+                                </TouchableOpacity>
+                            </View>
                         </View>
                     </View>
                 )}

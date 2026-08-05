@@ -1,11 +1,9 @@
 import useScrollHandler from '@hooks/useScrollHandler';
 import { DocumentInfo } from '../model/document.model';
 import DocumentIcon from '@svgs/document-fill.svg';
-import useDocumentDownload from '@hooks/useDocumentDownload';
 
 const useDocumentViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
-    const { downloadDocument, isDownloading, progress } = useDocumentDownload();
 
     const documentList: DocumentInfo[] = [
         {
@@ -55,9 +53,6 @@ const useDocumentViewModel = () => {
         onScroll,
         scrollRef,
         documentList,
-        downloadDocument,
-        isDownloading,
-        progress,
     };
 };
 
