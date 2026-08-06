@@ -155,7 +155,7 @@ export const WalletInfoCardStyle = StyleSheet.create({
     np_action_container: {
         flexDirection: 'row',
         gap: ms(12),
-        marginTop: ms(18),
+        marginTop: ms(16),
     },
 
     np_action_wrapper: {
@@ -257,13 +257,13 @@ export const WalletInfoCardStyle = StyleSheet.create({
         borderRadius: ms(13),
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'center',
-        padding: ms(10),
+        padding: ms(8),
         overflow: 'hidden',
         backgroundColor: colors.np_primary + '08',
         borderWidth: 1,
         borderColor: colors.np_primary + '0D',
-        gap: ms(9),
+        gap: ms(2),
+        width: '48%',
     },
     np_amount_icon_box: {
         width: ms(35),
@@ -313,7 +313,7 @@ export const WalletInfoCardStyle = StyleSheet.create({
     },
 
     np_summary_note_text: {
-        color: colors.np_primary,
+        color: colors.np_text + '80',
         fontSize: ms(12),
         fontFamily: fonts.Font_600,
         lineHeight: ms(17),

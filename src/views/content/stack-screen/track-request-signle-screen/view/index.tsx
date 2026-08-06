@@ -47,8 +47,10 @@ const TrackRequestSingleScreen: React.FC = () => {
             <View style={styles.np_recharge_header_box}>
                 <ListHeader
                     title={title}
-                    onPress={() => {}}
+                    subTitle={`You have ${data.length} transactions`}
+                    onClick={() => {}}
                     isRightView={data.length > 5}
+                    isChangeDesign={true}
                 />
             </View>
 

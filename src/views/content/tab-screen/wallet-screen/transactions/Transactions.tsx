@@ -40,7 +40,8 @@ const Transactions: React.FC<TransactionsProps> = ({
                 <ListHeader
                     {...{
                         title: 'Recent Activitys',
-                        onPress: () => {
+                        subTitle: `You have ${transactionHistoryData?.length} transactions`,
+                        onClick: () => {
                             navigate('TrackRequestSingleScreen', {
                                 header: 'Recharge Request',
                                 type: 'RECHARGE',

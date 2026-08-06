@@ -246,15 +246,10 @@ const WalletInfoCard: React.FC = () => {
                             </View>
                         </View>
                     </View>
-
                     <View style={styles.np_summary_note}>
-                        <InfoIcon
-                            {...IconProps(15)}
-                            fill={colors.np_secondary}
-                        />
+                        <InfoIcon {...IconProps(15)} fill={colors.np_primary} />
                         <Text style={styles.np_summary_note_text}>
-                            Locked balance can be unlocked anytime before
-                            investing.
+                            Locked balance is currently invested.
                         </Text>
                     </View>
                 </View>
