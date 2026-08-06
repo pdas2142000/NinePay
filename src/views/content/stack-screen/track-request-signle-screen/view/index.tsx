@@ -10,6 +10,7 @@ import InternalError from '@comp/internal-error/InternalError';
 import { RequestTabType } from '../model/trackRequestSingle.model';
 import { View } from 'react-native';
 import ListHeader from '@comp/list-header/ListHeader';
+import { navigate } from '../../../../../navigation/navigationService';
 
 const TrackRequestSingleScreen: React.FC = () => {
     const {
@@ -28,11 +29,13 @@ const TrackRequestSingleScreen: React.FC = () => {
         manualData,
         manualLoading,
         manualError,
+        manualItemCount,
 
         /**online data */
         onlineData,
         onlineLoading,
         onlineError,
+        onlineItemCount,
     } = useTrackRequestSingleScreenViewModel();
 
     const renderRechargeSection = (
@@ -47,8 +50,16 @@ const TrackRequestSingleScreen: React.FC = () => {
             <View style={styles.np_recharge_header_box}>
                 <ListHeader
                     title={title}
-                    subTitle={`You have ${data.length} transactions`}
-                    onClick={() => {}}
+                    subTitle={`You have ${
+                        headerType === 'online'
+                            ? onlineItemCount
+                            : manualItemCount
+                    } transactions`}
+                    onClick={() => {
+                        navigate('TopupListScreen', {
+                            type: headerType,
+                        });
+                    }}
                     isRightView={data.length > 5}
                     isChangeDesign={true}
                 />

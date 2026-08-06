@@ -115,11 +115,13 @@ const useTrackRequestSingleScreenViewModel = () => {
         manualData: getRechargeData?.content ?? [],
         manualLoading: isRechargeLoading,
         manualError: isRechargeError,
+        manualItemCount: getRechargeData?.totalElements,
 
         // Online
         onlineData: PGTransactionRequestHistory?.content ?? [],
         onlineLoading: PGTransactionHistoryLoading,
         onlineError: PGTransactionHistoryError,
+        onlineItemCount: PGTransactionRequestHistory?.totalElements,
     };
 };
 

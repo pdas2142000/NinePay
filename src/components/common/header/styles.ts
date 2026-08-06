@@ -42,6 +42,7 @@ export const HeaderStyles = StyleSheet.create({
         color: colors.np_text,
         fontFamily: fonts.Font_600,
         fontSize: ms(17),
+        textTransform: 'capitalize',
     },
     np_screen_header_sub_text: {
         color: colors.np_text + '80',

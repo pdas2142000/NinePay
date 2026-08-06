@@ -1,0 +1,150 @@
+import useScrollHandler from '@hooks/useScrollHandler';
+import { useRoute } from '@react-navigation/native';
+import { TopupListRouteProp } from '../model/topupLIst.model';
+import {
+    useManualTopupHistory,
+    useOnlineTopupHistory,
+} from '../api/topupList.query';
+import { useAuth } from '@context/auth-context/AuthContext';
+import { colors } from '../../../../../theme';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
+
+const useTopuplistViewmodel = () => {
+    const { scrollY, onScroll, scrollRef } = useScrollHandler();
+
+    const route = useRoute<TopupListRouteProp>();
+    const { type } = route?.params || {};
+
+    /** Context */
+    const { userId } = useAuth();
+
+    /**Service */
+    const {
+        data: onlineTopupHistoryData,
+        isLoading: isOnlineTopupHistoryLoading,
+        isError: isOnlineTopupHistoryError,
+        isFetchingNextPage: isOnlineTopupHistoryFetchingNextPage,
+        hasNextPage: isOnlineTopupHistoryHasNextPage,
+        fetchNextPage: fetchOnlineTopupHistoryNextPage,
+        refetch: refetchOnlineTopupHistory,
+    } = useOnlineTopupHistory(userId, type);
+
+    const {
+        data: manualTopupHistoryData,
+        isLoading: isManualTopupHistoryLoading,
+        isError: isManualTopupHistoryError,
+        isFetchingNextPage: isManualTopupHistoryFetchingNextPage,
+        hasNextPage: isManualTopupHistoryHasNextPage,
+        fetchNextPage: fetchManualTopupHistoryNextPage,
+        refetch: refetchManualTopupHistory,
+    } = useManualTopupHistory(userId, type);
+
+    /**Data filter and  */
+    const OnlineTopupData = (
+        onlineTopupHistoryData?.pages.flatMap((page) => page.content) ?? []
+    ).filter(
+        (item) =>
+            !['INITIATED', 'PAYMENT_FORM_CREATED'].includes(
+                item.transactionPaymentStatus,
+            ),
+    );
+
+    const ManualTopupData = (
+        manualTopupHistoryData?.pages.flatMap((page) => page.content) ?? []
+    ).filter((item) => !['DRAFT'].includes(item.status));
+
+    /**Status color and text */
+    const getStatusColor = (status: string) => {
+        switch (status) {
+            case 'RESOLVED':
+            case 'APPROVED':
+            case 'SUCCESS':
+                return colors.np_green;
+            case 'PENDING':
+            case 'SUBMITTED':
+                return colors.np_orange;
+            case 'REJECTED':
+            case 'FAILED':
+                return colors.np_error;
+            default:
+                return colors.np_error;
+        }
+    };
+
+    const getStatusText = (status: string): string => {
+        switch (status) {
+            case 'RESOLVED':
+            case 'APPROVED':
+            case 'SUCCESS':
+                return 'Success';
+
+            case 'PENDING':
+            case 'INITIATED':
+            case 'SUBMITTED':
+            case 'IN_PROGRESS':
+            case 'DRAFT':
+                return 'Pending';
+
+            case 'REJECTED':
+            case 'FAILED':
+                return 'Failed';
+
+            default:
+                return 'Failed';
+        }
+    };
+
+    /**Refresh */
+    const { refreshing, onRefresh } = usePullToRefresh([
+        refetchOnlineTopupHistory,
+        refetchManualTopupHistory,
+    ]);
+
+    const data = type === 'online' ? OnlineTopupData : ManualTopupData;
+    const loading =
+        type === 'online'
+            ? isOnlineTopupHistoryLoading
+            : isManualTopupHistoryLoading;
+    const error =
+        type === 'online'
+            ? isOnlineTopupHistoryError
+            : isManualTopupHistoryError;
+    const isFetchingNextPage =
+        type === 'online'
+            ? isOnlineTopupHistoryFetchingNextPage
+            : isManualTopupHistoryFetchingNextPage;
+    const hasNextPage =
+        type === 'online'
+            ? isOnlineTopupHistoryHasNextPage
+            : isManualTopupHistoryHasNextPage;
+    const fetchNextPage =
+        type === 'online'
+            ? fetchOnlineTopupHistoryNextPage
+            : fetchManualTopupHistoryNextPage;
+
+    return {
+        scrollY,
+        onScroll,
+        scrollRef,
+        headerText: `${type} TopUps `,
+        type,
+
+        //service
+        loading,
+        error,
+        data,
+        isFetchingNextPage,
+        hasNextPage,
+        fetchNextPage,
+
+        // screen refresher
+        refreshing,
+        onRefresh,
+
+        //Status
+        getStatusColor,
+        getStatusText,
+    };
+};
+
+export default useTopuplistViewmodel;
