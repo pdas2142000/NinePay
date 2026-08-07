@@ -66,6 +66,7 @@ const useTrackRequestSingleScreenViewModel = () => {
             case 'SUBMITTED':
                 return colors.np_orange;
             case 'IN_PROGRESS':
+            case 'DRAFT':
                 return colors.np_primary;
             case 'REJECTED':
             case 'FAILED':
@@ -81,13 +82,14 @@ const useTrackRequestSingleScreenViewModel = () => {
             case 'APPROVED':
             case 'SUCCESS':
                 return 'Success';
-
             case 'PENDING':
             case 'INITIATED':
             case 'SUBMITTED':
                 return 'Pending';
             case 'IN_PROGRESS':
                 return 'In Progress';
+            case 'DRAFT':
+                return 'Draft';
             case 'REJECTED':
                 return 'Rejected';
             case 'FAILED':

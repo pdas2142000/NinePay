@@ -144,11 +144,12 @@ const useTrackDetailsViewmodel = () => {
             case 'RESOLVED':
                 return colors.np_green;
             case 'SUCCESS':
+            case 'APPROVED':
                 return colors.np_green;
             case 'REJECTED':
                 return colors.np_error;
             case 'DRAFT':
-                return '#6366F1';
+                return colors.np_primary;
             default:
                 return colors.np_gray;
         }
