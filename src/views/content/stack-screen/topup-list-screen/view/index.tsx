@@ -42,7 +42,7 @@ const TopupListScreen: React.FC = () => {
     } = useTopuplistViewmodel();
 
     return (
-        <ContentLayout
+        <ContentLayout 
             {...{
                 screenName: headerText || 'Recharge Requests',
                 isScreenBack: true,

@@ -17,13 +17,15 @@ import { makeRequest } from '@comp/make-request/MakeRequest';
  */
 export const getSupportRequest = async (
     userId: string,
+    page: number,
 ): Promise<SupportTicketListResponse> => {
     return makeRequest<SupportTicketListResponse>({
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/support/${userId}`,
         params: {
-            size: '20',
+            size: '10',
+            page,
         },
     });
 };

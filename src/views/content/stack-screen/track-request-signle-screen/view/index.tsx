@@ -37,6 +37,15 @@ const TrackRequestSingleScreen: React.FC = () => {
         onlineLoading,
         onlineError,
         onlineItemCount,
+
+        /**Support */
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+
+        /**Refetch */
+        refreshing,
+        onRefresh,
     } = useTrackRequestSingleScreenViewModel();
 
     const renderRechargeSection = (
@@ -91,16 +100,24 @@ const TrackRequestSingleScreen: React.FC = () => {
 
     return (
         <ContentLayout
-            screenName={screenName ?? '--'}
-            onScroll={onScroll}
-            scrollY={scrollY}
-            scrollRef={scrollRef}
-            contentStyle={
-                type === 'RECHARGE'
-                    ? styles.np_recharge_container
-                    : styles.np_container
-            }
-            isScreenBack
+            {...{
+                screenName: screenName ?? '--',
+                onScroll,
+                scrollY,
+                scrollRef,
+                contentStyle:
+                    type === 'RECHARGE'
+                        ? styles.np_recharge_container
+                        : styles.np_container,
+                isScreenBack: true,
+                onLoadMore: fetchNextPage,
+                hasNextPage,
+                loadingMore: isFetchingNextPage,
+                isScrollWhenLoading: isLoading,
+                enableRefresh: true,
+                refreshing,
+                onRefresh,
+            }}
         >
             <DataStateWrapper
                 isLoading={isLoading}

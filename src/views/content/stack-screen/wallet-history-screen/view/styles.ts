@@ -10,6 +10,10 @@ export const WalletHistoryScreenStyles = StyleSheet.create({
     np_not_found_container: {
         marginTop: ms(-20),
     },
+    np_filter_button: {
+        backgroundColor: colors.np_error + '0D',
+        borderColor: colors.np_error + '0D',
+    },
     np_list_right_box: {},
     np_amount_box_container: {
         flexDirection: 'row',

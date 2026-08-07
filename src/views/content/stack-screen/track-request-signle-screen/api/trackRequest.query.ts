@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { RequestTabType } from '../model/trackRequestSingle.model';
 import {
     getRechargeRequest,
@@ -16,11 +16,18 @@ export const useGetSupportRequest = (
     userId: string | null,
     activeToggle: RequestTabType | undefined,
 ) => {
-    console.log('userId', userId, activeToggle);
-    return useQuery({
+    return useInfiniteQuery({
         queryKey: ['track_support_request', userId, 'SUPPORT'],
-        queryFn: () => getSupportRequest(userId!),
+        queryFn: ({ pageParam = 0 }) => getSupportRequest(userId!, pageParam),
+        initialPageParam: 0,
         enabled: !!userId && activeToggle === 'SUPPORT',
+        getNextPageParam: (lastPage) => {
+            if (lastPage?.isLast) {
+                return undefined;
+            }
+
+            return lastPage.currentPage + 1;
+        },
     });
 };
 

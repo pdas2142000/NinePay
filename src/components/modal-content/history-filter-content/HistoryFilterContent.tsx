@@ -22,7 +22,7 @@ const HistoryFilterContent: React.FC<HistoryFilterContentProps> = ({
     const { control, onSubmit } = useHistoryFilterContentViewModel({
         setFilterData,
         setFilterModal,
-        filterData
+        filterData,
     });
 
     return (

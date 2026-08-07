@@ -10,8 +10,8 @@ export const NotFoundStyles = StyleSheet.create({
         backgroundColor: colors.np_background,
     },
     np_anim_box: {
-        width: ms(160),
-        height: ms(160),
+        width: ms(130),
+        height: ms(130),
         overflow: 'hidden',
     },
     np_text: {
@@ -20,6 +20,6 @@ export const NotFoundStyles = StyleSheet.create({
         color: colors.np_text + '80',
         textAlign: 'center',
         lineHeight: ms(20),
-        marginTop: ms(-5),
+        // marginTop: ms(-5),
     },
 });

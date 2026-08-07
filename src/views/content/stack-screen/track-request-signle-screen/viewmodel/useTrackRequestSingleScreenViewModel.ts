@@ -23,6 +23,7 @@ import { colors } from '../../../../../theme';
 
 /**Hooks */
 import useScrollHandler from '@hooks/useScrollHandler';
+import { usePullToRefresh } from '@hooks/usePullToRefresh';
 
 /**Mian Export */
 const useTrackRequestSingleScreenViewModel = () => {
@@ -37,7 +38,14 @@ const useTrackRequestSingleScreenViewModel = () => {
         data: getSupportData,
         isLoading: isSupportLoading,
         isError: isSupportError,
+        fetchNextPage: fetchNextSupportPage,
+        hasNextPage: hasNextSupportPage,
+        isFetchingNextPage: isFetchingNextSupportPage,
+        refetch: refetchSupportData,
     } = useGetSupportRequest(userId, type as RequestTabType); // Support request data
+
+    const supportList =
+        getSupportData?.pages.flatMap((page) => page.data) ?? [];
 
     const {
         data: getRechargeData,
@@ -101,7 +109,7 @@ const useTrackRequestSingleScreenViewModel = () => {
 
     const ListData =
         type === 'SUPPORT'
-            ? getSupportData?.data
+            ? supportList
             : type === 'RECHARGE'
             ? filteredRechargeData
             : [];
@@ -118,6 +126,8 @@ const useTrackRequestSingleScreenViewModel = () => {
             ? isRechargeLoading
             : false;
     const isDataLength = ListData?.length === 0;
+
+    const { refreshing, onRefresh } = usePullToRefresh([refetchSupportData]);
 
     return {
         scrollY,
@@ -145,6 +155,15 @@ const useTrackRequestSingleScreenViewModel = () => {
         onlineLoading: PGTransactionHistoryLoading,
         onlineError: PGTransactionHistoryError,
         onlineItemCount: PGTransactionRequestHistory?.totalElements,
+
+        //Support
+        fetchNextPage: fetchNextSupportPage,
+        hasNextPage: hasNextSupportPage,
+        isFetchingNextPage: isFetchingNextSupportPage,
+
+        //Refetch
+        refreshing, 
+        onRefresh
     };
 };
 

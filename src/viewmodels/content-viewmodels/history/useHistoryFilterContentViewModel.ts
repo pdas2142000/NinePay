@@ -37,8 +37,8 @@ const useHistoryFilterContentViewModel = ({
         // Split selected amount range (example: "10-500")
         // Convert string values into numbers
         const [minAmount, maxAmount] = data.select_amount
-            ?.split('-')
-            .map(Number) || [null, null];
+            ? data.select_amount.split('-').map(Number)
+            : [null, null];
 
         setFilterData((prev: any) => ({
             // Keep existing filter values
