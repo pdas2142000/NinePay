@@ -60,11 +60,13 @@ const AddMoneyOptionsScreen: React.FC = () => {
                 <WalletBanner />
 
                 <View style={styles.np_wallet_options_box}>
-                    <ListHeader
-                        {...{
-                            title: 'Add Money Via',
-                        }}
-                    />
+                    <View style={{ alignItems: 'flex-start' }}>
+                        <ListHeader
+                            {...{
+                                title: 'Add Money Via',
+                            }}
+                        />
+                    </View>
                     {/* info list  */}
                     {walletOptions?.map((item, index) => {
                         return (
@@ -117,10 +119,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                         />
                         <TouchableOpacity
                             activeOpacity={0.8}
-                            style={[
-                                styles.np_list_info_box,
-                                { marginTop: ms(3) },
-                            ]}
+                            style={[styles.np_list_info_box]}
                             onPress={() =>
                                 openModal(
                                     'NINEPAY_BANK',

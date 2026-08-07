@@ -41,7 +41,7 @@ const TransactionHistoryScreen: React.FC = () => {
     return (
         <ContentLayout
             {...{
-                screenName: 'Transaction Details',
+                screenName: 'Details',
                 onScroll: onScroll,
                 scrollY: scrollY,
                 scrollRef: scrollRef,
@@ -70,7 +70,7 @@ const TransactionHistoryScreen: React.FC = () => {
                         </View>
                         <View style={styles.np_status_info_box}>
                             <Text style={styles.np_status_text}>
-                                Payment Successful
+                                Transaction Successful
                             </Text>
                             <View style={styles.np_amount_box}>
                                 <RupeeIcon

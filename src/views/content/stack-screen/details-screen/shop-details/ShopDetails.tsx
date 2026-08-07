@@ -27,11 +27,13 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
 
     return (
         <>
-            <ListHeader
-                {...{
-                    title: 'Shop Information:',
-                }}
-            />
+            <View style={{ alignSelf: 'flex-start' }}>
+                <ListHeader
+                    {...{
+                        title: 'Shop Information:',
+                    }}
+                />
+            </View>
             <View style={styles.np_document_review}>
                 <View style={styles.np_document_view}>
                     {WalletInfo &&
@@ -96,11 +98,13 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                 />
             </View>
             <View style={{ marginTop: ms(20), marginBottom: ms(10) }}>
-                <ListHeader
-                    {...{
-                        title: 'Shop Documents:',
-                    }}
-                />
+                <View style={{ alignSelf: 'flex-start' }}>
+                    <ListHeader
+                        {...{
+                            title: 'Shop Documents:',
+                        }}
+                    />
+                </View>
                 <View style={[styles.np_document_review]}>
                     {WalletInfo?.documents?.map((item, index) => {
                         return (

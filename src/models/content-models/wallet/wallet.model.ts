@@ -45,7 +45,7 @@ export type DocumentResponse = {
 
 export interface WalletBannerProps {
     imageUri?: string;
-    title?: string;
+    isShowInfo?: boolean;
 }
 
 interface DropdownItem {

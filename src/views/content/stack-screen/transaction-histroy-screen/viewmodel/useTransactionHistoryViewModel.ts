@@ -141,6 +141,8 @@ const useTransactionHistoryViewModel = () => {
         }
     };
 
+    const isPatmentCredit = transactionInfo?.status === 'CREDIT';
+
     return {
         scrollY,
         onScroll,
@@ -152,6 +154,7 @@ const useTransactionHistoryViewModel = () => {
         viewShotRef,
         isCapturing,
         handleDownload,
+        isPatmentCredit
     };
 };
 

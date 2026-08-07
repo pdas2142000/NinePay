@@ -92,7 +92,7 @@ const WalletHistoryScreen: React.FC = () => {
                                         {...{
                                             title: item?.walletType,
                                             discription:
-                                                item?.externalCustomId ?? '--',
+                                                item?.txnCustomeId ?? '--',
                                             lineNo: 1,
                                             type: 'history',
                                             other: `${item?.txnType} ${item?.txnStatus}`,

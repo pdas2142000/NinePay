@@ -110,7 +110,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                                     {...{
                                         title:
                                             item?.orderId ??
-                                            item?.transactionId ??
+                                            item?.customeRechargeRequestId ??
                                             'N/A',
                                         discription: formatDate(
                                             item?.createdAt,

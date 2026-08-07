@@ -20,11 +20,13 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
 
     return (
         <>
-            <ListHeader
-                {...{
-                    title: 'Personal Information:',
-                }}
-            />
+            <View style={{ alignSelf: 'flex-start' }}>
+                <ListHeader
+                    {...{
+                        title: 'Personal Information:',
+                    }}
+                />
+            </View>
             <View style={styles.np_document_review}>
                 <View style={styles.np_document_view}>
                     {userResponseData &&

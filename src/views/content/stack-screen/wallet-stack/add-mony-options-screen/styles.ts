@@ -125,7 +125,7 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
     },
     np_bank_name: {
         color: colors.np_text,
-        fontSize: ms(15),
+        fontSize: ms(14),
         fontFamily: fonts.Font_600,
         textTransform: 'capitalize',
     },
@@ -140,7 +140,7 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
         fontFamily: fonts.Font_500,
     },
     np_bank_details: {
-        gap: ms(2),
+        gap: ms(1),
     },
     np_devider: {
         height: ms(1),
