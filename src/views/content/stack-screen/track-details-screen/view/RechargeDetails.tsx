@@ -14,8 +14,6 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
     rechargeDetailsData,
     headerType,
 }) => {
-    console.log('headerType', headerType);
-    console.log('rechargeDetailsData', rechargeDetailsData);
     const type = headerType === 'manual';
 
     return (
@@ -73,10 +71,11 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
                     <InfoBox
                         {...{
                             title: 'Payment Mode',
-                            value:
+                            value: (
                                 rechargeDetailsData?.paymentMode ??
                                 rechargeDetailsData?.chmod ??
-                                '--',
+                                '--'
+                            ).toUpperCase(),
                         }}
                     />
                 </View>
@@ -101,7 +100,9 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
                     <InfoBox
                         {...{
                             title: 'Bank Name',
-                            value: rechargeDetailsData?.companyBankName ?? '--',
+                            value: (
+                                rechargeDetailsData?.companyBankName ?? '--'
+                            ).toUpperCase(),
                         }}
                     />
                     <View style={styles.np_wrapper_info_box}>

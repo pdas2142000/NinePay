@@ -38,6 +38,7 @@ const useTrackRequestSingleScreenViewModel = () => {
         isLoading: isSupportLoading,
         isError: isSupportError,
     } = useGetSupportRequest(userId, type as RequestTabType); // Support request data
+
     const {
         data: getRechargeData,
         isLoading: isRechargeLoading,
@@ -50,30 +51,49 @@ const useTrackRequestSingleScreenViewModel = () => {
         isError: PGTransactionHistoryError,
     } = usePGTransactionRequestHistory(userId ?? null);
 
+    const filteredRechargeData = getRechargeData?.content?.filter(
+        (item) => item?.status !== 'DRAFT',
+    );
+
     const getStatusColor = (status: string) => {
         switch (status) {
             case 'RESOLVED':
-                return colors.np_green;
             case 'APPROVED':
-                return colors.np_green;
             case 'SUCCESS':
                 return colors.np_green;
             case 'PENDING':
-                return colors.np_orange;
             case 'INITIATED':
-                return colors.np_orange;
             case 'SUBMITTED':
                 return colors.np_orange;
             case 'IN_PROGRESS':
                 return colors.np_primary;
             case 'REJECTED':
-                return colors.np_error;
             case 'FAILED':
                 return colors.np_error;
-            case 'DRAFT':
-                return '#6366F1';
             default:
                 return colors.np_error;
+        }
+    };
+
+    const getStatusText = (status: string): string => {
+        switch (status) {
+            case 'RESOLVED':
+            case 'APPROVED':
+            case 'SUCCESS':
+                return 'Success';
+
+            case 'PENDING':
+            case 'INITIATED':
+            case 'SUBMITTED':
+                return 'Pending';
+            case 'IN_PROGRESS':
+                return 'In Progress';
+            case 'REJECTED':
+                return 'Rejected';
+            case 'FAILED':
+                return 'Failed';
+            default:
+                return 'Failed';
         }
     };
 
@@ -81,7 +101,7 @@ const useTrackRequestSingleScreenViewModel = () => {
         type === 'SUPPORT'
             ? getSupportData?.data
             : type === 'RECHARGE'
-            ? getRechargeData?.content
+            ? filteredRechargeData
             : [];
     const isError =
         type === 'SUPPORT'
@@ -103,6 +123,7 @@ const useTrackRequestSingleScreenViewModel = () => {
         scrollRef,
         screenName: header,
         getStatusColor,
+        getStatusText,
         type,
 
         /**Service */
@@ -112,7 +133,7 @@ const useTrackRequestSingleScreenViewModel = () => {
         isDataLength,
 
         // Manual
-        manualData: getRechargeData?.content ?? [],
+        manualData: filteredRechargeData ?? [],
         manualLoading: isRechargeLoading,
         manualError: isRechargeError,
         manualItemCount: getRechargeData?.totalElements,

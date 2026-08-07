@@ -9,6 +9,7 @@ export type RequestTabType = 'SUPPORT' | 'RECHARGE' | 'WITHDRAWAL';
 export interface RequestListDataProps {
     ListData?: any[];
     getStatusColor: (status: string) => string;
+    getStatusText: (status: string) => string;
     type: RequestTabType;
     headerType?: string;
 }

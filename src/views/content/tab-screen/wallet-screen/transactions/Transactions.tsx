@@ -27,20 +27,22 @@ import SuccessIcon from '@svgs/verify_check.svg';
 type TransactionsProps = {
     transactionHistoryLoading: boolean;
     transactionHistoryData?: MergedTransactionType[] | null;
+    TotalListItemCount: number;
 };
 
 /**Main Export */
 const Transactions: React.FC<TransactionsProps> = ({
     transactionHistoryLoading,
     transactionHistoryData,
+    TotalListItemCount,
 }) => {
     return (
         <>
             <View style={styles.np_transactions_box}>
                 <ListHeader
                     {...{
-                        title: 'Recent Activitys',
-                        subTitle: `You have ${transactionHistoryData?.length} transactions`,
+                        title: 'Recent Activities',
+                        subTitle: `You have ${TotalListItemCount} transactions`,
                         onClick: () => {
                             navigate('TrackRequestSingleScreen', {
                                 header: 'Recharge Request',

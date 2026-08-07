@@ -81,11 +81,11 @@ const useTopuplistViewmodel = () => {
             case 'PENDING':
             case 'INITIATED':
             case 'SUBMITTED':
-            case 'IN_PROGRESS':
-            case 'DRAFT':
                 return 'Pending';
-
+            case 'IN_PROGRESS':
+                return 'In Progress';
             case 'REJECTED':
+                return 'Rejected';
             case 'FAILED':
                 return 'Failed';
 
@@ -126,7 +126,7 @@ const useTopuplistViewmodel = () => {
         scrollY,
         onScroll,
         scrollRef,
-        headerText: `${type} TopUps `,
+        headerText: `${type} Recharge `,
         type,
 
         //service

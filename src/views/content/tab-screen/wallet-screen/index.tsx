@@ -35,6 +35,7 @@ const WalletScreen: React.FC = () => {
         transactionHistoryLoading,
         transactionHistoryData,
         dashboardError,
+        TotalListItemCount
     } = useWalletInfoViewModel();
 
     return (
@@ -77,6 +78,7 @@ const WalletScreen: React.FC = () => {
                             {...{
                                 transactionHistoryLoading,
                                 transactionHistoryData,
+                                TotalListItemCount
                             }}
                         />
                         <AppFooter />

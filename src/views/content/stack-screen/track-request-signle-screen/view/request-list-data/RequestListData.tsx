@@ -12,6 +12,7 @@ const RequestListData: React.FC<RequestListDataProps> = ({
     getStatusColor,
     type,
     headerType,
+    getStatusText,
 }) => {
     return (
         <AnimatedFlatList
@@ -44,7 +45,7 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                                     item?.category ??
                                         item?.paymentMode ??
                                         item?.chmod,
-                                ),
+                                ).toUpperCase(),
                                 discription: formatText(
                                     item?.subCategory ??
                                         item?.customeRechargeRequestId ??
@@ -62,7 +63,7 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                                         item?.status ??
                                             item?.transactionPaymentStatus,
                                     ),
-                                    value: formatText(
+                                    value: getStatusText(
                                         item?.status ??
                                             item?.transactionPaymentStatus,
                                     ),

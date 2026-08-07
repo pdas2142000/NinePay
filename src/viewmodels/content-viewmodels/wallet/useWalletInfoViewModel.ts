@@ -69,6 +69,10 @@ const useWalletInfoViewModel = () => {
         }
     }, [walletStatusData, setWalletDetails]);
 
+    const TotalListItemCount =
+        (PGTransation?.totalElements ?? 0) +
+        (RechargeRequestData?.totalElements ?? 0);
+
     return {
         scrollRef,
         WalletLoading,
@@ -84,6 +88,7 @@ const useWalletInfoViewModel = () => {
         ),
         transactionHistoryData: AllTransactions,
         dashboardError,
+        TotalListItemCount,
     };
 };
 

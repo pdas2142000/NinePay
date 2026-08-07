@@ -137,7 +137,6 @@ const useTrackDetailsViewmodel = () => {
     const getStatusColor = (status: string | undefined) => {
         switch (status) {
             case 'PENDING':
-                return colors.np_orange;
             case 'SUBMITTED':
                 return colors.np_orange;
             case 'IN_PROGRESS':

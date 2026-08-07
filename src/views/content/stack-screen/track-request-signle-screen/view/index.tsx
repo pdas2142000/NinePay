@@ -19,6 +19,7 @@ const TrackRequestSingleScreen: React.FC = () => {
         scrollY,
         screenName,
         getStatusColor,
+        getStatusText,
         ListData,
         isError,
         isLoading,
@@ -64,7 +65,6 @@ const TrackRequestSingleScreen: React.FC = () => {
                     isChangeDesign={true}
                 />
             </View>
-
             <DataStateWrapper
                 isLoading={loading}
                 isError={error}
@@ -81,6 +81,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                 <RequestListData
                     ListData={data.slice(0, 5)}
                     getStatusColor={getStatusColor}
+                    getStatusText={getStatusText}
                     type={type as RequestTabType}
                     headerType={headerType}
                 />
@@ -118,7 +119,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                     <View>
                         <>
                             {renderRechargeSection(
-                                'Online TopUp',
+                                'Online Recharge',
                                 onlineData,
                                 onlineLoading,
                                 onlineError,
@@ -127,7 +128,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                             )}
 
                             {renderRechargeSection(
-                                'Manual TopUp',
+                                'Manual Recharge',
                                 manualData,
                                 manualLoading,
                                 manualError,
@@ -140,6 +141,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                     <RequestListData
                         ListData={ListData}
                         getStatusColor={getStatusColor}
+                        getStatusText={getStatusText}
                         type={type as RequestTabType}
                     />
                 )}

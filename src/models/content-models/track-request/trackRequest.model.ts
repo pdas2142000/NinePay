@@ -89,6 +89,7 @@ export interface RechargeRequestResponse {
         pageNumber: number;
         pageSize: number;
     };
+    totalElements: number;
 }
 
 export interface WithdrawRequestItem {
