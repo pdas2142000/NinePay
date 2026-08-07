@@ -66,6 +66,11 @@ const useWalletHistoryViewmodel = () => {
         setFilterData(defaultFilterData);
     };
 
+    /**
+     * Filter config
+     */
+    
+
     return {
         scrollY,
         onScroll,

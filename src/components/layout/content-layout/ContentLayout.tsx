@@ -13,7 +13,7 @@ import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/compo
 
 /*Local Import*/
 import { ContentLayoutStyles as styles } from './styles';
-import { colors } from '../../../theme';
+import { colors, IconProps } from '../../../theme';
 
 /**Liabary*/
 import Animated, { SharedValue, useSharedValue } from 'react-native-reanimated';
@@ -23,6 +23,10 @@ import HomeHeader from '../../../views/content/tab-screen/home-screen/home-heade
 import Header from '../../common/header/Header';
 import { handleInfiniteScroll } from '../../../utils/infiniteScroll';
 import Spinner from '@comp/spinner/Spinner';
+import IconButton from '@comp/icon-button/IconButton';
+import FilterIcon from '@svgs/filter.svg';
+import ClearFilterIcon from '@svgs/clear_filter.svg';
+import ActionModal from '@comp/action-modal/ActionModal';
 
 interface ContentLayoutProps {
     scrollRef: RefObject<AnimatedScrollView | null>;
@@ -50,7 +54,17 @@ interface ContentLayoutProps {
     navBackType?: string;
     isNestedBack?: boolean;
     nestedBackHandler?: () => void;
+    filterConfig?: FilterConfig;
 }
+
+type FilterConfig = {
+    visible: boolean;
+    setVisible: (value: boolean) => void;
+    title: string;
+    content: React.ReactNode;
+    hasActiveFilter?: boolean;
+    onClearFilter?: () => void;
+};
 
 const ContentLayout: React.FC<ContentLayoutProps> = ({
     scrollRef,
@@ -77,6 +91,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     navBackType,
     isNestedBack,
     nestedBackHandler,
+    filterConfig,
 }) => {
     const defaultScrollY = useSharedValue(0);
     return (
@@ -102,6 +117,32 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                         nestedBackHandler={nestedBackHandler}
                     >
                         {headerChildren}
+                        {filterConfig && (
+                            <>
+                                <IconButton
+                                    onPress={() =>
+                                        filterConfig.setVisible(true)
+                                    }
+                                >
+                                    <FilterIcon
+                                        {...IconProps(17)}
+                                        fill={colors.np_primary}
+                                    />
+                                </IconButton>
+
+                                {filterConfig.hasActiveFilter && (
+                                    <IconButton
+                                        onPress={filterConfig.onClearFilter}
+                                        btnStyles={styles.np_filter_button}
+                                    >
+                                        <ClearFilterIcon
+                                            {...IconProps(16)}
+                                            fill={colors.np_error + 'E6'}
+                                        />
+                                    </IconButton>
+                                )}
+                            </>
+                        )}
                     </Header>
                 ))}
             <Animated.ScrollView
@@ -144,6 +185,16 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                     </View>
                 )}
             </Animated.ScrollView>
+            {filterConfig && (
+                <ActionModal
+                    isModalVisible={filterConfig.visible}
+                    setIsModalVisible={filterConfig.setVisible}
+                    header={filterConfig.title}
+                    onCloseModal={() => filterConfig.setVisible(false)}
+                >
+                    {filterConfig.content}
+                </ActionModal>
+            )}
         </View>
     );
 };

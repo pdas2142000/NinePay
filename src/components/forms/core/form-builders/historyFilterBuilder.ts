@@ -63,17 +63,6 @@ export const HistoryFilterBuilder = (
             size: 18,
         },
         {
-            name: 'txn_status',
-            parent: 'history_filter',
-            type: 'dropdown',
-            label: true,
-            placeholder: true,
-            control: control,
-            options: transactionStatus,
-            Icon: TransactionIcon,
-            size: 15,
-        },
-        {
             name: 'txn_type',
             parent: 'history_filter',
             type: 'dropdown',
@@ -93,13 +82,6 @@ const amountRanges = [
     { id: '2000-5000', value: '₹2,000 - ₹5,000' },
     { id: '5000-10000', value: '₹5,000 - ₹10,000' },
     { id: '10000-20000', value: '₹10,000 - ₹20,000' },
-];
-
-const transactionStatus = [
-    { id: 'CREATED', value: 'Created' },
-    { id: 'PENDING', value: 'Pending' },
-    { id: 'SUCCESS', value: 'Success' },
-    { id: 'FAILED', value: 'Failed' },
 ];
 
 const transactionTypes = [

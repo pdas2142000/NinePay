@@ -1,5 +1,5 @@
 import { View, Text } from 'react-native';
-import React from 'react';
+import React, { useMemo } from 'react';
 import useWalletHistoryViewmodel from '../viewmodel/useWalletHistoryViewmodel';
 import { WalletHistoryScreenStyles as styles } from './styles';
 import ContentLayout from '@layout/content-layout/ContentLayout';
@@ -17,11 +17,7 @@ import {
 } from '../../../../../utils';
 import { colors, IconProps } from '../../../../../theme';
 import RupeeIcon from '@svgs/rupee.svg';
-import FilterIcon from '@svgs/filter.svg';
-import ClearFilterIcon from '@svgs/clear_filter.svg';
-import IconButton from '@comp/icon-button/IconButton';
 import HistoryFilterContent from '../../../../../components/modal-content/history-filter-content/HistoryFilterContent';
-import ActionModal from '@comp/action-modal/ActionModal';
 
 const WalletHistoryScreen: React.FC = () => {
     const {
@@ -39,11 +35,42 @@ const WalletHistoryScreen: React.FC = () => {
         hasActiveFilter,
         clearFilter,
         filterModal,
-        modalOpen,
+        // modalOpen,
         setFilterModal,
         filterData,
         setFilterData,
     } = useWalletHistoryViewmodel();
+
+    const filterConfig = useMemo(() => {
+        if (transactionHistoryLoading || !updatedTransactionHistory) {
+            return undefined;
+        }
+        return {
+            visible: filterModal,
+            setVisible: setFilterModal,
+            title: 'Filter History',
+            hasActiveFilter,
+            onClearFilter: clearFilter,
+            content: (
+                <HistoryFilterContent
+                    {...{
+                        setFilterData,
+                        setFilterModal,
+                        filterData,
+                    }}
+                />
+            ),
+        };
+    }, [
+        updatedTransactionHistory,
+        transactionHistoryLoading,
+        filterModal,
+        hasActiveFilter,
+        filterData,
+        clearFilter,
+        setFilterData,
+        setFilterModal,
+    ]);
 
     return (
         <ContentLayout
@@ -61,33 +88,7 @@ const WalletHistoryScreen: React.FC = () => {
                 onLoadMore: fetchNextPage,
                 hasNextPage,
                 loadingMore: isFetchingNextPage,
-                headerChildren: (
-                    <>
-                        <IconButton
-                            {...{
-                                onPress: () => modalOpen(),
-                            }}
-                        >
-                            <FilterIcon
-                                {...IconProps(17)}
-                                fill={colors.np_primary}
-                            />
-                        </IconButton>
-                        {hasActiveFilter && (
-                            <IconButton
-                                {...{
-                                    onPress: clearFilter,
-                                    btnStyles: styles.np_filter_button,
-                                }}
-                            >
-                                <ClearFilterIcon
-                                    {...IconProps(16)}
-                                    fill={colors.np_error + 'E6'}
-                                />
-                            </IconButton>
-                        )}
-                    </>
-                ),
+                filterConfig,
             }}
         >
             <DataStateWrapper
@@ -198,22 +199,6 @@ const WalletHistoryScreen: React.FC = () => {
                     itemSpacing={15}
                 />
             </DataStateWrapper>
-            <ActionModal
-                {...{
-                    isModalVisible: filterModal,
-                    setIsModalVisible: setFilterModal,
-                    header: 'Filter History',
-                    onCloseModal: () => setFilterModal(false),
-                }}
-            >
-                <HistoryFilterContent
-                    {...{
-                        setFilterData,
-                        setFilterModal,
-                        filterData,
-                    }}
-                />
-            </ActionModal>
         </ContentLayout>
     );
 };

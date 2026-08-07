@@ -4,6 +4,7 @@ import {
     StyleSheet,
     ViewStyle,
     StyleProp,
+    TouchableOpacityProps,
 } from 'react-native';
 import React from 'react';
 
@@ -11,7 +12,7 @@ import React from 'react';
 import { colors, ms } from '../../../theme';
 
 /**Types */
-interface IconButtonProps {
+interface IconButtonProps extends TouchableOpacityProps {
     children: React.ReactNode;
     btnStyles?: StyleProp<ViewStyle>;
 }
@@ -24,8 +25,8 @@ const IconButton: React.FC<IconButtonProps> = ({
 }) => {
     return (
         <TouchableOpacity
-            // activeOpacity={0.8}
             style={[styles.np_button, btnStyles]}
+            activeOpacity={0.8}
             {...props}
         >
             {children}
