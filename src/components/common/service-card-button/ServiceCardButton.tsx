@@ -9,7 +9,7 @@ import {
     navigate,
     RootStackParamList,
 } from '../../../navigation/navigationService';
-import { useToast } from '@context/toast-context/ToastContext';
+import { useToast } from '@store/toast/toast.selector';
 
 /***Types */
 interface ServiceCardButtonProps {

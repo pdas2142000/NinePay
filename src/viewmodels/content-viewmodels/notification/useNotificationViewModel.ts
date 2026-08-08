@@ -2,8 +2,8 @@
 import { useState } from 'react';
 
 /*Context */
-import { useToast } from '@context/toast-context/ToastContext';
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useToast } from '@store/toast/toast.selector';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 /**Hooks */
 import { usePullToRefresh } from '@hooks/usePullToRefresh';

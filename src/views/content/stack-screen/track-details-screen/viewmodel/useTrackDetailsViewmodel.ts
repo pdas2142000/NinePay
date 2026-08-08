@@ -20,7 +20,7 @@ import { formatFileSize } from '../../../../../utils';
 import { colors } from '../../../../../theme';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import { navigate } from '../../../../../navigation/navigationService';
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 const useTrackDetailsViewmodel = () => {
     const route = useRoute<TrackDetailsRouteProp>();

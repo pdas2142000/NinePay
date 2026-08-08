@@ -29,10 +29,10 @@ import useScrollHandler from '@hooks/useScrollHandler';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
 
 /**Context */
-import { useAuth } from '@context/auth-context/AuthContext';
-import { useToast } from '@context/toast-context/ToastContext';
-import { useWallet } from '@context/wallet-context/WalletContext';
-import { useBiometric } from '@context/BiometricContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
+import { useToast } from '@store/toast/toast.selector';
+import { useWallet } from '@store/wallet/wallet.selector';
+import { useBiometric } from '@store/biometric/biometric.selector';
 
 /**Main Export */
 const useSetupYourWalletViewModels = () => {

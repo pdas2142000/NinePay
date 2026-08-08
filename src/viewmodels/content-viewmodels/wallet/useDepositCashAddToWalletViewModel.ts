@@ -28,8 +28,8 @@ import {
 } from '@models/content-models/wallet/wallet.model';
 
 /**Context */
-import { useAuth } from '@context/auth-context/AuthContext';
-import { useToast } from '@context/toast-context/ToastContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
+import { useToast } from '@store/toast/toast.selector';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
 import { queryKeys } from '@services/config/queryKeys';
 

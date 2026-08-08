@@ -18,7 +18,7 @@ import WalletIcon from '@svgs/wallet.svg';
 import UploadDocumentIcon from '@svgs/upload_document.svg';
 
 /**Context */
-import { useWallet } from '@context/wallet-context/WalletContext';
+import { useWallet } from '@store/wallet/wallet.selector';
 
 /**Main Export */
 const PendingWalletContent: React.FC<PendingWalletContentProps> = ({

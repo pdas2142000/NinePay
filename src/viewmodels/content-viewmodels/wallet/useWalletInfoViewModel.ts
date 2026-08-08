@@ -1,10 +1,10 @@
-import { useAuth } from '../../../context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 import useScrollToTopOnFocus from '../../../hooks/useScrollToTopOnFocus';
 import { useWalletStatus } from '../../../services/content/home/home.query';
 import useScrollHandler from '../../../hooks/useScrollHandler';
 import combineLoading from '../../../utils/combineLoading';
 import { useEffect } from 'react';
-import { useWallet } from '@context/wallet-context/WalletContext';
+import { useWallet } from '@store/wallet/wallet.selector';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
 
 import {

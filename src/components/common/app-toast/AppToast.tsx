@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 /*Local Import*/
-import { useToast } from '../../../context/toast-context/ToastContext';
+import { useToast } from '@store/toast/toast.selector';
 import { AppToastStyles as styles } from './styles';
 import { colors, IconProps } from '../../../theme';
 

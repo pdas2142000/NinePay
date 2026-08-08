@@ -16,7 +16,7 @@ import {
     usePGTransactionRequestHistory,
     useRechargeRequest,
 } from '../api/trackRequest.query';
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 /**Styles */
 import { colors } from '../../../../../theme';

@@ -9,7 +9,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { Tab } from '../navigationTypes';
 import { getBottomTabScreens } from '../helper';
 import { MyTabBar } from './customeTab/CustomeTab';
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 export const BottomNavigation: React.FC = () => {
     const { Role } = useAuth();

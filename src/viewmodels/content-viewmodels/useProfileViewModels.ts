@@ -9,7 +9,7 @@ import {
 } from '@services/content/profile/profile.query';
 
 /** Context */
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 /** Hooks */
 import useScrollHandler from '@hooks/useScrollHandler';
@@ -17,11 +17,11 @@ import { usePullToRefresh } from '@hooks/usePullToRefresh';
 
 /**Liabary */
 import messaging from '@react-native-firebase/messaging';
-import { useGetSingleDocument } from '@services/auth/auth.query';
+import { useGetSingleDocument } from '@services/content/user-profile/userProfile.query';
 import combineLoading from '../../utils/combineLoading';
 import DeviceInfo from 'react-native-device-info';
 import { LogoutPayload } from '@models/content-models/profile/profile.model';
-import { useToast } from '@context/toast-context/ToastContext';
+import { useToast } from '@store/toast/toast.selector';
 
 /** Main Export */ const useProfileViewModels = () => {
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);

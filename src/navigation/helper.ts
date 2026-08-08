@@ -1,9 +1,9 @@
 /**Screens*/
-import ChangePasswordScreen from '@screens/auth/change-password-screen';
-import ForgotScreen from '@screens/auth/forgot-screen';
-import LoginScreen from '@screens/auth/login-screen';
+import ChangePasswordScreen from '@screens/auth/change-password-screen/view';
+import ForgotScreen from '@screens/auth/forgot-screen/view';
+import LoginScreen from '@screens/auth/login-screen/view';
 import HomeScreen from '@screens/content/tab-screen/home-screen';
-import SetNewPasswordScreen from '@screens/auth/set-new-password-screen';
+import SetNewPasswordScreen from '@screens/auth/set-new-password-screen/view';
 import ServicesScreen from '@screens/content/tab-screen/services-screen';
 import ProfileScreen from '@screens/content/tab-screen/profile-screen';
 import WalletScreen from '@screens/content/tab-screen/wallet-screen';
@@ -51,9 +51,9 @@ import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
 import WelcomeScreen from '@screens/onboarding/welcome-screen/view';
 import AddMoneyOnline from '@screens/content/stack-screen/wallet-stack/AddMoneyOnline/view';
-import VerifyScreen from '@screens/auth/register-sccreen/view/verify-screen';
-import SetRolesScreen from '@screens/auth/register-sccreen/view/set-roles-screen';
-import VerifyOtpScreen from '@screens/auth/register-sccreen/view/verify-otp-screen';
+import VerifyScreen from '@screens/auth/register-screen/view/verify-screen';
+import SetRolesScreen from '@screens/auth/register-screen/view/set-roles-screen';
+import VerifyOtpScreen from '@screens/auth/register-screen/view/verify-otp-screen';
 import DocumentScreen from '@screens/content/stack-screen/document-screen/view';
 import PaymentStatusScreen from '@screens/content/stack-screen/payment-status-screen/view';
 import AirpayWebview from '@screens/content/stack-screen/wallet-stack/AddMoneyOnline/view/airpay-webview';

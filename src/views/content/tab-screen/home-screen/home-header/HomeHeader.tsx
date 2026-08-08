@@ -20,9 +20,9 @@ import Animated, {
     interpolateColor,
     useAnimatedStyle,
 } from 'react-native-reanimated';
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 import { useUserKycDetails } from '@services/content/profile/profile.query';
-import { useGetSingleDocument } from '@services/auth/auth.query';
+import { useGetSingleDocument } from '@services/content/user-profile/userProfile.query';
 import combineLoading from '../../../../../utils/combineLoading';
 import Spinner from '@comp/spinner/Spinner';
 
@@ -48,7 +48,7 @@ const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
     const { extractUserData, userId } = useAuth();
     const username = extractUserData()?.name;
     const firstName = username?.trim().split(/\s+/)[0] || '';
-    
+
     const { data: userKycDetails, isLoading: kycLoading } =
         useUserKycDetails(userId);
 

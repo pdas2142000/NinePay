@@ -1,4 +1,4 @@
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 import useScrollHandler from '@hooks/useScrollHandler';
 import { useWalletHistory } from '../api/walletHistory.query';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';

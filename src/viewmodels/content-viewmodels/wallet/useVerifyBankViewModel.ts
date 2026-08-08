@@ -3,7 +3,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { SetupYourWalletFormValue } from '@models/content-models/setupYourWallet';
 import { SetupYourWalletSchema } from '../../../components/forms/core/form-schemas/setupYourWalletSchema';
 import { useVerifyBanks } from '@services/content/wallet/wallet.query';
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 const VerifyBankSchema = SetupYourWalletSchema.pick([
     'bank_name',

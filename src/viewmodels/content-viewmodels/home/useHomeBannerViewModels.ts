@@ -9,7 +9,7 @@ import {
     withTiming,
 } from 'react-native-reanimated';
 import { runOnJS } from 'react-native-worklets';
-import { useWallet } from '../../../context/wallet-context/WalletContext';
+import { useWallet } from '@store/wallet/wallet.selector';
 import { homeBannerResponse } from '@models/content-models/home-model/home.model';
 
 /**Main Export */

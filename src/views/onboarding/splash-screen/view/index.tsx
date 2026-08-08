@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 /*Local Import*/
 import Animated from 'react-native-reanimated';
-import useSplashViewmodel from '../viewmodels/useSplashViewmodel';
+import useSplashViewModel from '../viewmodel/useSplashViewModel';
 
 /*Components*/
 import ImageBox from '@comp/image-box/ImageBox';
@@ -15,7 +15,7 @@ import { splashScreenStyles as styles } from './styles';
 /*Main export*/
 const SplashScreen: React.FC = () => {
 
-    const { animatedLogoStyle, splashImage } = useSplashViewmodel();
+    const { animatedLogoStyle, splashImage } = useSplashViewModel();
 
     return (
         <View style={styles.np_container}>

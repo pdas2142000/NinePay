@@ -18,8 +18,8 @@ import AnimatedLottie from '../../../../components/common/animated-lottie/Animat
 import VoiceRecordContent, {
     VoiceRecordRef,
 } from '../../../../components/modal-content/voice-record-content/VoiceRecordContent';
-import { useToast } from '@context/toast-context/ToastContext';
-import { useBiometric } from '@context/BiometricContext';
+import { useToast } from '@store/toast/toast.selector';
+import { useBiometric } from '@store/biometric/biometric.selector';
 
 interface DocumentUploadProps {
     parent?: string;

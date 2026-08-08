@@ -11,7 +11,7 @@ import CheckIcon from '@svgs/check-circle.svg';
 import WebView from 'react-native-webview';
 
 /*Local Import*/
-import useTermsAndConditionViewModel from '@viewmodels/auth-viewmodels/useTermsAndConditionViewModel';
+import useTermsAndConditionViewModel from '@screens/auth/register-screen/viewmodel/useTermsAndConditionViewModel';
 
 /**Components */
 import Button from '@comp/button/Button';

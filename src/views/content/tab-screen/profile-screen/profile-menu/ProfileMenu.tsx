@@ -7,7 +7,7 @@ import {
     AccountMenuItem,
     ProfileMenuProps,
 } from '../../../../../models/content-models/profile/profile.model';
-import { useBiometric } from '@context/BiometricContext';
+import { useBiometric } from '@store/biometric/biometric.selector';
 import ToggleSwitch from '@comp/toggle-switch/ToggleSwitch';
 
 const ProfileMenu: React.FC<ProfileMenuProps> = ({

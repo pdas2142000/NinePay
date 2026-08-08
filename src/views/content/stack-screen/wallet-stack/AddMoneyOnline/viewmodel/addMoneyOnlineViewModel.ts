@@ -12,7 +12,7 @@ import {
     RechargeWalletOnlineformValue,
 } from '../model/addMoneyOnline.model';
 import { OnlineAddMoneySchema } from '../schema';
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 import { useAirpayInitial } from '../api/addMoneyOnline.query';
 import { navigate } from '../../../../../../navigation/navigationService';
 

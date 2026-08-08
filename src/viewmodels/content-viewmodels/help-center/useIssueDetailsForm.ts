@@ -11,8 +11,8 @@ import {
 } from '../../../models/content-models/help-center/helpCenter.model';
 import { HelpCenterSubCategoryOptions } from '../../../views/content/stack-screen/help-center-screen/helper';
 import { useCreateSupportTicketMutation } from '../../../services/content/help-center/helpCenter.query';
-import { useAuth } from '../../../context/auth-context/AuthContext';
-import { useToast } from '../../../context/toast-context/ToastContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
+import { useToast } from '@store/toast/toast.selector';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
 import { queryKeys } from '../../../services/config/queryKeys';
 import { useEffect } from 'react';

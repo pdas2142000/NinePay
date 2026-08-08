@@ -16,7 +16,7 @@ import LockIcon from '@svgs/lock.svg';
 import Pulse from '../../../../../components/common/pluse/Pluse';
 
 /**Context */
-import { useWallet } from '../../../../../context/wallet-context/WalletContext';
+import { useWallet } from '@store/wallet/wallet.selector';
 
 const ServiceCard: React.FC = () => {
     const { walletDetails } = useWallet();

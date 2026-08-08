@@ -8,7 +8,7 @@ import {
 } from '../../services/media/recording.service';
 import { requestAudioPermission } from '../../services/media/permission.service';
 import { Platform } from 'react-native';
-import { useBiometric } from '@context/BiometricContext';
+import { useBiometric } from '@store/biometric/biometric.selector';
 
 type AudioInfo = {
     fileUri: string;

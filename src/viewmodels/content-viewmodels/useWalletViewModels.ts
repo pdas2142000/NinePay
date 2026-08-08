@@ -6,11 +6,11 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
-import { useToast } from '../../context/toast-context/ToastContext';
+import { useToast } from '@store/toast/toast.selector';
 import { WalletDocumentSchema } from '../../components/forms/core/form-schemas/walletDocumentSchema';
 import { WalletDocumentBuilder } from '../../components/forms/core/form-builders/walletDocumentBuilder';
 import { replace } from '../../navigation/navigationService';
-import { useAuth } from '../../context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 import { useSetUpWalletDocuments } from '../../services/content/setup-wallet/setupWallet.query';
 import { handleApiError } from '../../utils/handleApiError';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';

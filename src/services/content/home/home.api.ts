@@ -1,4 +1,4 @@
-import { WalletDetailsResponse } from '@context/wallet-context/type';
+import { WalletDetailsResponse } from '@store/wallet/wallet.type';
 import { makeRequest } from '@comp/make-request/MakeRequest';
 import { homeBannerResponse } from '@models/content-models/home-model/home.model';
 

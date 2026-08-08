@@ -6,7 +6,7 @@ import {
     DetailsToggleOption,
     DetailsType,
 } from '@models/content-models/details/details.model';
-import { DocumentDataType } from '@models/auth-models/documentReview.model';
+import { DocumentDataType } from '@screens/content/stack-screen/details-screen/model/documentReview.model';
 
 /**Hooks */
 import useScrollHandler from '@hooks/useScrollHandler';
@@ -15,14 +15,14 @@ import useScrollHandler from '@hooks/useScrollHandler';
 import { useFocusEffect } from '@react-navigation/native';
 
 /**Context */
-import { useAuth } from '@context/auth-context/AuthContext';
-import { useWallet } from '@context/wallet-context/WalletContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
+import { useWallet } from '@store/wallet/wallet.selector';
 
 /**Services */
 import {
     useGetSingleDocument,
     useGetUserInformation,
-} from '@services/auth/auth.query';
+} from '@services/content/user-profile/userProfile.query';
 import { useWalletInfo } from '@services/content/wallet/wallet.query';
 
 /**Main export  */

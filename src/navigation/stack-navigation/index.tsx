@@ -5,10 +5,10 @@ import React from 'react';
 import SplashScreen from '../../views/onboarding/splash-screen/view';
 
 /** Local Import */
-import LockScreen from '@screens/onboarding/lock-screen';
+import LockScreen from '@screens/onboarding/lock-screen/view';
 import { AuthStack, MainStack } from './StackNavigation';
-import { useBiometric } from '@context/BiometricContext';
-import { useAuth } from '../../context/auth-context/AuthContext';
+import { useBiometric } from '@store/biometric/biometric.selector';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 /** Liabary*/
 import { SafeAreaView } from 'react-native-safe-area-context';

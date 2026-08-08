@@ -18,8 +18,8 @@ import LockIcon from '@svgs/lock.svg';
 import LinearGradient from 'react-native-linear-gradient';
 
 /**Components */
-import { useToast } from '@context/toast-context/ToastContext';
-import { useWallet } from '@context/wallet-context/WalletContext';
+import { useToast } from '@store/toast/toast.selector';
+import { useWallet } from '@store/wallet/wallet.selector';
 import WalletBanner from '@comp/wallet-banner/WalletBanner';
 
 /**Main Export */

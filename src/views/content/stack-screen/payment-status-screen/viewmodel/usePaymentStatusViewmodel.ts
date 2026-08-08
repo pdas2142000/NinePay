@@ -12,7 +12,7 @@ import {
     PaymentStatusRouteProp,
 } from '../model/paymentStatus.model';
 import { usePaymentStatus } from '../api/paymentStatus.query';
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
 import { useEffect, useState } from 'react';
 import { queryKeys } from '@services/config/queryKeys';

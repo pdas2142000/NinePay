@@ -19,8 +19,8 @@ import Animated from 'react-native-reanimated';
 import { useFocusEffect } from '@react-navigation/native';
 
 /**Context */
-import { useAuth } from '@context/auth-context/AuthContext';
-import { useWallet } from '@context/wallet-context/WalletContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
+import { useWallet } from '@store/wallet/wallet.selector';
 
 const useHomeViewModels = () => {
     const { userId } = useAuth();

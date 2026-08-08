@@ -32,7 +32,7 @@ import {
     openGallery,
 } from '../../../../services/media/image.service';
 import { formatFileSize } from '../../../../utils/formatFileSize';
-import { useBiometric } from '@context/BiometricContext';
+import { useBiometric } from '@store/biometric/biometric.selector';
 
 const { ImageTimestamp } = NativeModules;
 

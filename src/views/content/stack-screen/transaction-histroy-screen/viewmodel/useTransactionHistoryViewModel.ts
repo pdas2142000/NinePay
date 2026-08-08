@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react';
 
 /**Context */
-import { useToast } from '@context/toast-context/ToastContext';
+import { useToast } from '@store/toast/toast.selector';
 
 /**Hooks */
 import useScrollHandler from '@hooks/useScrollHandler';

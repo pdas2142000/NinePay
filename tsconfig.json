@@ -16,7 +16,8 @@
             "@context/*": ["./src/context/*"],
             "@formsCore/*": ["./src/components/forms/core/*"],
             "@formsField/*": ["./src/components/forms/fields/*"],
-            "@services/*": ["./src/services/*"]
+            "@services/*": ["./src/services/*"],
+            "@store/*": ["./src/store/*"]
         },
         "ignoreDeprecations": "6.0"
     },

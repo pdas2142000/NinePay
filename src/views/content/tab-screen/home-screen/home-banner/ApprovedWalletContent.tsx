@@ -6,11 +6,11 @@ import React, { useState } from 'react';
 import { HomeBannerStyles as styles } from './HomeBannerStyles';
 import { colors, IconProps, ms } from '../../../../../theme';
 import { navigate } from '../../../../../navigation/navigationService';
-import useWelcomeViewmodel from '../../../../onboarding/welcome-screen/viewmodels/useWelcomeViewmodel';
+import useWelcomeViewModel from '../../../../onboarding/welcome-screen/viewmodel/useWelcomeViewModel';
 
 /**Context */
-import { useWallet } from '@context/wallet-context/WalletContext';
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useWallet } from '@store/wallet/wallet.selector';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 /**Components */
 import AnimateView from '@comp/animate-view/AnimateView';
@@ -39,7 +39,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
     const { Role } = useAuth();
 
     const [showAmount, setShowAmount] = useState<boolean>(true);
-    const { arrowAnimatedStyle } = useWelcomeViewmodel();
+    const { arrowAnimatedStyle } = useWelcomeViewModel();
     const toggleAmount = () => {
         setShowAmount(!showAmount);
     };

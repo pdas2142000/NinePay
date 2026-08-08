@@ -14,7 +14,7 @@ import {
 } from '@services/content/help-center/helpCenter.query';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
 import { queryKeys } from '@services/config/queryKeys';
-import { useAuth } from '@context/auth-context/AuthContext';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 /**Main Export */
 const useAttachmentViewModal = (

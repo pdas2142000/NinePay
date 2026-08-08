@@ -11,7 +11,7 @@ import ImageBox from '@comp/image-box/ImageBox';
 import LinearGradient from 'react-native-linear-gradient';
 
 /*Local Import*/
-import useWelcomeViewmodel from '../viewmodels/useWelcomeViewmodel';
+import useWelcomeViewModel from '../viewmodel/useWelcomeViewModel';
 
 /*Styles*/
 import { WelcomeScreenStyles as styles } from './styles';
@@ -24,7 +24,7 @@ const WelcomeScreen: React.FC = () => {
         onNavigationScreen,
         companyBrandingDetails,
         companyImage,
-    } = useWelcomeViewmodel();
+    } = useWelcomeViewModel();
 
     return (
         <View style={styles.np_container}>

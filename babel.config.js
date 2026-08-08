@@ -19,6 +19,7 @@ module.exports = {
                     '@formsCore': './src/components/forms/core',
                     '@formsField': './src/components/forms/fields',
                     '@services': './src/services',
+                    '@store': './src/store',
                 },
             },
         ],
