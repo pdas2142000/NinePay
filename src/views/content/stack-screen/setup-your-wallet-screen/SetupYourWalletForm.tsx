@@ -14,13 +14,13 @@ import { colors, IconProps, ms } from '../../../../theme';
 
 /**Components */
 import ToggleSwitch from '@comp/toggle-switch/ToggleSwitch';
-import InfoBanner from '@comp/info-banner/InfoBanner';
+// import InfoBanner from '@comp/info-banner/InfoBanner';
 import Button from '@comp/button/Button';
 import ActionModal from '@comp/action-modal/ActionModal';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
-import WalletIcon from '@svgs/wallet.svg';
+// import WalletIcon from '@svgs/wallet.svg';
 import VerifyBank from './VerifyBank';
 
 /**Main Export */
@@ -99,7 +99,7 @@ const SetupYourWalletForm: React.FC<any> = ({
                 )}
             </View>
 
-            <InfoBanner
+            {/* <InfoBanner
                 {...{
                     isDesignParttenTwo: true,
                     title: 'Verify your bank account details',
@@ -110,7 +110,7 @@ const SetupYourWalletForm: React.FC<any> = ({
                         openModal(undefined, 'BANK_VERIFY');
                     },
                 }}
-            />
+            /> */}
 
             <View style={styles.np_input_container}>
                 <Text style={[styles.np_toggle_text, styles.np_input_title]}>
