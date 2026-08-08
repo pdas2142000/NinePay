@@ -16,13 +16,13 @@ const AttachmentView: React.FC<AttachmentViewProps> = ({ type, url }) => {
 
     return (
         <View style={{ padding: ms(16) }}>
-            {type === 'IMAGE' || type === 'image/jpeg' ? (
+            {type === 'IMAGE' || type.startsWith('image/') ? (
                 <ImageContent
                     {...{
                         url: url ?? '',
                     }}
                 />
-            ) : type === 'VIDEO' ? (
+            ) : type === 'VIDEO' || type.startsWith('video/') ? (
                 <VideoPlayerContent
                     {...{
                         url: url ?? '',

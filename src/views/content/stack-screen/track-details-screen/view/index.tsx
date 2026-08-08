@@ -34,6 +34,7 @@ const TrackDetailsScreen: React.FC = () => {
         supportDetailsData,
         rechargeDetailsData,
         attachmentData,
+        rechargeAttachmentData,
         openModel,
         isDraftStatus,
         ClickFinalSubmit,
@@ -47,6 +48,8 @@ const TrackDetailsScreen: React.FC = () => {
         onBackNavigate,
         headerType,
     } = useTrackDetailsViewmodel();
+
+    const displayedAttachments = rechargeAttachmentData ?? attachmentData;
 
     return (
         <>
@@ -102,7 +105,7 @@ const TrackDetailsScreen: React.FC = () => {
                                         Attachments
                                     </Text>
                                 </View>
-                                {attachmentData?.length === 0 ? (
+                                {displayedAttachments.length === 0 ? (
                                     <View style={styles.np_no_attachment}>
                                         <View
                                             style={styles.np_no_attachment_anim}
@@ -121,7 +124,7 @@ const TrackDetailsScreen: React.FC = () => {
                                         </Text>
                                     </View>
                                 ) : (
-                                    attachmentData?.map((item, index) => {
+                                    displayedAttachments.map((item, index) => {
                                         return (
                                             <ListItem
                                                 key={index}

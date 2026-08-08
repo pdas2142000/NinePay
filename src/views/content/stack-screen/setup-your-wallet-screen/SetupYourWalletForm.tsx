@@ -14,11 +14,14 @@ import { colors, IconProps, ms } from '../../../../theme';
 
 /**Components */
 import ToggleSwitch from '@comp/toggle-switch/ToggleSwitch';
+import InfoBanner from '@comp/info-banner/InfoBanner';
 import Button from '@comp/button/Button';
 import ActionModal from '@comp/action-modal/ActionModal';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
+import WalletIcon from '@svgs/wallet.svg';
+import VerifyBank from './VerifyBank';
 
 /**Main Export */
 const SetupYourWalletForm: React.FC<any> = ({
@@ -39,6 +42,7 @@ const SetupYourWalletForm: React.FC<any> = ({
     isCorrectAddress,
     setIsCorrectAddress,
     isPending,
+    modalType,
 }) => {
     return (
         <View style={styles.np_form_container}>
@@ -94,16 +98,20 @@ const SetupYourWalletForm: React.FC<any> = ({
                     />
                 )}
             </View>
-            <View style={styles.np_input_container}>
-                <Text style={[styles.np_toggle_text, styles.np_input_title]}>
-                    Business Address Details:
-                </Text>
-                {BusinessAddressDetailsBuilder(control).map((item, index) => {
-                    if (item.type === 'text') {
-                        return <InputForm {...item} key={index} />;
-                    }
-                })}
-            </View>
+
+            <InfoBanner
+                {...{
+                    isDesignParttenTwo: true,
+                    title: 'Verify your bank account details',
+                    bannerColor: colors.np_primary,
+                    Icon: WalletIcon,
+                    iconSize: 21,
+                    onClickBanner: () => {
+                        openModal(undefined, 'BANK_VERIFY');
+                    },
+                }}
+            />
+
             <View style={styles.np_input_container}>
                 <Text style={[styles.np_toggle_text, styles.np_input_title]}>
                     Business Account Details:
@@ -114,11 +122,23 @@ const SetupYourWalletForm: React.FC<any> = ({
                     }
                 })}
             </View>
+            <View style={styles.np_input_container}>
+                <Text style={[styles.np_toggle_text, styles.np_input_title]}>
+                    Business Address Details:
+                </Text>
+                {BusinessAddressDetailsBuilder(control).map((item, index) => {
+                    if (item.type === 'text') {
+                        return <InputForm {...item} key={index} />;
+                    }
+                })}
+            </View>
 
             <Button
                 {...{
                     title: 'Next',
-                    onPress: () => setIsGstModal(true),
+                    // Validate the business and bank fields before moving to
+                    // the GST step.
+                    onPress: handleSubmit(() => setIsGstModal(true)),
                     loading: false,
                     disabled: !isCorrectAddress,
                 }}
@@ -127,42 +147,51 @@ const SetupYourWalletForm: React.FC<any> = ({
                 {...{
                     isModalVisible: showWalletModal,
                     setIsModalVisible: setShowWalletModal,
-                    header: 'Wallet Details Preview',
+                    header:
+                        modalType === 'BANK_VERIFY'
+                            ? 'Verify Your Bank'
+                            : 'Wallet Details Preview',
                     onCloseModal: onWalletModalClose,
                     isModalCenter: false,
                 }}
             >
-                <View style={styles.np_preview_container}>
-                    {walletData?.map(
-                        (
-                            item: { label?: string; value?: string },
-                            index: number,
-                        ) => {
-                            return (
-                                <View
-                                    key={index}
-                                    style={styles.np_preview_content}
-                                >
-                                    <Text style={styles.np_preview_title}>
-                                        {item.label || 'Label'}
-                                    </Text>
-                                    <Text style={styles.np_preview_text}>
-                                        {item.value || 'Value'}
-                                    </Text>
-                                </View>
-                            );
-                        },
-                    )}
-                    <Button
-                        {...{
-                            title: 'Submit',
-                            onPress: handleSubmit(onSubmit),
-                            loading: isPending,
-                            disabled: false,
-                        }}
-                    />
-                </View>
+                {modalType === 'BANK_VERIFY' ? (
+                    <VerifyBank {...{ setShowWalletModal }} />
+                ) : (
+                    <View style={styles.np_preview_container}>
+                        {walletData?.map(
+                            (
+                                item: { label?: string; value?: string },
+                                index: number,
+                            ) => {
+                                return (
+                                    <View
+                                        key={index}
+                                        style={styles.np_preview_content}
+                                    >
+                                        <Text style={styles.np_preview_title}>
+                                            {item.label || 'Label'}
+                                        </Text>
+                                        <Text style={styles.np_preview_text}>
+                                            {item.value || 'Value'}
+                                        </Text>
+                                    </View>
+                                );
+                            },
+                        )}
+                        <Button
+                            {...{
+                                title: 'Submit',
+                                onPress: handleSubmit(onSubmit),
+                                loading: isPending,
+                                disabled: false,
+                            }}
+                        />
+                    </View>
+                )}
             </ActionModal>
+
+            {/* GST model */}
             <ActionModal
                 {...{
                     isModalVisible: isGstModal,

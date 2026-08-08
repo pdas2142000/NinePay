@@ -57,7 +57,10 @@ const InfoBanner: React.FC<InfoBannerProps> = ({
             <View
                 style={[
                     styles.np_image_box,
-                    { borderColor: bannerColor + '0D' },
+                    {
+                        borderColor: bannerColor + '0D',
+                        backgroundColor: bannerColor + '1A',
+                    },
                 ]}
             >
                 {isImage ? (
@@ -95,7 +98,10 @@ const InfoBanner: React.FC<InfoBannerProps> = ({
                 <View
                     style={[
                         styles.np_image_box,
-                        { borderColor: bannerColor + '0D' },
+                        {
+                            borderColor: bannerColor + '0D',
+                            backgroundColor: bannerColor + '0D',
+                        },
                     ]}
                 >
                     {isImage ? (

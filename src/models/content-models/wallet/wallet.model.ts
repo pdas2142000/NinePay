@@ -245,3 +245,13 @@ export interface MergedTransactionType {
 
     updatedAt?: string;
 }
+
+export interface BankVerificationResponse {
+    accountHolderName: string;
+    beneficiaryAccountNumber: string;
+    beneficiaryIfscCode: string;
+    transactionId: string;
+    referenceId: string;
+    status: string;
+    message: string;
+}

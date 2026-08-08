@@ -69,8 +69,11 @@ export const SetupYourWalletStyles = StyleSheet.create({
         gap: ms(16),
     },
     np_preview_container: {
-        padding: ms(12),
+        padding: ms(16),
         gap: ms(10),
+    },
+    np_verify_bank_container: {
+        padding: ms(16),
     },
     np_btn_container: {
         marginTop: ms(10),

@@ -48,6 +48,7 @@ const useSetupYourWalletViewModels = () => {
     const [isActive, setIsActive] = useState<boolean>(false);
     const [isGstModal, setIsGstModal] = useState<boolean>(false);
     const [isCorrectAddress, setIsCorrectAddress] = useState<boolean>(false);
+    const [modalType, setModalType] = useState<string | null>(null);
 
     const { userId } = useAuth();
     const { showToast } = useToast();
@@ -197,9 +198,19 @@ const useSetupYourWalletViewModels = () => {
      * This function is used to open the wallet review modal with the formatted data.
      * @param data
      */
-    const openModal = (data: SetupYourWalletFormValue) => {
-        setWalletData(ReviewWalletData(data));
+    const openModal = (
+        data?: SetupYourWalletFormValue | null,
+        type?: string,
+    ) => {
+        const nextModalType = type ?? 'WALLET_PREVIEW';
+
+        // BANK_VERIFY is opened directly from the banner, so form data is not
+        // available in that flow. Only the preview modal needs form data.
+        if (data) {
+            setWalletData(ReviewWalletData(data));
+        }
         setIsGstModal(false);
+        setModalType(nextModalType);
 
         /**
          * This timeout is used to wait for the modal to open before scrolling to the top of the screen.
@@ -425,6 +436,7 @@ const useSetupYourWalletViewModels = () => {
         onScroll,
         isPending,
         WalletSubmissionId,
+        modalType,
     };
 };
 export default useSetupYourWalletViewModels;

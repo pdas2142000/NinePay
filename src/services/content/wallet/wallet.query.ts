@@ -3,6 +3,7 @@ import {
     DepositMenuallyDetails,
     DepositSlip,
     ownerBanks,
+    VerifyBanksApi,
     walletInfo,
 } from './wallet.api';
 import {
@@ -46,5 +47,22 @@ export const useGetAllOwnerBank = () => {
     return useQuery({
         queryKey: ['all_owner_bank'],
         queryFn: () => ownerBanks(),
+    });
+};
+
+interface payloadProps {
+    ifscCode: string;
+    accountNumber: string;
+}
+
+export const useVerifyBanks = () => {
+    return useMutation({
+        mutationFn: ({
+            payload,
+            userId,
+        }: {
+            payload: payloadProps;
+            userId: string | null;
+        }) => VerifyBanksApi(payload, userId),
     });
 };

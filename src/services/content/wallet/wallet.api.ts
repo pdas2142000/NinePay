@@ -1,6 +1,7 @@
 import { makeRequest } from '../../../components/common/make-request/MakeRequest';
 import {
     BankAccountResponseType,
+    BankVerificationResponse,
     DepositMoneyPayload,
     DepositMoneyResponse,
     DocumentResponse,
@@ -50,5 +51,21 @@ export const ownerBanks = (): Promise<BankAccountResponseType[]> => {
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/wallet/bank-accounts/active`,
+    });
+};
+
+interface payloadProps {
+    ifscCode: string;
+    accountNumber: string;
+}
+export const VerifyBanksApi = (
+    data: payloadProps,
+    userId: string | null,
+): Promise<BankVerificationResponse[]> => {
+    return makeRequest<BankVerificationResponse[]>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/wallet/${userId}/bank-account/verify`,
+        data,
     });
 };

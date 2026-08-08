@@ -44,7 +44,7 @@ const useLoginViewModel = () => {
      */
     const onSubmit = async (data: LoginFormValues) => {
         const payload: any = {
-            username: data.userId,
+            username: data.userId.toUpperCase(),
             password: data.password,
         };
         if (!data.password.startsWith('Nine@')) {

@@ -112,12 +112,23 @@ const useTrackDetailsViewmodel = () => {
 
     const rechargeAttachmentData = rechargeDetailsData?.documents?.map(
         (item) => {
+            const attachmentType = item.mimeType.startsWith('image/')
+                ? 'IMAGE'
+                : item.mimeType.startsWith('video/')
+                ? 'VIDEO'
+                : 'AUDIO';
+
             return {
                 attachmentId: item.documentId,
                 fileType: item.mimeType,
-                label: item.mimeType,
-                Icon: PhotoIcon,
-                size: 18,
+                label: attachmentType,
+                Icon:
+                    attachmentType === 'IMAGE'
+                        ? PhotoIcon
+                        : attachmentType === 'VIDEO'
+                        ? VideoIcon
+                        : MicIcon,
+                size: attachmentType === 'VIDEO' ? 23 : 18,
                 fileName: item.fileName,
                 fileSize: formatFileSize(item.fileSize),
             };

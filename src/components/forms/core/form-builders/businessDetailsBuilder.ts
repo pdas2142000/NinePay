@@ -200,3 +200,43 @@ export const BusinessGstBuilder = (
         },
     ];
 };
+
+export const BusinessBankAccountBuilder = (
+    control: Control<SetupYourWalletFormValue>,
+): BusinessDetailsBuilderItem[] => {
+    return [
+        {
+            name: 'bank_name',
+            parent: 'Setup_Wallet',
+            type: 'text',
+            label: true,
+            control: control,
+            placeholder: true,
+            keyboardType: 'default' as KeyboardTypeOptions,
+            Icon: PasswordIcon,
+            size: 18,
+        },
+        {
+            name: 'bank_account_number',
+            parent: 'Setup_Wallet',
+            type: 'text',
+            label: true,
+            control: control,
+            placeholder: true,
+            keyboardType: 'numeric' as KeyboardTypeOptions,
+            Icon: PasswordIcon,
+            size: 18,
+        },
+         {
+            name: 'ifsc_code',
+            parent: 'Setup_Wallet',
+            type: 'text',
+            label: true,
+            control: control,
+            placeholder: true,
+            keyboardType: 'default' as KeyboardTypeOptions,
+            Icon: PasswordIcon,
+            size: 18,
+        },
+    ];
+};
