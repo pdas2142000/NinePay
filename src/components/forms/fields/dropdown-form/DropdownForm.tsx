@@ -50,7 +50,6 @@ const DropdownForm = <T extends FieldValues>({
     flagedData,
     required = false,
 }: DropdownFormProps<T>) => {
-    
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
     const [ShowRoleModal, setShowRoleModal] = useState<boolean>(false);
@@ -72,8 +71,12 @@ const DropdownForm = <T extends FieldValues>({
                         <View style={styles.np_dropdown_form}>
                             {label ? (
                                 <Text style={styles.np_form_label}>
-                                    {FieldName.label}
-                                    {required && <Text style={styles.np_required_star}>*</Text>}
+                                    {FieldName?.label}
+                                    {required && (
+                                        <Text style={styles.np_required_star}>
+                                            *
+                                        </Text>
+                                    )}
                                 </Text>
                             ) : null}
                             <Pressable
@@ -93,10 +96,12 @@ const DropdownForm = <T extends FieldValues>({
                             >
                                 <View style={styles.np_dropdown_content}>
                                     {Icon && (
-                                        <Icon
-                                            {...IconProps(ms(15))}
-                                            fill={colors.np_text + 'CC'}
-                                        />
+                                        <View style={{ paddingRight: ms(11) }}>
+                                            <Icon
+                                                {...IconProps(ms(15))}
+                                                fill={colors.np_text + 'CC'}
+                                            />
+                                        </View>
                                     )}
                                     <View style={styles.np_text_box}>
                                         {flag === 'show_info' ? (
@@ -158,7 +163,7 @@ const DropdownForm = <T extends FieldValues>({
                             {...{
                                 isModalVisible: ShowRoleModal,
                                 setIsModalVisible: setShowRoleModal,
-                                header: FieldName.label,
+                                header: FieldName?.label,
                                 onCloseModal: onModalClose,
                                 isModalCenter:
                                     flag === 'show_info' ? false : true,

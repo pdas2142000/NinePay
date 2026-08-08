@@ -42,7 +42,6 @@ const useTrackDetailsViewmodel = () => {
     /**
      * Services
      */
-
     // Support ticket
     const {
         data: supportDetailsData,

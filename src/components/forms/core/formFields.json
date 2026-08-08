@@ -695,12 +695,12 @@
             }
         }
     },
-    "track_request_filter": {
-        "select_date": {
-            "label": "Choose Dates",
-            "placeholder": "Select start and end dates",
+    "topup_filter": {
+        "rqt_id": {
+            "label": "Request ID",
+            "placeholder": "Enter request ID",
             "errors": {
-                "required": "Please select a date"
+                "required": "Please enter the request ID"
             }
         },
         "status": {
@@ -710,11 +710,18 @@
                 "required": "Please select status"
             }
         },
-        "category": {
-            "label": "Category",
-            "placeholder": "Select category",
+        "select_date": {
+            "label": "Choose Dates",
+            "placeholder": "Select start and end dates",
             "errors": {
-                "required": "Please select category"
+                "required": "Please select a date"
+            }
+        },
+        "payment_mode": {
+            "label": "Mode",
+            "placeholder": "Payment mode",
+            "errors": {
+                "required": "Please select a payment mode"
             }
         }
     }

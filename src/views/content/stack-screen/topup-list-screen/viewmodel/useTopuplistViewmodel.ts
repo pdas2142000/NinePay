@@ -1,6 +1,6 @@
 import useScrollHandler from '@hooks/useScrollHandler';
 import { useRoute } from '@react-navigation/native';
-import { TopupListRouteProp } from '../model/topupLIst.model';
+import { TopupFilterData, TopupListRouteProp } from '../model/topupLIst.model';
 import {
     useManualTopupHistory,
     useOnlineTopupHistory,
@@ -8,8 +8,20 @@ import {
 import { useAuth } from '@context/auth-context/AuthContext';
 import { colors } from '../../../../../theme';
 import { usePullToRefresh } from '@hooks/usePullToRefresh';
+import { useState } from 'react';
+
+const defaultFilterData: TopupFilterData = {
+    startDate: null,
+    endDate: null,
+    status: null,
+    rqtId: null,
+    mode: null,
+};
 
 const useTopuplistViewmodel = () => {
+    const [filterModal, setFilterModal] = useState(false);
+    const [filterData, setFilterData] =
+        useState<TopupFilterData>(defaultFilterData);
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
 
     const route = useRoute<TopupListRouteProp>();
@@ -37,7 +49,7 @@ const useTopuplistViewmodel = () => {
         hasNextPage: isManualTopupHistoryHasNextPage,
         fetchNextPage: fetchManualTopupHistoryNextPage,
         refetch: refetchManualTopupHistory,
-    } = useManualTopupHistory(userId, type);
+    } = useManualTopupHistory(userId, type, filterData);
 
     /**Data filter and  */
     const OnlineTopupData = (
@@ -101,6 +113,7 @@ const useTopuplistViewmodel = () => {
     ]);
 
     const data = type === 'online' ? OnlineTopupData : ManualTopupData;
+
     const loading =
         type === 'online'
             ? isOnlineTopupHistoryLoading
@@ -122,11 +135,22 @@ const useTopuplistViewmodel = () => {
             ? fetchOnlineTopupHistoryNextPage
             : fetchManualTopupHistoryNextPage;
 
+    const hasActiveFilter = Object.values(filterData).some(
+        (value) => value !== null && value !== '',
+    );
+
+    /**
+     * Clear all filters
+     */
+    const clearFilter = () => {
+        setFilterData(defaultFilterData);
+    };
+
     return {
         scrollY,
         onScroll,
         scrollRef,
-        headerText: `${type} Recharge `,
+        headerText: `${type === 'online' ? 'Online' : 'Ofline'} Recharge `,
         type,
 
         //service
@@ -144,6 +168,14 @@ const useTopuplistViewmodel = () => {
         //Status
         getStatusColor,
         getStatusText,
+
+        // Filter
+        filterModal,
+        setFilterModal,
+        filterData,
+        setFilterData,
+        hasActiveFilter,
+        clearFilter,
     };
 };
 

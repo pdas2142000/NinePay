@@ -30,7 +30,6 @@ export const InputFormStyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         paddingLeft: ms(10),
-        paddingRight: ms(10),
     },
     np_image_box: {
         width: ms(35),
@@ -50,6 +49,7 @@ export const InputFormStyles = StyleSheet.create({
     },
     np_input_field: {
         paddingRight: ms(10),
+        marginLeft: ms(7),
         fontSize: isTab ? ms(14) : ms(14),
         fontFamily: fonts.Font_500,
         flex: 1,

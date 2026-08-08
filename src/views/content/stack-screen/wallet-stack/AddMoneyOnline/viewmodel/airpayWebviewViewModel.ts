@@ -32,10 +32,7 @@ export const useAirPayWebviewViewModel = () => {
 
         // Matches both success/failed redirect endpoint
         if (url.includes('ninepay.in/airpay-payment-status')) {
-            // 2. Stop loading natively
             webViewRef.current?.stopLoading();
-
-            // 3. Navigate directly to app screen
             navigation.popToTop();
             navigation.replace('PaymentStatusScreen', {
                 orderId,

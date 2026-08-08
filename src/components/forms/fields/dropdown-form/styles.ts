@@ -39,7 +39,6 @@ export const DropdownFormStyles = StyleSheet.create({
         height: '100%',
         flex: 1,
         justifyContent: 'center',
-        paddingLeft: ms(11),
     },
     np_text: {
         paddingRight: ms(10),

@@ -9,4 +9,7 @@ export const TopupListScreenStyles = StyleSheet.create({
     np_empty_container: {
         marginTop: ms(-30),
     },
+    np_filter_container: {
+        padding: ms(16),
+    },
 });

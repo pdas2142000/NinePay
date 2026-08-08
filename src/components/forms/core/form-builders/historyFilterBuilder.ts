@@ -88,3 +88,4 @@ const transactionTypes = [
     { id: 'CREDIT', value: 'Credit' },
     { id: 'DEBIT', value: 'Debit' },
 ];
+

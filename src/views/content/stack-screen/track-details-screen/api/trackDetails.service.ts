@@ -40,9 +40,8 @@ export const getAttachment = async (
     type: string,
 ): Promise<string> => {
     const url =
-        type === 'recharge'
-            ? `/api/v1/users/wallet/document/${id}/presigned-url
-`
+        type === 'RECHARGE'
+            ? `/api/v1/users/wallet/document/${id}/presigned-url`
             : `/api/v1/users/support/${id}/presigned-url`;
     return makeRequest<any>({
         service: 'wallet',

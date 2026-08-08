@@ -55,7 +55,7 @@ const DateInputForm: React.FC<DateInputFormProps> = ({
                     <View style={styles.np_date_input_form}>
                         {label ? (
                             <Text style={styles.np_form_label}>
-                                {FieldName.label}
+                                {FieldName?.label}
                             </Text>
                         ) : null}
                         <Pressable
@@ -116,7 +116,7 @@ const DateInputForm: React.FC<DateInputFormProps> = ({
                                 onChange,
                                 onClose: ModalClose,
                                 setVisible: setShowPicker,
-                                headerText: FieldName.label,
+                                headerText: FieldName?.label,
                             }}
                         />
                     </View>

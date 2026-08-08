@@ -2,8 +2,9 @@ import { makeRequest } from '@comp/make-request/MakeRequest';
 import {
     ManualRequestResponse,
     OnlineTopupHistoryResponse,
-    // RechargeRequestFilterData,
+    TopupFilterData,
 } from '../model/topupLIst.model';
+import { formatDate } from '../../../../../utils';
 
 export const OnlineTopupHistoryApi = async (
     userId: string | null,
@@ -30,7 +31,7 @@ export const OnlineTopupHistoryApi = async (
  */
 export const ManualTopupHistoryApi = async (
     userId: string,
-    // filterData: RechargeRequestFilterData,
+    filterData: TopupFilterData,
     pageParam: number,
 ): Promise<ManualRequestResponse> => {
     return makeRequest<ManualRequestResponse>({
@@ -38,16 +39,15 @@ export const ManualTopupHistoryApi = async (
         method: 'get',
         url: `/api/v1/users/wallet/recharge/details/${userId}/all`,
         params: {
-            // ...(filterData?.status && {
-            //     status: filterData.status,
-            // }),
-            // ...(filterData?.startDate && {
-            //     startDate: formatDate(filterData.startDate, 'YYYY-MM-DD'),
-            // }),
-            // ...(filterData?.endDate && {
-            //     endDate: formatDate(filterData.endDate, 'YYYY-MM-DD'),
-            // }),
-            // ...(filterData?.category && { category: filterData.category }),
+            ...(filterData.status && { status: filterData.status }),
+            ...(filterData.startDate && {
+                startDate: formatDate(filterData.startDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData.endDate && {
+                endDate: formatDate(filterData.endDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData.rqtId && { rqtId: filterData.rqtId }),
+            ...(filterData.mode && { mode: filterData.mode }),
             size: '10',
             page: pageParam,
         },

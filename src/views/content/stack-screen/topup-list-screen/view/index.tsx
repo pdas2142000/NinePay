@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import useTopuplistViewmodel from '../viewmodel/useTopuplistViewmodel';
 import { TopupListScreenStyles as styles } from './styles';
 import ContentLayout from '@layout/content-layout/ContentLayout';
@@ -12,6 +12,7 @@ import { navigate } from '../../../../../navigation/navigationService';
 import ListItemData from '@comp/listItem-data/ListItemData';
 import { formatDate, formatText } from '../../../../../utils';
 import PluseButton from '@comp/pluse-button/PluseButton';
+import TopupFilter from './TopupFilter';
 
 const TopupListScreen: React.FC = () => {
     const {
@@ -39,7 +40,47 @@ const TopupListScreen: React.FC = () => {
         //Action
         getStatusColor,
         getStatusText,
+
+        // Filter
+        filterModal,
+        setFilterModal,
+        filterData,
+        setFilterData,
+        clearFilter,
+        hasActiveFilter,
     } = useTopuplistViewmodel();
+
+    const filterConfig = useMemo(() => {
+        // ONLINE type ke liye filter hide
+        if (type === 'online') {
+            return undefined;
+        }
+
+        return {
+            visible: filterModal,
+            setVisible: setFilterModal,
+            title: 'Filter',
+            onClearFilter: clearFilter,
+            hasActiveFilter,
+            content: (
+                <TopupFilter
+                    {...{
+                        setFilterData,
+                        setFilterModal,
+                        filterData,
+                    }}
+                />
+            ),
+        };
+    }, [
+        type,
+        filterModal,
+        setFilterModal,
+        setFilterData,
+        filterData,
+        clearFilter,
+        hasActiveFilter,
+    ]);
 
     return (
         <ContentLayout
@@ -57,6 +98,7 @@ const TopupListScreen: React.FC = () => {
                 hasNextPage: hasNextPage,
                 loadingMore: isFetchingNextPage,
                 isScrollWhenLoading: loading,
+                filterConfig,
             }}
         >
             <DataStateWrapper

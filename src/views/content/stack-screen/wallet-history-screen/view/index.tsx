@@ -48,7 +48,7 @@ const WalletHistoryScreen: React.FC = () => {
         return {
             visible: filterModal,
             setVisible: setFilterModal,
-            title: 'Filter History',
+            title: 'Filter',
             hasActiveFilter,
             onClearFilter: clearFilter,
             content: (

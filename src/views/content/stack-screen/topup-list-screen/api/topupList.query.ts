@@ -3,6 +3,7 @@ import {
     ManualTopupHistoryApi,
     OnlineTopupHistoryApi,
 } from './topupList.service';
+import { TopupFilterData } from '../model/topupLIst.model';
 
 export const useOnlineTopupHistory = (userId: string | null, type: string) => {
     return useInfiniteQuery({
@@ -25,14 +26,18 @@ export const useOnlineTopupHistory = (userId: string | null, type: string) => {
  * @param userId
  * @param type
  */
-export const useManualTopupHistory = (userId: string | null, type: string) => {
+export const useManualTopupHistory = (
+    userId: string | null,
+    type: string,
+    filterData: TopupFilterData,
+) => {
     return useInfiniteQuery({
-        queryKey: ['recharge_request', userId, type],
+        queryKey: ['recharge_request', userId, type, filterData],
         enabled: !!userId && type === 'manual',
         initialPageParam: 0,
 
         queryFn: ({ pageParam = 0 }) =>
-            ManualTopupHistoryApi(userId!, pageParam),
+            ManualTopupHistoryApi(userId!, filterData, pageParam),
 
         getNextPageParam: (lastPage) => {
             const currentPage = lastPage.pageable.pageNumber;

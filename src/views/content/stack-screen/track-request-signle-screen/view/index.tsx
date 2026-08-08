@@ -143,7 +143,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                             )}
 
                             {renderRechargeSection(
-                                'Manual Recharge',
+                                'Ofiline Recharge',
                                 manualData,
                                 manualLoading,
                                 manualError,

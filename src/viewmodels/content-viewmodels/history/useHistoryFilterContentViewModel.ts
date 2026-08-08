@@ -11,14 +11,12 @@ const useHistoryFilterContentViewModel = ({
 
     useEffect(() => {
         setValue('txn_id', filterData?.txnId || '');
-
         setValue(
             'select_amount',
             filterData?.minAmount && filterData?.maxAmount
                 ? `${filterData.minAmount}-${filterData.maxAmount}`
                 : '',
         );
-
         setValue(
             'select_date',
             filterData?.startDate && filterData?.endDate
@@ -28,7 +26,6 @@ const useHistoryFilterContentViewModel = ({
                   }
                 : null,
         );
-
         setValue('txn_status', filterData?.txnStatus || '');
         setValue('txn_type', filterData?.txnType || '');
     }, [filterData, setValue]);
