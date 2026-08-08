@@ -30,13 +30,11 @@ const TrackRequestSingleScreen: React.FC = () => {
         manualData,
         manualLoading,
         manualError,
-        manualItemCount,
 
         /**online data */
         onlineData,
         onlineLoading,
         onlineError,
-        onlineItemCount,
 
         /**Support */
         fetchNextPage,
@@ -62,8 +60,8 @@ const TrackRequestSingleScreen: React.FC = () => {
                     title={title}
                     subTitle={`You have ${
                         headerType === 'online'
-                            ? onlineItemCount
-                            : manualItemCount
+                            ? onlineData?.length
+                            : manualData?.length
                     } transactions`}
                     onClick={() => {
                         navigate('TopupListScreen', {

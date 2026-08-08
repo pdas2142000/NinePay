@@ -129,6 +129,12 @@ const useTrackRequestSingleScreenViewModel = () => {
 
     const { refreshing, onRefresh } = usePullToRefresh([refetchSupportData]);
 
+    const excludedStatuses = ['PAYMENT_FORM_CREATED'];
+    const filterOnlineData =
+        PGTransactionRequestHistory?.content?.filter(
+            (item) => !excludedStatuses.includes(item.transactionPaymentStatus),
+        ) ?? [];
+
     return {
         scrollY,
         onScroll,
@@ -148,13 +154,11 @@ const useTrackRequestSingleScreenViewModel = () => {
         manualData: filteredRechargeData ?? [],
         manualLoading: isRechargeLoading,
         manualError: isRechargeError,
-        manualItemCount: getRechargeData?.totalElements,
 
         // Online
-        onlineData: PGTransactionRequestHistory?.content ?? [],
+        onlineData: filterOnlineData ?? [],
         onlineLoading: PGTransactionHistoryLoading,
         onlineError: PGTransactionHistoryError,
-        onlineItemCount: PGTransactionRequestHistory?.totalElements,
 
         //Support
         fetchNextPage: fetchNextSupportPage,
@@ -162,8 +166,8 @@ const useTrackRequestSingleScreenViewModel = () => {
         isFetchingNextPage: isFetchingNextSupportPage,
 
         //Refetch
-        refreshing, 
-        onRefresh
+        refreshing,
+        onRefresh,
     };
 };
 

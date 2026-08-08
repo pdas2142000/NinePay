@@ -42,6 +42,9 @@ export const getRechargeRequest = async (
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/wallet/recharge/details/${userId}/all`,
+        params: {
+            size: '10',
+        },
     });
 };
 

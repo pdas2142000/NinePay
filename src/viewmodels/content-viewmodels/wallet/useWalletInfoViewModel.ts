@@ -70,8 +70,17 @@ const useWalletInfoViewModel = () => {
     }, [walletStatusData, setWalletDetails]);
 
     const TotalListItemCount =
-        (PGTransation?.totalElements ?? 0) +
-        (RechargeRequestData?.totalElements ?? 0);
+        (PGTransation?.content?.filter(
+            (item) => item.transactionPaymentStatus !== 'PAYMENT_FORM_CREATED',
+        ).length ?? 0) +
+        (RechargeRequestData?.content?.filter((item) => item.status !== 'DRAFT')
+            .length ?? 0);
+
+    console.log(
+        'object',
+        RechargeRequestData?.content?.filter((item) => item.status !== 'DRAFT')
+            .length ?? 0,
+    );
 
     return {
         scrollRef,

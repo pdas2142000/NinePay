@@ -32,7 +32,7 @@ const useWalletHistoryViewmodel = () => {
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
-    } = useWalletHistory(userId ?? '',filterData);
+    } = useWalletHistory(userId ?? '', filterData);
 
     /**
      * Pull to Refresh
@@ -65,11 +65,6 @@ const useWalletHistoryViewmodel = () => {
     const clearFilter = () => {
         setFilterData(defaultFilterData);
     };
-
-    /**
-     * Filter config
-     */
-    
 
     return {
         scrollY,
