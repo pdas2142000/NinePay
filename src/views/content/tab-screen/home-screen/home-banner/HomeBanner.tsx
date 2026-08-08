@@ -72,16 +72,17 @@ const HomeBanner: React.FC<HomeBannerProps> = ({
 
                     {/* Indicators */}
                     <View style={styles.np_indicator_container}>
-                        {BannerImage.map((_, index) => (
-                            <View
-                                key={index}
-                                style={[
-                                    styles.np_indicator,
-                                    currentIndex === index &&
-                                        styles.np_active_indicator,
-                                ]}
-                            />
-                        ))}
+                        {BannerImage.length > 1 &&
+                            BannerImage.map((_, index) => (
+                                <View
+                                    key={index}
+                                    style={[
+                                        styles.np_indicator,
+                                        currentIndex === index &&
+                                            styles.np_active_indicator,
+                                    ]}
+                                />
+                            ))}
                     </View>
                 </View>
             </View>

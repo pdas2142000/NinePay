@@ -110,6 +110,7 @@ const WalletHistoryScreen: React.FC = () => {
                     keyExtractor={(item) => item?.txnId?.toString()}
                     showsVerticalScrollIndicator={false}
                     renderItem={({ item }) => {
+                        console.log('object', item?.remarks);
                         const TransactionInfo = {
                             status: item?.txnStatus,
                             referenceId: item?.externalCustomId,
@@ -118,6 +119,7 @@ const WalletHistoryScreen: React.FC = () => {
                             amount: item?.amount,
                             date: item?.createdAt,
                             updatedBalance: item?.updatedBalance,
+                            remarks: item?.remarks,
                         };
                         return (
                             <ListItem

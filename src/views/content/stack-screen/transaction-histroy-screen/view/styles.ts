@@ -117,17 +117,30 @@ export const TransactionHistoryScreenStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        // padding: ms(12),
     },
+
+    np_remarks_container: {
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+        gap: ms(6),
+    },
+
     np_status_lable: {
         color: colors.np_text,
         fontSize: ms(13),
         fontFamily: fonts.Font_600,
     },
+
     np_status_value: {
         color: colors.np_text,
         fontSize: ms(13),
         fontFamily: fonts.Font_600,
+    },
+
+    np_remarks_value: {
+        width: '100%',
+        lineHeight: ms(20),
+        textAlign: 'left',
     },
 
     //download buttons

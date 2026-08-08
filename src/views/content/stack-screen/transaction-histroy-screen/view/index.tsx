@@ -242,11 +242,24 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
     item,
     showDivider,
 }) => {
+    const isRemarks = item.label === 'Remarks:';
     return (
         <View>
-            <View style={styles.np_account_header}>
+            <View
+                style={[
+                    styles.np_account_header,
+                    isRemarks && styles.np_remarks_container,
+                ]}
+            >
                 <Text style={styles.np_status_lable}>{item.label}</Text>
-                <Text style={[styles.np_status_value]}>{item.value}</Text>
+                <Text
+                    style={[
+                        styles.np_status_value,
+                        isRemarks && styles.np_remarks_value,
+                    ]}
+                >
+                    {item.value}
+                </Text>
             </View>
             {showDivider && <View style={styles.np_devider} />}
         </View>

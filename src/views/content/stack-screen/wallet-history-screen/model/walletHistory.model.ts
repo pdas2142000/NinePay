@@ -13,6 +13,7 @@ export type TransactionHistoryItem = {
     Icon?: React.ComponentType | null;
     size?: number | null;
     color?: string | null;
+    remarks?:string
 };
 
 export type TransactionHistoryResponse = {

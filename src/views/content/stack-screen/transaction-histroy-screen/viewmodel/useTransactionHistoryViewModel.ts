@@ -55,6 +55,14 @@ const useTransactionHistoryViewModel = () => {
                 formatDate(transactionInfo?.date, 'Do MMM YYYY, HH:mm A') ??
                 '--',
         },
+        ...(transactionInfo?.remarks
+            ? [
+                  {
+                      label: 'Remarks:',
+                      value: formatText(transactionInfo.remarks),
+                  },
+              ]
+            : []),
     ];
     const handleShare = async () => {
         try {
@@ -154,7 +162,7 @@ const useTransactionHistoryViewModel = () => {
         viewShotRef,
         isCapturing,
         handleDownload,
-        isPatmentCredit
+        isPatmentCredit,
     };
 };
 

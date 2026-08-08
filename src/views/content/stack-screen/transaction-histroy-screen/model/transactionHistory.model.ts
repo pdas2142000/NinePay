@@ -17,6 +17,7 @@ type TransactionInfo = {
     amount: number;
     date: string;
     updatedBalance: number;
+    remarks?: string;
 };
 
 type RootStackParamList = {
