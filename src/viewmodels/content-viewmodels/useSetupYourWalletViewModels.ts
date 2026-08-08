@@ -87,14 +87,13 @@ const useSetupYourWalletViewModels = () => {
      * This function is used to get the form data from the form.
      * @returns
      */
-    const { control, handleSubmit, watch, setValue } =
-        useForm<SetupYourWalletFormValue>({
-            resolver: yupResolver(SetupYourWalletSchema),
-            mode: 'onChange', // form validation
-            context: {
-                isActive, // context data
-            },
-        });
+    const { control, handleSubmit, watch } = useForm<SetupYourWalletFormValue>({
+        resolver: yupResolver(SetupYourWalletSchema),
+        mode: 'onChange', // form validation
+        context: {
+            isActive, // context data
+        },
+    });
 
     /**
      * This function is used to get the value of the gstin field from the form.
@@ -261,7 +260,6 @@ const useSetupYourWalletViewModels = () => {
                         }
                     },
                     onError: (error) => {
-                        console.log('error?.message', error?.message);
                         handleApiError(error, showToast, error?.message);
                     },
                 },

@@ -39,7 +39,6 @@ API.interceptors.request.use(
     async (
         request: InternalAxiosRequestConfig,
     ): Promise<InternalAxiosRequestConfig> => {
-
         /**
          * Add Authorization Header
          */
@@ -107,8 +106,6 @@ API.interceptors.response.use(
                     accessToken: newAccessToken,
                     idToken: newIdToken,
                 });
-
-                console.log('Token updated:', newAccessToken);
 
                 /**
                  * Retry request

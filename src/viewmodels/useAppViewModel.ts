@@ -7,9 +7,6 @@ import { notification } from '../utils/notification';
 export const useAppViewModel = () => {
     const [isConnected, setIsConnected] = useState<boolean | null>(true);
 
-    // console.log(DeviceInfo.getBundleId(), config?.API_URL);
-    // console.log('Registered:', messaging().isDeviceRegisteredForRemoteMessages);
-
     // 1. Network Check Logic
     useEffect(() => {
         const unsubscribe = NetInfo.addEventListener((state) => {
@@ -26,7 +23,6 @@ export const useAppViewModel = () => {
     // 3. Foreground Notification Listener Logic
     useEffect(() => {
         const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-            console.log('A new FCM message arrived!', remoteMessage);
             await notification(
                 remoteMessage.notification?.title,
                 remoteMessage.notification?.body,

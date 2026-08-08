@@ -14,8 +14,6 @@ interface AttachmentViewProps {
 const AttachmentView: React.FC<AttachmentViewProps> = ({ type, url }) => {
     if (!type) return null;
 
-    console.log('object', type);
-
     return (
         <View style={{ padding: ms(16) }}>
             {type === 'IMAGE' || type === 'image/jpeg' ? (

@@ -12,7 +12,6 @@ const SupportDetails: React.FC<SupportDetailsProps> = ({
     supportDetailsData,
     getStatusColor,
 }) => {
-    console.log('object', supportDetailsData);
     return (
         <>
             <View style={styles.np_status_container}>

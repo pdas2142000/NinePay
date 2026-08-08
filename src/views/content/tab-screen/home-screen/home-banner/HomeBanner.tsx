@@ -69,7 +69,7 @@ const HomeBanner: React.FC<HomeBannerProps> = ({
                             )}
                         </>
                     )}
-
+                    
                     {/* Indicators */}
                     <View style={styles.np_indicator_container}>
                         {BannerImage.length > 1 &&

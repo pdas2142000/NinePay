@@ -13,7 +13,6 @@ import {
 export const getSupportTicketRequest = async (
     ticketId: string,
 ): Promise<SupportTicketDetailsResponse> => {
-    console.log('ticketId', ticketId);
     return makeRequest({
         service: 'wallet',
         method: 'get',
