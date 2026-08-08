@@ -84,9 +84,9 @@ const WalletBanner: React.FC<WalletBannerProps> = ({
                         <RupeeIcon {...IconProps(19)} fill={colors.np_white} />
                         <Text style={styles.np_amount_value}>
                             {isBalanceVisible
-                                ? Number(walletDetails?.payInTotalBalance ?? 0)
-                                      .toFixed(2)
-                                      .replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+                                ? Number(
+                                      walletDetails?.payInTotalBalance ?? 0,
+                                  ).toLocaleString('en-IN')
                                 : '*****'}
                         </Text>
                     </Text>

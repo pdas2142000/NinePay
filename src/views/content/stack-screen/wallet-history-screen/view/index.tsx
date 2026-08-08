@@ -138,7 +138,11 @@ const WalletHistoryScreen: React.FC = () => {
                                         discription: item?.txnCustomeId ?? '--',
                                         lineNo: 1,
                                         type: 'history',
-                                        other: `${item?.txnType} ${item?.txnStatus}`,
+                                        other: `${
+                                            item?.txnType === 'CREDIT'
+                                                ? 'Credited'
+                                                : 'Debited'
+                                        }`,
                                     }}
                                 >
                                     <View style={styles.np_list_right_box}>

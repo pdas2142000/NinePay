@@ -5,7 +5,6 @@ import React, { useState } from 'react';
 /**Local Import */
 import { HomeBannerStyles as styles } from './HomeBannerStyles';
 import { colors, IconProps, ms } from '../../../../../theme';
-import { formatWithCommas } from '../../../../../utils/formatWithCommas';
 import { navigate } from '../../../../../navigation/navigationService';
 import useWelcomeViewmodel from '../../../../onboarding/welcome-screen/viewmodels/useWelcomeViewmodel';
 
@@ -106,9 +105,9 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                         <RupeeIcon {...IconProps(19)} fill={colors.np_white} />
                         <Text style={styles.np_swapper_header_text}>
                             {showAmount
-                                ? formatWithCommas(
+                                ? Number(
                                       walletDetails?.payInTotalBalance ?? 0,
-                                  )
+                                  ).toLocaleString('en-IN')
                                 : '*****'}
                         </Text>
                     </View>
