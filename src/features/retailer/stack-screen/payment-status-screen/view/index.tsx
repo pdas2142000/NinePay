@@ -4,12 +4,12 @@ import { Linking, Text, TouchableOpacity, View } from 'react-native';
 
 /**Local Import */
 import { AccountInfoRowProps } from '../model/paymentStatus.model';
-import usePaymentStatusViewmodel from '../viewmodel/usePaymentStatusViewmodel';
+import usePaymentStatusViewModel from '../viewmodel/usePaymentStatusViewModel';
 
 /**Components */
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
-import Button from '@comp/button/Button';
+import { ContentLayout } from '@layout';
+import AnimatedLottie from '@comp/animated-lottie';
+import Button from '@comp/button';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
@@ -22,10 +22,10 @@ import WalletIcon from '@svgs/wallet.svg';
 
 /**Styles */
 import { PaymentStatusScreenStyles as styles } from './styles';
-import { colors, IconProps, ms } from '../../../../../theme';
-import InfoBanner from '@comp/info-banner/InfoBanner';
+import { colors, IconProps, ms } from '@theme';
+import InfoBanner from '@comp/info-banner';
 import PaymentSuccessSkeleton from './payment-status-skeleton/PaymentStatusSkeleton';
-import { navigate } from '../../../../../navigation/navigationService';
+import { navigate } from '@navigation/navigationService';
 
 /**Main Export */
 const PaymentStatusScreen: React.FC = () => {
@@ -38,7 +38,7 @@ const PaymentStatusScreen: React.FC = () => {
         GoBack,
         statusLoading,
         type,
-    } = usePaymentStatusViewmodel();
+    } = usePaymentStatusViewModel();
 
     return (
         <>
@@ -59,11 +59,11 @@ const PaymentStatusScreen: React.FC = () => {
                             <AnimatedLottie
                                 source={
                                     status === 'SUCCESS'
-                                        ? require('../../../../../assets/animation/trans_success.json')
+                                        ? require('../../../../../assets/animations/transaction-success.json')
                                         : status === 'INITIATED' ||
                                           status === 'PENDING'
-                                        ? require('../../../../../assets/animation/trans_pending.json')
-                                        : require('../../../../../assets/animation/trans-failed.json')
+                                        ? require('../../../../../assets/animations/transaction-pending.json')
+                                        : require('../../../../../assets/animations/transaction-failed.json')
                                 }
                             />
                         </View>
@@ -234,7 +234,7 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
     return (
         <View>
             <View style={styles.np_account_header}>
-                <Text style={styles.np_status_lable}>{item.label}</Text>
+                <Text style={styles.np_status_label}>{item.label}</Text>
                 <View style={styles.np_status_box}>
                     <View style={styles.np_status_value_box}>
                         {item.label === 'Amount' && (

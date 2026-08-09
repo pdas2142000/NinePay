@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, haddingFonts, ms } from '../../../../../theme';
+import { colors, fonts, headingFonts, ms } from '@theme';
 
 export const TransactionHistoryScreenStyles = StyleSheet.create({
     np_container: {
@@ -26,7 +26,7 @@ export const TransactionHistoryScreenStyles = StyleSheet.create({
     },
     np_status_text: {
         fontSize: ms(20),
-        fontFamily: haddingFonts.Font_600,
+        fontFamily: headingFonts.Font_600,
         color: colors.np_green,
         textAlign: 'center',
         lineHeight: ms(20),
@@ -125,7 +125,7 @@ export const TransactionHistoryScreenStyles = StyleSheet.create({
         gap: ms(6),
     },
 
-    np_status_lable: {
+    np_status_label: {
         color: colors.np_text,
         fontSize: ms(13),
         fontFamily: fonts.Font_600,

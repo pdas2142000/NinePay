@@ -5,9 +5,9 @@ import { View, Text, ScrollView, Pressable } from 'react-native';
 /*Icons*/
 import RightIcon from '@svgs/right.svg';
 import Animated from 'react-native-reanimated';
-import ImageBox from '@comp/image-box/ImageBox';
+import ImageBox from '@comp/image-box';
 
-/** Liabary*/
+/** Library*/
 import LinearGradient from 'react-native-linear-gradient';
 
 /*Local Import*/
@@ -15,7 +15,7 @@ import useWelcomeViewModel from '../viewmodel/useWelcomeViewModel';
 
 /*Styles*/
 import { WelcomeScreenStyles as styles } from './styles';
-import { colors, IconProps, ms } from '../../../../theme';
+import { colors, IconProps, ms } from '@theme';
 
 /*Main export*/
 const WelcomeScreen: React.FC = () => {
@@ -44,7 +44,7 @@ const WelcomeScreen: React.FC = () => {
                             <ImageBox
                                 source={
                                     companyImage?.url ??
-                                    require('@images/stater_screen.webp')
+                                    require('@images/starter-screen.webp')
                                 }
                             />
                         </View>

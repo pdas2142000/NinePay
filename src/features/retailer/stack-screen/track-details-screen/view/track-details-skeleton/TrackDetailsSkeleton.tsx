@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import React from 'react';
 import { TrackDetailsSkeletonStyles as styles } from './styles';
-import { Skeleton } from '@comp/skeleton/Skeleton';
+import { Skeleton } from '@comp/skeleton';
 
 const TrackDetailsSkeleton = () => {
     return (

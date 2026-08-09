@@ -1,23 +1,23 @@
 import { View, Text } from 'react-native';
 import React, { useMemo } from 'react';
-import useWalletHistoryViewmodel from '../viewmodel/useWalletHistoryViewmodel';
+import useWalletHistoryViewModel from '../viewmodel/useWalletHistoryViewModel';
 import { WalletHistoryScreenStyles as styles } from './styles';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import DataStateWrapper from '@comp/view-state/ViewState';
+import { ContentLayout } from '@layout';
+import DataStateWrapper from '@comp/view-state';
 import HistorySkeleton from './history-skeleton/HistorySkeleton';
-import NotFound from '@comp/not-found/NotFound';
-import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
-import ListItem from '@comp/list-item/ListItem';
-import { navigate } from '../../../../../navigation/navigationService';
-import ListItemData from '@comp/listItem-data/ListItemData';
+import NotFound from '@comp/not-found';
+import { AnimatedFlatList } from '@comp/animated-list';
+import ListItem from '@comp/list-item';
+import { navigate } from '@navigation/navigationService';
+import ListItemData from '@comp/list-item-data';
 import {
     formatDate,
     formatWithCommas,
     timeFormatter,
-} from '../../../../../utils';
-import { colors, IconProps } from '../../../../../theme';
+} from '@utils';
+import { colors, IconProps } from '@theme';
 import RupeeIcon from '@svgs/rupee.svg';
-import HistoryFilterContent from '../../../../../components/modal-content/history-filter-content/HistoryFilterContent';
+import HistoryFilterContent from './history-filter';
 
 const WalletHistoryScreen: React.FC = () => {
     const {
@@ -39,7 +39,7 @@ const WalletHistoryScreen: React.FC = () => {
         setFilterModal,
         filterData,
         setFilterData,
-    } = useWalletHistoryViewmodel();
+    } = useWalletHistoryViewModel();
 
     const filterConfig = useMemo(() => {
         if (transactionHistoryLoading || !updatedTransactionHistory) {
@@ -135,7 +135,7 @@ const WalletHistoryScreen: React.FC = () => {
                                 <ListItemData
                                     {...{
                                         title: item?.walletType,
-                                        discription: item?.txnCustomeId ?? '--',
+                                        description: item?.txnCustomeId ?? '--',
                                         lineNo: 1,
                                         type: 'history',
                                         other: `${

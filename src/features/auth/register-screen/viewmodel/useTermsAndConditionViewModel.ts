@@ -2,10 +2,9 @@
 import { useMemo, useState } from 'react';
 
 /** Local Imports */
-import { handleApiError } from '../../../../utils';
-import combineLoading from '../../../../utils/combineLoading';
+import { combineLoading, handleApiError } from '@utils';
 import { useAuthStore } from '../../../../store/auth/auth.store';
-import { navigate } from '../../../../navigation/navigationService';
+import { navigate } from '@navigation/navigationService';
 import { useToast } from '@store/toast/toast.selector';
 import {
     useNewUserAgreeDeclaration,
@@ -13,7 +12,7 @@ import {
     useTermAndConditionPdf,
 } from '@features/auth/register-screen/api/register.query';
 import { NewUserRegisterPayloadType } from '@features/auth/register-screen/model/register.model';
-import { getPdfViewerHtml } from '../../../../components/modal-content/terms-and-conditions/pdfViewerHtml';
+import { getPdfViewerHtml } from '../view/terms-and-conditions/pdfViewerHtml';
 
 /**
  * Builds the final registration payload from verified store data, creates the

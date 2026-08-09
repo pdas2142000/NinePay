@@ -6,9 +6,9 @@ import { ContactOptionType } from '../model/contactUs.model';
 
 /**Icons */
 import EmailIcon from '@svgs/contact-us/email.svg';
-import PhoneCallIcon from '@svgs/contact-us/call.svg';
+import PhoneCallIcon from '@svgs/phone-call.svg';
 import WhatsappIcon from '@svgs/contact-us/whatsapp.svg';
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useScrollHandler } from '@hooks';
 
 /**Main Export */
 const useContactUsViewModel = () => {

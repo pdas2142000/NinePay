@@ -1,10 +1,10 @@
-/**Liabary */
+/**Library */
 import { useRoute } from '@react-navigation/native';
 
 /**Icons */
-// import PhotoIcon from '@svgs/help-centre/photo.svg';
-// import VideoIcon from '@svgs/help-centre/video.svg';
-// import MicIcon from '@svgs/help-centre/mic.svg';
+// import PhotoIcon from '@svgs/help-center/photo.svg';
+// import VideoIcon from '@svgs/help-center/video.svg';
+// import MicIcon from '@svgs/help-center/mic.svg';
 
 /**Local Imports */
 import {
@@ -19,11 +19,10 @@ import {
 import { useAuth } from '@store/auth-session/authSession.selector';
 
 /**Styles */
-import { colors } from '../../../../../theme';
+import { colors } from '@theme';
 
 /**Hooks */
-import useScrollHandler from '@hooks/useScrollHandler';
-import { usePullToRefresh } from '@hooks/usePullToRefresh';
+import { usePullToRefresh, useScrollHandler } from '@hooks';
 
 /**Mian Export */
 const useTrackRequestSingleScreenViewModel = () => {

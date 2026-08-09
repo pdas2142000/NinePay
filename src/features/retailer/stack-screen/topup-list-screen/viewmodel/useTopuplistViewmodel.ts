@@ -1,4 +1,4 @@
-import useScrollHandler from '@hooks/useScrollHandler';
+import { usePullToRefresh, useScrollHandler } from '@hooks';
 import { useRoute } from '@react-navigation/native';
 import { TopupFilterData, TopupListRouteProp } from '../model/topupList.model';
 import {
@@ -6,8 +6,7 @@ import {
     useOnlineTopupHistory,
 } from '../api/topupList.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
-import { colors } from '../../../../../theme';
-import { usePullToRefresh } from '@hooks/usePullToRefresh';
+import { colors } from '@theme';
 import { useState } from 'react';
 
 const defaultFilterData: TopupFilterData = {
@@ -18,7 +17,7 @@ const defaultFilterData: TopupFilterData = {
     mode: null,
 };
 
-const useTopuplistViewmodel = () => {
+const useTopupListViewModel = () => {
     const [filterModal, setFilterModal] = useState(false);
     const [filterData, setFilterData] =
         useState<TopupFilterData>(defaultFilterData);
@@ -179,4 +178,4 @@ const useTopuplistViewmodel = () => {
     };
 };
 
-export default useTopuplistViewmodel;
+export default useTopupListViewModel;

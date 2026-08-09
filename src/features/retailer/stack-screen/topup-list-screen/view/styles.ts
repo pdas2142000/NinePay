@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { ms } from '../../../../../theme';
+import { ms } from '@theme';
 
 export const TopupListScreenStyles = StyleSheet.create({
     np_container: {

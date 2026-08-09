@@ -1,4 +1,4 @@
-import { Skeleton } from '@comp/skeleton/Skeleton';
+import { Skeleton } from '@comp/skeleton';
 import React from 'react';
 import { View } from 'react-native';
 import { PaymentSuccessSkeletonStyles as styles } from './styles';

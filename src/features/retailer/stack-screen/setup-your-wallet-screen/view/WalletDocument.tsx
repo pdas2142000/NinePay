@@ -4,14 +4,14 @@ import { View } from 'react-native';
 
 /**Local Import */
 import { SetupYourWalletStyles as styles } from './styles';
-import useWalletViewModels from '../viewmodel/useWalletViewModels';
-import { colors } from '../../../../../theme';
-import { FileUploadForm } from '../../../../../components/forms/fields/file-upload-form/FileUploadForm';
+import useWalletViewModel from '../viewmodel/useWalletViewModel';
+import { colors } from '@theme';
+import { FileUploadForm } from '@formFields';
 
 /**Components */
-import AnimateView from '@comp/animate-view/AnimateView';
-import Button from '@comp/button/Button';
-import StatusButton from '@comp/status-button/StatusButton';
+import AnimateView from '@comp/animate-view';
+import Button from '@comp/button';
+import StatusButton from '@comp/status-button';
 
 /**Types */
 interface WalletDocumentProps {
@@ -33,7 +33,7 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({
         isAllRequiredDocumentsUploaded,
         onNavigation,
         resetUploadedDocument,
-    } = useWalletViewModels(gstin, WalletSubmissionId);
+    } = useWalletViewModel(gstin, WalletSubmissionId);
 
     return (
         <View style={styles.np_form_container}>

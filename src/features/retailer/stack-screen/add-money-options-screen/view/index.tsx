@@ -4,25 +4,25 @@ import React from 'react';
 
 /**Local Import */
 import { AddMoneyOptionsStyles as styles } from './styles';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import useAddMOneyOptionsViewModel from '../viewmodel/useAddMoneyOptionsViewModel';
-import { colors, IconProps, ms } from '../../../../../theme';
+import { ContentLayout } from '@layout';
+import useAddMoneyOptionsViewModel from '../viewmodel/useAddMoneyOptionsViewModel';
+import { colors, IconProps, ms } from '@theme';
 import OnlineInfo from './OnlineInfo';
-import DepositeBankInfo from './DepositeBankInfo';
+import DepositBankInfo from './DepositBankInfo';
 
 /**Components */
-import WalletBanner from '@comp/wallet-banner/WalletBanner';
-import ActionModal from '@comp/action-modal/ActionModal';
+import WalletBanner from '@comp/wallet-banner';
+import ActionModal from '@comp/action-modal';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
 import RightIcon from '@svgs/angle-right.svg';
-import ListHeader from '@comp/list-header/ListHeader';
-import ListItem from '@comp/list-item/ListItem';
+import ListHeader from '@comp/list-header';
+import ListItem from '@comp/list-item';
 import CompanyAccount from './CompanyAccount';
 import SelectionList from '@comp/selection-list';
-import Spinner from '@comp/spinner/Spinner';
-import AccountQRDetailsContent from '../../../../../components/modal-content/account-qr-details-content';
+import Spinner from '@comp/spinner';
+import AccountQRDetailsContent from './account-qr-details';
 import UseOfBankAccount from './UseOfBankAccount';
 
 /**Main Export */
@@ -43,7 +43,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
         setSelectAccountDetails,
         selectAccountDetails,
         handleCopy,
-    } = useAddMOneyOptionsViewModel();
+    } = useAddMoneyOptionsViewModel();
     return (
         <>
             <ContentLayout
@@ -166,7 +166,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                         {modalType === 'ONLINE' ? (
                             <OnlineInfo />
                         ) : modalType === 'MANUAL' ? (
-                            <DepositeBankInfo />
+                            <DepositBankInfo />
                         ) : modalType === 'SELECT_BANK' ? (
                             <View style={{ gap: ms(10) }}>
                                 {AllOwnerBank?.map(

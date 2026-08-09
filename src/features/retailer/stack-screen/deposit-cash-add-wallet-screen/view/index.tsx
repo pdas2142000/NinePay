@@ -12,17 +12,19 @@ import {
 import useDepositCashAddToWalletViewModel from '../viewmodel/useDepositCashAddToWalletViewModel';
 
 /**Components */
-import WalletBanner from '@comp/wallet-banner/WalletBanner';
-import Button from '@comp/button/Button';
-import ActionModal from '@comp/action-modal/ActionModal';
-import ContentLayout from '@layout/content-layout/ContentLayout';
+import WalletBanner from '@comp/wallet-banner';
+import Button from '@comp/button';
+import ActionModal from '@comp/action-modal';
+import { ContentLayout } from '@layout';
 
 /**Forms */
-import AmountInputForm from '@formsField/amount-input-form/AmountInputForm';
-import DropdownForm from '@formsField/dropdown-form/DropdownForm';
-import DateInputForm from '@formsField/date-input-form/DateInputForm';
-import { InputForm } from '@formsField/input-form/InputForm';
-import DocumentUpload from '@formsField/document-upload/DocumentUpload';
+import {
+    AmountInputForm,
+    DateInputForm,
+    DocumentUpload,
+    DropdownForm,
+    InputForm,
+} from '@formFields';
 
 const DepositCashAddToWalletScreen: React.FC = () => {
     const {

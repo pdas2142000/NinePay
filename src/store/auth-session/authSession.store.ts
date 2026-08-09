@@ -1,12 +1,12 @@
 import { create } from 'zustand';
 import { jwtDecode } from 'jwt-decode';
-import { setApiToken } from '@services/config/api';
+import { setApiToken } from '@core/network/api';
 import { DecodedUser, LoginPayload } from './authSession.type';
 import {
     GetAuthUser,
     RemoveAuthUser,
     SetAuthUser,
-} from '../../storage/auth.storage';
+} from '@core/storage/auth.storage';
 
 type AuthSessionState = {
     token: string | null;

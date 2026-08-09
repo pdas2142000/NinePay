@@ -8,10 +8,10 @@ import { OtpScreenProps } from '../model/otp.model';
 import useOtpViewModel from '../viewmodel/useOtpViewModel';
 
 /**Components */
-import Button from '@comp/button/Button';
-import InfoBanner from '@comp/info-banner/InfoBanner';
-import { InputForm } from '@formsField/index';
-import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
+import Button from '@comp/button';
+import InfoBanner from '@comp/info-banner';
+import { InputForm } from '@formFields';
+import AnimatedLottie from '@comp/animated-lottie';
 
 /**Styles */
 import { OtpScreenStyles as styles } from './styles';
@@ -44,7 +44,7 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
                     <View style={styles.np_anim_box}>
                         <AnimatedLottie
                             {...{
-                                source: require('../../../../assets/animation/verify.json'),
+                                source: require('../../../../assets/animations/verify.json'),
                             }}
                         />
                     </View>

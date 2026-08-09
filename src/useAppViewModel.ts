@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import NetInfo from '@react-native-community/netinfo';
 import { askNotificationPermission } from '@core/media/notification.service';
 import messaging from '@react-native-firebase/messaging';
-import { notification } from './utils/notification';
+import { showNotification } from '@utils/notification';
 
 export const useAppViewModel = () => {
     const [isConnected, setIsConnected] = useState<boolean | null>(true);
@@ -23,7 +23,7 @@ export const useAppViewModel = () => {
     // 3. Foreground Notification Listener Logic
     useEffect(() => {
         const unsubscribe = messaging().onMessage(async (remoteMessage) => {
-            await notification(
+            await showNotification(
                 remoteMessage.notification?.title,
                 remoteMessage.notification?.body,
             );

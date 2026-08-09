@@ -1,4 +1,4 @@
-import { makeRequest } from '@comp/make-request/MakeRequest';
+import { makeRequest } from '@core/network/makeRequest';
 import { ForgotPayload, ForgotResponse } from '../model/forgot.model';
 
 /** Sends a password-reset OTP to the user. */

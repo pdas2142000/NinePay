@@ -1,18 +1,18 @@
 /**React Imports */
 import { useState } from 'react';
 
-/** Liabary*/
+/** Library*/
 import { useForm } from 'react-hook-form';
 
 /**Services */
-import { navigate, replace } from '../../../../../navigation/navigationService';
+import { navigate, replace } from '@navigation/navigationService';
 
 /**Local Import */
 import {
     useAddAttachments,
     useCompleteSupportTicket,
 } from '../api/helpCenter.query';
-import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
+import { useInvalidateQueries } from '@hooks';
 import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 import { useAuth } from '@store/auth-session/authSession.selector';
 

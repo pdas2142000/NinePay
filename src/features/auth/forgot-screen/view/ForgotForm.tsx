@@ -3,17 +3,17 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 /*Local Import*/
-import { goBack } from '../../../../navigation/navigationService';
+import { goBack } from '@navigation/navigationService';
 import useForgotViewModel from '../viewmodel/useForgotViewModel';
 
 /**Components */
-import StatusButton from '@comp/status-button/StatusButton';
-import { InputForm } from '@formsField/index';
-import Button from '@comp/button/Button';
+import StatusButton from '@comp/status-button';
+import { InputForm } from '@formFields';
+import Button from '@comp/button';
 import { ForgotBuilder } from '../builder/forgot.builder';
 
 /** Styles */
-import { colors, ms } from '../../../../theme';
+import { colors, ms } from '@theme';
 
 /*Main export*/
 const ForgotForm: React.FC = () => {

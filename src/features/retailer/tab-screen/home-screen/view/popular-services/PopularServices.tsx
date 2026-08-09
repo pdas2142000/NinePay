@@ -3,8 +3,8 @@ import { View, Text } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { PopularServicesStyles as styles } from './PopularServicesStyles';
-import ServiceCardButton from '../../../../../../components/common/service-card-button/ServiceCardButton';
+import { PopularServicesStyles as styles } from './styles';
+import ServiceCardButton from '@comp/service-card-button';
 import { PopularServicesData } from '../../helper/home.helper';
 
 /**Main Export */

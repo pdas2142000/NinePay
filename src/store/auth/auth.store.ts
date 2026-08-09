@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { AuthState, VerificationField } from './auth.type';
-import { formatText } from '../../utils';
+import { formatText } from '@utils';
 
 const initialFormData = {
     role: null,

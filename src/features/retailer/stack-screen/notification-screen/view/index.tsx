@@ -3,24 +3,24 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import ContentLayout from '@layout/content-layout/ContentLayout';
+import { ContentLayout } from '@layout';
 import { NotificationScreenStyles as styles } from './styles';
-import { colors, IconProps } from '../../../../../theme';
-import { formatDate, timeFormatter } from '../../../../../utils';
+import { colors, IconProps } from '@theme';
+import { formatDate, timeFormatter } from '@utils';
 import useNotificationViewModel from '../viewmodel/useNotificationViewModel';
 import NotificationSkeleton from './notification-skeleton/NotificationSkeleton';
 
 /**Components */
-import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
-import ListItem from '@comp/list-item/ListItem';
-import ListItemData from '@comp/listItem-data/ListItemData';
-import ActionModal from '@comp/action-modal/ActionModal';
-import Spinner from '@comp/spinner/Spinner';
-import DataStateWrapper from '@comp/view-state/ViewState';
-import NotFound from '@comp/not-found/NotFound';
-import Pulse from '@comp/pluse/Pluse';
-import SwipeableItem from '@comp/swipeable-Item';
-import ActionInfo from '@comp/action-info/ActionInfo';
+import { AnimatedFlatList } from '@comp/animated-list';
+import ListItem from '@comp/list-item';
+import ListItemData from '@comp/list-item-data';
+import ActionModal from '@comp/action-modal';
+import Spinner from '@comp/spinner';
+import DataStateWrapper from '@comp/view-state';
+import NotFound from '@comp/not-found';
+import Pulse from '@comp/pulse';
+import SwipeableItem from '@comp/swipeable-item';
+import ActionInfo from '@comp/action-info';
 
 /**Icons */
 import ReadIcon from '@svgs/read-all.svg';
@@ -159,7 +159,7 @@ const NotificationScreen: React.FC = () => {
                                     <ListItemData
                                         {...{
                                             title: item?.title,
-                                            discription: item?.message,
+                                            description: item?.message,
                                             dateTime: timeFormatter(
                                                 item?.createdAt,
                                             ),

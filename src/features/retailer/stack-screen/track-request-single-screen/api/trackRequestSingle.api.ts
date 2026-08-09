@@ -3,7 +3,7 @@ import {
     RechargeRequestResponse,
     SupportTicketListResponse,
 } from '../model/trackRequestSingle.model';
-import { makeRequest } from '@comp/make-request/MakeRequest';
+import { makeRequest } from '@core/network/makeRequest';
 
 /**
  * Fetches support ticket requests for a specific user.

@@ -1,16 +1,16 @@
 /**React Imports */
 import { useCallback, useState } from 'react';
 
-/** Liabary*/
+/** Library*/
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 
 /**Local Import*/
 import { LoginSchema } from '../schema/login.schema';
-import { navigate } from '../../../../navigation/navigationService';
+import { navigate } from '@navigation/navigationService';
 import { LoginFormValues } from '../model/login.model';
 import { useLoginUserQuery } from '../api/login.query';
-import { handleApiError } from '../../../../utils/handleApiError';
+import { handleApiError } from '@utils';
 
 /**Context */
 import { useAuthOtp } from '@store/auth-otp/authOtp.selector';

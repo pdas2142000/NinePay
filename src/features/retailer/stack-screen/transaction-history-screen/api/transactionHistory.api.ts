@@ -1,4 +1,4 @@
-import { makeRequest } from '@comp/make-request/MakeRequest';
+import { makeRequest } from '@core/network/makeRequest';
 import { AirpayTransactionHistoryResponse } from '../model/transactionHistory.model';
 
 /**

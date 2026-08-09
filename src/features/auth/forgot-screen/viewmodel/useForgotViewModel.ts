@@ -2,18 +2,18 @@
 import { useCallback } from 'react';
 
 /**Local Import */
-import { handleApiError } from '../../../../utils/handleApiError';
+import { handleApiError } from '@utils';
 import { useForgetPasswordQuery } from '../api/forgot.query';
 import { ForgotSchema } from '../schema/forgot.schema';
 import { useToast } from '@store/toast/toast.selector';
 
-/**Liabary */
+/**Library */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Types */
 import { ForgotFormValues, ForgotPayload } from '../model/forgot.model';
-import { navigate } from '../../../../navigation/navigationService';
+import { navigate } from '@navigation/navigationService';
 
 /**
  * Manages the forgot-password form and requests a reset OTP before opening

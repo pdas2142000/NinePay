@@ -2,21 +2,21 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useEffect, useRef } from 'react';
 
-/**Liabary */
+/**Library */
 import LinearGradient from 'react-native-linear-gradient';
 
 /**Local Import*/
 import { LockScreenStyles as styles } from './styles';
-import { colors, IconProps, ms } from '../../../../theme';
+import { colors, IconProps, ms } from '@theme';
 
 /**Icons */
-import ShiledIcon from '@svgs/shield-check.svg';
+import ShieldIcon from '@svgs/shield-check.svg';
 import UnlockIcon from '@svgs/unlock.svg';
 
 /**Components */
-import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
+import AnimatedLottie from '@comp/animated-lottie';
 import { useBiometric } from '@store/biometric/biometric.selector';
-import Spinner from '@comp/spinner/Spinner';
+import Spinner from '@comp/spinner';
 
 /**Main Export */
 const LockScreen: React.FC = () => {
@@ -49,7 +49,7 @@ const LockScreen: React.FC = () => {
                     <View style={styles.np_anim_box}>
                         <AnimatedLottie
                             {...{
-                                source: require('../../../../assets/animation/fingerprint.json'),
+                                source: require('../../../../assets/animations/fingerprint.json'),
                             }}
                         />
                     </View>
@@ -80,7 +80,7 @@ const LockScreen: React.FC = () => {
                     </View>
                 </View>
                 <View style={styles.np_text_container}>
-                    <ShiledIcon {...IconProps(16)} fill={colors.np_white} />
+                    <ShieldIcon {...IconProps(16)} fill={colors.np_white} />
                     <Text style={styles.np_text}>Your data is protected</Text>
                 </View>
             </LinearGradient>

@@ -4,11 +4,11 @@ import React, { useState } from 'react';
 
 /*Local Import*/
 import { NetworkErrorScreenStyles as styles } from './styles';
-import { colors } from '../../../../theme';
+import { colors } from '@theme';
 
-/** Liabary*/
+/** Library*/
 import LottieView from 'lottie-react-native';
-import Button from '@comp/button/Button';
+import Button from '@comp/button';
 
 /*Main export*/
 const NetworkErrorScreen: React.FC = () => {
@@ -35,7 +35,7 @@ const NetworkErrorScreen: React.FC = () => {
             >
                 <View style={styles.np_net_box}>
                     <LottieView
-                        source={require('../../../../assets/animation/connection.json')}
+                        source={require('../../../../assets/animations/connection.json')}
                         autoPlay
                         loop
                         style={{ width: '100%', height: '100%' }}

@@ -6,7 +6,7 @@ import ChangePasswordForm from './ChangePasswordForm';
 import { ChangePasswordScreenProps } from '../model/changePassword.model';
 
 /**Components */
-import AuthLayout from '@layout/auth-layout';
+import { AuthLayout } from '@layout';
 
 /**Main Export */
 const ChangePasswordScreen: React.FC<ChangePasswordScreenProps> = ({

@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 
 /**
@@ -12,12 +13,15 @@ import { useQueryClient } from '@tanstack/react-query';
 export const useInvalidateQueries = () => {
     const queryClient = useQueryClient();
 
-    const invalidate = async (queryKey: readonly unknown[]) => {
-        await queryClient.invalidateQueries({
-            queryKey,
-            exact: false,
-        });
-    };
+    const invalidate = useCallback(
+        async (queryKey: readonly unknown[]) => {
+            await queryClient.invalidateQueries({
+                queryKey,
+                exact: false,
+            });
+        },
+        [queryClient],
+    );
 
     return {
         invalidate,

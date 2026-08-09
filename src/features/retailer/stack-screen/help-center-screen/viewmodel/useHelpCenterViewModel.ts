@@ -1,4 +1,4 @@
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useScrollHandler } from '@hooks';
 import {
     HelpCenterRouteProp,
     TicketIdState,

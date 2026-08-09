@@ -4,12 +4,12 @@ import { useCallback } from 'react';
 /**Liabaries */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useScrollHandler } from '@hooks';
 import { useFocusEffect } from '@react-navigation/native';
 
 /**Local Import */
 import { RegisterRoleSchema } from '../schema/register.schema';
-import { navigate } from '../../../../navigation/navigationService';
+import { navigate } from '@navigation/navigationService';
 import { useAuthActions } from '../../../../store/auth/auth.selector';
 
 /**

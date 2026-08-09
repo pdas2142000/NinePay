@@ -2,7 +2,7 @@
 import { StyleSheet } from 'react-native';
 
 /**Styles */
-import { colors, fonts, haddingFonts, ms } from '../../../../../theme';
+import { colors, fonts, headingFonts, ms } from '@theme';
 
 /** Main Export */
 export const SetRolesStyles = StyleSheet.create({
@@ -18,12 +18,12 @@ export const SetRolesStyles = StyleSheet.create({
     },
     np_header_text: {
         color: colors.np_black,
-        fontFamily: haddingFonts.Font_600,
+        fontFamily: headingFonts.Font_600,
         fontSize: ms(23),
     },
     np_role_header_text: {
         color: colors.np_primary,
-        fontFamily: haddingFonts.Font_600,
+        fontFamily: headingFonts.Font_600,
         fontSize: ms(20),
     },
     np_sub_header_text: {

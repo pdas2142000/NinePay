@@ -3,28 +3,28 @@ import { View, TouchableOpacity, Pressable } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
-import { HomeHeaderStyles as styles } from './HomeHeaderStyles';
-import { colors, IconProps } from '../../../../../../theme';
-import { navigate } from '../../../../../../navigation/navigationService';
+import { HomeHeaderStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
+import { navigate } from '@navigation/navigationService';
 
 /**Components */
-import ImageBox from '@comp/image-box/ImageBox';
+import ImageBox from '@comp/image-box';
 
 /**Icons*/
 import SupportIcon from '@svgs/support.svg';
 import BellIcon from '@svgs/bell.svg';
 import LanguageIcon from '@svgs/language.svg';
 
-/**Liabary*/
+/**Library*/
 import Animated, {
     interpolateColor,
     useAnimatedStyle,
 } from 'react-native-reanimated';
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useUserKycDetails } from '@features/retailer/tab-screen/profile-screen/api/profile.query';
-import { useGetSingleDocument } from '@services/content/user-profile/userProfile.query';
-import combineLoading from '../../../../../../utils/combineLoading';
-import Spinner from '@comp/spinner/Spinner';
+import { useGetSingleDocument } from '@features/retailer/stack-screen/details-screen/api/details.query';
+import { combineLoading } from '@utils';
+import Spinner from '@comp/spinner';
 
 interface HomeHeaderProps {
     scrollY: any;

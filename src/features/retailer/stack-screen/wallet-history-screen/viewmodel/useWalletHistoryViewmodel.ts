@@ -1,10 +1,9 @@
 import { useAuth } from '@store/auth-session/authSession.selector';
-import useScrollHandler from '@hooks/useScrollHandler';
+import { usePullToRefresh, useScrollHandler } from '@hooks';
 import { useWalletHistory } from '../api/walletHistory.query';
-import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import ArrowUpIcon from '@svgs/arrow-up.svg';
 import ArrowDownIcon from '@svgs/arrow-down.svg';
-import { colors } from '../../../../../theme';
+import { colors } from '@theme';
 import { FilterData } from '../model/historyFilter.model';
 import { useState } from 'react';
 
@@ -18,7 +17,7 @@ const defaultFilterData: FilterData = {
     txnId: null,
 };
 
-const useWalletHistoryViewmodel = () => {
+const useWalletHistoryViewModel = () => {
     const [filterModal, setFilterModal] = useState<boolean>(false);
     const [filterData, setFilterData] = useState<FilterData>(defaultFilterData);
 
@@ -89,4 +88,4 @@ const useWalletHistoryViewmodel = () => {
     };
 };
 
-export default useWalletHistoryViewmodel;
+export default useWalletHistoryViewModel;

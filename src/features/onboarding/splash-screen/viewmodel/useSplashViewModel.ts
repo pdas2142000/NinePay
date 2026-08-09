@@ -1,7 +1,7 @@
 /** React Imports */
 import { useEffect } from 'react';
 
-/** Liabary */
+/** Library */
 import { Easing, useAnimatedStyle, useSharedValue, withTiming, } from 'react-native-reanimated';
 
 /** Local Import */

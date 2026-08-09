@@ -1,10 +1,10 @@
-import { formatText } from '../../../../../utils';
+import { formatText } from '@utils';
 import UserIcon from '@svgs/user.svg';
 import PhoneCallIcon from '@svgs/register/phone-call.svg';
 import EmailIcon from '@svgs/register/email.svg';
-import UserShopOutline from '@svgs/user_shop_outline.svg';
+import UserShopOutline from '@svgs/user-shop-outline.svg';
 import ShopRegistration from '@svgs/user-id.svg';
-import StatusBadge from '@svgs/status_badge.svg';
+import StatusBadge from '@svgs/status-badge.svg';
 import { ImageSourcePropType } from 'react-native';
 
 export type UserResponseData = {
@@ -57,7 +57,7 @@ export const userInfo = (
 ];
 
 export interface DocumentDataType {
-    lable: string;
+    label: string;
     image: ImageSourcePropType;
     reviewImage: ImageSourcePropType;
     documentId?: string;
@@ -73,39 +73,39 @@ export const DocumentData = (
     documentData: UploadDocumentType[],
 ): DocumentDataType[] => [
     {
-        lable: 'aadhar front',
+        label: 'aadhaar front',
         image: require('@images/aadhaar.png'),
-        reviewImage: require('@images/aadhaar_front.png'),
+        reviewImage: require('@images/aadhaar-front.png'),
         documentId:
             documentData.find((item) => item.documentType === 'AADHAAR_FRONT')
                 ?.documentId ?? '',
     },
     {
-        lable: 'aadhar back',
+        label: 'aadhaar back',
         image: require('@images/aadhaar.png'),
-        reviewImage: require('@images/aadhaar_back.png'),
+        reviewImage: require('@images/aadhaar-back.png'),
         documentId:
             documentData.find((item) => item.documentType === 'AADHAAR_BACK')
                 ?.documentId ?? '',
     },
     {
-        lable: 'pan card',
+        label: 'pan card',
         image: require('@images/pan.png'),
-        reviewImage: require('@images/pancard.png'),
+        reviewImage: require('@images/pan-card.png'),
         documentId:
             documentData.find((item) => item.documentType === 'PAN_CARD')
                 ?.documentId ?? '',
     },
     {
-        lable: 'signature',
-        image: require('@images/signature_info.png'),
+        label: 'signature',
+        image: require('@images/signature-info.png'),
         reviewImage: require('@images/signature.png'),
         documentId:
             documentData.find((item) => item.documentType === 'SIGNATURE')
                 ?.documentId ?? '',
     },
     {
-        lable: 'profile photo',
+        label: 'profile photo',
         image: require('@images/user.png'),
         reviewImage: require('@images/user.png'),
         documentId:

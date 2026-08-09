@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { Skeleton } from '../../../../../../components/common/skeleton/Skeleton';
+import { Skeleton } from '@comp/skeleton';
 import { ProfileSkeletonStyles as styles } from './styles';
 
 const ProfileSkeleton = () => {

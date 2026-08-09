@@ -3,11 +3,11 @@ import React, { useMemo } from 'react';
 
 /**Local Import */
 import SetNewPasswordForm from './SetNewPasswordForm';
-import { maskPhoneNumber } from '../../../../utils/maskPhone';
+import { maskPhoneNumber } from '@utils';
 import { SetNewPasswordScreenProps } from '../model/setNewPassword.model';
 
 /**Components */
-import AuthLayout from '@layout/auth-layout';
+import { AuthLayout } from '@layout';
 
 /**Main Export */
 const SetNewPasswordScreen: React.FC<SetNewPasswordScreenProps> = ({

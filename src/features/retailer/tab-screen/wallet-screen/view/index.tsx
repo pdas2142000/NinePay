@@ -7,15 +7,15 @@ import { WalletScreenStyles as styles } from './styles';
 import useWalletInfoViewModel from '../viewmodel/useWalletInfoViewModel';
 import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
 import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
-import { colors } from '../../../../../theme';
+import { colors } from '@theme';
 import Transactions from './transactions/Transactions';
-import { navigate } from '../../../../../navigation/navigationService';
+import { navigate } from '@navigation/navigationService';
 
 /**Components */
-import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
-import AppFooter from '@comp/app-footer/AppFooter';
-import InternalError from '@comp/internal-error/InternalError';
-import InfoBanner from '@comp/info-banner/InfoBanner';
+import { ContentLayout } from '@layout';
+import AppFooter from '@comp/app-footer';
+import InternalError from '@comp/internal-error';
+import InfoBanner from '@comp/info-banner';
 
 /**Icons */
 import WalletIcon from '@svgs/wallet.svg';

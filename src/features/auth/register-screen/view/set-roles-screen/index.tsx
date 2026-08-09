@@ -7,10 +7,10 @@ import { RegisterRoleBuilder } from '../../builder/register.builder';
 import useSetRoleViewModel from '../../viewmodel/useSetRolesViewModel';
 
 /**Components */
-import Button from '@comp/button/Button';
-import ImageBox from '@comp/image-box/ImageBox';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import DropdownForm from '@formsField/dropdown-form/DropdownForm';
+import Button from '@comp/button';
+import ImageBox from '@comp/image-box';
+import { ContentLayout } from '@layout';
+import { DropdownForm } from '@formFields';
 
 /**Styles */
 import { SetRolesStyles as styles } from './styles';

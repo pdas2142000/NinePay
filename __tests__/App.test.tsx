@@ -7,7 +7,7 @@ import ReactTestRenderer from 'react-test-renderer';
 import App from '../src/App';
 
 jest.mock('../src/navigation/stack-navigation', () => () => null);
-jest.mock('../src/components/common/app-toast/AppToast', () => () => null);
+jest.mock('../src/components/common/app-toast', () => () => null);
 jest.mock('../src/features/onboarding/network-error-screen/view', () => () => null);
 jest.mock('../src/utils/crashlytics', () => ({
   initializeCrashlytics: jest.fn(),

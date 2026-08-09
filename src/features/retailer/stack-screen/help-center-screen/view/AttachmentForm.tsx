@@ -4,16 +4,16 @@ import React from 'react';
 
 /**Local Import */
 import { HelpCenterStyles as styles } from './styles';
-import UploadsFileds from './UploadsFileds';
-import { HelpCenterAttachementBuilder } from '../builder/help-center.builder';
-import DocumentUpload from '@formsField/document-upload/DocumentUpload';
+import UploadFields from './UploadFields';
+import { HelpCenterAttachmentBuilder } from '../builder/help-center.builder';
+import { DocumentUpload } from '@formFields';
 import useAttachmentViewModal from '../viewmodel/useAttachmentViewModal';
 import { AttachmentFormProps } from '../model/helpCenter.model';
 
 /**Components */
-import Button from '@comp/button/Button';
-import ActionModal from '@comp/action-modal/ActionModal';
-import ActionInfo from '@comp/action-info/ActionInfo';
+import Button from '@comp/button';
+import ActionModal from '@comp/action-modal';
+import ActionInfo from '@comp/action-info';
 
 /** Main Export */
 const AttachmentForm: React.FC<AttachmentFormProps> = ({
@@ -48,7 +48,7 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
     return (
         <>
             <View style={[styles.np_form_container, styles.np_atachment_box]}>
-                {HelpCenterAttachementBuilder(control).map((item, index) => {
+                {HelpCenterAttachmentBuilder(control).map((item, index) => {
                     const HeaderIcon = item?.headerIcon;
                     const HeaderIconSize = item?.headerIconSize;
                     const fieldValue = watch(item.name);
@@ -62,9 +62,9 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
                     // Upload running
                     const isUploading = progress > 0 && progress < 100;
 
-                    if (item.type === 'file' || item.type === 'recoding') {
+                    if (item.type === 'file' || item.type === 'recording') {
                         return (
-                            <UploadsFileds
+                            <UploadFields
                                 key={index}
                                 {...{
                                     headerTitle: item?.header,
@@ -93,7 +93,7 @@ const AttachmentForm: React.FC<AttachmentFormProps> = ({
                                     {...item}
                                     clearWhenReupload={removeUploadedState}
                                 />
-                            </UploadsFileds>
+                            </UploadFields>
                         );
                     }
                 })}

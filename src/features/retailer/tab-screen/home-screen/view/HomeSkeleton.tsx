@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, ScrollView, StyleSheet } from 'react-native';
-import { Skeleton } from '../../../../../components/common/skeleton/Skeleton';
-import { colors } from '../../../../../theme';
+import { Skeleton } from '@comp/skeleton';
+import { colors } from '@theme';
 
 const ServiceCard = () => <Skeleton width={75} height={75} borderRadius={16} />;
 

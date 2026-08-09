@@ -2,7 +2,7 @@
 import React, { useEffect } from 'react';
 import { LogBox } from 'react-native';
 
-/** Liabary*/
+/** Library*/
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -11,11 +11,11 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 /** Local Imports */
 import NetworkErrorScreen from './features/onboarding/network-error-screen/view';
 import AppNavigation from '../src/navigation/stack-navigation';
-import AppToast from '../src/components/common/app-toast/AppToast';
-import { navigationRef } from '../src/navigation/navigationService';
+import AppToast from '@comp/app-toast';
+import { navigationRef } from '@navigation/navigationService';
 import { linking } from '../src/navigation/linking';
 import { useAppViewModel } from './useAppViewModel';
-import { initializeCrashlytics } from './utils/crashlytics';
+import { initializeCrashlytics } from '@utils/crashlytics';
 
 /**Context */
 import { useAuthSessionStore } from '@store/auth-session/authSession.store';

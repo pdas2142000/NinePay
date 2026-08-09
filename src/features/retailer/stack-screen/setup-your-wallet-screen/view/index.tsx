@@ -6,14 +6,14 @@ import React from 'react';
 import { SetupYourWalletStyles as styles } from './styles';
 import SetupYourWalletForm from './SetupYourWalletForm';
 import WalletDocument from './WalletDocument';
-import useSetupYourWalletViewModels from '../viewmodel/useSetupYourWalletViewModels';
+import useSetupYourWalletViewModel from '../viewmodel/useSetupYourWalletViewModel';
 
 /**Components */
-import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
+import { ContentLayout } from '@layout';
 
 /**Main Export */
 const SetupYourWalletScreen: React.FC = () => {
-    const walletHook = useSetupYourWalletViewModels();
+    const walletHook = useSetupYourWalletViewModel();
     const {
         isWalletFormFill,
         headerContent,

@@ -9,9 +9,9 @@ import {
 import { DocumentDataType } from '@features/retailer/stack-screen/details-screen/model/documentReview.model';
 
 /**Hooks */
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useScrollHandler } from '@hooks';
 
-/**Liabary */
+/**Library */
 import { useFocusEffect } from '@react-navigation/native';
 
 /**Context */
@@ -22,7 +22,7 @@ import { useWallet } from '@store/wallet/wallet.selector';
 import {
     useGetSingleDocument,
     useGetUserInformation,
-} from '@services/content/user-profile/userProfile.query';
+} from '../api/details.query';
 import { useWalletInfo } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
 
 /**Main export  */

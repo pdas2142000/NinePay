@@ -2,23 +2,23 @@
     "extends": "@react-native/typescript-config",
     "compilerOptions": {
         "types": ["jest"],
-        "baseUrl": ".",
         "paths": {
             "@assets/*": ["./src/assets/*"],
             "@images/*": ["./src/assets/images/*"],
             "@svgs/*": ["./src/assets/svgs/*"],
             "@comp/*": ["./src/components/common/*"],
-            "@layout/*": ["./src/components/layout/*"],
-            "@hooks/*": ["./src/hooks/*"],
+            "@layout": ["./src/components/layout/index.ts"],
+            "@mediaPreview": ["./src/components/media-preview/index.ts"],
+            "@hooks": ["./src/hooks/index.ts"],
+            "@utils": ["./src/utils/index.ts"],
+            "@utils/*": ["./src/utils/*"],
+            "@navigation/*": ["./src/navigation/*"],
             "@features/*": ["./src/features/*"],
-            "@models/*": ["./src/models/*"],
-            "@context/*": ["./src/context/*"],
             "@core/*": ["./src/core/*"],
-            "@formsField/*": ["./src/components/forms/fields/*"],
-            "@services/*": ["./src/services/*"],
+            "@theme": ["./src/core/theme/index.ts"],
+            "@formFields": ["./src/components/form-fields/index.ts"],
             "@store/*": ["./src/store/*"]
-        },
-        "ignoreDeprecations": "6.0"
+        }
     },
     "include": ["**/*.ts", "**/*.tsx"],
     "exclude": ["**/node_modules", "**/Pods"]

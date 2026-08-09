@@ -3,17 +3,17 @@ import React from 'react';
 import { Linking, Text, TouchableOpacity, View } from 'react-native';
 
 /**Local Import */
-import { formatDate, formatWithCommas } from '../../../../../utils';
+import { formatDate, formatWithCommas } from '@utils';
 import { AccountInfoRowProps } from '../model/transactionHistory.model';
 import useTransactionHistoryViewModel from '../viewmodel/useTransactionHistoryViewModel';
 
 /**Components */
-import ImageBox from '@comp/image-box/ImageBox';
-import ContentLayout from '@layout/content-layout/ContentLayout';
+import ImageBox from '@comp/image-box';
+import { ContentLayout } from '@layout';
 
 /**Styles */
-import { colors, IconProps, ms } from '../../../../../theme';
-import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
+import { colors, IconProps, ms } from '@theme';
+import AnimatedLottie from '@comp/animated-lottie';
 import { TransactionHistoryScreenStyles as styles } from './styles';
 
 /**Icon */
@@ -124,7 +124,7 @@ const TransactionHistoryScreen: React.FC = () => {
                         {!isCapturing && (
                             <View style={styles.np_overlay}>
                                 <AnimatedLottie
-                                    source={require('../../../../../assets/animation/celebration.json')}
+                                    source={require('../../../../../assets/animations/celebration.json')}
                                 />
                             </View>
                         )}
@@ -251,7 +251,7 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                     isRemarks && styles.np_remarks_container,
                 ]}
             >
-                <Text style={styles.np_status_lable}>{item.label}</Text>
+                <Text style={styles.np_status_label}>{item.label}</Text>
                 <Text
                     style={[
                         styles.np_status_value,

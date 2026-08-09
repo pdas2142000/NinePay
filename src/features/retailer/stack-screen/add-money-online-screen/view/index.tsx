@@ -5,23 +5,23 @@ import { Text, View } from 'react-native';
 /**Local Import */
 import QuickWithdraw from './QuickWithdraw';
 import { OnlineAmountBuilder } from '../builder/add-money-online.builder';
-import AddMoneyOnlineViewModel from '../viewmodel/addMoneyOnlineViewModel';
+import useAddMoneyOnlineViewModel from '../viewmodel/useAddMoneyOnlineViewModel';
 
 /**Components */
-import Button from '@comp/button/Button';
-import WalletBanner from '@comp/wallet-banner/WalletBanner';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import AmountInputForm from '@formsField/amount-input-form/AmountInputForm';
+import Button from '@comp/button';
+import WalletBanner from '@comp/wallet-banner';
+import { ContentLayout } from '@layout';
+import { AmountInputForm } from '@formFields';
 
 /**Styles */
 import { AddMoneyOnlineStyles as styles } from './styles';
-import { colors, IconProps, ms } from '../../../../../theme';
+import { colors, IconProps, ms } from '@theme';
 
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
-import LockOutline from '@svgs/lock_out.svg';
+import LockOutline from '@svgs/lock-out.svg';
 import ShieldCheck from '@svgs/shield-check.svg';
-import InfoBanner from '@comp/info-banner/InfoBanner';
+import InfoBanner from '@comp/info-banner';
 
 /**Main Export */
 const AddMoneyOnline: React.FC = () => {
@@ -36,7 +36,7 @@ const AddMoneyOnline: React.FC = () => {
         amount,
         onSubmit,
         isAirpayInitialPending,
-    } = AddMoneyOnlineViewModel();
+    } = useAddMoneyOnlineViewModel();
 
     return (
         <ContentLayout

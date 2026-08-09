@@ -1,10 +1,10 @@
 import React from 'react';
-import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
-import ListItem from '@comp/list-item/ListItem';
-import { navigate } from '../../../../../../navigation/navigationService';
-import ListItemData from '@comp/listItem-data/ListItemData';
-import { formatDate, formatText } from '../../../../../../utils';
-import PluseButton from '@comp/pluse-button/PluseButton';
+import { AnimatedFlatList } from '@comp/animated-list';
+import ListItem from '@comp/list-item';
+import { navigate } from '@navigation/navigationService';
+import ListItemData from '@comp/list-item-data';
+import { formatDate, formatText } from '@utils';
+import PulseButton from '@comp/pulse-button';
 import { RequestListDataProps } from '../../model/trackRequestSingle.model';
 
 const RequestListData: React.FC<RequestListDataProps> = ({
@@ -46,7 +46,7 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                                         item?.paymentMode ??
                                         item?.chmod,
                                 ).toUpperCase(),
-                                discription: formatText(
+                                description: formatText(
                                     item?.subCategory ??
                                         item?.customeRechargeRequestId ??
                                         item?.orderId,
@@ -57,7 +57,7 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                                 ),
                             }}
                         >
-                            <PluseButton
+                            <PulseButton
                                 {...{
                                     color: getStatusColor(
                                         item?.status ??

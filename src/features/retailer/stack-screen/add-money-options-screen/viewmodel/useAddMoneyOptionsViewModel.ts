@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useScrollHandler } from '@hooks';
 import AddMoneyOnlineIcon from '@svgs/wallet/add-money.svg';
-import DepositeIcon from '@svgs/dmt.svg';
-import { navigate } from '../../../../../navigation/navigationService';
+import DepositIcon from '@svgs/dmt.svg';
+import { navigate } from '@navigation/navigationService';
 import { useGetAllOwnerBank } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
 import { BankAccountResponseType } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
 import Clipboard from '@react-native-clipboard/clipboard';
@@ -23,7 +23,7 @@ type modalType =
     | 'SHOW_QR'
     | 'NINEPAY_BANK';
 
-const useAddMOneyOptionsViewModel = () => {
+const useAddMoneyOptionsViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
 
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
@@ -86,7 +86,7 @@ const useAddMOneyOptionsViewModel = () => {
             id: 'cash',
             title: 'Add Money Offline',
             description: 'How to use',
-            Icon: DepositeIcon,
+            Icon: DepositIcon,
             onPress: () => openModal('MANUAL', 'Deposit Cash & Add to Wallet'),
             optionClick: () => {
                 navigate('DepositCashAddToWalletScreen');
@@ -121,4 +121,4 @@ const useAddMOneyOptionsViewModel = () => {
     };
 };
 
-export default useAddMOneyOptionsViewModel;
+export default useAddMoneyOptionsViewModel;

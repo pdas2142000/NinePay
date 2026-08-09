@@ -16,11 +16,11 @@ import {
     goBack,
     navigate,
     RootStackParamList,
-} from '../../../navigation/navigationService';
+} from '@navigation/navigationService';
 
 /** Icons */
 import LeftIcon from '@svgs/left.svg';
-import { colors, IconProps } from '../../../theme';
+import { colors, IconProps } from '@theme';
 
 /*Types*/
 interface AuthLayoutProps {
@@ -57,7 +57,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                     <View style={{ flexGrow: 1 }}>
                         <View style={styles.np_image_box}>
                             <Image
-                                source={require('@images/Logo.png')}
+                                source={require('@images/logo.png')}
                                 style={styles.np_image}
                             />
                         </View>

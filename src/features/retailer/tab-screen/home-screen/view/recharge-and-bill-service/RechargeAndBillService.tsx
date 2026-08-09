@@ -3,8 +3,8 @@ import { View, Text } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { RechargeAndBillServiceStyles as styles } from './RechargeAndBillServiceStyles';
-import ServiceCardButton from '../../../../../../components/common/service-card-button/ServiceCardButton';
+import { RechargeAndBillServiceStyles as styles } from './styles';
+import ServiceCardButton from '@comp/service-card-button';
 
 /**Icons */
 import { RechargeAndBillServiceData } from '../../helper/home.helper';

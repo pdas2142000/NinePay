@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms } from '../../../theme';
+import { colors, fonts, ms } from '@theme';
 
 export const InfoBoxStyles = StyleSheet.create({
     np_info_label: {

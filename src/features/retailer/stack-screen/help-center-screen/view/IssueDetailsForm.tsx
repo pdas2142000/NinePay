@@ -9,9 +9,8 @@ import { IssueDetailsFormProps } from '../model/helpCenter.model';
 import { HelpCenterBuilder } from '../builder/help-center.builder';
 
 /**Components */
-import Button from '@comp/button/Button';
-import { InputForm } from '../../../../../components/forms/fields';
-import DropdownForm from '@formsField/dropdown-form/DropdownForm';
+import Button from '@comp/button';
+import { DropdownForm, InputForm } from '@formFields';
 
 /** Main Export */
 const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({

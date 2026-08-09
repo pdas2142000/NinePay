@@ -4,10 +4,10 @@ import React from 'react';
 
 /**Local Import*/
 import { SelectionListStyles as styles } from './styles';
-import { colors, IconProps } from '../../../theme';
+import { colors, IconProps } from '@theme';
 
 /**Components */
-import ImageBox from '@comp/image-box/ImageBox';
+import ImageBox from '@comp/image-box';
 
 /**Icons */
 import CheckCircle from '@svgs/check-circle.svg';

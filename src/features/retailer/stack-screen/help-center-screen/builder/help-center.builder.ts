@@ -1,13 +1,13 @@
 import { Control } from 'react-hook-form';
 import CategoryIcon from '@svgs/category.svg';
-import PhotoIcon from '@svgs/help-centre/photo.svg';
-import VideoIcon from '@svgs/help-centre/video.svg';
-import MicIcon from '@svgs/help-centre/mic.svg';
+import PhotoIcon from '@svgs/help-center/photo.svg';
+import VideoIcon from '@svgs/help-center/video.svg';
+import MicIcon from '@svgs/help-center/mic.svg';
 import UploadIcon from '@svgs/upload.svg';
 
 import {
     DropdownItem,
-    HelpCenterAttachementBuilderItem,
+    HelpCenterAttachmentBuilderItem,
     HelpCenterBuilderItem,
     IssueDetailsFormValues,
 } from '../model/helpCenter.model';
@@ -52,9 +52,9 @@ export const HelpCenterBuilder = (
     ];
 };
 
-export const HelpCenterAttachementBuilder = (
+export const HelpCenterAttachmentBuilder = (
     control: Control<any>,
-): HelpCenterAttachementBuilderItem[] => {
+): HelpCenterAttachmentBuilderItem[] => {
     return [
         {
             name: 'image',
@@ -87,7 +87,7 @@ export const HelpCenterAttachementBuilder = (
         {
             name: 'audio',
             parent: 'help_center_attachments',
-            type: 'recoding',
+            type: 'recording',
             label: true,
             placeholder: true,
             control: control,

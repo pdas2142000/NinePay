@@ -2,12 +2,12 @@
 
 /** Local Imports */
 import { ServiceRequestType } from '@features/retailer/stack-screen/track-request-screen/model/trackRequest.model';
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useScrollHandler } from '@hooks';
 
 /**Icons */
 import AepsIcon from '@svgs/aeps.svg';
 import DmtIcon from '@svgs/dmt.svg';
-import { navigate } from '../../../../../navigation/navigationService';
+import { navigate } from '@navigation/navigationService';
 
 const useHistoryScreenViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();

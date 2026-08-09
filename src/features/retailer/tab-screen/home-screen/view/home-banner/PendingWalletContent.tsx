@@ -3,19 +3,19 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { HomeBannerStyles as styles } from './HomeBannerStyles';
-import { colors, IconProps } from '../../../../../../theme';
-import { navigate } from '../../../../../../navigation/navigationService';
+import { HomeBannerStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
+import { navigate } from '@navigation/navigationService';
 import { PendingWalletContentProps } from '../../model/home.model';
 
 /**Components */
-import AnimateView from '@comp/animate-view/AnimateView';
+import AnimateView from '@comp/animate-view';
 
 /**Icons */
 import LanguageIcon from '@svgs/language.svg';
-import NotificaltionIcon from '@svgs/bell.svg';
+import NotificationIcon from '@svgs/bell.svg';
 import WalletIcon from '@svgs/wallet.svg';
-import UploadDocumentIcon from '@svgs/upload_document.svg';
+import UploadDocumentIcon from '@svgs/document-fill.svg';
 
 /**Context */
 import { useWallet } from '@store/wallet/wallet.selector';
@@ -44,7 +44,7 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                     activeOpacity={0.8}
                     style={styles.np_btn_box}
                 >
-                    <NotificaltionIcon
+                    <NotificationIcon
                         {...IconProps(18)}
                         fill={colors.np_white}
                     />

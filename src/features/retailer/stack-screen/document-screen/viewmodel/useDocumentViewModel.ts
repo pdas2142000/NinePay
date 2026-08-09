@@ -1,4 +1,4 @@
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useScrollHandler } from '@hooks';
 import { DocumentInfo } from '../model/document.model';
 import DocumentIcon from '@svgs/document-fill.svg';
 

@@ -3,7 +3,7 @@ import { View, Text } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { colors, IconProps } from '../../../../../theme';
+import { colors, IconProps } from '@theme';
 import { listItemDataProps } from '../model/contactUs.model';
 import { ContactUsScreenStyles as styles } from './styles';
 

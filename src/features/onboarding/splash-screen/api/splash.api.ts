@@ -1,5 +1,5 @@
 /** Local Import */
-import { makeRequest } from '@comp/make-request/MakeRequest';
+import { makeRequest } from '@core/network/makeRequest';
 import { CompanyDocumentsResponse, } from '../model/splashScreen.model';
 
 /** Company branding images service */

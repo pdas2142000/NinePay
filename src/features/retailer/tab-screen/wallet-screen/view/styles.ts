@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms, spacing } from '../../../../../theme';
+import { colors, fonts, ms, spacing } from '@theme';
 
 export const WalletScreenStyles = StyleSheet.create({
     np_container: {

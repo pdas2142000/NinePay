@@ -7,15 +7,15 @@ import { HomeScreenStyles as styles } from './styles';
 import BankingServices from './banking-services/BankingServices';
 import RechargeAndBillService from './recharge-and-bill-service/RechargeAndBillService';
 import PopularServices from './popular-services/PopularServices';
-import AppFooter from '../../../../../components/common/app-footer/AppFooter';
+import AppFooter from '@comp/app-footer';
 
 /**Components */
-import AnimateView from '@comp/animate-view/AnimateView';
+import AnimateView from '@comp/animate-view';
 
-/**Liabarys */
-import useHomeViewModels from '../viewmodel/useHomeViewModels';
+/**Libraries */
+import useHomeViewModel from '../viewmodel/useHomeViewModel';
 import HomeBanner from './home-banner/HomeBanner';
-import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
+import { ContentLayout } from '@layout';
 import { HomeSkeleton } from './HomeSkeleton';
 
 /**Main export */
@@ -29,7 +29,7 @@ const HomeScreen: React.FC = () => {
         onRefresh,
         DashboardLoading,
         homeBannerData,
-    } = useHomeViewModels();
+    } = useHomeViewModel();
 
     return (
         <ContentLayout

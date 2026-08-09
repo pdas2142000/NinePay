@@ -1,4 +1,4 @@
-import useScrollHandler from '@hooks/useScrollHandler';
+import { usePullToRefresh, useScrollHandler } from '@hooks';
 import {
     attachmentDataType,
     TrackDetailsRouteProp,
@@ -13,16 +13,15 @@ import {
 } from '../api/trackDetails.query';
 
 /**Icons */
-import PhotoIcon from '@svgs/help-centre/photo.svg';
-import VideoIcon from '@svgs/help-centre/video.svg';
-import MicIcon from '@svgs/help-centre/mic.svg';
-import { formatFileSize } from '../../../../../utils';
-import { colors } from '../../../../../theme';
-import { usePullToRefresh } from '@hooks/usePullToRefresh';
-import { navigate } from '../../../../../navigation/navigationService';
+import PhotoIcon from '@svgs/help-center/photo.svg';
+import VideoIcon from '@svgs/help-center/video.svg';
+import MicIcon from '@svgs/help-center/mic.svg';
+import { formatFileSize } from '@utils';
+import { colors } from '@theme';
+import { navigate } from '@navigation/navigationService';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
-const useTrackDetailsViewmodel = () => {
+const useTrackDetailsViewModel = () => {
     const route = useRoute<TrackDetailsRouteProp>();
     const { id, ref, type, backToProfile, headerType } = route.params;
     const navigation = useNavigation<any>();
@@ -250,4 +249,4 @@ const useTrackDetailsViewmodel = () => {
     };
 };
 
-export default useTrackDetailsViewmodel;
+export default useTrackDetailsViewModel;

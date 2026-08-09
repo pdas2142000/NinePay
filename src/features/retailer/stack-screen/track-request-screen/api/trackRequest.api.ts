@@ -1,11 +1,11 @@
-import { makeRequest } from '@comp/make-request/MakeRequest';
+import { makeRequest } from '@core/network/makeRequest';
 import {
     RechargeRequestResponse,
     SupportTicketListResponse,
     TrackRequestFilterData,
     WithdrawRequestResponse,
 } from '@features/retailer/stack-screen/track-request-screen/model/trackRequestFilter.model';
-import { formatDate } from '../../../../../utils';
+import { formatDate } from '@utils';
 import {
     RechargeRequestDetailsResponse,
     // RechargeRequestDetailsResponse,

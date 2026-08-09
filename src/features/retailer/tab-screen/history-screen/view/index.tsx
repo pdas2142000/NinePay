@@ -7,15 +7,15 @@ import { HistoryScreenStyles as styles } from './styles';
 import useHistoryScreenViewModel from '../viewmodel/useHistoryScreenViewModel';
 
 /**Components */
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import { colors, IconProps } from '../../../../../theme';
+import { ContentLayout } from '@layout';
+import { colors, IconProps } from '@theme';
 /**Icons */
 import RightIcon from '@svgs/angle-right.svg';
 import {
     listItemDataProps,
     ServiceRequestType,
 } from '@features/retailer/stack-screen/track-request-screen/model/trackRequest.model';
-import ListItem from '@comp/list-item/ListItem';
+import ListItem from '@comp/list-item';
 
 /**Main Export */
 const HistoryScreen: React.FC = () => {

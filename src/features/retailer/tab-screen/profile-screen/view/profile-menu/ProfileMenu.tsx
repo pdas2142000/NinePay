@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
-import { colors, IconProps } from '../../../../../../theme';
+import { colors, IconProps } from '@theme';
 import { ProfileMenuStyles as styles } from './styles';
 import RightIcon from '@svgs/angle-right.svg';
 import {
@@ -8,7 +8,7 @@ import {
     ProfileMenuProps,
 } from '../../model/profile.model';
 import { useBiometric } from '@store/biometric/biometric.selector';
-import ToggleSwitch from '@comp/toggle-switch/ToggleSwitch';
+import ToggleSwitch from '@comp/toggle-switch';
 
 const ProfileMenu: React.FC<ProfileMenuProps> = ({
     Data,

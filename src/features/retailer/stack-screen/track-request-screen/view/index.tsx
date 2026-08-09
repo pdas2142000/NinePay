@@ -10,11 +10,11 @@ import {
 import useTrackRequestViewModel from '../viewmodel/useTrackRequestViewModel';
 
 /**Components */
-import ListItem from '@comp/list-item/ListItem';
-import ContentLayout from '@layout/content-layout/ContentLayout';
+import ListItem from '@comp/list-item';
+import { ContentLayout } from '@layout';
 
 /**Styles */
-import { colors, IconProps } from '../../../../../theme';
+import { colors, IconProps } from '@theme';
 import { TrackRequestScreenStyles as styles } from './styles';
 
 /**Icons */

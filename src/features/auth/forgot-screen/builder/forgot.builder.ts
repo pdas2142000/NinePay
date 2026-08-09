@@ -1,7 +1,7 @@
 /*Icons*/
 import UserIdIcon from '@svgs/user-id.svg';
 
-/** Liabary */
+/** Library */
 import { Control } from 'react-hook-form';
 
 /** Local Import */

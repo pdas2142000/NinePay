@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, ms, spacing } from '../../../../../theme';
+import { colors, ms, spacing } from '@theme';
 
 export const HomeScreenStyles = StyleSheet.create({
     np_container: {

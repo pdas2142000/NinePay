@@ -1,7 +1,7 @@
-import { makeRequest } from '@comp/make-request/MakeRequest';
+import { makeRequest } from '@core/network/makeRequest';
 import { TransactionHistoryResponse } from '../model/walletHistory.model';
 import { FilterData } from '../model/historyFilter.model';
-import { formatDate } from '../../../../../utils';
+import { formatDate } from '@utils';
 
 export const walletHistoryApi = async (
     userId: string,

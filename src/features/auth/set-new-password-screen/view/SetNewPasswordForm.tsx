@@ -3,18 +3,18 @@ import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 /*Local Import*/
-import { InputForm } from '@formsField/index';
-import { goBack } from '../../../../navigation/navigationService';
+import { InputForm } from '@formFields';
+import { goBack } from '@navigation/navigationService';
 import { SetNewPasswordBuilder } from '../builder/set-new-password.builder';
 import useSetNewPasswordViewModel from '../viewmodel/useSetNewPasswordViewModel';
 import { SetNewPasswordFormProps } from '../model/setNewPassword.model';
 
 /**Components */
-import Button from '@comp/button/Button';
-import StatusButton from '@comp/status-button/StatusButton';
+import Button from '@comp/button';
+import StatusButton from '@comp/status-button';
 
 /**Styles */
-import { colors, ms } from '../../../../theme';
+import { colors, ms } from '@theme';
 import { SetNewPasswordFormStyles as styles } from './styles';
 
 /**Main Export */

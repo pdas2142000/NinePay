@@ -1,0 +1,26 @@
+import { View, Text, ViewStyle, StyleProp } from 'react-native';
+import React from 'react';
+import { NotFoundStyles as styles } from './styles';
+import AnimatedLottie from '@comp/animated-lottie';
+
+interface NotFoundProps {
+    title?: string;
+    containerStyle?: StyleProp<ViewStyle>;
+}
+
+const NotFound: React.FC<NotFoundProps> = ({ title, containerStyle }) => {
+    return (
+        <View style={[styles.np_container, containerStyle]}>
+            <View style={styles.np_anim_box}>
+                <AnimatedLottie
+                    {...{
+                        source: require('../../../assets/animations/not-found.json'),
+                    }}
+                />
+            </View>
+            <Text style={styles.np_text}>{title ?? 'Data not found'}</Text>
+        </View>
+    );
+};
+
+export default NotFound;

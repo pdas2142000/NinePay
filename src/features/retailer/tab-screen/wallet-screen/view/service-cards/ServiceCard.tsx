@@ -4,8 +4,8 @@ import React from 'react';
 
 /**Local Import */
 import { WalletScreenStyles as styles } from '../styles';
-import { colors, IconProps } from '../../../../../../theme';
-import { formatWithCommas } from '../../../../../../utils/formatWithCommas';
+import { colors, IconProps } from '@theme';
+import { formatWithCommas } from '@utils';
 
 /**Icons*/
 import WalletBalance from '@svgs/wallet/payout-balance.svg';
@@ -13,7 +13,7 @@ import RupeeIcon from '@svgs/rupee.svg';
 import LockIcon from '@svgs/lock.svg';
 
 /**Components */
-import Pulse from '../../../../../../components/common/pluse/Pluse';
+import Pulse from '@comp/pulse';
 
 /**Context */
 import { useWallet } from '@store/wallet/wallet.selector';

@@ -3,19 +3,19 @@ import React from 'react';
 import { View } from 'react-native';
 
 /**Local Import */
-import useAirPayWebviewViewModel from '../../viewmodel/airpayWebviewViewModel';
+import useAirpayWebViewViewModel from '../../viewmodel/useAirpayWebViewViewModel';
 
 /**Component */
-import ActionModal from '@comp/action-modal/ActionModal';
-import ActionInfo from '@comp/action-info/ActionInfo';
+import ActionModal from '@comp/action-modal';
+import ActionInfo from '@comp/action-info';
 
-/**Liabary */
+/**Library */
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 
 /**Styles */
 import { AirpayWebViewstyles as styles } from './styles';
-import { airpayInjectedScript } from '../../viewmodel/InjectedScript';
+import { airpayInjectedScript } from '../../viewmodel/injectedScript';
 
 /**Main Export */
 const AirpayWebview: React.FC = () => {
@@ -26,7 +26,7 @@ const AirpayWebview: React.FC = () => {
         backHanddleModel,
         setBackHanddleModel,
         onClosePayment,
-    } = useAirPayWebviewViewModel();
+    } = useAirpayWebViewViewModel();
 
     return (
         <SafeAreaView style={styles.container}>

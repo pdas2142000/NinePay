@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms } from '../../../../theme';
+import { colors, fonts, ms } from '@theme';
 
 export const SetNewPasswordFormStyles = StyleSheet.create({
     np_resend_box: {

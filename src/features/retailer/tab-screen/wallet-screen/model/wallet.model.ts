@@ -1,4 +1,4 @@
-import { PickerType } from '@comp/custom-date-picker/CustomDatePicker';
+import { PickerType } from '@comp/custom-date-picker';
 import { Control } from 'react-hook-form';
 import { KeyboardTypeOptions } from 'react-native';
 

@@ -1,4 +1,4 @@
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useScrollHandler } from '@hooks';
 
 /**
  * Owns the scroll state for the Services tab. Keeping it in a viewmodel makes

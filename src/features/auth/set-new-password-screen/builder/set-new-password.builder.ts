@@ -5,7 +5,7 @@ import { KeyboardTypeOptions } from 'react-native';
 import OtpIcon from '@svgs/otp.svg';
 import PasswordIcon from '@svgs/password.svg';
 
-/** Liabary */
+/** Library */
 import { Control } from 'react-hook-form';
 
 /**Local Import */

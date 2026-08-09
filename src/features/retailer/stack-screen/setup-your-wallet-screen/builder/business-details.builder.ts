@@ -10,7 +10,7 @@ import {
     SetupYourWalletFormValue,
 } from '../model/setupYourWallet.model';
 
-/** Liabary */
+/** Library */
 import { Control } from 'react-hook-form';
 
 /**Main Export */

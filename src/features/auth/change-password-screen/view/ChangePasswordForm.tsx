@@ -3,15 +3,15 @@ import React from 'react';
 import { View } from 'react-native';
 
 /*Local Import*/
-import ActionModal from '@comp/action-modal/ActionModal';
+import ActionModal from '@comp/action-modal';
 import { ChangePasswordBuilder } from '../builder/change-password.builder';
 import useChangePasswordViewModel from '../viewmodel/useChangePasswordViewModel';
 import { ChangePasswordFormProps } from '../model/changePassword.model';
 
 /**Components */
 import OtpScreen from '../../otp-screen/view';
-import Button from '@comp/button/Button';
-import { InputForm } from '@formsField/input-form/InputForm';
+import Button from '@comp/button';
+import { InputForm } from '@formFields';
 
 /*Main export*/
 const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({

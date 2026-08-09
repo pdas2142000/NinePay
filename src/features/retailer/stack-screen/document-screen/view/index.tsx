@@ -6,13 +6,13 @@ import { TouchableOpacity, View } from 'react-native';
 import useDocumentViewModel from '../viewmodel/useDocumentViewModel';
 
 /**Components */
-import ListItem from '@comp/list-item/ListItem';
-import ListItemData from '@comp/listItem-data/ListItemData';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
+import ListItem from '@comp/list-item';
+import ListItemData from '@comp/list-item-data';
+import { ContentLayout } from '@layout';
+import { AnimatedFlatList } from '@comp/animated-list';
 
 /**Styles */
-import { colors, IconProps } from '../../../../../theme';
+import { colors, IconProps } from '@theme';
 import { DocumentScreenStyles as styles } from './styles';
 
 /**Icons */

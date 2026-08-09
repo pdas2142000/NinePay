@@ -1,7 +1,7 @@
 /** React Imports */
 import { useState } from 'react';
 
-/** Liabary*/
+/** Library*/
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
@@ -13,11 +13,11 @@ import {
     useDepositRecipt,
     useGetAllOwnerBank,
 } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
-import { handleApiError } from '../../../../../utils/handleApiError';
-import { navigate } from '../../../../../navigation/navigationService';
+import { handleApiError } from '@utils';
+import { navigate } from '@navigation/navigationService';
 
 /**Hooks */
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useInvalidateQueries, useScrollHandler } from '@hooks';
 
 /**Types */
 import {
@@ -30,7 +30,6 @@ import {
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
-import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
 import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 
 /**Main Export */

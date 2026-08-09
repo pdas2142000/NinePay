@@ -8,8 +8,8 @@ import { ContactOptionType } from '../model/contactUs.model';
 import useContactUsViewModel from '../viewmodel/useContactUsViewModel';
 
 /**Components */
-import ListItem from '@comp/list-item/ListItem';
-import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
+import ListItem from '@comp/list-item';
+import { ContentLayout } from '@layout';
 
 /**Styles */
 import { ContactUsScreenStyles as styles } from './styles';

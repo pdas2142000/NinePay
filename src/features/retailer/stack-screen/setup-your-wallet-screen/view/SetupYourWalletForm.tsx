@@ -4,19 +4,19 @@ import React from 'react';
 
 /**Local Import */
 import { SetupYourWalletStyles as styles } from './styles';
-import { InputForm } from '@formsField/input-form/InputForm';
+import { InputForm } from '@formFields';
 import {
     BusinessAccountDetailsBuilder,
     BusinessAddressDetailsBuilder,
     BusinessGstBuilder,
 } from '../builder/business-details.builder';
-import { colors, IconProps, ms } from '../../../../../theme';
+import { colors, IconProps, ms } from '@theme';
 
 /**Components */
-import ToggleSwitch from '@comp/toggle-switch/ToggleSwitch';
-// import InfoBanner from '@comp/info-banner/InfoBanner';
-import Button from '@comp/button/Button';
-import ActionModal from '@comp/action-modal/ActionModal';
+import ToggleSwitch from '@comp/toggle-switch';
+// import InfoBanner from '@comp/info-banner';
+import Button from '@comp/button';
+import ActionModal from '@comp/action-modal';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';

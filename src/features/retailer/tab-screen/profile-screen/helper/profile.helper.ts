@@ -6,8 +6,8 @@ import { Linking } from 'react-native';
 /**
  * Local Imports
  */
-import { ms } from '../../../../../theme';
-import { navigate } from '../../../../../navigation/navigationService';
+import { ms } from '@theme';
+import { navigate } from '@navigation/navigationService';
 
 /**
  * Icons
@@ -17,7 +17,7 @@ import LockIcon from '@svgs/lock.svg';
 import ProfileDetailsIcon from '@svgs/user-gear.svg';
 import HelpCenterIcon from '@svgs/user-headset.svg';
 import ContactUsIcon from '@svgs/phone-call.svg';
-import TicketIcon from '@svgs/help-centre/ticket.svg';
+import TicketIcon from '@svgs/help-center/ticket.svg';
 import PrivacyPolicyIcon from '@svgs/privacy-policy.svg';
 import RefundIcon from '@svgs/refund.svg';
 import TermsCheckIcon from '@svgs/terms-check.svg';

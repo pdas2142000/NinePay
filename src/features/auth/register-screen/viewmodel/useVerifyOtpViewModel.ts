@@ -2,11 +2,11 @@
 
 /*Local Import */
 import { OtpSchema } from '../../shared/schema/otp.schema';
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useScrollHandler } from '@hooks';
 import { OtpFormValues } from '../../otp-screen/model/otp.model';
 import useOtpAutoFill from '../../shared/useOtpAutoFill';
 import { useToast } from '@store/toast/toast.selector';
-import { goBack, replace } from '../../../../navigation/navigationService';
+import { goBack, replace } from '@navigation/navigationService';
 import { useAuthActions } from '../../../../store/auth/auth.selector';
 
 /**Liabaries */

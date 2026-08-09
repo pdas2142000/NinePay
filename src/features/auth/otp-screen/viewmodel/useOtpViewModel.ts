@@ -2,15 +2,13 @@
 import { useEffect, useMemo, useState } from 'react';
 
 /**Local Imports */
-import { maskPhoneNumber } from '../../../../utils/maskPhone';
+import { combineLoading, handleApiError, maskPhoneNumber } from '@utils';
 import { OtpSchema } from '../../shared/schema/otp.schema';
 import {
     OtpFormValues,
     OtpScreenProps,
     RegisterDeviceRequest,
 } from '../model/otp.model';
-import { handleApiError } from '../../../../utils/handleApiError';
-import combineLoading from '../../../../utils/combineLoading';
 import useOtpAutoFill from '../../shared/useOtpAutoFill';
 
 /**Context */
@@ -19,7 +17,7 @@ import { DecodedUser } from '@store/auth-session/authSession.type';
 import { useToast } from '@store/toast/toast.selector';
 import { useAuthOtp } from '@store/auth-otp/authOtp.selector';
 
-/** Liabary*/
+/** Library*/
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 import DeviceInfo from 'react-native-device-info';

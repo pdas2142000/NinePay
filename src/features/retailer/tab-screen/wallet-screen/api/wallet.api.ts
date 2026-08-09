@@ -1,4 +1,4 @@
-import { makeRequest } from '@comp/make-request/MakeRequest';
+import { makeRequest } from '@core/network/makeRequest';
 import { RechargeRequestResponse } from '@features/retailer/stack-screen/track-request-screen/model/trackRequestFilter.model';
 import { OnlineTopupHistoryResponse } from '@features/retailer/stack-screen/transaction-history-screen/model/transactionHistory.model';
 import {

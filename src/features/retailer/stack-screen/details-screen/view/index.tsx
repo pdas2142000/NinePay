@@ -9,14 +9,14 @@ import useDetailsViewModel from '../viewmodel/useDetailsViewModel';
 import ShopDetails from './shop-details/ShopDetails';
 
 /**Components */
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import ToggleButton from '@comp/toggle-button/ToggleButton';
-import ActionModal from '@comp/action-modal/ActionModal';
-import PreviewImageBox from '../../../../../components/modal-content/preview-image-box/PreviewImageBox';
+import { ContentLayout } from '@layout';
+import ToggleButton from '@comp/toggle-button';
+import ActionModal from '@comp/action-modal';
+import { PreviewImageBox } from '@mediaPreview';
 import DetailsSkeleton from './details-skeleton/DetailsSkeleton';
-import NotFound from '@comp/not-found/NotFound';
-import DataStateWrapper from '@comp/view-state/ViewState';
-import { formatText } from '../../../../../utils';
+import NotFound from '@comp/not-found';
+import DataStateWrapper from '@comp/view-state';
+import { formatText } from '@utils';
 
 const DetailsScreen: React.FC = () => {
     const {

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms } from '../../../theme';
+import { colors, fonts, ms } from '@theme';
 
 export const AppFooterStyles = StyleSheet.create({
     np_footer_container: {

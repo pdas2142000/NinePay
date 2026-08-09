@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react';
 import { VerificationFieldsSchema } from '../schema/register.schema';
 import { useToast } from '@store/toast/toast.selector';
 import { useAuthStore } from '../../../../store/auth/auth.store';
-import { handleApiError, maskPhoneNumber } from '../../../../utils';
-import { navigate } from '../../../../navigation/navigationService';
+import { handleApiError, maskPhoneNumber } from '@utils';
+import { navigate } from '@navigation/navigationService';
 import { useAuthActions } from '../../../../store/auth/auth.selector';
 import {
     VarificationFormValues,
@@ -19,10 +19,10 @@ import {
     usePanVerify,
 } from '../api/register.query';
 
-/**Liabary */
+/**Library */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useScrollHandler } from '@hooks';
 
 /**
  * Coordinates registration identity verification. It validates one field at a

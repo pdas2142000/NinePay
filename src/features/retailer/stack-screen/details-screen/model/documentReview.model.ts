@@ -8,7 +8,7 @@ export interface DocumentReviewProps {
 export type ModalType = 'review' | 'terms' | '';
 
 export interface DocumentDataType {
-    lable: string;
+    label: string;
     image: ImageSourcePropType;
     reviewImage: ImageSourcePropType;
     documentId?: string;

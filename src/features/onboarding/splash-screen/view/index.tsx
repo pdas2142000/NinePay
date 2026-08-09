@@ -7,7 +7,7 @@ import Animated from 'react-native-reanimated';
 import useSplashViewModel from '../viewmodel/useSplashViewModel';
 
 /*Components*/
-import ImageBox from '@comp/image-box/ImageBox';
+import ImageBox from '@comp/image-box';
 
 /** Styles */
 import { splashScreenStyles as styles } from './styles';
@@ -21,7 +21,7 @@ const SplashScreen: React.FC = () => {
         <View style={styles.np_container}>
             <Animated.View style={[styles.np_logo_box, animatedLogoStyle]}>
                 <ImageBox
-                    source={splashImage?.url ?? require('@images/Logo.png')}
+                    source={splashImage?.url ?? require('@images/logo.png')}
                     resizeMode="contain"
                 />
             </Animated.View>

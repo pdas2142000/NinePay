@@ -1,5 +1,5 @@
 import { WalletDetailsResponse } from '@store/wallet/wallet.type';
-import { makeRequest } from '@comp/make-request/MakeRequest';
+import { makeRequest } from '@core/network/makeRequest';
 import { homeBannerResponse } from '../model/home.model';
 
 export const WalletStatus = async (

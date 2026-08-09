@@ -1,16 +1,16 @@
 import React from 'react';
 import useTrackRequestSingleScreenViewModel from '../viewmodel/useTrackRequestSingleScreenViewModel';
-import ContentLayout from '@layout/content-layout/ContentLayout';
+import { ContentLayout } from '@layout';
 import { TrackRequestSingleScreenStyles as styles } from './styles';
 import RequestListData from './request-list-data/RequestListData';
-import DataStateWrapper from '@comp/view-state/ViewState';
+import DataStateWrapper from '@comp/view-state';
 import TicketListSkeleton from '../../track-request-screen/view/ticket-request-skeleton/TicketRequestSkeleton';
-import NotFound from '@comp/not-found/NotFound';
-import InternalError from '@comp/internal-error/InternalError';
+import NotFound from '@comp/not-found';
+import InternalError from '@comp/internal-error';
 import { RequestTabType } from '../model/trackRequestSingle.model';
 import { View } from 'react-native';
-import ListHeader from '@comp/list-header/ListHeader';
-import { navigate } from '../../../../../navigation/navigationService';
+import ListHeader from '@comp/list-header';
+import { navigate } from '@navigation/navigationService';
 
 const TrackRequestSingleScreen: React.FC = () => {
     const {

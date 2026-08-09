@@ -1,4 +1,4 @@
-import { makeRequest } from '@comp/make-request/MakeRequest';
+import { makeRequest } from '@core/network/makeRequest';
 import { LoginFormValues, LoginResponseType } from '../model/login.model';
 
 /** Authenticates a user with their login credentials. */

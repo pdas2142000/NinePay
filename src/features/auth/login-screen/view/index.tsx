@@ -5,7 +5,7 @@ import React from 'react';
 import LoginForm from './LoginForm';
 
 /**Components */
-import AuthLayout from '@layout/auth-layout';
+import { AuthLayout } from '@layout';
 
 /*Main export*/
 const LoginScreen: React.FC = () => {

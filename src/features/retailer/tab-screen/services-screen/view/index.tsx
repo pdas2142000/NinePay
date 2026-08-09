@@ -1,8 +1,8 @@
 import { View } from 'react-native';
 import React from 'react';
 import { ServicesScreenStyles as styles } from './styles';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import WorkInProgress from '@comp/work_in-progress/WorkInProgress';
+import { ContentLayout } from '@layout';
+import WorkInProgress from '@comp/work-in-progress';
 import useServicesViewModel from '../viewmodel/useServicesViewModel';
 
 const ServicesScreen: React.FC = () => {

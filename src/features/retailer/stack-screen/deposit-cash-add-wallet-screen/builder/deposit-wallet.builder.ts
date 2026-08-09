@@ -1,7 +1,7 @@
 import UserIdIcon from '@svgs/user-id.svg';
 import { Control } from 'react-hook-form';
 import DateIcon from '@svgs/date.svg';
-import ModeIcon from '@svgs//wallet/mode.svg';
+import ModeIcon from '@svgs/wallet/mode.svg';
 import {
     DepositSlipBuilderItem,
     DepositSlipformValue,

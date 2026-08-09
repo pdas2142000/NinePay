@@ -4,7 +4,7 @@ import { View, Text, Pressable } from 'react-native';
 
 /**Styles */
 import { AddMoneyOnlineStyles as styles } from './styles';
-import { colors, IconProps } from '../../../../../theme';
+import { colors, IconProps } from '@theme';
 
 /**Local Import */
 import { QuickWithdrawProps } from '../model/addMoneyOnline.model';

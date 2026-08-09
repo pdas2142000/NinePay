@@ -1,5 +1,5 @@
 /**Hooks */
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useInvalidateQueries, useScrollHandler } from '@hooks';
 
 /**Libraries */
 import Clipboard from '@react-native-clipboard/clipboard';
@@ -13,14 +13,13 @@ import {
 } from '../model/paymentStatus.model';
 import { usePaymentStatus } from '../api/paymentStatus.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
-import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
 import { useEffect, useState } from 'react';
 import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 import { transactionHistoryKeys } from '@features/retailer/stack-screen/transaction-history-screen/api/transactionHistory.key';
-import { formatDate, formatWithCommas } from '../../../../../utils';
+import { formatDate, formatWithCommas } from '@utils';
 
 /**Mian Export */
-const usePaymentStatusViewmodel = () => {
+const usePaymentStatusViewModel = () => {
     const route = useRoute<PaymentStatusRouteProp>();
     const navigation = useNavigation<any>();
 
@@ -120,4 +119,4 @@ const usePaymentStatusViewmodel = () => {
     };
 };
 
-export default usePaymentStatusViewmodel;
+export default usePaymentStatusViewModel;

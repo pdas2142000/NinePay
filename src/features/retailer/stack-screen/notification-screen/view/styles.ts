@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms } from '../../../../../theme';
+import { colors, fonts, ms } from '@theme';
 
 export const NotificationScreenStyles = StyleSheet.create({
     np_container: {

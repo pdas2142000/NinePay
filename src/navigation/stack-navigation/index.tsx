@@ -6,11 +6,11 @@ import SplashScreen from '../../features/onboarding/splash-screen/view';
 
 /** Local Import */
 import LockScreen from '@features/onboarding/lock-screen/view';
-import { AuthStack, MainStack } from './StackNavigation';
+import { AuthStack, MainStack } from './stacks';
 import { useBiometric } from '@store/biometric/biometric.selector';
 import { useAuthSessionStore } from '@store/auth-session/authSession.store';
 
-/** Liabary*/
+/** Library */
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 /** Main Export */

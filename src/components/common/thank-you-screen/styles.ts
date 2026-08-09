@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, haddingFonts, ms } from '../../../theme';
+import { colors, fonts, headingFonts, ms } from '@theme';
 
 export const ThankYouScreenStyles = StyleSheet.create({
     np_container: {
@@ -28,7 +28,7 @@ export const ThankYouScreenStyles = StyleSheet.create({
     np_text: {
         fontSize: ms(20),
         textAlign: 'center',
-        fontFamily: haddingFonts.Font_600,
+        fontFamily: headingFonts.Font_600,
         color: colors.np_text,
     },
     np_sub_text: {
@@ -79,7 +79,7 @@ export const ThankYouScreenStyles = StyleSheet.create({
     },
     np_verifacation_text: {
         color: colors.np_primary,
-        fontFamily: haddingFonts.Font_500,
+        fontFamily: headingFonts.Font_500,
         fontSize: ms(32),
         textTransform: 'uppercase',
         letterSpacing: ms(4),

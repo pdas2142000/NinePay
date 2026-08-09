@@ -3,9 +3,9 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
 
 /**Local Import */
-import { HomeBannerStyles as styles } from './HomeBannerStyles';
-import { colors, IconProps, ms } from '../../../../../../theme';
-import { navigate } from '../../../../../../navigation/navigationService';
+import { HomeBannerStyles as styles } from './styles';
+import { colors, IconProps, ms } from '@theme';
+import { navigate } from '@navigation/navigationService';
 import useWelcomeViewModel from '../../../../../onboarding/welcome-screen/viewmodel/useWelcomeViewModel';
 
 /**Context */
@@ -13,18 +13,18 @@ import { useWallet } from '@store/wallet/wallet.selector';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
 /**Components */
-import AnimateView from '@comp/animate-view/AnimateView';
-import Pulse from '@comp/pluse/Pluse';
+import AnimateView from '@comp/animate-view';
+import Pulse from '@comp/pulse';
 
-/**Liabary */
+/**Library */
 import Animated from 'react-native-reanimated';
 
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
 import ViewIcon from '@svgs/view.svg';
-import ViewSlashIcon from '@svgs/view_slash.svg';
+import ViewSlashIcon from '@svgs/view-slash.svg';
 import LanguageIcon from '@svgs/language.svg';
-import NotificaltionIcon from '@svgs/bell.svg';
+import NotificationIcon from '@svgs/bell.svg';
 import RightIcon from '@svgs/right.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
 
@@ -76,7 +76,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                                     navigate('NotificationScreen');
                                 }}
                             >
-                                <NotificaltionIcon
+                                <NotificationIcon
                                     {...IconProps(18)}
                                     fill={colors.np_white}
                                 />

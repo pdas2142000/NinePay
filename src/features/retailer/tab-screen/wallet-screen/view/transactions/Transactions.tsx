@@ -4,25 +4,25 @@ import React from 'react';
 
 /*Local Import*/
 import { WalletScreenStyles as styles } from '../styles';
-import { colors, IconProps } from '../../../../../../theme';
-import { formatDate, formatWithCommas } from '../../../../../../utils';
-import { navigate } from '../../../../../../navigation/navigationService';
+import { colors, IconProps } from '@theme';
+import { formatDate, formatWithCommas } from '@utils';
+import { navigate } from '@navigation/navigationService';
 import { MergedTransactionType } from '../../model/wallet.model';
 
 /**Components */
-import ListHeader from '@comp/list-header/ListHeader';
-import LoaderBox from '@comp/loader-box/LoaderBox';
-import NotFound from '@comp/not-found/NotFound';
-import DataStateWrapper from '@comp/view-state/ViewState';
-import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
-import ListItem from '@comp/list-item/ListItem';
-import ListItemData from '@comp/listItem-data/ListItemData';
+import ListHeader from '@comp/list-header';
+import LoaderBox from '@comp/loader-box';
+import NotFound from '@comp/not-found';
+import DataStateWrapper from '@comp/view-state';
+import { AnimatedFlatList } from '@comp/animated-list';
+import ListItem from '@comp/list-item';
+import ListItemData from '@comp/list-item-data';
 
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
 import PendingIcon from '@svgs/pending.svg';
 import FailedIcon from '@svgs/circle-cross.svg';
-import SuccessIcon from '@svgs/verify_check.svg';
+import SuccessIcon from '@svgs/verify-check.svg';
 
 type TransactionsProps = {
     transactionHistoryLoading: boolean;
@@ -114,7 +114,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                                             item?.orderId ??
                                             item?.customeRechargeRequestId ??
                                             'N/A',
-                                        discription: formatDate(
+                                        description: formatDate(
                                             item?.createdAt,
                                             'Do MMM YYYY, h:mm A',
                                         ),

@@ -10,23 +10,23 @@ import {
     LegalData,
     SupportData,
 } from '../helper/profile.helper';
-import { colors, IconProps } from '../../../../../theme';
-import useProfileViewModels from '../viewmodel/useProfileViewModels';
+import { colors, IconProps } from '@theme';
+import useProfileViewModel from '../viewmodel/useProfileViewModel';
 import ProfileSkeleton from './profile-skeleton/ProfileSkeleton';
 
 /**Components */
-import ImageBox from '@comp/image-box/ImageBox';
-import Pulse from '@comp/pluse/Pluse';
-import ActionModal from '@comp/action-modal/ActionModal';
-import StatusButton from '@comp/status-button/StatusButton';
-import AnimateView from '@comp/animate-view/AnimateView';
-import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
+import ImageBox from '@comp/image-box';
+import Pulse from '@comp/pulse';
+import ActionModal from '@comp/action-modal';
+import StatusButton from '@comp/status-button';
+import AnimateView from '@comp/animate-view';
+import { ContentLayout } from '@layout';
 
 /**Icons */
-import UserShopIcon from '@svgs/user_shop.svg';
+import UserShopIcon from '@svgs/user-shop.svg';
 import UserIdIcon from '@svgs/id-badge.svg';
-import ActionInfo from '@comp/action-info/ActionInfo';
-import Spinner from '@comp/spinner/Spinner';
+import ActionInfo from '@comp/action-info';
+import Spinner from '@comp/spinner';
 
 /**Main Export*/
 const ProfileScreen: React.FC = () => {
@@ -47,7 +47,7 @@ const ProfileScreen: React.FC = () => {
         profileImage,
         isProfileImageLoading,
         appVersion,
-    } = useProfileViewModels();
+    } = useProfileViewModel();
 
     return (
         <>
@@ -74,7 +74,7 @@ const ProfileScreen: React.FC = () => {
                     <View style={styles.np_content}>
                         <View style={styles.np_profile_banner}>
                             <ImageBackground
-                                source={require('@images/profile_bg.png')}
+                                source={require('@images/profile-background.png')}
                                 resizeMode="stretch"
                                 style={styles.np_profile_banner_image}
                             >

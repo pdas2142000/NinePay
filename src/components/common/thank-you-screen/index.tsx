@@ -3,20 +3,20 @@ import { View, Text, BackHandler } from 'react-native';
 import React, { useCallback } from 'react';
 
 /**Local Import*/
-import { colors, IconProps } from '../../../theme';
+import { colors, IconProps } from '@theme';
 import { ThankYouScreenStyles as styles } from './styles';
 
-/** Liabary */
+/** Library */
 import LottieView from 'lottie-react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
 /** Components */
-import Button from '../button/Button';
-import AnimateView from '../animate-view/AnimateView';
+import Button from '@comp/button';
+import AnimateView from '@comp/animate-view';
 
-import ShildIcon from '@svgs/shield.svg';
+import ShieldIcon from '@svgs/shield.svg';
 import CheckedIcon from '@svgs/check-circle.svg';
-import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
+import AnimatedLottie from '@comp/animated-lottie';
 import { useAuthStore } from '../../../store/auth/auth.store';
 
 /**Types */
@@ -75,7 +75,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
                                     },
                                 ]}
                             >
-                                <ShildIcon
+                                <ShieldIcon
                                     {...IconProps(40)}
                                     fill={colors.np_green}
                                 />
@@ -99,7 +99,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
                                     >
                                         <AnimatedLottie
                                             {...{
-                                                source: require('../../../assets/animation/verify_badge.json'),
+                                                source: require('../../../assets/animations/verify-badge.json'),
                                             }}
                                         />
                                     </View>
@@ -111,7 +111,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
                                     >
                                         <AnimatedLottie
                                             {...{
-                                                source: require('../../../assets/animation/verify_badge.json'),
+                                                source: require('../../../assets/animations/verify-badge.json'),
                                             }}
                                         />
                                     </View>
@@ -122,14 +122,14 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
                         <View style={styles.np_anim_box}>
                             {type === 'register' ? (
                                 <LottieView
-                                    source={require('../../../assets/animation/verifyed.json')}
+                                    source={require('../../../assets/animations/verified.json')}
                                     autoPlay
                                     loop
                                     style={styles.np_animation}
                                 />
                             ) : (
                                 <LottieView
-                                    source={require('../../../assets/animation/check.json')}
+                                    source={require('../../../assets/animations/check.json')}
                                     autoPlay
                                     loop
                                     style={styles.np_animation}

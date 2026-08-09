@@ -6,10 +6,10 @@ import React from 'react';
 import { HelpCenterStyles as styles } from './styles';
 import IssueDetailsForm from './IssueDetailsForm';
 import AttachmentForm from './AttachmentForm';
-import { colors, IconProps } from '../../../../../theme';
+import { colors, IconProps } from '@theme';
 
 /**Components */
-import ContentLayout from '../../../../../components/layout/content-layout/ContentLayout';
+import { ContentLayout } from '@layout';
 
 /**Icons */
 import LockIcon from '@svgs/lock.svg';

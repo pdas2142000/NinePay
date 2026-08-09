@@ -2,9 +2,9 @@ import { View } from 'react-native';
 import React from 'react';
 import { SetupYourWalletStyles as styles } from './styles';
 import useVerifyBankViewModel from '../viewmodel/useVerifyBankViewModel';
-import { InputForm } from '@formsField/input-form/InputForm';
+import { InputForm } from '@formFields';
 import { BusinessBankAccountBuilder } from '../builder/business-details.builder';
-import Button from '@comp/button/Button';
+import Button from '@comp/button';
 
 interface VerifyBankProps {
     setShowWalletModal: React.Dispatch<React.SetStateAction<boolean>>;

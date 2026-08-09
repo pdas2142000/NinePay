@@ -3,14 +3,14 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 /*Local Import*/
 import { LoginBuilder } from '../builder/login.builder';
-import { InputForm } from '@formsField/input-form/InputForm';
-import { navigate } from '../../../../navigation/navigationService';
+import { InputForm } from '@formFields';
+import { navigate } from '@navigation/navigationService';
 import useLoginViewModel from '../viewmodel/useLoginViewModel';
 
 /**Components */
-import Button from '@comp/button/Button';
+import Button from '@comp/button';
 import OtpScreen from '@features/auth/otp-screen/view';
-import ActionModal from '@comp/action-modal/ActionModal';
+import ActionModal from '@comp/action-modal';
 
 /**Styles */
 import { LoginScreenStyles as styles } from './styles';

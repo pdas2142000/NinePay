@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, haddingFonts, ms } from '../../../../../theme';
+import { colors, fonts, headingFonts, ms } from '@theme';
 
 export const PaymentStatusScreenStyles = StyleSheet.create({
     np_container: {
@@ -10,7 +10,7 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
     },
     np_header_text: {
         color: colors.np_text,
-        fontFamily: haddingFonts.Font_600,
+        fontFamily: headingFonts.Font_600,
         fontSize: ms(25),
         textAlign: 'center',
     },
@@ -100,7 +100,7 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
         justifyContent: 'space-between',
         padding: ms(12),
     },
-    np_status_lable: {
+    np_status_label: {
         color: colors.np_primary,
         fontSize: ms(13),
         fontFamily: fonts.Font_600,

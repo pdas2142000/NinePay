@@ -6,6 +6,7 @@ import {
     BottomTabNavigationProp,
     createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
+import { NavigatorScreenParams } from '@react-navigation/native';
 
 // -----------------------------
 // Stack Param List & Navigation
@@ -25,14 +26,13 @@ export type AuthStackParamList = {
     };
     ChangePasswordScreen: undefined;
     SetNewPasswordScreen: undefined;
-    OtpConsent: undefined;
     ContactUsScreen: undefined;
     VerifyScreen: undefined;
     SetRolesScreen: undefined;
     VerifyOtpScreen: undefined;
 };
 export type ContentStackParamList = {
-    BottomNavigation: undefined;
+    BottomNavigation: NavigatorScreenParams<BottomTabParamList> | undefined;
     WorkInProgress: undefined;
     SetupYourWalletScreen: undefined;
     TransactionHistoryScreen: undefined;

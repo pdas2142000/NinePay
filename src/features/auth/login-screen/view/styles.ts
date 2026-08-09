@@ -2,7 +2,7 @@
 import { StyleSheet } from 'react-native';
 
 /**Styles */
-import { colors, fonts, ms } from '../../../../theme';
+import { colors, fonts, ms } from '@theme';
 
 /** Main Export */
 export const LoginScreenStyles = StyleSheet.create({

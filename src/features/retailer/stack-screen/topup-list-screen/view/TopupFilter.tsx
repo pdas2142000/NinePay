@@ -4,10 +4,8 @@ import { TopupListScreenStyles as styles } from './styles';
 import { TopupFilterContentProps } from '../model/topupList.model';
 import useTopupFilterViewModel from '../viewmodel/useTopupFilterViewModel';
 import { TopupFilterBuilder } from '../builder/topup-filter.builder';
-import DropdownForm from '@formsField/dropdown-form/DropdownForm';
-import DateInputForm from '@formsField/date-input-form/DateInputForm';
-import { InputForm } from '@formsField/index';
-import Button from '@comp/button/Button';
+import { DateInputForm, DropdownForm, InputForm } from '@formFields';
+import Button from '@comp/button';
 
 const TopupFilter: React.FC<TopupFilterContentProps> = ({
     setFilterData,

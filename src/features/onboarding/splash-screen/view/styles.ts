@@ -2,7 +2,7 @@
 import { StyleSheet } from 'react-native';
 
 /** Styles   */
-import { colors, isTab, ms } from '../../../../theme';
+import { colors, isTab, ms } from '@theme';
 
 /** Main Export */
 export const splashScreenStyles = StyleSheet.create({

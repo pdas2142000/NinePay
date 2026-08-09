@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { ms } from '../../../../../theme';
+import { ms } from '@theme';
 
 export const DepositCashAddToWalletScreenStyles = StyleSheet.create({
     np_container: {

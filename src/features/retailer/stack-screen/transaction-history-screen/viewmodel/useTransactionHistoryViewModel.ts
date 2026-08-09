@@ -5,9 +5,9 @@ import { useRef, useState } from 'react';
 import { useToast } from '@store/toast/toast.selector';
 
 /**Hooks */
-import useScrollHandler from '@hooks/useScrollHandler';
+import { useScrollHandler } from '@hooks';
 
-/**Liabary */
+/**Library */
 import { useRoute } from '@react-navigation/native';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 import { PermissionsAndroid, Platform } from 'react-native';
@@ -19,7 +19,7 @@ import {
     accountDetailsType,
     TransactionHistoryRouteProp,
 } from '../model/transactionHistory.model';
-import { formatDate, formatText } from '../../../../../utils';
+import { formatDate, formatText } from '@utils';
 
 /**Main Export */
 const useTransactionHistoryViewModel = () => {

@@ -31,7 +31,7 @@ export interface IssueDetailsFormProps {
     singleTicketData?: SingleTicketDetailsResponse;
 }
 
-export interface HelpCenterAttachementBuilderItem {
+export interface HelpCenterAttachmentBuilderItem {
     name: any;
     parent: string;
     type: string;
@@ -46,7 +46,7 @@ export interface HelpCenterAttachementBuilderItem {
     headerIconSize?: number | undefined;
 }
 
-export interface UploadsFiledsProps {
+export interface UploadFieldsProps {
     headerTitle: string;
     headerSubText: string;
     onPress: () => void;

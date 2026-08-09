@@ -17,7 +17,7 @@ import {
     useGetSingleDocument,
     useGetUserDocuments,
     useGetUserInformation,
-} from '@services/content/user-profile/userProfile.query';
+} from '../api/details.query';
 
 /**Main Export */
 const useDocumentReviewViewModel = ({ prevStep }: DocumentReviewProps) => {

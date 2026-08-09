@@ -2,13 +2,13 @@
 import { useCallback, useEffect, useState } from 'react';
 
 /** Local Import */
-import { handleApiError } from '../../../../utils/handleApiError';
+import { handleApiError } from '@utils';
 import { useSetNewPasswordQuery } from '../api/setNewPassword.query';
 import { useForgetPasswordQuery } from '../../forgot-screen/api/forgot.query';
 import { SetNewPasswordSchema } from '../schema/set-new-password.schema';
 import { useToast } from '@store/toast/toast.selector';
 
-/** Liabary */
+/** Library */
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 
@@ -18,7 +18,7 @@ import {
     SetNewPasswordFormProps,
     SetNewPasswordPayload,
 } from '../model/setNewPassword.model';
-import { replace } from '../../../../navigation/navigationService';
+import { replace } from '@navigation/navigationService';
 
 /**
  * Runs the password-reset completion flow: validates the received OTP,

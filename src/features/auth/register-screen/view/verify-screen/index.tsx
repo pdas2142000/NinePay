@@ -11,16 +11,16 @@ import useVerifyViewModel from '../../viewmodel/useVerifyViewModel';
 import useTermsAndConditionViewModel from '../../viewmodel/useTermsAndConditionViewModel';
 
 /**Components */
-import Button from '@comp/button/Button';
-import { InputForm } from '@formsField/index';
-import ActionModal from '@comp/action-modal/ActionModal';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import TermsAndConditions from '../../../../../components/modal-content/terms-and-conditions/TermsAndConditions';
+import Button from '@comp/button';
+import { InputForm } from '@formFields';
+import ActionModal from '@comp/action-modal';
+import { ContentLayout } from '@layout';
+import TermsAndConditions from '../terms-and-conditions/TermsAndConditions';
 
 /**Styles */
 import { VerifyScreenstyles as styles } from './styles';
-import { colors } from '../../../../../theme';
-import InfoBanner from '@comp/info-banner/InfoBanner';
+import { colors } from '@theme';
+import InfoBanner from '@comp/info-banner';
 
 /**Main Export */
 const VerifyScreen: React.FC = () => {

@@ -7,8 +7,8 @@ import {
 import React, { useCallback, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { Tab } from '../navigationTypes';
-import { getBottomTabScreens } from '../helper';
-import { MyTabBar } from './customeTab/CustomeTab';
+import { getBottomTabScreens } from '../navigationConfig';
+import { CustomTabBar } from './custom-tab';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
 export const BottomNavigation: React.FC = () => {
@@ -54,7 +54,7 @@ export const BottomNavigation: React.FC = () => {
                 backBehavior="none"
                 // eslint-disable-next-line react/no-unstable-nested-components
                 tabBar={(props) => (
-                    <MyTabBar {...props} tabs={bottomTabScreens} />
+                    <CustomTabBar {...props} tabs={bottomTabScreens} />
                 )}
                 initialRouteName="HomeScreen"
                 screenOptions={{

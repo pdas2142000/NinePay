@@ -3,7 +3,7 @@ import React from 'react';
 
 /*Components */
 import ForgotForm from './ForgotForm';
-import AuthLayout from '@layout/auth-layout';
+import { AuthLayout } from '@layout';
 
 /*Main export*/
 const ForgotScreen: React.FC = () => {

@@ -6,15 +6,26 @@ import {
 import {
     AuthStackParamList,
     ContentStackParamList,
-    BottomTabParamList,
 } from './navigationTypes';
+import { BottomTabParamList } from './navigationTypes';
 
 /**
  * Merge All Types
  */
 export type RootStackParamList = AuthStackParamList &
-    ContentStackParamList &
-    BottomTabParamList;
+    ContentStackParamList;
+
+type RootScreen = keyof RootStackParamList;
+type TabScreen = keyof BottomTabParamList;
+type NavigationScreen = RootScreen | TabScreen;
+
+const bottomTabScreens = new Set<TabScreen>([
+    'HomeScreen',
+    'ServicesScreen',
+    'WalletScreen',
+    'HistoryScreen',
+    'ProfileScreen',
+]);
 
 /**
  * Navigation Ref
@@ -24,36 +35,27 @@ export const navigationRef = createNavigationContainerRef<RootStackParamList>();
 /**
  * Simple Navigate Function
  */
-export const navigate = (screen: keyof RootStackParamList, params?: any) => {
-    if (navigationRef.isReady()) {
-        navigationRef.navigate(screen as any, params as never);
+export const navigate = (screen: NavigationScreen, params?: unknown) => {
+    if (!navigationRef.isReady()) {
+        return;
     }
-};
 
-/**
- * Nested Navigation
- */
-export const navigateNested = (
-    parent: keyof RootStackParamList,
-    screen: string,
-    params?: any,
-) => {
-    if (navigationRef.isReady()) {
-        navigationRef.navigate(
-            parent as any,
-            {
-                screen,
-                params,
-            } as never,
-        );
+    if (bottomTabScreens.has(screen as TabScreen)) {
+        navigationRef.navigate('BottomNavigation', {
+            screen: screen as TabScreen,
+            params,
+        } as never);
+        return;
     }
+
+    navigationRef.navigate(...([screen, params] as never));
 };
 
 /**
  * Go Back
  */
 export const goBack = () => {
-    if (navigationRef.canGoBack()) {
+    if (navigationRef.isReady() && navigationRef.canGoBack()) {
         navigationRef.goBack();
     }
 };

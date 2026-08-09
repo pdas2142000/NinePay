@@ -5,7 +5,7 @@ import { Dimensions, StyleSheet } from 'react-native';
 const { width } = Dimensions.get('window');
 
 /** Styles   */
-import { colors, fonts, ms } from '../../../theme';
+import { colors, fonts, ms } from '@theme';
 
 /** Main Export */
 export const AppToastStyles = StyleSheet.create({

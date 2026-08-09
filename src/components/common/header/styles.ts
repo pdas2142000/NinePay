@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms } from '../../../theme';
+import { colors, fonts, ms } from '@theme';
 
 export const HeaderStyles = StyleSheet.create({
     np_screen_header_box: {

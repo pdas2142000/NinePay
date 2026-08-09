@@ -3,17 +3,17 @@ import { StyleSheet, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { HomeBannerStyles as styles } from './HomeBannerStyles';
-import useHomeBannerViewModels from '../../viewmodel/useHomeBannerViewModels';
+import { HomeBannerStyles as styles } from './styles';
+import useHomeBannerViewModel from '../../viewmodel/useHomeBannerViewModel';
 
 /**Components */
-import ImageBox from '../../../../../../components/common/image-box/ImageBox';
+import ImageBox from '@comp/image-box';
 
 /**Icons */
 import ApprovedWalletContent from './ApprovedWalletContent';
 import PendingWalletContent from './PendingWalletContent';
 
-/**Liabarys */
+/**Libraries */
 import Animated from 'react-native-reanimated';
 import { GestureDetector } from 'react-native-gesture-handler';
 
@@ -31,7 +31,7 @@ const HomeBanner: React.FC<HomeBannerProps> = ({
         fadeAnimatedStyle,
         isFirstBannerLoad,
         walletDetails,
-    } = useHomeBannerViewModels(homeBannerData);
+    } = useHomeBannerViewModel(homeBannerData);
 
     return (
         <GestureDetector gesture={panGesture}>

@@ -5,13 +5,13 @@ import React from 'react';
 /**Local Imports */
 import { extendedReviewData } from '../../model/documentReview.model';
 import { DetailsScreenStyles as styles } from '../styles';
-import { IconProps, colors, ms } from '../../../../../../theme';
-import { dateFormatter, formatText } from '../../../../../../utils';
+import { IconProps, colors, ms } from '@theme';
+import { dateFormatter, formatText } from '@utils';
 import { PersonalDetailsProps } from '../../model/details.model';
 
 /**Icon */
 import { userInfo } from '../helper';
-import ListHeader from '@comp/list-header/ListHeader';
+import ListHeader from '@comp/list-header';
 
 const PersonalDetails: React.FC<PersonalDetailsProps> = ({
     userResponseData,

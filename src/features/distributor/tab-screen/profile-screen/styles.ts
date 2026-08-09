@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, ms } from '../../../../theme';
+import { colors, ms } from '@theme';
 
 export const ProfileScreenStyles = StyleSheet.create({
     np_container: {

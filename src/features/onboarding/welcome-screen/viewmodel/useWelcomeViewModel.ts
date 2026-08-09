@@ -7,7 +7,7 @@ import {
     withSequence,
     withTiming,
 } from 'react-native-reanimated';
-import { navigate } from '../../../../navigation/navigationService';
+import { navigate } from '@navigation/navigationService';
 import {
     useCompanyBrandingDetails,
     useCompanyBrandingImage,

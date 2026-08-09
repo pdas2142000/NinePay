@@ -1,11 +1,11 @@
 import { View, Text } from 'react-native';
 import React from 'react';
 import InfoBox from '@comp/info-box';
-import { formatDate, formatText } from '../../../../../utils';
+import { formatDate, formatText } from '@utils';
 import CategoryIcon from '@svgs/category.svg';
 import { TrackDetailsScreenStyles as styles } from './styles';
-import { colors, IconProps } from '../../../../../theme';
-import PluseButton from '@comp/pluse-button/PluseButton';
+import { colors, IconProps } from '@theme';
+import PulseButton from '@comp/pulse-button';
 import { SupportDetailsProps } from '../model/trackDetails.model';
 
 const SupportDetails: React.FC<SupportDetailsProps> = ({
@@ -16,7 +16,7 @@ const SupportDetails: React.FC<SupportDetailsProps> = ({
         <>
             <View style={styles.np_status_container}>
                 <View style={{ alignSelf: 'flex-start' }}>
-                    <PluseButton
+                    <PulseButton
                         {...{
                             value: formatText(
                                 supportDetailsData?.status ?? '--',

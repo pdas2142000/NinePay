@@ -1,4 +1,4 @@
-/** Liabary */
+/** Library */
 import { Control } from 'react-hook-form';
 
 /** React Imports */

@@ -6,16 +6,16 @@ import React from 'react';
 import { DetailsScreenStyles as styles } from '../styles';
 
 /**Local Imports */
-import { colors, IconProps, ms } from '../../../../../../theme';
-import { formatDate, formatText } from '../../../../../../utils';
+import { colors, IconProps, ms } from '@theme';
+import { formatDate, formatText } from '@utils';
 import { ShopDetailsProps } from '../../model/details.model';
 
 /**Icon */
 import EyeIcon from '@svgs/eye.svg';
-import PhotoIcon from '@svgs/register/picture.svg';
-import Spinner from '@comp/spinner/Spinner';
+import PhotoIcon from '@svgs/help-center/photo.svg';
+import Spinner from '@comp/spinner';
 import { userInfo } from '../helper';
-import ListHeader from '@comp/list-header/ListHeader';
+import ListHeader from '@comp/list-header';
 
 const ShopDetails: React.FC<ShopDetailsProps> = ({
     WalletInfo,

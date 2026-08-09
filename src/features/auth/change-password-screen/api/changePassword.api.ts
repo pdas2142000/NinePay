@@ -1,4 +1,4 @@
-import { makeRequest } from '@comp/make-request/MakeRequest';
+import { makeRequest } from '@core/network/makeRequest';
 import { SetNewPasswordResponse } from '../../set-new-password-screen/model/setNewPassword.model';
 import { ChangePasswordPayloadProps } from '../model/changePassword.model';
 

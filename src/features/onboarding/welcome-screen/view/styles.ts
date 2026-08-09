@@ -3,7 +3,7 @@ import { Dimensions, StyleSheet } from 'react-native';
 
 /*Local Import*/
 const { height } = Dimensions.get('window');
-import { colors, fonts, ms, spacing } from '../../../../theme';
+import { colors, fonts, ms, spacing } from '@theme';
 
 export const WelcomeScreenStyles = StyleSheet.create({
     np_container: {

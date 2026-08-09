@@ -3,9 +3,9 @@ import { View, Text } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { BankingServicesStyles as styles } from './BankingServicesStyles';
-import ServiceCardButton from '../../../../../../components/common/service-card-button/ServiceCardButton';
-import { ms } from '../../../../../../theme';
+import { BankingServicesStyles as styles } from './styles';
+import ServiceCardButton from '@comp/service-card-button';
+import { ms } from '@theme';
 import { servicesRowOne, servicesRowTwo } from '../../helper/home.helper';
 
 /**Main Export */

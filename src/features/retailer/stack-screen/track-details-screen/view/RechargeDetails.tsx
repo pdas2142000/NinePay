@@ -1,10 +1,10 @@
 import { View, Text } from 'react-native';
 import React from 'react';
 import { TrackDetailsScreenStyles as styles } from './styles';
-import PluseButton from '@comp/pluse-button/PluseButton';
-import { formatDate, formatText, formatWithCommas } from '../../../../../utils';
+import PulseButton from '@comp/pulse-button';
+import { formatDate, formatText, formatWithCommas } from '@utils';
 import InfoBox from '@comp/info-box';
-import { colors, IconProps } from '../../../../../theme';
+import { colors, IconProps } from '@theme';
 import CategoryIcon from '@svgs/category.svg';
 import DmtIcon from '@svgs/dmt.svg';
 import { RechargeDetailsProps } from '../model/trackDetails.model';
@@ -20,7 +20,7 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
         <>
             <View style={styles.np_status_container}>
                 <View style={{ alignSelf: 'flex-start' }}>
-                    <PluseButton
+                    <PulseButton
                         {...{
                             value: formatText(
                                 rechargeDetailsData?.status ??

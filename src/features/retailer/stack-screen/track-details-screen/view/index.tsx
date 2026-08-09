@@ -1,19 +1,19 @@
 import { View, Text } from 'react-native';
 import React from 'react';
-import useTrackDetailsViewmodel from '../viewmodel/useTrackDetailsViewmodel';
+import useTrackDetailsViewModel from '../viewmodel/useTrackDetailsViewModel';
 import { TrackDetailsScreenStyles as styles } from './styles';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import DataStateWrapper from '@comp/view-state/ViewState';
-import { colors, IconProps } from '../../../../../theme';
-import ListItem from '@comp/list-item/ListItem';
+import { ContentLayout } from '@layout';
+import DataStateWrapper from '@comp/view-state';
+import { colors, IconProps } from '@theme';
+import ListItem from '@comp/list-item';
 import TrackDetailsSkeleton from './track-details-skeleton/TrackDetailsSkeleton';
-import ClipIcon from '@svgs/clip.svg';
-import Button from '@comp/button/Button';
-import InfoBanner from '@comp/info-banner/InfoBanner';
-import ActionModal from '@comp/action-modal/ActionModal';
-import AttachmentView from '../../../../../components/modal-content/attachment-view/AttachmentView';
-import AnimatedLottie from '@comp/animated-lottie/AnimatedLottie';
-import Spinner from '@comp/spinner/Spinner';
+import ClipIcon from '@svgs/document-fill.svg';
+import Button from '@comp/button';
+import InfoBanner from '@comp/info-banner';
+import ActionModal from '@comp/action-modal';
+import { AttachmentPreview } from '@mediaPreview';
+import AnimatedLottie from '@comp/animated-lottie';
+import Spinner from '@comp/spinner';
 import { listItemDataProps } from '../model/trackDetails.model';
 import RightIcon from '@svgs/angle-right.svg';
 import RechargeDetails from './RechargeDetails';
@@ -47,7 +47,7 @@ const TrackDetailsScreen: React.FC = () => {
         backToProfile,
         onBackNavigate,
         headerType,
-    } = useTrackDetailsViewmodel();
+    } = useTrackDetailsViewModel();
 
     const displayedAttachments = rechargeAttachmentData ?? attachmentData;
 
@@ -112,7 +112,7 @@ const TrackDetailsScreen: React.FC = () => {
                                         >
                                             <AnimatedLottie
                                                 {...{
-                                                    source: require('../../../../../assets/animation/no_attachment.json'),
+                                                    source: require('../../../../../assets/animations/no-attachment.json'),
                                                 }}
                                             />
                                         </View>
@@ -181,7 +181,7 @@ const TrackDetailsScreen: React.FC = () => {
                     isModalCenter: true,
                 }}
             >
-                <AttachmentView
+                <AttachmentPreview
                     {...{
                         type: modalType,
                         url: attachmentLink ?? '',

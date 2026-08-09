@@ -1,4 +1,4 @@
-/** Liabary*/
+/** Library*/
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 
@@ -13,7 +13,7 @@ import { HelpCenterSubCategoryOptions } from '../helper/help-center.helper';
 import { useCreateSupportTicketMutation } from '../api/helpCenter.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
-import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
+import { useInvalidateQueries } from '@hooks';
 import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 import { useEffect } from 'react';
 

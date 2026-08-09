@@ -2,7 +2,7 @@ import { RefObject, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import Animated from 'react-native-reanimated';
 
-const useScrollToTopOnFocus = (
+export const useScrollToTopOnFocus = (
     scrollRef: RefObject<Animated.ScrollView | null>,
     animated: boolean = false,
 ) => {
@@ -15,5 +15,3 @@ const useScrollToTopOnFocus = (
         }, [animated, scrollRef]),
     );
 };
-
-export default useScrollToTopOnFocus;

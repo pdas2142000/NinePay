@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, haddingFonts, ms, spacing } from '../../../theme';
+import { colors, fonts, headingFonts, ms, spacing } from '@theme';
 
 export const AuthLayoutStyles = StyleSheet.create({
     np_container: {
@@ -30,7 +30,7 @@ export const AuthLayoutStyles = StyleSheet.create({
         marginTop: ms(30),
     },
     np_title: {
-        fontFamily: haddingFonts.Font_600,
+        fontFamily: headingFonts.Font_600,
         color: colors.np_black,
         fontSize: ms(25),
         textAlign: 'center',

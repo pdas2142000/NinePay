@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms } from '../../../../../theme';
+import { colors, fonts, ms } from '@theme';
 
 export const HelpCenterStyles = StyleSheet.create({
     np_container: {
@@ -44,7 +44,7 @@ export const HelpCenterStyles = StyleSheet.create({
         marginBottom: ms(-15),
     },
 
-    //upload fileds styles
+    //upload fields styles
     np_attachment_container: {
         backgroundColor: colors.np_white,
         borderRadius: ms(16),

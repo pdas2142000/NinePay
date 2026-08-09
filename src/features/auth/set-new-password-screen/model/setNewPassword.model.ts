@@ -1,7 +1,7 @@
 /** React Imports */
 import { KeyboardTypeOptions } from 'react-native';
 
-/** Liabary */
+/** Library */
 import { Control } from 'react-hook-form';
 
 export interface SetNewPasswordFormProps {

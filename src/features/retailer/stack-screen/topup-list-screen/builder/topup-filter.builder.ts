@@ -1,4 +1,4 @@
-/**Liabary */
+/**Library */
 import { Control } from 'react-hook-form';
 
 /**Icon */
@@ -6,7 +6,7 @@ import { Control } from 'react-hook-form';
 // import RupeeIcon from '@svgs/rupee.svg';
 // import DateIcon from '@svgs/date.svg';
 // import TransactionIcon from '@svgs/transfer.svg';
-import { PickerType } from '@comp/custom-date-picker/CustomDatePicker';
+import { PickerType } from '@comp/custom-date-picker';
 
 interface TopupFilterBuilderItem {
     name: string;

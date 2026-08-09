@@ -7,17 +7,17 @@ import CheckCircleIcon from '@assets/svgs/check-circle.svg';
 
 /**Local Import */
 import { OtpBuilder } from '../../../shared/builder/otp.builder';
-import { goBack } from '../../../../../navigation/navigationService';
+import { goBack } from '@navigation/navigationService';
 import useVerifyOtpViewModel from '../../viewmodel/useVerifyOtpViewModel';
 
 /**Components */
-import Button from '@comp/button/Button';
-import { InputForm } from '@formsField/index';
-import StatusButton from '@comp/status-button/StatusButton';
-import ContentLayout from '@layout/content-layout/ContentLayout';
+import Button from '@comp/button';
+import { InputForm } from '@formFields';
+import StatusButton from '@comp/status-button';
+import { ContentLayout } from '@layout';
 
 /**Styles */
-import { colors, IconProps } from '../../../../../theme';
+import { colors, IconProps } from '@theme';
 import { VerifyOTPScreenStyles as styles } from './styles';
 
 /** Main Export */

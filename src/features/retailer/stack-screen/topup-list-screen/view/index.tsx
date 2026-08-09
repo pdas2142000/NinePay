@@ -1,17 +1,17 @@
 import React, { useMemo } from 'react';
-import useTopuplistViewmodel from '../viewmodel/useTopuplistViewmodel';
+import useTopupListViewModel from '../viewmodel/useTopupListViewModel';
 import { TopupListScreenStyles as styles } from './styles';
-import ContentLayout from '@layout/content-layout/ContentLayout';
-import DataStateWrapper from '@comp/view-state/ViewState';
+import { ContentLayout } from '@layout';
+import DataStateWrapper from '@comp/view-state';
 import TicketListSkeleton from '../../track-request-screen/view/ticket-request-skeleton/TicketRequestSkeleton';
-import InternalError from '@comp/internal-error/InternalError';
-import NotFound from '@comp/not-found/NotFound';
-import { AnimatedFlatList } from '@comp/animated-list/AnimatedList';
-import ListItem from '@comp/list-item/ListItem';
-import { navigate } from '../../../../../navigation/navigationService';
-import ListItemData from '@comp/listItem-data/ListItemData';
-import { formatDate, formatText } from '../../../../../utils';
-import PluseButton from '@comp/pluse-button/PluseButton';
+import InternalError from '@comp/internal-error';
+import NotFound from '@comp/not-found';
+import { AnimatedFlatList } from '@comp/animated-list';
+import ListItem from '@comp/list-item';
+import { navigate } from '@navigation/navigationService';
+import ListItemData from '@comp/list-item-data';
+import { formatDate, formatText } from '@utils';
+import PulseButton from '@comp/pulse-button';
 import TopupFilter from './TopupFilter';
 
 const TopupListScreen: React.FC = () => {
@@ -48,7 +48,7 @@ const TopupListScreen: React.FC = () => {
         setFilterData,
         clearFilter,
         hasActiveFilter,
-    } = useTopuplistViewmodel();
+    } = useTopupListViewModel();
 
     const filterConfig = useMemo(() => {
         // ONLINE type ke liye filter hide
@@ -139,7 +139,7 @@ const TopupListScreen: React.FC = () => {
                                             item?.chmod ?? item?.paymentMode,
                                         ).toUpperCase(),
 
-                                        discription: formatText(
+                                        description: formatText(
                                             item?.orderId ??
                                                 item?.customeRechargeRequestId,
                                         ).toUpperCase(),
@@ -150,7 +150,7 @@ const TopupListScreen: React.FC = () => {
                                         ),
                                     }}
                                 >
-                                    <PluseButton
+                                    <PulseButton
                                         {...{
                                             color: getStatusColor(
                                                 item?.status ??
