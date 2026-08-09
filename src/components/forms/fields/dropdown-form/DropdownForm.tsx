@@ -8,7 +8,7 @@ import { Control, Controller, FieldValues, Path } from 'react-hook-form';
 /*Local Import*/
 import { DropdownFormStyles as styles } from './styles';
 import { colors, IconProps, ms } from '../../../../theme';
-import Formfields from '../../core/formFields.json';
+import Formfields from '@core/forms/formFields.json';
 import DropdownContent from '../../../modal-content/dropdown-content/DropdownContent';
 
 /*Icons*/

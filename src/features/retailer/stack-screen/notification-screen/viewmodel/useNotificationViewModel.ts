@@ -24,7 +24,7 @@ import {
     useReadAllNotification,
     useReadSingleNotification,
 } from '../api/notification.query';
-import { queryKeys } from '@services/config/queryKeys';
+import { notificationKeys } from '../api/notification.key';
 
 /**Icons */
 import Notification from '@svgs/bell-notification.svg';
@@ -105,7 +105,7 @@ const useNotificationViewModel = () => {
                     onSuccess: async () => {
                         setReadingId(null);
                         await invalidate(
-                            queryKeys.NotificationKey(userId ?? ''),
+                            notificationKeys.list(userId ?? ''),
                         );
 
                         setNotificationData(data);
@@ -128,7 +128,7 @@ const useNotificationViewModel = () => {
     const ReadAll = () => {
         readAllNotification(userId!, {
             onSuccess: async () => {
-                await invalidate(queryKeys.NotificationKey(userId ?? ''));
+                await invalidate(notificationKeys.list(userId ?? ''));
             },
         });
     };
@@ -145,7 +145,7 @@ const useNotificationViewModel = () => {
                         'success',
                         res?.message ?? 'Notification deleted successfully .',
                     );
-                    await invalidate(queryKeys.NotificationKey(userId ?? ''));
+                    await invalidate(notificationKeys.list(userId ?? ''));
                     setShowModal(false);
                 },
             },
@@ -155,7 +155,7 @@ const useNotificationViewModel = () => {
     const clearNotification = () => {
         deleteAllNotification(userId!, {
             onSuccess: async () => {
-                await invalidate(queryKeys.NotificationKey(userId ?? ''));
+                await invalidate(notificationKeys.list(userId ?? ''));
                 showToast('success', 'Notifications cleared successfully.');
                 setShowModal(false);
             },

@@ -5,8 +5,8 @@ import {
     stopRecording,
     playRecording,
     pauseRecording,
-} from '../../../services/media/recording.service';
-import { requestAudioPermission } from '../../../services/media/permission.service';
+} from '@core/media/recording.service';
+import { requestAudioPermission } from '@core/media/permission.service';
 import { Platform } from 'react-native';
 import { useBiometric } from '@store/biometric/biometric.selector';
 

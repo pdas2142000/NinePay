@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 /**Liabary */
 import { Controller } from 'react-hook-form';
 import { DateInputFormstyles as styles } from './styles';
-import Formfields from '../../core/formFields.json';
+import Formfields from '@core/forms/formFields.json';
 import { colors, IconProps } from '../../../../theme';
 import { formatDate, formatDateRange } from '../../../../utils/dateFormat';
 

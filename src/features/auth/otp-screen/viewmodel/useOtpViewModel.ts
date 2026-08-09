@@ -31,7 +31,7 @@ import {
     useOtpVerificationQuery,
     useResendOTPQuery,
 } from '../api/otp.query';
-import { getFCMTokenOnly } from '@services/media/notification.service';
+import { getFCMTokenOnly } from '@core/media/notification.service';
 import { ResendFormValues } from '../../login-screen/model/login.model';
 
 /**

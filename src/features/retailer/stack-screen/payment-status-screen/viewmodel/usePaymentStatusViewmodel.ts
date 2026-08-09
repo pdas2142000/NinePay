@@ -15,7 +15,8 @@ import { usePaymentStatus } from '../api/paymentStatus.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
 import { useEffect, useState } from 'react';
-import { queryKeys } from '@services/config/queryKeys';
+import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
+import { transactionHistoryKeys } from '@features/retailer/stack-screen/transaction-history-screen/api/transactionHistory.key';
 import { formatDate, formatWithCommas } from '../../../../../utils';
 
 /**Mian Export */
@@ -46,8 +47,8 @@ const usePaymentStatusViewmodel = () => {
         }
 
         if (isSuccess && userId) {
-            invalidate(queryKeys.walletStatusKey(userId));
-            invalidate(queryKeys.TransactionHistoryKey(userId));
+            invalidate(homeKeys.walletStatus(userId));
+            invalidate(transactionHistoryKeys.list(userId));
         }
     }, [statusData, isSuccess, userId, invalidate]);
 

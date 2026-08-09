@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
-import { PaymentStatusApi } from './paymentStatus.service';
+import { PaymentStatusApi } from './paymentStatus.api';
 import { PaymentStatusApiProps } from '../model/paymentStatus.model';
-import { queryKeys } from '@services/config/queryKeys';
+import { paymentStatusKeys } from './paymentStatus.key';
 
 /**
  * Get term and condition pdf
@@ -11,7 +11,7 @@ export const usePaymentStatus = ({
     orderId,
 }: PaymentStatusApiProps) => {
     return useQuery({
-        queryKey: queryKeys.paymentStatusKey(userId, orderId),
+        queryKey: paymentStatusKeys.detail(userId, orderId),
         queryFn: () => PaymentStatusApi(userId, orderId),
     });
 };

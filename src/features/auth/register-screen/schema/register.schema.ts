@@ -2,7 +2,7 @@
 import * as yup from 'yup';
 
 /**Local Import */
-import Formfields from '@formsCore/formFields.json';
+import Formfields from '@core/forms/formFields.json';
 import {
     RegisterRoleFormValues,
     VarificationFormValues,

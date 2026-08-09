@@ -1,11 +1,12 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { TransactionHistoryResponse } from '../model/walletHistory.model';
-import { walletHistoryApi } from './walletHistory.service';
+import { walletHistoryApi } from './walletHistory.api';
 import { FilterData } from '../model/historyFilter.model';
+import { walletHistoryKeys } from './walletHistory.key';
 
 export const useWalletHistory = (userId: string, filterData: FilterData) => {
     return useInfiniteQuery<TransactionHistoryResponse>({
-        queryKey: ['wallet_history', userId,filterData],
+        queryKey: walletHistoryKeys.list(userId, filterData),
         queryFn: ({ pageParam }) =>
             walletHistoryApi(userId, pageParam as number,filterData),
         initialPageParam: 0,

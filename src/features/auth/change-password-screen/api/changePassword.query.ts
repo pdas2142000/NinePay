@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { ChangePasswordPayloadProps } from '../model/changePassword.model';
-import { forcePasswordChange } from './changePassword.service';
+import { forcePasswordChange } from './changePassword.api';
 
 /** Provides the forced-password-change mutation. */
 export const useForcePasswordChangeQuery = () => {

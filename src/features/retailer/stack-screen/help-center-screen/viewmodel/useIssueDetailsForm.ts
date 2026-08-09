@@ -14,7 +14,7 @@ import { useCreateSupportTicketMutation } from '../api/helpCenter.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
-import { queryKeys } from '@services/config/queryKeys';
+import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 import { useEffect } from 'react';
 
 /** Main Export */
@@ -92,10 +92,10 @@ const useIssueDetailsForm = ({
                     });
                     setIsAttachmentDisabled(false);
                     await invalidate(
-                        queryKeys.TrackRequestBaseKey(userId ?? ''),
+                        trackRequestKeys.base(userId ?? ''),
                     );
                     await invalidate(
-                        queryKeys.SingleTrackRequestKey(UpdateTicketId ?? ''),
+                        trackRequestKeys.single(UpdateTicketId ?? ''),
                     );
                     showToast(
                         'success',

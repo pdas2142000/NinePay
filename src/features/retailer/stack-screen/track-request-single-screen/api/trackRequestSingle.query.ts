@@ -4,7 +4,8 @@ import {
     getRechargeRequest,
     getSupportRequest,
     PGTransactionRequestHistoryApi,
-} from './trackRequest.service';
+} from './trackRequestSingle.api';
+import { trackRequestSingleKeys } from './trackRequestSingle.key';
 
 /**
  * Fetch support tickets with infinite pagination.
@@ -17,7 +18,7 @@ export const useGetSupportRequest = (
     activeToggle: RequestTabType | undefined,
 ) => {
     return useInfiniteQuery({
-        queryKey: ['track_support_request', userId, 'SUPPORT'],
+        queryKey: trackRequestSingleKeys.support(userId),
         queryFn: ({ pageParam = 0 }) => getSupportRequest(userId!, pageParam),
         initialPageParam: 0,
         enabled: !!userId && activeToggle === 'SUPPORT',
@@ -42,7 +43,7 @@ export const useRechargeRequest = (
     activeToggle: RequestTabType,
 ) => {
     return useQuery({
-        queryKey: ['recharge_request', userId, 'RECHARGE'],
+        queryKey: trackRequestSingleKeys.recharge(userId),
         queryFn: () => getRechargeRequest(userId!),
         enabled: !!userId && activeToggle === 'RECHARGE',
     });
@@ -53,7 +54,7 @@ export const useRechargeRequest = (
  */
 export const usePGTransactionRequestHistory = (userId: string | null) => {
     return useQuery({
-        queryKey: ['pg_transaction_request_history', userId],
+        queryKey: trackRequestSingleKeys.paymentHistory(userId),
         queryFn: () => PGTransactionRequestHistoryApi(userId),
         enabled: !!userId,
     });

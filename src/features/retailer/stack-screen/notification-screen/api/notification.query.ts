@@ -2,7 +2,6 @@ import {
     NotificationResponse,
     ReadSingleNotificationParams,
 } from '../model/notification.model';
-import { queryKeys } from '@services/config/queryKeys';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import {
     deleteAllNotification,
@@ -11,6 +10,7 @@ import {
     readSingleNotification,
     realAllNotification,
 } from './notification.api';
+import { notificationKeys } from './notification.key';
 
 /**
  * Fetches notifications for a specific user.
@@ -20,7 +20,7 @@ import {
  */
 export const useNotification = (userId: string | null) => {
     return useQuery<NotificationResponse>({
-        queryKey: queryKeys.NotificationKey(userId ?? ''),
+        queryKey: notificationKeys.list(userId ?? ''),
         queryFn: () => notification(userId!),
         enabled: !!userId,
     });

@@ -4,10 +4,11 @@ import {
     WalletDetailsResponse,
     homeBannerResponse,
 } from '../model/home.model';
+import { homeKeys } from './home.key';
 
 export const useWalletStatus = (userId: string | null) => {
     return useQuery<WalletDetailsResponse>({
-        queryKey: ['wallet_status', userId ?? ''],
+        queryKey: homeKeys.walletStatus(userId ?? ''),
         queryFn: () => WalletStatus(userId!),
         enabled: !!userId,
     });
@@ -15,7 +16,7 @@ export const useWalletStatus = (userId: string | null) => {
 
 export const useHomeBanner = () => {
     return useQuery<homeBannerResponse>({
-        queryKey: ['home_banner'],
+        queryKey: homeKeys.banners(),
         queryFn: () => homeBanner(),
     });
 };

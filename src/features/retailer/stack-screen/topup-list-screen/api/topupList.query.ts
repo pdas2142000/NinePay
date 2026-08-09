@@ -2,12 +2,13 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import {
     ManualTopupHistoryApi,
     OnlineTopupHistoryApi,
-} from './topupList.service';
+} from './topupList.api';
 import { TopupFilterData } from '../model/topupList.model';
+import { topupListKeys } from './topupList.key';
 
 export const useOnlineTopupHistory = (userId: string | null, type: string) => {
     return useInfiniteQuery({
-        queryKey: ['online_topup_history', userId, type],
+        queryKey: topupListKeys.online(userId, type),
         enabled: !!userId && type === 'online',
         initialPageParam: 0,
         queryFn: ({ pageParam = 0 }) =>
@@ -32,7 +33,7 @@ export const useManualTopupHistory = (
     filterData: TopupFilterData,
 ) => {
     return useInfiniteQuery({
-        queryKey: ['recharge_request', userId, type, filterData],
+        queryKey: topupListKeys.manual(userId, type, filterData),
         enabled: !!userId && type === 'manual',
         initialPageParam: 0,
 

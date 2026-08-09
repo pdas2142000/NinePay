@@ -19,7 +19,7 @@ import VerifyCheckIcon from '@svgs/verify_check.svg';
 import { Controller } from 'react-hook-form';
 
 /*Local Import*/
-import Formfields from '../../core/formFields.json';
+import Formfields from '@core/forms/formFields.json';
 import { useAuthScreen } from '../../../../store/auth/auth.selector';
 
 /**Components */

@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { ResendFormValues } from '../../login-screen/model/login.model';
 import { RegisterDeviceRequest } from '../model/otp.model';
-import { addFcm, otpVerification, resendOtpUser } from './otp.service';
+import { addFcm, otpVerification, resendOtpUser } from './otp.api';
 
 /** Provides the OTP verification mutation. */
 export const useOtpVerificationQuery = () => {

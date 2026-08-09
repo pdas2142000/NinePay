@@ -1,5 +1,5 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
-import { config } from '../../config/config';
+import { config } from '@core/config/config';
 import {
     GetAuthUser,
     RemoveAuthUser,

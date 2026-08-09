@@ -2,7 +2,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { SetupYourWalletFormValue } from '../model/setupYourWallet.model';
 import { SetupYourWalletSchema } from '../schema/setup-your-wallet.schema';
-import { useVerifyBanks } from '@features/retailer/tab-screen/wallet-screen/api/wallet-actions.query';
+import { useVerifyBanks } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
 const VerifyBankSchema = SetupYourWalletSchema.pick([

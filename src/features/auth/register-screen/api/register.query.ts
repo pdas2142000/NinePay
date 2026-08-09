@@ -1,5 +1,6 @@
 /** Liabaries */
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { registerKeys } from './register.key';
 
 /** Local Import */
 import {
@@ -13,7 +14,7 @@ import {
     VerifyEmailIdApi,
     VerifyPanApi,
     VerifyPhoneNumberApi,
-} from './register.service';
+} from './register.api';
 import {
     aadharType,
     emailType,
@@ -112,7 +113,7 @@ export const useNewUserAgreeDeclaration = () => {
  */
 export const useTermAndConditionPdf = () => {
     return useQuery({
-        queryKey: ['term_and_condition_pdf'],
+        queryKey: registerKeys.termsAndConditions(),
         queryFn: () => TermAndConditionPdfApi(),
     });
 };

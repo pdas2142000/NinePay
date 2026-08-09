@@ -4,7 +4,8 @@ import {
     getAttachment,
     getRechargeRequest,
     getSupportTicketRequest,
-} from './trackDetails.service';
+} from './trackDetails.api';
+import { trackDetailsKeys } from './trackDetails.key';
 import { AirpaySingleTransactionProps } from '../model/trackDetails.model';
 
 /**
@@ -14,7 +15,7 @@ import { AirpaySingleTransactionProps } from '../model/trackDetails.model';
  */
 export const useSupportTicketDetails = (ticketId: string, type?: string) => {
     return useQuery({
-        queryKey: ['suooprt_details_key', ticketId],
+        queryKey: trackDetailsKeys.support(ticketId),
         queryFn: () => getSupportTicketRequest(ticketId),
         enabled: !!ticketId && type === 'SUPPORT',
     });
@@ -31,7 +32,7 @@ export const useRechargeDetails = (
     headerType?: string,
 ) => {
     return useQuery({
-        queryKey: ['recharge_details_key', rechargeId],
+        queryKey: trackDetailsKeys.recharge(rechargeId),
         queryFn: () => getRechargeRequest(rechargeId),
         enabled: !!rechargeId && type === 'RECHARGE' && headerType === 'manual',
     });
@@ -44,7 +45,7 @@ export const useRechargeDetails = (
  */
 export const useAttachment = (ticketId: string, type: string) => {
     return useQuery<string>({
-        queryKey: ['attachment_key', ticketId],
+        queryKey: trackDetailsKeys.attachment(ticketId),
         queryFn: () => getAttachment(ticketId, type),
         enabled: !!ticketId,
     });
@@ -59,7 +60,7 @@ export const useAirpaySingleStatus = ({
     headerType,
 }: AirpaySingleTransactionProps) => {
     return useQuery({
-        queryKey: ['airpay_single_status', userId, orderId],
+        queryKey: trackDetailsKeys.payment(userId, orderId),
         queryFn: () => AirpaySingleTransactionApi(userId, orderId),
         enabled: !!userId && headerType === 'online',
     });

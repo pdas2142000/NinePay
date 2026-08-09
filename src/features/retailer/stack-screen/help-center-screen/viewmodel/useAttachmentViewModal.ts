@@ -13,7 +13,7 @@ import {
     useCompleteSupportTicket,
 } from '../api/helpCenter.query';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
-import { queryKeys } from '@services/config/queryKeys';
+import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
 /**Main Export */
@@ -182,10 +182,10 @@ const useAttachmentViewModal = (
                 {
                     onSuccess: async (res) => {
                         await invalidate(
-                            queryKeys.SingleTrackRequestKey(draftId ?? ''),
+                            trackRequestKeys.single(draftId ?? ''),
                         );
                         await invalidate(
-                            queryKeys.TrackRequestKey(userId ?? ''),
+                            trackRequestKeys.list(userId ?? ''),
                         );
                         setShowModal(false);
                         navigate('ThankYouScreen', {

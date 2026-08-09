@@ -11,12 +11,12 @@ import {
     RequestTabType,
     TrackRequestFilterData,
 } from '@features/retailer/stack-screen/track-request-screen/model/trackRequestFilter.model';
-import { queryKeys } from '../../../services/config/queryKeys';
 import {
     RechargeRequestDetailsResponse,
     // RechargeRequestDetailsResponse,
     SingleTicketDetailsResponse,
 } from '@features/retailer/stack-screen/track-request-single-screen/model/trackRequestDetails.model';
+import { trackRequestKeys } from './trackRequest.key';
 
 /**
  * Fetch support tickets with infinite pagination.
@@ -30,7 +30,7 @@ export const useTrackRequest = (
     activeToggle: RequestTabType,
 ) => {
     return useInfiniteQuery({
-        queryKey: queryKeys.TrackRequestKey(
+        queryKey: trackRequestKeys.list(
             userId ?? '',
             filterData,
             activeToggle,
@@ -55,7 +55,7 @@ export const useTrackRequest = (
  */
 export const useSingleTicketDetails = (ticketId: string, type?: string) => {
     return useQuery<SingleTicketDetailsResponse>({
-        queryKey: queryKeys.SingleTrackRequestKey(ticketId),
+        queryKey: trackRequestKeys.single(ticketId),
         queryFn: () => getSingleTicketRequest(ticketId),
         enabled: !!ticketId && type === 'support',
     });
@@ -67,7 +67,7 @@ export const useSingleTicketDetails = (ticketId: string, type?: string) => {
  */
 export const useSingleRechargeDetails = (rechargeId: string, type: string) => {
     return useQuery<RechargeRequestDetailsResponse>({
-        queryKey: queryKeys.SingleRechargeTrackRequestKey(rechargeId),
+        queryKey: trackRequestKeys.singleRecharge(rechargeId),
         queryFn: () => getSingleRechargeRequest(rechargeId),
         enabled: !!rechargeId && type === 'recharge',
     });
@@ -80,7 +80,7 @@ export const useSingleRechargeDetails = (rechargeId: string, type: string) => {
  */
 export const useAttachment = (ticketId: string, type: string) => {
     return useQuery<string>({
-        queryKey: queryKeys.AttachmentKey(ticketId),
+        queryKey: trackRequestKeys.attachment(ticketId),
         queryFn: () => getAttachment(ticketId, type),
         enabled: !!ticketId,
     });
@@ -98,7 +98,7 @@ export const useRechargeRequest = (
     activeToggle: RequestTabType,
 ) => {
     return useInfiniteQuery({
-        queryKey: queryKeys.TrackRechargeRequestKey(
+        queryKey: trackRequestKeys.rechargeList(
             userId ?? '',
             filterData,
             activeToggle,
@@ -128,7 +128,7 @@ export const useWithdrawRequest = (
     activeToggle: RequestTabType,
 ) => {
     return useInfiniteQuery({
-        queryKey: queryKeys.TrackWithdrawRequestKey(
+        queryKey: trackRequestKeys.withdrawList(
             userId ?? '',
             filterData,
             activeToggle,

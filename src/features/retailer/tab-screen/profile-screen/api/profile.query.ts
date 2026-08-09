@@ -5,11 +5,11 @@ import {
     LogoutPayload,
     userDetailsType,
 } from '../model/profile.model';
-import { queryKeys } from '@services/config/queryKeys';
+import { profileKeys } from './profile.key';
 
 export const useUserDetails = (userId: string | null) => {
     return useQuery<userDetailsType>({
-        queryKey: queryKeys.UserProfileProviderKey(userId ?? ''),
+        queryKey: profileKeys.details(userId ?? ''),
         queryFn: () => userDetails(userId!),
         enabled: !!userId,
     });
@@ -23,7 +23,7 @@ export const useLogoutMutation = () => {
 
 export const useUserKycDetails = (userId: string | null) => {
     return useQuery<KYCSubmission>({
-        queryKey: queryKeys.UserKycDetails(userId ?? ''),
+        queryKey: profileKeys.kycDetails(userId ?? ''),
         queryFn: () => userKycDetails(userId!),
         enabled: !!userId,
     });

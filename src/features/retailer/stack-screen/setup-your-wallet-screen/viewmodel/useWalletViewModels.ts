@@ -11,10 +11,10 @@ import { WalletDocumentSchema } from '../schema/wallet-document.schema';
 import { WalletDocumentBuilder } from '../builder/wallet-document.builder';
 import { replace } from '../../../../../navigation/navigationService';
 import { useAuth } from '@store/auth-session/authSession.selector';
-import { useSetUpWalletDocuments } from '../api/setupWallet.query';
+import { useSetUpWalletDocuments } from '../api/setupYourWallet.query';
 import { handleApiError } from '../../../../../utils/handleApiError';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
-import { queryKeys } from '@services/config/queryKeys';
+import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 
 /**Main Export */
 const useWalletViewModels = (
@@ -142,7 +142,7 @@ const useWalletViewModels = (
      * On Navigation
      */
     const onNavigation = async () => {
-        await invalidate(queryKeys.walletStatusKey(userId ?? ''));
+        await invalidate(homeKeys.walletStatus(userId ?? ''));
         replace('ThankYouScreen', {
             title: 'Your Wallet Setup Request Has Been Submitted',
             subtext:

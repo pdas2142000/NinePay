@@ -12,7 +12,7 @@ import {
     useDepositMoneyDetailsMutation,
     useDepositRecipt,
     useGetAllOwnerBank,
-} from '@features/retailer/tab-screen/wallet-screen/api/wallet-actions.query';
+} from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
 import { handleApiError } from '../../../../../utils/handleApiError';
 import { navigate } from '../../../../../navigation/navigationService';
 
@@ -31,7 +31,7 @@ import {
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
 import { useInvalidateQueries } from '@hooks/useInvalidateQueries';
-import { queryKeys } from '@services/config/queryKeys';
+import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 
 /**Main Export */
 const useDepositCashAddToWalletViewModel = () => {
@@ -134,7 +134,7 @@ const useDepositCashAddToWalletViewModel = () => {
                 onSuccess: (res) => {
                     reset();
                     showToast('success', 'Deposit Slip uploaded successfully');
-                    invalidate(queryKeys.TrackRechargeRequestKey(userId ?? ''));
+                    invalidate(trackRequestKeys.rechargeList(userId ?? ''));
                     setTimeout(() => {
                         navigate('ThankYouScreen', {
                             title: 'Request Submitted',

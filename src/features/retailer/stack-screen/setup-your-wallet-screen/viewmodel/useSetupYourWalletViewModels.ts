@@ -19,8 +19,8 @@ import { handleApiError } from '../../../../../utils/handleApiError';
 import {
     getCurrentLocation,
     requestLocationPermission,
-} from '@services/media/location.service';
-import { useSetUpWalletMutation } from '../api/setupWallet.query';
+} from '@core/media/location.service';
+import { useSetUpWalletMutation } from '../api/setupYourWallet.query';
 
 /**Hooks */
 import useScrollHandler from '@hooks/useScrollHandler';

@@ -1,5 +1,5 @@
 import * as yup from 'yup';
-import Formfields from '@formsCore/formFields.json';
+import Formfields from '@core/forms/formFields.json';
 import { SetupYourWalletFormValue } from '../model/setupYourWallet.model';
 
 export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =

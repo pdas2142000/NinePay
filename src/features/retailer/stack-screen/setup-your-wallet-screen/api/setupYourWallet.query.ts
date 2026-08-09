@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { setUpWallet, setUpWalletDocument } from './setupWallet.api';
+import { setUpWallet, setUpWalletDocument } from './setupYourWallet.api';
 import {
     SetUpWalletMutationParams,
     useSetUpWalletDocumentsProps,

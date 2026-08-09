@@ -15,7 +15,7 @@ module.exports = {
                     '@features': './src/features',
                     '@models': './src/models',
                     '@context': './src/context',
-                    '@formsCore': './src/components/forms/core',
+                    '@core': './src/core',
                     '@formsField': './src/components/forms/fields',
                     '@services': './src/services',
                     '@store': './src/store',

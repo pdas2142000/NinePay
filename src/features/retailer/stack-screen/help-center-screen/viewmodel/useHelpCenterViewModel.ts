@@ -5,7 +5,7 @@ import {
 } from '../model/helpCenter.model';
 import { useCallback, useRef, useState } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { useSingleTicketDetails } from '@services/content/track-request/trackRequest.query';
+import { useSingleTicketDetails } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.query';
 
 const useHelpCenterViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();

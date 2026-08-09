@@ -2,12 +2,13 @@
 import { useQuery } from '@tanstack/react-query';
 
 /** Local Import */
-import { CompanyBrandingDetailsApi, CompanyBrandingImageApi, } from './welcome.service';
+import { CompanyBrandingDetailsApi, CompanyBrandingImageApi, } from './welcome.api';
+import { welcomeKeys } from './welcome.key';
 
 /** Get company branding images */
 export const useCompanyBrandingImage = () => {
     return useQuery({
-        queryKey: ['company-branding'],
+        queryKey: welcomeKeys.brandingImage(),
         queryFn: () => CompanyBrandingImageApi(),
     });
 };
@@ -15,7 +16,7 @@ export const useCompanyBrandingImage = () => {
 /** Get company branding details */
 export const useCompanyBrandingDetails = () => {
     return useQuery({
-        queryKey: ['company-branding-details'],
+        queryKey: welcomeKeys.brandingDetails(),
         queryFn: () => CompanyBrandingDetailsApi(),
     });
 };

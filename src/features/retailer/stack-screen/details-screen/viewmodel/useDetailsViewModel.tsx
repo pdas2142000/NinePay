@@ -23,7 +23,7 @@ import {
     useGetSingleDocument,
     useGetUserInformation,
 } from '@services/content/user-profile/userProfile.query';
-import { useWalletInfo } from '@features/retailer/tab-screen/wallet-screen/api/wallet-actions.query';
+import { useWalletInfo } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
 
 /**Main export  */
 const useDetailsViewModel = () => {

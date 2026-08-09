@@ -3,7 +3,7 @@ import useScrollHandler from '@hooks/useScrollHandler';
 import AddMoneyOnlineIcon from '@svgs/wallet/add-money.svg';
 import DepositeIcon from '@svgs/dmt.svg';
 import { navigate } from '../../../../../navigation/navigationService';
-import { useGetAllOwnerBank } from '@features/retailer/tab-screen/wallet-screen/api/wallet-actions.query';
+import { useGetAllOwnerBank } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
 import { BankAccountResponseType } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
 import Clipboard from '@react-native-clipboard/clipboard';
 

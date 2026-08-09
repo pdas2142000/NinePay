@@ -1,5 +1,5 @@
 import DeviceInfo from 'react-native-device-info';
-import { config } from '../../config/config';
+import { config } from '@core/config/config';
 
 const UAT_PORTS = {
     onboard: '8080',

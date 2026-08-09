@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import NetInfo from '@react-native-community/netinfo';
-import { askNotificationPermission } from '@services/media/notification.service';
+import { askNotificationPermission } from '@core/media/notification.service';
 import messaging from '@react-native-firebase/messaging';
 import { notification } from './utils/notification';
 

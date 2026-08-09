@@ -1,5 +1,5 @@
 import * as yup from 'yup';
-import Formfields from '@formsCore/formFields.json';
+import Formfields from '@core/forms/formFields.json';
 
 export const DepositSlipSchema = yup.object().shape({
     file: yup

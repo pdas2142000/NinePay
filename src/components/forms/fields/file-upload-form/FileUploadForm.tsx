@@ -10,7 +10,7 @@ import React, { useState } from 'react';
 
 /*Local Import*/
 import { FileUploadFormstyles as styles } from './styles';
-import Formfields from '../../core/formFields.json';
+import Formfields from '@core/forms/formFields.json';
 import { colors, IconProps } from '../../../../theme';
 
 /** Liabary*/
@@ -30,7 +30,7 @@ import PreviewImageBox from '../../../modal-content/preview-image-box/PreviewIma
 import {
     openCamera,
     openGallery,
-} from '../../../../services/media/image.service';
+} from '@core/media/image.service';
 import { formatFileSize } from '../../../../utils/formatFileSize';
 import { useBiometric } from '@store/biometric/biometric.selector';
 

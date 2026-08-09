@@ -5,14 +5,14 @@ import { Controller } from 'react-hook-form';
 import {
     openCamera,
     openGallery,
-} from '../../../../services/media/image.service';
-import Formfields from '../../core/formFields.json';
+} from '@core/media/image.service';
+import Formfields from '@core/forms/formFields.json';
 import UploadIcon from '@svgs/upload.svg';
 import { colors, IconProps } from '../../../../theme';
 import ActionModal from '../../../../components/common/action-modal/ActionModal';
 import ImageBox from '../../../../components/common/image-box/ImageBox';
 import { formatFileSize } from '../../../../utils/formatFileSize';
-import { pickDocument } from '../../../../services/media/document.service';
+import { pickDocument } from '@core/media/document.service';
 import { types } from '@react-native-documents/picker';
 import AnimatedLottie from '../../../../components/common/animated-lottie/AnimatedLottie';
 import VoiceRecordContent, {
