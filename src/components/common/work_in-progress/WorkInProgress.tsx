@@ -8,7 +8,6 @@ import LottieView from 'lottie-react-native';
 
 /** Components */
 import AnimateView from '../animate-view/AnimateView';
-// import { useAuth } from '@context/auth-context/AuthContext';
 
 /**Main export */
 const WorkInProgress: React.FC = () => {

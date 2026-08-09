@@ -2,21 +2,21 @@
 import ChangePasswordScreen from '@screens/auth/change-password-screen/view';
 import ForgotScreen from '@screens/auth/forgot-screen/view';
 import LoginScreen from '@screens/auth/login-screen/view';
-import HomeScreen from '@screens/content/tab-screen/home-screen';
+import HomeScreen from '@screens/content/tab-screen/home-screen/view';
 import SetNewPasswordScreen from '@screens/auth/set-new-password-screen/view';
-import ServicesScreen from '@screens/content/tab-screen/services-screen';
-import ProfileScreen from '@screens/content/tab-screen/profile-screen';
-import WalletScreen from '@screens/content/tab-screen/wallet-screen';
-import SetupYourWalletScreen from '@screens/content/stack-screen/setup-your-wallet-screen';
-import HistoryScreen from '@screens/content/tab-screen/history-screen';
-import HelpCenterScreen from '@screens/content/stack-screen/help-center-screen';
-import WalletFundsScreen from '@screens/content/stack-screen/wallet-stack/wallet-fund-screen';
-import AddMoneyOptionsScreen from '@screens/content/stack-screen/wallet-stack/add-mony-options-screen';
-import DepositCashAddToWalletScreen from '@screens/content/stack-screen/wallet-stack/deposit-cash-add-wallet-screen';
-import ContactUsScreen from '@screens/content/stack-screen/contact-us-screen';
+import ServicesScreen from '@screens/content/tab-screen/services-screen/view';
+import ProfileScreen from '@screens/content/tab-screen/profile-screen/view';
+import WalletScreen from '@screens/content/tab-screen/wallet-screen/view';
+import SetupYourWalletScreen from '@screens/content/stack-screen/setup-your-wallet-screen/view';
+import HistoryScreen from '@screens/content/tab-screen/history-screen/view';
+import HelpCenterScreen from '@screens/content/stack-screen/help-center-screen/view';
+import WalletFundsScreen from '@screens/content/stack-screen/wallet-stack/wallet-fund-screen/view';
+import AddMoneyOptionsScreen from '@screens/content/stack-screen/wallet-stack/add-mony-options-screen/view';
+import DepositCashAddToWalletScreen from '@screens/content/stack-screen/wallet-stack/deposit-cash-add-wallet-screen/view';
+import ContactUsScreen from '@screens/content/stack-screen/contact-us-screen/view';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
-import NotificationScreen from '@screens/content/stack-screen/notification-screen';
-import DetailsScreen from '@screens/content/stack-screen/details-screen';
+import NotificationScreen from '@screens/content/stack-screen/notification-screen/view';
+import DetailsScreen from '@screens/content/stack-screen/details-screen/view';
 
 //Distributor
 import DistributorHomeScreen from '@screens/distributor/tab-screen/home-screen';
