@@ -5,7 +5,7 @@ import ImageBox from '@comp/image-box/ImageBox';
 import ShieldCheck from '@svgs/shield-check.svg';
 import { colors, IconProps, ms } from '../../../theme';
 import CopyIcon from '@svgs/copy-outline.svg';
-import { BankAccountResponseType } from '@models/content-models/wallet/wallet.model';
+import { BankAccountResponseType } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
 
 interface AccountQRDetailsContentProps {
     selectAccountDetails: BankAccountResponseType | null;

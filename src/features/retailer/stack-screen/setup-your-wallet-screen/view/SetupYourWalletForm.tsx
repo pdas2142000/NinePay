@@ -1,0 +1,239 @@
+/**React Imports */
+import { ActivityIndicator, Text, View } from 'react-native';
+import React from 'react';
+
+/**Local Import */
+import { SetupYourWalletStyles as styles } from './styles';
+import { InputForm } from '@formsField/input-form/InputForm';
+import {
+    BusinessAccountDetailsBuilder,
+    BusinessAddressDetailsBuilder,
+    BusinessGstBuilder,
+} from '../builder/business-details.builder';
+import { colors, IconProps, ms } from '../../../../../theme';
+
+/**Components */
+import ToggleSwitch from '@comp/toggle-switch/ToggleSwitch';
+// import InfoBanner from '@comp/info-banner/InfoBanner';
+import Button from '@comp/button/Button';
+import ActionModal from '@comp/action-modal/ActionModal';
+
+/**Icons */
+import InfoIcon from '@svgs/info.svg';
+// import WalletIcon from '@svgs/wallet.svg';
+import VerifyBank from './VerifyBank';
+
+/**Main Export */
+const SetupYourWalletForm: React.FC<any> = ({
+    control,
+    handleSubmit,
+    openModal,
+    onSubmit,
+    setShowWalletModal,
+    showWalletModal,
+    onWalletModalClose,
+    walletData,
+    isAddressLoading,
+    currentAddress,
+    isActive,
+    setIsActive,
+    isGstModal,
+    setIsGstModal,
+    isCorrectAddress,
+    setIsCorrectAddress,
+    isPending,
+    modalType,
+}) => {
+    return (
+        <View style={styles.np_form_container}>
+            <View style={styles.np_note_container}>
+                <View style={styles.np_info_container}>
+                    <InfoIcon {...IconProps(13)} fill={colors.np_primary} />
+                    <Text
+                        style={[
+                            styles.np_toggle_text,
+                            { marginTop: ms(-2), lineHeight: ms(17) },
+                        ]}
+                    >
+                        All fields marked with (*) are mandatory and must be
+                        completed.
+                    </Text>
+                </View>
+                <View style={styles.np_info_container}>
+                    <InfoIcon {...IconProps(13)} fill={colors.np_primary} />
+                    <Text
+                        style={[
+                            styles.np_toggle_text,
+                            { marginTop: ms(-2), lineHeight: ms(17) },
+                        ]}
+                    >
+                        Please make sure the address below matches your shop’s
+                        current location.
+                    </Text>
+                </View>
+            </View>
+            <View style={styles.np_toggle_container}>
+                {isAddressLoading ? (
+                    <View style={styles.np_loading_address}>
+                        <ActivityIndicator
+                            size={ms(15)}
+                            color={colors.np_orange}
+                        />
+                        <Text style={styles.np_toggle_text}>
+                            Fetching location...
+                        </Text>
+                    </View>
+                ) : (
+                    <Text style={styles.np_toggle_text}>{currentAddress}</Text>
+                )}
+                {!isAddressLoading && (
+                    <ToggleSwitch
+                        {...{
+                            isActive: isCorrectAddress,
+                            onToggle: setIsCorrectAddress,
+                            nagativeText: 'No',
+                            positiveText: 'Yes',
+                            toggleColor: colors.np_primary,
+                        }}
+                    />
+                )}
+            </View>
+
+            {/* <InfoBanner
+                {...{
+                    isDesignParttenTwo: true,
+                    title: 'Verify your bank account details',
+                    bannerColor: colors.np_primary,
+                    Icon: WalletIcon,
+                    iconSize: 21,
+                    onClickBanner: () => {
+                        openModal(undefined, 'BANK_VERIFY');
+                    },
+                }}
+            /> */}
+
+            <View style={styles.np_input_container}>
+                <Text style={[styles.np_toggle_text, styles.np_input_title]}>
+                    Business Account Details:
+                </Text>
+                {BusinessAccountDetailsBuilder(control).map((item, index) => {
+                    if (item.type === 'text') {
+                        return <InputForm {...item} key={index} />;
+                    }
+                })}
+            </View>
+            <View style={styles.np_input_container}>
+                <Text style={[styles.np_toggle_text, styles.np_input_title]}>
+                    Business Address Details:
+                </Text>
+                {BusinessAddressDetailsBuilder(control).map((item, index) => {
+                    if (item.type === 'text') {
+                        return <InputForm {...item} key={index} />;
+                    }
+                })}
+            </View>
+
+            <Button
+                {...{
+                    title: 'Next',
+                    // Validate the business and bank fields before moving to
+                    // the GST step.
+                    onPress: handleSubmit(() => setIsGstModal(true)),
+                    loading: false,
+                    disabled: !isCorrectAddress,
+                }}
+            />
+            <ActionModal
+                {...{
+                    isModalVisible: showWalletModal,
+                    setIsModalVisible: setShowWalletModal,
+                    header:
+                        modalType === 'BANK_VERIFY'
+                            ? 'Verify Your Bank'
+                            : 'Wallet Details Preview',
+                    onCloseModal: onWalletModalClose,
+                    isModalCenter: false,
+                }}
+            >
+                {modalType === 'BANK_VERIFY' ? (
+                    <VerifyBank {...{ setShowWalletModal }} />
+                ) : (
+                    <View style={styles.np_preview_container}>
+                        {walletData?.map(
+                            (
+                                item: { label?: string; value?: string },
+                                index: number,
+                            ) => {
+                                return (
+                                    <View
+                                        key={index}
+                                        style={styles.np_preview_content}
+                                    >
+                                        <Text style={styles.np_preview_title}>
+                                            {item.label || 'Label'}
+                                        </Text>
+                                        <Text style={styles.np_preview_text}>
+                                            {item.value || 'Value'}
+                                        </Text>
+                                    </View>
+                                );
+                            },
+                        )}
+                        <Button
+                            {...{
+                                title: 'Submit',
+                                onPress: handleSubmit(onSubmit),
+                                loading: isPending,
+                                disabled: false,
+                            }}
+                        />
+                    </View>
+                )}
+            </ActionModal>
+
+            {/* GST model */}
+            <ActionModal
+                {...{
+                    isModalVisible: isGstModal,
+                    setIsModalVisible: setIsGstModal,
+                    header: 'GST Information',
+                    onCloseModal: () => setIsGstModal(false),
+                    isModalCenter: true,
+                }}
+            >
+                <View style={styles.np_preview_container}>
+                    <View style={styles.np_toggle_container}>
+                        <Text style={styles.np_toggle_text}>
+                            Do you have a GST registration?
+                        </Text>
+                        <ToggleSwitch
+                            {...{
+                                isActive: isActive,
+                                onToggle: setIsActive,
+                                nagativeText: 'No',
+                                positiveText: 'Yes',
+                                toggleColor: colors.np_primary,
+                            }}
+                        />
+                    </View>
+                    {isActive &&
+                        BusinessGstBuilder(control).map((item, index) => {
+                            if (item.type === 'text') {
+                                return <InputForm {...item} key={index} />;
+                            }
+                        })}
+                    <Button
+                        {...{
+                            title: 'Review Details',
+                            onPress: handleSubmit(openModal),
+                            loading: false,
+                            disabled: !isCorrectAddress,
+                        }}
+                    />
+                </View>
+            </ActionModal>
+        </View>
+    );
+};
+
+export default SetupYourWalletForm;

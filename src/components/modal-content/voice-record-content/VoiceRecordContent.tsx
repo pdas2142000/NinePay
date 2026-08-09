@@ -4,7 +4,7 @@ import React, { forwardRef, useImperativeHandle } from 'react';
 
 /*Local Import*/
 import { VoiceRecordContentStyles as styles } from './styles';
-import { useVoiceRecord } from '@viewmodels/content-viewmodels/useVoiceRecord';
+import { useVoiceRecord } from './useVoiceRecord';
 import { colors, IconProps } from '../../../theme';
 
 /**Components */

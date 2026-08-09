@@ -4,13 +4,13 @@ import {
     SupportTicketListResponse,
     TrackRequestFilterData,
     WithdrawRequestResponse,
-} from '@models/content-models/track-request/trackRequest.model';
+} from '@features/retailer/stack-screen/track-request-screen/model/trackRequestFilter.model';
 import { formatDate } from '../../../utils';
 import {
     RechargeRequestDetailsResponse,
     // RechargeRequestDetailsResponse,
     SingleTicketDetailsResponse,
-} from '../../../models/content-models/track-request/TrackRequestSingle.model';
+} from '@features/retailer/stack-screen/track-request-single-screen/model/trackRequestDetails.model';
 
 /**
  * Fetches support ticket requests for a specific user.

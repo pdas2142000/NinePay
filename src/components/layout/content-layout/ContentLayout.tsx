@@ -19,7 +19,7 @@ import { colors, IconProps } from '../../../theme';
 import Animated, { SharedValue, useSharedValue } from 'react-native-reanimated';
 
 /**Components */
-import HomeHeader from '../../../views/retailer/tab-screen/home-screen/view/home-header/HomeHeader';
+import HomeHeader from '../../../features/retailer/tab-screen/home-screen/view/home-header/HomeHeader';
 import Header from '../../common/header/Header';
 import { handleInfiniteScroll } from '../../../utils/infiniteScroll';
 import Spinner from '@comp/spinner/Spinner';

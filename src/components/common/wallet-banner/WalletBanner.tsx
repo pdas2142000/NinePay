@@ -5,7 +5,7 @@ import React, { useCallback, useState } from 'react';
 /**Local Import */
 import { WalletBannerStyles as styles } from './styles';
 import { useWallet } from '@store/wallet/wallet.selector';
-import { WalletBannerProps } from '../../../models/content-models/wallet/wallet.model';
+import { WalletBannerProps } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
 import { colors, IconProps } from '../../../theme';
 
 /**Components */

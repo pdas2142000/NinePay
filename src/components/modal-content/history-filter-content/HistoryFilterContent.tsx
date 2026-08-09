@@ -4,15 +4,15 @@ import React from 'react';
 
 /**Local Import */
 import { HistoryFilterContentStyles as styles } from './styles';
-import { HistoryFilterBuilder } from '../../../components/forms/core/form-builders';
+import { HistoryFilterBuilder } from './history-filter.builder';
 
 /**Components */
 import DropdownForm from '../../../components/forms/fields/dropdown-form/DropdownForm';
 import DateInputForm from '../../../components/forms/fields/date-input-form/DateInputForm';
 import { InputForm } from '../../../components/forms/fields';
 import Button from '@comp/button/Button';
-import useHistoryFilterContentViewModel from '../../../viewmodels/content-viewmodels/history/useHistoryFilterContentViewModel';
-import { HistoryFilterContentProps } from '../../../models/content-models/history/history.modal';
+import useHistoryFilterContentViewModel from './useHistoryFilterContentViewModel';
+import { HistoryFilterContentProps } from '@features/retailer/stack-screen/wallet-history-screen/model/historyFilter.model';
  
 const HistoryFilterContent: React.FC<HistoryFilterContentProps> = ({
     setFilterData,

@@ -9,12 +9,12 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 /** Local Imports */
-import NetworkErrorScreen from '../src/views/onboarding/network-error-screen/view';
+import NetworkErrorScreen from './features/onboarding/network-error-screen/view';
 import AppNavigation from '../src/navigation/stack-navigation';
 import AppToast from '../src/components/common/app-toast/AppToast';
 import { navigationRef } from '../src/navigation/navigationService';
 import { linking } from '../src/navigation/linking';
-import { useAppViewModel } from '@viewmodels/useAppViewModel';
+import { useAppViewModel } from './useAppViewModel';
 import { initializeCrashlytics } from './utils/crashlytics';
 
 /**Context */

@@ -8,11 +8,11 @@ import App from '../src/App';
 
 jest.mock('../src/navigation/stack-navigation', () => () => null);
 jest.mock('../src/components/common/app-toast/AppToast', () => () => null);
-jest.mock('../src/views/onboarding/network-error-screen/view', () => () => null);
+jest.mock('../src/features/onboarding/network-error-screen/view', () => () => null);
 jest.mock('../src/utils/crashlytics', () => ({
   initializeCrashlytics: jest.fn(),
 }));
-jest.mock('@viewmodels/useAppViewModel', () => ({
+jest.mock('../src/useAppViewModel', () => ({
   useAppViewModel: () => ({isConnected: true}),
 }));
 

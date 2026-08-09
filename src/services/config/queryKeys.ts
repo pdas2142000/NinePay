@@ -1,8 +1,8 @@
 import {
     RequestTabType,
     TrackRequestFilterData,
-} from '@models/content-models/track-request/trackRequest.model';
-import { FilterData } from '@models/content-models/history/history.modal';
+} from '@features/retailer/stack-screen/track-request-screen/model/trackRequestFilter.model';
+import { FilterData } from '@features/retailer/stack-screen/wallet-history-screen/model/historyFilter.model';
 
 /**
  * This file defines the query keys used in the application for data fetching and caching.
@@ -44,8 +44,12 @@ export const queryKeys = {
      * @param userId
      * @returns
      */
-    TrackRequestKey: (userId: string, activeToggle?: RequestTabType) =>
-        ['track_request', userId, activeToggle === 'SUPPORT'] as const,
+    TrackRequestKey: (
+        userId: string,
+        filterData?: TrackRequestFilterData,
+        activeToggle?: RequestTabType,
+    ) =>
+        ['track_request', userId, filterData, activeToggle === 'SUPPORT'] as const,
     TrackRequestBaseKey: (userId: string) => ['track_request', userId] as const,
 
     /**

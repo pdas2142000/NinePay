@@ -1,26 +1,25 @@
 /**Screens*/
-import ChangePasswordScreen from '@screens/auth/change-password-screen/view';
-import ForgotScreen from '@screens/auth/forgot-screen/view';
-import LoginScreen from '@screens/auth/login-screen/view';
-import HomeScreen from '@screens/retailer/tab-screen/home-screen/view';
-import SetNewPasswordScreen from '@screens/auth/set-new-password-screen/view';
-import ServicesScreen from '@screens/retailer/tab-screen/services-screen/view';
-import ProfileScreen from '@screens/retailer/tab-screen/profile-screen/view';
-import WalletScreen from '@screens/retailer/tab-screen/wallet-screen/view';
-import SetupYourWalletScreen from '@screens/retailer/stack-screen/setup-your-wallet-screen/view';
-import HistoryScreen from '@screens/retailer/tab-screen/history-screen/view';
-import HelpCenterScreen from '@screens/retailer/stack-screen/help-center-screen/view';
-import WalletFundsScreen from '@screens/retailer/stack-screen/wallet-stack/wallet-fund-screen/view';
-import AddMoneyOptionsScreen from '@screens/retailer/stack-screen/wallet-stack/add-mony-options-screen/view';
-import DepositCashAddToWalletScreen from '@screens/retailer/stack-screen/wallet-stack/deposit-cash-add-wallet-screen/view';
-import ContactUsScreen from '@screens/retailer/stack-screen/contact-us-screen/view';
+import ChangePasswordScreen from '@features/auth/change-password-screen/view';
+import ForgotScreen from '@features/auth/forgot-screen/view';
+import LoginScreen from '@features/auth/login-screen/view';
+import HomeScreen from '@features/retailer/tab-screen/home-screen/view';
+import SetNewPasswordScreen from '@features/auth/set-new-password-screen/view';
+import ServicesScreen from '@features/retailer/tab-screen/services-screen/view';
+import ProfileScreen from '@features/retailer/tab-screen/profile-screen/view';
+import WalletScreen from '@features/retailer/tab-screen/wallet-screen/view';
+import SetupYourWalletScreen from '@features/retailer/stack-screen/setup-your-wallet-screen/view';
+import HistoryScreen from '@features/retailer/tab-screen/history-screen/view';
+import HelpCenterScreen from '@features/retailer/stack-screen/help-center-screen/view';
+import AddMoneyOptionsScreen from '@features/retailer/stack-screen/add-money-options-screen/view';
+import DepositCashAddToWalletScreen from '@features/retailer/stack-screen/deposit-cash-add-wallet-screen/view';
+import ContactUsScreen from '@features/retailer/stack-screen/contact-us-screen/view';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
-import NotificationScreen from '@screens/retailer/stack-screen/notification-screen/view';
-import DetailsScreen from '@screens/retailer/stack-screen/details-screen/view';
+import NotificationScreen from '@features/retailer/stack-screen/notification-screen/view';
+import DetailsScreen from '@features/retailer/stack-screen/details-screen/view';
 
 //Distributor
-import DistributorHomeScreen from '@screens/distributor/tab-screen/home-screen';
-import DistributorProfileScreen from '@screens/distributor/tab-screen/profile-screen';
+import DistributorHomeScreen from '@features/distributor/tab-screen/home-screen';
+import DistributorProfileScreen from '@features/distributor/tab-screen/profile-screen';
 
 /**
  * Components
@@ -49,20 +48,20 @@ import HistoryIcon from '@svgs/history.svg';
 import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
-import WelcomeScreen from '@screens/onboarding/welcome-screen/view';
-import AddMoneyOnline from '@screens/retailer/stack-screen/wallet-stack/AddMoneyOnline/view';
-import VerifyScreen from '@screens/auth/register-screen/view/verify-screen';
-import SetRolesScreen from '@screens/auth/register-screen/view/set-roles-screen';
-import VerifyOtpScreen from '@screens/auth/register-screen/view/verify-otp-screen';
-import DocumentScreen from '@screens/retailer/stack-screen/document-screen/view';
-import PaymentStatusScreen from '@screens/retailer/stack-screen/payment-status-screen/view';
-import AirpayWebview from '@screens/retailer/stack-screen/wallet-stack/AddMoneyOnline/view/airpay-webview';
-import TransactionHistoryScreen from '@screens/retailer/stack-screen/transaction-histroy-screen/view';
-import TrackRequestScreen from '@screens/retailer/stack-screen/track-request-screen/view';
-import TrackRequestSingleScreen from '@screens/retailer/stack-screen/track-request-signle-screen/view';
-import TrackDetailsScreen from '@screens/retailer/stack-screen/track-details-screen/view';
-import WalletHistoryScreen from '@screens/retailer/stack-screen/wallet-history-screen/view';
-import TopupListScreen from '@screens/retailer/stack-screen/topup-list-screen/view';
+import WelcomeScreen from '@features/onboarding/welcome-screen/view';
+import AddMoneyOnline from '@features/retailer/stack-screen/add-money-online-screen/view';
+import VerifyScreen from '@features/auth/register-screen/view/verify-screen';
+import SetRolesScreen from '@features/auth/register-screen/view/set-roles-screen';
+import VerifyOtpScreen from '@features/auth/register-screen/view/verify-otp-screen';
+import DocumentScreen from '@features/retailer/stack-screen/document-screen/view';
+import PaymentStatusScreen from '@features/retailer/stack-screen/payment-status-screen/view';
+import AirpayWebview from '@features/retailer/stack-screen/add-money-online-screen/view/airpay-webview';
+import TransactionHistoryScreen from '@features/retailer/stack-screen/transaction-history-screen/view';
+import TrackRequestScreen from '@features/retailer/stack-screen/track-request-screen/view';
+import TrackRequestSingleScreen from '@features/retailer/stack-screen/track-request-single-screen/view';
+import TrackDetailsScreen from '@features/retailer/stack-screen/track-details-screen/view';
+import WalletHistoryScreen from '@features/retailer/stack-screen/wallet-history-screen/view';
+import TopupListScreen from '@features/retailer/stack-screen/topup-list-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -98,7 +97,6 @@ const MainStackScreens = [
     ['SetupYourWalletScreen', SetupYourWalletScreen],
     ['ThankYouScreen', ThankYouScreen],
     ['HelpCenterScreen', HelpCenterScreen],
-    ['WalletFundsScreen', WalletFundsScreen],
     ['AddMoneyOptionsScreen', AddMoneyOptionsScreen],
     ['DepositCashAddToWalletScreen', DepositCashAddToWalletScreen],
     ['AddMoneyOnline', AddMoneyOnline],

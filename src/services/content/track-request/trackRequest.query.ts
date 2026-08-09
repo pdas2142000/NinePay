@@ -10,13 +10,13 @@ import {
 import {
     RequestTabType,
     TrackRequestFilterData,
-} from '@models/content-models/track-request/trackRequest.model';
+} from '@features/retailer/stack-screen/track-request-screen/model/trackRequestFilter.model';
 import { queryKeys } from '../../../services/config/queryKeys';
 import {
     RechargeRequestDetailsResponse,
     // RechargeRequestDetailsResponse,
     SingleTicketDetailsResponse,
-} from '@models/content-models/track-request/TrackRequestSingle.model';
+} from '@features/retailer/stack-screen/track-request-single-screen/model/trackRequestDetails.model';
 
 /**
  * Fetch support tickets with infinite pagination.

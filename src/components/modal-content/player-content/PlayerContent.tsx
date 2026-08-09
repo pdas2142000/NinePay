@@ -5,7 +5,7 @@ import AnimatedLottie from '../../../components/common/animated-lottie/AnimatedL
 import PlayIcon from '@svgs/help-centre/play.svg';
 import PauseIcon from '@svgs/help-centre/pause.svg';
 import { colors, IconProps } from '../../../theme';
-import usePlayerContent from '../../../viewmodels/content-viewmodels/help-center/usePlayerContent';
+import usePlayerContent from './usePlayerContent';
 
 interface PlayerContentProps {
     url: string;

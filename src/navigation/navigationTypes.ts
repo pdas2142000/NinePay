@@ -45,7 +45,6 @@ export type ContentStackParamList = {
         type?: string;
     };
     HelpCenterScreen: undefined;
-    WalletFundsScreen: undefined;
     AddMoneyOptionsScreen: undefined;
     DepositCashAddToWalletScreen: undefined;
     AddMoneyOnline: undefined;
