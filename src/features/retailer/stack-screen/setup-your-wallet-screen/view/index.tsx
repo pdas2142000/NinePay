@@ -1,0 +1,69 @@
+/**React Imports */
+import { View, Text } from 'react-native';
+import React from 'react';
+
+/**Local Import */
+import { SetupYourWalletStyles as styles } from './styles';
+import SetupYourWalletForm from './SetupYourWalletForm';
+import WalletDocument from './WalletDocument';
+import useSetupYourWalletViewModel from '../viewmodel/useSetupYourWalletViewModel';
+
+/**Components */
+import { ContentLayout } from '@layout';
+
+/**Main Export */
+const SetupYourWalletScreen: React.FC = () => {
+    const walletHook = useSetupYourWalletViewModel();
+    const {
+        isWalletFormFill,
+        headerContent,
+        gstin,
+        scrollRef,
+        onScroll,
+        scrollY,
+        WalletSubmissionId,
+    } = walletHook;
+
+    return (
+        <ContentLayout
+            {...{
+                screenName:
+                    headerContent?.type === 'SETUP_YOUR_WALLET'
+                        ? 'Set Up Your Wallet'
+                        : 'Upload Documents',
+                onScroll: onScroll,
+                scrollY: scrollY,
+                scrollRef: scrollRef,
+                isScreenBack: true,
+            }}
+        >
+            <View style={styles.np_content}>
+                <View style={styles.np_info_header}>
+                    {headerContent.type === 'SETUP_YOUR_WALLET' ? (
+                        <Text style={styles.np_page_info_text}>
+                            Complete the form below to request activation of
+                            your wallet account.
+                        </Text>
+                    ) : (
+                        <Text style={styles.np_page_info_text}>
+                            Upload the required documents to complete your
+                            wallet activation request.
+                        </Text>
+                    )}
+                </View>
+                {isWalletFormFill ? (
+                    <WalletDocument
+                        {...{
+                            WalletSubmissionId,
+                            gstin,
+                        }}
+                    />
+                ) : (
+                    <SetupYourWalletForm {...walletHook} />
+                )}
+            </View>
+        </ContentLayout>
+    );
+};
+
+export default SetupYourWalletScreen;

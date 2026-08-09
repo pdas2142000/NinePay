@@ -1,0 +1,74 @@
+/**React Imports */
+import React from 'react';
+import { TouchableOpacity, View } from 'react-native';
+
+/**Local Import */
+import useDocumentViewModel from '../viewmodel/useDocumentViewModel';
+
+/**Components */
+import ListItem from '@comp/list-item';
+import ListItemData from '@comp/list-item-data';
+import { ContentLayout } from '@layout';
+import { AnimatedFlatList } from '@comp/animated-list';
+
+/**Styles */
+import { colors, IconProps } from '@theme';
+import { DocumentScreenStyles as styles } from './styles';
+
+/**Icons */
+import DownloadIcon from '@svgs/download.svg';
+
+/**Mian Export */
+const DocumentScreen: React.FC = () => {
+    const { onScroll, scrollRef, scrollY, documentList } =
+        useDocumentViewModel();
+    return (
+        <ContentLayout
+            {...{
+                screenName: 'Documents',
+                onScroll: onScroll,
+                scrollY: scrollY,
+                scrollRef: scrollRef,
+                contentStyle: styles.np_container,
+                isScreenBack: true,
+            }}
+        >
+            <View>
+                <AnimatedFlatList
+                    data={documentList || []}
+                    keyExtractor={(item) => item?.id?.toString()}
+                    showsVerticalScrollIndicator={false}
+                    renderItem={({ item }) => (
+                        <ListItem
+                            {...{
+                                isLeftBoxShow: true,
+                                data: item,
+                            }}
+                        >
+                            <ListItemData
+                                {...{
+                                    title: item?.name,
+                                }}
+                            >
+                                <View>
+                                    <TouchableOpacity
+                                        style={styles.np_box_button}
+                                    >
+                                        <DownloadIcon
+                                            {...IconProps(20)}
+                                            fill={colors.np_primary}
+                                        />
+                                    </TouchableOpacity>
+                                </View>
+                            </ListItemData>
+                        </ListItem>
+                    )}
+                    scrollEnabled={false}
+                    itemSpacing={15}
+                />
+            </View>
+        </ContentLayout>
+    );
+};
+
+export default DocumentScreen;

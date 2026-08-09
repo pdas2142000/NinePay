@@ -1,0 +1,88 @@
+import {
+    createNativeStackNavigator,
+    NativeStackNavigationProp,
+} from '@react-navigation/native-stack';
+import {
+    BottomTabNavigationProp,
+    createBottomTabNavigator,
+} from '@react-navigation/bottom-tabs';
+import { NavigatorScreenParams } from '@react-navigation/native';
+
+// -----------------------------
+// Stack Param List & Navigation
+// -----------------------------
+
+export type AuthStackParamList = {
+    LoginScreen: undefined;
+    WelcomeScreen: undefined;
+    ForgotScreen: undefined;
+    ThankYouScreen: {
+        title?: string;
+        subtext?: string;
+        screenName?: string;
+        buttonName?: string;
+        onNavigate?: any;
+        type?: string;
+    };
+    ChangePasswordScreen: undefined;
+    SetNewPasswordScreen: undefined;
+    ContactUsScreen: undefined;
+    VerifyScreen: undefined;
+    SetRolesScreen: undefined;
+    VerifyOtpScreen: undefined;
+};
+export type ContentStackParamList = {
+    BottomNavigation: NavigatorScreenParams<BottomTabParamList> | undefined;
+    WorkInProgress: undefined;
+    SetupYourWalletScreen: undefined;
+    TransactionHistoryScreen: undefined;
+    ThankYouScreen: {
+        title?: string;
+        subtext?: string;
+        screenName?: string;
+        buttonName?: string;
+        onNavigate?: any;
+        type?: string;
+    };
+    HelpCenterScreen: undefined;
+    AddMoneyOptionsScreen: undefined;
+    DepositCashAddToWalletScreen: undefined;
+    AddMoneyOnline: undefined;
+    TrackRequestScreen: undefined;
+    TrackRequestSingleScreen: undefined;
+    TrackDetailsScreen: {
+        id: string | null;
+        ref?: string | null;
+        type: string;
+        backToProfile?: boolean;
+        headerType?: string;
+    };
+    ContactUsScreen: undefined;
+    NotificationScreen: undefined;
+    DetailsScreen: undefined;
+    DocumentScreen: undefined;
+    PaymentStatusScreen: undefined;
+    AirpayWebview: undefined;
+    WalletHistoryScreen: undefined;
+    TopupListScreen: undefined;
+};
+
+export const Stack = createNativeStackNavigator<AuthStackParamList>();
+export const MainStackNav = createNativeStackNavigator<ContentStackParamList>();
+
+// Stack Navigation Helper
+export type StackNavigation<Screen extends keyof AuthStackParamList> =
+    NativeStackNavigationProp<AuthStackParamList, Screen>;
+
+export type BottomTabParamList = {
+    HomeScreen: undefined;
+    ServicesScreen: undefined;
+    WalletScreen: undefined;
+    HistoryScreen: undefined;
+    ProfileScreen: undefined;
+};
+
+export const Tab = createBottomTabNavigator<BottomTabParamList>();
+
+export type TabNavigation<Screen extends keyof BottomTabParamList> =
+    BottomTabNavigationProp<BottomTabParamList, Screen>;

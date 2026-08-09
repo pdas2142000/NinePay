@@ -1,0 +1,728 @@
+{
+    "Login": {
+        "userId": {
+            "label": "User ID / Phone",
+            "placeholder": "enter your User ID or Phone Number",
+            "validation": {
+                "pattern": "^(?:[6-9]\\d{9}|[a-zA-Z][a-zA-Z0-9_]{2,49})$"
+            },
+            "errors": {
+                "required": "User ID or Phone number is required",
+                "max": "Must be less than 50 characters",
+                "valid": "Enter a valid User ID or 10-digit mobile number"
+            }
+        },
+        "password": {
+            "label": "Password",
+            "placeholder": "enter password",
+            "validation": {
+                "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&_])[A-Za-z\\d@$!%*?&_]{8,}$",
+                "min": 8
+            },
+            "errors": {
+                "required": "Password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character"
+            }
+        }
+    },
+    "Forgot": {
+        "userId": {
+            "label": "User ID / Phone",
+            "placeholder": "enter your User ID or Phone Number",
+            "validation": {
+                "max": 50
+            },
+            "errors": {
+                "required": "User ID or Phone number is required",
+                "max": "Must be less than 50 characters",
+                "valid": "Enter a valid User ID or 10-digit mobile number"
+            }
+        }
+    },
+    "Register": {
+        "role": {
+            "label": "Role",
+            "placeholder": "select your role",
+            "errors": {
+                "required": "Please select a role"
+            }
+        },
+        "email": {
+            "label": "Email",
+            "placeholder": "e.g. name@gmail.com",
+            "validation": {
+                "max": 250
+            },
+            "errors": {
+                "required": "Email is required",
+                "valid": "Enter a valid email address",
+                "max": "Email must be less than 250 characters"
+            }
+        },
+        "phone": {
+            "label": "Phone Number",
+            "placeholder": "e.g. 9999999999",
+            "validation": {
+                "max": 10
+            },
+            "errors": {
+                "required": "Phone number is required",
+                "valid": "Enter a valid 10-digit mobile number"
+            }
+        },
+        "pan_number": {
+            "label": "PAN Number",
+            "placeholder": "e.g. ABCDE1234F",
+            "validation": {
+                "max": 10
+            },
+            "errors": {
+                "required": "PAN number is required",
+                "valid": "Enter a valid PAN number",
+                "max": "PAN must be exactly 10 characters"
+            }
+        },
+        "aadhaar_number": {
+            "label": "Aadhaar Number",
+            "placeholder": "e.g. 123456789012",
+            "validation": {
+                "max": 12
+            },
+            "errors": {
+                "required": "Aadhaar number is required",
+                "valid": "Enter a valid 12-digit Aadhaar number",
+                "max": "Aadhaar must be exactly 12 characters"
+            }
+        }
+    },
+    "Documents": {
+        "aadhaar_front": {
+            "label": "Upload Aadhaar Front Picture*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Aadhaar front image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "aadhaar_back": {
+            "label": "Upload Aadhaar Back Picture*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Aadhaar back image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "pan_card": {
+            "label": "Upload PAN Card Picture*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "PAN card image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "signature": {
+            "label": "Upload Signature*",
+            "placeholder": "Upload a clear picture of your signature",
+            "errors": {
+                "required": "Signature is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "profile_picture": {
+            "label": "Profile Picture*",
+            "placeholder": "Upload a clear selfie or passport size photo",
+            "errors": {
+                "required": "Profile picture is required",
+                "size": "File size must be less than 10MB"
+            }
+        }
+    },
+    "OTP": {
+        "otp": {
+            "label": "OTP",
+            "placeholder": "enter OTP",
+            "errors": {
+                "required": "OTP is required"
+            }
+        }
+    },
+    "Change_Passwprd": {
+        "password": {
+            "label": "New Password",
+            "placeholder": "enter password",
+            "validation": {
+                "min": 8
+            },
+            "errors": {
+                "required": "Password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character"
+            }
+        },
+        "confirm_password": {
+            "label": "Confirm Password",
+            "placeholder": "confirm password",
+            "validation": {
+                "min": 8
+            },
+            "errors": {
+                "required": "Confirm password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character"
+            }
+        }
+    },
+    "Set_New_Password": {
+        "otp": {
+            "label": "OTP",
+            "placeholder": "enter OTP",
+            "errors": {
+                "required": "OTP is required"
+            }
+        },
+        "password": {
+            "label": "New Password",
+            "placeholder": "enter password",
+            "validation": {
+                "min": 8
+            },
+            "errors": {
+                "required": "Password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character"
+            }
+        },
+        "confirm_password": {
+            "label": "Confirm Password",
+            "placeholder": "confirm password",
+            "validation": {
+                "min": 8
+            },
+            "errors": {
+                "required": "Confirm password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character"
+            }
+        }
+    },
+    "Setup_Wallet": {
+        "business_name": {
+            "label": "Business Name*",
+            "placeholder": "enter business name",
+            "validation": {
+                "min": 2,
+                "max": 255,
+                "regex": "^[a-zA-Z0-9&.,'()\\-\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter your business name",
+                "min": "Business name must be at least 2 characters long",
+                "max": "Business name cannot exceed 255 characters",
+                "valid": "Business name contains invalid characters"
+            }
+        },
+        "business_address": {
+            "label": "Business Address*",
+            "placeholder": "enter your business address",
+            "validation": {
+                "min": 5,
+                "max": 255,
+                "regex": "^[a-zA-Z0-9&.,'/()#\\-\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter your business address",
+                "min": "Business address must be at least 5 characters long",
+                "max": "Business address cannot exceed 255 characters",
+                "valid": "Business address contains invalid characters"
+            }
+        },
+        "business_type": {
+            "label": "Business Type*",
+            "placeholder": "enter business type",
+            "validation": {
+                "min": 2,
+                "max": 100,
+                "regex": "^[a-zA-Z&()\\-\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter your business type",
+                "min": "Business type must be at least 2 characters long",
+                "max": "Business type cannot exceed 100 characters",
+                "valid": "Business type contains invalid characters"
+            }
+        },
+        "trade_license_number": {
+            "label": "Trade License Number*",
+            "placeholder": "enter trade license number",
+            "validation": {
+                "min": 5,
+                "max": 50,
+                "regex": "^[a-zA-Z0-9\\-/]+$"
+            },
+            "errors": {
+                "required": "Please enter your trade license number",
+                "min": "Registration number must be at least 5 characters long",
+                "max": "Registration number cannot exceed 50 characters",
+                "valid": "Registration number contains invalid characters"
+            }
+        },
+        "gstin": {
+            "label": "GST No.*",
+            "placeholder": "enter GST number",
+            "validation": {
+                "max": 15
+            },
+            "errors": {
+                "required": "GST is required",
+                "valid": "Enter a valid GST number",
+                "max": "GST must be less than 15 characters"
+            }
+        },
+        "district": {
+            "label": "District*",
+            "placeholder": "enter district",
+            "validation": {
+                "min": 3,
+                "max": 100
+            },
+            "errors": {
+                "required": "District is required",
+                "min": "District must be at least 3 characters",
+                "max": "District must be less than 100 characters",
+                "valid": "District can contain only letters and numbers"
+            }
+        },
+        "state": {
+            "label": "State*",
+            "placeholder": "enter state",
+            "validation": {
+                "min": 3,
+                "max": 100
+            },
+            "errors": {
+                "required": "State is required",
+                "min": "State must be at least 3 characters",
+                "max": "State must be less than 100 characters",
+                "valid": "State must contain only alphabets"
+            }
+        },
+        "city": {
+            "label": "City*",
+            "placeholder": "enter city",
+            "validation": {
+                "min": 3,
+                "max": 100
+            },
+            "errors": {
+                "required": "City is required",
+                "min": "City must be at least 3 characters",
+                "max": "City must be less than 100 characters",
+                "valid": "City must contain only alphabets"
+            }
+        },
+        "pincode": {
+            "label": "Pincode*",
+            "placeholder": "enter 6-digit pincode(e.g. 700100)",
+            "validation": {
+                "max": 6
+            },
+            "errors": {
+                "required": "Pincode is required",
+                "valid": "Enter a valid 6-digit pincode"
+            }
+        },
+        "bank_account_name": {
+            "label": "Bank Account Holder Name*",
+            "placeholder": "enter account holder name",
+            "validation": {
+                "min": 2,
+                "max": 100,
+                "regex": "^[a-zA-Z.\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter the account holder name",
+                "min": "Account name must be at least 2 characters long",
+                "max": "Account name cannot exceed 100 characters",
+                "valid": "Account name can contain only letters and spaces"
+            }
+        },
+        "bank_account_number": {
+            "label": "Bank Account Number*",
+            "placeholder": "enter bank account number",
+            "validation": {
+                "min": 8,
+                "max": 20,
+                "regex": "^[0-9]+$"
+            },
+            "errors": {
+                "required": "Please enter your account number",
+                "min": "Account number must be at least 8 digits",
+                "max": "Account number cannot exceed 20 digits",
+                "valid": "Account number must contain only numbers"
+            }
+        },
+        "bank_name": {
+            "label": "Bank Name*",
+            "placeholder": "enter bank name",
+            "validation": {
+                "min": 2,
+                "max": 100,
+                "regex": "^[a-zA-Z&.\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter your bank name",
+                "min": "Bank name must be at least 2 characters long",
+                "max": "Bank name cannot exceed 100 characters",
+                "valid": "Bank name contains invalid characters"
+            }
+        },
+        "ifsc_code": {
+            "label": "IFSC Code*",
+            "placeholder": "enter IFSC code",
+            "validation": {
+                "min": 11,
+                "max": 11,
+                "regex": "^[A-Z]{4}0[A-Z0-9]{6}$"
+            },
+            "errors": {
+                "required": "Please enter the IFSC code",
+                "min": "IFSC code must be 11 characters",
+                "max": "IFSC code must be 11 characters",
+                "valid": "Please enter a valid IFSC code"
+            }
+        },
+        "bank_branch_name": {
+            "label": "Bank Branch Name*",
+            "placeholder": "enter branch name",
+            "validation": {
+                "min": 2,
+                "max": 100,
+                "regex": "^[a-zA-Z0-9&.,()\\-/\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter the branch name",
+                "min": "Branch name must be at least 2 characters long",
+                "max": "Branch name cannot exceed 100 characters",
+                "valid": "Branch name contains invalid characters"
+            }
+        },
+        "bank_branch_city": {
+            "label": "Bank Branch City*",
+            "placeholder": "enter branch city",
+            "validation": {
+                "min": 2,
+                "max": 100,
+                "regex": "^[a-zA-Z.\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter the branch city",
+                "min": "Branch city must be at least 2 characters long",
+                "max": "Branch city cannot exceed 100 characters",
+                "valid": "Branch city can contain only letters and spaces"
+            }
+        },
+        "bank_branch_address": {
+            "label": "Bank Branch Address*",
+            "placeholder": "enter branch address",
+            "validation": {
+                "min": 5,
+                "max": 255,
+                "regex": "^[a-zA-Z0-9&.,'/()#\\-\\s]+$"
+            },
+            "errors": {
+                "required": "Please enter the branch address",
+                "min": "Branch address must be at least 5 characters long",
+                "max": "Branch address cannot exceed 255 characters",
+                "valid": "Branch address contains invalid characters"
+            }
+        }
+    },
+    "Wallet_Document": {
+        "cancelled_cheque": {
+            "label": "Cancelled Cheque*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Cancelled cheque image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "shop_photo": {
+            "label": "Shop Photo*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Shop photo is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "trade_license": {
+            "label": "Trade License*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Trade license image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "gst_certificate": {
+            "label": "GST Certificate*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "GST certificate image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "udyam_or_msme": {
+            "label": "Udyam or MSME",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Udyam or MSME image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "shop_establishment_certificate": {
+            "label": "Shop Establishment Certificate*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Shop establishment certificate image is required",
+                "size": "File size must be less than 10MB"
+            }
+        },
+        "other_document": {
+            "label": "Other Document",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
+            "errors": {
+                "required": "Other document image is required",
+                "size": "File size must be less than 10MB"
+            }
+        }
+    },
+    "Help_Center": {
+        "category": {
+            "label": "Category",
+            "placeholder": "Select a category",
+            "errors": {
+                "required": "Please enter your category"
+            }
+        },
+        "sub_category": {
+            "label": "Sub-Category",
+            "placeholder": "Select a sub-category",
+            "errors": {
+                "required": "Please enter your sub-category"
+            }
+        },
+        "description": {
+            "label": "Description*",
+            "placeholder": "Describe your issue in detail",
+            "validation": {
+                "min": 10,
+                "max": 1000
+            },
+            "errors": {
+                "required": "Please enter a description of your issue",
+                "min": "Description must be at least 10 characters long",
+                "max": "Description cannot exceed 1000 characters"
+            }
+        }
+    },
+    "transfer": {
+        "amount": {
+            "label": "Amount*",
+            "placeholder": "Enter amount",
+            "validation": {
+                "min": 10,
+                "max": 100000
+            },
+            "errors": {
+                "required": "Please enter the amount",
+                "min": "Amount must be at least ₹10",
+                "max": "Amount cannot exceed ₹1,00,000",
+                "valid": "Amount must contain only numbers"
+            }
+        },
+        "payment_mode": {
+            "label": "Payment Mode",
+            "placeholder": "Select a payment mode",
+            "errors": {
+                "required": "Please select a payment mode"
+            }
+        },
+        "choose_bank": {
+            "label": "Choose Bank",
+            "placeholder": "Select a bank",
+            "errors": {
+                "required": "Please select a bank"
+            }
+        }
+    },
+    "menual_add_money": {
+        "deposit_mode": {
+            "label": "Deposit Mode",
+            "placeholder": "Select a deposit mode",
+            "errors": {
+                "required": "Please select a deposit mode"
+            }
+        },
+        "transaction_date": {
+            "label": "Transaction Date",
+            "placeholder": "Select a transaction date",
+            "errors": {
+                "required": "Please select a transaction date"
+            }
+        },
+        "transaction_id": {
+            "label": "Transaction ID",
+            "placeholder": "Enter transaction ID",
+            "validation": {
+                "min": 2,
+                "max": 1000,
+                "cheque_min": 6,
+                "cheque_max": 6
+            },
+            "errors": {
+                "required": "Please enter the transaction ID",
+                "min": "Transaction ID must be at least 2 characters long",
+                "max": "Transaction ID cannot exceed 1000 characters",
+                "valid": "Transaction ID contains invalid characters"
+            }
+        },
+        "note": {
+            "label": "Remarks",
+            "placeholder": "Enter the remarks",
+            "validation": {
+                "min": 10,
+                "max": 1000
+            },
+            "errors": {
+                "required": "Please enter the note",
+                "min": "Note must be at least 10 characters long",
+                "max": "Note cannot exceed 1000 characters",
+                "valid": "Note contains invalid characters"
+            }
+        },
+        "amount": {
+            "label": "Amount*",
+            "placeholder": "Enter amount",
+            "validation": {
+                "min": 10,
+                "max": 100000
+            },
+            "errors": {
+                "required": "Please enter the amount",
+                "min": "Amount must be at least ₹10",
+                "max": "Amount cannot exceed ₹1,00,000",
+                "valid": "Amount must contain only numbers"
+            }
+        },
+        "select_bank": {
+            "label": "Select Bank",
+            "placeholder": "Select a bank",
+            "errors": {
+                "required": "Please select a bank"
+            }
+        }
+    },
+    "menual_deposit_slip": {
+        "file": {
+            "label": "Tap to Upload Deposit Slip*",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 5MB",
+            "errors": {
+                "required": "Deposit Slip image is required",
+                "size": "File size must be less than 10MB"
+            }
+        }
+    },
+    "help_center_attachments": {
+        "image": {
+            "label": "Tap to Upload image",
+            "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 5MB",
+            "errors": {
+                "required": "image is required",
+                "size": "File size must be less than 5MB"
+            }
+        },
+        "video": {
+            "label": "Tap to Upload Video",
+            "placeholder": " Supported formats: MP4, MOV Max size 30MB",
+            "errors": {
+                "required": "Video is required",
+                "size": "File size must be less than 30MB"
+            }
+        },
+        "audio": {
+            "label": "Tap to Record Audio",
+            "placeholder": "Maximum recording time 30 seconds",
+            "errors": {
+                "required": "Photo is required",
+                "size": "File size must be less than 5MB"
+            }
+        }
+    },
+    "history_filter": {
+        "txn_id": {
+            "label": "Transaction ID",
+            "placeholder": "Enter transaction ID",
+            "errors": {
+                "required": "Please enter the transaction ID"
+            }
+        },
+        "select_amount": {
+            "label": "Select Price Range",
+            "placeholder": "Set minimum and maximum amount",
+            "errors": {
+                "required": "Please select an amount"
+            }
+        },
+        "select_date": {
+            "label": "Choose Dates",
+            "placeholder": "Select start and end dates",
+            "errors": {
+                "required": "Please select a date"
+            }
+        },
+        "txn_status": {
+            "label": "Transaction Status",
+            "placeholder": "Select a transaction status",
+            "errors": {
+                "required": "Please select a transaction status"
+            }
+        },
+        "txn_type": {
+            "label": "Transaction Type",
+            "placeholder": "Select a transaction type",
+            "errors": {
+                "required": "Please select a transaction type"
+            }
+        }
+    },
+    "topup_filter": {
+        "rqt_id": {
+            "label": "Request ID",
+            "placeholder": "Enter request ID",
+            "errors": {
+                "required": "Please enter the request ID"
+            }
+        },
+        "status": {
+            "label": "Status",
+            "placeholder": "Select status",
+            "errors": {
+                "required": "Please select status"
+            }
+        },
+        "select_date": {
+            "label": "Choose Dates",
+            "placeholder": "Select start and end dates",
+            "errors": {
+                "required": "Please select a date"
+            }
+        },
+        "payment_mode": {
+            "label": "Mode",
+            "placeholder": "Payment mode",
+            "errors": {
+                "required": "Please select a payment mode"
+            }
+        }
+    }
+}
