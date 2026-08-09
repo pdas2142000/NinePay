@@ -8,7 +8,7 @@ import useScrollHandler from '@hooks/useScrollHandler';
 import { useFocusEffect } from '@react-navigation/native';
 
 /**Local Import */
-import { RegisterRoleSchema } from '../RegisterSchema';
+import { RegisterRoleSchema } from '../schema/register.schema';
 import { navigate } from '../../../../navigation/navigationService';
 import { useAuthActions } from '../../../../store/auth/auth.selector';
 

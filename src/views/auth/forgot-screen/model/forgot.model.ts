@@ -1,7 +1,7 @@
 /*Liabary */
 import { Control } from 'react-hook-form';
 
-export interface ForgetFormValues {
+export interface ForgotFormValues {
     userId: string;
 }
 
@@ -9,9 +9,9 @@ export interface ForgotPayload {
     usernameOrMobile: string;
 }
 
-export interface ForgetBuilderItem {
-    name: keyof ForgetFormValues;
-    control: Control<ForgetFormValues>;
+export interface ForgotBuilderItem {
+    name: keyof ForgotFormValues;
+    control: Control<ForgotFormValues>;
     parent?: string;
     label?: boolean;
     placeholder?: boolean;

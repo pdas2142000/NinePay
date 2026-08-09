@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
-import { ChangePasswordSchema } from '../ChangePasswordSchema';
+import { ChangePasswordSchema } from '../schema/change-password.schema';
 
 /**Types */
 import {

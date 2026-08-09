@@ -3,7 +3,7 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 
 /*Local Import*/
-import { OtpBuilder } from '../../shared/OtpBuilder';
+import { OtpBuilder } from '../../shared/builder/otp.builder';
 import { OtpScreenProps } from '../model/otp.model';
 import useOtpViewModel from '../viewmodel/useOtpViewModel';
 

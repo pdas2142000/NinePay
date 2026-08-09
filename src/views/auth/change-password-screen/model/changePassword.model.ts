@@ -28,7 +28,7 @@ interface isPasswordShow extends BaseField {
     keyboardType: KeyboardTypeOptions;
 }
 
-export type RegisterBuilderItem = BaseField | isPasswordShow;
+export type ChangePasswordBuilderItem = BaseField | isPasswordShow;
 
 export interface ChangePasswordScreenProps {
     route: {

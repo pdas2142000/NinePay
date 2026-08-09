@@ -1,6 +1,6 @@
 import { makeRequest } from '@comp/make-request/MakeRequest';
 import { RechargeRequestResponse } from '@models/content-models/track-request/trackRequest.model';
-import { OnlineTopupHistoryResponse } from '@screens/content/stack-screen/transaction-histroy-screen/model/transactionHistory.model';
+import { OnlineTopupHistoryResponse } from '@screens/retailer/stack-screen/transaction-histroy-screen/model/transactionHistory.model';
 
 /**
  * Fetches the transaction history for a given user ID.

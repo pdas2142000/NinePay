@@ -16,21 +16,21 @@ const STATUS_CONFIG = {
         title: 'Activate Your Wallet',
         description:
             'Your wallet is not active yet. Complete the wallet activation process to access wallet features and services.',
-        animation: require('../../../../../assets/animation/active-wallet.json'),
+        animation: require('@assets/animation/active-wallet.json'),
     },
 
     DETAILS_SUBMITTED: {
         title: 'Upload your Documents',
         description:
             'Please upload your business documents to verify your account and unlock all wallet features.',
-        animation: require('../../../../../assets/animation/upload-document.json'),
+        animation: require('@assets/animation/upload-document.json'),
     },
 
     UNDER_REVIEW: {
         title: 'Verification in Progress',
         description:
             'We’re reviewing your submitted information. Once approved, your wallet will become available automatically.',
-        animation: require('../../../../../assets/animation/under-review.json'),
+        animation: require('@assets/animation/under-review.json'),
     },
 };
 

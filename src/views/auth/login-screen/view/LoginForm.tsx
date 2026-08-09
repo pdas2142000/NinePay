@@ -2,7 +2,7 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 
 /*Local Import*/
-import { LoginBuilder } from '../LoginBuilder';
+import { LoginBuilder } from '../builder/login.builder';
 import { InputForm } from '@formsField/input-form/InputForm';
 import { navigate } from '../../../../navigation/navigationService';
 import useLoginViewModel from '../viewmodel/useLoginViewModel';

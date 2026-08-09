@@ -4,7 +4,7 @@ import {
     DeclarationResponse,
     UserDocumentsResponse,
     UserReviewResponse,
-} from '@screens/content/stack-screen/details-screen/model/documentReview.model';
+} from '@screens/retailer/stack-screen/details-screen/model/documentReview.model';
 
 /** Gets location details for a six-digit pincode. */
 export const getLocationByPincode = async (pincode: string) => {

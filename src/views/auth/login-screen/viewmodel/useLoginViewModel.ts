@@ -6,7 +6,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 
 /**Local Import*/
-import { LoginSchema } from '../LoginSchema';
+import { LoginSchema } from '../schema/login.schema';
 import { navigate } from '../../../../navigation/navigationService';
 import { LoginFormValues } from '../model/login.model';
 import { useLoginUserQuery } from '../api/login.query';

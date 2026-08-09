@@ -7,7 +7,7 @@ import { KeyboardTypeOptions } from 'react-native';
 /** Local Import */
 import {
     ChangePasswordFormValues,
-    RegisterBuilderItem,
+    ChangePasswordBuilderItem,
 } from '@screens/auth/change-password-screen/model/changePassword.model';
 
 /*Icons*/
@@ -16,7 +16,7 @@ import PasswordIcon from '@svgs/password.svg';
 /**Main Export */
 export const ChangePasswordBuilder = (
     control: Control<ChangePasswordFormValues>,
-): RegisterBuilderItem[] => {
+): ChangePasswordBuilderItem[] => {
     return [
         {
             name: 'password',

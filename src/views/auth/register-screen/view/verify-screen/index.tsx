@@ -6,8 +6,9 @@ import { Text, View } from 'react-native';
 import ShieldIcon from '@assets/svgs/shield-check.svg';
 
 /**Local Import */
-import { VerificationFieldsBuilder } from '../../RegisterBuilder';
+import { VerificationFieldsBuilder } from '../../builder/register.builder';
 import useVerifyViewModel from '../../viewmodel/useVerifyViewModel';
+import useTermsAndConditionViewModel from '../../viewmodel/useTermsAndConditionViewModel';
 
 /**Components */
 import Button from '@comp/button/Button';
@@ -34,6 +35,7 @@ const VerifyScreen: React.FC = () => {
         setTermModel,
         termModel,
     } = useVerifyViewModel();
+    const termsAndConditions = useTermsAndConditionViewModel();
 
     return (
         <ContentLayout
@@ -99,7 +101,7 @@ const VerifyScreen: React.FC = () => {
                     isModalCenter: true,
                 }}
             >
-                <TermsAndConditions />
+                <TermsAndConditions {...termsAndConditions} />
             </ActionModal>
         </ContentLayout>
     );

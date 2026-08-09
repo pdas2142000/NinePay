@@ -6,7 +6,7 @@ import {
     DetailsToggleOption,
     DetailsType,
 } from '@models/content-models/details/details.model';
-import { DocumentDataType } from '@screens/content/stack-screen/details-screen/model/documentReview.model';
+import { DocumentDataType } from '@screens/retailer/stack-screen/details-screen/model/documentReview.model';
 
 /**Hooks */
 import useScrollHandler from '@hooks/useScrollHandler';

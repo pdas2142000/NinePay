@@ -10,7 +10,7 @@ import { usePullToRefresh } from '@hooks/usePullToRefresh';
 import {
     useRechargeRequest,
     usePGTransactionHistory,
-} from '@screens/content/tab-screen/wallet-screen/api/wallet.query';
+} from '@screens/retailer/tab-screen/wallet-screen/api/wallet.query';
 
 const useWalletInfoViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();

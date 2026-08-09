@@ -1,7 +1,7 @@
 /*React Imports */
 
 /*Local Import */
-import { OtpSchema } from '../../shared/OtpSchema';
+import { OtpSchema } from '../../shared/schema/otp.schema';
 import useScrollHandler from '@hooks/useScrollHandler';
 import { OtpFormValues } from '../../otp-screen/model/otp.model';
 import useOtpAutoFill from '../../shared/useOtpAutoFill';

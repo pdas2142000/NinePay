@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { handleApiError } from '../../../../utils/handleApiError';
 import { useSetNewPasswordQuery } from '../api/setNewPassword.query';
 import { useForgetPasswordQuery } from '../../forgot-screen/api/forgot.query';
-import { SetNewPasswordSchema } from '../SetNewPasswordSchema';
+import { SetNewPasswordSchema } from '../schema/set-new-password.schema';
 import { useToast } from '@store/toast/toast.selector';
 
 /** Liabary */

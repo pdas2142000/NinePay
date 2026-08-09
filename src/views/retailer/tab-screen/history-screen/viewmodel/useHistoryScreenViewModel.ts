@@ -1,7 +1,7 @@
 /** React Imports */
 
 /** Local Imports */
-import { ServiceRequestType } from '@screens/content/stack-screen/track-request-screen/model/trackRequest.model';
+import { ServiceRequestType } from '@screens/retailer/stack-screen/track-request-screen/model/trackRequest.model';
 import useScrollHandler from '@hooks/useScrollHandler';
 
 /**Icons */

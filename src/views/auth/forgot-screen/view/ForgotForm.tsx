@@ -10,7 +10,7 @@ import useForgotViewModel from '../viewmodel/useForgotViewModel';
 import StatusButton from '@comp/status-button/StatusButton';
 import { InputForm } from '@formsField/index';
 import Button from '@comp/button/Button';
-import { ForgetBuilder } from '../ForgotBuilder';
+import { ForgotBuilder } from '../builder/forgot.builder';
 
 /** Styles */
 import { colors, ms } from '../../../../theme';
@@ -26,7 +26,7 @@ const ForgotForm: React.FC = () => {
 
     return (
         <View>
-            {ForgetBuilder(control).map((item, index) => {
+            {ForgotBuilder(control).map((item, index) => {
                 if (item.type === 'text') {
                     return <InputForm key={index} {...item} />;
                 }

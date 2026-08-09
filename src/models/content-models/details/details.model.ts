@@ -1,4 +1,4 @@
-import { UserReviewResponse } from '@screens/content/stack-screen/details-screen/model/documentReview.model';
+import { UserReviewResponse } from '@screens/retailer/stack-screen/details-screen/model/documentReview.model';
 import { WalletInfoResponse } from '../wallet/wallet.model';
 
 export type DetailsType = 'MY_DETAILS' | 'SHOP_DETAILS';

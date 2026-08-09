@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 
 /**Local Imports */
 import { maskPhoneNumber } from '../../../../utils/maskPhone';
-import { OtpSchema } from '../../shared/OtpSchema';
+import { OtpSchema } from '../../shared/schema/otp.schema';
 import {
     OtpFormValues,
     OtpScreenProps,

@@ -9,7 +9,7 @@ import {
     IssueDetailsFormValues,
     TicketPayload,
 } from '../../../models/content-models/help-center/helpCenter.model';
-import { HelpCenterSubCategoryOptions } from '../../../views/content/stack-screen/help-center-screen/helper';
+import { HelpCenterSubCategoryOptions } from '../../../views/retailer/stack-screen/help-center-screen/helper';
 import { useCreateSupportTicketMutation } from '../../../services/content/help-center/helpCenter.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';

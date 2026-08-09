@@ -1,5 +1,5 @@
 /**React Imports */
-import React from 'react';
+import React, { Dispatch, SetStateAction } from 'react';
 import { ActivityIndicator } from 'react-native';
 import { Pressable, Text, View } from 'react-native';
 
@@ -10,9 +10,6 @@ import CheckIcon from '@svgs/check-circle.svg';
 /** Libraries */
 import WebView from 'react-native-webview';
 
-/*Local Import*/
-import useTermsAndConditionViewModel from '@screens/auth/register-screen/viewmodel/useTermsAndConditionViewModel';
-
 /**Components */
 import Button from '@comp/button/Button';
 import LoaderBox from '@comp/loader-box/LoaderBox';
@@ -21,17 +18,26 @@ import LoaderBox from '@comp/loader-box/LoaderBox';
 import { colors, IconProps } from '../../../theme';
 import { TermsAndConditionsStyles as styles } from './styles';
 
+interface TermsAndConditionsProps {
+    isChecked: boolean;
+    setIsChecked: Dispatch<SetStateAction<boolean>>;
+    onAgreementSubmit: () => void;
+    isLoading: boolean;
+    isTermAndConditionLoading: boolean;
+    htmlContent: string;
+    pdfUrl: string;
+}
+
 /*Main Export*/
-const TermsAndConditions: React.FC = () => {
-    const {
-        isChecked,
-        setIsChecked,
-        onAgreementSubmit,
-        isLoading,
-        isTermAndConditionLoading,
-        htmlContent,
-        pdfUrl,
-    } = useTermsAndConditionViewModel();
+const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
+    isChecked,
+    setIsChecked,
+    onAgreementSubmit,
+    isLoading,
+    isTermAndConditionLoading,
+    htmlContent,
+    pdfUrl,
+}) => {
 
     return (
         <View style={styles.np_container}>

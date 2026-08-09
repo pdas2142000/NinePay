@@ -10,14 +10,14 @@ import { Control } from 'react-hook-form';
 
 /**Local Import */
 import {
-    ForgetBuilderItem,
+    SetNewPasswordBuilderItem,
     SetNewPassword,
 } from '@screens/auth/set-new-password-screen/model/setNewPassword.model';
 
 /** Set New Password Builder */
 export const SetNewPasswordBuilder = (
     control: Control<SetNewPassword>,
-): ForgetBuilderItem[] => {
+): SetNewPasswordBuilderItem[] => {
     return [
         {
             name: 'otp',

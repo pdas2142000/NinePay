@@ -5,7 +5,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 /*Local Import*/
 import { InputForm } from '@formsField/index';
 import { goBack } from '../../../../navigation/navigationService';
-import { SetNewPasswordBuilder } from '../SetNewPasswordBuilder';
+import { SetNewPasswordBuilder } from '../builder/set-new-password.builder';
 import useSetNewPasswordViewModel from '../viewmodel/useSetNewPasswordViewModel';
 import { SetNewPasswordFormProps } from '../model/setNewPassword.model';
 

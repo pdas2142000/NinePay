@@ -20,7 +20,7 @@ export type SetNewPasswordPayload = {
     otp: string;
 };
 
-export interface ForgetBuilderItem {
+export interface SetNewPasswordBuilderItem {
     name: keyof SetNewPassword;
     control: Control<SetNewPassword>;
     parent?: string;

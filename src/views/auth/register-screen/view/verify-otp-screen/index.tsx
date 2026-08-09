@@ -6,7 +6,7 @@ import { View, Text } from 'react-native';
 import CheckCircleIcon from '@assets/svgs/check-circle.svg';
 
 /**Local Import */
-import { OtpBuilder } from '../../../shared/OtpBuilder';
+import { OtpBuilder } from '../../../shared/builder/otp.builder';
 import { goBack } from '../../../../../navigation/navigationService';
 import useVerifyOtpViewModel from '../../viewmodel/useVerifyOtpViewModel';
 

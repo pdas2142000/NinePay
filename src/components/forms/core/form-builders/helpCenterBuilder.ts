@@ -11,7 +11,7 @@ import {
     HelpCenterBuilderItem,
     IssueDetailsFormValues,
 } from '../../../../models/content-models/help-center/helpCenter.model';
-import { HelpCenterCategoryOptions } from '../../../../views/content/stack-screen/help-center-screen/helper';
+import { HelpCenterCategoryOptions } from '../../../../views/retailer/stack-screen/help-center-screen/helper';
 
 export const HelpCenterBuilder = (
     control: Control<IssueDetailsFormValues>,

@@ -6,14 +6,14 @@ import { Control } from 'react-hook-form';
 
 /** Local Import */
 import {
-    ForgetBuilderItem,
-    ForgetFormValues,
+    ForgotBuilderItem,
+    ForgotFormValues,
 } from '@screens/auth/forgot-screen/model/forgot.model';
 
 /**Main Export */
-export const ForgetBuilder = (
-    control: Control<ForgetFormValues>,
-): ForgetBuilderItem[] => {
+export const ForgotBuilder = (
+    control: Control<ForgotFormValues>,
+): ForgotBuilderItem[] => {
     return [
         {
             name: 'userId',

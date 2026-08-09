@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 /*Local Import*/
 import ActionModal from '@comp/action-modal/ActionModal';
-import { ChangePasswordBuilder } from '../ChangePasswordBuilder';
+import { ChangePasswordBuilder } from '../builder/change-password.builder';
 import useChangePasswordViewModel from '../viewmodel/useChangePasswordViewModel';
 import { ChangePasswordFormProps } from '../model/changePassword.model';
 

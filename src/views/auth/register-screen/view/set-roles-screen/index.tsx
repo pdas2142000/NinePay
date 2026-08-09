@@ -3,7 +3,7 @@ import React from 'react';
 import { View, Text } from 'react-native';
 
 /**Local Import */
-import { RegisterRoleBuilder } from '../../RegisterBuilder';
+import { RegisterRoleBuilder } from '../../builder/register.builder';
 import useSetRoleViewModel from '../../viewmodel/useSetRolesViewModel';
 
 /**Components */

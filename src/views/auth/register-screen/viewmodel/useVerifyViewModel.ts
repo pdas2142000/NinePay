@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 
 /**Local Import */
-import { VerificationFieldsSchema } from '../RegisterSchema';
+import { VerificationFieldsSchema } from '../schema/register.schema';
 import { useToast } from '@store/toast/toast.selector';
 import { useAuthStore } from '../../../../store/auth/auth.store';
 import { handleApiError, maskPhoneNumber } from '../../../../utils';

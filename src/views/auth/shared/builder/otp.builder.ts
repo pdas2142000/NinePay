@@ -19,12 +19,12 @@ interface BaseField {
     required?: boolean;
 }
 
-type RegisterBuilderItem = BaseField;
+type OtpBuilderItem = BaseField;
 
 export const OtpBuilder = (
     control: Control<OtpFormValues>,
     verifyType?: string,
-): RegisterBuilderItem[] => {
+): OtpBuilderItem[] => {
     return [
         {
             name: 'otp',

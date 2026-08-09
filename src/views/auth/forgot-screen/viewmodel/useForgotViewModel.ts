@@ -4,7 +4,7 @@ import { useCallback } from 'react';
 /**Local Import */
 import { handleApiError } from '../../../../utils/handleApiError';
 import { useForgetPasswordQuery } from '../api/forgot.query';
-import { ForgotSchema } from '../ForgotSchema';
+import { ForgotSchema } from '../schema/forgot.schema';
 import { useToast } from '@store/toast/toast.selector';
 
 /**Liabary */
@@ -12,7 +12,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Types */
-import { ForgetFormValues, ForgotPayload } from '../model/forgot.model';
+import { ForgotFormValues, ForgotPayload } from '../model/forgot.model';
 import { navigate } from '../../../../navigation/navigationService';
 
 /**
@@ -25,7 +25,7 @@ const useForgotViewModel = () => {
     /**
      * Form Hook
      */
-    const { control, handleSubmit, watch } = useForm<ForgetFormValues>({
+    const { control, handleSubmit, watch } = useForm<ForgotFormValues>({
         resolver: yupResolver(ForgotSchema),
         mode: 'onChange',
     });
@@ -50,7 +50,7 @@ const useForgotViewModel = () => {
     /**
      * Submit Handler
      */
-    const onSubmit = (data: ForgetFormValues) => {
+    const onSubmit = (data: ForgotFormValues) => {
         const payload: ForgotPayload = {
             usernameOrMobile: data.userId,
         };

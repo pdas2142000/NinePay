@@ -14,7 +14,7 @@ import RightIcon from '@svgs/angle-right.svg';
 import {
     listItemDataProps,
     ServiceRequestType,
-} from '@screens/content/stack-screen/track-request-screen/model/trackRequest.model';
+} from '@screens/retailer/stack-screen/track-request-screen/model/trackRequest.model';
 import ListItem from '@comp/list-item/ListItem';
 
 /**Main Export */
