@@ -6,8 +6,8 @@ import {
     useOnlineTopupHistory,
 } from '../api/topupList.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
-import { colors } from '@theme';
 import { useState } from 'react';
+import { getStatusColor, getStatusText } from '@utils';
 
 const defaultFilterData: TopupFilterData = {
     startDate: null,
@@ -63,47 +63,6 @@ const useTopupListViewModel = () => {
     const ManualTopupData = (
         manualTopupHistoryData?.pages.flatMap((page) => page.content) ?? []
     ).filter((item) => !['DRAFT'].includes(item.status));
-
-    /**Status color and text */
-    const getStatusColor = (status: string) => {
-        switch (status) {
-            case 'RESOLVED':
-            case 'APPROVED':
-            case 'SUCCESS':
-                return colors.np_green;
-            case 'PENDING':
-            case 'SUBMITTED':
-                return colors.np_orange;
-            case 'REJECTED':
-            case 'FAILED':
-                return colors.np_error;
-            default:
-                return colors.np_error;
-        }
-    };
-
-    const getStatusText = (status: string): string => {
-        switch (status) {
-            case 'RESOLVED':
-            case 'APPROVED':
-            case 'SUCCESS':
-                return 'Success';
-
-            case 'PENDING':
-            case 'INITIATED':
-            case 'SUBMITTED':
-                return 'Pending';
-            case 'IN_PROGRESS':
-                return 'In Progress';
-            case 'REJECTED':
-                return 'Rejected';
-            case 'FAILED':
-                return 'Failed';
-
-            default:
-                return 'Failed';
-        }
-    };
 
     /**Refresh */
     const { refreshing, onRefresh } = usePullToRefresh([

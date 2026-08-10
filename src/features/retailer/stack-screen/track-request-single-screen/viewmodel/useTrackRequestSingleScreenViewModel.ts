@@ -18,11 +18,9 @@ import {
 } from '../api/trackRequestSingle.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
-/**Styles */
-import { colors } from '@theme';
-
 /**Hooks */
 import { usePullToRefresh, useScrollHandler } from '@hooks';
+import { getStatusColor, getStatusText } from '@utils';
 
 /**Mian Export */
 const useTrackRequestSingleScreenViewModel = () => {
@@ -50,61 +48,37 @@ const useTrackRequestSingleScreenViewModel = () => {
         data: getRechargeData,
         isLoading: isRechargeLoading,
         isError: isRechargeError,
+        refetch: refetchRechargeData,
     } = useRechargeRequest(userId, type as RequestTabType); // Recharge request data
 
     const {
         data: PGTransactionRequestHistory,
         isLoading: PGTransactionHistoryLoading,
         isError: PGTransactionHistoryError,
+        refetch: refetchPGTransactionHistory,
     } = usePGTransactionRequestHistory(userId ?? null);
 
-    const filteredRechargeData = getRechargeData?.content?.filter(
-        (item) => item?.status !== 'DRAFT',
-    );
+    const filteredRechargeData =
+        getRechargeData?.content?.filter((item) => item?.status !== 'DRAFT') ??
+        [];
 
-    const getStatusColor = (status: string) => {
-        switch (status) {
-            case 'RESOLVED':
-            case 'APPROVED':
-            case 'SUCCESS':
-                return colors.np_green;
-            case 'PENDING':
-            case 'INITIATED':
-            case 'SUBMITTED':
-                return colors.np_orange;
-            case 'IN_PROGRESS':
-            case 'DRAFT':
-                return colors.np_primary;
-            case 'REJECTED':
-            case 'FAILED':
-                return colors.np_error;
-            default:
-                return colors.np_error;
-        }
-    };
+    const excludedStatuses = ['PAYMENT_FORM_CREATED', 'INITIATED'];
+    const filterOnlineData =
+        PGTransactionRequestHistory?.content?.filter(
+            (item) => !excludedStatuses.includes(item.transactionPaymentStatus),
+        ) ?? [];
 
-    const getStatusText = (status: string): string => {
-        switch (status) {
-            case 'RESOLVED':
-            case 'APPROVED':
-            case 'SUCCESS':
-                return 'Success';
-            case 'PENDING':
-            case 'INITIATED':
-            case 'SUBMITTED':
-                return 'Pending';
-            case 'IN_PROGRESS':
-                return 'In Progress';
-            case 'DRAFT':
-                return 'Draft';
-            case 'REJECTED':
-                return 'Rejected';
-            case 'FAILED':
-                return 'Failed';
-            default:
-                return 'Failed';
-        }
-    };
+    const hasManualData = filteredRechargeData.length > 0;
+    const hasOnlineData = filterOnlineData.length > 0;
+    const hasRechargeData = hasManualData || hasOnlineData;
+    const isCombinedRechargeLoading =
+        isRechargeLoading || PGTransactionHistoryLoading;
+    const isCombinedRechargeError =
+        !hasRechargeData && (isRechargeError || PGTransactionHistoryError);
+    const isRechargeEmpty =
+        !isCombinedRechargeLoading &&
+        !isCombinedRechargeError &&
+        !hasRechargeData;
 
     const ListData =
         type === 'SUPPORT'
@@ -116,23 +90,26 @@ const useTrackRequestSingleScreenViewModel = () => {
         type === 'SUPPORT'
             ? isSupportError
             : type === 'RECHARGE'
-            ? isRechargeError
+            ? isCombinedRechargeError
             : false;
     const isLoading =
         type === 'SUPPORT'
             ? isSupportLoading
             : type === 'RECHARGE'
-            ? isRechargeLoading
+            ? isCombinedRechargeLoading
             : false;
-    const isDataLength = ListData?.length === 0;
 
-    const { refreshing, onRefresh } = usePullToRefresh([refetchSupportData]);
+    const isDataLength =
+        type === 'RECHARGE' ? isRechargeEmpty : ListData?.length === 0;
 
-    const excludedStatuses = ['PAYMENT_FORM_CREATED'];
-    const filterOnlineData =
-        PGTransactionRequestHistory?.content?.filter(
-            (item) => !excludedStatuses.includes(item.transactionPaymentStatus),
-        ) ?? [];
+    const refetchFunctions =
+        type === 'SUPPORT'
+            ? [refetchSupportData]
+            : type === 'RECHARGE'
+            ? [refetchRechargeData, refetchPGTransactionHistory]
+            : [];
+
+    const { refreshing, onRefresh } = usePullToRefresh(refetchFunctions);
 
     return {
         scrollY,
@@ -150,12 +127,12 @@ const useTrackRequestSingleScreenViewModel = () => {
         isDataLength,
 
         // Manual
-        manualData: filteredRechargeData ?? [],
+        manualData: filteredRechargeData,
         manualLoading: isRechargeLoading,
         manualError: isRechargeError,
 
         // Online
-        onlineData: filterOnlineData ?? [],
+        onlineData: filterOnlineData,
         onlineLoading: PGTransactionHistoryLoading,
         onlineError: PGTransactionHistoryError,
 

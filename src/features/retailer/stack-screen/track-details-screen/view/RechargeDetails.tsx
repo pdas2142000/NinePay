@@ -2,7 +2,7 @@ import { View, Text } from 'react-native';
 import React from 'react';
 import { TrackDetailsScreenStyles as styles } from './styles';
 import PulseButton from '@comp/pulse-button';
-import { formatDate, formatText, formatWithCommas } from '@utils';
+import { formatDate, formatWithCommas, getStatusText } from '@utils';
 import InfoBox from '@comp/info-box';
 import { colors, IconProps } from '@theme';
 import CategoryIcon from '@svgs/category.svg';
@@ -22,10 +22,9 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
                 <View style={{ alignSelf: 'flex-start' }}>
                     <PulseButton
                         {...{
-                            value: formatText(
+                            value: getStatusText(
                                 rechargeDetailsData?.status ??
-                                    rechargeDetailsData?.transactionPaymentStatus ??
-                                    '--',
+                                    rechargeDetailsData?.transactionPaymentStatus,
                             ),
                             color: getStatusColor(
                                 rechargeDetailsData?.status ??

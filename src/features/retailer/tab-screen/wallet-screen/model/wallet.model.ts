@@ -255,3 +255,9 @@ export interface BankVerificationResponse {
     status: string;
     message: string;
 }
+
+export type TransactionsProps = {
+    transactionHistoryLoading: boolean;
+    transactionHistoryData?: MergedTransactionType[] | null;
+    TotalListItemCount: number;
+};

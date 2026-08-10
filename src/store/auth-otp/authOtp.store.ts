@@ -17,7 +17,11 @@ type AuthOtpState = {
 };
 
 const initialAuthData: AuthOtpData = {
-    username: '', password: '', sessionId: '', phoneNumber: '', resendTime: 0,
+    username: '',
+    password: '',
+    sessionId: '',
+    phoneNumber: '',
+    resendTime: 0,
 };
 
 /** Holds the temporary login challenge session used between login and OTP verification. */
@@ -25,9 +29,10 @@ export const useAuthOtpStore = create<AuthOtpState>((set) => ({
     authData: initialAuthData,
 
     /** Replaces or derives the temporary OTP session without React Context. */
-    setAuthData: (data) => set((state) => ({
-        authData: typeof data === 'function' ? data(state.authData) : data,
-    })),
+    setAuthData: (data) =>
+        set((state) => ({
+            authData: typeof data === 'function' ? data(state.authData) : data,
+        })),
 
     /** Removes the temporary challenge session after login completes or is cancelled. */
     clearAuthData: () => set({ authData: initialAuthData }),

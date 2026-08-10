@@ -36,14 +36,28 @@ const useWalletInfoViewModel = () => {
     /**
      * Transaction History
      */
-    const { data: PGTransation, isLoading: transactionHistoryLoading } =
-        usePGTransactionHistory(userId ?? null);
-    const { data: RechargeRequestData, isLoading: RechargeRequestLoading } =
-        useRechargeRequest(userId ?? null);
+    const {
+        data: PGTransation,
+        isLoading: transactionHistoryLoading,
+        refetch: refetchPGTransactionHistory,
+    } = usePGTransactionHistory(userId ?? null);
+    const {
+        data: RechargeRequestData,
+        isLoading: RechargeRequestLoading,
+        refetch: refetchRechargeRequest,
+    } = useRechargeRequest(userId ?? null);
 
     const AllTransactions = [
-        ...(PGTransation?.content ?? []),
-        ...(RechargeRequestData?.content ?? []),
+        // need to add updated id to filter
+        ...(PGTransation?.content?.filter(
+            (item) =>
+                !['PAYMENT_FORM_CREATED', 'INITIATED'].includes(
+                    item.transactionPaymentStatus,
+                ),
+        ) ?? []),
+        ...(RechargeRequestData?.content?.filter(
+            (item) => item.status !== 'DRAFT',
+        ) ?? []),
     ].sort(
         (a, b) =>
             new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
@@ -59,7 +73,8 @@ const useWalletInfoViewModel = () => {
      */
     const { refreshing, onRefresh } = usePullToRefresh([
         refreshWalletStatus,
-        // PGTransactionHistoryRefetch,
+        refetchPGTransactionHistory,
+        refetchRechargeRequest,
     ]);
 
     /**
@@ -71,18 +86,7 @@ const useWalletInfoViewModel = () => {
         }
     }, [walletStatusData, setWalletDetails]);
 
-    const TotalListItemCount =
-        (PGTransation?.content?.filter(
-            (item) => item.transactionPaymentStatus !== 'PAYMENT_FORM_CREATED',
-        ).length ?? 0) +
-        (RechargeRequestData?.content?.filter((item) => item.status !== 'DRAFT')
-            .length ?? 0);
-
-    console.log(
-        'object',
-        RechargeRequestData?.content?.filter((item) => item.status !== 'DRAFT')
-            .length ?? 0,
-    );
+    const TotalListItemCount = AllTransactions.length;
 
     return {
         scrollRef,

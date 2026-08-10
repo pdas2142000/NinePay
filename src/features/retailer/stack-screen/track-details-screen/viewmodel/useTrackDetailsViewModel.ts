@@ -16,8 +16,7 @@ import {
 import PhotoIcon from '@svgs/help-center/photo.svg';
 import VideoIcon from '@svgs/help-center/video.svg';
 import MicIcon from '@svgs/help-center/mic.svg';
-import { formatFileSize } from '@utils';
-import { colors } from '@theme';
+import { formatFileSize, getStatusColor } from '@utils';
 import { navigate } from '@navigation/navigationService';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
@@ -141,27 +140,6 @@ const useTrackDetailsViewModel = () => {
         setModalType(attachmentType);
         setSelectedAttachment(attachment);
         setLoadingAttachmentId(attachment?.attachmentId);
-    };
-
-    const getStatusColor = (status: string | undefined) => {
-        switch (status) {
-            case 'PENDING':
-            case 'SUBMITTED':
-                return colors.np_orange;
-            case 'IN_PROGRESS':
-                return colors.np_primary;
-            case 'RESOLVED':
-                return colors.np_green;
-            case 'SUCCESS':
-            case 'APPROVED':
-                return colors.np_green;
-            case 'REJECTED':
-                return colors.np_error;
-            case 'DRAFT':
-                return colors.np_primary;
-            default:
-                return colors.np_gray;
-        }
     };
 
     /** Type data menupulation*/

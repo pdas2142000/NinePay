@@ -53,48 +53,50 @@ const TrackRequestSingleScreen: React.FC = () => {
         error: boolean,
         marginTop = 0,
         headerType: string,
-    ) => (
-        <View style={{ marginTop }}>
-            <View style={styles.np_recharge_header_box}>
-                <ListHeader
-                    title={title}
-                    subTitle={`You have ${
-                        headerType === 'online'
-                            ? onlineData?.length
-                            : manualData?.length
-                    } transactions`}
-                    onClick={() => {
-                        navigate('TopupListScreen', {
-                            type: headerType,
-                        });
-                    }}
-                    isRightView={data.length > 5}
-                    isChangeDesign={true}
-                />
-            </View>
-            <DataStateWrapper
-                isLoading={loading}
-                isError={error}
-                isEmpty={!loading && data.length === 0}
-                loadingComponent={<TicketListSkeleton />}
-                errorComponent={<InternalError />}
-                emptyComponent={
-                    <NotFound
-                        title="No requests found."
-                        containerStyle={styles.np_empty_container}
+    ) => {
+        if (data.length === 0) {
+            return null;
+        }
+
+        return (
+            <View style={{ marginTop }}>
+                <View style={styles.np_recharge_header_box}>
+                    <ListHeader
+                        title={title}
+                        subTitle={`You have ${data.length} transactions`}
+                        onClick={() => {
+                            navigate('TopupListScreen', {
+                                type: headerType,
+                            });
+                        }}
+                        isRightView={data.length > 5}
+                        isChangeDesign={true}
                     />
-                }
-            >
-                <RequestListData
-                    ListData={data.slice(0, 5)}
-                    getStatusColor={getStatusColor}
-                    getStatusText={getStatusText}
-                    type={type as RequestTabType}
-                    headerType={headerType}
-                />
-            </DataStateWrapper>
-        </View>
-    );
+                </View>
+                <DataStateWrapper
+                    isLoading={loading}
+                    isError={error}
+                    isEmpty={!loading && data.length === 0}
+                    loadingComponent={<TicketListSkeleton />}
+                    errorComponent={<InternalError />}
+                    emptyComponent={
+                        <NotFound
+                            title="No requests found."
+                            containerStyle={styles.np_empty_container}
+                        />
+                    }
+                >
+                    <RequestListData
+                        ListData={data.slice(0, 5)}
+                        getStatusColor={getStatusColor}
+                        getStatusText={getStatusText}
+                        type={type as RequestTabType}
+                        headerType={headerType}
+                    />
+                </DataStateWrapper>
+            </View>
+        );
+    };
 
     return (
         <ContentLayout
@@ -125,7 +127,11 @@ const TrackRequestSingleScreen: React.FC = () => {
                 loadingComponent={<TicketListSkeleton />}
                 emptyComponent={
                     <NotFound
-                        title="No requests yet. Create a new request whenever you need assistance."
+                        title={
+                            type === 'RECHARGE'
+                                ? 'No recharge transactions found.'
+                                : 'No requests yet. Create a new request whenever you need assistance.'
+                        }
                         containerStyle={styles.np_empty_container}
                     />
                 }
@@ -143,7 +149,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                             )}
 
                             {renderRechargeSection(
-                                'Ofiline Recharge',
+                                'Offline Recharge',
                                 manualData,
                                 manualLoading,
                                 manualError,
