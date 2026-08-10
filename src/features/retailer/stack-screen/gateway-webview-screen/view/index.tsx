@@ -3,7 +3,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 /**Local Import */
-import useAirpayWebViewViewModel from '../../viewmodel/useAirpayWebViewViewModel';
+import useGatewayWebviewViewModel from '../viewmodel/useGatewayWebviewViewModel';
 
 /**Component */
 import ActionModal from '@comp/action-modal';
@@ -14,11 +14,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 
 /**Styles */
-import { AirpayWebViewstyles as styles } from './styles';
-import { airpayInjectedScript } from '../../viewmodel/injectedScript';
+import { GatewayWebviewStyles as styles } from './styles';
+import { gatewayInjectedScript } from '../viewmodel/injectedScript';
 
 /**Main Export */
-const AirpayWebview: React.FC = () => {
+const GatewayWebview: React.FC = () => {
     const {
         paymentHtml,
         webViewRef,
@@ -26,7 +26,7 @@ const AirpayWebview: React.FC = () => {
         backHanddleModel,
         setBackHanddleModel,
         onClosePayment,
-    } = useAirpayWebViewViewModel();
+    } = useGatewayWebviewViewModel();
 
     return (
         <SafeAreaView style={styles.container}>
@@ -40,7 +40,9 @@ const AirpayWebview: React.FC = () => {
                     sharedCookiesEnabled={true}
                     setSupportMultipleWindows={false}
                     originWhitelist={['*']}
-                    injectedJavaScriptBeforeContentLoaded={airpayInjectedScript}
+                    injectedJavaScriptBeforeContentLoaded={
+                        gatewayInjectedScript
+                    }
                     // Injected JS stops the web page at DOM creation
                     // Catch URL when request is initialized
                     onShouldStartLoadWithRequest={(request) => {
@@ -80,4 +82,4 @@ const AirpayWebview: React.FC = () => {
     );
 };
 
-export default AirpayWebview;
+export default GatewayWebview;

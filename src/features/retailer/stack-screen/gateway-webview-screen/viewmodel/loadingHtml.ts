@@ -1,4 +1,4 @@
-export const airpayLoadingHtml = `
+export const gatewayLoadingHtml = `
 <!DOCTYPE html>
 <html>
 <head>

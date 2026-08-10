@@ -105,7 +105,7 @@ const useAddMoneyOnlineViewModel = () => {
         const { data } = await fetchAirpayInitial();
 
         if (data) {
-            navigate('AirpayWebview', {
+            navigate('GatewayWebview', {
                 paymentHtml: data,
             });
         }

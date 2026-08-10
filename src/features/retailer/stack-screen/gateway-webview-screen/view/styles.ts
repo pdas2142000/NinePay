@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-export const AirpayWebViewstyles = StyleSheet.create({
+export const GatewayWebviewStyles = StyleSheet.create({
     container: {
         flex: 1,
         backgroundColor: '#fff',

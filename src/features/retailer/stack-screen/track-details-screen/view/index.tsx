@@ -203,13 +203,7 @@ const ListData: React.FC<listItemDataProps> = ({
     return (
         <View style={styles.np_list_box}>
             <View style={styles.np_file_name_box}>
-                <Text
-                    style={styles.np_file_name_text}
-                    // numberOfLines={1}
-                    // ellipsizeMode="tail"
-                >
-                    {data?.fileName}
-                </Text>
+                <Text style={styles.np_file_name_text}>{data?.fileName}</Text>
                 <Text style={styles.np_file_size_text}>{data?.fileSize}</Text>
             </View>
             {showLoader ? (

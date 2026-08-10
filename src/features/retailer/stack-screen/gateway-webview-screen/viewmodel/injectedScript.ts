@@ -1,8 +1,8 @@
-import { airpayLoadingHtml } from './loadingHtml';
+import { gatewayLoadingHtml } from './loadingHtml';
 
-const html = JSON.stringify(airpayLoadingHtml);
+const html = JSON.stringify(gatewayLoadingHtml);
 
-export const airpayInjectedScript = `
+export const gatewayInjectedScript = `
 (function () {
     function checkUrl() {
         if (window.location.href.indexOf('ninepay.in/airpay-payment-status') !== -1) {

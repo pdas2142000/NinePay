@@ -62,7 +62,9 @@ export type ContentStackParamList = {
     DetailsScreen: undefined;
     DocumentScreen: undefined;
     PaymentStatusScreen: undefined;
-    AirpayWebview: undefined;
+    GatewayWebview: {
+        paymentHtml: string;
+    };
     WalletHistoryScreen: undefined;
     TopupListScreen: undefined;
 };

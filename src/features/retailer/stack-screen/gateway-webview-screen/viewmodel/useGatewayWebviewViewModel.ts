@@ -7,11 +7,11 @@ import { WebView } from 'react-native-webview';
 import { useNavigation, useRoute } from '@react-navigation/native';
 
 /**Local Import */
-import { AirpayWebviewRouteProp } from '../model/addMoneyOnline.model';
+import { GatewayWebviewRouteProp } from '../model/gatewayWebview.model';
 
 /**Main Export */
-export const useAirPayWebviewViewModel = () => {
-    const route = useRoute<AirpayWebviewRouteProp>();
+export const useGatewayWebviewViewModel = () => {
+    const route = useRoute<GatewayWebviewRouteProp>();
     const { paymentHtml } = route.params;
     const [backHanddleModel, setBackHanddleModel] = useState(false);
 
@@ -86,4 +86,4 @@ export const useAirPayWebviewViewModel = () => {
     };
 };
 
-export default useAirPayWebviewViewModel;
+export default useGatewayWebviewViewModel;

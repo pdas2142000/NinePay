@@ -55,7 +55,7 @@ import SetRolesScreen from '@features/auth/register-screen/view/set-roles-screen
 import VerifyOtpScreen from '@features/auth/register-screen/view/verify-otp-screen';
 import DocumentScreen from '@features/retailer/stack-screen/document-screen/view';
 import PaymentStatusScreen from '@features/retailer/stack-screen/payment-status-screen/view';
-import AirpayWebview from '@features/retailer/stack-screen/add-money-online-screen/view/airpay-webview';
+import GatewayWebview from '@features/retailer/stack-screen/gateway-webview-screen/view';
 import TransactionHistoryScreen from '@features/retailer/stack-screen/transaction-history-screen/view';
 import TrackRequestScreen from '@features/retailer/stack-screen/track-request-screen/view';
 import TrackRequestSingleScreen from '@features/retailer/stack-screen/track-request-single-screen/view';
@@ -108,7 +108,7 @@ const MainStackScreens = [
     ['DetailsScreen', DetailsScreen],
     ['DocumentScreen', DocumentScreen],
     ['PaymentStatusScreen', PaymentStatusScreen],
-    ['AirpayWebview', AirpayWebview],
+    ['GatewayWebview', GatewayWebview],
     ['TransactionHistoryScreen', TransactionHistoryScreen],
     ['WalletHistoryScreen', WalletHistoryScreen],
     ['TopupListScreen', TopupListScreen],

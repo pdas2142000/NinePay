@@ -1,6 +1,5 @@
 import { Control } from 'react-hook-form';
 import { KeyboardTypeOptions } from 'react-native';
-import { RouteProp } from '@react-navigation/native';
 
 export interface RechargeWalletOnlineformValue {
     amount: string;
@@ -26,17 +25,6 @@ export interface AirpayInitialApiPayload {
     userId: string | null;
     data: initialAirpayData;
 }
-type RootStackParamList = {
-    AirpayWebview: {
-        paymentHtml: string;
-    };
-};
-
-export type AirpayWebviewRouteProp = RouteProp<
-    RootStackParamList,
-    'AirpayWebview'
->;
-
 export interface QuickAmount {
     id: string;
     amount?: number;
