@@ -1,6 +1,6 @@
 /**React Imports */
 import React, { useEffect } from 'react';
-import { LogBox } from 'react-native';
+import { LogBox, Platform } from 'react-native';
 
 /** Library*/
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -10,6 +10,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 /** Local Imports */
 import NetworkErrorScreen from './features/onboarding/network-error-screen/view';
+import UnsupportedAndroidScreen from './features/onboarding/unsupported-android-screen/view';
 import AppNavigation from '../src/navigation/stack-navigation';
 import AppToast from '@comp/app-toast';
 import { navigationRef } from '@navigation/navigationService';
@@ -25,9 +26,19 @@ import { useBiometricStore } from '@store/biometric/biometric.store';
  * App Entry Point
  * @returns
  */
-initializeCrashlytics();
-const App = () => {
+const MINIMUM_ANDROID_API_LEVEL = 29;
+
+export const isUnsupportedPlatform = (
+    os: string,
+    version: number | string,
+): boolean => os === 'android' && Number(version) < MINIMUM_ANDROID_API_LEVEL;
+
+const SupportedApp = () => {
     const { isConnected } = useAppViewModel();
+
+    useEffect(() => {
+        initializeCrashlytics();
+    }, []);
 
     /** Initializes persisted session and biometric state once without providers. */
     useEffect(() => {
@@ -74,6 +85,19 @@ const App = () => {
             </GestureHandlerRootView>
         </>
     );
+};
+
+const App = () => {
+    const isUnsupportedAndroid = isUnsupportedPlatform(
+        Platform.OS,
+        Platform.Version,
+    );
+
+    if (isUnsupportedAndroid) {
+        return <UnsupportedAndroidScreen />;
+    }
+
+    return <SupportedApp />;
 };
 
 export default App;
