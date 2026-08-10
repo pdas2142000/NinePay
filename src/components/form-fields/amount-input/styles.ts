@@ -15,7 +15,7 @@ export const AmountInputFormStyles = StyleSheet.create({
     },
     input: {
         flex: 1,
-        fontSize: ms(32),
+        fontSize: ms(27),
         fontFamily: fonts.Font_600,
         color: colors.np_text,
     },

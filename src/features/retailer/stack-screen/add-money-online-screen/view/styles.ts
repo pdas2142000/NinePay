@@ -8,6 +8,14 @@ export const AddMoneyOnlineStyles = StyleSheet.create({
     np_deposit_form: {
         marginTop: ms(20),
         marginBottom: ms(-10),
+        backgroundColor: colors.np_white,
+        borderRadius: ms(15),
+        boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.12)',
+        padding: ms(11),
+        gap: ms(15),
+    },
+    np_form_box: {
+        gap: ms(10),
     },
     np_form_content_box: {
         flexGrow: 1,
@@ -35,46 +43,22 @@ export const AddMoneyOnlineStyles = StyleSheet.create({
      */
     np_amountContainer: {
         flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'space-between',
-        rowGap: ms(16),
-        marginTop: ms(30),
+        gap: ms(8),
     },
     np_amountCard: {
-        width: '30%',
-        height: ms(65),
-        borderRadius: ms(14),
-        borderWidth: ms(0.8),
-        borderColor: colors.np_text + '26',
-        backgroundColor: colors.np_white,
-        justifyContent: 'center',
-        alignItems: 'center',
-    },
-    np_customCard: {
-        width: '31.5%',
-    },
-    np_amountCardActive: {
-        borderColor: colors.np_primary, // only border changes
+        flex: 1,
+        height: ms(35),
+        borderRadius: ms(10),
+        backgroundColor: colors.np_primary + '08',
         borderWidth: ms(1),
-    },
-    np_iconWrapper: {
-        width: ms(25),
-        height: ms(25),
-        borderRadius: ms(100),
-        backgroundColor: colors.np_primary + '1A',
+        borderColor: colors.np_primary + '0D',
         justifyContent: 'center',
         alignItems: 'center',
-        marginTop: ms(3),
-    },
-    np_customText: {
-        fontSize: ms(14),
-        fontFamily: fonts.Font_600,
-        color: colors.np_primary,
+        paddingHorizontal: ms(3),
     },
     np_amountText: {
-        fontSize: ms(14),
-        fontFamily: fonts.Font_600,
+        fontSize: ms(12),
+        fontFamily: fonts.Font_700,
         color: colors.np_primary,
     },
-
 });

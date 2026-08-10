@@ -3,9 +3,9 @@ import { colors, fonts, ms } from '@theme';
 
 export const InfoBannerStyles = StyleSheet.create({
     np_info_footer_box: {
-        backgroundColor: colors.np_primary + '0D',
-        borderColor: colors.np_primary + '1A',
+        backgroundColor: colors.np_primary + '08',
         borderWidth: ms(1),
+        borderColor: colors.np_primary + '0D',
         paddingHorizontal: ms(12),
         paddingVertical: ms(7),
         borderRadius: ms(100),

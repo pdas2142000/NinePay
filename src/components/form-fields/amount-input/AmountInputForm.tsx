@@ -31,7 +31,7 @@ const AmountInputForm: React.FC<AmountInputFormProps> = ({ name, control }) => {
                         style={[styles.amountWrapper, error && styles.np_error]}
                     >
                         <RupeeIcon
-                            {...IconProps(18)}
+                            {...IconProps(17)}
                             fill={
                                 value ? colors.np_text : colors.np_text + '80'
                             }

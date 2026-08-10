@@ -7,7 +7,7 @@ export const WalletBannerStyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
         height: ms(160),
-        borderRadius: ms(20),
+        borderRadius: ms(15),
         overflow: 'hidden',
         paddingVertical: ms(10),
         marginTop: ms(15),

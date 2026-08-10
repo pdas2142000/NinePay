@@ -20,7 +20,6 @@ import { colors, IconProps, ms } from '@theme';
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
 import LockOutline from '@svgs/lock-out.svg';
-import ShieldCheck from '@svgs/shield-check.svg';
 import InfoBanner from '@comp/info-banner';
 
 /**Main Export */
@@ -32,7 +31,6 @@ const AddMoneyOnline: React.FC = () => {
         scrollY,
         QUICK_AMOUNTS,
         handleAmountSelect,
-        selectedAmount,
         amount,
         onSubmit,
         isAirpayInitialPending,
@@ -57,31 +55,29 @@ const AddMoneyOnline: React.FC = () => {
                     }}
                 />
                 <View style={styles.np_deposit_form}>
-                    {OnlineAmountBuilder(control).map((item, index) => {
-                        if (item.type === 'amount') {
-                            return <AmountInputForm key={index} {...item} />;
-                        }
-                    })}
+                    <View style={styles.np_form_box}>
+                        {OnlineAmountBuilder(control).map((item, index) => {
+                            if (item.type === 'amount') {
+                                return (
+                                    <AmountInputForm key={index} {...item} />
+                                );
+                            }
+                        })}
+                        <QuickWithdraw
+                            {...{
+                                QUICK_AMOUNTS,
+                                handleAmountSelect,
+                            }}
+                        />
+                    </View>
+                    <InfoBanner
+                        {...{
+                            info: 'All transactions are secure and encrypted. Your information is protected.',
+                        }}
+                    />
                 </View>
-                <QuickWithdraw
-                    {...{
-                        QUICK_AMOUNTS,
-                        handleAmountSelect,
-                        selectedAmount,
-                    }}
-                />
             </View>
             <View style={styles.np_qr_footer_box}>
-                <InfoBanner
-                    {...{
-                        isDesignParttenOne: true,
-                        Icon: ShieldCheck,
-                        bannerColor: colors.np_primary,
-                        title: 'Your money safe with us.',
-                        subtext: 'All transactions are secure and encrypted.',
-                        iconSize: 25,
-                    }}
-                />
                 <Button
                     {...{
                         onPress: onSubmit,

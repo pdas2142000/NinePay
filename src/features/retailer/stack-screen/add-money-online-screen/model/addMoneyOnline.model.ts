@@ -27,15 +27,10 @@ export interface AirpayInitialApiPayload {
 }
 export interface QuickAmount {
     id: string;
-    amount?: number;
-    title?: string;
-    icon: React.FC<any>;
-    size: number;
-    isCustom?: boolean;
+    amount: number;
 }
 
 export type QuickWithdrawProps = {
-    selectedAmount: string;
     QUICK_AMOUNTS: QuickAmount[];
     handleAmountSelect: (item: QuickAmount) => void;
 };
