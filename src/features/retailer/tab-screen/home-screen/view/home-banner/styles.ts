@@ -4,7 +4,7 @@ import { colors, fonts, ms } from '@theme';
 export const HomeBannerStyles = StyleSheet.create({
     np_container: {
         width: '100%',
-        height: ms(230),
+        height: ms(250),
         position: 'relative',
     },
     np_swapper_box: {
@@ -161,7 +161,6 @@ export const HomeBannerStyles = StyleSheet.create({
     },
     np_center: {
         textAlign: 'left',
-        // lineHeight: ms(25),
         marginTop: ms(8),
     },
     np_start_btn: {
@@ -171,7 +170,7 @@ export const HomeBannerStyles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        marginBottom: ms(15),
+        marginBottom: ms(35),
     },
 
     //test gesture
@@ -196,7 +195,7 @@ export const HomeBannerStyles = StyleSheet.create({
 
     np_indicator_container: {
         position: 'absolute',
-        bottom: ms(10),
+        bottom: ms(20),
         width: '100%',
         flexDirection: 'row',
         justifyContent: 'center',

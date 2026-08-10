@@ -5,6 +5,7 @@ import { useInvalidateQueries, useScrollHandler } from '@hooks';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { useRoute } from '@react-navigation/native';
 import { useNavigation } from '@react-navigation/native';
+import Sound from 'react-native-sound';
 
 /**Local Import */
 import {
@@ -13,7 +14,7 @@ import {
 } from '../model/paymentStatus.model';
 import { usePaymentStatus } from '../api/paymentStatus.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 import { transactionHistoryKeys } from '@features/retailer/stack-screen/transaction-history-screen/api/transactionHistory.key';
 import { formatDate, formatWithCommas } from '@utils';
@@ -29,6 +30,8 @@ const usePaymentStatusViewModel = () => {
     const { userId } = useAuth();
 
     const [status, setStatus] = useState<string | null>(null);
+    const successSoundRef = useRef<Sound | null>(null);
+    const hasPlayedSuccessSoundRef = useRef(false);
 
     /**Service */
     const {
@@ -54,8 +57,52 @@ const usePaymentStatusViewModel = () => {
     useEffect(() => {
         return () => {
             setStatus(null);
+            successSoundRef.current?.release();
+            successSoundRef.current = null;
         };
     }, []);
+
+    useEffect(() => {
+        if (status !== 'SUCCESS' || hasPlayedSuccessSoundRef.current) {
+            return;
+        }
+
+        hasPlayedSuccessSoundRef.current = true;
+        Sound.setCategory('Playback');
+
+        const successSound = new Sound(
+            'payment_success',
+            Sound.MAIN_BUNDLE,
+            (error) => {
+                if (error) {
+                    console.warn(
+                        'Unable to load payment success sound:',
+                        error,
+                    );
+                    hasPlayedSuccessSoundRef.current = false;
+                    successSound.release();
+                    if (successSoundRef.current === successSound) {
+                        successSoundRef.current = null;
+                    }
+                    return;
+                }
+
+                successSound.setVolume(1);
+                successSound.play((playbackSucceeded) => {
+                    if (!playbackSucceeded) {
+                        console.warn('Payment success sound playback failed');
+                    }
+
+                    successSound.release();
+                    if (successSoundRef.current === successSound) {
+                        successSoundRef.current = null;
+                    }
+                });
+            },
+        );
+
+        successSoundRef.current = successSound;
+    }, [status]);
 
     /**Account details */
     const accountDetails: accountDetailsType[] = [

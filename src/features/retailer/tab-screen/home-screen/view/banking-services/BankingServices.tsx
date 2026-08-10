@@ -1,35 +1,45 @@
-/**React Imports */
-import { View, Text } from 'react-native';
 import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
 
-/**Local Import */
+import CategoryGrid from '@comp/category-grid';
+import type { CategoryGridItem } from '@comp/category-grid';
+import { navigate } from '@navigation/navigationService';
+import { useToast } from '@store/toast/toast.selector';
+import { HomeBankingServices } from '../../helper/home.helper';
 import { BankingServicesStyles as styles } from './styles';
-import ServiceCardButton from '@comp/service-card-button';
-import { ms } from '@theme';
-import { servicesRowOne, servicesRowTwo } from '../../helper/home.helper';
 
-/**Main Export */
 const BankingServices: React.FC = () => {
+    const { showToast } = useToast();
+
+    const handleServicePress = (item: CategoryGridItem) => {
+        if (item.id === 'more-banking') {
+            navigate('ServicesScreen');
+            return;
+        }
+
+        const serviceName = item.title.replace('\n', ' ');
+        showToast('info', `${serviceName} is work in progress`);
+    };
+
     return (
-        <View>
-            <Text style={styles.np_service_header_card_text}>
-                Banking Services
-            </Text>
-            <View style={[styles.np_service_card_container]}>
-                <ServiceCardButton
-                    {...{
-                        data: servicesRowOne,
-                    }}
-                />
-                <View style={{ marginTop: ms(15) }}>
-                    <ServiceCardButton
-                        {...{
-                            data: servicesRowTwo,
-                        }}
-                    />
-                </View>
+        <>
+            <View style={styles.np_heading_container}>
+                <Text style={styles.np_heading}>Banking Services</Text>
+                <TouchableOpacity
+                    accessibilityRole="button"
+                    accessibilityLabel="View all banking services"
+                    activeOpacity={0.6}
+                    hitSlop={8}
+                    onPress={() => navigate('ServicesScreen')}
+                >
+                    <Text style={styles.np_view_all_text}>View All</Text>
+                </TouchableOpacity>
             </View>
-        </View>
+            <CategoryGrid
+                data={HomeBankingServices}
+                onItemPress={handleServicePress}
+            />
+        </>
     );
 };
 

@@ -4,9 +4,9 @@ import React from 'react';
 
 /**Local Import */
 import { HomeScreenStyles as styles } from './styles';
+import Categories from './categories/Categories';
 import BankingServices from './banking-services/BankingServices';
-import RechargeAndBillService from './recharge-and-bill-service/RechargeAndBillService';
-import PopularServices from './popular-services/PopularServices';
+import BbpsServiceBanner from './bbps-service-banner/BbpsServiceBanner';
 import AppFooter from '@comp/app-footer';
 
 /**Components */
@@ -59,7 +59,6 @@ const HomeScreen: React.FC = () => {
                         <HomeBanner homeBannerData={homeBannerData ?? []} />
                     </AnimateView>
                     <View style={styles.np_inner_container}>
-                        {/* Banking Services */}
                         <AnimateView
                             {...{
                                 delay: 250,
@@ -67,26 +66,13 @@ const HomeScreen: React.FC = () => {
                                 translateY: 25,
                             }}
                         >
+                            <Categories />
+                        </AnimateView>
+                        <AnimateView delay={325} duration={500} translateY={25}>
+                            <BbpsServiceBanner />
+                        </AnimateView>
+                        <AnimateView delay={400} duration={500} translateY={25}>
                             <BankingServices />
-                        </AnimateView>
-                        {/* Recharge & Bill Services */}
-                        <AnimateView
-                            {...{
-                                delay: 300,
-                                duration: 500,
-                                translateY: 25,
-                            }}
-                        >
-                            <RechargeAndBillService />
-                        </AnimateView>
-                        <AnimateView
-                            {...{
-                                delay: 450,
-                                duration: 500,
-                                translateY: 25,
-                            }}
-                        >
-                            <PopularServices />
                         </AnimateView>
                         <AppFooter />
                     </View>

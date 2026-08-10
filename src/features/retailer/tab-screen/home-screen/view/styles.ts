@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { colors, ms, spacing } from '@theme';
+import { colors, ms } from '@theme';
 
 export const HomeScreenStyles = StyleSheet.create({
     np_container: {
@@ -7,11 +7,14 @@ export const HomeScreenStyles = StyleSheet.create({
         backgroundColor: colors.np_white,
     },
     np_scroll_content: {
-        // paddingTop: ms(25),
         paddingBottom: ms(30),
     },
     np_inner_container: {
-        paddingHorizontal: spacing.md,
+        paddingTop: ms(15),
+        backgroundColor: colors.np_white,
+        borderTopRightRadius: ms(15),
+        borderTopLeftRadius: ms(15),
+        marginTop: ms(-10),
     },
     np_header_container: {
         position: 'absolute',
