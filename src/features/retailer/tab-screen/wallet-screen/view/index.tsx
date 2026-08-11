@@ -59,12 +59,11 @@ const WalletScreen: React.FC = () => {
                 ) : isWalletApproved ? (
                     <View style={styles.np_content}>
                         <WalletInfoCard />
-                        {/* <ServiceCard /> */}
                         <View style={styles.np_info_box}>
                             <InfoBanner
                                 {...{
                                     isDesignParttenTwo: true,
-                                    title: 'Check your wallet transactions with all credits and debits.',
+                                    title: 'View all wallet credits and debits.',
                                     bannerColor: colors.np_primary,
                                     Icon: WalletIcon,
                                     iconSize: 20,

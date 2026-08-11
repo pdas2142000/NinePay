@@ -4,6 +4,8 @@ import { colors, fonts, headingFonts, ms } from '@theme';
 export const PaymentStatusScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
+        backgroundColor: colors.np_background,
+        paddingBottom: ms(18),
     },
     np_container_wrapper: {
         flexGrow: 1,
@@ -17,6 +19,9 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
     np_anim_box: {
         width: '100%',
         height: ms(230),
+    },
+    np_action_box: {
+        paddingHorizontal: ms(16),
     },
     np_text_box: {
         alignSelf: 'center',

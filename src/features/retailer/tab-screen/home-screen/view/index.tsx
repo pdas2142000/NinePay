@@ -51,7 +51,7 @@ const HomeScreen: React.FC = () => {
                     translateY: interpolate(
                         offset,
                         [-160, 0, 300],
-                        [-80, 0, 135],
+                        [-80, 0, 145],
                         Extrapolation.CLAMP,
                     ),
                 },
@@ -102,21 +102,9 @@ const HomeScreen: React.FC = () => {
                         </Animated.View>
                     </AnimateView>
                     <View style={styles.np_inner_container}>
-                        <AnimateView
-                            {...{
-                                delay: 250,
-                                duration: 500,
-                                translateY: 25,
-                            }}
-                        >
-                            <Categories />
-                        </AnimateView>
-                        <AnimateView delay={325} duration={500} translateY={25}>
-                            <BbpsServiceBanner />
-                        </AnimateView>
-                        <AnimateView delay={400} duration={500} translateY={25}>
-                            <BankingServices />
-                        </AnimateView>
+                        <Categories />
+                        <BbpsServiceBanner />
+                        <BankingServices />
                         <AppFooter />
                     </View>
                 </>

@@ -26,6 +26,8 @@ import { colors, IconProps, ms } from '@theme';
 import InfoBanner from '@comp/info-banner';
 import PaymentSuccessSkeleton from './payment-status-skeleton/PaymentStatusSkeleton';
 import { navigate } from '@navigation/navigationService';
+import ViewShot from 'react-native-view-shot';
+import ReceiptActions from '@comp/receipt-actions';
 
 /**Main Export */
 const PaymentStatusScreen: React.FC = () => {
@@ -38,6 +40,10 @@ const PaymentStatusScreen: React.FC = () => {
         GoBack,
         statusLoading,
         type,
+        handleShare,
+        viewShotRef,
+        isCapturing,
+        handleDownload,
     } = usePaymentStatusViewModel();
 
     return (
@@ -47,7 +53,6 @@ const PaymentStatusScreen: React.FC = () => {
                     onScroll: onScroll,
                     scrollY: scrollY,
                     scrollRef: scrollRef,
-                    contentStyle: styles.np_container,
                     hideHeader: true,
                 }}
             >
@@ -67,141 +72,166 @@ const PaymentStatusScreen: React.FC = () => {
                                 }
                             />
                         </View>
-                        <View style={styles.np_text_box}>
-                            <Text style={styles.np_header_text}>
-                                {status === 'SUCCESS'
-                                    ? 'Transaction Successful!'
-                                    : status === 'INITIATED' ||
-                                      status === 'PENDING'
-                                    ? 'Transaction Pending'
-                                    : 'Transaction Failed'}
-                            </Text>
-                            <Text style={styles.np_text}>
-                                {status === 'SUCCESS'
-                                    ? `Your payment has beed processed${'\n'}successfully`
-                                    : status === 'INITIATED' ||
-                                      status === 'PENDING'
-                                    ? `Payment initiated! Please wait while we${'\n'}process your transaction`
-                                    : `Your payment could not be processed.${'\n'}Please try again.`}
-                            </Text>
-                        </View>
-                        <View style={styles.np_transaction_box}>
-                            {accountDetails.map((item, index) => (
-                                <AccountInfoRow
-                                    key={item.label}
-                                    {...{
-                                        item,
-                                        showDivider:
-                                            index !== accountDetails.length - 1,
-                                    }}
-                                />
-                            ))}
-                        </View>
-                        {(status === 'SUCCESS' || status === 'FAILED') && (
-                            <View style={styles.np_info_wrapper_box}>
-                                <InfoBanner
-                                    {...{
-                                        isDesignParttenOne: true,
-                                        title:
-                                            status === 'SUCCESS'
-                                                ? 'Your payment is safe and secure'
-                                                : 'Any deducted amount will be refunded within 3–7 business days.',
-                                        bannerColor:
-                                            status === 'SUCCESS'
-                                                ? colors.np_green
-                                                : colors.np_error,
-                                        Icon:
-                                            status === 'SUCCESS'
-                                                ? ShieldCheckIcon
-                                                : InfoIcon,
-                                        iconSize: 25,
-                                    }}
-                                />
-                                <InfoBanner
-                                    {...{
-                                        isDesignParttenTwo: true,
-                                        title: 'Check your wallet transactions with all credits and debits.',
-                                        bannerColor: colors.np_primary,
-                                        Icon: WalletIcon,
-                                        iconSize: 20,
-                                        onClickBanner: () => {
-                                            navigate('WalletHistoryScreen');
-                                        },
-                                    }}
-                                />
-                            </View>
-                        )}
-                        <View style={[styles.np_help_status_box]}>
-                            <View style={styles.np_help_box}>
-                                <Text style={styles.np_help_text}>
-                                    Need Help?
+                        <ViewShot
+                            ref={viewShotRef}
+                            style={styles.np_container}
+                            options={{
+                                format: 'png',
+                                quality: 1,
+                                result: 'tmpfile',
+                                snapshotContentContainer: true,
+                            }}
+                        >
+                            <View style={styles.np_text_box}>
+                                <Text style={styles.np_header_text}>
+                                    {status === 'SUCCESS'
+                                        ? 'Transaction Successful!'
+                                        : status === 'INITIATED' ||
+                                          status === 'PENDING'
+                                        ? 'Transaction Pending'
+                                        : 'Transaction Failed'}
                                 </Text>
-                                <Text style={styles.np_help_sub_text}>
-                                    We're here to help
+                                <Text style={styles.np_text}>
+                                    {status === 'SUCCESS'
+                                        ? `Your payment has beed processed${'\n'}successfully`
+                                        : status === 'INITIATED' ||
+                                          status === 'PENDING'
+                                        ? `Payment initiated! Please wait while we${'\n'}process your transaction`
+                                        : `Your payment could not be processed.${'\n'}Please try again.`}
                                 </Text>
                             </View>
-                            <View style={styles.np_contact_box}>
-                                <TouchableOpacity
-                                    style={styles.np_contact_button}
-                                    onPress={() =>
-                                        Linking.openURL(
-                                            'mailto:support@ninepay.in',
-                                        )
-                                    }
-                                >
-                                    <View style={styles.np_contact_icon_box}>
-                                        <EmailIcon
-                                            {...IconProps(14)}
-                                            fill={colors.np_primary}
-                                        />
-                                    </View>
-                                    <View>
-                                        <Text
-                                            style={
-                                                styles.np_contact_button_text
-                                            }
+                            <View style={styles.np_transaction_box}>
+                                {accountDetails.map((item, index) => (
+                                    <AccountInfoRow
+                                        key={item.label}
+                                        {...{
+                                            item,
+                                            showDivider:
+                                                index !==
+                                                accountDetails.length - 1,
+                                        }}
+                                    />
+                                ))}
+                            </View>
+                        </ViewShot>
+                        <View style={styles.np_action_box}>
+                            <ReceiptActions
+                                {...{
+                                    onDownload: handleDownload,
+                                    onShare: handleShare,
+                                    disabled: isCapturing,
+                                }}
+                            />
+                            {(status === 'SUCCESS' || status === 'FAILED') && (
+                                <View style={styles.np_info_wrapper_box}>
+                                    <InfoBanner
+                                        {...{
+                                            isDesignParttenOne: true,
+                                            title:
+                                                status === 'SUCCESS'
+                                                    ? 'Your payment is safe and secure'
+                                                    : 'Any deducted amount will be refunded within 3–7 business days.',
+                                            bannerColor:
+                                                status === 'SUCCESS'
+                                                    ? colors.np_green
+                                                    : colors.np_error,
+                                            Icon:
+                                                status === 'SUCCESS'
+                                                    ? ShieldCheckIcon
+                                                    : InfoIcon,
+                                            iconSize: 25,
+                                        }}
+                                    />
+                                    <InfoBanner
+                                        {...{
+                                            isDesignParttenTwo: true,
+                                            title: 'Check your wallet transactions with all credits and debits.',
+                                            bannerColor: colors.np_primary,
+                                            Icon: WalletIcon,
+                                            iconSize: 20,
+                                            onClickBanner: () => {
+                                                navigate('WalletHistoryScreen');
+                                            },
+                                        }}
+                                    />
+                                </View>
+                            )}
+                            <View style={[styles.np_help_status_box]}>
+                                <View style={styles.np_help_box}>
+                                    <Text style={styles.np_help_text}>
+                                        Need Help?
+                                    </Text>
+                                    <Text style={styles.np_help_sub_text}>
+                                        We're here to help
+                                    </Text>
+                                </View>
+                                <View style={styles.np_contact_box}>
+                                    <TouchableOpacity
+                                        style={styles.np_contact_button}
+                                        onPress={() =>
+                                            Linking.openURL(
+                                                'mailto:support@ninepay.in',
+                                            )
+                                        }
+                                    >
+                                        <View
+                                            style={styles.np_contact_icon_box}
                                         >
-                                            Email Us
-                                        </Text>
-                                        <Text
-                                            style={
-                                                styles.np_contact_button_subtext
-                                            }
+                                            <EmailIcon
+                                                {...IconProps(14)}
+                                                fill={colors.np_primary}
+                                            />
+                                        </View>
+                                        <View>
+                                            <Text
+                                                style={
+                                                    styles.np_contact_button_text
+                                                }
+                                            >
+                                                Email Us
+                                            </Text>
+                                            <Text
+                                                style={
+                                                    styles.np_contact_button_subtext
+                                                }
+                                            >
+                                                support@ninepay
+                                            </Text>
+                                        </View>
+                                    </TouchableOpacity>
+                                    <View style={styles.np_line} />
+                                    <TouchableOpacity
+                                        style={styles.np_contact_button}
+                                        onPress={() =>
+                                            Linking.openURL('tel:+917044846816')
+                                        }
+                                    >
+                                        <View
+                                            style={styles.np_contact_icon_box}
                                         >
-                                            support@ninepay
-                                        </Text>
-                                    </View>
-                                </TouchableOpacity>
-                                <View style={styles.np_line} />
-                                <TouchableOpacity
-                                    style={styles.np_contact_button}
-                                    onPress={() =>
-                                        Linking.openURL('tel:+917044846816')
-                                    }
-                                >
-                                    <View style={styles.np_contact_icon_box}>
-                                        <CallIcon
-                                            {...IconProps(14)}
-                                            fill={colors.np_primary}
-                                        />
-                                    </View>
-                                    <View>
-                                        <Text
-                                            style={
-                                                styles.np_contact_button_text
-                                            }
-                                        >
-                                            Phone Call
-                                        </Text>
-                                        <Text
-                                            style={
-                                                styles.np_contact_button_subtext
-                                            }
-                                        >
-                                            +91-7044846816
-                                        </Text>
-                                    </View>
-                                </TouchableOpacity>
+                                            <CallIcon
+                                                {...IconProps(14)}
+                                                fill={colors.np_primary}
+                                            />
+                                        </View>
+                                        <View>
+                                            <Text
+                                                style={
+                                                    styles.np_contact_button_text
+                                                }
+                                            >
+                                                Phone Call
+                                            </Text>
+                                            <Text
+                                                style={
+                                                    styles.np_contact_button_subtext
+                                                }
+                                            >
+                                                +91-7044846816
+                                            </Text>
+                                        </View>
+                                    </TouchableOpacity>
+                                </View>
                             </View>
                         </View>
                     </View>

@@ -129,6 +129,13 @@ export const HomeBankingServices: CategoryGridItem[] = [
         iconSize: 20,
         iconColor: colors.np_primary,
     },
+    {
+        id: 'more-banking',
+        title: 'More',
+        icon: MoreIcon,
+        iconSize: 20,
+        iconColor: colors.np_primary,
+    },
 ];
 
 export const servicesRowOne: ListType[] = [

@@ -18,12 +18,11 @@ import { TransactionHistoryScreenStyles as styles } from './styles';
 
 /**Icon */
 import RupeeIcon from '@svgs/rupee.svg';
-import ShareIcon from '@svgs/share.svg';
-import WalletIcon from '@svgs/wallet.svg';
-import DownloadIcon from '@svgs/download.svg';
+// import WalletIcon from '@svgs/wallet.svg';
 import EmailIcon from '@svgs/register/email.svg';
 import CallIcon from '@svgs/register/phone-call.svg';
 import ViewShot from 'react-native-view-shot';
+import ReceiptActions from '@comp/receipt-actions';
 
 const TransactionHistoryScreen: React.FC = () => {
     const {
@@ -91,7 +90,7 @@ const TransactionHistoryScreen: React.FC = () => {
                                     )}
                                 </Text>
                             </View>
-                            <View style={styles.np_devider} />
+                            {/* <View style={styles.np_devider} />
                             <View style={styles.np_wallet_updated_money_box}>
                                 <View style={styles.np_icon_box}>
                                     <WalletIcon
@@ -119,7 +118,7 @@ const TransactionHistoryScreen: React.FC = () => {
                                         </Text>
                                     </View>
                                 </View>
-                            </View>
+                            </View> */}
                         </View>
                         {!isCapturing && (
                             <View style={styles.np_overlay}>
@@ -142,36 +141,13 @@ const TransactionHistoryScreen: React.FC = () => {
                         ))}
                     </View>
                 </ViewShot>
-                <View style={styles.np_action_button_box}>
-                    <TouchableOpacity
-                        style={[styles.np_action_button]}
-                        onPress={handleDownload}
-                    >
-                        <View style={styles.np_action_icon_box}>
-                            <DownloadIcon
-                                {...IconProps(22)}
-                                fill={colors.np_primary}
-                            />
-                        </View>
-                        <Text style={styles.np_action_button_text}>
-                            Download Invoice
-                        </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        style={styles.np_action_button}
-                        onPress={handleShare}
-                    >
-                        <View style={styles.np_action_icon_box}>
-                            <ShareIcon
-                                {...IconProps(18)}
-                                fill={colors.np_primary}
-                            />
-                        </View>
-                        <Text style={styles.np_action_button_text}>
-                            Share Invoice
-                        </Text>
-                    </TouchableOpacity>
-                </View>
+                <ReceiptActions
+                    {...{
+                        onDownload: handleDownload,
+                        onShare: handleShare,
+                        disabled: isCapturing,
+                    }}
+                />
                 <View style={{ paddingHorizontal: ms(16) }}>
                     <View style={[styles.np_status_box]}>
                         <View style={styles.np_help_box}>

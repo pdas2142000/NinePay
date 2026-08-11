@@ -1,6 +1,6 @@
 /**React Imports */
-import { View, Text } from 'react-native';
 import React, { useEffect } from 'react';
+import { Text, View } from 'react-native';
 
 /**Local Import */
 import { AppFooterStyles as styles } from './styles';
@@ -28,37 +28,43 @@ const AppFooter: React.FC = () => {
         scale.value = withRepeat(
             withSequence(
                 withTiming(1.3, {
-                    duration: 200,
+                    duration: 700,
                     easing: Easing.out(Easing.ease),
                 }),
                 withTiming(1, {
-                    duration: 200,
+                    duration: 700,
                     easing: Easing.in(Easing.ease),
                 }),
             ),
             -1,
-            true,
+            false,
         );
     }, [scale]);
 
-    const animatedHeartStyle = useAnimatedStyle(() => {
-        return {
-            transform: [{ scale: scale.value }],
-        };
-    });
+    const animatedHeartStyle = useAnimatedStyle(() => ({
+        transform: [{ scale: scale.value }],
+    }));
 
     return (
         <View style={styles.np_footer_container}>
-            <View style={styles.np_inner_container}>
-                <Text style={styles.np_text}>You</Text>
-                <Animated.View style={animatedHeartStyle}>
-                    <AnimatedHeart {...IconProps(20)} fill={colors.np_error} />
+            <View style={styles.np_divider_box}>
+                <View style={styles.np_divider} />
+                <Animated.View
+                    style={[styles.np_heart_box, animatedHeartStyle]}
+                >
+                    <AnimatedHeart {...IconProps(13)} fill={colors.np_error} />
                 </Animated.View>
-                <Text style={styles.np_text}>Ninepay</Text>
+                <View style={styles.np_divider} />
             </View>
-            <Text style={styles.np_refer_text}>
-                Refer & Win ₹150 Pay Voucher
-            </Text>
+            <View style={styles.np_inner_container}>
+                <Text style={styles.np_support_text}>Made with love by</Text>
+                <Text style={styles.np_brand_text}>NinePay</Text>
+            </View>
+            <View style={styles.np_refer_box}>
+                <Text style={styles.np_refer_text}>
+                    Refer & earn ₹150 Pay Voucher
+                </Text>
+            </View>
         </View>
     );
 };

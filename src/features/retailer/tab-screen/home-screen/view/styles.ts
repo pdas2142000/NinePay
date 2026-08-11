@@ -10,9 +10,9 @@ export const HomeScreenStyles = StyleSheet.create({
         paddingBottom: ms(30),
     },
     np_inner_container: {
-        paddingTop: ms(15),
+        paddingTop: ms(20),
         backgroundColor: colors.np_white,
-        marginTop: ms(-10),
+        marginTop: 0,
         zIndex: 2,
     },
     np_banner_parallax: {

@@ -22,14 +22,18 @@ const BankingServices: React.FC = () => {
     };
 
     return (
-        <>
+        <View style={styles.np_section}>
             <View style={styles.np_heading_container}>
-                <Text style={styles.np_heading}>Banking Services</Text>
+                <View style={styles.np_heading_left}>
+                    <View style={styles.np_heading_accent} />
+                    <Text style={styles.np_heading}>Banking Services</Text>
+                </View>
                 <TouchableOpacity
                     accessibilityRole="button"
                     accessibilityLabel="View all banking services"
                     activeOpacity={0.6}
                     hitSlop={8}
+                    style={styles.np_view_all_button}
                     onPress={() => navigate('ServicesScreen')}
                 >
                     <Text style={styles.np_view_all_text}>View All</Text>
@@ -39,7 +43,7 @@ const BankingServices: React.FC = () => {
                 data={HomeBankingServices}
                 onItemPress={handleServicePress}
             />
-        </>
+        </View>
     );
 };
 

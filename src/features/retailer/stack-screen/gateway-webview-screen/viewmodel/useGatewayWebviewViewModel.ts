@@ -41,6 +41,14 @@ export const useGatewayWebviewViewModel = () => {
             });
             return true;
         }
+        if (url.includes('ninepay.in/urbanrupee-payment-status')) {
+            webViewRef.current?.stopLoading();
+            navigation.popToTop();
+            navigation.replace('PaymentStatusScreen', {
+                orderId,
+            });
+            return true;
+        }
         return false;
     };
 

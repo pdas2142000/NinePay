@@ -44,7 +44,8 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                                 title: formatText(
                                     item?.category ??
                                         item?.paymentMode ??
-                                        item?.chmod,
+                                        item?.chmod ??
+                                        '--',
                                 ).toUpperCase(),
                                 description: formatText(
                                     item?.subCategory ??

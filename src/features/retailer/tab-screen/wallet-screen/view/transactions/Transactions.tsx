@@ -115,7 +115,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                                                 item.rechargeRequestId ??
                                                 item.orderId,
                                             type: 'RECHARGE',
-                                            headerType: item.chmod
+                                            headerType: item.orderId
                                                 ? 'online'
                                                 : 'manual',
                                         });

@@ -4,13 +4,12 @@ import { colors, fonts, ms } from '@theme';
 
 export const BbpsServiceBannerStyles = StyleSheet.create({
     np_container: {
-        height: ms(100),
+        height: ms(96),
         marginHorizontal: ms(16),
-        marginVertical: ms(8),
-        backgroundColor: colors.np_primary + '0D',
-        borderWidth: 1,
-        borderColor: colors.np_primary + '1A',
-        borderRadius: ms(11),
+        marginVertical: ms(12),
+        backgroundColor: colors.np_primary + '12',
+        borderRadius: ms(18),
+        boxShadow: '0px 5px 18px rgba(107, 114, 255, 0.12)',
         overflow: 'hidden',
     },
     np_gradient: {
@@ -48,7 +47,7 @@ export const BbpsServiceBannerStyles = StyleSheet.create({
         top: ms(-4),
         right: ms(-2),
         width: '58%',
-        height: ms(104),
+        height: ms(100),
         opacity: 0.9,
     },
 });

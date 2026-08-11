@@ -1,11 +1,19 @@
 /**Hooks */
-import { useInvalidateQueries, useScrollHandler } from '@hooks';
+import {
+    useInvalidateQueries,
+    useReceiptActions,
+    useScrollHandler,
+} from '@hooks';
 
 /**Libraries */
 import Clipboard from '@react-native-clipboard/clipboard';
-import { useRoute } from '@react-navigation/native';
-import { useNavigation } from '@react-navigation/native';
+import {
+    useFocusEffect,
+    useNavigation,
+    useRoute,
+} from '@react-navigation/native';
 import Sound from 'react-native-sound';
+import { BackHandler } from 'react-native';
 
 /**Local Import */
 import {
@@ -14,7 +22,7 @@ import {
 } from '../model/paymentStatus.model';
 import { usePaymentStatus } from '../api/paymentStatus.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 import { transactionHistoryKeys } from '@features/retailer/stack-screen/transaction-history-screen/api/transactionHistory.key';
 import { formatDate, formatWithCommas } from '@utils';
@@ -32,6 +40,12 @@ const usePaymentStatusViewModel = () => {
     const [status, setStatus] = useState<string | null>(null);
     const successSoundRef = useRef<Sound | null>(null);
     const hasPlayedSuccessSoundRef = useRef(false);
+
+    const { viewShotRef, isCapturing, handleShare, handleDownload } =
+        useReceiptActions({
+            shareMessage:
+                'Thank you for using NinePay. Your transaction receipt is attached.',
+        });
 
     /**Service */
     const {
@@ -117,7 +131,7 @@ const usePaymentStatusViewModel = () => {
         },
         {
             label: 'Payment Mode',
-            value: statusData?.chmod ?? '--',
+            value: statusData?.chmod.toUpperCase() ?? '--',
         },
         {
             label: 'Transaction ID',
@@ -136,23 +150,37 @@ const usePaymentStatusViewModel = () => {
         },
     ];
 
-    const GoBack = () => {
+    const GoBack = useCallback(() => {
         setStatus(null);
         if (type === 'VIEW_TRANSACTION') {
             navigation.goBack();
             return;
-        } else {
-            navigation.reset({
-                index: 0,
-                routes: [
-                    {
-                        name: 'BottomNavigation',
-                        params: { screen: 'WalletScreen' },
-                    },
-                ],
-            });
         }
-    };
+
+        navigation.reset({
+            index: 0,
+            routes: [
+                {
+                    name: 'BottomNavigation',
+                    params: { screen: 'WalletScreen' },
+                },
+            ],
+        });
+    }, [navigation, type]);
+
+    useFocusEffect(
+        useCallback(() => {
+            const backHandler = BackHandler.addEventListener(
+                'hardwareBackPress',
+                () => {
+                    GoBack();
+                    return true;
+                },
+            );
+
+            return () => backHandler.remove();
+        }, [GoBack]),
+    );
 
     return {
         scrollY,
@@ -163,6 +191,10 @@ const usePaymentStatusViewModel = () => {
         GoBack,
         statusLoading,
         type,
+        viewShotRef,
+        isCapturing,
+        handleShare,
+        handleDownload,
     };
 };
 

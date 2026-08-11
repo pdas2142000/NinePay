@@ -10,6 +10,7 @@ import { Tab } from '../navigationTypes';
 import { getBottomTabScreens } from '../navigationConfig';
 import { CustomTabBar } from './custom-tab';
 import { useAuth } from '@store/auth-session/authSession.selector';
+import { navigate, navigationRef } from '../navigationService';
 
 export const BottomNavigation: React.FC = () => {
     const { Role } = useAuth();
@@ -23,6 +24,15 @@ export const BottomNavigation: React.FC = () => {
             const backHandler = BackHandler.addEventListener(
                 'hardwareBackPress',
                 () => {
+                    const currentRouteName =
+                        navigationRef.getCurrentRoute()?.name;
+
+                    if (currentRouteName !== 'HomeScreen') {
+                        lastBackPressAt.current = 0;
+                        navigate('HomeScreen');
+                        return true;
+                    }
+
                     const now = Date.now();
 
                     if (now - lastBackPressAt.current < 2000) {
@@ -51,7 +61,7 @@ export const BottomNavigation: React.FC = () => {
         >
             <Tab.Navigator
                 id={undefined}
-                backBehavior="none"
+                backBehavior="initialRoute"
                 // eslint-disable-next-line react/no-unstable-nested-components
                 tabBar={(props) => (
                     <CustomTabBar {...props} tabs={bottomTabScreens} />
