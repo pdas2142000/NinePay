@@ -13,6 +13,11 @@ import AppFooter from '@comp/app-footer';
 import AnimateView from '@comp/animate-view';
 
 /**Libraries */
+import Animated, {
+    Extrapolation,
+    interpolate,
+    useAnimatedStyle,
+} from 'react-native-reanimated';
 import useHomeViewModel from '../viewmodel/useHomeViewModel';
 import HomeBanner from './home-banner/HomeBanner';
 import { ContentLayout } from '@layout';
@@ -30,6 +35,37 @@ const HomeScreen: React.FC = () => {
         DashboardLoading,
         homeBannerData,
     } = useHomeViewModel();
+
+    const bannerParallaxStyle = useAnimatedStyle(() => {
+        const offset = scrollY.value;
+
+        return {
+            opacity: interpolate(
+                offset,
+                [0, 220],
+                [1, 0.72],
+                Extrapolation.CLAMP,
+            ),
+            transform: [
+                {
+                    translateY: interpolate(
+                        offset,
+                        [-160, 0, 300],
+                        [-80, 0, 135],
+                        Extrapolation.CLAMP,
+                    ),
+                },
+                {
+                    scale: interpolate(
+                        offset,
+                        [-160, 0, 300],
+                        [1.3, 1, 1.04],
+                        Extrapolation.CLAMP,
+                    ),
+                },
+            ],
+        };
+    });
 
     return (
         <ContentLayout
@@ -56,7 +92,14 @@ const HomeScreen: React.FC = () => {
                         opacityValue={1}
                         initialScale={0.98}
                     >
-                        <HomeBanner homeBannerData={homeBannerData ?? []} />
+                        <Animated.View
+                            style={[
+                                styles.np_banner_parallax,
+                                bannerParallaxStyle,
+                            ]}
+                        >
+                            <HomeBanner homeBannerData={homeBannerData ?? []} />
+                        </Animated.View>
                     </AnimateView>
                     <View style={styles.np_inner_container}>
                         <AnimateView

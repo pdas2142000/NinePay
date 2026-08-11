@@ -12,9 +12,12 @@ export const HomeScreenStyles = StyleSheet.create({
     np_inner_container: {
         paddingTop: ms(15),
         backgroundColor: colors.np_white,
-        borderTopRightRadius: ms(15),
-        borderTopLeftRadius: ms(15),
         marginTop: ms(-10),
+        zIndex: 2,
+    },
+    np_banner_parallax: {
+        zIndex: 1,
+        overflow: 'hidden',
     },
     np_header_container: {
         position: 'absolute',

@@ -3,7 +3,6 @@ import { Image, Text, TouchableOpacity, View } from 'react-native';
 
 import { navigate } from '@navigation/navigationService';
 import { BbpsServiceBannerStyles as styles } from './styles';
-
 const BbpsServiceBanner: React.FC = () => {
     return (
         <TouchableOpacity
@@ -24,7 +23,6 @@ const BbpsServiceBanner: React.FC = () => {
                     </Text>
                 </View>
             </View>
-
             <Image
                 resizeMode="contain"
                 source={require('@images/bbps-banner.png')}
