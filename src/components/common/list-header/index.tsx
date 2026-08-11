@@ -19,6 +19,7 @@ interface ListHeaderProps {
     onClick?: () => void;
     isRightView?: boolean;
     isChangeDesign?: boolean;
+    children?: React.ReactNode;
 }
 
 /**Main Export */
@@ -29,6 +30,7 @@ const ListHeader: React.FC<ListHeaderProps> = ({
     onClick,
     isRightView,
     isChangeDesign,
+    children,
 }) => {
     return (
         <LinearGradient
@@ -44,6 +46,7 @@ const ListHeader: React.FC<ListHeaderProps> = ({
                 <Text style={styles.np_title}>{title}</Text>
                 {subTitle && <Text style={styles.np_subTitle}>{subTitle}</Text>}
             </View>
+            {children}
             {isRightView && (
                 <TouchableOpacity activeOpacity={0.8} onPress={onClick}>
                     <LinearGradient

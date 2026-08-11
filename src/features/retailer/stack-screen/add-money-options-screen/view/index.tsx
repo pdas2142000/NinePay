@@ -111,12 +111,11 @@ const AddMoneyOptionsScreen: React.FC = () => {
                     })}
                 </View>
                 <View style={styles.np_wallet_options_header_box}>
-                    <View style={styles.np_wallet_options_header}>
-                        <ListHeader
-                            {...{
-                                title: 'NinePay Bank Account',
-                            }}
-                        />
+                    <ListHeader
+                        {...{
+                            title: 'NinePay Bank Account',
+                        }}
+                    >
                         <TouchableOpacity
                             activeOpacity={0.8}
                             style={[styles.np_list_info_box]}
@@ -135,7 +134,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                                 How to use
                             </Text>
                         </TouchableOpacity>
-                    </View>
+                    </ListHeader>
                     {isAllOwnerBankLoading ? (
                         <Spinner
                             {...{

@@ -13,11 +13,6 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
         marginTop: ms(15),
         gap: ms(10),
     },
-    np_wallet_options_header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(5),
-    },
     np_info_list: {
         backgroundColor: colors.np_primary + '08',
         borderWidth: ms(1),
