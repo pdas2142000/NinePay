@@ -12,13 +12,15 @@ import { GatewayWebviewRouteProp } from '../model/gatewayWebview.model';
 /**Main Export */
 export const useGatewayWebviewViewModel = () => {
     const route = useRoute<GatewayWebviewRouteProp>();
-    const { paymentHtml } = route.params;
+    const { paymentHtml, checkoutUrl, orderId: routeOrderId } = route.params;
     const [backHanddleModel, setBackHanddleModel] = useState(false);
 
     const orderId =
+        routeOrderId ??
         paymentHtml
-            .match(/<strong>\s*Order ID:\s*<\/strong>\s*([^<]+)/)?.[1]
-            ?.trim() ?? '';
+            ?.match(/<strong>\s*Order ID:\s*<\/strong>\s*([^<]+)/)?.[1]
+            ?.trim() ??
+        '';
 
     const webViewRef = useRef<ComponentRef<typeof WebView>>(null);
     const navigation = useNavigation<any>();
@@ -76,6 +78,7 @@ export const useGatewayWebviewViewModel = () => {
 
     return {
         paymentHtml,
+        checkoutUrl,
         webViewRef,
         shouldInterceptUrl,
 

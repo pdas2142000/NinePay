@@ -21,6 +21,7 @@ import { gatewayInjectedScript } from '../viewmodel/injectedScript';
 const GatewayWebview: React.FC = () => {
     const {
         paymentHtml,
+        checkoutUrl,
         webViewRef,
         shouldInterceptUrl,
         backHanddleModel,
@@ -33,7 +34,11 @@ const GatewayWebview: React.FC = () => {
             <View style={styles.webViewContainer}>
                 <WebView
                     ref={webViewRef}
-                    source={{ html: paymentHtml }}
+                    source={
+                        checkoutUrl
+                            ? { uri: checkoutUrl }
+                            : { html: paymentHtml ?? '' }
+                    }
                     javaScriptEnabled={true}
                     domStorageEnabled={true}
                     thirdPartyCookiesEnabled={true}

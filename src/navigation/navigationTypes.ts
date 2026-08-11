@@ -63,7 +63,9 @@ export type ContentStackParamList = {
     DocumentScreen: undefined;
     PaymentStatusScreen: undefined;
     GatewayWebview: {
-        paymentHtml: string;
+        paymentHtml?: string;
+        checkoutUrl?: string;
+        orderId?: string;
     };
     WalletHistoryScreen: undefined;
     TopupListScreen: undefined;

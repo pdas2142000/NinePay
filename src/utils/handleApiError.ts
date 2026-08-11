@@ -10,21 +10,20 @@ export const handleApiError = (
     showToast: ShowToastType,
     defaultMessage = 'Something went wrong',
 ) => {
-    if (axios.isAxiosError(error)) {
-        const responseData = error?.response?.data;
-        const statusCode = error?.response?.status;
+    const responseData = axios.isAxiosError(error)
+        ? error.response?.data
+        : error && typeof error === 'object'
+        ? (error as Record<string, unknown>)
+        : undefined;
 
-        /**
-         * Handle Internal Server Error
-         */
+    if (axios.isAxiosError(error)) {
+        const statusCode = error.response?.status;
+
         if (statusCode === 500) {
             showToast('error', 'Something went wrong. Please try again.');
             return;
         }
 
-        /**
-         * Handle Conflict error
-         */
         if (statusCode === 409) {
             showToast(
                 'error',
@@ -32,41 +31,54 @@ export const handleApiError = (
             );
             return;
         }
+    }
 
-        /**
-         * First Priority → validationErrors object
-         */
+    if (responseData && typeof responseData === 'object') {
+        const apiError = responseData as Record<string, unknown>;
+
+        if (apiError.fields && typeof apiError.fields === 'object') {
+            const firstFieldError = Object.values(
+                apiError.fields as Record<string, unknown>,
+            ).find((value) => typeof value === 'string');
+
+            if (typeof firstFieldError === 'string') {
+                showToast('error', firstFieldError);
+                return;
+            }
+        }
+
         if (
-            responseData?.validationErrors &&
-            typeof responseData.validationErrors === 'object'
+            apiError.validationErrors &&
+            typeof apiError.validationErrors === 'object'
         ) {
             const firstError = Object.values(
-                responseData.validationErrors,
-            )[0] as string;
+                apiError.validationErrors as Record<string, unknown>,
+            ).find((value) => typeof value === 'string');
 
-            showToast('error', firstError);
+            if (typeof firstError === 'string') {
+                showToast('error', firstError);
+                return;
+            }
+        }
+
+        const fieldError = Object.entries(apiError).find(
+            ([key, value]) =>
+                key !== 'error' &&
+                key !== 'message' &&
+                typeof value === 'string',
+        )?.[1];
+
+        if (typeof fieldError === 'string') {
+            showToast('error', fieldError);
             return;
         }
 
-        /**
-         * Second Priority → API message
-         */
-        if (responseData?.message) {
-            showToast('error', responseData?.message);
-            return;
-        }
-
-        /**
-         * Third Priority → Axios error message
-         */
-        if (error.message) {
-            showToast('error', 'something went wrong. Please try again.');
+        const apiMessage = apiError.message ?? apiError.error;
+        if (typeof apiMessage === 'string') {
+            showToast('error', apiMessage);
             return;
         }
     }
 
-    /**
-     * Fallback error
-     */
     showToast('error', defaultMessage);
 };

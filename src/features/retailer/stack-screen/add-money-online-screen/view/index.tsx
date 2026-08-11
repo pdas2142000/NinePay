@@ -1,6 +1,6 @@
 /**React Imports */
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 /**Local Import */
 import QuickWithdraw from './QuickWithdraw';
@@ -21,6 +21,12 @@ import { colors, IconProps, ms } from '@theme';
 import RupeeIcon from '@svgs/rupee.svg';
 import LockOutline from '@svgs/lock-out.svg';
 import InfoBanner from '@comp/info-banner';
+import ImageBox from '@comp/image-box';
+import RightIcon from '@svgs/angle-right.svg';
+import ShildCheck from '@svgs/shield-check-outline.svg';
+import ActionModal from '@comp/action-modal';
+import SelectionList from '@comp/selection-list';
+import { MethordDataType } from '../model/addMoneyOnline.model';
 
 /**Main Export */
 const AddMoneyOnline: React.FC = () => {
@@ -32,8 +38,16 @@ const AddMoneyOnline: React.FC = () => {
         QUICK_AMOUNTS,
         handleAmountSelect,
         amount,
-        onSubmit,
-        isAirpayInitialPending,
+        onPayment,
+        isPaymentInitialPending,
+
+        //model
+        MethordData,
+        methordModel,
+        openModel,
+        selectItem,
+        setSelectItem,
+        setMethordModel,
     } = useAddMoneyOnlineViewModel();
 
     return (
@@ -76,14 +90,84 @@ const AddMoneyOnline: React.FC = () => {
                         }}
                     />
                 </View>
+                <View style={styles.np_gitway_box}>
+                    <TouchableOpacity
+                        style={styles.np_gitway_content}
+                        activeOpacity={0.8}
+                        onPress={openModel}
+                    >
+                        <View style={styles.np_gitway_content_box}>
+                            <View style={styles.np_gitway_image_box}>
+                                <ImageBox
+                                    {...{
+                                        source: require('@images/credit-card.png'),
+                                        resizeMode: 'center',
+                                        imageStyle: styles.np_gitway_image,
+                                    }}
+                                />
+                            </View>
+                            <View style={styles.np_gitway_text_box}>
+                                <Text style={styles.np_gitway_header}>
+                                    Add Using
+                                </Text>
+                                <View style={styles.np_gitway_sub_box}>
+                                    <Text
+                                        style={styles.np_gitway_title}
+                                        numberOfLines={1}
+                                    >
+                                        {selectItem?.title ?? 'Airpay'}
+                                    </Text>
+                                    <Text
+                                        style={styles.np_gitway_subtitle}
+                                        numberOfLines={1}
+                                        ellipsizeMode="tail"
+                                    >
+                                        {selectItem
+                                            ? `(${selectItem.subtitle})`
+                                            : '(Choose Method)'}
+                                    </Text>
+                                </View>
+                            </View>
+                        </View>
+                        <View style={styles.np_gitway_right_box}>
+                            <Text style={styles.np_gitway_change_text}>
+                                Change
+                            </Text>
+                            <RightIcon
+                                {...IconProps(15)}
+                                fill={colors.np_primary}
+                            />
+                        </View>
+                    </TouchableOpacity>
+                    <View style={styles.np_gitway_info}>
+                        <View style={styles.np_gitway_info_box}>
+                            <ShildCheck
+                                {...IconProps(14)}
+                                fill={colors.np_primary}
+                            />
+                            <Text style={styles.np_gitway_info_text}>
+                                Secure Payment Gateway
+                            </Text>
+                        </View>
+                        <View style={styles.np_gitway_info_box}>
+                            <Text style={styles.np_gitway_authenticate_text}>
+                                PCI DSS Compliant
+                            </Text>
+                            <ShildCheck
+                                {...IconProps(14)}
+                                fill={colors.np_green}
+                            />
+                        </View>
+                    </View>
+                </View>
             </View>
-            <View style={styles.np_qr_footer_box}>
+            <>
                 <Button
                     {...{
-                        onPress: onSubmit,
+                        onPress: onPayment,
                         isCustom: true,
-                        loading: isAirpayInitialPending,
-                        disabled: isAirpayInitialPending,
+                        loading: isPaymentInitialPending,
+                        disabled: isPaymentInitialPending,
                     }}
                 >
                     <View style={styles.np_button}>
@@ -115,7 +199,41 @@ const AddMoneyOnline: React.FC = () => {
                         </View>
                     </View>
                 </Button>
-            </View>
+            </>
+            <ActionModal
+                {...{
+                    isModalVisible: methordModel,
+                    setIsModalVisible: setMethordModel,
+                    header: 'Select Method',
+                    onCloseModal: () => setMethordModel(false),
+                }}
+            >
+                <View style={styles.np_methord_box}>
+                    {MethordData?.map(
+                        (item: MethordDataType, index: number) => {
+                            return (
+                                <SelectionList
+                                    key={index}
+                                    {...{
+                                        imageUrl: item.url,
+                                        title: item.title,
+                                        subTitle: item.subtitle,
+                                        isSelected: selectItem?.id === item.id,
+                                        onPress: () => {
+                                            setSelectItem(item);
+                                            setTimeout(
+                                                () => setMethordModel(false),
+                                                300,
+                                            );
+                                        },
+                                        imageStyle: styles.np_methord_image,
+                                    }}
+                                />
+                            );
+                        },
+                    )}
+                </View>
+            </ActionModal>
         </ContentLayout>
     );
 };

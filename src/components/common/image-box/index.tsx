@@ -14,6 +14,7 @@ interface ImageBoxProps {
     source?: any;
     fallbackSource?: any;
     resizeMode?: keyof typeof FastImage.resizeMode;
+    imageStyle?: any;
 }
 
 /*Main export*/
@@ -21,6 +22,7 @@ const ImageBox: React.FC<ImageBoxProps> = ({
     source,
     fallbackSource,
     resizeMode = 'cover',
+    imageStyle,
 }) => {
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<boolean>(false);
@@ -34,7 +36,7 @@ const ImageBox: React.FC<ImageBoxProps> = ({
     return (
         <>
             <FastImage
-                style={styles.np_image}
+                style={[styles.np_image, imageStyle]}
                 source={imageSource}
                 resizeMode={FastImage.resizeMode[resizeMode]}
                 onLoadStart={() => setLoading(true)}

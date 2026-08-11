@@ -20,6 +20,7 @@ interface SelectionListProps {
     subTitle: string;
     isSelected: boolean;
     onPress: () => void;
+    imageStyle?: any;
 }
 
 const SelectionList: React.FC<SelectionListProps> = ({
@@ -28,6 +29,7 @@ const SelectionList: React.FC<SelectionListProps> = ({
     subTitle,
     isSelected,
     onPress,
+    imageStyle,
 }) => {
     return (
         <TouchableOpacity
@@ -49,6 +51,7 @@ const SelectionList: React.FC<SelectionListProps> = ({
                         {...{
                             source: imageUrl,
                             resizeMode: 'contain',
+                            imageStyle,
                         }}
                     />
                 </View>

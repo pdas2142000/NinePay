@@ -22,6 +22,8 @@ export const SelectionListStyles = StyleSheet.create({
         backgroundColor: colors.np_white,
         borderColor: colors.np_primary + '1A',
         borderWidth: ms(1),
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     np_selection_left_box: {
         flexDirection: 'row',

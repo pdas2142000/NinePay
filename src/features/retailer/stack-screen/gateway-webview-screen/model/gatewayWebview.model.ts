@@ -2,7 +2,9 @@ import { RouteProp } from '@react-navigation/native';
 
 type GatewayWebviewRouteParams = {
     GatewayWebview: {
-        paymentHtml: string;
+        paymentHtml?: string;
+        checkoutUrl?: string;
+        orderId?: string;
     };
 };
 
