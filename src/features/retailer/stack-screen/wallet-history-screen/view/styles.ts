@@ -14,6 +14,10 @@ export const WalletHistoryScreenStyles = StyleSheet.create({
         backgroundColor: colors.np_error + '0D',
         borderColor: colors.np_error + '0D',
     },
+    np_list_content: {
+        flex: 1,
+        gap: ms(8),
+    },
     np_list_right_box: {},
     np_amount_box_container: {
         flexDirection: 'row',
@@ -46,5 +50,18 @@ export const WalletHistoryScreenStyles = StyleSheet.create({
         height: ms(4),
         borderRadius: ms(3),
         backgroundColor: colors.np_text + '99',
+    },
+    np_more_info_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        borderTopWidth: ms(1),
+        borderTopColor: colors.np_primary + '0D',
+        paddingTop: ms(7),
+    },
+    np_more_info_text: {
+        color: colors.np_primary,
+        fontSize: ms(11),
+        fontFamily: fonts.Font_600,
     },
 });
