@@ -1,79 +1,108 @@
-/**React Imports */
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 
-/**Local Import */
-import {
-    listItemDataProps,
-    ServiceRequestType,
-} from '../model/trackRequest.model';
 import useTrackRequestViewModel from '../viewmodel/useTrackRequestViewModel';
 
-/**Components */
-import ListItem from '@comp/list-item';
 import { ContentLayout } from '@layout';
 
-/**Styles */
 import { colors, IconProps } from '@theme';
 import { TrackRequestScreenStyles as styles } from './styles';
 
-/**Icons */
 import RightIcon from '@svgs/angle-right.svg';
+import SupportIcon from '@svgs/support.svg';
 
 const TrackRequestScreen: React.FC = () => {
     const { onScroll, scrollRef, scrollY, serviceRequests } =
         useTrackRequestViewModel();
 
     return (
-        <>
-            <ContentLayout
-                {...{
-                    screenName: 'Track Request',
-                    onScroll: onScroll,
-                    scrollY: scrollY,
-                    scrollRef: scrollRef,
-                    contentStyle: styles.np_container,
-                    isScreenBack: true,
-                }}
-            >
-                <View style={styles.np_content_wrapper}>
-                    {serviceRequests?.map(
-                        (item: ServiceRequestType, index: number) => {
-                            return (
-                                <ListItem
-                                    key={index}
-                                    {...{
-                                        data: item,
-                                        onPress: () => item?.action?.(),
-                                        isLeftBoxShow: true,
-                                    }}
-                                >
-                                    <ListData
-                                        {...{
-                                            title: item?.title,
-                                            subText: item?.subText,
-                                        }}
-                                    />
-                                </ListItem>
-                            );
-                        },
-                    )}
+        <ContentLayout
+            screenName="Track Request"
+            onScroll={onScroll}
+            scrollY={scrollY}
+            scrollRef={scrollRef}
+            contentStyle={styles.np_container}
+            isScreenBack
+        >
+            <View style={styles.np_intro_card}>
+                <View style={styles.np_intro_decor_one} />
+                <View style={styles.np_intro_decor_two} />
+                <View style={styles.np_intro_icon}>
+                    <SupportIcon {...IconProps(21)} fill={colors.np_white} />
                 </View>
-            </ContentLayout>
-        </>
+                <View style={styles.np_intro_copy}>
+                    <Text style={styles.np_intro_title}>
+                        Track your requests
+                    </Text>
+                    <Text style={styles.np_intro_text}>
+                        Choose a request type to view its latest status and
+                        history.
+                    </Text>
+                </View>
+            </View>
+
+            <View style={styles.np_section_heading}>
+                <View style={styles.np_heading_accent} />
+                <View>
+                    <Text style={styles.np_section_title}>Request Types</Text>
+                    <Text style={styles.np_section_caption}>
+                        Select a category to continue
+                    </Text>
+                </View>
+            </View>
+
+            <View style={styles.np_content_wrapper}>
+                {serviceRequests.map((item) => {
+                    const Icon = item.Icon;
+
+                    return (
+                        <TouchableOpacity
+                            key={item.id}
+                            activeOpacity={0.75}
+                            style={styles.np_request_card}
+                            onPress={item.action}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Open ${item.title}`}
+                        >
+                            <View style={styles.np_icon_box}>
+                                <Icon
+                                    {...IconProps(item.size)}
+                                    fill={colors.np_primary}
+                                />
+                            </View>
+                            <View style={styles.np_request_copy}>
+                                <View style={styles.np_title_row}>
+                                    <Text
+                                        style={styles.np_file_name_text}
+                                        numberOfLines={1}
+                                    >
+                                        {item.title}
+                                    </Text>
+                                    <View style={styles.np_type_badge}>
+                                        <Text style={styles.np_type_text}>
+                                            {item.type}
+                                        </Text>
+                                    </View>
+                                </View>
+                                <Text
+                                    style={styles.np_file_size_text}
+                                    numberOfLines={2}
+                                >
+                                    {item.subText}
+                                </Text>
+                            </View>
+                            <View style={styles.np_direction_box}>
+                                <RightIcon
+                                    {...IconProps(15)}
+                                    fill={colors.np_primary}
+                                />
+                            </View>
+                        </TouchableOpacity>
+                    );
+                })}
+            </View>
+        </ContentLayout>
     );
 };
 
 export default TrackRequestScreen;
-
-const ListData: React.FC<listItemDataProps> = ({ title, subText }) => {
-    return (
-        <View style={styles.np_list_item_box}>
-            <View style={styles.np_file_name_box}>
-                <Text style={styles.np_file_name_text}>{title}</Text>
-                <Text style={styles.np_file_size_text}>{subText}</Text>
-            </View>
-            <RightIcon {...IconProps(20)} fill={colors.np_primary} />
-        </View>
-    );
-};
