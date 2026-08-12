@@ -1,9 +1,14 @@
+/** React Imports */
 import React from 'react';
 import { StatusBar, Text, View } from 'react-native';
 
-import { colors } from '@theme';
+/** Components */
 import AnimatedLottie from '@comp/animated-lottie';
 
+/** Theme */
+import { colors } from '@theme';
+
+/** Local Imports */
 import { styles } from './styles';
 
 const UnsupportedAndroidScreen: React.FC = () => {

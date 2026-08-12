@@ -1,6 +1,11 @@
-/** Local Import */
+/** Core */
 import { makeRequest } from '@core/network/makeRequest';
-import { CompanyBrandingDetailsResponse, CompanyDocumentsResponse, } from '../model/welcome.model';
+
+/** Local Imports */
+import {
+    CompanyBrandingDetailsResponse,
+    CompanyDocumentsResponse,
+} from '../model/welcome.model';
 
 /** Company branding images service */
 export const CompanyBrandingImageApi =

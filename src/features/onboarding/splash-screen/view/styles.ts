@@ -1,7 +1,7 @@
 /** React Imports */
 import { StyleSheet } from 'react-native';
 
-/** Styles   */
+/** Theme */
 import { colors, isTab, ms } from '@theme';
 
 /** Main Export */

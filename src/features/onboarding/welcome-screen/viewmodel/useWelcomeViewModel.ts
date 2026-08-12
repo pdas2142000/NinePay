@@ -1,4 +1,7 @@
+/** React Imports */
 import { useCallback, useEffect } from 'react';
+
+/** Libraries */
 import {
     Easing,
     useAnimatedStyle,
@@ -7,7 +10,11 @@ import {
     withSequence,
     withTiming,
 } from 'react-native-reanimated';
+
+/** Navigation */
 import { navigate } from '@navigation/navigationService';
+
+/** Local Imports */
 import {
     useCompanyBrandingDetails,
     useCompanyBrandingImage,

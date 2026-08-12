@@ -1,7 +1,7 @@
-/** Liabaries */
+/** Libraries */
 import { useQuery } from '@tanstack/react-query';
 
-/** Local Import */
+/** Local Imports */
 import { CompanySplashImageApi } from './splash.api';
 import { splashKeys } from './splash.key';
 

@@ -1,10 +1,15 @@
 /** React Imports */
 import { useEffect } from 'react';
 
-/** Library */
-import { Easing, useAnimatedStyle, useSharedValue, withTiming, } from 'react-native-reanimated';
+/** Libraries */
+import {
+    Easing,
+    useAnimatedStyle,
+    useSharedValue,
+    withTiming,
+} from 'react-native-reanimated';
 
-/** Local Import */
+/** Local Imports */
 import { useCompanySplashImage } from '../api/splash.query';
 
 /** Main Export */

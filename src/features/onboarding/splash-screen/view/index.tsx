@@ -1,18 +1,18 @@
-/**React Imports */
+/** React Imports */
 import React from 'react';
 import { View } from 'react-native';
 
-/*Local Import*/
+/** Libraries */
 import Animated from 'react-native-reanimated';
-import useSplashViewModel from '../viewmodel/useSplashViewModel';
 
-/*Components*/
+/** Components */
 import ImageBox from '@comp/image-box';
 
-/** Styles */
+/** Local Imports */
+import useSplashViewModel from '../viewmodel/useSplashViewModel';
 import { splashScreenStyles as styles } from './styles';
 
-/*Main export*/
+/** Main Export */
 const SplashScreen: React.FC = () => {
 
     const { animatedLogoStyle, splashImage } = useSplashViewModel();

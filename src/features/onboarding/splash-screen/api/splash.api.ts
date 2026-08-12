@@ -1,6 +1,8 @@
-/** Local Import */
+/** Core */
 import { makeRequest } from '@core/network/makeRequest';
-import { CompanyDocumentsResponse, } from '../model/splashScreen.model';
+
+/** Local Imports */
+import { CompanyDocumentsResponse } from '../model/splashScreen.model';
 
 /** Company branding images service */
 export const CompanySplashImageApi =

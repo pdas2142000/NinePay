@@ -1,24 +1,28 @@
-/**React Imports */
-import { View, Text, TouchableOpacity } from 'react-native';
+/** React Imports */
 import React, { useEffect, useRef } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
 
-/**Library */
+/** Libraries */
 import LinearGradient from 'react-native-linear-gradient';
 
-/**Local Import*/
-import { LockScreenStyles as styles } from './styles';
-import { colors, IconProps, ms } from '@theme';
+/** Components */
+import AnimatedLottie from '@comp/animated-lottie';
+import Spinner from '@comp/spinner';
 
-/**Icons */
+/** Icons */
 import ShieldIcon from '@svgs/shield-check.svg';
 import UnlockIcon from '@svgs/unlock.svg';
 
-/**Components */
-import AnimatedLottie from '@comp/animated-lottie';
+/** Store */
 import { useBiometric } from '@store/biometric/biometric.selector';
-import Spinner from '@comp/spinner';
 
-/**Main Export */
+/** Theme */
+import { colors, IconProps, ms } from '@theme';
+
+/** Local Imports */
+import { LockScreenStyles as styles } from './styles';
+
+/** Main Export */
 const LockScreen: React.FC = () => {
     const { authenticate, isAuthenticating } = useBiometric();
 

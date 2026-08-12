@@ -1,30 +1,48 @@
-/**React Imports */
+/** React Imports */
 import React from 'react';
 import { View, Text, ScrollView, Pressable } from 'react-native';
 
-/*Icons*/
-import RightIcon from '@svgs/right.svg';
+/** Libraries */
 import Animated from 'react-native-reanimated';
-import ImageBox from '@comp/image-box';
-
-/** Library*/
 import LinearGradient from 'react-native-linear-gradient';
 
-/*Local Import*/
+/** Components */
+import ImageBox from '@comp/image-box';
+
+/** Icons */
+import RightIcon from '@svgs/right.svg';
+
+/** Local Imports */
+import { WelcomeScreenStyles as styles } from './styles';
 import useWelcomeViewModel from '../viewmodel/useWelcomeViewModel';
 
-/*Styles*/
-import { WelcomeScreenStyles as styles } from './styles';
-import { colors, IconProps, ms } from '@theme';
+/** Theme */
+import { colors, IconProps, ms, useResponsive } from '@theme';
 
-/*Main export*/
+/** Main Export */
 const WelcomeScreen: React.FC = () => {
+    const { hp, select } = useResponsive();
+
     const {
         arrowAnimatedStyle,
         onNavigationScreen,
         companyBrandingDetails,
         companyImage,
     } = useWelcomeViewModel();
+
+    const imageBoxStyle = {
+        height: select({
+            smallPhone: hp(42),
+            phone: hp(58),
+            tablet: hp(48),
+            largeTablet: hp(44),
+        }),
+        marginTop: select({
+            smallPhone: ms(8),
+            phone: ms(20),
+            tablet: ms(24),
+        }),
+    };
 
     return (
         <View style={styles.np_container}>
@@ -37,15 +55,16 @@ const WelcomeScreen: React.FC = () => {
             >
                 <ScrollView
                     showsVerticalScrollIndicator={false}
-                    contentContainerStyle={{ flex: 1 }}
+                    contentContainerStyle={styles.np_scroll_content}
                 >
                     <View style={styles.np_content_container}>
-                        <View style={styles.np_image_box}>
+                        <View style={[styles.np_image_box, imageBoxStyle]}>
                             <ImageBox
                                 source={
                                     companyImage?.url ??
                                     require('@images/starter-screen.webp')
                                 }
+                                resizeMode="contain"
                             />
                         </View>
                         <View>

@@ -1,4 +1,7 @@
+/** React Imports */
 import { StyleSheet } from 'react-native';
+
+/** Theme */
 import { colors, fonts, ms, spacing } from '@theme';
 
 export const LockScreenStyles = StyleSheet.create({

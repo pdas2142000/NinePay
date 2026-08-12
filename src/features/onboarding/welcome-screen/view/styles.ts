@@ -1,8 +1,7 @@
-/**React Imports */
-import { Dimensions, StyleSheet } from 'react-native';
+/** React Imports */
+import { StyleSheet } from 'react-native';
 
-/*Local Import*/
-const { height } = Dimensions.get('window');
+/** Theme */
 import { colors, fonts, ms, spacing } from '@theme';
 
 export const WelcomeScreenStyles = StyleSheet.create({
@@ -14,10 +13,11 @@ export const WelcomeScreenStyles = StyleSheet.create({
         flex: 1,
         padding: spacing.md,
     },
+    np_scroll_content: {
+        flexGrow: 1,
+    },
     np_image_box: {
         width: '100%',
-        height: height * 0.58,
-        marginTop: ms(20),
     },
     np_image: {
         width: '100%',

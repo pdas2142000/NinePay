@@ -1,16 +1,20 @@
-/**React Imports */
-import { View, Text, StatusBar, DevSettings } from 'react-native';
+/** React Imports */
 import React, { useState } from 'react';
+import { View, Text, StatusBar, DevSettings } from 'react-native';
 
-/*Local Import*/
-import { NetworkErrorScreenStyles as styles } from './styles';
-import { colors } from '@theme';
-
-/** Library*/
+/** Libraries */
 import LottieView from 'lottie-react-native';
+
+/** Components */
 import Button from '@comp/button';
 
-/*Main export*/
+/** Theme */
+import { colors } from '@theme';
+
+/** Local Imports */
+import { NetworkErrorScreenStyles as styles } from './styles';
+
+/** Main Export */
 const NetworkErrorScreen: React.FC = () => {
     const [loading, setLoading] = useState(false);
 

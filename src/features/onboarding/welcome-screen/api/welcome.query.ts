@@ -1,8 +1,11 @@
-/** Liabaries */
+/** Libraries */
 import { useQuery } from '@tanstack/react-query';
 
-/** Local Import */
-import { CompanyBrandingDetailsApi, CompanyBrandingImageApi, } from './welcome.api';
+/** Local Imports */
+import {
+    CompanyBrandingDetailsApi,
+    CompanyBrandingImageApi,
+} from './welcome.api';
 import { welcomeKeys } from './welcome.key';
 
 /** Get company branding images */
