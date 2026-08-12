@@ -15,7 +15,7 @@ export const useWalletStatus = (userId: string | null) => {
 };
 
 export const useHomeBanner = () => {
-    return useQuery<homeBannerResponse>({
+    return useQuery<homeBannerResponse[]>({
         queryKey: homeKeys.banners(),
         queryFn: () => homeBanner(),
     });

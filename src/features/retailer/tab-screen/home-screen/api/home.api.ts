@@ -12,8 +12,8 @@ export const WalletStatus = async (
     });
 };
 
-export const homeBanner = async () => {
-    return makeRequest<homeBannerResponse>({
+export const homeBanner = async (): Promise<homeBannerResponse[]> => {
+    return makeRequest<homeBannerResponse[]>({
         service: 'wallet',
         method: 'get',
         url: '/api/v1/users/banners/multitype-doc/presigned-urls',

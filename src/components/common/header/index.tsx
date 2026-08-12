@@ -16,6 +16,7 @@ import Animated, {
     useAnimatedStyle,
 } from 'react-native-reanimated';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /**Types */
 interface HeaderProps {
@@ -41,6 +42,7 @@ const Header: React.FC<HeaderProps> = ({
     nestedBackHandler,
 }) => {
     const navigation = useNavigation<any>();
+    const insets = useSafeAreaInsets();
 
     const animatedStyle = useAnimatedStyle(() => {
         return {
@@ -102,7 +104,13 @@ const Header: React.FC<HeaderProps> = ({
     );
 
     return (
-        <Animated.View style={[styles.np_screen_header_box, animatedStyle]}>
+        <Animated.View
+            style={[
+                styles.np_screen_header_box,
+                { paddingTop: insets.top },
+                animatedStyle,
+            ]}
+        >
             <View style={styles.np_screen_header_inner_box}>
                 {isScreenBack && (
                     <TouchableOpacity

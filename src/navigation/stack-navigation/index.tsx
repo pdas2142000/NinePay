@@ -1,5 +1,6 @@
 /** React */
 import React from 'react';
+import { StatusBar } from 'react-native';
 
 /** Screens */
 import SplashScreen from '../../features/onboarding/splash-screen/view';
@@ -25,7 +26,12 @@ const AppNavigation: React.FC = () => {
         return <SplashScreen />;
     } else {
         return (
-            <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
+            <SafeAreaView style={{ flex: 1 }} edges={['bottom']}>
+                <StatusBar
+                    translucent
+                    backgroundColor="transparent"
+                    barStyle="dark-content"
+                />
                 {!token ? (
                     <AuthStack />
                 ) : shouldShowLockScreen ? (

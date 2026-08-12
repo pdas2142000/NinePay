@@ -1,72 +1,109 @@
 import { StyleSheet } from 'react-native';
-import { colors, headingFonts, ms, spacing } from '@theme';
+import { colors, fonts, ms, spacing } from '@theme';
 
 export const HomeHeaderStyles = StyleSheet.create({
     np_header_container: {
+        minHeight: ms(62),
         paddingHorizontal: spacing.md,
-        paddingVertical: ms(10),
+        paddingVertical: ms(9),
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
         backgroundColor: colors.np_white,
-
-        // base shadow (only default state)
-        shadowColor: colors.np_black,
-        shadowOffset: {
-            width: 0,
-            height: 2,
-        },
-        shadowRadius: 6,
-        elevation: 5,
+        borderBottomWidth: 1,
+        borderBottomColor: colors.np_primary + '12',
+        shadowColor: colors.np_primary_dark,
+        shadowOffset: { width: 0, height: 5 },
+        shadowOpacity: 0.12,
+        shadowRadius: 10,
+        elevation: 7,
     },
-
-    np_header_left_box: {
+    np_profile_button: {
+        flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: ms(10),
+        gap: ms(9),
+        marginRight: ms(8),
     },
-
-    np_header_right_box: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(10),
+    np_image_frame: {
+        position: 'relative',
     },
-
     np_image_box: {
-        width: ms(35),
-        height: ms(35),
-        borderRadius: ms(8),
+        width: ms(40),
+        height: ms(40),
+        borderRadius: ms(20),
         overflow: 'hidden',
-        backgroundColor: colors.np_white,
-        elevation: ms(2),
-        shadowColor: colors.np_black + '80',
-    },
-
-    np_header_name: {
-        fontSize: ms(14),
-        color: colors.np_white,
-        fontFamily: headingFonts.Font_500,
-        textTransform: 'uppercase',
-    },
-
-    np_btn_box: {
-        width: ms(30),
-        height: ms(30),
-        borderRadius: ms(8),
-        backgroundColor: colors.np_primary + '0D',
         alignItems: 'center',
         justifyContent: 'center',
-        borderWidth: ms(0.8),
-        borderColor: colors.np_primary + '0D',
-    },
-    np_bg_update: {
-        backgroundColor: colors.np_white,
-    },
-    np_bg_update_text: {
-        color: colors.np_text,
-    },
-    bp_bg_update_icon_box: {
         backgroundColor: colors.np_primary + '0D',
-        borderColor: colors.np_primary + '1A',
+        borderWidth: 2,
+        borderColor: colors.np_white,
+        shadowColor: colors.np_primary_dark,
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.16,
+        shadowRadius: 4,
+        elevation: 3,
+    },
+    np_online_dot: {
+        position: 'absolute',
+        right: ms(-2),
+        bottom: ms(-1),
+        width: ms(10),
+        height: ms(10),
+        borderRadius: ms(5),
+        backgroundColor: '#22C55E',
+        borderWidth: 2,
+        borderColor: colors.np_white,
+    },
+    np_greeting_box: {
+        flex: 1,
+        flexShrink: 1,
+    },
+    np_greeting_label: {
+        color: colors.np_text + '73',
+        fontFamily: fonts.Font_600,
+        fontSize: ms(8),
+        letterSpacing: ms(0.8),
+    },
+    np_header_name: {
+        marginTop: ms(1),
+        color: colors.np_primary_dark,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(14),
+        textTransform: 'capitalize',
+    },
+    np_header_actions: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: ms(4),
+        paddingVertical: ms(3),
+        borderRadius: ms(14),
+        backgroundColor: colors.np_primary + '08',
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+    },
+    np_action_button: {
+        position: 'relative',
+        width: ms(31),
+        height: ms(31),
+        borderRadius: ms(10),
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_action_divider: {
+        width: 1,
+        height: ms(16),
+        backgroundColor: colors.np_primary + '17',
+    },
+    np_notification_dot: {
+        position: 'absolute',
+        top: ms(6),
+        right: ms(6),
+        width: ms(5),
+        height: ms(5),
+        borderRadius: ms(3),
+        backgroundColor: colors.np_orange,
+        borderWidth: 1,
+        borderColor: colors.np_white,
     },
 });

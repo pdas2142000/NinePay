@@ -1,130 +1,124 @@
-/**React Imports */
-import { View, TouchableOpacity, Pressable } from 'react-native';
 import React from 'react';
+import { Pressable, Text, TouchableOpacity, View } from 'react-native';
 
-/*Local Import*/
 import { HomeHeaderStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
 import { navigate } from '@navigation/navigationService';
-
-/**Components */
-import ImageBox from '@comp/image-box';
-
-/**Icons*/
-import SupportIcon from '@svgs/support.svg';
-import BellIcon from '@svgs/bell.svg';
-import LanguageIcon from '@svgs/language.svg';
-
-/**Library*/
-import Animated, {
-    interpolateColor,
-    useAnimatedStyle,
-} from 'react-native-reanimated';
 import { useAuth } from '@store/auth-session/authSession.selector';
+import { useToast } from '@store/toast/toast.selector';
 import { useUserKycDetails } from '@features/retailer/tab-screen/profile-screen/api/profile.query';
 import { useGetSingleDocument } from '@features/retailer/stack-screen/details-screen/api/details.query';
 import { combineLoading } from '@utils';
+
+import ImageBox from '@comp/image-box';
 import Spinner from '@comp/spinner';
 
-interface HomeHeaderProps {
-    scrollY: any;
-}
+import SupportIcon from '@svgs/support.svg';
+import BellIcon from '@svgs/bell.svg';
+import LanguageIcon from '@svgs/language.svg';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ms } from '@theme';
 
-/**Main Export */
-const HomeHeader: React.FC<HomeHeaderProps> = ({ scrollY }) => {
-    /**
-     * Text Color Animation
-     */
-    const animatedTextStyle = useAnimatedStyle(() => {
-        return {
-            color: interpolateColor(
-                scrollY.value,
-                [0, 10],
-                [colors.np_white, colors.np_primary],
-            ),
-        };
-    });
-
+const HomeHeader: React.FC = () => {
+    const insets = useSafeAreaInsets();
     const { extractUserData, userId } = useAuth();
-    const username = extractUserData()?.name;
-    const firstName = username?.trim().split(/\s+/)[0] || '';
+    const { showToast } = useToast();
+    const firstName = extractUserData()?.name?.trim().split(/\s+/)[0] || '';
 
     const { data: userKycDetails, isLoading: kycLoading } =
         useUserKycDetails(userId);
-
     const profileDocumentId = userKycDetails?.documents?.find(
-        (doc) => doc.documentType === 'SELFIE',
+        (document) => document.documentType === 'SELFIE',
     )?.documentId;
-
     const { data: profileImage, isLoading: profileImageLoading } =
         useGetSingleDocument(profileDocumentId ?? '');
-
     const isProfileImageLoading = combineLoading(
         kycLoading,
         profileImageLoading,
     );
 
     return (
-        <Animated.View style={[styles.np_header_container]}>
-            {/* Left */}
+        <View
+            style={[
+                styles.np_header_container,
+                {
+                    minHeight: ms(62) + insets.top,
+                    paddingTop: insets.top + ms(9),
+                },
+            ]}
+        >
             <Pressable
-                style={styles.np_header_left_box}
+                style={styles.np_profile_button}
                 onPress={() => navigate('ProfileScreen')}
+                accessibilityRole="button"
+                accessibilityLabel="Open profile"
             >
-                <View style={styles.np_image_box}>
-                    {isProfileImageLoading ? (
-                        <Spinner
-                            {...{
-                                size: 20,
-                            }}
-                        />
-                    ) : (
-                        <ImageBox
-                            {...{
-                                source: profileImage,
-                                resizeMode: 'cover',
-                                fallbackSource: require('@images/user.png'),
-                            }}
-                        />
-                    )}
+                <View style={styles.np_image_frame}>
+                    <View style={styles.np_image_box}>
+                        {isProfileImageLoading ? (
+                            <Spinner size={18} />
+                        ) : (
+                            <ImageBox
+                                source={profileImage}
+                                resizeMode="cover"
+                                fallbackSource={require('@images/user.png')}
+                            />
+                        )}
+                    </View>
+                    <View style={styles.np_online_dot} />
                 </View>
-                <Animated.Text
-                    style={[styles.np_header_name, animatedTextStyle]}
-                >
-                    HI,{' '}
-                    <Animated.Text
-                        style={{
-                            color: colors.np_orange,
-                        }}
-                    >
-                        {firstName} {''}
-                    </Animated.Text>
-                </Animated.Text>
+                <View style={styles.np_greeting_box}>
+                    <Text style={styles.np_greeting_label}>WELCOME BACK</Text>
+                    <Text style={styles.np_header_name} numberOfLines={1}>
+                        {firstName || 'NinePay User'}
+                    </Text>
+                </View>
             </Pressable>
-            <View style={styles.np_header_right_box}>
+
+            <View style={styles.np_header_actions}>
                 <TouchableOpacity
-                    activeOpacity={0.8}
-                    // onPress={onNavigation}
-                    style={[styles.np_btn_box]}
+                    activeOpacity={0.75}
+                    onPress={() =>
+                        showToast(
+                            'info',
+                            'Language selection is coming soon',
+                        )
+                    }
+                    style={styles.np_action_button}
+                    accessibilityRole="button"
+                    accessibilityLabel="Change language"
                 >
-                    <LanguageIcon {...IconProps(18)} fill={colors.np_primary} />
+                    <LanguageIcon
+                        {...IconProps(17)}
+                        fill={colors.np_primary}
+                    />
                 </TouchableOpacity>
+                <View style={styles.np_action_divider} />
                 <TouchableOpacity
-                    activeOpacity={0.8}
+                    activeOpacity={0.75}
                     onPress={() => navigate('ContactUsScreen')}
-                    style={[styles.np_btn_box]}
+                    style={styles.np_action_button}
+                    accessibilityRole="button"
+                    accessibilityLabel="Contact support"
                 >
-                    <SupportIcon {...IconProps(18)} fill={colors.np_primary} />
+                    <SupportIcon
+                        {...IconProps(17)}
+                        fill={colors.np_primary}
+                    />
                 </TouchableOpacity>
+                <View style={styles.np_action_divider} />
                 <TouchableOpacity
-                    activeOpacity={0.8}
+                    activeOpacity={0.75}
                     onPress={() => navigate('NotificationScreen')}
-                    style={[styles.np_btn_box]}
+                    style={styles.np_action_button}
+                    accessibilityRole="button"
+                    accessibilityLabel="Notifications"
                 >
-                    <BellIcon {...IconProps(18)} fill={colors.np_primary} />
+                    <BellIcon {...IconProps(17)} fill={colors.np_primary} />
+                    <View style={styles.np_notification_dot} />
                 </TouchableOpacity>
             </View>
-        </Animated.View>
+        </View>
     );
 };
 

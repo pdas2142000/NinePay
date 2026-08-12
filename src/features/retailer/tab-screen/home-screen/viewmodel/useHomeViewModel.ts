@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef } from 'react';
 import { StatusBar } from 'react-native';
 
 /*Local Import*/
-import { colors } from '@theme';
 import { combineLoading } from '@utils';
 import {
     useHomeBanner,
@@ -14,7 +13,8 @@ import {
 import { useAnimatedHeader, usePullToRefresh } from '@hooks';
 
 /**Library */
-import Animated from 'react-native-reanimated';
+import Animated, { useAnimatedReaction } from 'react-native-reanimated';
+import { runOnJS } from 'react-native-worklets';
 import { useFocusEffect } from '@react-navigation/native';
 
 /**Context */
@@ -26,6 +26,23 @@ const useHomeViewModel = () => {
     const { setWalletDetails } = useWallet();
 
     const { scrollY, onScroll, headerAnimatedStyle } = useAnimatedHeader();
+
+    const updateHomeStatusBarStyle = useCallback((isHeaderVisible: boolean) => {
+        StatusBar.setBarStyle(
+            isHeaderVisible ? 'dark-content' : 'light-content',
+            true,
+        );
+    }, []);
+
+    useAnimatedReaction(
+        () => scrollY.value >= 88,
+        (isHeaderVisible, wasHeaderVisible) => {
+            if (isHeaderVisible !== wasHeaderVisible) {
+                runOnJS(updateHomeStatusBarStyle)(isHeaderVisible);
+            }
+        },
+        [updateHomeStatusBarStyle],
+    );
 
     const {
         data: walletStatusData,
@@ -63,8 +80,12 @@ const useHomeViewModel = () => {
             });
             scrollY.value = 0;
             StatusBar.setBarStyle('light-content');
-            StatusBar.setBackgroundColor(colors.np_primary_dark);
-            return () => {};
+            StatusBar.setBackgroundColor('transparent');
+            StatusBar.setTranslucent(true);
+            return () => {
+                StatusBar.setBarStyle('dark-content');
+                StatusBar.setBackgroundColor('transparent');
+            };
         }, [scrollY]),
     );
 

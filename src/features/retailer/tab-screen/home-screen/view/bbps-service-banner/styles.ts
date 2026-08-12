@@ -6,9 +6,10 @@ export const BbpsServiceBannerStyles = StyleSheet.create({
     np_container: {
         height: ms(96),
         marginHorizontal: ms(16),
-        marginVertical: ms(12),
+        marginTop: ms(8),
+        marginBottom: ms(10),
         backgroundColor: colors.np_primary + '12',
-        borderRadius: ms(18),
+        borderRadius: ms(16),
         boxShadow: '0px 5px 18px rgba(107, 114, 255, 0.12)',
         overflow: 'hidden',
     },

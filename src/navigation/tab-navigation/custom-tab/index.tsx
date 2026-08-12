@@ -19,7 +19,10 @@ interface CustomTabBarProps extends BottomTabBarProps {
 /**Main export */
 export function CustomTabBar({ state, navigation, tabs }: CustomTabBarProps) {
     return (
-        <SafeAreaView style={{ backgroundColor: 'transparent' }}>
+        <SafeAreaView
+            edges={[]}
+            style={{ backgroundColor: 'transparent' }}
+        >
             <View style={styles.as_main_wrapper}>
                 {state.routes.map((route, index) => {
                     const isFocused = state.index === index;

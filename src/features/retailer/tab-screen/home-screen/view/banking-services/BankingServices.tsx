@@ -16,7 +16,6 @@ const BankingServices: React.FC = () => {
             navigate('ServicesScreen');
             return;
         }
-
         const serviceName = item.title.replace('\n', ' ');
         showToast('info', `${serviceName} is work in progress`);
     };

@@ -99,12 +99,13 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
             {!hideHeader &&
                 (isHomeHeader ? (
                     <Animated.View
+                        pointerEvents="box-none"
                         style={[
                             styles.np_header_container,
                             homeHeaderAnimStyle,
                         ]}
                     >
-                        <HomeHeader scrollY={scrollY ?? defaultScrollY} />
+                        <HomeHeader />
                     </Animated.View>
                 ) : (
                     <Header

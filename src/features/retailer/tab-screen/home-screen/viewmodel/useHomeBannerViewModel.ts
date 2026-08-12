@@ -2,13 +2,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 /** Library */
-import { Gesture } from 'react-native-gesture-handler';
 import {
     useAnimatedStyle,
     useSharedValue,
     withTiming,
 } from 'react-native-reanimated';
-import { runOnJS } from 'react-native-worklets';
 import { useWallet } from '@store/wallet/wallet.selector';
 import { homeBannerResponse } from '../model/home.model';
 
@@ -65,7 +63,7 @@ const useHomeBannerViewModel = (homeBannerData: homeBannerResponse[]) => {
             source: require('@images/banner.webp'),
         },
 
-        ...(homeBannerData?.slice(0, 1)?.map((item, index) => ({
+        ...(homeBannerData?.slice(0, 5)?.map((item, index) => ({
             id: index + 2,
             source: item.presignedUrl,
         })) ?? []),
@@ -152,15 +150,18 @@ const useHomeBannerViewModel = (homeBannerData: homeBannerResponse[]) => {
      * - right swipe → previous banner
      * Also resets auto-slide timer after swipe.
      */
-    const panGesture = Gesture.Pan().onEnd((event) => {
-        if (event.translationX < -80) {
-            runOnJS(changeIndex)('next');
-            runOnJS(restartAutoSlide)();
-        } else if (event.translationX > 80) {
-            runOnJS(changeIndex)('prev');
-            runOnJS(restartAutoSlide)();
-        }
-    });
+    const handleBannerSwipe = useCallback(
+        (translationX: number) => {
+            if (translationX < -60) {
+                changeIndex('next');
+                restartAutoSlide();
+            } else if (translationX > 60) {
+                changeIndex('prev');
+                restartAutoSlide();
+            }
+        },
+        [changeIndex, restartAutoSlide],
+    );
 
     /**
      * RETURN: Exposed values for UI layer
@@ -170,7 +171,7 @@ const useHomeBannerViewModel = (homeBannerData: homeBannerResponse[]) => {
         changeIndex, // manual change handler (optional use)
         opacity, // shared animation value
         fadeAnimatedStyle, // animated style for UI
-        panGesture, // swipe gesture handler
+        handleBannerSwipe,
         BannerImage, // image list for rendering
         isFirstBannerLoad, // flag for first banner load
         walletDetails,

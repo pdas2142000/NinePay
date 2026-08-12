@@ -1,53 +1,56 @@
 import {
+    Extrapolation,
+    interpolate,
     useAnimatedScrollHandler,
     useAnimatedStyle,
     useSharedValue,
-    withTiming,
 } from 'react-native-reanimated';
 
 interface UseAnimatedHeaderProps {
     threshold?: number;
-    duration?: number;
     initialTranslateY?: number;
+    revealDistance?: number;
 }
 
 export const useAnimatedHeader = ({
-    threshold = 40,
-    duration = 250,
-    initialTranslateY = -20,
+    threshold = 56,
+    initialTranslateY = -80,
+    revealDistance = 64,
 }: UseAnimatedHeaderProps = {}) => {
     const scrollY = useSharedValue(0);
 
-    const showHeader = useSharedValue(0);
-    const translateY = useSharedValue(initialTranslateY);
-
     const onScroll = useAnimatedScrollHandler({
         onScroll: (event) => {
-            const currentY = event.contentOffset.y;
-
-            scrollY.value = currentY;
-
-            const shouldShowHeader = currentY > threshold;
-
-            showHeader.value = withTiming(shouldShowHeader ? 1 : 0, {
-                duration,
-            });
-
-            translateY.value = withTiming(
-                shouldShowHeader ? 0 : initialTranslateY,
-                {
-                    duration,
-                },
-            );
+            scrollY.value = event.contentOffset.y;
         },
     });
 
     const headerAnimatedStyle = useAnimatedStyle(() => {
+        const revealEnd = threshold + revealDistance;
+
         return {
-            opacity: showHeader.value,
+            opacity: interpolate(
+                scrollY.value,
+                [threshold, revealEnd],
+                [0, 1],
+                Extrapolation.CLAMP,
+            ),
             transform: [
                 {
-                    translateY: translateY.value,
+                    translateY: interpolate(
+                        scrollY.value,
+                        [threshold, revealEnd],
+                        [initialTranslateY, 0],
+                        Extrapolation.CLAMP,
+                    ),
+                },
+                {
+                    scale: interpolate(
+                        scrollY.value,
+                        [threshold, revealEnd],
+                        [0.98, 1],
+                        Extrapolation.CLAMP,
+                    ),
                 },
             ],
         };

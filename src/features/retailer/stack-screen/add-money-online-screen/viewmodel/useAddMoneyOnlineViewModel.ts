@@ -22,35 +22,35 @@ import { handleApiError } from '@utils';
 
 export const QUICK_AMOUNTS: QuickAmount[] = [
     {
-        id: '200',
-        amount: 4,
+        id: '100',
+        amount: 100,
     },
     {
         id: '500',
-        amount: 6,
+        amount: 500,
     },
     {
         id: '1000',
-        amount: 8,
+        amount: 1000,
     },
     {
         id: '2000',
-        amount: 10,
+        amount: 2000,
     },
 ];
 
 const MethordData: MethordDataType[] = [
     {
-        id: 'AIRPAY',
-        url: require('@assets/images/use.png'),
-        title: 'Airpay',
-        subtitle: 'Add with Airpay',
-    },
-    {
         id: 'URBANRUPEE',
         url: require('@assets/images/use.png'),
         title: 'Urbanrupee',
         subtitle: 'Add with Urbanrupee',
+    },
+    {
+        id: 'AIRPAY',
+        url: require('@assets/images/use.png'),
+        title: 'Airpay',
+        subtitle: 'Add with Airpay',
     },
 ];
 
@@ -69,7 +69,7 @@ const useAddMoneyOnlineViewModel = () => {
             resolver: yupResolver(OnlineAddMoneySchema), // form validation
             mode: 'onChange', // form validation
             defaultValues: {
-                amount: '10',
+                amount: '100',
             },
         });
 

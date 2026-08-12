@@ -1,6 +1,6 @@
 /**React Imports */
-import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 /**Local Import */
 import { HomeBannerStyles as styles } from './styles';
@@ -16,33 +16,80 @@ import LanguageIcon from '@svgs/language.svg';
 import NotificationIcon from '@svgs/bell.svg';
 import WalletIcon from '@svgs/wallet.svg';
 import UploadDocumentIcon from '@svgs/document-fill.svg';
+import PendingIcon from '@svgs/pending.svg';
+import ErrorIcon from '@svgs/error-cross.svg';
 
 /**Context */
 import { useWallet } from '@store/wallet/wallet.selector';
+import { useToast } from '@store/toast/toast.selector';
 
-/**Main Export */
 const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
     shouldAnimate,
     WalletStatus,
 }) => {
-    const onNavigationScreen = () => {
-        navigate('SetupYourWalletScreen');
-    };
-
     const { walletDetails } = useWallet();
+    const { showToast } = useToast();
+    const status = walletDetails?.walletUserStatus ?? WalletStatus;
+
+    const isDetailsSubmitted = status === 'DETAILS_SUBMITTED';
+    const isUnderReview = status === 'UNDER_REVIEW';
+    const isError = !status;
+
+    const content = isDetailsSubmitted
+        ? {
+              label: 'ACTION REQUIRED',
+              title: 'Complete your verification',
+              description:
+                  'Upload your KYC documents to activate your wallet securely.',
+              action: 'Upload documents',
+          }
+        : isUnderReview
+        ? {
+              label: 'VERIFICATION IN PROGRESS',
+              title: 'Your wallet is under review',
+              description:
+                  'We are verifying your details. You will be notified once your wallet is ready.',
+              action: undefined,
+          }
+        : isError
+        ? {
+              label: 'TEMPORARILY UNAVAILABLE',
+              title: 'We could not load your wallet',
+              description:
+                  'Please try again in a few moments. Your account details are safe.',
+              action: undefined,
+          }
+        : {
+              label: 'GET STARTED',
+              title: 'Activate your digital wallet',
+              description:
+                  'Set up your secure wallet to add money and make payments instantly.',
+              action: 'Activate wallet',
+          };
 
     return (
         <>
             <View style={styles.np_wallet_not_active}>
-                <TouchableOpacity activeOpacity={0.8} style={styles.np_btn_box}>
+                <TouchableOpacity
+                    activeOpacity={0.8}
+                    style={styles.np_btn_box}
+                    onPress={() =>
+                        showToast(
+                            'info',
+                            'Language selection is coming soon',
+                        )
+                    }
+                    accessibilityRole="button"
+                    accessibilityLabel="Change language"
+                >
                     <LanguageIcon {...IconProps(18)} fill={colors.np_white} />
                 </TouchableOpacity>
                 <TouchableOpacity
-                    onPress={() => {
-                        navigate('NotificationScreen');
-                    }}
+                    onPress={() => navigate('NotificationScreen')}
                     activeOpacity={0.8}
                     style={styles.np_btn_box}
+                    accessibilityRole="button"
+                    accessibilityLabel="Notifications"
                 >
                     <NotificationIcon
                         {...IconProps(18)}
@@ -50,98 +97,74 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                     />
                 </TouchableOpacity>
             </View>
-            {WalletStatus === 'PENDING' ||
-            WalletStatus === 'DETAILS_SUBMITTED' ? (
-                <View style={styles.np_wallet_create_info}>
-                    <Text style={[styles.np_info_text, styles.np_center]}>
-                        {walletDetails?.walletUserStatus === 'DETAILS_SUBMITTED'
-                            ? 'Upload your documents to\nget your wallet ready'
-                            : 'Create your wallet to\nget started.'}
-                    </Text>
-                    <AnimateView
-                        delay={shouldAnimate ? 650 : 0}
-                        duration={shouldAnimate ? 500 : 0}
-                        translateY={shouldAnimate ? 30 : 0}
-                        opacityValue={1}
-                        initialScale={shouldAnimate ? 0.9 : 1}
-                        style={styles.np_start_btn}
-                    >
-                        <TouchableOpacity
-                            activeOpacity={0.6}
-                            style={styles.np_btn}
-                            onPress={onNavigationScreen}
+
+            <AnimateView
+                delay={shouldAnimate ? 350 : 0}
+                duration={shouldAnimate ? 500 : 0}
+                translateY={shouldAnimate ? 20 : 0}
+                opacityValue={1}
+                style={styles.np_pending_content}
+            >
+                <View style={styles.np_pending_card}>
+                    <View style={styles.np_pending_status_row}>
+                        <View
+                            style={[
+                                styles.np_pending_status_icon,
+                                isError && styles.np_pending_status_icon_error,
+                            ]}
                         >
-                            <Text style={styles.np_btn_text}>
-                                {walletDetails?.walletUserStatus ===
-                                'DETAILS_SUBMITTED'
-                                    ? 'Upload Documents'
-                                    : 'Activate Wallet'}
+                            {isError ? (
+                                <ErrorIcon
+                                    {...IconProps(12)}
+                                    fill={colors.np_white}
+                                />
+                            ) : (
+                                <PendingIcon
+                                    {...IconProps(12)}
+                                    fill={colors.np_white}
+                                />
+                            )}
+                        </View>
+                        <Text style={styles.np_pending_status_label}>
+                            {content.label}
+                        </Text>
+                    </View>
+
+                    <Text style={styles.np_pending_title}>{content.title}</Text>
+                    <Text style={styles.np_pending_description}>
+                        {content.description}
+                    </Text>
+
+                    {content.action && (
+                        <TouchableOpacity
+                            activeOpacity={0.75}
+                            style={styles.np_pending_action}
+                            onPress={() => navigate('SetupYourWalletScreen')}
+                            accessibilityRole="button"
+                            accessibilityLabel={content.action}
+                        >
+                            <Text style={styles.np_pending_action_text}>
+                                {content.action}
                             </Text>
-                            <View style={styles.np_btn_icon}>
-                                {walletDetails?.walletUserStatus ===
-                                'DETAILS_SUBMITTED' ? (
+                            <View style={styles.np_pending_action_icon}>
+                                {isDetailsSubmitted ? (
                                     <UploadDocumentIcon
-                                        {...IconProps(16)}
+                                        {...IconProps(15)}
                                         fill={colors.np_white}
                                     />
                                 ) : (
                                     <WalletIcon
-                                        {...IconProps(16)}
+                                        {...IconProps(15)}
                                         fill={colors.np_white}
                                     />
                                 )}
                             </View>
                         </TouchableOpacity>
-                    </AnimateView>
+                    )}
                 </View>
-            ) : WalletStatus === 'UNDER_REVIEW' ? (
-                <View style={styles.np_wallet_create_info}>
-                    <Text style={[styles.np_info_text, styles.np_center]}>
-                        Your wallet is under review.
-                    </Text>
-                    <Text style={[styles.np_info_text, styles.np_center]}>
-                        We'll verify your details shortly and notify you once
-                        it's ready to use.
-                    </Text>
-                </View>
-            ) : (
-                <View style={styles.np_wallet_create_info}>
-                    <Text style={[styles.np_info_text, styles.np_center]}>
-                        We couldn’t complete your request right now.
-                    </Text>
-                    <Text style={[styles.np_info_text, styles.np_center]}>
-                        Please try again after some time. If the issue
-                        continues, contact support for help.
-                    </Text>
-                </View>
-            )}
+            </AnimateView>
         </>
     );
 };
 
 export default PendingWalletContent;
-
-// : WalletStatus === 'DETAILS_SUBMITTED' ? (
-//                 <View style={styles.np_wallet_create_info}>
-//                     <Text style={[styles.np_info_text, styles.np_center]}>
-//                         Documents Required
-//                     </Text>
-//                     <Text style={[styles.np_info_text, styles.np_center]}>
-//                         Please submit your documents to complete verification
-//                         and activate your wallet.
-//                     </Text>
-//                     <TouchableOpacity
-//                         activeOpacity={0.6}
-//                         style={styles.np_btn}
-//                         onPress={onNavigationScreen}
-//                     >
-//                         <Text style={styles.np_btn_text}>Activate Wallet</Text>
-//                         <View style={styles.np_btn_icon}>
-//                             <WalletIcon
-//                                 {...IconProps(16)}
-//                                 fill={colors.np_white}
-//                             />
-//                         </View>
-//                     </TouchableOpacity>
-//                 </View>
-//             )

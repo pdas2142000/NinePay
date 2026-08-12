@@ -16,10 +16,6 @@ import MobilePostpaidIcon from '@svgs/categories/mobile-postpaid.svg';
 import MobilePrepaidIcon from '@svgs/categories/mobile-prepaid.svg';
 import DthIcon from '@svgs/categories/dth.svg';
 import ElectricityIcon from '@svgs/categories/electricity.svg';
-import FastagIcon from '@svgs/categories/fastag.svg';
-import WaterIcon from '@svgs/categories/water.svg';
-import GasIcon from '@svgs/categories/gas.svg';
-import BroadbandIcon from '@svgs/categories/broadband.svg';
 import type { CategoryGridItem } from '@comp/category-grid';
 import { colors } from '@theme';
 
@@ -53,30 +49,6 @@ export const HomeCategories: CategoryGridItem[] = [
         icon: ElectricityIcon,
         iconSize: 27,
     },
-    {
-        id: 'fastag',
-        title: 'FASTag',
-        icon: FastagIcon,
-        iconSize: 28,
-    },
-    {
-        id: 'water',
-        title: 'Water',
-        icon: WaterIcon,
-        iconSize: 27,
-    },
-    {
-        id: 'gas',
-        title: 'Gas',
-        icon: GasIcon,
-        iconSize: 27,
-    },
-    {
-        id: 'broadband',
-        title: 'Broadband',
-        icon: BroadbandIcon,
-        iconSize: 28,
-    },
 ];
 
 export const HomeBankingServices: CategoryGridItem[] = [
@@ -105,34 +77,6 @@ export const HomeBankingServices: CategoryGridItem[] = [
         id: 'balance-enquiry',
         title: 'Balance\nEnquiry',
         icon: EnquiryIcon,
-        iconSize: 20,
-        iconColor: colors.np_primary,
-    },
-    {
-        id: 'cash-upi',
-        title: 'Cash UPI',
-        icon: UpiIcon,
-        iconSize: 23,
-        iconColor: colors.np_primary,
-    },
-    {
-        id: 'atm-balance',
-        title: 'ATM\nBalance',
-        icon: AtmIcon,
-        iconSize: 18,
-        iconColor: colors.np_primary,
-    },
-    {
-        id: 'cash-collection',
-        title: 'Cash\nCollection',
-        icon: CashIcon,
-        iconSize: 20,
-        iconColor: colors.np_primary,
-    },
-    {
-        id: 'more-banking',
-        title: 'More',
-        icon: MoreIcon,
         iconSize: 20,
         iconColor: colors.np_primary,
     },
