@@ -1,13 +1,11 @@
-import { View, Text } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import useTrackDetailsViewModel from '../viewmodel/useTrackDetailsViewModel';
 import { TrackDetailsScreenStyles as styles } from './styles';
 import { ContentLayout } from '@layout';
 import DataStateWrapper from '@comp/view-state';
 import { colors, IconProps } from '@theme';
-import ListItem from '@comp/list-item';
 import TrackDetailsSkeleton from './track-details-skeleton/TrackDetailsSkeleton';
-import ClipIcon from '@svgs/document-fill.svg';
 import Button from '@comp/button';
 import InfoBanner from '@comp/info-banner';
 import ActionModal from '@comp/action-modal';
@@ -97,13 +95,15 @@ const TrackDetailsScreen: React.FC = () => {
                         {headerType !== 'online' && (
                             <View style={styles.np_info_container}>
                                 <View style={styles.np_header_box}>
-                                    <ClipIcon
-                                        {...IconProps(15)}
-                                        fill={colors.np_primary}
-                                    />
-                                    <Text style={styles.np_header_text}>
-                                        Attachments
-                                    </Text>
+                                    <View style={styles.np_heading_accent} />
+                                    <View>
+                                        <Text style={styles.np_header_text}>
+                                            Attachments
+                                        </Text>
+                                        <Text style={styles.np_header_caption}>
+                                            Tap a file to preview
+                                        </Text>
+                                    </View>
                                 </View>
                                 {displayedAttachments.length === 0 ? (
                                     <View style={styles.np_no_attachment}>
@@ -125,20 +125,36 @@ const TrackDetailsScreen: React.FC = () => {
                                     </View>
                                 ) : (
                                     displayedAttachments.map((item, index) => {
+                                        const AttachmentIcon = item.Icon;
                                         return (
-                                            <ListItem
-                                                key={index}
-                                                {...{
-                                                    isLeftBoxShow: true,
-                                                    data: item,
-                                                    onPress: () => {
-                                                        openModel(
-                                                            item?.label,
-                                                            item,
-                                                        );
-                                                    },
-                                                }}
+                                            <TouchableOpacity
+                                                key={item.attachmentId ?? index}
+                                                activeOpacity={0.75}
+                                                style={
+                                                    styles.np_attachment_card
+                                                }
+                                                accessibilityRole="button"
+                                                accessibilityLabel={`Preview ${item.fileName}`}
+                                                onPress={() =>
+                                                    openModel(item.label, item)
+                                                }
                                             >
+                                                <View
+                                                    style={
+                                                        styles.np_attachment_icon
+                                                    }
+                                                >
+                                                    {AttachmentIcon && (
+                                                        <AttachmentIcon
+                                                            {...IconProps(
+                                                                item.size ?? 18,
+                                                            )}
+                                                            fill={
+                                                                colors.np_primary
+                                                            }
+                                                        />
+                                                    )}
+                                                </View>
                                                 <ListData
                                                     {...{
                                                         data: item,
@@ -146,7 +162,7 @@ const TrackDetailsScreen: React.FC = () => {
                                                         loadingAttachmentId,
                                                     }}
                                                 />
-                                            </ListItem>
+                                            </TouchableOpacity>
                                         );
                                     })
                                 )}
@@ -161,7 +177,7 @@ const TrackDetailsScreen: React.FC = () => {
                                 info: 'This request is saved as a draft. Please check the details and submit it when you are ready.',
                             }}
                         />
-                        <View style={{ marginTop: -10 }}>
+                        <View style={styles.np_draft_action}>
                             <Button
                                 {...{
                                     title: 'Final submit',
@@ -214,7 +230,9 @@ const ListData: React.FC<listItemDataProps> = ({
                     }}
                 />
             ) : (
-                <RightIcon {...IconProps(20)} fill={colors.np_primary} />
+                <View style={styles.np_direction_box}>
+                    <RightIcon {...IconProps(14)} fill={colors.np_primary} />
+                </View>
             )}
         </View>
     );

@@ -4,9 +4,6 @@ import { TrackDetailsScreenStyles as styles } from './styles';
 import PulseButton from '@comp/pulse-button';
 import { formatDate, formatWithCommas, getStatusText } from '@utils';
 import InfoBox from '@comp/info-box';
-import { colors, IconProps } from '@theme';
-import CategoryIcon from '@svgs/category.svg';
-import DmtIcon from '@svgs/dmt.svg';
 import { RechargeDetailsProps } from '../model/trackDetails.model';
 
 const RechargeDetails: React.FC<RechargeDetailsProps> = ({
@@ -19,7 +16,7 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
     return (
         <>
             <View style={styles.np_status_container}>
-                <View style={{ alignSelf: 'flex-start' }}>
+                <View style={styles.np_status_badge_box}>
                     <PulseButton
                         {...{
                             value: getStatusText(
@@ -44,10 +41,15 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
 
             <View style={styles.np_info_container}>
                 <View style={styles.np_header_box}>
-                    <CategoryIcon {...IconProps(15)} fill={colors.np_primary} />
-                    <Text style={styles.np_header_text}>
-                        Recharge Information
-                    </Text>
+                    <View style={styles.np_heading_accent} />
+                    <View>
+                        <Text style={styles.np_header_text}>
+                            Recharge Information
+                        </Text>
+                        <Text style={styles.np_header_caption}>
+                            Transaction and payment details
+                        </Text>
+                    </View>
                 </View>
                 <InfoBox
                     {...{
@@ -91,10 +93,15 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
             {headerType === 'manual' && (
                 <View style={styles.np_info_container}>
                     <View style={styles.np_header_box}>
-                        <DmtIcon {...IconProps(14)} fill={colors.np_primary} />
-                        <Text style={styles.np_header_text}>
-                            Bank Information
-                        </Text>
+                        <View style={styles.np_heading_accent} />
+                        <View>
+                            <Text style={styles.np_header_text}>
+                                Bank Information
+                            </Text>
+                            <Text style={styles.np_header_caption}>
+                                Destination account details
+                            </Text>
+                        </View>
                     </View>
                     <InfoBox
                         {...{

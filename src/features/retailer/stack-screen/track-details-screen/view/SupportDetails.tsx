@@ -2,9 +2,7 @@ import { View, Text } from 'react-native';
 import React from 'react';
 import InfoBox from '@comp/info-box';
 import { formatDate, formatText } from '@utils';
-import CategoryIcon from '@svgs/category.svg';
 import { TrackDetailsScreenStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
 import PulseButton from '@comp/pulse-button';
 import { SupportDetailsProps } from '../model/trackDetails.model';
 
@@ -15,7 +13,7 @@ const SupportDetails: React.FC<SupportDetailsProps> = ({
     return (
         <>
             <View style={styles.np_status_container}>
-                <View style={{ alignSelf: 'flex-start' }}>
+                <View style={styles.np_status_badge_box}>
                     <PulseButton
                         {...{
                             value: formatText(
@@ -43,8 +41,15 @@ const SupportDetails: React.FC<SupportDetailsProps> = ({
 
             <View style={styles.np_info_container}>
                 <View style={styles.np_header_box}>
-                    <CategoryIcon {...IconProps(15)} fill={colors.np_primary} />
-                    <Text style={styles.np_header_text}>Issue Information</Text>
+                    <View style={styles.np_heading_accent} />
+                    <View>
+                        <Text style={styles.np_header_text}>
+                            Issue Information
+                        </Text>
+                        <Text style={styles.np_header_caption}>
+                            Request category and description
+                        </Text>
+                    </View>
                 </View>
                 <View style={styles.np_wrapper_info_box}>
                     <InfoBox

@@ -1,58 +1,53 @@
-import { View } from 'react-native';
 import React from 'react';
-import { TrackDetailsSkeletonStyles as styles } from './styles';
+import { View } from 'react-native';
+
 import { Skeleton } from '@comp/skeleton';
+import { TrackDetailsSkeletonStyles as styles } from './styles';
 
-const TrackDetailsSkeleton = () => {
-    return (
-        <View style={styles.container}>
-            <View
-                style={[
-                    styles.attachmentCard,
-                    { justifyContent: 'space-between' },
-                ]}
-            >
-                <Skeleton width={100} height={32} borderRadius={16} />
-                <Skeleton width={140} height={16} />
-            </View>
+const SectionHeadingSkeleton = () => (
+    <View style={styles.sectionHeading}>
+        <Skeleton width={4} height={30} borderRadius={100} />
+        <View style={styles.headingCopy}>
+            <Skeleton width={126} height={13} borderRadius={5} />
+            <Skeleton width={154} height={9} borderRadius={4} />
+        </View>
+    </View>
+);
 
-            <Skeleton
-                width={'100%'}
-                height={65}
-                style={[styles.mt, styles.mb]}
-            />
+const TrackDetailsSkeleton = () => (
+    <View style={styles.container}>
+        <View style={styles.statusCard}>
+            <Skeleton width={92} height={30} borderRadius={20} />
+            <Skeleton width={116} height={10} borderRadius={4} />
+        </View>
 
-            {/* Issue Information */}
-            <Skeleton width={170} height={22} />
-
+        <View style={styles.infoCard}>
+            <SectionHeadingSkeleton />
             <View style={styles.row}>
-                <Skeleton width={'48%'} height={65} />
-                <Skeleton width={'48%'} height={65} />
+                <Skeleton width="48%" height={62} borderRadius={15} />
+                <Skeleton width="48%" height={62} borderRadius={15} />
             </View>
+            <Skeleton width="100%" height={64} borderRadius={15} />
+        </View>
 
-            <Skeleton width={'100%'} height={65} style={styles.mt} />
-
-            {/* Attachments */}
-            <Skeleton width={150} height={22} style={styles.section} />
-
+        <View style={styles.infoCard}>
+            <SectionHeadingSkeleton />
             <AttachmentItem />
             <AttachmentItem />
             <AttachmentItem />
         </View>
-    );
-};
+    </View>
+);
 
 export default TrackDetailsSkeleton;
 
 const AttachmentItem = () => (
     <View style={styles.attachmentCard}>
-        <Skeleton width={44} height={44} borderRadius={12} />
-
+        <Skeleton width={40} height={40} borderRadius={11} />
         <View style={styles.attachmentContent}>
-            <Skeleton width={'55%'} height={16} />
-            <Skeleton width={50} height={12} />
+            <Skeleton width="62%" height={12} borderRadius={5} />
+            <Skeleton width={52} height={9} borderRadius={4} />
         </View>
-
-        <Skeleton width={18} height={18} borderRadius={20} />
+        <Skeleton width={27} height={27} borderRadius={9} />
     </View>
 );
