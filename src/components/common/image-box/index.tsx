@@ -1,6 +1,6 @@
 /**React Imports */
-import React, { useState } from 'react';
-import { View } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { Animated, View } from 'react-native';
 
 /*library*/
 import FastImage from 'react-native-fast-image';
@@ -24,39 +24,75 @@ const ImageBox: React.FC<ImageBoxProps> = ({
     resizeMode = 'cover',
     imageStyle,
 }) => {
-    const [loading, setLoading] = useState<boolean>(true);
+    const [loading, setLoading] = useState<boolean>(false);
+    const [showLoader, setShowLoader] = useState<boolean>(false);
     const [error, setError] = useState<boolean>(false);
+    const imageOpacity = useRef(new Animated.Value(0)).current;
+    const sourceKey =
+        typeof source === 'object' && source !== null ? source.uri : source;
+
+    useEffect(() => {
+        setError(false);
+    }, [sourceKey]);
+
+    useEffect(() => {
+        if (!loading) {
+            setShowLoader(false);
+            return;
+        }
+
+        const loaderTimer = setTimeout(() => setShowLoader(true), 180);
+
+        return () => clearTimeout(loaderTimer);
+    }, [loading]);
 
     const imageSource = error
         ? fallbackSource
         : typeof source === 'string'
         ? { uri: source } // remote image
-        : source; // local image
+        : source || fallbackSource; // local image
+
+    const handleLoadStart = () => {
+        imageOpacity.stopAnimation();
+        imageOpacity.setValue(0);
+        setLoading(true);
+    };
+
+    const handleLoad = () => {
+        Animated.timing(imageOpacity, {
+            toValue: 1,
+            duration: 180,
+            useNativeDriver: true,
+        }).start();
+    };
+
+    const handleLoadEnd = () => {
+        setLoading(false);
+    };
 
     return (
-        <>
-            <FastImage
-                style={[styles.np_image, imageStyle]}
-                source={imageSource}
-                resizeMode={FastImage.resizeMode[resizeMode]}
-                onLoadStart={() => setLoading(true)}
-                onLoadEnd={() => setLoading(false)}
-                onError={() => {
-                    setLoading(false);
-                    setError(true);
-                }}
-            />
+        <View style={styles.np_container}>
+            <Animated.View style={[styles.np_image, { opacity: imageOpacity }]}>
+                <FastImage
+                    style={[styles.np_image, imageStyle]}
+                    source={imageSource}
+                    resizeMode={FastImage.resizeMode[resizeMode]}
+                    onLoadStart={handleLoadStart}
+                    onLoad={handleLoad}
+                    onLoadEnd={handleLoadEnd}
+                    onError={() => {
+                        setLoading(false);
+                        setError(true);
+                    }}
+                />
+            </Animated.View>
 
-            {loading && (
+            {showLoader && (
                 <View style={styles.np_loader}>
-                    <Spinner
-                        {...{
-                            size: 20,
-                        }}
-                    />
+                    <Spinner size={20} />
                 </View>
             )}
-        </>
+        </View>
     );
 };
 

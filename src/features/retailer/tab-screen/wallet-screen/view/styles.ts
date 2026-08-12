@@ -4,6 +4,7 @@ import { colors, fonts, ms, spacing } from '@theme';
 export const WalletScreenStyles = StyleSheet.create({
     np_container: {
         flex: 1,
+        marginTop: ms(20),
     },
     np_content: {
         flex: 1,

@@ -1,101 +1,90 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
+
 import { Skeleton } from '@comp/skeleton';
 import { ProfileSkeletonStyles as styles } from './styles';
 
-const ProfileSkeleton = () => {
-    return (
-        <ScrollView
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.container}
-        >
-            {/* Profile Card */}
-            <View style={styles.profileCard}>
-                <View style={styles.profileTop}>
-                    <Skeleton width={80} height={80} borderRadius={40} />
-
-                    <View style={styles.profileInfo}>
-                        <Skeleton width={180} height={24} borderRadius={6} />
-
-                        <Skeleton
-                            width={150}
-                            height={16}
-                            borderRadius={4}
-                            style={styles.mt8}
-                        />
+const MenuSectionSkeleton = ({
+    titleWidth,
+    itemWidths,
+}: {
+    titleWidth: number;
+    itemWidths: number[];
+}) => (
+    <View style={styles.section}>
+        <View style={styles.sectionHeading}>
+            <Skeleton width={4} height={18} borderRadius={100} />
+            <Skeleton width={titleWidth} height={14} borderRadius={5} />
+        </View>
+        <View style={styles.sectionCard}>
+            {itemWidths.map((width, index) => (
+                <React.Fragment key={`${width}-${index}`}>
+                    <View style={styles.menuItem}>
+                        <View style={styles.menuCopy}>
+                            <Skeleton
+                                width={36}
+                                height={36}
+                                borderRadius={11}
+                            />
+                            <Skeleton
+                                width={width}
+                                height={13}
+                                borderRadius={5}
+                            />
+                        </View>
+                        <Skeleton width={26} height={26} borderRadius={13} />
                     </View>
+                    {index < itemWidths.length - 1 && (
+                        <View style={styles.divider} />
+                    )}
+                </React.Fragment>
+            ))}
+        </View>
+    </View>
+);
+
+const ProfileSkeleton = () => (
+    <View style={styles.container}>
+        <View style={styles.profileCard}>
+            <View style={styles.decorCircleOne} />
+            <View style={styles.decorCircleTwo} />
+            <View style={styles.decorOrbit}>
+                <View style={styles.decorOrbitInner} />
+            </View>
+            <View style={styles.profileTop}>
+                <View style={styles.avatarFrame}>
+                    <Skeleton width={72} height={72} borderRadius={36} />
                 </View>
-
-                <View style={styles.profileBottom}>
-                    <View style={{ flex: 1 }}>
-                        <Skeleton width={140} height={18} borderRadius={4} />
-
-                        <Skeleton
-                            width={110}
-                            height={16}
-                            borderRadius={4}
-                            style={styles.mt8}
-                        />
-                    </View>
-
-                    <Skeleton width={90} height={34} borderRadius={18} />
+                <View style={styles.profileInfo}>
+                    <Skeleton width={150} height={18} borderRadius={6} />
+                    <Skeleton width={176} height={12} borderRadius={5} />
+                    <Skeleton width={68} height={23} borderRadius={100} />
                 </View>
             </View>
-
-            {/* Account Section */}
-            <View style={styles.sectionCard}>
-                <Skeleton
-                    width={90}
-                    height={22}
-                    borderRadius={4}
-                    style={styles.sectionTitle}
-                />
-
-                <View style={styles.menuItem}>
-                    <Skeleton width={140} height={20} borderRadius={4} />
-
-                    <Skeleton width={18} height={18} borderRadius={9} />
-                </View>
-
-                <View style={styles.divider} />
-
-                <View style={styles.menuItem}>
-                    <Skeleton width={120} height={20} borderRadius={4} />
-
-                    <Skeleton width={18} height={18} borderRadius={9} />
+            <View style={styles.profileBottom}>
+                <View style={styles.profileMeta}>
+                    <Skeleton width={154} height={22} borderRadius={100} />
+                    <Skeleton width={104} height={22} borderRadius={100} />
                 </View>
             </View>
+        </View>
 
-            {/* Support Section */}
-            <View style={styles.sectionCard}>
-                <Skeleton
-                    width={80}
-                    height={22}
-                    borderRadius={4}
-                    style={styles.sectionTitle}
-                />
+        <View style={styles.menuContainer}>
+            <MenuSectionSkeleton titleWidth={58} itemWidths={[52, 88, 62]} />
+            <MenuSectionSkeleton titleWidth={57} itemWidths={[82, 100, 72]} />
+            <MenuSectionSkeleton
+                titleWidth={38}
+                itemWidths={[116, 92, 168, 108]}
+            />
+        </View>
 
-                <View style={styles.menuItem}>
-                    <Skeleton width={130} height={20} borderRadius={4} />
-
-                    <Skeleton width={18} height={18} borderRadius={9} />
-                </View>
-
-                <View style={styles.divider} />
-
-                <View style={styles.menuItem}>
-                    <Skeleton width={120} height={20} borderRadius={4} />
-
-                    <Skeleton width={18} height={18} borderRadius={9} />
-                </View>
-            </View>
-
-            {/* Logout Button */}
-            <View style={styles.logoutContainer}>
-                <Skeleton width={'100%'} height={48} borderRadius={24} />
-            </View>
-        </ScrollView>
-    );
-};
+        <Skeleton
+            width="100%"
+            height={48}
+            borderRadius={24}
+            style={styles.logoutButton}
+        />
+    </View>
+);
 
 export default ProfileSkeleton;

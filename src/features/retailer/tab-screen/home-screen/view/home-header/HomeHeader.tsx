@@ -5,7 +5,6 @@ import { HomeHeaderStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
 import { navigate } from '@navigation/navigationService';
 import { useAuth } from '@store/auth-session/authSession.selector';
-import { useToast } from '@store/toast/toast.selector';
 import { useUserKycDetails } from '@features/retailer/tab-screen/profile-screen/api/profile.query';
 import { useGetSingleDocument } from '@features/retailer/stack-screen/details-screen/api/details.query';
 import { combineLoading } from '@utils';
@@ -15,14 +14,12 @@ import Spinner from '@comp/spinner';
 
 import SupportIcon from '@svgs/support.svg';
 import BellIcon from '@svgs/bell.svg';
-import LanguageIcon from '@svgs/language.svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ms } from '@theme';
 
 const HomeHeader: React.FC = () => {
     const insets = useSafeAreaInsets();
     const { extractUserData, userId } = useAuth();
-    const { showToast } = useToast();
     const firstName = extractUserData()?.name?.trim().split(/\s+/)[0] || '';
 
     const { data: userKycDetails, isLoading: kycLoading } =
@@ -76,24 +73,6 @@ const HomeHeader: React.FC = () => {
             </Pressable>
 
             <View style={styles.np_header_actions}>
-                <TouchableOpacity
-                    activeOpacity={0.75}
-                    onPress={() =>
-                        showToast(
-                            'info',
-                            'Language selection is coming soon',
-                        )
-                    }
-                    style={styles.np_action_button}
-                    accessibilityRole="button"
-                    accessibilityLabel="Change language"
-                >
-                    <LanguageIcon
-                        {...IconProps(17)}
-                        fill={colors.np_primary}
-                    />
-                </TouchableOpacity>
-                <View style={styles.np_action_divider} />
                 <TouchableOpacity
                     activeOpacity={0.75}
                     onPress={() => navigate('ContactUsScreen')}

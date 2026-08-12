@@ -1,6 +1,7 @@
 /**React Imports */
-import { ImageBackground, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import React from 'react';
+import LinearGradient from 'react-native-linear-gradient';
 
 /*Local Import*/
 import { ProfileScreenStyles as styles } from './styles';
@@ -57,7 +58,6 @@ const ProfileScreen: React.FC = () => {
                     onScroll: onScroll,
                     scrollY: scrollY,
                     scrollRef: scrollRef,
-                    isScrollWhenLoading: isLoading,
                     refreshing: refreshing,
                     onRefresh: onRefresh,
                     enableRefresh: true,
@@ -73,39 +73,83 @@ const ProfileScreen: React.FC = () => {
                 ) : (
                     <View style={styles.np_content}>
                         <View style={styles.np_profile_banner}>
-                            <ImageBackground
-                                source={require('@images/profile-background.png')}
-                                resizeMode="stretch"
+                            <LinearGradient
+                                colors={['#070D5B', '#252C7B', '#5558E8']}
+                                locations={[0, 0.58, 1]}
+                                start={{ x: 0, y: 0 }}
+                                end={{ x: 1, y: 1 }}
                                 style={styles.np_profile_banner_image}
                             >
+                                <View style={styles.np_decor_circle_one} />
+                                <View style={styles.np_decor_circle_two} />
+                                <View style={styles.np_decor_orbit}>
+                                    <View style={styles.np_decor_orbit_inner} />
+                                </View>
+                                <View style={styles.np_decor_dots}>
+                                    {Array.from({ length: 6 }, (_, index) => (
+                                        <View
+                                            key={index}
+                                            style={styles.np_decor_dot}
+                                        />
+                                    ))}
+                                </View>
+                                <LinearGradient
+                                    colors={[
+                                        'rgba(255,255,255,0)',
+                                        'rgba(255,255,255,0.10)',
+                                        'rgba(255,255,255,0)',
+                                    ]}
+                                    start={{ x: 0, y: 0 }}
+                                    end={{ x: 1, y: 0 }}
+                                    style={styles.np_banner_shine}
+                                />
                                 <View style={styles.np_banner_top}>
-                                    <View style={styles.np_profile_image}>
-                                        {isProfileImageLoading ? (
-                                            <Spinner
-                                                {...{
-                                                    size: 24,
-                                                }}
-                                            />
-                                        ) : (
-                                            <ImageBox
-                                                {...{
-                                                    source:
+                                    <View style={styles.np_profile_image_frame}>
+                                        <View style={styles.np_profile_image}>
+                                            {isProfileImageLoading ? (
+                                                <Spinner size={24} />
+                                            ) : (
+                                                <ImageBox
+                                                    source={
                                                         profileImage ||
-                                                        require('@images/user.png'),
-                                                    resizeMode: 'cover',
-                                                }}
-                                            />
-                                        )}
+                                                        require('@images/user.png')
+                                                    }
+                                                    resizeMode="cover"
+                                                />
+                                            )}
+                                        </View>
+                                        <View
+                                            style={styles.np_profile_online_dot}
+                                        />
                                     </View>
                                     <View
                                         style={styles.np_profile_info_container}
                                     >
-                                        <Text style={styles.np_profile_name}>
+                                        <Text
+                                            style={styles.np_profile_name}
+                                            numberOfLines={1}
+                                        >
                                             {userData.userName || ''}
                                         </Text>
-                                        <Text style={styles.np_profile_email}>
+                                        <Text
+                                            style={styles.np_profile_email}
+                                            numberOfLines={1}
+                                        >
                                             {userData.userEmail || ''}
                                         </Text>
+                                        <View
+                                            style={styles.np_status_container}
+                                        >
+                                            <Pulse
+                                                size={5}
+                                                color="#7CFF9B"
+                                                duration={1500}
+                                            />
+                                            <Text style={styles.np_status_text}>
+                                                {userData.userRole?.toLocaleLowerCase() ||
+                                                    '--'}
+                                            </Text>
+                                        </View>
                                     </View>
                                 </View>
                                 <View style={styles.np_banner_bottom}>
@@ -119,7 +163,10 @@ const ProfileScreen: React.FC = () => {
                                                 {...IconProps(13)}
                                                 fill={colors.np_white}
                                             />
-                                            <Text style={styles.np_shop_name}>
+                                            <Text
+                                                style={styles.np_shop_name}
+                                                numberOfLines={1}
+                                            >
                                                 {userProfileData?.businessName ||
                                                     '--'}
                                             </Text>
@@ -141,25 +188,14 @@ const ProfileScreen: React.FC = () => {
                                                             'uppercase',
                                                     },
                                                 ]}
+                                                numberOfLines={1}
                                             >
                                                 {userData.userDisplayId || ''}
                                             </Text>
                                         </View>
                                     </View>
-                                    {/* STATUS */}
-                                    <View style={styles.np_status_container}>
-                                        <Pulse
-                                            size={6}
-                                            color={colors.np_green_light}
-                                            duration={1500}
-                                        />
-                                        <Text style={styles.np_status_text}>
-                                            {userData.userRole?.toLocaleLowerCase() ||
-                                                '--'}
-                                        </Text>
-                                    </View>
                                 </View>
-                            </ImageBackground>
+                            </LinearGradient>
                         </View>
                         <View style={styles.np_menu_container}>
                             <ProfileMenu

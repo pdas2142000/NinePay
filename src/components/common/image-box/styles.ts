@@ -1,6 +1,12 @@
 import { StyleSheet } from 'react-native';
 
 export const ImageBoxStyles = StyleSheet.create({
+    np_container: {
+        width: '100%',
+        height: '100%',
+        position: 'relative',
+        overflow: 'hidden',
+    },
     np_image: {
         width: '100%',
         height: '100%',
@@ -13,5 +19,6 @@ export const ImageBoxStyles = StyleSheet.create({
         bottom: 0,
         justifyContent: 'center',
         alignItems: 'center',
+        backgroundColor: 'rgba(255, 255, 255, 0.08)',
     },
 });

@@ -6,17 +6,19 @@ import { colors, IconProps } from '@theme';
 import { navigate } from '@navigation/navigationService';
 import { useWallet } from '@store/wallet/wallet.selector';
 import { useAuth } from '@store/auth-session/authSession.selector';
-import { useToast } from '@store/toast/toast.selector';
+import { useUserKycDetails } from '@features/retailer/tab-screen/profile-screen/api/profile.query';
+import { useGetSingleDocument } from '@features/retailer/stack-screen/details-screen/api/details.query';
+import { combineLoading } from '@utils';
 
 import AnimateView from '@comp/animate-view';
 import ImageBox from '@comp/image-box';
 import Pulse from '@comp/pulse';
+import Spinner from '@comp/spinner';
 
 import RupeeIcon from '@svgs/rupee.svg';
 import ViewIcon from '@svgs/view.svg';
 import ViewSlashIcon from '@svgs/view-slash.svg';
-import LanguageIcon from '@svgs/language.svg';
-import NotificationIcon from '@svgs/bell.svg';
+import NotificationIcon from '@svgs/bell-notification.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
 import PlusIcon from '@svgs/plus-small.svg';
@@ -29,9 +31,20 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
     shouldAnimate,
 }) => {
     const { walletDetails } = useWallet();
-    const { Role } = useAuth();
-    const { showToast } = useToast();
+    const { Role, userId } = useAuth();
     const [showAmount, setShowAmount] = useState(true);
+
+    const { data: userKycDetails, isLoading: kycLoading } =
+        useUserKycDetails(userId);
+    const profileDocumentId = userKycDetails?.documents?.find(
+        (document) => document.documentType === 'SELFIE',
+    )?.documentId;
+    const { data: profileImage, isLoading: profileImageLoading } =
+        useGetSingleDocument(profileDocumentId ?? '');
+    const isProfileImageLoading = combineLoading(
+        kycLoading,
+        profileImageLoading,
+    );
 
     const toggleAmount = useCallback(() => {
         setShowAmount((isVisible) => !isVisible);
@@ -48,20 +61,23 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                 <View style={styles.np_banner_header}>
                     <TouchableOpacity
                         activeOpacity={0.8}
-                        style={styles.np_icon_button}
-                        onPress={() =>
-                            showToast(
-                                'info',
-                                'Language selection is coming soon',
-                            )
-                        }
+                        style={styles.np_banner_profile_button}
+                        onPress={() => navigate('ProfileScreen')}
                         accessibilityRole="button"
-                        accessibilityLabel="Change language"
+                        accessibilityLabel="Open profile"
                     >
-                        <LanguageIcon
-                            {...IconProps(18)}
-                            fill={colors.np_white}
-                        />
+                        <View style={styles.np_banner_profile_image}>
+                            {isProfileImageLoading ? (
+                                <Spinner size={16} />
+                            ) : (
+                                <ImageBox
+                                    source={profileImage}
+                                    resizeMode="cover"
+                                    fallbackSource={require('@images/user.png')}
+                                />
+                            )}
+                        </View>
+                        <View style={styles.np_banner_profile_status} />
                     </TouchableOpacity>
                     <TouchableOpacity
                         activeOpacity={0.8}
@@ -162,7 +178,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                         </Text>
                         <View style={styles.np_primary_action_icon}>
                             <PlusIcon
-                                {...IconProps(18)}
+                                {...IconProps(22)}
                                 fill={colors.np_white}
                             />
                         </View>

@@ -1,74 +1,124 @@
 import { StyleSheet } from 'react-native';
 
+import { colors, ms } from '@theme';
+
 export const ProfileSkeletonStyles = StyleSheet.create({
     container: {
-        padding: 12,
-        backgroundColor: '#FFFFFF',
-        flexGrow: 1,
+        paddingHorizontal: ms(16),
+        paddingBottom: ms(24),
+        backgroundColor: colors.np_white,
     },
-
     profileCard: {
-        borderRadius: 18,
+        position: 'relative',
+        height: ms(188),
+        marginTop: ms(16),
+        borderRadius: ms(20),
         overflow: 'hidden',
-        padding: 18,
-        marginBottom: 20,
-        backgroundColor: '#FFFFFF',
-        borderWidth: 1,
-        borderColor: '#F1F1F1',
+        paddingHorizontal: ms(18),
+        paddingTop: ms(20),
+        paddingBottom: ms(14),
+        backgroundColor: colors.np_primary + '12',
     },
-
+    decorCircleOne: {
+        position: 'absolute',
+        width: ms(210),
+        height: ms(210),
+        borderRadius: ms(105),
+        top: ms(-116),
+        right: ms(-62),
+        backgroundColor: colors.np_white + '52',
+    },
+    decorCircleTwo: {
+        position: 'absolute',
+        width: ms(136),
+        height: ms(136),
+        borderRadius: ms(68),
+        left: ms(-70),
+        bottom: ms(-78),
+        backgroundColor: colors.np_primary + '08',
+    },
+    decorOrbit: {
+        position: 'absolute',
+        top: ms(-22),
+        right: ms(-18),
+        width: ms(112),
+        height: ms(112),
+        borderRadius: ms(56),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '0D',
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    decorOrbitInner: {
+        width: ms(78),
+        height: ms(78),
+        borderRadius: ms(39),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '0A',
+    },
     profileTop: {
-        flexDirection: 'row',
-        alignItems: 'center',
-    },
-
-    profileInfo: {
-        marginLeft: 14,
         flex: 1,
-    },
-
-    profileBottom: {
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        marginTop: 20,
+        gap: ms(14),
     },
-
-    sectionCard: {
-        backgroundColor: '#FFFFFF',
-        borderRadius: 18,
+    profileInfo: {
+        flex: 1,
+        gap: ms(7),
+    },
+    avatarFrame: {
+        padding: ms(3),
+        borderRadius: ms(100),
         borderWidth: 1,
-        borderColor: '#F1F1F1',
-        marginBottom: 10,
-        overflow: 'hidden',
+        borderColor: colors.np_white + '80',
+        backgroundColor: colors.np_white + '40',
     },
-
-    sectionTitle: {
-        marginHorizontal: 14,
-        marginTop: 14,
-        marginBottom: 5,
+    profileBottom: {
+        minHeight: ms(52),
+        justifyContent: 'flex-end',
     },
-
-    menuItem: {
+    profileMeta: {
+        gap: ms(5),
+        alignItems: 'flex-start',
+    },
+    menuContainer: {
+        marginTop: ms(24),
+        gap: ms(18),
+    },
+    section: {
+        width: '100%',
+    },
+    sectionHeading: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
         alignItems: 'center',
-        paddingHorizontal: 14,
-        paddingVertical: 18,
+        gap: ms(8),
+        marginBottom: ms(10),
     },
-
+    sectionCard: {
+        overflow: 'hidden',
+        borderRadius: ms(16),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        backgroundColor: colors.np_white,
+    },
+    menuItem: {
+        minHeight: ms(58),
+        paddingHorizontal: ms(12),
+        paddingVertical: ms(9),
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    menuCopy: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(10),
+    },
     divider: {
         height: 1,
-        backgroundColor: '#F2F2F2',
+        backgroundColor: colors.np_primary + '0D',
     },
-
-    logoutContainer: {
-        marginTop: 'auto',
-        paddingTop: 40,
-        paddingBottom: 20,
-    },
-
-    mt8: {
-        marginTop: 8,
+    logoutButton: {
+        marginTop: ms(18),
     },
 });
