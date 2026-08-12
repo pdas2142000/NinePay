@@ -12,8 +12,6 @@ import NotificationSkeleton from './notification-skeleton/NotificationSkeleton';
 
 /**Components */
 import { AnimatedFlatList } from '@comp/animated-list';
-import ListItem from '@comp/list-item';
-import ListItemData from '@comp/list-item-data';
 import ActionModal from '@comp/action-modal';
 import Spinner from '@comp/spinner';
 import DataStateWrapper from '@comp/view-state';
@@ -25,6 +23,7 @@ import ActionInfo from '@comp/action-info';
 /**Icons */
 import ReadIcon from '@svgs/read-all.svg';
 import TrashIcon from '@svgs/trash.svg';
+import NotificationIcon from '@svgs/bell-notification.svg';
 
 /**Main Export */
 const NotificationScreen: React.FC = () => {
@@ -134,6 +133,8 @@ const NotificationScreen: React.FC = () => {
                         showsVerticalScrollIndicator={false}
                         renderItem={({ item }) => (
                             <SwipeableItem
+                                rightActionWidth={82}
+                                actionContainerStyle={styles.np_swipe_action}
                                 onDelete={() => {
                                     openModal(item, 'NOTIFICATION_DELETE');
                                 }}
@@ -144,39 +145,80 @@ const NotificationScreen: React.FC = () => {
                                     />
                                 }
                             >
-                                <ListItem
-                                    {...{
-                                        onPress: () => {
-                                            openModal(
-                                                item,
-                                                'VIEW_NOTIFICATION',
-                                            );
-                                        },
-                                        isLeftBoxShow: true,
-                                        data: item,
-                                    }}
+                                <TouchableOpacity
+                                    activeOpacity={0.75}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={`Open notification: ${item.title}`}
+                                    style={[
+                                        styles.np_notification_card,
+                                        !item.read &&
+                                            styles.np_notification_card_unread,
+                                    ]}
+                                    onPress={() =>
+                                        openModal(item, 'VIEW_NOTIFICATION')
+                                    }
                                 >
-                                    <ListItemData
-                                        {...{
-                                            title: item?.title,
-                                            description: item?.message,
-                                            dateTime: timeFormatter(
-                                                item?.createdAt,
-                                            ),
-                                        }}
+                                    <View
+                                        style={[
+                                            styles.np_notification_icon,
+                                            !item.read &&
+                                                styles.np_notification_icon_unread,
+                                        ]}
                                     >
+                                        <NotificationIcon
+                                            {...IconProps(19)}
+                                            fill={colors.np_primary}
+                                        />
+                                    </View>
+                                    <View style={styles.np_notification_copy}>
+                                        <View
+                                            style={
+                                                styles.np_notification_title_row
+                                            }
+                                        >
+                                            <Text
+                                                style={[
+                                                    styles.np_notification_title,
+                                                    !item.read &&
+                                                        styles.np_notification_title_unread,
+                                                ]}
+                                                numberOfLines={1}
+                                            >
+                                                {item.title}
+                                            </Text>
+                                            <Text
+                                                style={
+                                                    styles.np_notification_time
+                                                }
+                                            >
+                                                {timeFormatter(item.createdAt)}
+                                            </Text>
+                                        </View>
+                                        <Text
+                                            style={
+                                                styles.np_notification_message
+                                            }
+                                            numberOfLines={2}
+                                        >
+                                            {item.message}
+                                        </Text>
+                                    </View>
+                                    <View style={styles.np_notification_state}>
                                         {modalType === 'VIEW_NOTIFICATION' &&
                                         readingId === item.notificationId ? (
                                             <Spinner size={16} />
                                         ) : !item.read ? (
-                                            <Pulse color={colors.np_primary} />
+                                            <Pulse
+                                                size={6}
+                                                color={colors.np_primary}
+                                            />
                                         ) : null}
-                                    </ListItemData>
-                                </ListItem>
+                                    </View>
+                                </TouchableOpacity>
                             </SwipeableItem>
                         )}
                         scrollEnabled={false}
-                        itemSpacing={15}
+                        itemSpacing={12}
                     />
                 </DataStateWrapper>
             </ContentLayout>

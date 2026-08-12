@@ -63,7 +63,9 @@ const DetailsScreen: React.FC = () => {
                     <DataStateWrapper
                         isLoading={isDetailsLoading}
                         isError={isError}
-                        loadingComponent={<DetailsSkeleton />}
+                        loadingComponent={
+                            <DetailsSkeleton type={selectedType} />
+                        }
                         emptyComponent={
                             <NotFound
                                 {...{

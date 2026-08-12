@@ -15,7 +15,6 @@ import EyeIcon from '@svgs/eye.svg';
 import PhotoIcon from '@svgs/help-center/photo.svg';
 import Spinner from '@comp/spinner';
 import { userInfo } from '../helper';
-import ListHeader from '@comp/list-header';
 
 const ShopDetails: React.FC<ShopDetailsProps> = ({
     WalletInfo,
@@ -27,12 +26,16 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
 
     return (
         <>
-            <View style={{ alignSelf: 'flex-start' }}>
-                <ListHeader
-                    {...{
-                        title: 'Shop Information:',
-                    }}
-                />
+            <View style={styles.np_section_heading}>
+                <View style={styles.np_heading_accent} />
+                <View>
+                    <Text style={styles.np_section_title}>
+                        Shop Information
+                    </Text>
+                    <Text style={styles.np_section_caption}>
+                        Your registered business details
+                    </Text>
+                </View>
             </View>
             <View style={styles.np_document_review}>
                 <View style={styles.np_document_view}>
@@ -84,7 +87,10 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                 </View>
                 <View style={styles.np_document_review_body_info}>
                     <UserInfoBox label={'State'} value={Data?.state ?? 'N/A'} />
-                    <UserInfoBox label={'State'} value={Data?.state ?? 'N/A'} />
+                    <UserInfoBox
+                        label={'Business Type'}
+                        value={formatText(Data?.businessType) ?? 'N/A'}
+                    />
                     <UserInfoBox
                         label={'Date'}
                         value={
@@ -95,15 +101,20 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                 <UserInfoBox
                     label={'Business Address'}
                     value={formatText(Data?.businessAddress) ?? 'N/A'}
+                    multiline
                 />
             </View>
-            <View style={{ marginTop: ms(20), marginBottom: ms(10) }}>
-                <View style={{ alignSelf: 'flex-start' }}>
-                    <ListHeader
-                        {...{
-                            title: 'Shop Documents:',
-                        }}
-                    />
+            <View style={styles.np_documents_section}>
+                <View style={styles.np_section_heading}>
+                    <View style={styles.np_heading_accent} />
+                    <View>
+                        <Text style={styles.np_section_title}>
+                            Shop Documents
+                        </Text>
+                        <Text style={styles.np_section_caption}>
+                            Tap a document to preview
+                        </Text>
+                    </View>
                 </View>
                 <View style={[styles.np_document_review]}>
                     {WalletInfo?.documents?.map((item, index) => {
@@ -112,6 +123,10 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                                 key={index}
                                 style={styles.np_document_image_container}
                                 activeOpacity={0.8}
+                                accessibilityRole="button"
+                                accessibilityLabel={`Preview ${formatText(
+                                    item?.documentType,
+                                )}`}
                                 onPress={() =>
                                     item?.documentId &&
                                     openModal(item, item.documentId, 'shop')
@@ -166,14 +181,25 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
 
 export default ShopDetails;
 
-const UserInfoBox: React.FC<{ label: string; value: string }> = ({
-    label,
-    value,
-}) => {
+const UserInfoBox: React.FC<{
+    label: string;
+    value: string;
+    multiline?: boolean;
+}> = ({ label, value, multiline = false }) => {
     return (
         <View style={styles.np_user_info_box}>
-            <Text style={styles.np_info_label}>{label}</Text>
-            <Text style={[styles.np_info_text]}>{value}</Text>
+            <View style={styles.np_info_label_row}>
+                <View style={styles.np_info_label_dot} />
+                <Text style={styles.np_info_label}>{label}</Text>
+            </View>
+            <Text
+                style={styles.np_info_text}
+                numberOfLines={multiline ? undefined : 1}
+                adjustsFontSizeToFit={!multiline}
+                minimumFontScale={0.72}
+            >
+                {value}
+            </Text>
         </View>
     );
 };

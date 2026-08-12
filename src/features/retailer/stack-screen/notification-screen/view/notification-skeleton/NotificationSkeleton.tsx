@@ -6,7 +6,7 @@ import { Skeleton } from '@comp/skeleton';
 const NotificationSkeleton = () => {
     return (
         <View style={styles.container}>
-            {Array.from({ length: 10 }).map((_, index) => (
+            {Array.from({ length: 7 }).map((_, index) => (
                 <NotificationItemSkeleton key={index} />
             ))}
         </View>
@@ -17,18 +17,22 @@ export default NotificationSkeleton;
 
 const NotificationItemSkeleton = () => (
     <View style={styles.card}>
-        <Skeleton width={42} height={42} borderRadius={21} />
+        <Skeleton width={42} height={42} borderRadius={13} />
 
         <View style={styles.content}>
-            <Skeleton width={'70%'} height={18} borderRadius={6} />
+            <View style={styles.titleRow}>
+                <Skeleton width={'62%'} height={13} borderRadius={5} />
+                <Skeleton width={38} height={9} borderRadius={4} />
+            </View>
             <Skeleton
-                width={'90%'}
-                height={14}
-                borderRadius={6}
+                width={'92%'}
+                height={11}
+                borderRadius={5}
                 style={styles.message}
             />
+            <Skeleton width={'68%'} height={11} borderRadius={5} />
         </View>
 
-        <Skeleton width={15} height={15} borderRadius={10} />
+        <Skeleton width={6} height={6} borderRadius={3} />
     </View>
 );

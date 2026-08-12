@@ -1,20 +1,33 @@
 import { StyleSheet } from 'react-native';
+import { colors, ms } from '@theme';
 
 export const DetailsSkeletonStyles = StyleSheet.create({
+    sectionHeading: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(8),
+        marginBottom: ms(12),
+    },
+    headingCopy: {
+        gap: ms(4),
+    },
     card: {
-        backgroundColor: '#fff',
+        backgroundColor: colors.np_white,
         borderWidth: 1,
-        borderColor: '#ECECEC',
-        borderRadius: 16,
-        padding: 16,
-        marginTop: 16,
+        borderColor: colors.np_primary + '12',
+        borderRadius: ms(16),
+        padding: ms(14),
+        marginBottom: ms(15),
+    },
+    identityCard: {
+        gap: ms(8),
     },
 
     row: {
         flexDirection: 'row',
         alignItems: 'center',
-        marginBottom: 16,
-        gap: 12,
+        minHeight: ms(38),
+        gap: ms(10),
     },
 
     grid: {
@@ -24,21 +37,51 @@ export const DetailsSkeletonStyles = StyleSheet.create({
     },
 
     gridItem: {
-        width: '48%',
-        marginBottom: 18,
+        width: '31.5%',
+        minHeight: ms(44),
+        marginBottom: ms(8),
+        paddingHorizontal: ms(2),
+        paddingVertical: ms(4),
+    },
+    addressItem: {
+        minHeight: ms(44),
+        paddingHorizontal: ms(2),
+        paddingVertical: ms(4),
+    },
+    infoLabelRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(5),
+    },
+    infoValue: {
+        marginTop: ms(7),
+    },
+    addressLine: {
+        marginTop: ms(5),
+    },
+    documentsSection: {
+        marginTop: ms(9),
     },
 
     documentItem: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        paddingVertical: 14,
-        borderBottomWidth: 1,
-        borderBottomColor: '#F2F2F2',
+        minHeight: ms(60),
+        paddingHorizontal: ms(12),
+        paddingVertical: ms(9),
+        marginBottom: ms(10),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '0D',
+        borderRadius: ms(12),
+        backgroundColor: colors.np_primary + '05',
     },
 
     documentLeft: {
         flexDirection: 'row',
         alignItems: 'center',
+    },
+    documentCopy: {
+        marginLeft: ms(12),
     },
 });

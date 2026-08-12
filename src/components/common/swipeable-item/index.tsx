@@ -17,6 +17,7 @@ interface SwipeableItemProps {
     onDelete?: () => void;
     rightActionWidth?: number;
     containerStyle?: StyleProp<ViewStyle>;
+    actionContainerStyle?: StyleProp<ViewStyle>;
     deleteText?: string;
     deleteIcon?: React.ReactNode;
     disabled?: boolean;
@@ -30,6 +31,7 @@ const SwipeableItem: React.FC<SwipeableItemProps> = ({
     onDelete,
     rightActionWidth = 75,
     containerStyle,
+    actionContainerStyle,
     deleteText = 'Delete',
     deleteIcon,
     disabled = false,
@@ -52,7 +54,11 @@ const SwipeableItem: React.FC<SwipeableItemProps> = ({
 
     const renderRightActions = () => (
         <Animated.View
-            style={[styles.actionContainer, { width: rightActionWidth }]}
+            style={[
+                styles.actionContainer,
+                { width: rightActionWidth },
+                actionContainerStyle,
+            ]}
         >
             <TouchableOpacity
                 activeOpacity={0.8}

@@ -11,7 +11,6 @@ import { PersonalDetailsProps } from '../../model/details.model';
 
 /**Icon */
 import { userInfo } from '../helper';
-import ListHeader from '@comp/list-header';
 
 const PersonalDetails: React.FC<PersonalDetailsProps> = ({
     userResponseData,
@@ -20,12 +19,16 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
 
     return (
         <>
-            <View style={{ alignSelf: 'flex-start' }}>
-                <ListHeader
-                    {...{
-                        title: 'Personal Information:',
-                    }}
-                />
+            <View style={styles.np_section_heading}>
+                <View style={styles.np_heading_accent} />
+                <View>
+                    <Text style={styles.np_section_title}>
+                        Personal Information
+                    </Text>
+                    <Text style={styles.np_section_caption}>
+                        Your registered account details
+                    </Text>
+                </View>
             </View>
             <View style={styles.np_document_review}>
                 <View style={styles.np_document_view}>
@@ -107,6 +110,7 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
                 <UserInfoBox
                     label={'Address'}
                     value={formatText(Data?.fullAddress) ?? 'N/A'}
+                    multiline
                 />
             </View>
         </>
@@ -115,14 +119,25 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
 
 export default PersonalDetails;
 
-const UserInfoBox: React.FC<{ label: string; value: string }> = ({
-    label,
-    value,
-}) => {
+const UserInfoBox: React.FC<{
+    label: string;
+    value: string;
+    multiline?: boolean;
+}> = ({ label, value, multiline = false }) => {
     return (
         <View style={styles.np_user_info_box}>
-            <Text style={styles.np_info_label}>{label}</Text>
-            <Text style={[styles.np_info_text]}>{value}</Text>
+            <View style={styles.np_info_label_row}>
+                <View style={styles.np_info_label_dot} />
+                <Text style={styles.np_info_label}>{label}</Text>
+            </View>
+            <Text
+                style={styles.np_info_text}
+                numberOfLines={multiline ? undefined : 1}
+                adjustsFontSizeToFit={!multiline}
+                minimumFontScale={0.72}
+            >
+                {value}
+            </Text>
         </View>
     );
 };
