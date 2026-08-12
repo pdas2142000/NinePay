@@ -5,10 +5,10 @@ import { AnimatedFlatList } from '@comp/animated-list';
 import PulseButton from '@comp/pulse-button';
 import { navigate } from '@navigation/navigationService';
 import { formatDate, formatText } from '@utils';
-import { colors, IconProps } from '@theme';
 import { RequestListDataProps } from '../../model/trackRequestSingle.model';
 import { RequestListDataStyles as styles } from './styles';
 
+import { colors, IconProps } from '@theme';
 import RightIcon from '@svgs/angle-right.svg';
 
 const RequestListData: React.FC<RequestListDataProps> = ({

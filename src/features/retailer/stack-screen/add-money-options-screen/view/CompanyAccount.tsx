@@ -2,7 +2,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { AddMoneyOptionsStyles as styles } from './styles';
 import DownIcon from '@svgs/down.svg';
-import { colors, IconProps, ms } from '@theme';
+import { colors, IconProps } from '@theme';
 import ImageBox from '@comp/image-box';
 import CopyIcon from '@svgs/copy-outline.svg';
 import QRCode from '@svgs/qr-code.svg';
@@ -21,12 +21,22 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
     selectAccountDetails,
     handleCopy,
 }) => {
+    const accountType = selectAccountDetails?.accountType
+        ? `${
+              selectAccountDetails.accountType === 'SAVINGS'
+                  ? 'Savings'
+                  : 'Current'
+          } Account`
+        : 'Account type unavailable';
+
     return (
         <View style={styles.np_company_account_wrapper}>
             <TouchableOpacity
-                style={styles.np_account_header}
+                style={styles.np_bank_selector}
                 activeOpacity={0.8}
                 onPress={() => openModal('SELECT_BANK', 'Select Bank')}
+                accessibilityRole="button"
+                accessibilityLabel="Select NinePay bank account"
             >
                 <View style={styles.np_bank_wrapper}>
                     <View style={styles.np_image_box}>
@@ -38,22 +48,24 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                         />
                     </View>
                     <View style={styles.np_bank_details}>
+                        <Text style={styles.np_bank_label}>
+                            DEPOSIT ACCOUNT
+                        </Text>
                         <Text style={styles.np_bank_name}>
-                            {selectAccountDetails?.bankName} {''}
+                            {selectAccountDetails?.bankName ?? 'Select bank'}
                         </Text>
                         <Text style={styles.np_account_type}>
-                            {`${
-                                selectAccountDetails?.accountType === 'SAVINGS'
-                                    ? 'Savings'
-                                    : 'Current'
-                            } Account`}
+                            {accountType}
                         </Text>
                     </View>
                 </View>
-                <DownIcon {...IconProps(18)} fill={colors.np_text} />
+                <View style={styles.np_select_action}>
+                    <Text style={styles.np_select_text}>Change</Text>
+                    <DownIcon {...IconProps(13)} fill={colors.np_primary} />
+                </View>
             </TouchableOpacity>
-            <View style={[styles.np_devider, { marginTop: ms(5) }]} />
-            <View style={styles.np_account_header}>
+            <View style={styles.np_devider} />
+            <View style={styles.np_detail_row}>
                 <View style={styles.np_bank_details}>
                     <Text style={styles.np_account_type}>Account number</Text>
                     <Text style={styles.np_bank_name}>
@@ -70,8 +82,8 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                     <CopyIcon {...IconProps(18)} fill={colors.np_primary} />
                 </TouchableOpacity>
             </View>
-            <View style={[styles.np_devider, { marginTop: ms(5) }]} />
-            <View style={styles.np_account_header}>
+            <View style={styles.np_devider} />
+            <View style={styles.np_detail_row}>
                 <View style={styles.np_bank_details}>
                     <Text style={styles.np_account_type}>IFSC Code</Text>
                     <Text style={styles.np_bank_name}>

@@ -1,11 +1,12 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import { colors, IconProps } from '@theme';
 import { ProfileMenuStyles as styles } from './styles';
-import RightIcon from '@svgs/angle-right.svg';
 import { AccountMenuItem, ProfileMenuProps } from '../../model/profile.model';
 import { useBiometric } from '@store/biometric/biometric.selector';
 import ToggleSwitch from '@comp/toggle-switch';
+import SectionHeader from '@comp/section-header';
+import RightIcon from '@svgs/angle-right.svg';
 
 const ProfileMenu: React.FC<ProfileMenuProps> = ({
     Data,
@@ -17,10 +18,7 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
 
     return (
         <View>
-            <View style={styles.np_section_heading}>
-                <View style={styles.np_heading_accent} />
-                <Text style={styles.np_profile_details_text}>{title}</Text>
-            </View>
+            <SectionHeader title={title} style={styles.np_section_heading} />
             <View style={styles.np_profile_details}>
                 {Data.map((item: AccountMenuItem) => {
                     const Icon = item?.icon;
@@ -65,7 +63,7 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
                                 )}
                             </TouchableOpacity>
                             {item?.isLine && (
-                                <View style={[styles.np_profile_line]} />
+                                <View style={styles.np_profile_line} />
                             )}
                         </View>
                     );

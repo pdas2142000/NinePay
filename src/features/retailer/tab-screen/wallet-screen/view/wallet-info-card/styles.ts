@@ -3,7 +3,7 @@ import { colors, fonts, ms } from '@theme';
 
 export const WalletInfoCardStyle = StyleSheet.create({
     np_wallet_card_container: {
-        marginTop: ms(16),
+        marginTop: 0,
     },
     np_wallet_title_box: {
         gap: ms(5),
@@ -32,20 +32,16 @@ export const WalletInfoCardStyle = StyleSheet.create({
     },
 
     np_action_card: {
-        borderRadius: ms(13),
+        minHeight: ms(68),
+        borderRadius: ms(15),
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'center',
-        padding: ms(10),
+        padding: ms(11),
         overflow: 'hidden',
-        shadowColor: colors.np_primary,
-        shadowOffset: {
-            width: 0,
-            height: 8,
-        },
-        shadowOpacity: 0.35,
-        shadowRadius: 12,
-        elevation: 8,
+        backgroundColor: colors.np_white,
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
     },
     np_action_circle1: {
         position: 'absolute',
@@ -54,7 +50,7 @@ export const WalletInfoCardStyle = StyleSheet.create({
         borderRadius: ms(90),
         top: -35,
         right: -25,
-        backgroundColor: 'rgba(255,255,255,0.08)',
+        backgroundColor: colors.np_primary + '05',
     },
     np_action_circle2: {
         position: 'absolute',
@@ -63,31 +59,31 @@ export const WalletInfoCardStyle = StyleSheet.create({
         borderRadius: ms(70),
         bottom: -30,
         left: -25,
-        backgroundColor: 'rgba(255,255,255,0.06)',
+        backgroundColor: colors.np_primary + '04',
     },
     np_action_icon: {
         width: ms(35),
         height: ms(35),
-        borderRadius: ms(23),
-        backgroundColor: 'rgba(255,255,255,0.17)',
+        borderRadius: ms(11),
+        backgroundColor: colors.np_primary + '08',
         justifyContent: 'center',
         alignItems: 'center',
         borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.15)',
+        borderColor: colors.np_primary + '0D',
     },
     np_action_title_box: {
         flex: 1,
         marginLeft: ms(10),
     },
     np_action_title: {
-        color: colors.np_white,
+        color: colors.np_text,
         fontFamily: fonts.Font_600,
         fontSize: ms(13),
     },
     np_action_subtext: {
-        color: colors.np_white + 'CC',
-        fontFamily: fonts.Font_600,
-        fontSize: ms(10),
+        color: colors.np_text + '73',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(9),
     },
 
     // Balance summary
@@ -95,25 +91,20 @@ export const WalletInfoCardStyle = StyleSheet.create({
         marginTop: ms(16),
         backgroundColor: colors.np_white,
         borderRadius: ms(15),
-        paddingVertical: ms(7),
-        paddingHorizontal: ms(12),
-        boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.12)',
+        padding: ms(14),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
     },
 
     np_summary_header: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
         alignItems: 'center',
+        gap: ms(8),
         marginBottom: ms(10),
     },
     np_summary_container: {
         gap: ms(13),
-    },
-
-    np_summary_title: {
-        fontSize: ms(14),
-        fontFamily: fonts.Font_600,
-        color: colors.np_text,
     },
 
     np_summary_row: {

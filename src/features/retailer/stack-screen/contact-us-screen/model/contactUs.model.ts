@@ -3,7 +3,7 @@ export interface ContactOptionType {
     title: string;
     value: string;
     action: string;
-    Icon: React.ComponentType<SVGElement>;
+    Icon: React.ComponentType<React.SVGProps<SVGSVGElement>>;
     size: number;
 }
 

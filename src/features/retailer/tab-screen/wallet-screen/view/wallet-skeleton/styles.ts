@@ -1,98 +1,130 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from 'react-native';
+import { colors, ms } from '@theme';
 
 export const WalletSkeletonStyles = StyleSheet.create({
     container: {
-        padding: 16,
-        backgroundColor: '#FFF',
+        paddingHorizontal: ms(16),
+        paddingBottom: ms(28),
+        backgroundColor: colors.np_white,
     },
-
     walletCard: {
-        borderWidth: 1,
-        borderColor: '#EAEAEA',
-        borderRadius: 24,
-        padding: 16,
-    },
-
-    topRow: {
+        height: ms(160),
+        marginTop: 0,
+        paddingHorizontal: ms(18),
         flexDirection: 'row',
-        justifyContent: 'space-between',
         alignItems: 'center',
+        borderRadius: ms(15),
+        backgroundColor: colors.np_primary + '12',
     },
-
+    balanceCopy: {
+        flex: 1,
+    },
     amountSkeleton: {
-        alignSelf: 'center',
-        marginTop: 24,
+        marginTop: ms(7),
     },
-
-    reservedAmountSkeleton: {
-        alignSelf: 'center',
-        marginTop: 16,
+    activeSkeleton: {
+        marginTop: ms(14),
     },
-
     actionRow: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginTop: 24,
+        gap: ms(12),
+        marginTop: ms(16),
     },
-
-    actionItem: {
-        alignItems: 'center',
-    },
-
-    actionLabel: {
-        marginTop: 8,
-    },
-
-    balanceContainer: {
+    actionCard: {
+        flex: 1,
+        minHeight: ms(68),
+        padding: ms(11),
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginTop: 20,
-    },
-
-    balanceCard: {
-        width: '48%',
+        alignItems: 'center',
+        borderRadius: ms(15),
         borderWidth: 1,
-        borderColor: '#EAEAEA',
-        borderRadius: 20,
-        padding: 16,
+        borderColor: colors.np_primary + '12',
     },
-
-    balanceTitle: {
-        marginTop: 18,
+    actionCopy: {
+        marginLeft: ms(10),
     },
-
-    balanceAmount: {
-        marginTop: 16,
+    actionSubtext: {
+        marginTop: ms(5),
     },
-
+    summaryCard: {
+        marginTop: ms(16),
+        padding: ms(14),
+        gap: ms(12),
+        borderRadius: ms(15),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+    },
+    sectionHeading: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(8),
+    },
+    headingCopy: {
+        gap: ms(4),
+    },
+    summaryRow: {
+        flexDirection: 'row',
+        gap: ms(6),
+    },
+    summaryAmountCard: {
+        width: '49%',
+        padding: ms(8),
+        flexDirection: 'row',
+        alignItems: 'center',
+        borderRadius: ms(13),
+        backgroundColor: colors.np_primary + '08',
+    },
+    summaryCopy: {
+        marginLeft: ms(7),
+    },
+    summaryValue: {
+        marginTop: ms(5),
+    },
+    historyCard: {
+        minHeight: ms(70),
+        marginTop: ms(18),
+        paddingHorizontal: ms(12),
+        flexDirection: 'row',
+        alignItems: 'center',
+        borderRadius: ms(16),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+    },
+    historyCopy: {
+        flex: 1,
+        marginLeft: ms(10),
+    },
+    historyText: {
+        marginTop: ms(5),
+    },
     transactionHeader: {
-        marginTop: 24,
-        marginBottom: 12,
+        marginTop: ms(22),
+        marginBottom: ms(12),
         flexDirection: 'row',
-        justifyContent: 'space-between',
         alignItems: 'center',
+        justifyContent: 'space-between',
     },
-
+    transactionsList: {
+        gap: ms(12),
+    },
     transactionItem: {
+        minHeight: ms(68),
+        paddingHorizontal: ms(11),
         flexDirection: 'row',
         alignItems: 'center',
         borderWidth: 1,
-        borderColor: '#EAEAEA',
-        borderRadius: 16,
-        padding: 14,
-        marginBottom: 12,
+        borderColor: colors.np_primary + '10',
+        borderRadius: ms(15),
     },
-
     transactionContent: {
         flex: 1,
-        marginLeft: 12,
+        marginLeft: ms(10),
     },
-
     transactionSubText: {
-        marginTop: 8,
+        marginTop: ms(6),
     },
-
     transactionRight: {
         alignItems: 'flex-end',
+        gap: ms(6),
     },
-})
+});

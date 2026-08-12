@@ -7,7 +7,7 @@ import { WalletScreenStyles as styles } from './styles';
 import useWalletInfoViewModel from '../viewmodel/useWalletInfoViewModel';
 import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
 import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
-import { colors } from '@theme';
+import { colors, IconProps } from '@theme';
 import Transactions from './transactions/Transactions';
 import { navigate } from '@navigation/navigationService';
 
@@ -15,11 +15,11 @@ import { navigate } from '@navigation/navigationService';
 import { ContentLayout } from '@layout';
 import AppFooter from '@comp/app-footer';
 import InternalError from '@comp/internal-error';
-import InfoBanner from '@comp/info-banner';
 
 /**Icons */
 import WalletIcon from '@svgs/wallet.svg';
 import WalletInfoCard from './wallet-info-card/WalletInfoCard';
+import ActionListCard from '@comp/action-list-card';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
@@ -60,17 +60,18 @@ const WalletScreen: React.FC = () => {
                     <View style={styles.np_content}>
                         <WalletInfoCard />
                         <View style={styles.np_info_box}>
-                            <InfoBanner
-                                {...{
-                                    isDesignParttenTwo: true,
-                                    title: 'View all wallet credits and debits.',
-                                    bannerColor: colors.np_primary,
-                                    Icon: WalletIcon,
-                                    iconSize: 20,
-                                    onClickBanner: () => {
-                                        navigate('WalletHistoryScreen');
-                                    },
-                                }}
+                            <ActionListCard
+                                title="Wallet History"
+                                subtitle="View all wallet credits and debits"
+                                onPress={() => navigate('WalletHistoryScreen')}
+                                accessibilityLabel="Open wallet history"
+                                leading={
+                                    <WalletIcon
+                                        {...IconProps(19)}
+                                        fill={colors.np_primary}
+                                    />
+                                }
+                                showChevron
                             />
                         </View>
                         <Transactions

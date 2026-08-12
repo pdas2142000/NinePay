@@ -8,38 +8,7 @@ export const HelpCenterStyles = StyleSheet.create({
         paddingBottom: ms(28),
     },
     np_header_box: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(9),
-    },
-    np_heading_accent: {
-        width: ms(4),
-        height: ms(32),
-        borderRadius: ms(100),
-        backgroundColor: colors.np_primary,
-    },
-    np_heading_copy: {
-        flex: 1,
-        minWidth: 0,
-    },
-    np_heading_title_row: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: ms(8),
-    },
-    np_text_header: {
-        flexShrink: 1,
-        fontSize: ms(14),
-        fontFamily: fonts.Font_600,
-        color: colors.np_text,
-    },
-    np_text_sub_header: {
-        marginTop: ms(2),
-        fontSize: ms(10),
-        fontFamily: fonts.Font_500,
-        color: colors.np_text + '80',
-        lineHeight: ms(14),
+        marginBottom: ms(2),
     },
     np_step_badge: {
         paddingHorizontal: ms(8),

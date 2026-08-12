@@ -9,6 +9,7 @@ import { DetailsScreenStyles as styles } from '../styles';
 import { colors, IconProps, ms } from '@theme';
 import { formatDate, formatText } from '@utils';
 import { ShopDetailsProps } from '../../model/details.model';
+import SectionHeader from '@comp/section-header';
 
 /**Icon */
 import EyeIcon from '@svgs/eye.svg';
@@ -26,17 +27,11 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
 
     return (
         <>
-            <View style={styles.np_section_heading}>
-                <View style={styles.np_heading_accent} />
-                <View>
-                    <Text style={styles.np_section_title}>
-                        Shop Information
-                    </Text>
-                    <Text style={styles.np_section_caption}>
-                        Your registered business details
-                    </Text>
-                </View>
-            </View>
+            <SectionHeader
+                title="Shop Information"
+                subtitle="Your registered business details"
+                style={styles.np_section_heading}
+            />
             <View style={styles.np_document_review}>
                 <View style={styles.np_document_view}>
                     {WalletInfo &&
@@ -105,17 +100,11 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                 />
             </View>
             <View style={styles.np_documents_section}>
-                <View style={styles.np_section_heading}>
-                    <View style={styles.np_heading_accent} />
-                    <View>
-                        <Text style={styles.np_section_title}>
-                            Shop Documents
-                        </Text>
-                        <Text style={styles.np_section_caption}>
-                            Tap a document to preview
-                        </Text>
-                    </View>
-                </View>
+                <SectionHeader
+                    title="Shop Documents"
+                    subtitle="Tap a document to preview"
+                    style={styles.np_section_heading}
+                />
                 <View style={[styles.np_document_review]}>
                     {WalletInfo?.documents?.map((item, index) => {
                         return (

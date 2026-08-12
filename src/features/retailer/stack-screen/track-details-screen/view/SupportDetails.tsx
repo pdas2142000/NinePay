@@ -5,6 +5,7 @@ import { formatDate, formatText } from '@utils';
 import { TrackDetailsScreenStyles as styles } from './styles';
 import PulseButton from '@comp/pulse-button';
 import { SupportDetailsProps } from '../model/trackDetails.model';
+import SectionHeader from '@comp/section-header';
 
 const SupportDetails: React.FC<SupportDetailsProps> = ({
     supportDetailsData,
@@ -40,17 +41,11 @@ const SupportDetails: React.FC<SupportDetailsProps> = ({
             />
 
             <View style={styles.np_info_container}>
-                <View style={styles.np_header_box}>
-                    <View style={styles.np_heading_accent} />
-                    <View>
-                        <Text style={styles.np_header_text}>
-                            Issue Information
-                        </Text>
-                        <Text style={styles.np_header_caption}>
-                            Request category and description
-                        </Text>
-                    </View>
-                </View>
+                <SectionHeader
+                    title="Issue Information"
+                    subtitle="Request category and description"
+                    style={styles.np_header_box}
+                />
                 <View style={styles.np_wrapper_info_box}>
                     <InfoBox
                         {...{

@@ -5,7 +5,7 @@ import React from 'react';
 /*Local Import*/
 import { WalletScreenStyles as styles } from '../styles';
 import { colors, IconProps } from '@theme';
-import { formatDate, formatWithCommas } from '@utils';
+import { formatDate } from '@utils';
 import { navigate } from '@navigation/navigationService';
 import {
     MergedTransactionType,
@@ -13,13 +13,12 @@ import {
 } from '../../model/wallet.model';
 
 /**Components */
-import ListHeader from '@comp/list-header';
 import LoaderBox from '@comp/loader-box';
 import NotFound from '@comp/not-found';
 import DataStateWrapper from '@comp/view-state';
 import { AnimatedFlatList } from '@comp/animated-list';
-import ListItem from '@comp/list-item';
-import ListItemData from '@comp/list-item-data';
+import SectionHeader from '@comp/section-header';
+import ActionListCard from '@comp/action-list-card';
 
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
@@ -65,18 +64,20 @@ const Transactions: React.FC<TransactionsProps> = ({
     return (
         <>
             <View style={styles.np_transactions_box}>
-                <ListHeader
-                    {...{
-                        title: 'Recent Activities',
-                        subTitle: `You have ${totalListItemCount} transactions`,
-                        onClick: () => {
-                            navigate('TrackRequestSingleScreen', {
-                                header: 'Recharge Request',
-                                type: 'RECHARGE',
-                            });
-                        },
-                        isRightView: transactions.length > 5,
-                    }}
+                <SectionHeader
+                    title="Recent Activities"
+                    subtitle={`${totalListItemCount} ${
+                        totalListItemCount === 1
+                            ? 'transaction'
+                            : 'transactions'
+                    }`}
+                    showAction={transactions.length > 5}
+                    onActionPress={() =>
+                        navigate('TrackRequestSingleScreen', {
+                            header: 'Recharge Request',
+                            type: 'RECHARGE',
+                        })
+                    }
                 />
             </View>
             <DataStateWrapper
@@ -107,41 +108,37 @@ const Transactions: React.FC<TransactionsProps> = ({
                             getTransactionAppearance(status);
 
                         return (
-                            <ListItem
-                                {...{
-                                    onPress: () => {
-                                        navigate('TrackDetailsScreen', {
-                                            id:
-                                                item.rechargeRequestId ??
-                                                item.orderId,
-                                            type: 'RECHARGE',
-                                            headerType: item.orderId
-                                                ? 'online'
-                                                : 'manual',
-                                        });
-                                    },
-                                    data: item,
-                                    isLeftBoxShow: true,
-                                    isIconShow: true,
-                                    BoxIcon: Icon,
-                                    iconColor: color,
-                                    iconSize,
-                                }}
-                            >
-                                <ListItemData
-                                    {...{
-                                        title:
-                                            item.orderId ??
-                                            item.customeRechargeRequestId ??
-                                            'N/A',
-                                        description: formatDate(
-                                            item.createdAt,
-                                            'Do MMM YYYY, h:mm A',
-                                        ),
-                                        lineNo: 1,
-                                        type: 'history',
-                                    }}
-                                >
+                            <ActionListCard
+                                title={
+                                    item.orderId ??
+                                    item.customeRechargeRequestId ??
+                                    'N/A'
+                                }
+                                subtitle={formatDate(
+                                    item.createdAt,
+                                    'Do MMM YYYY, h:mm A',
+                                )}
+                                onPress={() =>
+                                    navigate('TrackDetailsScreen', {
+                                        id:
+                                            item.rechargeRequestId ??
+                                            item.orderId,
+                                        type: 'RECHARGE',
+                                        headerType: item.orderId
+                                            ? 'online'
+                                            : 'manual',
+                                    })
+                                }
+                                accessibilityLabel="Open transaction details"
+                                leadingStyle={{ backgroundColor: color + '0A' }}
+                                leading={
+                                    <Icon
+                                        {...IconProps(iconSize)}
+                                        fill={color}
+                                    />
+                                }
+                                titleProps={{ ellipsizeMode: 'middle' }}
+                                trailing={
                                     <View style={styles.np_list_right_box}>
                                         <RupeeIcon
                                             {...IconProps(10.5)}
@@ -153,15 +150,15 @@ const Transactions: React.FC<TransactionsProps> = ({
                                                 { color },
                                             ]}
                                         >
-                                            {formatWithCommas(item.amount ?? 0)}
+                                            {item.amount ?? 0}
                                         </Text>
                                     </View>
-                                </ListItemData>
-                            </ListItem>
+                                }
+                            />
                         );
                     }}
                     scrollEnabled={false}
-                    itemSpacing={15}
+                    itemSpacing={12}
                 />
             </DataStateWrapper>
         </>

@@ -1,101 +1,120 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
+
 import { Skeleton } from '@comp/skeleton';
 import { WalletSkeletonStyles as styles } from './styles';
 
-const WalletSkeleton = () => {
-    return (
-        <ScrollView
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.container}
-        >
-            {/* Main Wallet Card */}
-            <View style={styles.walletCard}>
-                <View style={styles.topRow}>
-                    <Skeleton width={130} height={28} borderRadius={14} />
-                    <Skeleton width={32} height={32} borderRadius={16} />
-                </View>
+const WalletSkeleton = () => (
+    <View style={styles.container}>
+        <View style={styles.walletCard}>
+            <View style={styles.balanceCopy}>
+                <Skeleton width={126} height={14} borderRadius={5} />
                 <Skeleton
-                    width={180}
-                    height={42}
+                    width={166}
+                    height={36}
                     borderRadius={8}
                     style={styles.amountSkeleton}
                 />
                 <Skeleton
-                    width={170}
-                    height={30}
+                    width={70}
+                    height={24}
                     borderRadius={20}
-                    style={styles.reservedAmountSkeleton}
+                    style={styles.activeSkeleton}
                 />
-                <View style={styles.actionRow}>
-                    {[1, 2, 3, 4].map((item) => (
-                        <View key={item} style={styles.actionItem}>
-                            <Skeleton
-                                width={75}
-                                height={75}
-                                borderRadius={18}
-                            />
-                            <Skeleton
-                                width={45}
-                                height={12}
-                                borderRadius={6}
-                                style={styles.actionLabel}
-                            />
-                        </View>
-                    ))}
+            </View>
+            <Skeleton width={108} height={108} borderRadius={28} />
+        </View>
+
+        <View style={styles.actionRow}>
+            {[1, 2].map((item) => (
+                <View key={item} style={styles.actionCard}>
+                    <Skeleton width={35} height={35} borderRadius={11} />
+                    <View style={styles.actionCopy}>
+                        <Skeleton width={68} height={13} borderRadius={5} />
+                        <Skeleton
+                            width={82}
+                            height={9}
+                            borderRadius={4}
+                            style={styles.actionSubtext}
+                        />
+                    </View>
+                </View>
+            ))}
+        </View>
+
+        <View style={styles.summaryCard}>
+            <View style={styles.sectionHeading}>
+                <Skeleton width={4} height={28} borderRadius={100} />
+                <View style={styles.headingCopy}>
+                    <Skeleton width={112} height={14} borderRadius={5} />
+                    <Skeleton width={138} height={9} borderRadius={4} />
                 </View>
             </View>
-            {/* Balance Cards */}
-            <View style={styles.balanceContainer}>
+            <View style={styles.summaryRow}>
                 {[1, 2].map((item) => (
-                    <View key={item} style={styles.balanceCard}>
-                        <Skeleton width={42} height={42} borderRadius={12} />
-                        <Skeleton
-                            width={120}
-                            height={20}
-                            borderRadius={10}
-                            style={styles.balanceTitle}
-                        />
-                        <Skeleton
-                            width={90}
-                            height={30}
-                            borderRadius={8}
-                            style={styles.balanceAmount}
-                        />
+                    <View key={item} style={styles.summaryAmountCard}>
+                        <Skeleton width={35} height={35} borderRadius={18} />
+                        <View style={styles.summaryCopy}>
+                            <Skeleton width={68} height={9} borderRadius={4} />
+                            <Skeleton
+                                width={58}
+                                height={14}
+                                borderRadius={5}
+                                style={styles.summaryValue}
+                            />
+                        </View>
                     </View>
                 ))}
             </View>
-            {/* Recent Transactions Header */}
-            <View style={styles.transactionHeader}>
-                <Skeleton width={180} height={24} borderRadius={6} />
-                <Skeleton width={70} height={24} borderRadius={12} />
+            <Skeleton width="100%" height={36} borderRadius={12} />
+        </View>
+
+        <View style={styles.historyCard}>
+            <Skeleton width={40} height={40} borderRadius={12} />
+            <View style={styles.historyCopy}>
+                <Skeleton width={92} height={12} borderRadius={5} />
+                <Skeleton
+                    width={156}
+                    height={9}
+                    borderRadius={4}
+                    style={styles.historyText}
+                />
             </View>
-            {/* Transactions */}
+            <Skeleton width={28} height={28} borderRadius={10} />
+        </View>
+
+        <View style={styles.transactionHeader}>
+            <View style={styles.sectionHeading}>
+                <Skeleton width={4} height={28} borderRadius={100} />
+                <View style={styles.headingCopy}>
+                    <Skeleton width={108} height={14} borderRadius={5} />
+                    <Skeleton width={78} height={9} borderRadius={4} />
+                </View>
+            </View>
+            <Skeleton width={58} height={25} borderRadius={20} />
+        </View>
+
+        <View style={styles.transactionsList}>
             {[1, 2, 3, 4].map((item) => (
                 <View key={item} style={styles.transactionItem}>
-                    <Skeleton width={48} height={48} borderRadius={12} />
+                    <Skeleton width={40} height={40} borderRadius={12} />
                     <View style={styles.transactionContent}>
-                        <Skeleton width={120} height={18} borderRadius={4} />
+                        <Skeleton width="62%" height={12} borderRadius={5} />
                         <Skeleton
-                            width={90}
-                            height={14}
+                            width={102}
+                            height={9}
                             borderRadius={4}
                             style={styles.transactionSubText}
                         />
                     </View>
                     <View style={styles.transactionRight}>
-                        <Skeleton width={70} height={18} borderRadius={4} />
-                        <Skeleton
-                            width={90}
-                            height={14}
-                            borderRadius={4}
-                            style={styles.transactionSubText}
-                        />
+                        <Skeleton width={62} height={14} borderRadius={5} />
+                        <Skeleton width={24} height={24} borderRadius={8} />
                     </View>
                 </View>
             ))}
-        </ScrollView>
-    );
-};
+        </View>
+    </View>
+);
 
 export default WalletSkeleton;

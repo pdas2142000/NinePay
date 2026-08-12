@@ -8,6 +8,7 @@ import { DetailsScreenStyles as styles } from '../styles';
 import { IconProps, colors, ms } from '@theme';
 import { dateFormatter, formatText } from '@utils';
 import { PersonalDetailsProps } from '../../model/details.model';
+import SectionHeader from '@comp/section-header';
 
 /**Icon */
 import { userInfo } from '../helper';
@@ -19,17 +20,11 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
 
     return (
         <>
-            <View style={styles.np_section_heading}>
-                <View style={styles.np_heading_accent} />
-                <View>
-                    <Text style={styles.np_section_title}>
-                        Personal Information
-                    </Text>
-                    <Text style={styles.np_section_caption}>
-                        Your registered account details
-                    </Text>
-                </View>
-            </View>
+            <SectionHeader
+                title="Personal Information"
+                subtitle="Your registered account details"
+                style={styles.np_section_heading}
+            />
             <View style={styles.np_document_review}>
                 <View style={styles.np_document_view}>
                     {userResponseData &&

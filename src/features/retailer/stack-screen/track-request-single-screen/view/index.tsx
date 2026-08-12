@@ -8,10 +8,9 @@ import TicketListSkeleton from '../../track-request-screen/view/ticket-request-s
 import NotFound from '@comp/not-found';
 import InternalError from '@comp/internal-error';
 import { RequestTabType } from '../model/trackRequestSingle.model';
-import { Text, TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import { navigate } from '@navigation/navigationService';
-import { colors, IconProps } from '@theme';
-import RightIcon from '@svgs/angle-right.svg';
+import SectionHeader from '@comp/section-header';
 
 const TrackRequestSingleScreen: React.FC = () => {
     const {
@@ -62,35 +61,16 @@ const TrackRequestSingleScreen: React.FC = () => {
         return (
             <View style={{ marginTop }}>
                 <View style={styles.np_recharge_header_box}>
-                    <View style={styles.np_heading_accent} />
-                    <View style={styles.np_heading_copy}>
-                        <Text style={styles.np_section_title}>{title}</Text>
-                        <Text style={styles.np_section_caption}>
-                            {data.length}{' '}
-                            {data.length === 1 ? 'transaction' : 'transactions'}
-                        </Text>
-                    </View>
-                    {data.length > 5 && (
-                        <TouchableOpacity
-                            activeOpacity={0.7}
-                            style={styles.np_view_all_button}
-                            onPress={() =>
-                                navigate('TopupListScreen', {
-                                    type: headerType,
-                                })
-                            }
-                            accessibilityRole="button"
-                            accessibilityLabel={`View all ${title}`}
-                        >
-                            <Text style={styles.np_view_all_text}>
-                                View All
-                            </Text>
-                            <RightIcon
-                                {...IconProps(13)}
-                                fill={colors.np_primary}
-                            />
-                        </TouchableOpacity>
-                    )}
+                    <SectionHeader
+                        title={title}
+                        subtitle={`${data.length} ${
+                            data.length === 1 ? 'transaction' : 'transactions'
+                        }`}
+                        showAction={data.length > 5}
+                        onActionPress={() =>
+                            navigate('TopupListScreen', { type: headerType })
+                        }
+                    />
                 </View>
                 <DataStateWrapper
                     isLoading={loading}

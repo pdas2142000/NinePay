@@ -5,6 +5,7 @@ import PulseButton from '@comp/pulse-button';
 import { formatDate, formatWithCommas, getStatusText } from '@utils';
 import InfoBox from '@comp/info-box';
 import { RechargeDetailsProps } from '../model/trackDetails.model';
+import SectionHeader from '@comp/section-header';
 
 const RechargeDetails: React.FC<RechargeDetailsProps> = ({
     getStatusColor,
@@ -40,17 +41,11 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
             </View>
 
             <View style={styles.np_info_container}>
-                <View style={styles.np_header_box}>
-                    <View style={styles.np_heading_accent} />
-                    <View>
-                        <Text style={styles.np_header_text}>
-                            Recharge Information
-                        </Text>
-                        <Text style={styles.np_header_caption}>
-                            Transaction and payment details
-                        </Text>
-                    </View>
-                </View>
+                <SectionHeader
+                    title="Recharge Information"
+                    subtitle="Transaction and payment details"
+                    style={styles.np_header_box}
+                />
                 <InfoBox
                     {...{
                         title: type ? 'Recharge Request ID' : 'Transaction ID',
@@ -92,17 +87,11 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
             </View>
             {headerType === 'manual' && (
                 <View style={styles.np_info_container}>
-                    <View style={styles.np_header_box}>
-                        <View style={styles.np_heading_accent} />
-                        <View>
-                            <Text style={styles.np_header_text}>
-                                Bank Information
-                            </Text>
-                            <Text style={styles.np_header_caption}>
-                                Destination account details
-                            </Text>
-                        </View>
-                    </View>
+                    <SectionHeader
+                        title="Bank Information"
+                        subtitle="Destination account details"
+                        style={styles.np_header_box}
+                    />
                     <InfoBox
                         {...{
                             title: 'Bank Name',

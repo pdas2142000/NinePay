@@ -20,27 +20,7 @@ export const TrackDetailsScreenStyles = StyleSheet.create({
         boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
     },
     np_header_box: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(8),
         marginBottom: ms(2),
-    },
-    np_heading_accent: {
-        width: ms(4),
-        height: ms(30),
-        borderRadius: ms(100),
-        backgroundColor: colors.np_primary,
-    },
-    np_header_text: {
-        color: colors.np_text,
-        fontFamily: fonts.Font_600,
-        fontSize: ms(13),
-    },
-    np_header_caption: {
-        marginTop: ms(1),
-        color: colors.np_text + '73',
-        fontFamily: fonts.Font_500,
-        fontSize: ms(9),
     },
     np_no_attachment: {
         backgroundColor: colors.np_primary + '05',

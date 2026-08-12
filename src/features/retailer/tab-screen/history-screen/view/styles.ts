@@ -1,34 +1,19 @@
 import { StyleSheet } from 'react-native';
-import { colors, fonts, ms } from '@theme';
+
+import { ms } from '@theme';
 
 export const HistoryScreenStyles = StyleSheet.create({
-    np_text: {},
     np_content_container: {
         paddingHorizontal: ms(16),
-        marginTop: ms(15),
+        paddingTop: ms(16),
+        paddingBottom: ms(28),
+    },
+    np_section_heading: {
+        marginTop: ms(24),
+        marginBottom: ms(12),
     },
     np_content_wrapper: {
-        flex: 1,
-        gap: ms(10),
-    },
-    np_list_item_box: {
-        flex: 1,
-        justifyContent: 'space-between',
-        flexDirection: 'row',
-        alignItems: 'center',
-        flexShrink: 1,
-    },
-    np_file_name_box: {
-        flexShrink: 1,
-    },
-    np_file_name_text: {
-        fontFamily: fonts.Font_600,
-        fontSize: ms(14),
-        color: colors.np_text,
-    },
-    np_file_size_text: {
-        fontFamily: fonts.Font_500,
-        fontSize: ms(12),
-        color: colors.np_text + '80',
+        gap: ms(12),
+        marginBottom: ms(24),
     },
 });

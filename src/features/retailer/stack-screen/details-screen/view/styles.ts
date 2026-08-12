@@ -11,27 +11,7 @@ export const DetailsScreenStyles = StyleSheet.create({
         padding: ms(10),
     },
     np_section_heading: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(8),
         marginBottom: ms(12),
-    },
-    np_heading_accent: {
-        width: ms(4),
-        height: ms(28),
-        borderRadius: ms(100),
-        backgroundColor: colors.np_primary,
-    },
-    np_section_title: {
-        color: colors.np_text,
-        fontFamily: fonts.Font_600,
-        fontSize: ms(14),
-    },
-    np_section_caption: {
-        marginTop: ms(1),
-        color: colors.np_text + '80',
-        fontFamily: fonts.Font_500,
-        fontSize: ms(9),
     },
     np_documents_section: {
         marginTop: ms(24),

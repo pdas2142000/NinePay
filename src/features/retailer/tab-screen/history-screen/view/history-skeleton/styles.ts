@@ -1,34 +1,38 @@
 import { StyleSheet } from 'react-native';
 
+import { colors, ms } from '@theme';
+
 export const HistorySkeletonStyles = StyleSheet.create({
     container: {
-        paddingVertical: 8,
-        backgroundColor: '#FFFFFF',
         flex: 1,
     },
-
-    card: {
+    heading: {
+        marginTop: ms(24),
+        marginBottom: ms(12),
         flexDirection: 'row',
         alignItems: 'center',
-        paddingHorizontal: 12,
-        paddingVertical: 14,
-        borderRadius: 18,
-        backgroundColor: '#FFFFFF',
+        gap: ms(8),
+    },
+    headingCopy: {
+        gap: ms(4),
+    },
+    list: {
+        gap: ms(12),
+    },
+    card: {
+        minHeight: ms(72),
+        paddingHorizontal: ms(12),
+        paddingVertical: ms(11),
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(11),
+        borderRadius: ms(16),
+        backgroundColor: colors.np_white,
         borderWidth: 1,
-        borderColor: '#F0F0F0',
-        marginBottom: 14,
+        borderColor: colors.np_primary + '0D',
     },
-
-    content: {
+    cardCopy: {
         flex: 1,
-        marginLeft: 12,
-    },
-
-    rightContent: {
-        alignItems: 'flex-end',
-    },
-
-    subText: {
-        marginTop: 8,
+        gap: ms(7),
     },
 });

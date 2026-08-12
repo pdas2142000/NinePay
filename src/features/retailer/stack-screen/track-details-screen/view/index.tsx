@@ -16,6 +16,7 @@ import { listItemDataProps } from '../model/trackDetails.model';
 import RightIcon from '@svgs/angle-right.svg';
 import RechargeDetails from './RechargeDetails';
 import SupportDetails from './SupportDetails';
+import SectionHeader from '@comp/section-header';
 
 const TrackDetailsScreen: React.FC = () => {
     const {
@@ -94,17 +95,11 @@ const TrackDetailsScreen: React.FC = () => {
 
                         {headerType !== 'online' && (
                             <View style={styles.np_info_container}>
-                                <View style={styles.np_header_box}>
-                                    <View style={styles.np_heading_accent} />
-                                    <View>
-                                        <Text style={styles.np_header_text}>
-                                            Attachments
-                                        </Text>
-                                        <Text style={styles.np_header_caption}>
-                                            Tap a file to preview
-                                        </Text>
-                                    </View>
-                                </View>
+                                <SectionHeader
+                                    title="Attachments"
+                                    subtitle="Tap a file to preview"
+                                    style={styles.np_header_box}
+                                />
                                 {displayedAttachments.length === 0 ? (
                                     <View style={styles.np_no_attachment}>
                                         <View

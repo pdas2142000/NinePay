@@ -14,13 +14,11 @@ import InfoIcon from '@svgs/info.svg';
 import WalletBalance from '@svgs/wallet/payout-balance.svg';
 import LockIcon from '@svgs/lock.svg';
 
-/**Library */
-import LinearGradient from 'react-native-linear-gradient';
-
 /**Components */
 import { useToast } from '@store/toast/toast.selector';
 import { useWallet } from '@store/wallet/wallet.selector';
 import WalletBanner from '@comp/wallet-banner';
+import SectionHeader from '@comp/section-header';
 
 /**Main Export */
 const WalletInfoCard: React.FC = () => {
@@ -46,24 +44,14 @@ const WalletInfoCard: React.FC = () => {
                         navigate('AddMoneyOptionsScreen');
                     }}
                 >
-                    <LinearGradient
-                        colors={[
-                            colors.np_primary_dark,
-                            colors.np_primary,
-                            colors.np_secondary,
-                        ]}
-                        locations={[0, 0.55, 1]}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 1 }}
-                        style={styles.np_action_card}
-                    >
+                    <View style={styles.np_action_card}>
                         <View style={styles.np_action_circle1} />
                         <View style={styles.np_action_circle2} />
 
                         <View style={styles.np_action_icon}>
                             <AddIcon
                                 {...IconProps(20)}
-                                fill={colors.np_white}
+                                fill={colors.np_primary}
                             />
                         </View>
                         <View style={styles.np_action_title_box}>
@@ -74,7 +62,7 @@ const WalletInfoCard: React.FC = () => {
                                 Add funds to wallet
                             </Text>
                         </View>
-                    </LinearGradient>
+                    </View>
                 </TouchableOpacity>
 
                 {/* Withdraw Money */}
@@ -85,24 +73,14 @@ const WalletInfoCard: React.FC = () => {
                         showToast('info', 'Work in progress');
                     }}
                 >
-                    <LinearGradient
-                        colors={[
-                            colors.np_primary_dark,
-                            colors.np_primary,
-                            colors.np_secondary,
-                        ]}
-                        locations={[0, 0.55, 1]}
-                        start={{ x: 0, y: 0 }}
-                        end={{ x: 1, y: 1 }}
-                        style={styles.np_action_card}
-                    >
+                    <View style={styles.np_action_card}>
                         <View style={styles.np_action_circle1} />
                         <View style={styles.np_action_circle2} />
 
                         <View style={styles.np_action_icon}>
                             <WithdrawIcon
                                 {...IconProps(20)}
-                                fill={colors.np_white}
+                                fill={colors.np_orange}
                             />
                         </View>
 
@@ -112,15 +90,17 @@ const WalletInfoCard: React.FC = () => {
                                 Transfer to bank
                             </Text>
                         </View>
-                    </LinearGradient>
+                    </View>
                 </TouchableOpacity>
             </View>
 
             {/* Balance Summary */}
             <View style={styles.np_summary_card}>
-                <View style={styles.np_summary_header}>
-                    <Text style={styles.np_summary_title}>Balance Summary</Text>
-                </View>
+                <SectionHeader
+                    title="Balance Summary"
+                    subtitle="Available and reserved funds"
+                    style={styles.np_summary_header}
+                />
                 <View style={styles.np_summary_container}>
                     <View style={styles.np_summary_row}>
                         <View style={styles.np_summary_amount_card}>

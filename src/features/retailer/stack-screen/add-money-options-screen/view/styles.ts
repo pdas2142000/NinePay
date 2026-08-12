@@ -4,14 +4,18 @@ import { colors, fonts, ms } from '@theme';
 export const AddMoneyOptionsStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
+        paddingBottom: ms(28),
     },
     np_wallet_options_box: {
-        gap: ms(10),
-        marginTop: ms(18),
+        gap: ms(12),
+        marginTop: ms(22),
+    },
+    np_options_list: {
+        gap: ms(12),
     },
     np_wallet_options_header_box: {
-        marginTop: ms(15),
-        gap: ms(10),
+        marginTop: ms(24),
+        gap: ms(12),
     },
     np_info_list: {
         backgroundColor: colors.np_primary + '08',
@@ -24,17 +28,6 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
     },
-    np_list_left_box: {
-        gap: ms(10),
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flex: 1,
-    },
-    np_list_right_box: {
-        flexShrink: 1,
-        gap: ms(3),
-    },
     np_list_icon_box: {
         width: ms(40),
         height: ms(40),
@@ -45,11 +38,6 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
-    np_list_title: {
-        color: colors.np_text,
-        fontSize: ms(14),
-        fontFamily: fonts.Font_500,
-    },
     np_ac_info: {
         color: colors.np_primary,
         fontSize: ms(14),
@@ -57,8 +45,8 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
     },
     np_list_description: {
         color: colors.np_primary,
-        fontSize: ms(13),
-        fontFamily: fonts.Font_500,
+        fontSize: ms(9),
+        fontFamily: fonts.Font_600,
     },
     np_list_info_box: {
         flexDirection: 'row',
@@ -68,7 +56,8 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
         borderWidth: ms(1),
         borderColor: colors.np_primary + '0D',
         borderRadius: ms(100),
-        paddingHorizontal: ms(5),
+        paddingHorizontal: ms(7),
+        paddingVertical: ms(3),
         alignSelf: 'flex-start',
     },
     np_action_modal: {
@@ -101,14 +90,26 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
     /**Company account design */
     np_company_account_wrapper: {
         borderWidth: ms(1),
-        borderColor: colors.np_primary + '0D',
-        borderRadius: ms(15),
+        borderColor: colors.np_primary + '12',
+        borderRadius: ms(16),
+        backgroundColor: colors.np_white,
+        overflow: 'hidden',
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
     },
-    np_account_header: {
+    np_bank_selector: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: ms(10),
+        padding: ms(12),
+        backgroundColor: colors.np_primary + '04',
+    },
+    np_detail_row: {
+        minHeight: ms(62),
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingHorizontal: ms(14),
+        paddingVertical: ms(10),
     },
     np_image_box: {
         width: ms(50),
@@ -124,6 +125,12 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         textTransform: 'capitalize',
     },
+    np_bank_label: {
+        color: colors.np_primary,
+        fontSize: ms(7.5),
+        fontFamily: fonts.Font_600,
+        letterSpacing: ms(0.35),
+    },
     np_bank_wrapper: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -136,6 +143,24 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
     },
     np_bank_details: {
         gap: ms(1),
+        minWidth: 0,
+        flexShrink: 1,
+    },
+    np_select_action: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(4),
+        paddingHorizontal: ms(8),
+        paddingVertical: ms(5),
+        borderRadius: ms(20),
+        backgroundColor: colors.np_white,
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+    },
+    np_select_text: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(9),
     },
     np_devider: {
         height: ms(1),
@@ -148,13 +173,13 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
         borderWidth: ms(1),
         borderColor: colors.np_primary + '0D',
         backgroundColor: colors.np_primary + '08',
-        borderRadius: ms(15),
+        borderRadius: ms(13),
         margin: ms(10),
         flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'space-evenly',
-        padding: ms(5),
-        height: ms(55),
+        justifyContent: 'space-between',
+        padding: ms(4),
+        minHeight: ms(54),
     },
     np_copy_button: {
         width: ms(35),
@@ -164,24 +189,24 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
         borderRadius: ms(100),
         borderWidth: ms(1),
         borderColor: colors.np_primary + '0D',
-        backgroundColor: colors.np_primary + '08',
+        backgroundColor: colors.np_primary + '06',
     },
 
     np_action_box: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
-        width: '45%',
-        height: '100%',
+        flex: 1,
+        minHeight: ms(44),
         gap: ms(5),
     },
     np_action_title: {
-        fontSize: ms(13),
+        fontSize: ms(11),
         fontFamily: fonts.Font_600,
         color: colors.np_primary,
     },
     np_divider: {
-        height: 40,
+        height: ms(32),
         width: 1,
         backgroundColor: colors.np_primary + '0D',
     },

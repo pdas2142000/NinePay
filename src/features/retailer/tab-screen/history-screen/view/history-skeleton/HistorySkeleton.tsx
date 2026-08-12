@@ -1,47 +1,34 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
+
 import { Skeleton } from '@comp/skeleton';
 import { HistorySkeletonStyles as styles } from './styles';
 
-const HistorySkeleton = () => {
-    return (
-        <ScrollView
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.container}
-        >
-            {/* Cards */}
-            {[1, 2, 3, 4, 5, 6].map((item) => (
+const HistorySkeleton: React.FC = () => (
+    <View style={styles.container}>
+        <Skeleton width="100%" height={106} borderRadius={18} />
+
+        <View style={styles.heading}>
+            <Skeleton width={4} height={28} borderRadius={100} />
+            <View style={styles.headingCopy}>
+                <Skeleton width={112} height={14} borderRadius={4} />
+                <Skeleton width={86} height={9} borderRadius={4} />
+            </View>
+        </View>
+
+        <View style={styles.list}>
+            {[1, 2].map((item) => (
                 <View key={item} style={styles.card}>
-                    {/* Left Icon */}
-                    <Skeleton width={44} height={44} borderRadius={12} />
-
-                    {/* Center */}
-                    <View style={styles.content}>
-                        <Skeleton width={80} height={18} borderRadius={4} />
-
-                        <Skeleton
-                            width={130}
-                            height={14}
-                            borderRadius={4}
-                            style={styles.subText}
-                        />
+                    <Skeleton width={42} height={42} borderRadius={13} />
+                    <View style={styles.cardCopy}>
+                        <Skeleton width={92} height={13} borderRadius={4} />
+                        <Skeleton width={156} height={10} borderRadius={4} />
                     </View>
-
-                    {/* Right */}
-                    <View style={styles.rightContent}>
-                        <Skeleton width={70} height={20} borderRadius={4} />
-
-                        <Skeleton
-                            width={110}
-                            height={12}
-                            borderRadius={4}
-                            style={styles.subText}
-                        />
-                    </View>
+                    <Skeleton width={28} height={28} borderRadius={10} />
                 </View>
             ))}
-        </ScrollView>
-    );
-};
+        </View>
+    </View>
+);
 
 export default HistorySkeleton;

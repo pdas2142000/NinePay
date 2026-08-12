@@ -12,14 +12,7 @@ export const WalletBannerStyles = StyleSheet.create({
         paddingVertical: ms(10),
         marginTop: ms(15),
         position: 'relative',
-        shadowColor: colors.np_primary,
-        shadowOffset: {
-            width: 0,
-            height: 10,
-        },
-        shadowOpacity: 0.35,
-        shadowRadius: 18,
-        elevation: 10,
+        boxShadow: '0px 6px 18px rgba(7, 13, 91, 0.14)',
     },
     np_content_overlay: {
         ...StyleSheet.absoluteFill,

@@ -16,9 +16,8 @@ import ActionModal from '@comp/action-modal';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
-import RightIcon from '@svgs/angle-right.svg';
-import ListHeader from '@comp/list-header';
-import ListItem from '@comp/list-item';
+import SectionHeader from '@comp/section-header';
+import ActionListCard from '@comp/action-list-card';
 import CompanyAccount from './CompanyAccount';
 import SelectionList from '@comp/selection-list';
 import Spinner from '@comp/spinner';
@@ -60,29 +59,26 @@ const AddMoneyOptionsScreen: React.FC = () => {
                 <WalletBanner />
 
                 <View style={styles.np_wallet_options_box}>
-                    <View style={{ alignItems: 'flex-start' }}>
-                        <ListHeader
-                            {...{
-                                title: 'Add Money Via',
-                            }}
-                        />
-                    </View>
-                    {/* info list  */}
-                    {walletOptions?.map((item, index) => {
-                        return (
-                            <ListItem
-                                key={index}
-                                {...{
-                                    isLeftBoxShow: true,
-                                    onPress: item?.optionClick,
-                                    data: item,
-                                }}
-                            >
-                                <View style={styles.np_list_left_box}>
-                                    <View style={styles.np_list_right_box}>
-                                        <Text style={styles.np_list_title}>
-                                            {item?.title}
-                                        </Text>
+                    <SectionHeader
+                        title="Add Money Via"
+                        subtitle="Choose your preferred payment method"
+                    />
+                    <View style={styles.np_options_list}>
+                        {walletOptions?.map((item) => {
+                            const Icon = item.Icon;
+                            return (
+                                <ActionListCard
+                                    key={item.id}
+                                    title={item.title}
+                                    onPress={item.optionClick}
+                                    accessibilityLabel={`Open ${item.title}`}
+                                    leading={
+                                        <Icon
+                                            {...IconProps(20)}
+                                            fill={colors.np_primary}
+                                        />
+                                    }
+                                    subtitleContent={
                                         <TouchableOpacity
                                             activeOpacity={0.8}
                                             style={styles.np_list_info_box}
@@ -100,21 +96,17 @@ const AddMoneyOptionsScreen: React.FC = () => {
                                                 {item?.description}
                                             </Text>
                                         </TouchableOpacity>
-                                    </View>
-                                    <RightIcon
-                                        {...IconProps(18)}
-                                        fill={colors.np_text}
-                                    />
-                                </View>
-                            </ListItem>
-                        );
-                    })}
+                                    }
+                                    showChevron
+                                />
+                            );
+                        })}
+                    </View>
                 </View>
                 <View style={styles.np_wallet_options_header_box}>
-                    <ListHeader
-                        {...{
-                            title: 'NinePay Bank Account',
-                        }}
+                    <SectionHeader
+                        title="NinePay Bank Account"
+                        subtitle="Transfer directly to our verified account"
                     >
                         <TouchableOpacity
                             activeOpacity={0.8}
@@ -134,7 +126,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                                 How to use
                             </Text>
                         </TouchableOpacity>
-                    </ListHeader>
+                    </SectionHeader>
                     {isAllOwnerBankLoading ? (
                         <Spinner
                             {...{

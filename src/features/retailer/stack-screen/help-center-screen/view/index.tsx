@@ -14,6 +14,7 @@ import { ContentLayout } from '@layout';
 /**Icons */
 import LockIcon from '@svgs/lock.svg';
 import useHelpCenterViewModel from '../viewmodel/useHelpCenterViewModel';
+import SectionHeader from '@comp/section-header';
 
 /**Main Export */
 const HelpCenterScreen: React.FC = () => {
@@ -48,25 +49,15 @@ const HelpCenterScreen: React.FC = () => {
             <View style={styles.np_form_content_box}>
                 {/* Issue Details */}
                 <View style={styles.np_wrapper}>
-                    <View style={styles.np_header_box}>
-                        <View style={styles.np_heading_accent} />
-                        <View style={styles.np_heading_copy}>
-                            <View style={styles.np_heading_title_row}>
-                                <Text style={styles.np_text_header}>
-                                    Tell Us About Your Issue
-                                </Text>
-                                <View style={styles.np_step_badge}>
-                                    <Text style={styles.np_step_text}>
-                                        STEP 1
-                                    </Text>
-                                </View>
-                            </View>
-                            <Text style={styles.np_text_sub_header}>
-                                Select a category and briefly describe your
-                                issue.
-                            </Text>
+                    <SectionHeader
+                        title="Tell Us About Your Issue"
+                        subtitle="Select a category and briefly describe your issue."
+                        style={styles.np_header_box}
+                    >
+                        <View style={styles.np_step_badge}>
+                            <Text style={styles.np_step_text}>STEP 1</Text>
                         </View>
-                    </View>
+                    </SectionHeader>
                     <IssueDetailsForm
                         {...{
                             setTicketId,
@@ -79,29 +70,17 @@ const HelpCenterScreen: React.FC = () => {
 
                 {/* Attachment Form */}
                 <View style={styles.np_wrapper}>
-                    <View style={styles.np_header_box}>
-                        <View style={styles.np_heading_accent} />
-                        <View style={styles.np_heading_copy}>
-                            <View style={styles.np_heading_title_row}>
-                                <Text
-                                    style={styles.np_text_header}
-                                    numberOfLines={1}
-                                    adjustsFontSizeToFit
-                                    minimumFontScale={0.85}
-                                >
-                                    Supporting Evidence
-                                </Text>
-                                <View style={styles.np_optional_badge}>
-                                    <Text style={styles.np_optional_text}>
-                                        OPTIONAL
-                                    </Text>
-                                </View>
-                            </View>
-                            <Text style={styles.np_text_sub_header}>
-                                Add photos, videos, or audio for more context.
+                    <SectionHeader
+                        title="Supporting Evidence"
+                        subtitle="Add photos, videos, or audio for more context."
+                        style={styles.np_header_box}
+                    >
+                        <View style={styles.np_optional_badge}>
+                            <Text style={styles.np_optional_text}>
+                                OPTIONAL
                             </Text>
                         </View>
-                    </View>
+                    </SectionHeader>
                     <AttachmentForm
                         {...{
                             ticketId: ticketId?.id,

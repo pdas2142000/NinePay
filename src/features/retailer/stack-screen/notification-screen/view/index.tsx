@@ -19,6 +19,7 @@ import NotFound from '@comp/not-found';
 import Pulse from '@comp/pulse';
 import SwipeableItem from '@comp/swipeable-item';
 import ActionInfo from '@comp/action-info';
+import ActionListCard from '@comp/action-list-card';
 
 /**Icons */
 import ReadIcon from '@svgs/read-all.svg';
@@ -145,66 +146,29 @@ const NotificationScreen: React.FC = () => {
                                     />
                                 }
                             >
-                                <TouchableOpacity
-                                    activeOpacity={0.75}
-                                    accessibilityRole="button"
+                                <ActionListCard
+                                    title={item.title}
+                                    subtitle={item.message}
                                     accessibilityLabel={`Open notification: ${item.title}`}
-                                    style={[
-                                        styles.np_notification_card,
-                                        !item.read &&
-                                            styles.np_notification_card_unread,
-                                    ]}
+                                    highlighted={!item.read}
                                     onPress={() =>
                                         openModal(item, 'VIEW_NOTIFICATION')
                                     }
-                                >
-                                    <View
-                                        style={[
-                                            styles.np_notification_icon,
-                                            !item.read &&
-                                                styles.np_notification_icon_unread,
-                                        ]}
-                                    >
+                                    leading={
                                         <NotificationIcon
                                             {...IconProps(19)}
                                             fill={colors.np_primary}
                                         />
-                                    </View>
-                                    <View style={styles.np_notification_copy}>
-                                        <View
-                                            style={
-                                                styles.np_notification_title_row
-                                            }
-                                        >
-                                            <Text
-                                                style={[
-                                                    styles.np_notification_title,
-                                                    !item.read &&
-                                                        styles.np_notification_title_unread,
-                                                ]}
-                                                numberOfLines={1}
-                                            >
-                                                {item.title}
-                                            </Text>
-                                            <Text
-                                                style={
-                                                    styles.np_notification_time
-                                                }
-                                            >
-                                                {timeFormatter(item.createdAt)}
-                                            </Text>
-                                        </View>
+                                    }
+                                    meta={
                                         <Text
-                                            style={
-                                                styles.np_notification_message
-                                            }
-                                            numberOfLines={2}
+                                            style={styles.np_notification_time}
                                         >
-                                            {item.message}
+                                            {timeFormatter(item.createdAt)}
                                         </Text>
-                                    </View>
-                                    <View style={styles.np_notification_state}>
-                                        {modalType === 'VIEW_NOTIFICATION' &&
+                                    }
+                                    state={
+                                        modalType === 'VIEW_NOTIFICATION' &&
                                         readingId === item.notificationId ? (
                                             <Spinner size={16} />
                                         ) : !item.read ? (
@@ -212,9 +176,9 @@ const NotificationScreen: React.FC = () => {
                                                 size={6}
                                                 color={colors.np_primary}
                                             />
-                                        ) : null}
-                                    </View>
-                                </TouchableOpacity>
+                                        ) : null
+                                    }
+                                />
                             </SwipeableItem>
                         )}
                         scrollEnabled={false}
