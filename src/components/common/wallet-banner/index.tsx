@@ -80,16 +80,21 @@ const WalletBanner: React.FC<WalletBannerProps> = ({
                             )}
                         </TouchableOpacity>
                     </View>
-                    <Text style={styles.np_amount}>
+                    <View style={styles.np_amount}>
                         <RupeeIcon {...IconProps(19)} fill={colors.np_white} />
-                        <Text style={styles.np_amount_value}>
+                        <Text
+                            style={styles.np_amount_value}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.65}
+                        >
                             {isBalanceVisible
                                 ? Number(
                                       walletDetails?.payInTotalBalance ?? 0,
                                   ).toLocaleString('en-IN')
                                 : '*****'}
                         </Text>
-                    </Text>
+                    </View>
                     <View style={styles.np_available_box}>
                         {!isShowInfo ? (
                             <>

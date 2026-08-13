@@ -92,10 +92,13 @@ export const WalletBannerStyles = StyleSheet.create({
     np_amount: {
         flexDirection: 'row',
         alignItems: 'center',
+        alignSelf: 'flex-start',
+        maxWidth: '100%',
     },
 
     np_amount_value: {
-        fontSize: ms(30),
+        flexShrink: 1,
+        fontSize: ms(25),
         fontFamily: fonts.Font_700,
         color: colors.np_white,
     },

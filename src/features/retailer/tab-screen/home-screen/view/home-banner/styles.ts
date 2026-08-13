@@ -158,12 +158,14 @@ export const HomeBannerStyles = StyleSheet.create({
         minHeight: ms(39),
     },
     np_balance_amount: {
+        flexShrink: 1,
         color: colors.np_white,
         fontFamily: fonts.Font_700,
-        fontSize: ms(30),
+        fontSize: ms(25),
         letterSpacing: ms(-0.5),
     },
     np_balance_visibility: {
+        flexShrink: 0,
         width: ms(30),
         height: ms(30),
         marginLeft: ms(9),

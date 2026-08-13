@@ -36,11 +36,14 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
 
     const { data: userKycDetails, isLoading: kycLoading } =
         useUserKycDetails(userId);
+
     const profileDocumentId = userKycDetails?.documents?.find(
         (document) => document.documentType === 'SELFIE',
     )?.documentId;
+
     const { data: profileImage, isLoading: profileImageLoading } =
         useGetSingleDocument(profileDocumentId ?? '');
+
     const isProfileImageLoading = combineLoading(
         kycLoading,
         profileImageLoading,
@@ -109,8 +112,13 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                         </Text>
                     </View>
                     <View style={styles.np_balance_row}>
-                        <RupeeIcon {...IconProps(21)} fill={colors.np_white} />
-                        <Text style={styles.np_balance_amount}>
+                        <RupeeIcon {...IconProps(19)} fill={colors.np_white} />
+                        <Text
+                            style={styles.np_balance_amount}
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.65}
+                        >
                             {showAmount
                                 ? Number(
                                       walletDetails?.payInTotalBalance ?? 0,
