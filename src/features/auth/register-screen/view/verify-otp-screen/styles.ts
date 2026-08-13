@@ -8,11 +8,11 @@ import { colors, fonts, headingFonts, ms } from '@theme';
 export const VerifyOTPScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
-        gap: ms(20),
+        paddingBottom: ms(28),
+        gap: ms(16),
     },
     np_container_wrapper: {
-        flex: 1,
-        marginTop: ms(20),
+        gap: ms(16),
     },
     np_content_header: {
         marginTop: ms(5),
@@ -30,8 +30,12 @@ export const VerifyOTPScreenStyles = StyleSheet.create({
         lineHeight: ms(18),
     },
     np_form_wrapper: {
-        flexGrow: 1,
-        paddingTop: ms(20),
+        padding: ms(12),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        borderRadius: ms(16),
+        backgroundColor: colors.np_white,
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
     },
     np_button_wrapper: {
         width: '100%',
@@ -39,15 +43,16 @@ export const VerifyOTPScreenStyles = StyleSheet.create({
         gap: ms(12),
     },
     np_otp_help_card: {
-        padding: ms(16),
-        borderRadius: ms(15),
-        backgroundColor: colors.np_primary + '08',
-        borderWidth: ms(1),
-        borderColor: colors.np_primary + '0D',
+        marginTop: 'auto',
+        padding: ms(12),
+        borderRadius: ms(16),
+        backgroundColor: colors.np_primary + '05',
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
         gap: ms(10),
     },
     np_otp_help_title: {
-        color: colors.np_black,
+        color: colors.np_primary_dark,
         fontFamily: fonts.Font_600,
         fontSize: ms(14),
         marginBottom: ms(2),
@@ -58,7 +63,7 @@ export const VerifyOTPScreenStyles = StyleSheet.create({
     },
     np_otp_help_point_text: {
         flex: 1,
-        color: colors.np_gray,
+        color: colors.np_text + 'B3',
         fontFamily: fonts.Font_500,
         fontSize: ms(12.5),
         lineHeight: ms(17),

@@ -11,6 +11,9 @@ import Button from '@comp/button';
 import ImageBox from '@comp/image-box';
 import { ContentLayout } from '@layout';
 import { DropdownForm } from '@formFields';
+import IntroBanner from '@comp/intro-banner';
+import { colors, IconProps } from '@theme';
+import WalletIcon from '@svgs/wallet.svg';
 
 /**Styles */
 import { SetRolesStyles as styles } from './styles';
@@ -32,13 +35,13 @@ const SetRolesScreen: React.FC = () => {
             }}
         >
             <View style={styles.np_container_wrapper}>
-                <View style={styles.np_content_header}>
-                    <Text style={styles.np_header_text}>Join NinePay</Text>
-                    <Text style={styles.np_sub_header_text}>
-                        Please select the role that best describes you to
-                        continue with the registration process.
-                    </Text>
-                </View>
+                <IntroBanner
+                    title="Join NinePay"
+                    description="Select the role that best describes you to continue registration."
+                    icon={
+                        <WalletIcon {...IconProps(21)} fill={colors.np_white} />
+                    }
+                />
                 <View style={styles.np_form_wrapper}>
                     <>
                         {RegisterRoleBuilder(roleControl).map(
@@ -55,7 +58,7 @@ const SetRolesScreen: React.FC = () => {
                             <ImageBox
                                 {...{
                                     source: require('@images/role.png'),
-                                    resizeMode: 'cover',
+                                    resizeMode: 'contain',
                                 }}
                             />
                         </View>
@@ -65,6 +68,9 @@ const SetRolesScreen: React.FC = () => {
                                     styles.np_role_header_text,
                                     styles.np_text,
                                 ]}
+                                numberOfLines={1}
+                                adjustsFontSizeToFit
+                                minimumFontScale={0.75}
                             >
                                 Select Your Role to Get Started
                             </Text>
@@ -80,12 +86,15 @@ const SetRolesScreen: React.FC = () => {
                         </View>
                     </>
                 </View>
-                <Button
-                    {...{
-                        title: 'Next',
-                        onPress: onSubmit,
-                    }}
-                />
+                <View style={styles.np_button_box}>
+                    <Button
+                        {...{
+                            title: 'Next',
+                            onPress: onSubmit,
+                            topMargin: 0,
+                        }}
+                    />
+                </View>
             </View>
         </ContentLayout>
     );

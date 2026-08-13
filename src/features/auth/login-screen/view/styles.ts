@@ -6,8 +6,27 @@ import { colors, fonts, ms } from '@theme';
 
 /** Main Export */
 export const LoginScreenStyles = StyleSheet.create({
+    np_login_content: {
+        gap: ms(12),
+    },
+    np_login_card: {
+        paddingHorizontal: ms(14),
+        paddingTop: ms(14),
+        paddingBottom: ms(12),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        borderRadius: ms(16),
+        backgroundColor: colors.np_white,
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
+    },
+    np_form_fields: {
+        gap: 0,
+    },
     np_forget_box: {
         alignItems: 'flex-end',
+        alignSelf: 'flex-end',
+        marginTop: ms(-2),
+        paddingVertical: ms(3),
     },
     np_remember_container: {
         flexDirection: 'row',
@@ -39,26 +58,31 @@ export const LoginScreenStyles = StyleSheet.create({
         color: colors.np_gray,
     },
     np_forgot_text: {
-        fontSize: ms(14),
-        color: colors.np_orange,
-        fontFamily: fonts.Font_500,
-        textDecorationColor: colors.np_orange + '8A',
+        fontSize: ms(12),
+        color: colors.np_primary,
+        fontFamily: fonts.Font_600,
     },
     np_footer_container: {
         alignItems: 'center',
-        marginVertical: ms(10),
+        alignSelf: 'center',
+        paddingHorizontal: ms(12),
+        paddingVertical: ms(7),
         flexDirection: 'row',
         justifyContent: 'center',
         gap: ms(5),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '0D',
+        borderRadius: ms(20),
+        backgroundColor: colors.np_primary + '05',
     },
     np_text: {
-        color: colors.np_gray,
-        fontSize: ms(14),
-        fontFamily: fonts.Font_400,
+        color: colors.np_text + '80',
+        fontSize: ms(11),
+        fontFamily: fonts.Font_500,
     },
     np_link: {
         color: colors.np_primary,
-        fontSize: ms(14),
+        fontSize: ms(11),
         fontFamily: fonts.Font_600,
         textDecorationColor: colors.np_primary,
     },

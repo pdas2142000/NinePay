@@ -26,11 +26,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 import { transactionHistoryKeys } from '@features/retailer/stack-screen/transaction-history-screen/api/transactionHistory.key';
 import { formatDate, formatWithCommas } from '@utils';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /**Mian Export */
 const usePaymentStatusViewModel = () => {
     const route = useRoute<PaymentStatusRouteProp>();
     const navigation = useNavigation<any>();
+    const insets = useSafeAreaInsets();
 
     const { invalidate } = useInvalidateQueries();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -131,14 +133,14 @@ const usePaymentStatusViewModel = () => {
         },
         {
             label: 'Payment Mode',
-            value: statusData?.chmod.toUpperCase() ?? '--',
+            value: statusData?.chmod?.toUpperCase() ?? '--',
         },
         {
             label: 'Transaction ID',
             value: statusData?.orderId ?? '--',
             isCopy: true,
             handleCopy: (text: string) => {
-                Clipboard.setString(text);
+                Clipboard?.setString(text);
             },
         },
         {
@@ -195,6 +197,7 @@ const usePaymentStatusViewModel = () => {
         isCapturing,
         handleShare,
         handleDownload,
+        insets
     };
 };
 

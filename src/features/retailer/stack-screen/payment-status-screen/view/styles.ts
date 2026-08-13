@@ -5,7 +5,7 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
         backgroundColor: colors.np_background,
-        paddingBottom: ms(18),
+        paddingBottom: ms(20),
     },
     np_container_wrapper: {
         flexGrow: 1,
@@ -24,7 +24,8 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
         paddingHorizontal: ms(16),
     },
     np_text_box: {
-        alignSelf: 'center',
+        width: '100%',
+        paddingHorizontal: ms(16),
     },
     np_text: {
         fontSize: ms(14),
@@ -34,10 +35,13 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
         lineHeight: ms(20),
     },
     np_transaction_box: {
-        marginTop: ms(20),
+        marginTop: ms(18),
         backgroundColor: colors.np_white,
-        borderRadius: ms(15),
-        boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.12)',
+        borderRadius: ms(16),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        overflow: 'hidden',
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
     },
 
     np_info_wrapper_box: {
@@ -100,15 +104,17 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
 
     // Acount info design
     np_account_header: {
+        minHeight: ms(56),
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: ms(12),
+        paddingHorizontal: ms(12),
+        paddingVertical: ms(9),
     },
     np_status_label: {
-        color: colors.np_primary,
-        fontSize: ms(13),
-        fontFamily: fonts.Font_600,
+        color: colors.np_text + '80',
+        fontSize: ms(11),
+        fontFamily: fonts.Font_500,
     },
     np_status_value_box: {
         flexDirection: 'row',
@@ -124,25 +130,40 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
         fontSize: ms(13),
         fontFamily: fonts.Font_600,
     },
+    np_copy_button: {
+        width: ms(30),
+        height: ms(30),
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: ms(10),
+        backgroundColor: colors.np_primary + '08',
+        borderWidth: 1,
+        borderColor: colors.np_primary + '0D',
+    },
     np_devider: {
         height: ms(1),
         backgroundColor: colors.np_primary + '0D',
     },
     np_button_box: {
-        padding: ms(10),
+        paddingHorizontal: ms(16),
+        paddingVertical: ms(10),
         backgroundColor: colors.np_white,
-        boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.12)',
+        borderTopWidth: 1,
+        borderTopColor: colors.np_primary + '0D',
+        boxShadow: '0px -3px 12px rgba(7, 13, 91, 0.06)',
+    },
+    np_status_bar_scrim: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1000,
+        backgroundColor: colors.np_white,
     },
 
-    //help center design
-    np_help_status_box: {
-        borderRadius: ms(15),
-        boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.12)',
-        backgroundColor: colors.np_white,
-        padding: ms(15),
-        position: 'relative',
-        overflow: 'hidden',
+    np_help_heading: {
         marginTop: ms(20),
+        marginBottom: ms(12),
     },
     np_help_box: {
         alignItems: 'center',
@@ -160,43 +181,6 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
         textAlign: 'center',
     },
     np_contact_box: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginTop: ms(10),
-    },
-    np_contact_button: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(6),
-    },
-    np_contact_icon_box: {
-        width: ms(28),
-        height: ms(28),
-        borderRadius: ms(100),
-        overflow: 'hidden',
-        borderWidth: ms(1.5),
-        borderColor: colors.np_primary + '0D',
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    np_contact_button_text: {
-        color: colors.np_text,
-        fontSize: ms(12),
-        fontFamily: fonts.Font_600,
-        flexShrink: 1,
-        lineHeight: ms(18),
-    },
-    np_contact_button_subtext: {
-        color: colors.np_text + '80',
-        fontSize: ms(12),
-        fontFamily: fonts.Font_500,
-        flexShrink: 1,
-        lineHeight: ms(18),
-    },
-    np_line: {
-        width: ms(1.5),
-        height: ms(25),
-        backgroundColor: colors.np_text + '1A',
+        gap: ms(10),
     },
 });

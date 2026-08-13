@@ -1,5 +1,5 @@
 /**React Imports */
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
@@ -10,6 +10,9 @@ import useSetupYourWalletViewModel from '../viewmodel/useSetupYourWalletViewMode
 
 /**Components */
 import { ContentLayout } from '@layout';
+import NoticeCard from '@comp/notice-card';
+import { colors, IconProps } from '@theme';
+import WalletIcon from '@svgs/wallet.svg';
 
 /**Main Export */
 const SetupYourWalletScreen: React.FC = () => {
@@ -38,19 +41,25 @@ const SetupYourWalletScreen: React.FC = () => {
             }}
         >
             <View style={styles.np_content}>
-                <View style={styles.np_info_header}>
-                    {headerContent.type === 'SETUP_YOUR_WALLET' ? (
-                        <Text style={styles.np_page_info_text}>
-                            Complete the form below to request activation of
-                            your wallet account.
-                        </Text>
-                    ) : (
-                        <Text style={styles.np_page_info_text}>
-                            Upload the required documents to complete your
-                            wallet activation request.
-                        </Text>
-                    )}
-                </View>
+                <NoticeCard
+                    title={
+                        headerContent.type === 'SETUP_YOUR_WALLET'
+                            ? 'Wallet activation'
+                            : 'Required documents'
+                    }
+                    description={
+                        headerContent.type === 'SETUP_YOUR_WALLET'
+                            ? 'Complete the details below to request wallet activation.'
+                            : 'Upload the required documents to complete your activation request.'
+                    }
+                    icon={
+                        <WalletIcon
+                            {...IconProps(18)}
+                            fill={colors.np_primary}
+                        />
+                    }
+                    style={styles.np_info_header}
+                />
                 {isWalletFormFill ? (
                     <WalletDocument
                         {...{

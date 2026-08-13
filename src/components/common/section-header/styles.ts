@@ -35,7 +35,7 @@ export const SectionHeaderStyles = StyleSheet.create({
         marginTop: ms(1),
         color: colors.np_text + '73',
         fontFamily: fonts.Font_500,
-        fontSize: ms(9),
+        fontSize: ms(10),
     },
     action: {
         flexDirection: 'row',

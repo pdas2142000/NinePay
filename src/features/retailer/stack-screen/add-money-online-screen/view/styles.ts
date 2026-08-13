@@ -4,15 +4,19 @@ import { colors, fonts, ms } from '@theme';
 export const AddMoneyOnlineStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
+        paddingBottom: ms(28),
+    },
+    np_section_heading: {
+        marginTop: ms(24),
+        marginBottom: ms(12),
     },
     np_deposit_form: {
-        marginTop: ms(20),
-        marginBottom: ms(-10),
         backgroundColor: colors.np_white,
-        borderRadius: ms(15),
-        boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.12)',
-        padding: ms(11),
-        gap: ms(15),
+        borderRadius: ms(16),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
+        padding: ms(12),
     },
     np_form_box: {
         gap: ms(10),
@@ -33,6 +37,7 @@ export const AddMoneyOnlineStyles = StyleSheet.create({
     np_button_text_box: {
         flexDirection: 'row',
         alignItems: 'center',
+        gap: ms(2),
     },
 
     /**
@@ -59,113 +64,20 @@ export const AddMoneyOnlineStyles = StyleSheet.create({
         color: colors.np_primary,
     },
 
-    // gitway choose box
-    np_gitway_box: {
-        backgroundColor: colors.np_white,
-        borderRadius: ms(15),
-        boxShadow: '0px 0px 5px rgba(0, 0, 0, 0.12)',
-        marginTop: ms(30),
-        overflow: 'hidden',
-    },
-    np_gitway_content: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flexShrink: 1,
-        paddingHorizontal: ms(12),
-        paddingVertical: ms(10),
-        borderBottomWidth: ms(1),
-        borderBottomColor: colors.np_primary + '0D',
-    },
-    np_gitway_content_box: {
-        flex: 1,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(12),
-        minWidth: 0,
-    },
-    np_gitway_image_box: {
-        width: ms(40),
-        height: ms(40),
-        borderRadius: ms(100),
-        justifyContent: 'center',
-        alignItems: 'center',
-        backgroundColor: colors.np_white,
-        borderWidth: ms(1),
-        borderColor: colors.np_primary + '0D',
-    },
-    np_gitway_image: {
-        width: '60%',
-        height: '60%',
-    },
-    np_gitway_text_box: {
-        flex: 1,
-        flexShrink: 1,
-        minWidth: 0,
-    },
-    np_gitway_header: {
-        fontSize: ms(13),
-        fontFamily: fonts.Font_600,
-        color: colors.np_text,
-    },
-    np_gitway_sub_box: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(6),
-        flexWrap: 'nowrap',
-    },
-    np_gitway_title: {
-        fontSize: ms(13),
-        fontFamily: fonts.Font_600,
-        color: colors.np_primary,
-    },
-    np_gitway_subtitle: {
-        flexShrink: 1,
-        fontSize: ms(10),
-        fontFamily: fonts.Font_600,
-        color: colors.np_text + '80',
-        marginTop: ms(1),
-    },
-    np_gitway_right_box: {
-        flexShrink: 0,
-        flexDirection: 'row',
-        alignItems: 'center',
+    np_gateway_logo: {
+        width: ms(28),
+        height: ms(28),
     },
     np_gitway_change_text: {
         fontSize: ms(12),
         fontFamily: fonts.Font_600,
         color: colors.np_primary,
-        marginTop: ms(-2),
     },
-    np_gitway_info: {
-        paddingHorizontal: ms(12),
-        paddingVertical: ms(8),
-        backgroundColor: colors.np_primary + '08',
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-    },
-    np_gitway_info_box: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(5),
-    },
-    np_gitway_info_text: {
-        fontSize: ms(11),
-        fontFamily: fonts.Font_600,
-        color: colors.np_primary,
-    },
-    np_gitway_authenticate_text: {
-        fontSize: ms(12),
-        fontFamily: fonts.Font_600,
-        color: colors.np_green,
+    np_payment_notice: {
+        marginTop: ms(12),
     },
     np_methord_box: {
         padding: ms(16),
         gap: ms(12),
-    },
-    np_methord_image: {
-        width: '80%',
-        height: '80%',
     },
 });

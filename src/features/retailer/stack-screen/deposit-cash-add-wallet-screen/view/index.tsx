@@ -15,7 +15,12 @@ import useDepositCashAddToWalletViewModel from '../viewmodel/useDepositCashAddTo
 import WalletBanner from '@comp/wallet-banner';
 import Button from '@comp/button';
 import ActionModal from '@comp/action-modal';
+import NoticeCard from '@comp/notice-card';
+import SectionHeader from '@comp/section-header';
 import { ContentLayout } from '@layout';
+import { colors, IconProps } from '@theme';
+
+import ShieldCheckIcon from '@svgs/shield-check-outline.svg';
 
 /**Forms */
 import {
@@ -56,11 +61,11 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                 }}
             >
                 <View style={styles.np_wrapper}>
-                    <WalletBanner
-                        {...{
-                            imageUri: require('@images/add-money.png'),
-                            title: `Deposit cash and\nadd it to your wallet.`,
-                        }}
+                    <WalletBanner imageUri={require('@images/add-money.png')} />
+                    <SectionHeader
+                        title="Deposit Amount"
+                        subtitle="Enter the amount deposited to our bank account"
+                        style={styles.np_section_heading}
                     />
                     <View style={styles.np_deposit_form}>
                         {AmountBuilder(control).map((item, index) => {
@@ -70,6 +75,13 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                                 );
                             }
                         })}
+                    </View>
+                    <SectionHeader
+                        title="Payment Details"
+                        subtitle="Provide details so we can verify your deposit"
+                        style={styles.np_section_heading}
+                    />
+                    <View style={styles.np_deposit_form}>
                         <View style={styles.np_form_content}>
                             {RechargeWalletBuilder(control, depositMode).map(
                                 (item, index) => {
@@ -108,6 +120,17 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                             )}
                         </View>
                     </View>
+                    <NoticeCard
+                        title="Keep your deposit slip ready"
+                        description="You will upload the receipt after submitting these details."
+                        icon={
+                            <ShieldCheckIcon
+                                {...IconProps(16)}
+                                fill={colors.np_primary}
+                            />
+                        }
+                        style={styles.np_notice_card}
+                    />
                     <Button
                         {...{
                             title: 'Upload Deposit Slip',
@@ -128,6 +151,16 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                 }}
             >
                 <View style={styles.np_slip_form}>
+                    <NoticeCard
+                        title="Upload a clear receipt"
+                        description="Make sure the amount, date and transaction reference are readable."
+                        icon={
+                            <ShieldCheckIcon
+                                {...IconProps(16)}
+                                fill={colors.np_primary}
+                            />
+                        }
+                    />
                     {DepositSlipBuilder(slipControl).map((item, index) => {
                         if (item.type === 'file') {
                             return <DocumentUpload key={index} {...item} />;

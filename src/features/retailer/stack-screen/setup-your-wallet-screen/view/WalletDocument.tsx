@@ -12,6 +12,7 @@ import { FileUploadForm } from '@formFields';
 import AnimateView from '@comp/animate-view';
 import Button from '@comp/button';
 import StatusButton from '@comp/status-button';
+import SectionHeader from '@comp/section-header';
 
 /**Types */
 interface WalletDocumentProps {
@@ -37,6 +38,11 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({
 
     return (
         <View style={styles.np_form_container}>
+            <SectionHeader
+                title="Upload Documents"
+                subtitle="Upload each document in the order shown below"
+                style={styles.np_document_heading}
+            />
             <View style={styles.np_form_content}>
                 {documents.map((item, index) => {
                     if (item.type === 'file') {

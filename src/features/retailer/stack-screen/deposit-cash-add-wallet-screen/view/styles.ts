@@ -1,19 +1,35 @@
 import { StyleSheet } from 'react-native';
-import { ms } from '@theme';
+import { colors, ms } from '@theme';
 
 export const DepositCashAddToWalletScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
+        paddingBottom: ms(28),
     },
-    np_wrapper: {},
+    np_wrapper: {
+        flexGrow: 1,
+    },
+    np_section_heading: {
+        marginTop: ms(24),
+        marginBottom: ms(12),
+    },
     np_deposit_form: {
-        marginTop: ms(20),
-        marginBottom: ms(-10),
+        padding: ms(12),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        borderRadius: ms(16),
+        backgroundColor: colors.np_white,
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
     },
     np_form_content: {
-        marginTop: ms(20),
+        gap: ms(12),
+    },
+    np_notice_card: {
+        marginTop: ms(12),
+        marginBottom: ms(16),
     },
     np_slip_form: {
         padding: ms(16),
+        gap: ms(16),
     },
 });

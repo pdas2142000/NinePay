@@ -12,6 +12,10 @@ import { ChangePasswordFormProps } from '../model/changePassword.model';
 import OtpScreen from '../../otp-screen/view';
 import Button from '@comp/button';
 import { InputForm } from '@formFields';
+import NoticeCard from '@comp/notice-card';
+import ShieldIcon from '@svgs/shield-check.svg';
+import { colors, IconProps } from '@theme';
+import { ChangePasswordFormStyles as styles } from './styles';
 
 /*Main export*/
 const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
@@ -30,20 +34,30 @@ const ChangePasswordForm: React.FC<ChangePasswordFormProps> = ({
     });
 
     return (
-        <View>
-            {ChangePasswordBuilder(control).map((item, index) => {
-                if (item.type === 'password') {
-                    return <InputForm key={index} {...item} />;
+        <View style={styles.np_content}>
+            <NoticeCard
+                title="Create a strong password"
+                description="Use a unique password and avoid sharing it with anyone."
+                icon={
+                    <ShieldIcon {...IconProps(17)} fill={colors.np_primary} />
                 }
-            })}
-            <Button
-                {...{
-                    title: 'Submit',
-                    onPress: handleSubmit(onSubmit),
-                    loading: isPending,
-                    disabled: isPending,
-                }}
             />
+            <View style={styles.np_form_card}>
+                {ChangePasswordBuilder(control).map((item, index) => {
+                    if (item.type === 'password') {
+                        return <InputForm key={index} {...item} />;
+                    }
+                })}
+                <Button
+                    {...{
+                        title: 'Submit',
+                        onPress: handleSubmit(onSubmit),
+                        loading: isPending,
+                        disabled: isPending,
+                        topMargin: 8,
+                    }}
+                />
+            </View>
             <ActionModal
                 {...{
                     isModalVisible: otpModal,

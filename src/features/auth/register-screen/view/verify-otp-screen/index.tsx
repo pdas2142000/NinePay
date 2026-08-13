@@ -1,6 +1,7 @@
 /**React Imports */
 import React from 'react';
 import { View, Text } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /**Icons */
 import CheckCircleIcon from '@assets/svgs/check-circle.svg';
@@ -15,6 +16,7 @@ import Button from '@comp/button';
 import { InputForm } from '@formFields';
 import StatusButton from '@comp/status-button';
 import { ContentLayout } from '@layout';
+import IntroBanner from '@comp/intro-banner';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
@@ -22,6 +24,8 @@ import { VerifyOTPScreenStyles as styles } from './styles';
 
 /** Main Export */
 const VerifyOtpScreen: React.FC = () => {
+    const insets = useSafeAreaInsets();
+
     const {
         onScroll,
         scrollRef,
@@ -41,16 +45,25 @@ const VerifyOtpScreen: React.FC = () => {
                 onScroll: onScroll,
                 scrollY: scrollY,
                 scrollRef: scrollRef,
-                contentStyle: styles.np_container,
+                contentStyle: [
+                    styles.np_container,
+                    { paddingTop: Math.max(insets.top + 15, 30) },
+                ],
                 navBackType: 'VERIFY_OTP',
                 hideHeader: true,
             }}
         >
             <View style={styles.np_container_wrapper}>
-                <View style={styles.np_content_header}>
-                    <Text style={styles.np_header_text}>{headerText}</Text>
-                    <Text style={styles.np_sub_header_text}>{subtext}</Text>
-                </View>
+                <IntroBanner
+                    title={headerText}
+                    description={subtext}
+                    icon={
+                        <CheckCircleIcon
+                            {...IconProps(21)}
+                            fill={colors.np_white}
+                        />
+                    }
+                />
                 <View style={styles.np_form_wrapper}>
                     {OtpBuilder(otpControl, type).map((item, index) => {
                         if (item.type === 'text') {
@@ -63,6 +76,7 @@ const VerifyOtpScreen: React.FC = () => {
                             onPress: onSubmit,
                             loading: submitLoader,
                             disabled: false,
+                            topMargin: 12,
                         }}
                     />
                     <StatusButton

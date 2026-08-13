@@ -17,6 +17,7 @@ import ToggleSwitch from '@comp/toggle-switch';
 // import InfoBanner from '@comp/info-banner';
 import Button from '@comp/button';
 import ActionModal from '@comp/action-modal';
+import SectionHeader from '@comp/section-header';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
@@ -72,6 +73,11 @@ const SetupYourWalletForm: React.FC<any> = ({
                     </Text>
                 </View>
             </View>
+            <SectionHeader
+                title="Confirm Location"
+                subtitle="Verify your current business address"
+                style={styles.np_section_heading}
+            />
             <View style={styles.np_toggle_container}>
                 {isAddressLoading ? (
                     <View style={styles.np_loading_address}>
@@ -112,20 +118,24 @@ const SetupYourWalletForm: React.FC<any> = ({
                 }}
             /> */}
 
+            <SectionHeader
+                title="Business Details"
+                subtitle="Tell us about your business"
+                style={styles.np_section_heading}
+            />
             <View style={styles.np_input_container}>
-                <Text style={[styles.np_toggle_text, styles.np_input_title]}>
-                    Business Account Details:
-                </Text>
                 {BusinessAccountDetailsBuilder(control).map((item, index) => {
                     if (item.type === 'text') {
                         return <InputForm {...item} key={index} />;
                     }
                 })}
             </View>
+            <SectionHeader
+                title="Business Address"
+                subtitle="Enter the registered business location"
+                style={styles.np_section_heading}
+            />
             <View style={styles.np_input_container}>
-                <Text style={[styles.np_toggle_text, styles.np_input_title]}>
-                    Business Address Details:
-                </Text>
                 {BusinessAddressDetailsBuilder(control).map((item, index) => {
                     if (item.type === 'text') {
                         return <InputForm {...item} key={index} />;
@@ -202,6 +212,10 @@ const SetupYourWalletForm: React.FC<any> = ({
                 }}
             >
                 <View style={styles.np_preview_container}>
+                    <SectionHeader
+                        title="GST Registration"
+                        subtitle="Confirm your GST registration status"
+                    />
                     <View style={styles.np_toggle_container}>
                         <Text style={styles.np_toggle_text}>
                             Do you have a GST registration?

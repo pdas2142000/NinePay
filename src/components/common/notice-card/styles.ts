@@ -34,7 +34,7 @@ export const NoticeCardStyles = StyleSheet.create({
         marginTop: ms(3),
         color: colors.np_text + '80',
         fontFamily: fonts.Font_500,
-        fontSize: ms(9),
+        fontSize: ms(10),
         lineHeight: ms(13),
     },
 });

@@ -2,6 +2,17 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms, spacing } from '@theme';
 
 export const WalletScreenStyles = StyleSheet.create({
+    np_screen: {
+        flex: 1,
+    },
+    np_status_bar_scrim: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 1000,
+        backgroundColor: colors.np_white,
+    },
     np_container: {
         flex: 1,
         paddingTop: ms(16),

@@ -1,6 +1,7 @@
 /**React Imports */
 import { View } from 'react-native';
 import React from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /**Local Import */
 import { WalletScreenStyles as styles } from './styles';
@@ -23,6 +24,8 @@ import ActionListCard from '@comp/action-list-card';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {
+    const insets = useSafeAreaInsets();
+
     const {
         WalletLoading,
         scrollRef,
@@ -39,57 +42,65 @@ const WalletScreen: React.FC = () => {
     } = useWalletInfoViewModel();
 
     return (
-        <ContentLayout
-            {...{
-                onScroll: onScroll,
-                scrollY: scrollY,
-                scrollRef: scrollRef,
-                isScrollWhenLoading: WalletLoading,
-                hideHeader: true,
-                enableRefresh: true,
-                onRefresh: onRefresh,
-                refreshing: refreshing,
-            }}
-        >
-            <View style={styles.np_container}>
-                {WalletLoading ? (
-                    <WalletSkeleton />
-                ) : dashboardError ? (
-                    <InternalError />
-                ) : isWalletApproved ? (
-                    <View style={styles.np_content}>
-                        <WalletInfoCard />
-                        <View style={styles.np_info_box}>
-                            <ActionListCard
-                                title="Wallet History"
-                                subtitle="View all wallet credits and debits"
-                                onPress={() => navigate('WalletHistoryScreen')}
-                                accessibilityLabel="Open wallet history"
-                                leading={
-                                    <WalletIcon
-                                        {...IconProps(19)}
-                                        fill={colors.np_primary}
-                                    />
-                                }
-                                showChevron
+        <View style={styles.np_screen}>
+            <ContentLayout
+                {...{
+                    onScroll: onScroll,
+                    scrollY: scrollY,
+                    scrollRef: scrollRef,
+                    isScrollWhenLoading: WalletLoading,
+                    hideHeader: true,
+                    enableRefresh: true,
+                    onRefresh: onRefresh,
+                    refreshing: refreshing,
+                }}
+            >
+                <View style={styles.np_container}>
+                    {WalletLoading ? (
+                        <WalletSkeleton />
+                    ) : dashboardError ? (
+                        <InternalError />
+                    ) : isWalletApproved ? (
+                        <View style={styles.np_content}>
+                            <WalletInfoCard />
+                            <View style={styles.np_info_box}>
+                                <ActionListCard
+                                    title="Wallet History"
+                                    subtitle="View all wallet credits and debits"
+                                    onPress={() =>
+                                        navigate('WalletHistoryScreen')
+                                    }
+                                    accessibilityLabel="Open wallet history"
+                                    leading={
+                                        <WalletIcon
+                                            {...IconProps(19)}
+                                            fill={colors.np_primary}
+                                        />
+                                    }
+                                    showChevron
+                                />
+                            </View>
+                            <Transactions
+                                {...{
+                                    transactionHistoryLoading,
+                                    transactionHistoryData,
+                                    TotalListItemCount,
+                                }}
                             />
+                            <AppFooter />
                         </View>
-                        <Transactions
-                            {...{
-                                transactionHistoryLoading,
-                                transactionHistoryData,
-                                TotalListItemCount,
-                            }}
+                    ) : (
+                        <WalletActiveRequest
+                            status={walletDetails?.walletUserStatus}
                         />
-                        <AppFooter />
-                    </View>
-                ) : (
-                    <WalletActiveRequest
-                        status={walletDetails?.walletUserStatus}
-                    />
-                )}
-            </View>
-        </ContentLayout>
+                    )}
+                </View>
+            </ContentLayout>
+            <View
+                pointerEvents="none"
+                style={[styles.np_status_bar_scrim, { height: insets.top }]}
+            />
+        </View>
     );
 };
 

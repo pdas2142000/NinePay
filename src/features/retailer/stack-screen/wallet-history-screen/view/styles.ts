@@ -4,64 +4,46 @@ import { colors, fonts, ms } from '@theme';
 export const WalletHistoryScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
-        marginTop: ms(15),
-        gap: ms(15),
+        paddingTop: ms(16),
+        paddingBottom: ms(20),
+        gap: ms(14),
     },
     np_not_found_container: {
         marginTop: ms(-20),
-    },
-    np_filter_button: {
-        backgroundColor: colors.np_error + '0D',
-        borderColor: colors.np_error + '0D',
-    },
-    np_list_content: {
-        flex: 1,
-        gap: ms(8),
-    },
-    np_list_right_box: {},
-    np_amount_box_container: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'flex-end',
-        gap: ms(5),
     },
     np_amount_box: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'flex-end',
+        gap: ms(1),
     },
     np_amount: {
         color: colors.np_primary,
-        fontSize: ms(14),
+        fontSize: ms(13.5),
         fontFamily: fonts.Font_600,
     },
-    np_issue_box: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: ms(3),
+    np_type_badge: {
+        paddingHorizontal: ms(7),
+        paddingVertical: ms(3),
+        borderRadius: ms(20),
     },
-    np_issue_date_time: {
-        color: colors.np_text + '99',
-        fontSize: ms(10),
+    np_type_text: {
         fontFamily: fonts.Font_600,
+        fontSize: ms(9),
     },
-    np_dot: {
-        width: ms(4),
-        height: ms(4),
-        borderRadius: ms(3),
-        backgroundColor: colors.np_text + '99',
+    np_subtitle_box: {
+        marginTop: ms(4),
+        gap: ms(2),
     },
-    np_more_info_box: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        borderTopWidth: ms(1),
-        borderTopColor: colors.np_primary + '0D',
-        paddingTop: ms(7),
+    np_transaction_id: {
+        maxWidth: ms(170),
+        color: colors.np_text + '8C',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(10.5),
     },
-    np_more_info_text: {
-        color: colors.np_primary,
-        fontSize: ms(11),
-        fontFamily: fonts.Font_600,
+    np_date_text: {
+        color: colors.np_text + '73',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(9.5),
     },
 });

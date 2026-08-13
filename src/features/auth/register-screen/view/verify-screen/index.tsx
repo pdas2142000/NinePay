@@ -1,6 +1,6 @@
 /**React Imports */
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 /**Icons */
 import ShieldIcon from '@assets/svgs/shield-check.svg';
@@ -20,7 +20,9 @@ import TermsAndConditions from '../terms-and-conditions/TermsAndConditions';
 /**Styles */
 import { VerifyScreenstyles as styles } from './styles';
 import { colors } from '@theme';
-import InfoBanner from '@comp/info-banner';
+import IntroBanner from '@comp/intro-banner';
+import NoticeCard from '@comp/notice-card';
+import { IconProps } from '@theme';
 
 /**Main Export */
 const VerifyScreen: React.FC = () => {
@@ -49,14 +51,13 @@ const VerifyScreen: React.FC = () => {
             }}
         >
             <View style={styles.np_container_wrapper}>
-                <View style={styles.np_content_header}>
-                    <Text style={styles.np_header_text}>
-                        Verify Personal Information
-                    </Text>
-                    <Text style={styles.np_sub_header_text}>
-                        This helps us keep your account safe and secure.
-                    </Text>
-                </View>
+                <IntroBanner
+                    title="Verify Personal Information"
+                    description="Verify your details to keep your NinePay account safe and secure."
+                    icon={
+                        <ShieldIcon {...IconProps(21)} fill={colors.np_white} />
+                    }
+                />
                 <View style={styles.np_form_wrapper}>
                     {VerificationFieldsBuilder(verificationControl).map(
                         (item, index) => {
@@ -76,19 +77,22 @@ const VerifyScreen: React.FC = () => {
                         },
                     )}
                 </View>
-                <InfoBanner
-                    {...{
-                        isDesignParttenOne: true,
-                        title: 'Your data is safe and private. We never share it with anyone.',
-                        bannerColor: colors.np_primary,
-                        Icon: ShieldIcon,
-                        iconSize: 25,
-                    }}
+                <NoticeCard
+                    title="Your data stays private"
+                    description="Your information is protected and is never shared without permission."
+                    icon={
+                        <ShieldIcon
+                            {...IconProps(17)}
+                            fill={colors.np_primary}
+                        />
+                    }
+                    style={styles.np_privacy_notice}
                 />
                 <Button
                     {...{
                         title: 'Continue',
                         onPress: FinalSubmit,
+                        topMargin: 16,
                     }}
                 />
             </View>

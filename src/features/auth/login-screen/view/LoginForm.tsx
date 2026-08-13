@@ -31,36 +31,46 @@ const LoginForm: React.FC = () => {
     } = useLoginViewModel();
 
     return (
-        <View>
-            {LoginBuilder(control).map((item, index) => {
-                if (item.type === 'text' || item.type === 'password') {
-                    return <InputForm key={index} {...item} />;
-                }
-            })}
+        <View style={styles.np_login_content}>
+            <View style={styles.np_login_card}>
+                <View style={styles.np_form_fields}>
+                    {LoginBuilder(control).map((item, index) => {
+                        if (item.type === 'text' || item.type === 'password') {
+                            return <InputForm key={index} {...item} />;
+                        }
+                    })}
+                </View>
 
-            <TouchableOpacity
-                style={styles.np_forget_box}
-                onPress={navigateForgot}
-            >
-                <Text style={styles.np_forgot_text}>Forgot Password?</Text>
-            </TouchableOpacity>
-            <Button
-                {...{
-                    title: 'Login',
-                    onPress: handleSubmit(onSubmit),
-                    loading: isPending,
-                    disabled: isPending,
-                }}
-            />
+                <TouchableOpacity
+                    style={styles.np_forget_box}
+                    activeOpacity={0.7}
+                    onPress={navigateForgot}
+                    accessibilityRole="button"
+                    accessibilityLabel="Reset forgotten password"
+                >
+                    <Text style={styles.np_forgot_text}>Forgot Password?</Text>
+                </TouchableOpacity>
+                <Button
+                    {...{
+                        title: 'Login',
+                        onPress: handleSubmit(onSubmit),
+                        loading: isPending,
+                        disabled: isPending,
+                        topMargin: 12,
+                    }}
+                />
+            </View>
             <View style={styles.np_footer_container}>
                 <Text style={styles.np_text}>Need help?</Text>
                 <TouchableOpacity
                     activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityLabel="Contact NinePay support"
                     onPress={() => {
                         navigate('ContactUsScreen');
                     }}
                 >
-                    <Text style={styles.np_link}>Contact us.</Text>
+                    <Text style={styles.np_link}>Contact us</Text>
                 </TouchableOpacity>
             </View>
             <ActionModal

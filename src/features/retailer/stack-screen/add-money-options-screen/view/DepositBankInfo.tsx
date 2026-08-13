@@ -1,80 +1,51 @@
-/**React Imports */
-import { Text } from 'react-native';
 import React from 'react';
 
-/**Local Import */
-import { AddMoneyOptionsStyles as styles } from './styles';
+import InstructionContent, {
+    InstructionSection,
+} from '@comp/instruction-content';
 
-/**Mian Export */
-const DepositBankInfo = () => {
-    return (
-        <>
-            <Text style={styles.np_modal_desc}>
-                Deposit money into the provided bank account and submit your
-                deposit details to receive wallet balance after verification.
-            </Text>
-            <Text style={styles.np_section_title}>How it works</Text>
-            <Text style={styles.np_bullet}>
-                • Deposit money into the provided bank account.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Keep your deposit receipt or transaction proof.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Fill in all required deposit details.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Submit your request for verification.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Once approved, the amount will be credited to your wallet.
-            </Text>
-            <Text style={styles.np_section_title}>Required Information</Text>
-            <Text style={styles.np_bullet}>
-                • Deposit Mode — Select how the deposit was completed.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Branch Location — Enter the bank branch location.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Deposit Receipt — Upload a clear image of the receipt.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Deposit Date — Select the date of deposit.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • IFSC Code — Enter the branch IFSC code.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Depositor Name — Enter the name used during deposit.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Amount — Enter the exact deposited amount.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Note — Add extra information if required (optional).
-            </Text>
-            <Text style={styles.np_section_title}>Important Information</Text>
-            <Text style={styles.np_bullet}>
-                • Ensure all details match your receipt.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Receipt images must be clear and readable.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Incorrect details may delay verification.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Wallet credit will be processed after successful review.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Keep your original receipt until the wallet is credited.
-            </Text>
-            <Text style={styles.np_bullet}>
-                • Contact support if verification takes longer than expected.
-            </Text>
-        </>
-    );
-};
+const sections: InstructionSection[] = [
+    {
+        title: 'How it works',
+        items: [
+            'Deposit money into the provided bank account.',
+            'Keep your deposit receipt or transaction proof.',
+            'Fill in the required deposit details.',
+            'Submit your request for verification.',
+            'Once approved, the amount is credited to your wallet.',
+        ],
+    },
+    {
+        title: 'Required information',
+        items: [
+            'Deposit Mode — Select how the deposit was completed.',
+            'Branch Location — Enter the bank branch location.',
+            'Deposit Receipt — Upload a clear image of the receipt.',
+            'Deposit Date — Select the date of deposit.',
+            'IFSC Code — Enter the branch IFSC code.',
+            'Depositor Name — Enter the name used during deposit.',
+            'Amount — Enter the exact deposited amount.',
+            'Note — Add extra information if required (optional).',
+        ],
+    },
+    {
+        title: 'Important information',
+        items: [
+            'Ensure all details match your receipt.',
+            'Receipt images must be clear and readable.',
+            'Incorrect details may delay verification.',
+            'Wallet credit is processed after successful review.',
+            'Keep your original receipt until the wallet is credited.',
+            'Contact support if verification takes longer than expected.',
+        ],
+    },
+];
+
+const DepositBankInfo = () => (
+    <InstructionContent
+        description="Deposit into the provided bank account and submit the details to receive wallet balance after verification."
+        sections={sections}
+    />
+);
 
 export default DepositBankInfo;

@@ -22,7 +22,7 @@ const SetNewPasswordScreen: React.FC<SetNewPasswordScreenProps> = ({
         <AuthLayout
             {...{
                 title: 'Set New Password?',
-                subText: `We've sent a 6-digit verification code to your registered mobile number ending in ${maskedNumber}. Enter it below to continue and reset your password.`,
+                subText: `Enter the 6-digit code sent to ${maskedNumber} to reset your password.`,
             }}
         >
             <SetNewPasswordForm

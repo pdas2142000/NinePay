@@ -8,6 +8,8 @@ import { colors, fonts, headingFonts, ms } from '@theme';
 export const VerifyScreenstyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
+        paddingTop: ms(16),
+        paddingBottom: ms(28),
     },
     np_container_wrapper: {
         flex: 1,
@@ -29,6 +31,16 @@ export const VerifyScreenstyles = StyleSheet.create({
     },
     np_form_wrapper: {
         flexGrow: 1,
-        paddingTop: ms(20),
+        gap: ms(2),
+        marginTop: ms(16),
+        padding: ms(12),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        borderRadius: ms(16),
+        backgroundColor: colors.np_white,
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
+    },
+    np_privacy_notice: {
+        marginTop: ms(12),
     },
 });

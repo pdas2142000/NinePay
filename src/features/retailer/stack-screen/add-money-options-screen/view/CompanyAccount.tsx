@@ -68,7 +68,10 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
             <View style={styles.np_detail_row}>
                 <View style={styles.np_bank_details}>
                     <Text style={styles.np_account_type}>Account number</Text>
-                    <Text style={styles.np_bank_name}>
+                    <Text
+                        style={[styles.np_bank_name, styles.np_account_value]}
+                        numberOfLines={1}
+                    >
                         {selectAccountDetails?.accountNumber ?? '--'}
                     </Text>
                 </View>
@@ -78,6 +81,9 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                     onPress={() =>
                         handleCopy(selectAccountDetails?.accountNumber ?? '')
                     }
+                    disabled={!selectAccountDetails?.accountNumber}
+                    accessibilityRole="button"
+                    accessibilityLabel="Copy account number"
                 >
                     <CopyIcon {...IconProps(18)} fill={colors.np_primary} />
                 </TouchableOpacity>
@@ -86,7 +92,10 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
             <View style={styles.np_detail_row}>
                 <View style={styles.np_bank_details}>
                     <Text style={styles.np_account_type}>IFSC Code</Text>
-                    <Text style={styles.np_bank_name}>
+                    <Text
+                        style={[styles.np_bank_name, styles.np_account_value]}
+                        numberOfLines={1}
+                    >
                         {selectAccountDetails?.ifscCode ?? '--'}
                     </Text>
                 </View>
@@ -96,6 +105,9 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                     onPress={() =>
                         handleCopy(selectAccountDetails?.ifscCode ?? '')
                     }
+                    disabled={!selectAccountDetails?.ifscCode}
+                    accessibilityRole="button"
+                    accessibilityLabel="Copy IFSC code"
                 >
                     <CopyIcon {...IconProps(18)} fill={colors.np_primary} />
                 </TouchableOpacity>
@@ -107,11 +119,18 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                     activeOpacity={0.8}
                     onPress={() =>
                         handleCopy(
-                            `${selectAccountDetails?.accountNumber}\n${selectAccountDetails?.ifscCode}`,
+                            `${selectAccountDetails?.accountNumber ?? ''}\n${
+                                selectAccountDetails?.ifscCode ?? ''
+                            }`,
                         )
                     }
+                    disabled={!selectAccountDetails}
+                    accessibilityRole="button"
+                    accessibilityLabel="Copy account number and IFSC code"
                 >
-                    <CopyIcon {...IconProps(18)} fill={colors.np_primary} />
+                    <View style={styles.np_action_icon_box}>
+                        <CopyIcon {...IconProps(16)} fill={colors.np_primary} />
+                    </View>
                     <Text style={styles.np_action_title}>
                         Copy Both Details
                     </Text>
@@ -121,8 +140,13 @@ const CompanyAccount: React.FC<CompanyAccountProps> = ({
                     style={styles.np_action_box}
                     activeOpacity={0.8}
                     onPress={() => openModal('SHOW_QR', 'Account QR Code')}
+                    disabled={!selectAccountDetails}
+                    accessibilityRole="button"
+                    accessibilityLabel="Show account QR code"
                 >
-                    <QRCode {...IconProps(18)} fill={colors.np_primary} />
+                    <View style={styles.np_action_icon_box}>
+                        <QRCode {...IconProps(16)} fill={colors.np_primary} />
+                    </View>
 
                     <Text style={styles.np_action_title}>Show QR Code</Text>
                 </TouchableOpacity>

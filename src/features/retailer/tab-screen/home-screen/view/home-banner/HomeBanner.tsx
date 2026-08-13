@@ -101,9 +101,7 @@ const HomeBanner: React.FC = () => {
                 ]}
             >
                 {walletDetails?.walletUserStatus === 'APPROVED' ? (
-                    <ApprovedWalletContent
-                        shouldAnimate={isFirstBannerLoad}
-                    />
+                    <ApprovedWalletContent shouldAnimate={isFirstBannerLoad} />
                 ) : (
                     isWalletBanner && (
                         <PendingWalletContent

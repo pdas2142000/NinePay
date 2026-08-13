@@ -7,14 +7,12 @@ import DataStateWrapper from '@comp/view-state';
 import HistorySkeleton from './history-skeleton/HistorySkeleton';
 import NotFound from '@comp/not-found';
 import { AnimatedFlatList } from '@comp/animated-list';
-import ListItem from '@comp/list-item';
 import { navigate } from '@navigation/navigationService';
-import ListItemData from '@comp/list-item-data';
 import { formatDate, formatWithCommas, timeFormatter } from '@utils';
 import { colors, IconProps } from '@theme';
 import RupeeIcon from '@svgs/rupee.svg';
 import HistoryFilterContent from './history-filter';
-import RightIcon from '@svgs/angle-right.svg';
+import ActionListCard from '@comp/action-list-card';
 
 const WalletHistoryScreen: React.FC = () => {
     const {
@@ -107,6 +105,10 @@ const WalletHistoryScreen: React.FC = () => {
                     keyExtractor={(item) => item?.txnId?.toString()}
                     showsVerticalScrollIndicator={false}
                     renderItem={({ item }) => {
+                        const isCredit = item?.txnType === 'CREDIT';
+                        const transactionColor = isCredit
+                            ? colors.np_green
+                            : colors.np_error;
                         const TransactionInfo = {
                             status: item?.txnStatus,
                             referenceId: item?.externalCustomId,
@@ -118,103 +120,87 @@ const WalletHistoryScreen: React.FC = () => {
                             remarks: item?.remarks,
                         };
                         return (
-                            <ListItem
-                                {...{
-                                    onPress: () => {
-                                        navigate('TransactionHistoryScreen', {
-                                            transactionInfo: TransactionInfo,
-                                        });
-                                    },
-                                    data: item,
-                                    isLeftBoxShow: true,
+                            <ActionListCard
+                                title={item?.walletType || 'Wallet transaction'}
+                                onPress={() =>
+                                    navigate('TransactionHistoryScreen', {
+                                        transactionInfo: TransactionInfo,
+                                    })
+                                }
+                                accessibilityLabel="Open wallet transaction details"
+                                leadingStyle={{
+                                    backgroundColor: transactionColor + '0A',
+                                    borderColor: transactionColor + '17',
                                 }}
-                            >
-                                <View style={styles.np_list_content}>
-                                    <ListItemData
-                                        {...{
-                                            title: item?.walletType,
-                                            description:
-                                                item?.txnCustomeId ?? '--',
-                                            lineNo: 1,
-                                            type: 'history',
-                                            other: `${
-                                                item?.txnType === 'CREDIT'
-                                                    ? 'Credited'
-                                                    : 'Debited'
-                                            }`,
-                                        }}
+                                leading={
+                                    <item.Icon
+                                        {...IconProps(item?.size ?? 22)}
+                                        fill={transactionColor}
+                                    />
+                                }
+                                titleAccessory={
+                                    <View
+                                        style={[
+                                            styles.np_type_badge,
+                                            {
+                                                backgroundColor:
+                                                    transactionColor + '0D',
+                                            },
+                                        ]}
                                     >
-                                        <View style={styles.np_list_right_box}>
-                                            <View
-                                                style={
-                                                    styles.np_amount_box_container
-                                                }
-                                            >
-                                                <View
-                                                    style={styles.np_amount_box}
-                                                >
-                                                    <RupeeIcon
-                                                        {...IconProps(10)}
-                                                        fill={
-                                                            item?.color ??
-                                                            colors.np_primary
-                                                        }
-                                                    />
-                                                    <Text
-                                                        style={[
-                                                            styles.np_amount,
-                                                            {
-                                                                color:
-                                                                    item?.color ??
-                                                                    colors.np_primary,
-                                                            },
-                                                        ]}
-                                                    >
-                                                        {formatWithCommas(
-                                                            item?.amount ?? 0,
-                                                        )}
-                                                    </Text>
-                                                </View>
-                                            </View>
-                                            <View style={styles.np_issue_box}>
-                                                <Text
-                                                    style={
-                                                        styles.np_issue_date_time
-                                                    }
-                                                >
-                                                    {formatDate(
-                                                        item?.createdAt,
-                                                        'Do MMM YYYY',
-                                                    )}
-                                                </Text>
-                                                <View style={styles.np_dot} />
-                                                <Text
-                                                    style={
-                                                        styles.np_issue_date_time
-                                                    }
-                                                >
-                                                    {timeFormatter(
-                                                        item?.createdAt,
-                                                    )}
-                                                </Text>
-                                            </View>
-                                        </View>
-                                    </ListItemData>
-                                    <View style={styles.np_more_info_box}>
-                                        <Text style={styles.np_more_info_text}>
-                                            More information
+                                        <Text
+                                            style={[
+                                                styles.np_type_text,
+                                                { color: transactionColor },
+                                            ]}
+                                        >
+                                            {isCredit ? 'Credited' : 'Debited'}
                                         </Text>
-                                        <RightIcon
-                                            {...IconProps(15)}
-                                            fill={colors.np_primary}
-                                        />
                                     </View>
-                                </View>
-                            </ListItem>
+                                }
+                                subtitleContent={
+                                    <View style={styles.np_subtitle_box}>
+                                        <Text
+                                            style={styles.np_transaction_id}
+                                            numberOfLines={1}
+                                            ellipsizeMode="middle"
+                                        >
+                                            {item?.txnCustomeId ?? '--'}
+                                        </Text>
+                                        <Text style={styles.np_date_text}>
+                                            {formatDate(
+                                                item?.createdAt,
+                                                'Do MMM YYYY',
+                                            )}{' '}
+                                            • {timeFormatter(item?.createdAt)}
+                                        </Text>
+                                    </View>
+                                }
+                                stackTrailing
+                                showChevron
+                                trailing={
+                                    <View style={styles.np_amount_box}>
+                                        <RupeeIcon
+                                            {...IconProps(10.5)}
+                                            fill={transactionColor}
+                                        />
+                                        <Text
+                                            style={[
+                                                styles.np_amount,
+                                                { color: transactionColor },
+                                            ]}
+                                        >
+                                            {formatWithCommas(
+                                                item?.amount ?? 0,
+                                            )}
+                                        </Text>
+                                    </View>
+                                }
+                            />
                         );
                     }}
                     scrollEnabled={false}
-                    itemSpacing={15}
+                    itemSpacing={12}
                 />
             </DataStateWrapper>
         </ContentLayout>

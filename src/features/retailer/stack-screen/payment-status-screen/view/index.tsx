@@ -18,16 +18,16 @@ import CopyIcon from '@svgs/copy-outline.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
 import EmailIcon from '@svgs/register/email.svg';
 import CallIcon from '@svgs/register/phone-call.svg';
-import WalletIcon from '@svgs/wallet.svg';
 
 /**Styles */
 import { PaymentStatusScreenStyles as styles } from './styles';
 import { colors, IconProps, ms } from '@theme';
 import InfoBanner from '@comp/info-banner';
 import PaymentSuccessSkeleton from './payment-status-skeleton/PaymentStatusSkeleton';
-import { navigate } from '@navigation/navigationService';
 import ViewShot from 'react-native-view-shot';
 import ReceiptActions from '@comp/receipt-actions';
+import ActionListCard from '@comp/action-list-card';
+import SectionHeader from '@comp/section-header';
 
 /**Main Export */
 const PaymentStatusScreen: React.FC = () => {
@@ -44,6 +44,7 @@ const PaymentStatusScreen: React.FC = () => {
         viewShotRef,
         isCapturing,
         handleDownload,
+        insets,
     } = usePaymentStatusViewModel();
 
     return (
@@ -83,7 +84,12 @@ const PaymentStatusScreen: React.FC = () => {
                             }}
                         >
                             <View style={styles.np_text_box}>
-                                <Text style={styles.np_header_text}>
+                                <Text
+                                    style={styles.np_header_text}
+                                    numberOfLines={1}
+                                    adjustsFontSizeToFit
+                                    minimumFontScale={0.75}
+                                >
                                     {status === 'SUCCESS'
                                         ? 'Transaction Successful!'
                                         : status === 'INITIATED' ||
@@ -93,11 +99,11 @@ const PaymentStatusScreen: React.FC = () => {
                                 </Text>
                                 <Text style={styles.np_text}>
                                     {status === 'SUCCESS'
-                                        ? `Your payment has beed processed${'\n'}successfully`
+                                        ? 'Your payment has been processed successfully.'
                                         : status === 'INITIATED' ||
                                           status === 'PENDING'
-                                        ? `Payment initiated! Please wait while we${'\n'}process your transaction`
-                                        : `Your payment could not be processed.${'\n'}Please try again.`}
+                                        ? 'Payment initiated. Please wait while we process your transaction.'
+                                        : 'Your payment could not be processed. Please try again.'}
                                 </Text>
                             </View>
                             <View style={styles.np_transaction_box}>
@@ -142,7 +148,7 @@ const PaymentStatusScreen: React.FC = () => {
                                             iconSize: 25,
                                         }}
                                     />
-                                    <InfoBanner
+                                    {/* <InfoBanner
                                         {...{
                                             isDesignParttenTwo: true,
                                             title: 'Check your wallet transactions with all credits and debits.',
@@ -153,85 +159,47 @@ const PaymentStatusScreen: React.FC = () => {
                                                 navigate('WalletHistoryScreen');
                                             },
                                         }}
-                                    />
+                                    /> */}
                                 </View>
                             )}
-                            <View style={[styles.np_help_status_box]}>
-                                <View style={styles.np_help_box}>
-                                    <Text style={styles.np_help_text}>
-                                        Need Help?
-                                    </Text>
-                                    <Text style={styles.np_help_sub_text}>
-                                        We're here to help
-                                    </Text>
-                                </View>
-                                <View style={styles.np_contact_box}>
-                                    <TouchableOpacity
-                                        style={styles.np_contact_button}
-                                        onPress={() =>
-                                            Linking.openURL(
-                                                'mailto:support@ninepay.in',
-                                            )
-                                        }
-                                    >
-                                        <View
-                                            style={styles.np_contact_icon_box}
-                                        >
-                                            <EmailIcon
-                                                {...IconProps(14)}
-                                                fill={colors.np_primary}
-                                            />
-                                        </View>
-                                        <View>
-                                            <Text
-                                                style={
-                                                    styles.np_contact_button_text
-                                                }
-                                            >
-                                                Email Us
-                                            </Text>
-                                            <Text
-                                                style={
-                                                    styles.np_contact_button_subtext
-                                                }
-                                            >
-                                                support@ninepay
-                                            </Text>
-                                        </View>
-                                    </TouchableOpacity>
-                                    <View style={styles.np_line} />
-                                    <TouchableOpacity
-                                        style={styles.np_contact_button}
-                                        onPress={() =>
-                                            Linking.openURL('tel:+917044846816')
-                                        }
-                                    >
-                                        <View
-                                            style={styles.np_contact_icon_box}
-                                        >
-                                            <CallIcon
-                                                {...IconProps(14)}
-                                                fill={colors.np_primary}
-                                            />
-                                        </View>
-                                        <View>
-                                            <Text
-                                                style={
-                                                    styles.np_contact_button_text
-                                                }
-                                            >
-                                                Phone Call
-                                            </Text>
-                                            <Text
-                                                style={
-                                                    styles.np_contact_button_subtext
-                                                }
-                                            >
-                                                +91-7044846816
-                                            </Text>
-                                        </View>
-                                    </TouchableOpacity>
-                                </View>
+                            <SectionHeader
+                                title="Need Help?"
+                                subtitle="We're here to help"
+                                style={styles.np_help_heading}
+                            />
+                            <View style={styles.np_contact_box}>
+                                <ActionListCard
+                                    title="Email Us"
+                                    subtitle="support@ninepay.in"
+                                    onPress={() =>
+                                        Linking.openURL(
+                                            'mailto:support@ninepay.in',
+                                        )
+                                    }
+                                    accessibilityLabel="Email NinePay support"
+                                    leading={
+                                        <EmailIcon
+                                            {...IconProps(17)}
+                                            fill={colors.np_primary}
+                                        />
+                                    }
+                                    showChevron
+                                />
+                                <ActionListCard
+                                    title="Phone Call"
+                                    subtitle="+91-7044846816"
+                                    onPress={() =>
+                                        Linking.openURL('tel:+917044846816')
+                                    }
+                                    accessibilityLabel="Call NinePay support"
+                                    leading={
+                                        <CallIcon
+                                            {...IconProps(17)}
+                                            fill={colors.np_primary}
+                                        />
+                                    }
+                                    showChevron
+                                />
                             </View>
                         </View>
                     </View>
@@ -251,6 +219,10 @@ const PaymentStatusScreen: React.FC = () => {
                     />
                 </View>
             )}
+            <View
+                pointerEvents="none"
+                style={[styles.np_status_bar_scrim, { height: insets.top }]}
+            />
         </>
     );
 };
@@ -311,8 +283,11 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                     </View>
                     {item.isCopy && item.handleCopy && (
                         <TouchableOpacity
+                            style={styles.np_copy_button}
                             activeOpacity={0.8}
                             onPress={() => item.handleCopy?.(item.value)}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Copy ${item.label.toLowerCase()}`}
                         >
                             <CopyIcon
                                 {...IconProps(16)}
