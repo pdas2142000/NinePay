@@ -99,10 +99,10 @@ interface BankVerificationPayload {
 export const VerifyBanksApi = (
     data: BankVerificationPayload,
     userId: string | null,
-): Promise<BankVerificationResponse[]> => {
-    return makeRequest<BankVerificationResponse[]>({
+): Promise<BankVerificationResponse> => {
+    return makeRequest<BankVerificationResponse>({
         service: 'wallet',
-        method: 'get',
+        method: 'post',
         url: `/api/v1/users/wallet/${userId}/bank-account/verify`,
         data,
     });

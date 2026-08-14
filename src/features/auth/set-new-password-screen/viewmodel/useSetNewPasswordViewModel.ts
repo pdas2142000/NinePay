@@ -61,6 +61,8 @@ const useSetNewPasswordViewModel = ({
             replace('ThankYouScreen', {
                 title,
                 subtext,
+                buttonName: 'Go To Login',
+                onNavigate: () => replace('LoginScreen'),
             });
         },
         [],

@@ -21,8 +21,9 @@ import SectionHeader from '@comp/section-header';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
-// import WalletIcon from '@svgs/wallet.svg';
+import WalletIcon from '@svgs/wallet.svg';
 import VerifyBank from './VerifyBank';
+import ActionListCard from '@comp/action-list-card';
 
 /**Main Export */
 const SetupYourWalletForm: React.FC<any> = ({
@@ -104,20 +105,15 @@ const SetupYourWalletForm: React.FC<any> = ({
                     />
                 )}
             </View>
-
-            {/* <InfoBanner
-                {...{
-                    isDesignParttenTwo: true,
-                    title: 'Verify your bank account details',
-                    bannerColor: colors.np_primary,
-                    Icon: WalletIcon,
-                    iconSize: 21,
-                    onClickBanner: () => {
-                        openModal(undefined, 'BANK_VERIFY');
-                    },
-                }}
-            /> */}
-
+            <ActionListCard
+                title="Verify your bank account details"
+                onPress={() => openModal(undefined, 'BANK_VERIFY')}
+                accessibilityLabel="Verify your bank account details"
+                leading={
+                    <WalletIcon {...IconProps(19)} fill={colors.np_primary} />
+                }
+                showChevron
+            />
             <SectionHeader
                 title="Business Details"
                 subtitle="Tell us about your business"

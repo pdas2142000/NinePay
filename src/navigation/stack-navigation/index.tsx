@@ -1,5 +1,5 @@
 /** React */
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'react-native';
 
 /** Screens */
@@ -15,14 +15,27 @@ import { useAuthSessionStore } from '@store/auth-session/authSession.store';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 /** Main Export */
+const MINIMUM_SPLASH_DURATION_MS = 1200;
+
 const AppNavigation: React.FC = () => {
+    const [isMinimumSplashTimeElapsed, setIsMinimumSplashTimeElapsed] =
+        useState(false);
     const token = useAuthSessionStore((state) => state.token);
     const isLoading = useAuthSessionStore((state) => state.isLoading);
     const { isUnlocked, isBiometricEnabled, isBiometricLoading } = useBiometric();
 
     const shouldShowLockScreen = !!token && isBiometricEnabled && !isUnlocked;
 
-    if (isLoading || isBiometricLoading) {
+    useEffect(() => {
+        const timer = setTimeout(
+            () => setIsMinimumSplashTimeElapsed(true),
+            MINIMUM_SPLASH_DURATION_MS,
+        );
+
+        return () => clearTimeout(timer);
+    }, []);
+
+    if (isLoading || isBiometricLoading || !isMinimumSplashTimeElapsed) {
         return <SplashScreen />;
     } else {
         return (
