@@ -33,6 +33,7 @@ import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
 import { useWallet } from '@store/wallet/wallet.selector';
 import { useBiometric } from '@store/biometric/biometric.selector';
+import { useAuthStore } from '@store/auth/auth.store';
 
 /**Main Export */
 const useSetupYourWalletViewModel = () => {
@@ -54,6 +55,8 @@ const useSetupYourWalletViewModel = () => {
     const { showToast } = useToast();
     const { walletDetails } = useWallet();
     const { setSkipAppLock } = useBiometric();
+    const bankAccount = useAuthStore((state) => state.formData.bank_account);
+    const isBankVerified = bankAccount?.status.toUpperCase() === 'SUCCESS';
 
     const [WalletSubmissionId, setWalletSubmissionId] = useState<string>(
         walletDetails?.walletSubmissionId ?? '',
@@ -283,12 +286,8 @@ const useSetupYourWalletViewModel = () => {
 
     useEffect(() => {
         setValue('business_name', 'Pratik Enterprise Pvt. Ltd.');
-        setValue('bank_account_name', 'Pratik Kumar Das');
-        setValue('bank_account_number', '125856785052');
-        setValue('bank_name', 'State Bank of India');
         setValue('bank_branch_address', 'Park Street Branch');
         setValue('bank_branch_city', 'Kolkata');
-        setValue('ifsc_code', 'SBIN0000002');
         setValue('bank_branch_name', 'Park Street');
         setValue('city', 'Kolkata');
         // setValue('gstin', '27ABCDE1234F1Z5');
@@ -298,6 +297,23 @@ const useSetupYourWalletViewModel = () => {
         setValue('pincode', '700038');
         setValue('business_address', '12 Park Street, Kolkata, West Bengal');
     }, [setValue]);
+
+    useEffect(() => {
+        if (!isBankVerified || !bankAccount) {
+            return;
+        }
+
+        setValue('bank_name', bankAccount.bank_name, { shouldValidate: true });
+        setValue('bank_account_name', bankAccount.accountHolderName, {
+            shouldValidate: true,
+        });
+        setValue('bank_account_number', bankAccount.beneficiaryAccountNumber, {
+            shouldValidate: true,
+        });
+        setValue('ifsc_code', bankAccount.beneficiaryIfscCode, {
+            shouldValidate: true,
+        });
+    }, [bankAccount, isBankVerified, setValue]);
 
     /**
      * This is the header content for the wallet setup screen. It changes based on whether the wallet form is filled or not.
@@ -438,6 +454,7 @@ const useSetupYourWalletViewModel = () => {
         isPending,
         WalletSubmissionId,
         modalType,
+        isBankVerified,
     };
 };
 export default useSetupYourWalletViewModel;

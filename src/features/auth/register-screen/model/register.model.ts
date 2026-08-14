@@ -55,6 +55,7 @@ export interface ProfileDetailsBuilderItem {
     keyboardType?: KeyboardTypeOptions;
     type?: string;
     isVeifyBtnShow?: boolean;
+    isDisabled?: boolean;
     required?: boolean;
 }
 

@@ -101,6 +101,7 @@ export const BusinessAddressDetailsBuilder = (
 
 export const BusinessAccountDetailsBuilder = (
     control: Control<SetupYourWalletFormValue>,
+    isBankVerified = false,
 ): BusinessDetailsBuilderItem[] => {
     return [
         {
@@ -113,6 +114,9 @@ export const BusinessAccountDetailsBuilder = (
             keyboardType: 'default' as KeyboardTypeOptions,
             Icon: PasswordIcon,
             size: 18,
+            isDisabled: true,
+            isVeifyBtnShow: isBankVerified,
+            isVerified: isBankVerified,
         },
         {
             name: 'bank_account_number',
@@ -124,6 +128,9 @@ export const BusinessAccountDetailsBuilder = (
             keyboardType: 'numeric' as KeyboardTypeOptions,
             Icon: PasswordIcon,
             size: 18,
+            isDisabled: true,
+            isVeifyBtnShow: isBankVerified,
+            isVerified: isBankVerified,
         },
         {
             name: 'bank_account_name',
@@ -135,6 +142,9 @@ export const BusinessAccountDetailsBuilder = (
             keyboardType: 'default' as KeyboardTypeOptions,
             Icon: PasswordIcon,
             size: 18,
+            isDisabled: true,
+            isVeifyBtnShow: isBankVerified,
+            isVerified: isBankVerified,
         },
         {
             name: 'ifsc_code',
@@ -146,6 +156,9 @@ export const BusinessAccountDetailsBuilder = (
             keyboardType: 'default' as KeyboardTypeOptions,
             Icon: PasswordIcon,
             size: 18,
+            isDisabled: true,
+            isVeifyBtnShow: isBankVerified,
+            isVerified: isBankVerified,
         },
         {
             name: 'bank_branch_name',

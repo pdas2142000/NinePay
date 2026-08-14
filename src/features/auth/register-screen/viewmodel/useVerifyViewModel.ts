@@ -1,12 +1,12 @@
 /*React Imports */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /**Local Import */
 import { VerificationFieldsSchema } from '../schema/register.schema';
 import { useToast } from '@store/toast/toast.selector';
 import { useAuthStore } from '../../../../store/auth/auth.store';
 import { handleApiError, maskPhoneNumber } from '@utils';
-import { navigate } from '@navigation/navigationService';
+import { goBack, navigate } from '@navigation/navigationService';
 import { useAuthActions } from '../../../../store/auth/auth.selector';
 import {
     VarificationFormValues,
@@ -32,13 +32,14 @@ import { useScrollHandler } from '@hooks';
 const useVerifyViewModel = () => {
     const [verificationType, setVerificationType] =
         useState<VerificationModelType | null>(null);
+    const verificationInProgressRef = useRef(false);
     const [termModel, setTermModel] = useState<boolean>(false);
 
     /** Custom Hooks */
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
     const { showToast } = useToast();
-    const { formData } = useAuthStore();
     const { setVerificationStep } = useAuthActions();
+    const formData = useAuthStore((state) => state.formData);
 
     /** service api*/
     const { mutate: mobileNumberRegister, isPending: isMobileNumberPending } =
@@ -48,6 +49,12 @@ const useVerifyViewModel = () => {
     const { mutate: aadharRegister, isPending: isAadharPending } =
         useAadharRegister(); // aadhar register request
     const { mutate: panVerify, isPending: isPanPending } = usePanVerify(); // pan verify request
+
+    const isVerificationPending =
+        isMobileNumberPending ||
+        isEmailIdPending ||
+        isAadharPending ||
+        isPanPending;
 
     /**Verifay Form Hook */
     const {
@@ -63,6 +70,10 @@ const useVerifyViewModel = () => {
     });
 
     const clickVerifyBtn = async (type: VerificationModelType) => {
+        if (verificationInProgressRef.current || isVerificationPending) {
+            return;
+        }
+
         /**
          * Check for aadhaar number verification
          */
@@ -107,6 +118,7 @@ const useVerifyViewModel = () => {
             return;
         }
 
+        verificationInProgressRef.current = true;
         setVerificationType(type);
 
         const value = getValues(field);
@@ -116,7 +128,7 @@ const useVerifyViewModel = () => {
                 { mobile: value },
                 {
                     onSuccess: (res) => {
-                        if (res?.status) {
+                        if (res?.status?.toUpperCase() === 'OTP_REQUIRED') {
                             navigate('VerifyOtpScreen', {
                                 type: 'phone',
                                 value: value,
@@ -126,17 +138,19 @@ const useVerifyViewModel = () => {
                                 )}. Please do not share this OTP with anyone.`,
                                 responseData: res,
                             });
-                            setVerificationType(null);
                         } else {
                             showToast('error', 'Something went wrong');
                         }
                     },
                     onError: (err) => {
-                        setVerificationType(null);
                         showToast(
                             'error',
                             err?.message || 'Something went wrong',
                         );
+                    },
+                    onSettled: () => {
+                        verificationInProgressRef.current = false;
+                        setVerificationType(null);
                     },
                 },
             );
@@ -145,7 +159,7 @@ const useVerifyViewModel = () => {
                 { email: value },
                 {
                     onSuccess: (res) => {
-                        if (res?.status) {
+                        if (res?.status?.toUpperCase() === 'OTP_REQUIRED') {
                             navigate('VerifyOtpScreen', {
                                 type: 'email',
                                 value: value,
@@ -153,17 +167,19 @@ const useVerifyViewModel = () => {
                                 subtext: `Enter the 6-digit OTP sent to your email address ${value}. Please do not share this OTP with anyone.`,
                                 responseData: res,
                             });
-                            setVerificationType(null);
                         } else {
                             showToast('error', 'Something went wrong');
                         }
                     },
                     onError: (err) => {
-                        setVerificationType(null);
                         showToast(
                             'error',
                             err?.message || 'Something went wrong',
                         );
+                    },
+                    onSettled: () => {
+                        verificationInProgressRef.current = false;
+                        setVerificationType(null);
                     },
                 },
             );
@@ -183,7 +199,6 @@ const useVerifyViewModel = () => {
                                     'Enter the 6-digit OTP sent to your Aadhaar-linked mobile number. Please do not share this OTP with anyone.',
                                 responseData: res,
                             });
-                            setVerificationType(null);
                         } else {
                             showToast(
                                 'error',
@@ -192,11 +207,14 @@ const useVerifyViewModel = () => {
                         }
                     },
                     onError: (err) => {
-                        setVerificationType(null);
                         showToast(
                             'error',
                             err?.message || 'Something went wrong',
                         );
+                    },
+                    onSettled: () => {
+                        verificationInProgressRef.current = false;
+                        setVerificationType(null);
                     },
                 },
             );
@@ -216,7 +234,7 @@ const useVerifyViewModel = () => {
                             title: 'Pan Number Verified',
                             subtext: `Your Pan number has been verified successfully.`,
                             buttonName: 'Continue',
-                            onNavigate: () => navigate('VerifyScreen'),
+                            onNavigate: goBack,
                             type: 'pan',
                         });
                     } else {
@@ -230,6 +248,10 @@ const useVerifyViewModel = () => {
                         error?.message || 'Something went wrong',
                     );
                 },
+                onSettled: () => {
+                    verificationInProgressRef.current = false;
+                    setVerificationType(null);
+                },
             });
         }
     };
@@ -240,7 +262,7 @@ const useVerifyViewModel = () => {
             showToast('error', 'Please verify all fields to continue');
             return;
         }
-        setTimeout(() => setTermModel(true), 500);
+        setTermModel(true);
     };
 
     // Only clicked field will show loader
@@ -260,6 +282,9 @@ const useVerifyViewModel = () => {
                 isPanPending)
         );
     };
+
+    const isFieldVerified = (field: VerificationModelType) =>
+        Boolean(formData[field]);
 
     useEffect(() => {
         setValue('phone', formData?.phone?.phoneNumber ?? '');
@@ -287,6 +312,10 @@ const useVerifyViewModel = () => {
         FinalSubmit,
         /** Returns loading state for one field without blocking other fields. */
         isFieldLoading,
+        /** Returns whether the selected identity field is already verified. */
+        isFieldVerified,
+        /** Prevents another verification request while one is in progress. */
+        isVerificationPending,
         /** Whether the terms-and-conditions modal is visible. */
         termModel,
         /** Lets the view open or close the terms-and-conditions modal. */

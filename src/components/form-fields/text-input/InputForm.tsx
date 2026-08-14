@@ -20,7 +20,6 @@ import { Controller } from 'react-hook-form';
 
 /*Local Import*/
 import Formfields from '@core/forms/formFields.json';
-import { useAuthScreen } from '@store/auth/auth.selector';
 
 /**Components */
 import Spinner from '@comp/spinner';
@@ -47,6 +46,7 @@ interface CustomInputProps {
     mode?: string;
     required?: boolean;
     isVeifyBtnShow?: boolean;
+    isVerified?: boolean;
     openVerifyModal?: () => void;
 }
 
@@ -68,15 +68,13 @@ export const InputForm: React.FC<CustomInputProps> = ({
     mode,
     required = false,
     isVeifyBtnShow,
+    isVerified = false,
     openVerifyModal,
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
-    const { formData } = useAuthScreen();
 
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
-
-    const isVerified = Boolean(formData?.[name as keyof typeof formData]);
 
     return (
         <Controller
@@ -113,8 +111,8 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     backgroundColor: error
                                         ? colors.np_error + '12'
                                         : isDisabled || isVerified
-                                            ? colors.np_black + '12'
-                                            : colors.np_primary + '08',
+                                        ? colors.np_black + '12'
+                                        : colors.np_primary + '08',
                                 },
                             ]}
                         >
@@ -223,7 +221,9 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     <TouchableOpacity
                                         style={styles.np_verify_btn}
                                         onPress={openVerifyModal}
-                                        disabled={!value || isLoading}
+                                        disabled={
+                                            !value || isLoading || isDisabled
+                                        }
                                         activeOpacity={0.7}
                                     >
                                         {isLoading ? (

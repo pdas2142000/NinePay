@@ -34,6 +34,8 @@ const VerifyScreen: React.FC = () => {
         clickVerifyBtn,
         FinalSubmit,
         isFieldLoading,
+        isFieldVerified,
+        isVerificationPending,
         setTermModel,
         termModel,
     } = useVerifyViewModel();
@@ -70,6 +72,8 @@ const VerifyScreen: React.FC = () => {
                                             clickVerifyBtn(item.name)
                                         }
                                         isLoading={isFieldLoading(item.name)}
+                                        isVerified={isFieldVerified(item.name)}
+                                        isDisabled={isVerificationPending}
                                     />
                                 );
                             }

@@ -35,6 +35,9 @@ interface BaseField {
     size?: number;
     keyboardType?: KeyboardTypeOptions;
     length?: number;
+    isDisabled?: boolean;
+    isVeifyBtnShow?: boolean;
+    isVerified?: boolean;
 }
 export type BusinessDetailsBuilderItem = BaseField;
 

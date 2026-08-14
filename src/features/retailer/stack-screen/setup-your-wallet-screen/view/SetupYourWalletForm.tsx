@@ -45,6 +45,7 @@ const SetupYourWalletForm: React.FC<any> = ({
     setIsCorrectAddress,
     isPending,
     modalType,
+    isBankVerified,
 }) => {
     return (
         <View style={styles.np_form_container}>
@@ -120,7 +121,7 @@ const SetupYourWalletForm: React.FC<any> = ({
                 style={styles.np_section_heading}
             />
             <View style={styles.np_input_container}>
-                {BusinessAccountDetailsBuilder(control).map((item, index) => {
+                {BusinessAccountDetailsBuilder(control, isBankVerified).map((item, index) => {
                     if (item.type === 'text') {
                         return <InputForm {...item} key={index} />;
                     }
