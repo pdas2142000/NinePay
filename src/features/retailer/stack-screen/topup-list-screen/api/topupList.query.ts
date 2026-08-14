@@ -1,8 +1,5 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
-import {
-    ManualTopupHistoryApi,
-    OnlineTopupHistoryApi,
-} from './topupList.api';
+import { ManualTopupHistoryApi, OnlineTopupHistoryApi } from './topupList.api';
 import { TopupFilterData } from '../model/topupList.model';
 import { topupListKeys } from './topupList.key';
 
@@ -14,10 +11,8 @@ export const useOnlineTopupHistory = (userId: string | null, type: string) => {
         queryFn: ({ pageParam = 0 }) =>
             OnlineTopupHistoryApi(userId, pageParam),
         getNextPageParam: (lastPage) => {
-            if (lastPage.last) {
-                return undefined;
-            }
-            return lastPage.number + 1;
+            const nextPage = lastPage.currentPage + 1;
+            return nextPage < lastPage.totalPages ? nextPage : undefined;
         },
     });
 };

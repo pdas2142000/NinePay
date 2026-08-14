@@ -6,7 +6,7 @@ export const getRetailerDocuments = (
     displayId: string,
 ): Promise<RetailerDocumentsResponse> =>
     makeRequest<RetailerDocumentsResponse>({
-        service: 'onboard',
+        service: 'wallet',
         method: 'get',
         url: `/api/v1/users/${userId}/documents`,
         params: { displayId },

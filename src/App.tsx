@@ -21,6 +21,7 @@ import { initializeCrashlytics } from '@utils/crashlytics';
 /**Context */
 import { useAuthSessionStore } from '@store/auth-session/authSession.store';
 import { useBiometricStore } from '@store/biometric/biometric.store';
+import NetworkQualityModal from '@comp/network-quality-modal';
 
 /**
  * App Entry Point
@@ -34,7 +35,15 @@ export const isUnsupportedPlatform = (
 ): boolean => os === 'android' && Number(version) < MINIMUM_ANDROID_API_LEVEL;
 
 const SupportedApp = () => {
-    const { isConnected } = useAppViewModel();
+    const {
+        isConnected,
+        isNetworkModalVisible,
+        setIsNetworkModalVisible,
+        connectionLabel,
+        isCheckingNetwork,
+        checkConnectionAgain,
+    } = useAppViewModel();
+    const [queryClient] = React.useState(() => new QueryClient());
 
     useEffect(() => {
         initializeCrashlytics();
@@ -58,8 +67,6 @@ const SupportedApp = () => {
 
     LogBox.ignoreAllLogs();
 
-    const queryClient = new QueryClient();
-
     return (
         <>
             <GestureHandlerRootView style={{ flex: 1 }}>
@@ -76,6 +83,15 @@ const SupportedApp = () => {
                                     <AppNavigation />
                                 </NavigationContainer>
                                 <AppToast />
+                                <NetworkQualityModal
+                                    visible={isNetworkModalVisible}
+                                    connectionLabel={connectionLabel}
+                                    isChecking={isCheckingNetwork}
+                                    onCheckConnection={checkConnectionAgain}
+                                    onClose={() =>
+                                        setIsNetworkModalVisible(false)
+                                    }
+                                />
                             </>
                         ) : (
                             <NetworkErrorScreen />

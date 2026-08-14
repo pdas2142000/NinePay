@@ -61,6 +61,6 @@ export const AirpaySingleTransactionApi = async (
     return makeRequest<AirpaySingleTransactionResponse>({
         service: 'wallet',
         method: 'get',
-        url: `/api/v1/users/airpay/${userId}/${orderId}/status`,
+        url: `/api/v1/users/wallet/pg-transactions/${userId}/${orderId}/status`,
     });
 };

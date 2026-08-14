@@ -13,7 +13,7 @@ export const OnlineTopupHistoryApi = async (
     return makeRequest<OnlineTopupHistoryResponse>({
         service: 'wallet',
         method: 'get',
-        url: 'api/v1/users/airpay-transactions',
+        url: 'api/v1/users/wallet/pg-transactions/all',
         params: {
             userId: userId,
             size: '10',

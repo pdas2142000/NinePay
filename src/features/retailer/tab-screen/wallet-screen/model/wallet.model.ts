@@ -209,6 +209,7 @@ export interface MergedTransactionType {
     walletId?: string;
     customeRechargeRequestId?: string;
     email?: string;
+    fullName?: string;
     phone?: string;
     role?: string;
     createdAt?: string;
@@ -224,6 +225,8 @@ export interface MergedTransactionType {
     apSecureHash?: number;
     orderId?: string;
     chmod?: string;
+    topupStatus?: string;
+    pgType?: string;
     currencyCode?: number;
     risk?: number;
     transactionType?: number;

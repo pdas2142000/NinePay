@@ -64,7 +64,7 @@ const useTrackRequestSingleScreenViewModel = () => {
 
     const excludedStatuses = ['PAYMENT_FORM_CREATED', 'INITIATED'];
     const filterOnlineData =
-        PGTransactionRequestHistory?.content?.filter(
+        PGTransactionRequestHistory?.data?.filter(
             (item) => !excludedStatuses.includes(item.transactionPaymentStatus),
         ) ?? [];
 

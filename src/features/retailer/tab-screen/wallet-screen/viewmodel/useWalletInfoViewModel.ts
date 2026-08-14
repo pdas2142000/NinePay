@@ -49,7 +49,7 @@ const useWalletInfoViewModel = () => {
 
     const AllTransactions = [
         // need to add updated id to filter
-        ...(PGTransation?.content?.filter(
+        ...(PGTransation?.data?.filter(
             (item) =>
                 !['PAYMENT_FORM_CREATED', 'INITIATED'].includes(
                     item.transactionPaymentStatus,

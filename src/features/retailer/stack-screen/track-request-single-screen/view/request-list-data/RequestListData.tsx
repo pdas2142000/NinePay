@@ -30,7 +30,7 @@ const RequestListData: React.FC<RequestListDataProps> = ({
         renderItem={({ item }) => {
             const status = item?.status ?? item?.transactionPaymentStatus;
             const title = formatText(
-                item?.category ?? item?.paymentMode ?? item?.chmod ?? '--',
+                item?.category ?? item?.paymentMode ?? item?.pgType ?? '--',
             ).toUpperCase();
             const description = formatText(
                 item?.subCategory ??

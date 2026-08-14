@@ -19,6 +19,7 @@ import { DocumentScreenStyles as styles } from './styles';
 
 /**Icons */
 import DownloadIcon from '@svgs/download.svg';
+import EyeIcon from '@svgs/eye.svg';
 
 /**Mian Export */
 const DocumentScreen: React.FC = () => {
@@ -29,7 +30,10 @@ const DocumentScreen: React.FC = () => {
         documentList,
         isLoading,
         isError,
-        openDocument,
+        downloadDocument,
+        openDownloadedDocument,
+        downloadingDocumentId,
+        downloadedDocuments,
     } = useDocumentViewModel();
     return (
         <ContentLayout
@@ -107,18 +111,48 @@ const DocumentScreen: React.FC = () => {
                                     </View>
                                 }
                                 trailing={
-                                    <TouchableOpacity
-                                        activeOpacity={0.7}
-                                        style={styles.np_box_button}
-                                        accessibilityRole="button"
-                                        accessibilityLabel={`Download ${item.name}`}
-                                        onPress={() => openDocument(item)}
-                                    >
-                                        <DownloadIcon
-                                            {...IconProps(17)}
-                                            fill={colors.np_primary}
-                                        />
-                                    </TouchableOpacity>
+                                    downloadedDocuments[item.id] ? (
+                                        <TouchableOpacity
+                                            activeOpacity={0.7}
+                                            style={styles.np_box_button}
+                                            accessibilityRole="button"
+                                            accessibilityLabel={`Open ${item.name}`}
+                                            onPress={() =>
+                                                openDownloadedDocument(item)
+                                            }
+                                        >
+                                            <EyeIcon
+                                                {...IconProps(17)}
+                                                fill={colors.np_primary}
+                                            />
+                                        </TouchableOpacity>
+                                    ) : (
+                                        <TouchableOpacity
+                                            activeOpacity={0.7}
+                                            style={styles.np_box_button}
+                                            accessibilityRole="button"
+                                            accessibilityLabel={`Download ${item.name}`}
+                                            disabled={
+                                                downloadingDocumentId !== null
+                                            }
+                                            onPress={() =>
+                                                downloadDocument(item)
+                                            }
+                                        >
+                                            {downloadingDocumentId ===
+                                            item.id ? (
+                                                <ActivityIndicator
+                                                    size="small"
+                                                    color={colors.np_primary}
+                                                />
+                                            ) : (
+                                                <DownloadIcon
+                                                    {...IconProps(17)}
+                                                    fill={colors.np_primary}
+                                                />
+                                            )}
+                                        </TouchableOpacity>
+                                    )
                                 }
                             />
                         )}

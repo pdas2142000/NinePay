@@ -52,7 +52,7 @@ const useTopupListViewModel = () => {
 
     /**Data filter and  */
     const OnlineTopupData = (
-        onlineTopupHistoryData?.pages.flatMap((page) => page.content) ?? []
+        onlineTopupHistoryData?.pages.flatMap((page) => page.data) ?? []
     ).filter(
         (item) =>
             !['INITIATED', 'PAYMENT_FORM_CREATED'].includes(

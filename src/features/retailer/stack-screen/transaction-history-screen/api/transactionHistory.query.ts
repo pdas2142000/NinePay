@@ -11,7 +11,8 @@ export const usePGTransactionHistory = (userId: string | null) => {
         queryFn: ({ pageParam }) =>
             PGTransactionHistoryApi(userId, pageParam, 10),
         getNextPageParam: (lastPage) => {
-            return lastPage.last ? undefined : lastPage.number + 1;
+            const nextPage = lastPage.currentPage + 1;
+            return nextPage < lastPage.totalPages ? nextPage : undefined;
         },
         enabled: !!userId,
         initialPageParam: 0,

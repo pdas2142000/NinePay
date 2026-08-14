@@ -136,7 +136,7 @@ const TopupListScreen: React.FC = () => {
                                 <ListItemData
                                     {...{
                                         title: formatText(
-                                            item?.chmod ?? item?.paymentMode,
+                                            item?.pgType ?? item?.paymentMode,
                                         ).toUpperCase(),
 
                                         description: formatText(
