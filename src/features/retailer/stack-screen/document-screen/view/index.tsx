@@ -1,15 +1,17 @@
 /**React Imports */
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
 /**Local Import */
 import useDocumentViewModel from '../viewmodel/useDocumentViewModel';
 
 /**Components */
-import ListItem from '@comp/list-item';
-import ListItemData from '@comp/list-item-data';
 import { ContentLayout } from '@layout';
 import { AnimatedFlatList } from '@comp/animated-list';
+import ActionListCard from '@comp/action-list-card';
+import NoticeCard from '@comp/notice-card';
+import SectionHeader from '@comp/section-header';
+import InternalError from '@comp/internal-error';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
@@ -20,8 +22,15 @@ import DownloadIcon from '@svgs/download.svg';
 
 /**Mian Export */
 const DocumentScreen: React.FC = () => {
-    const { onScroll, scrollRef, scrollY, documentList } =
-        useDocumentViewModel();
+    const {
+        onScroll,
+        scrollRef,
+        scrollY,
+        documentList,
+        isLoading,
+        isError,
+        openDocument,
+    } = useDocumentViewModel();
     return (
         <ContentLayout
             {...{
@@ -33,39 +42,90 @@ const DocumentScreen: React.FC = () => {
                 isScreenBack: true,
             }}
         >
-            <View>
-                <AnimatedFlatList
-                    data={documentList || []}
-                    keyExtractor={(item) => item?.id?.toString()}
-                    showsVerticalScrollIndicator={false}
-                    renderItem={({ item }) => (
-                        <ListItem
-                            {...{
-                                isLeftBoxShow: true,
-                                data: item,
-                            }}
-                        >
-                            <ListItemData
-                                {...{
-                                    title: item?.name,
-                                }}
-                            >
-                                <View>
+            <View style={styles.np_content}>
+                <NoticeCard
+                    title="Your documents"
+                    description="Access your submitted identity and business documents securely."
+                    icon={
+                        <DownloadIcon
+                            {...IconProps(18)}
+                            fill={colors.np_primary}
+                        />
+                    }
+                    style={styles.np_notice}
+                />
+                <SectionHeader
+                    title="Available Documents"
+                    subtitle={`${documentList.length} documents linked to your account`}
+                    style={styles.np_section_heading}
+                />
+                {isLoading ? (
+                    <View style={styles.np_state_container}>
+                        <ActivityIndicator
+                            size="small"
+                            color={colors.np_primary}
+                        />
+                        <Text style={styles.np_state_text}>
+                            Loading your documents...
+                        </Text>
+                    </View>
+                ) : isError ? (
+                    <InternalError containerStyle={styles.np_error_state} />
+                ) : documentList.length === 0 ? (
+                    <View style={styles.np_state_container}>
+                        <Text style={styles.np_empty_title}>
+                            No documents available
+                        </Text>
+                        <Text style={styles.np_state_text}>
+                            Your submitted documents will appear here.
+                        </Text>
+                    </View>
+                ) : (
+                    <AnimatedFlatList
+                        data={documentList}
+                        keyExtractor={(item) => item?.id?.toString()}
+                        showsVerticalScrollIndicator={false}
+                        renderItem={({ item }) => (
+                            <ActionListCard
+                                title={item.name}
+                                subtitle={
+                                    item.documentType === 'ID_CARD'
+                                        ? 'Identity document'
+                                        : 'Business document'
+                                }
+                                leading={
+                                    <item.Icon
+                                        {...IconProps(19)}
+                                        fill={colors.np_primary}
+                                    />
+                                }
+                                meta={
+                                    <View style={styles.np_type_badge}>
+                                        <Text style={styles.np_type_text}>
+                                            {item.type.toUpperCase()}
+                                        </Text>
+                                    </View>
+                                }
+                                trailing={
                                     <TouchableOpacity
+                                        activeOpacity={0.7}
                                         style={styles.np_box_button}
+                                        accessibilityRole="button"
+                                        accessibilityLabel={`Download ${item.name}`}
+                                        onPress={() => openDocument(item)}
                                     >
                                         <DownloadIcon
-                                            {...IconProps(20)}
+                                            {...IconProps(17)}
                                             fill={colors.np_primary}
                                         />
                                     </TouchableOpacity>
-                                </View>
-                            </ListItemData>
-                        </ListItem>
-                    )}
-                    scrollEnabled={false}
-                    itemSpacing={15}
-                />
+                                }
+                            />
+                        )}
+                        scrollEnabled={false}
+                        itemSpacing={10}
+                    />
+                )}
             </View>
         </ContentLayout>
     );

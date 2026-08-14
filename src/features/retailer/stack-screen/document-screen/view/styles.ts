@@ -1,52 +1,69 @@
 import { StyleSheet } from 'react-native';
-import { colors, ms } from '@theme';
+import { colors, fonts, ms } from '@theme';
 
 export const DocumentScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
-        marginTop: ms(15),
+        paddingTop: ms(16),
+        paddingBottom: ms(28),
+    },
+    np_content: {
+        flex: 1,
+    },
+    np_notice: {
+        marginBottom: ms(24),
+    },
+    np_section_heading: {
+        marginBottom: ms(12),
     },
     np_box_button: {
-        width: ms(32),
-        height: ms(32),
-        borderRadius: ms(100),
-        backgroundColor: colors.np_primary + '0D',
+        width: ms(34),
+        height: ms(34),
+        borderRadius: ms(11),
+        backgroundColor: colors.np_primary + '0A',
         alignItems: 'center',
         justifyContent: 'center',
-        borderWidth: ms(1),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+    },
+    np_type_badge: {
+        paddingHorizontal: ms(7),
+        paddingVertical: ms(3),
+        borderRadius: ms(8),
+        backgroundColor: colors.np_primary + '0A',
+        borderWidth: 1,
         borderColor: colors.np_primary + '0D',
     },
-
-    container: { flex: 1, padding: 16 },
-    card: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
+    np_type_text: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_700,
+        fontSize: ms(8.5),
+        letterSpacing: ms(0.3),
+    },
+    np_state_container: {
+        minHeight: ms(180),
+        borderRadius: ms(16),
+        backgroundColor: colors.np_white,
+        borderWidth: 1,
+        borderColor: colors.np_primary + '0D',
         alignItems: 'center',
-        padding: 16,
-        marginVertical: 8,
-        backgroundColor: '#fff',
-        borderRadius: 8,
-        elevation: 2,
+        justifyContent: 'center',
+        paddingHorizontal: ms(24),
+        gap: ms(8),
     },
-    title: { fontSize: 16, fontWeight: '600' },
-    downloadedContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 12,
+    np_state_text: {
+        color: colors.np_text + '80',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(11.5),
+        lineHeight: ms(17),
+        textAlign: 'center',
     },
-    tag: {
-        backgroundColor: '#4CAF50',
-        paddingVertical: 4,
-        paddingHorizontal: 8,
-        borderRadius: 4,
+    np_empty_title: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(14),
     },
-    tagText: { color: '#fff', fontSize: 12, fontWeight: 'bold' },
-    deleteText: { color: '#F44336', fontSize: 14, fontWeight: '500' },
-    button: {
-        backgroundColor: '#2196F3',
-        paddingVertical: 6,
-        paddingHorizontal: 12,
-        borderRadius: 4,
+    np_error_state: {
+        minHeight: ms(220),
     },
-    buttonText: { color: '#fff', fontSize: 14 },
 });
