@@ -35,6 +35,7 @@ interface BaseField {
     size?: number;
     keyboardType?: KeyboardTypeOptions;
     length?: number;
+    required?: boolean;
     isDisabled?: boolean;
     isVeifyBtnShow?: boolean;
     isVerified?: boolean;

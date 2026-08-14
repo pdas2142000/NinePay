@@ -134,13 +134,7 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
             .string()
             .required(
                 Formfields.Setup_Wallet.bank_account_number.errors.required,
-            )
-            .matches(
-                /^[0-9]{8,20}$/,
-                Formfields.Setup_Wallet.bank_account_number.errors.valid,
-            )
-            .min(8, Formfields.Setup_Wallet.bank_account_number.errors.min)
-            .max(20, Formfields.Setup_Wallet.bank_account_number.errors.max),
+            ),
 
         trade_license_number: yup
             .string()
@@ -155,32 +149,10 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
             .max(20, Formfields.Setup_Wallet.trade_license_number.errors.max),
         bank_name: yup
             .string()
-            .trim()
-            .required(Formfields.Setup_Wallet.bank_name.errors.required)
-            .matches(
-                new RegExp(/^[a-zA-Z\s]+$/),
-                Formfields.Setup_Wallet.bank_name.errors.valid,
-            )
-            .min(
-                Formfields.Setup_Wallet.bank_name.validation.min,
-                Formfields.Setup_Wallet.bank_name.errors.min,
-            )
-            .max(
-                Formfields.Setup_Wallet.bank_name.validation.max,
-                Formfields.Setup_Wallet.bank_name.errors.max,
-            ),
+            .required(Formfields.Setup_Wallet.bank_name.errors.required),
         ifsc_code: yup
             .string()
-            .required(Formfields.Setup_Wallet.ifsc_code.errors.required)
-            .transform((value) => value?.toUpperCase().replace(/\s/g, ''))
-            .matches(
-                new RegExp(/^[A-Z]{4}0[A-Z0-9]{6}$/),
-                Formfields.Setup_Wallet.ifsc_code.errors.valid,
-            )
-            .length(
-                Formfields.Setup_Wallet.ifsc_code.validation.max,
-                Formfields.Setup_Wallet.ifsc_code.errors.max,
-            ),
+            .required(Formfields.Setup_Wallet.ifsc_code.errors.required),
         bank_branch_name: yup
             .string()
             .trim()

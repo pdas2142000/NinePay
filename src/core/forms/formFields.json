@@ -3,9 +3,6 @@
         "userId": {
             "label": "User ID / Phone",
             "placeholder": "enter your User ID or Phone Number",
-            "validation": {
-                "pattern": "^(?:[6-9]\\d{9}|[a-zA-Z][a-zA-Z0-9_]{2,49})$"
-            },
             "errors": {
                 "required": "User ID or Phone number is required",
                 "max": "Must be less than 50 characters",
@@ -16,7 +13,6 @@
             "label": "Password",
             "placeholder": "enter password",
             "validation": {
-                "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&_])[A-Za-z\\d@$!%*?&_]{8,}$",
                 "min": 8
             },
             "errors": {
@@ -98,7 +94,7 @@
     },
     "Documents": {
         "aadhaar_front": {
-            "label": "Upload Aadhaar Front Picture*",
+            "label": "Upload Aadhaar Front Picture",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "Aadhaar front image is required",
@@ -106,7 +102,7 @@
             }
         },
         "aadhaar_back": {
-            "label": "Upload Aadhaar Back Picture*",
+            "label": "Upload Aadhaar Back Picture",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "Aadhaar back image is required",
@@ -114,7 +110,7 @@
             }
         },
         "pan_card": {
-            "label": "Upload PAN Card Picture*",
+            "label": "Upload PAN Card Picture",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "PAN card image is required",
@@ -122,7 +118,7 @@
             }
         },
         "signature": {
-            "label": "Upload Signature*",
+            "label": "Upload Signature",
             "placeholder": "Upload a clear picture of your signature",
             "errors": {
                 "required": "Signature is required",
@@ -130,7 +126,7 @@
             }
         },
         "profile_picture": {
-            "label": "Profile Picture*",
+            "label": "Profile Picture",
             "placeholder": "Upload a clear selfie or passport size photo",
             "errors": {
                 "required": "Profile picture is required",
@@ -208,7 +204,7 @@
     },
     "Setup_Wallet": {
         "business_name": {
-            "label": "Business Name*",
+            "label": "Business Name",
             "placeholder": "enter business name",
             "validation": {
                 "min": 2,
@@ -223,7 +219,7 @@
             }
         },
         "business_address": {
-            "label": "Business Address*",
+            "label": "Business Address",
             "placeholder": "enter your business address",
             "validation": {
                 "min": 5,
@@ -238,7 +234,7 @@
             }
         },
         "business_type": {
-            "label": "Business Type*",
+            "label": "Business Type",
             "placeholder": "enter business type",
             "validation": {
                 "min": 2,
@@ -253,7 +249,7 @@
             }
         },
         "trade_license_number": {
-            "label": "Trade License Number*",
+            "label": "Trade License Number",
             "placeholder": "enter trade license number",
             "validation": {
                 "min": 5,
@@ -268,7 +264,7 @@
             }
         },
         "gstin": {
-            "label": "GST No.*",
+            "label": "GST No.",
             "placeholder": "enter GST number",
             "validation": {
                 "max": 15
@@ -280,7 +276,7 @@
             }
         },
         "district": {
-            "label": "District*",
+            "label": "District",
             "placeholder": "enter district",
             "validation": {
                 "min": 3,
@@ -294,7 +290,7 @@
             }
         },
         "state": {
-            "label": "State*",
+            "label": "State",
             "placeholder": "enter state",
             "validation": {
                 "min": 3,
@@ -308,7 +304,7 @@
             }
         },
         "city": {
-            "label": "City*",
+            "label": "City",
             "placeholder": "enter city",
             "validation": {
                 "min": 3,
@@ -322,7 +318,7 @@
             }
         },
         "pincode": {
-            "label": "Pincode*",
+            "label": "Pincode",
             "placeholder": "enter 6-digit pincode(e.g. 700100)",
             "validation": {
                 "max": 6
@@ -333,7 +329,7 @@
             }
         },
         "bank_account_name": {
-            "label": "Bank Account Holder Name*",
+            "label": "Bank Account Holder Name",
             "placeholder": "enter account holder name",
             "validation": {
                 "min": 2,
@@ -348,7 +344,7 @@
             }
         },
         "bank_account_number": {
-            "label": "Bank Account Number*",
+            "label": "Bank Account Number",
             "placeholder": "enter bank account number",
             "validation": {
                 "min": 8,
@@ -363,7 +359,7 @@
             }
         },
         "bank_name": {
-            "label": "Bank Name*",
+            "label": "Bank Name",
             "placeholder": "enter bank name",
             "validation": {
                 "min": 2,
@@ -378,7 +374,7 @@
             }
         },
         "ifsc_code": {
-            "label": "IFSC Code*",
+            "label": "IFSC Code",
             "placeholder": "enter IFSC code",
             "validation": {
                 "min": 11,
@@ -393,7 +389,7 @@
             }
         },
         "bank_branch_name": {
-            "label": "Bank Branch Name*",
+            "label": "Bank Branch Name",
             "placeholder": "enter branch name",
             "validation": {
                 "min": 2,
@@ -408,7 +404,7 @@
             }
         },
         "bank_branch_city": {
-            "label": "Bank Branch City*",
+            "label": "Bank Branch City",
             "placeholder": "enter branch city",
             "validation": {
                 "min": 2,
@@ -423,7 +419,7 @@
             }
         },
         "bank_branch_address": {
-            "label": "Bank Branch Address*",
+            "label": "Bank Branch Address",
             "placeholder": "enter branch address",
             "validation": {
                 "min": 5,
@@ -440,7 +436,7 @@
     },
     "Wallet_Document": {
         "cancelled_cheque": {
-            "label": "Cancelled Cheque*",
+            "label": "Cancelled Cheque",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "Cancelled cheque image is required",
@@ -448,7 +444,7 @@
             }
         },
         "shop_photo": {
-            "label": "Shop Photo*",
+            "label": "Shop Photo",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "Shop photo is required",
@@ -456,7 +452,7 @@
             }
         },
         "trade_license": {
-            "label": "Trade License*",
+            "label": "Trade License",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "Trade license image is required",
@@ -464,7 +460,7 @@
             }
         },
         "gst_certificate": {
-            "label": "GST Certificate*",
+            "label": "GST Certificate",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "GST certificate image is required",
@@ -480,7 +476,7 @@
             }
         },
         "shop_establishment_certificate": {
-            "label": "Shop Establishment Certificate*",
+            "label": "Shop Establishment Certificate",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "Shop establishment certificate image is required",
@@ -512,7 +508,7 @@
             }
         },
         "description": {
-            "label": "Description*",
+            "label": "Description",
             "placeholder": "Describe your issue in detail",
             "validation": {
                 "min": 10,
@@ -527,7 +523,7 @@
     },
     "transfer": {
         "amount": {
-            "label": "Amount*",
+            "label": "Amount",
             "placeholder": "Enter amount",
             "validation": {
                 "min": 10,
@@ -601,7 +597,7 @@
             }
         },
         "amount": {
-            "label": "Amount*",
+            "label": "Amount",
             "placeholder": "Enter amount",
             "validation": {
                 "min": 10,
@@ -624,7 +620,7 @@
     },
     "menual_deposit_slip": {
         "file": {
-            "label": "Tap to Upload Deposit Slip*",
+            "label": "Tap to Upload Deposit Slip",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 5MB",
             "errors": {
                 "required": "Deposit Slip image is required",
