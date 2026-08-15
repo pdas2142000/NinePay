@@ -27,6 +27,8 @@ export const WelcomeScreenStyles = StyleSheet.create({
     np_image_box: {
         width: '100%',
         zIndex: 2,
+        borderRadius: ms(26),
+        overflow: 'hidden',
     },
     np_hero_halo: {
         position: 'absolute',
