@@ -1,20 +1,14 @@
+/**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
 import {
     AddAttachmentProps,
+    CompleteSupportTicketProps,
     CreateTicketMutationParams,
     TicketAttachmentResponse,
     TicketCreateResponse,
 } from '../model/helpCenter.model';
-import {
-    CompleteSupportTicketProps,
-    SingleTicketDetailsResponse,
-} from '@features/retailer/stack-screen/track-request-single-screen/model/trackRequestDetails.model';
+import { SupportTicketDetailsResponse } from '@features/retailer/shared/model/retailerShared.model';
 
-/**
- * create support ticket
- * @param param0
- * @returns
- */
 export const createSupportTicket = async ({
     data,
     userId,
@@ -53,8 +47,8 @@ export const addAttachments = async ({
 
 export const completeSupportTicket = async ({
     ticketId,
-}: CompleteSupportTicketProps): Promise<SingleTicketDetailsResponse> => {
-    return makeRequest<SingleTicketDetailsResponse>({
+}: CompleteSupportTicketProps): Promise<SupportTicketDetailsResponse> => {
+    return makeRequest<SupportTicketDetailsResponse>({
         service: 'wallet',
         method: 'post',
         url: `/api/v1/users/support/ticket/${ticketId}/submit`,

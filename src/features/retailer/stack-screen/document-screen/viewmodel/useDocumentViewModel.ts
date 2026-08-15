@@ -1,12 +1,23 @@
-import { useScrollHandler } from '@hooks';
-import { DocumentInfo } from '../model/document.model';
-import DocumentIcon from '@svgs/document-fill.svg';
-import { useAuth } from '@store/auth-session/authSession.selector';
-import { useRetailerDocuments } from '../api/document.query';
+/**React Imports */
 import { PermissionsAndroid, Platform } from 'react-native';
-import { useToast } from '@store/toast/toast.selector';
-import ReactNativeBlobUtil from 'react-native-blob-util';
 import { useEffect, useMemo, useState } from 'react';
+
+/**Library */
+import ReactNativeBlobUtil from 'react-native-blob-util';
+
+/**Local Import */
+import { DocumentInfo } from '../model/document.model';
+import { useRetailerDocuments } from '../api/document.query';
+
+/**Context */
+import { useAuth } from '@store/auth-session/authSession.selector';
+import { useToast } from '@store/toast/toast.selector';
+
+/**Hooks */
+import { useScrollHandler } from '@hooks';
+
+/**Icons */
+import DocumentIcon from '@svgs/document-fill.svg';
 
 const formatDocumentName = (documentType: string) =>
     documentType

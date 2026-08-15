@@ -1,7 +1,12 @@
+/**React Imports */
 import { View } from 'react-native';
 import React from 'react';
-import { NotificationStyles as styles } from './styles';
+
+/**Components */
 import { Skeleton } from '@comp/skeleton';
+
+/**Styles */
+import { NotificationStyles as styles } from './styles';
 
 const NotificationSkeleton = () => {
     return (

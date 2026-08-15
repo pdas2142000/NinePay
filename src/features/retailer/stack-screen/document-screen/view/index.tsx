@@ -13,15 +13,14 @@ import NoticeCard from '@comp/notice-card';
 import SectionHeader from '@comp/section-header';
 import InternalError from '@comp/internal-error';
 
-/**Styles */
-import { colors, IconProps } from '@theme';
-import { DocumentScreenStyles as styles } from './styles';
-
 /**Icons */
 import DownloadIcon from '@svgs/download.svg';
 import EyeIcon from '@svgs/eye.svg';
 
-/**Mian Export */
+/**Styles */
+import { colors, IconProps } from '@theme';
+import { DocumentScreenStyles as styles } from './styles';
+
 const DocumentScreen: React.FC = () => {
     const {
         onScroll,

@@ -1,22 +1,31 @@
+/**React Imports */
 import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import useTrackDetailsViewModel from '../viewmodel/useTrackDetailsViewModel';
-import { TrackDetailsScreenStyles as styles } from './styles';
+import TrackDetailsSkeleton from './track-details-skeleton/TrackDetailsSkeleton';
+import { listItemDataProps } from '../model/trackDetails.model';
+import RechargeDetails from './RechargeDetails';
+import SupportDetails from './SupportDetails';
+
+/**Components */
 import { ContentLayout } from '@layout';
 import DataStateWrapper from '@comp/view-state';
-import { colors, IconProps } from '@theme';
-import TrackDetailsSkeleton from './track-details-skeleton/TrackDetailsSkeleton';
 import Button from '@comp/button';
 import InfoBanner from '@comp/info-banner';
 import ActionModal from '@comp/action-modal';
 import { AttachmentPreview } from '@mediaPreview';
 import AnimatedLottie from '@comp/animated-lottie';
 import Spinner from '@comp/spinner';
-import { listItemDataProps } from '../model/trackDetails.model';
-import RightIcon from '@svgs/angle-right.svg';
-import RechargeDetails from './RechargeDetails';
-import SupportDetails from './SupportDetails';
 import SectionHeader from '@comp/section-header';
+
+/**Icons */
+import RightIcon from '@svgs/angle-right.svg';
+
+/**Styles */
+import { TrackDetailsScreenStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 const TrackDetailsScreen: React.FC = () => {
     const {

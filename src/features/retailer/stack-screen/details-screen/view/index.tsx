@@ -3,20 +3,22 @@ import React from 'react';
 import { View } from 'react-native';
 
 /**Local Import */
-import { DetailsScreenStyles as styles } from './styles';
 import PersonalDetails from './personal-details/PersonalDetails';
 import useDetailsViewModel from '../viewmodel/useDetailsViewModel';
 import ShopDetails from './shop-details/ShopDetails';
+import DetailsSkeleton from './details-skeleton/DetailsSkeleton';
+import { formatText } from '@utils';
 
 /**Components */
 import { ContentLayout } from '@layout';
 import ToggleButton from '@comp/toggle-button';
 import ActionModal from '@comp/action-modal';
 import { PreviewImageBox } from '@mediaPreview';
-import DetailsSkeleton from './details-skeleton/DetailsSkeleton';
 import NotFound from '@comp/not-found';
 import DataStateWrapper from '@comp/view-state';
-import { formatText } from '@utils';
+
+/**Styles */
+import { DetailsScreenStyles as styles } from './styles';
 
 const DetailsScreen: React.FC = () => {
     const {

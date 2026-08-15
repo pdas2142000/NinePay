@@ -1,3 +1,4 @@
+/**React Imports */
 import { StyleSheet } from 'react-native';
 
 export const CustomDatePickerStyles = StyleSheet.create({

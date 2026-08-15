@@ -2,10 +2,6 @@
 import React, { useEffect } from 'react';
 import { Text, TouchableOpacity } from 'react-native';
 
-/**Local Import */
-import { ToggleSwitchStyles as styles } from './styles';
-import { colors } from '@theme';
-
 /**Library */
 import Animated, {
     interpolate,
@@ -13,6 +9,10 @@ import Animated, {
     useSharedValue,
     withTiming,
 } from 'react-native-reanimated';
+
+/**Styles */
+import { ToggleSwitchStyles as styles } from './styles';
+import { colors } from '@theme';
 
 /**Types */
 interface ToggleSwitchProps {

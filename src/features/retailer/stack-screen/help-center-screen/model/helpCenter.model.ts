@@ -1,11 +1,18 @@
+/**Library */
 import { Control } from 'react-hook-form';
 import { RouteProp } from '@react-navigation/native';
-import { SingleTicketDetailsResponse } from '@features/retailer/stack-screen/track-request-single-screen/model/trackRequestDetails.model';
+
+/**Local Import */
+import { SupportTicketDetailsResponse } from '@features/retailer/shared/model/retailerShared.model';
 
 export interface IssueDetailsFormValues {
     category: string;
     sub_category: string;
     description: string;
+}
+
+export interface CompleteSupportTicketProps {
+    ticketId: string | null;
 }
 
 export interface DropdownItem {
@@ -28,7 +35,7 @@ export interface IssueDetailsFormProps {
     setTicketId: React.Dispatch<React.SetStateAction<TicketIdState>>;
     issueFormRef: React.RefObject<(() => Promise<boolean>) | null>;
     setIsAttachmentDisabled: React.Dispatch<React.SetStateAction<boolean>>;
-    singleTicketData?: SingleTicketDetailsResponse;
+    singleTicketData?: SupportTicketDetailsResponse;
 }
 
 export interface HelpCenterAttachmentBuilderItem {

@@ -1,12 +1,21 @@
+/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
-import { AddMoneyOptionsStyles as styles } from './styles';
-import DownIcon from '@svgs/down.svg';
-import { colors, IconProps } from '@theme';
+
+/**Local Import */
+import { BankAccountResponseType } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
+
+/**Components */
 import ImageBox from '@comp/image-box';
+
+/**Icons */
+import DownIcon from '@svgs/down.svg';
 import CopyIcon from '@svgs/copy-outline.svg';
 import QRCode from '@svgs/qr-code.svg';
-import { BankAccountResponseType } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
+
+/**Styles */
+import { AddMoneyOptionsStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 type modalType = 'ONLINE' | 'MANUAL' | 'SELECT_BANK' | 'SHOW_QR';
 

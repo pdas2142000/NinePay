@@ -1,9 +1,14 @@
+/**React Imports */
 import { View } from 'react-native';
 import React from 'react';
-import { ms } from '@theme';
+
+/**Local Import */
 import ImageContent from '../image';
 import VideoPlayerContent from '../video';
 import PlayerContent from '../audio';
+
+/**Styles */
+import { ms } from '@theme';
 
 interface AttachmentViewProps {
     // type: AttachmentModalType | null | 'image/jpeg';

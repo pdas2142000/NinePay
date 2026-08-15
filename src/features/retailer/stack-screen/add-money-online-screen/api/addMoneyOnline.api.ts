@@ -1,13 +1,10 @@
+/**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
 import {
     UrbanrupeeInitialPayload,
     UrbanrupeeInitialResponse,
 } from '../model/addMoneyOnline.model';
 
-/**
- * Airpay Initial Api
- * @returns
- */
 export const AirpayInitialApi = async (
     userId: string | null,
     amount: number,

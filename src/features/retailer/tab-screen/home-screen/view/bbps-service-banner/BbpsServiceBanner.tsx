@@ -1,8 +1,12 @@
+/**React Imports */
 import React from 'react';
 import { Image, Text, TouchableOpacity, View } from 'react-native';
 
+/**Local Import */
 import { navigate } from '@navigation/navigationService';
 import { BbpsServiceBannerStyles as styles } from './styles';
+
+/**Main Export */
 const BbpsServiceBanner: React.FC = () => {
     return (
         <TouchableOpacity

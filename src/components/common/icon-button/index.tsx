@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import React from 'react';
 
-/**Local Import */
+/**Styles */
 import { colors, ms } from '@theme';
 
 /**Types */

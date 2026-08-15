@@ -1,11 +1,8 @@
-/**Hooks */
-import {
-    useInvalidateQueries,
-    useReceiptActions,
-    useScrollHandler,
-} from '@hooks';
+/**React Imports */
+import { BackHandler } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
-/**Libraries */
+/**Library */
 import Clipboard from '@react-native-clipboard/clipboard';
 import {
     useFocusEffect,
@@ -13,7 +10,7 @@ import {
     useRoute,
 } from '@react-navigation/native';
 import Sound from 'react-native-sound';
-import { BackHandler } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /**Local Import */
 import {
@@ -21,14 +18,20 @@ import {
     PaymentStatusRouteProp,
 } from '../model/paymentStatus.model';
 import { usePaymentStatus } from '../api/paymentStatus.query';
-import { useAuth } from '@store/auth-session/authSession.selector';
-import { useCallback, useEffect, useRef, useState } from 'react';
 import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
-import { transactionHistoryKeys } from '@features/retailer/stack-screen/transaction-history-screen/api/transactionHistory.key';
+import { transactionHistoryKeys } from '@features/retailer/shared/api/retailerShared.key';
 import { formatDate, formatWithCommas } from '@utils';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-/**Mian Export */
+/**Context */
+import { useAuth } from '@store/auth-session/authSession.selector';
+
+/**Hooks */
+import {
+    useInvalidateQueries,
+    useReceiptActions,
+    useScrollHandler,
+} from '@hooks';
+
 const usePaymentStatusViewModel = () => {
     const route = useRoute<PaymentStatusRouteProp>();
     const navigation = useNavigation<any>();

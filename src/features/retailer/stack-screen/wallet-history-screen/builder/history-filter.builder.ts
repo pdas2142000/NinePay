@@ -1,16 +1,15 @@
-/**Components */
-import { PickerType } from '@comp/custom-date-picker';
-
 /**Library */
 import { Control } from 'react-hook-form';
 
-/**Icon */
+/**Components */
+import { PickerType } from '@comp/custom-date-picker';
+
+/**Icons */
 import IDIcon from '@svgs/user-id.svg';
 import RupeeIcon from '@svgs/rupee.svg';
 import DateIcon from '@svgs/date.svg';
 import TransactionIcon from '@svgs/transfer.svg';
 
-/*Types */
 interface HistoryFilterBuilderItem {
     name: string;
     parent: string;
@@ -77,11 +76,11 @@ export const HistoryFilterBuilder = (
 };
 
 const amountRanges = [
-    { id: '10-500', value: '₹10 - ₹500' },
-    { id: '1000-2000', value: '₹1,000 - ₹2,000' },
-    { id: '2000-5000', value: '₹2,000 - ₹5,000' },
-    { id: '5000-10000', value: '₹5,000 - ₹10,000' },
-    { id: '10000-20000', value: '₹10,000 - ₹20,000' },
+    { id: '10-500', value: 'â‚¹10 - â‚¹500' },
+    { id: '1000-2000', value: 'â‚¹1,000 - â‚¹2,000' },
+    { id: '2000-5000', value: 'â‚¹2,000 - â‚¹5,000' },
+    { id: '5000-10000', value: 'â‚¹5,000 - â‚¹10,000' },
+    { id: '10000-20000', value: 'â‚¹10,000 - â‚¹20,000' },
 ];
 
 const transactionTypes = [

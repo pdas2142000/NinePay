@@ -1,6 +1,6 @@
+/**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
 import {
-    KYCSubmission,
     LogoutPayload,
     userDetailsType,
 } from '../model/profile.model';
@@ -19,15 +19,5 @@ export const userLogout = async (data: LogoutPayload): Promise<void> => {
         method: 'delete',
         url: `/api/v1/device-tokens/logout`,
         data,
-    });
-};
-
-export const userKycDetails = async (
-    userId: string,
-): Promise<KYCSubmission> => {
-    return makeRequest<KYCSubmission>({
-        service: 'onboard',
-        method: 'get',
-        url: `/api/v1/kyc/${userId}`,
     });
 };

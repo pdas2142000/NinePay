@@ -1,8 +1,13 @@
+/**React Imports */
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
-import { colors, IconProps } from '@theme';
+
+/**Icons */
 import DownloadIcon from '@svgs/download.svg';
 import ShareIcon from '@svgs/share.svg';
+
+/**Styles */
+import { colors, IconProps } from '@theme';
 import { ReceiptActionsStyles as styles } from './styles';
 
 interface ReceiptActionsProps {

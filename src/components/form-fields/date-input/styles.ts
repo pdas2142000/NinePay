@@ -1,4 +1,7 @@
+/**React Imports */
 import { StyleSheet } from 'react-native';
+
+/**Styles */
 import { colors, fonts, isTab, ms } from '@theme';
 
 export const DateInputFormstyles = StyleSheet.create({

@@ -3,28 +3,29 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { AddMoneyOptionsStyles as styles } from './styles';
-import { ContentLayout } from '@layout';
 import useAddMoneyOptionsViewModel from '../viewmodel/useAddMoneyOptionsViewModel';
-import { colors, IconProps, ms } from '@theme';
 import OnlineInfo from './OnlineInfo';
 import DepositBankInfo from './DepositBankInfo';
-
-/**Components */
-import WalletBanner from '@comp/wallet-banner';
-import ActionModal from '@comp/action-modal';
-
-/**Icons */
-import InfoIcon from '@svgs/info.svg';
-import SectionHeader from '@comp/section-header';
-import ActionListCard from '@comp/action-list-card';
 import CompanyAccount from './CompanyAccount';
-import SelectionList from '@comp/selection-list';
-import Spinner from '@comp/spinner';
 import AccountQRDetailsContent from './account-qr-details';
 import UseOfBankAccount from './UseOfBankAccount';
 
-/**Main Export */
+/**Components */
+import { ContentLayout } from '@layout';
+import WalletBanner from '@comp/wallet-banner';
+import ActionModal from '@comp/action-modal';
+import SectionHeader from '@comp/section-header';
+import ActionListCard from '@comp/action-list-card';
+import SelectionList from '@comp/selection-list';
+import Spinner from '@comp/spinner';
+
+/**Icons */
+import InfoIcon from '@svgs/info.svg';
+
+/**Styles */
+import { AddMoneyOptionsStyles as styles } from './styles';
+import { colors, IconProps, ms } from '@theme';
+
 const AddMoneyOptionsScreen: React.FC = () => {
     const {
         onScroll,

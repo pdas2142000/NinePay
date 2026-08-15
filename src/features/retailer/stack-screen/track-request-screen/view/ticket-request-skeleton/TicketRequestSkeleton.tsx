@@ -1,7 +1,11 @@
+/**React Imports */
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
+/**Components */
 import { Skeleton } from '@comp/skeleton';
+
+/**Styles */
 import { colors, ms } from '@theme';
 
 const TicketSkeletonItem = () => (

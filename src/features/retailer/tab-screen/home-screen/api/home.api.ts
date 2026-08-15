@@ -1,4 +1,7 @@
+/**Context */
 import { WalletDetailsResponse } from '@store/wallet/wallet.type';
+
+/**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
 import { homeBannerResponse } from '../model/home.model';
 

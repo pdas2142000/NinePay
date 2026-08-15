@@ -1,10 +1,10 @@
+/**Library */
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { userDetails, userKycDetails, userLogout } from './profile.api';
-import {
-    KYCSubmission,
-    LogoutPayload,
-    userDetailsType,
-} from '../model/profile.model';
+
+/**Local Import */
+import { userDetails, userLogout } from './profile.api';
+import { useUserKycQuery } from '@features/retailer/shared/api/retailerShared.query';
+import { LogoutPayload, userDetailsType } from '../model/profile.model';
 import { profileKeys } from './profile.key';
 
 export const useUserDetails = (userId: string | null) => {
@@ -22,9 +22,9 @@ export const useLogoutMutation = () => {
 };
 
 export const useUserKycDetails = (userId: string | null) => {
-    return useQuery<KYCSubmission>({
-        queryKey: profileKeys.kycDetails(userId ?? ''),
-        queryFn: () => userKycDetails(userId!),
-        enabled: !!userId,
-    });
+    return useUserKycQuery(
+        userId ?? '',
+        profileKeys.kycDetails(userId ?? ''),
+        !!userId,
+    );
 };

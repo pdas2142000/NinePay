@@ -1,8 +1,8 @@
-/** React Imports */
+/**React Imports */
 import { KeyboardTypeOptions } from 'react-native';
 
-/**Icons */
-import PasswordIcon from '@svgs/password.svg';
+/**Library */
+import { Control } from 'react-hook-form';
 
 /**Local Import */
 import {
@@ -10,10 +10,9 @@ import {
     SetupYourWalletFormValue,
 } from '../model/setupYourWallet.model';
 
-/** Library */
-import { Control } from 'react-hook-form';
+/**Icons */
+import PasswordIcon from '@svgs/password.svg';
 
-/**Main Export */
 export const BusinessAddressDetailsBuilder = (
     control: Control<SetupYourWalletFormValue>,
 ): BusinessDetailsBuilderItem[] => {

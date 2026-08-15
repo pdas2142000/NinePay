@@ -1,8 +1,15 @@
+/**React Imports */
 import { View } from 'react-native';
 import React from 'react';
-import { DetailsSkeletonStyles as styles } from './styles';
-import { Skeleton } from '@comp/skeleton';
+
+/**Local Import */
 import { DetailsType } from '../../model/details.model';
+
+/**Components */
+import { Skeleton } from '@comp/skeleton';
+
+/**Styles */
+import { DetailsSkeletonStyles as styles } from './styles';
 
 interface DetailsSkeletonProps {
     type: DetailsType;

@@ -1,13 +1,25 @@
+/**React Imports */
 import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
-import { colors, IconProps } from '@theme';
+
+/**Local Import */
 import { ProfileMenuStyles as styles } from './styles';
 import { AccountMenuItem, ProfileMenuProps } from '../../model/profile.model';
+
+/**Context */
 import { useBiometric } from '@store/biometric/biometric.selector';
+
+/**Components */
 import ToggleSwitch from '@comp/toggle-switch';
 import SectionHeader from '@comp/section-header';
+
+/**Icons */
 import RightIcon from '@svgs/angle-right.svg';
 
+/**Styles */
+import { colors, IconProps } from '@theme';
+
+/**Main Export */
 const ProfileMenu: React.FC<ProfileMenuProps> = ({
     Data,
     title,

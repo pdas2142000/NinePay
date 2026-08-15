@@ -2,18 +2,7 @@
 import React, { useEffect } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
-/*Local Import*/
-import { useToast } from '@store/toast/toast.selector';
-import { AppToastStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
-
-/*Icons*/
-import SuccessIcon from '@svgs/toast-success.svg';
-import ErrorIcon from '@svgs/error-cross.svg';
-import InfoIcon from '@svgs/info.svg';
-import CrossIcon from '@svgs/cross.svg';
-
-/*Library*/
+/**Library */
 import Animated, {
     useSharedValue,
     useAnimatedStyle,
@@ -21,6 +10,19 @@ import Animated, {
     withSpring,
     Easing,
 } from 'react-native-reanimated';
+
+/**Context */
+import { useToast } from '@store/toast/toast.selector';
+
+/**Icons */
+import SuccessIcon from '@svgs/toast-success.svg';
+import ErrorIcon from '@svgs/error-cross.svg';
+import InfoIcon from '@svgs/info.svg';
+import CrossIcon from '@svgs/cross.svg';
+
+/**Styles */
+import { AppToastStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 /*Main export*/
 const AppToast = () => {

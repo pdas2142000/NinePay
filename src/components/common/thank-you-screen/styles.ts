@@ -1,4 +1,7 @@
+/**React Imports */
 import { StyleSheet } from 'react-native';
+
+/**Styles */
 import { colors, fonts, headingFonts, ms } from '@theme';
 
 export const ThankYouScreenStyles = StyleSheet.create({

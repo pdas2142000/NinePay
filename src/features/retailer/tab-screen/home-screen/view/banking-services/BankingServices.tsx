@@ -1,14 +1,21 @@
+/**React Imports */
 import React from 'react';
 import { View } from 'react-native';
 
-import CategoryGrid from '@comp/category-grid';
-import type { CategoryGridItem } from '@comp/category-grid';
+/**Local Import */
 import { navigate } from '@navigation/navigationService';
-import { useToast } from '@store/toast/toast.selector';
 import { HomeBankingServices } from '../../helper/home.helper';
 import { BankingServicesStyles as styles } from './styles';
+
+/**Context */
+import { useToast } from '@store/toast/toast.selector';
+
+/**Components */
+import CategoryGrid from '@comp/category-grid';
+import type { CategoryGridItem } from '@comp/category-grid';
 import SectionHeader from '@comp/section-header';
 
+/**Main Export */
 const BankingServices: React.FC = () => {
     const { showToast } = useToast();
 

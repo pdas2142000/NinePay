@@ -1,4 +1,7 @@
+/**Library */
 import { Control } from 'react-hook-form';
+
+/**Local Import */
 import { WalletSetupRequestPayload } from './setupYourWallet.model';
 
 export interface WalletDocumentBuilderItem {

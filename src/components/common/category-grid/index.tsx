@@ -1,6 +1,8 @@
+/**React Imports */
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+/**Styles */
 import { IconProps } from '@theme';
 import { CategoryGridStyles as styles } from './styles';
 

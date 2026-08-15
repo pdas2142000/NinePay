@@ -3,14 +3,16 @@ import { View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { HistoryFilterContentStyles as styles } from './styles';
 import { HistoryFilterBuilder } from '../../builder/history-filter.builder';
+import useHistoryFilterContentViewModel from '../../viewmodel/useHistoryFilterContentViewModel';
+import { HistoryFilterContentProps } from '@features/retailer/stack-screen/wallet-history-screen/model/historyFilter.model';
 
 /**Components */
 import { DateInputForm, DropdownForm, InputForm } from '@formFields';
 import Button from '@comp/button';
-import useHistoryFilterContentViewModel from '../../viewmodel/useHistoryFilterContentViewModel';
-import { HistoryFilterContentProps } from '@features/retailer/stack-screen/wallet-history-screen/model/historyFilter.model';
+
+/**Styles */
+import { HistoryFilterContentStyles as styles } from './styles';
 
 const HistoryFilterContent: React.FC<HistoryFilterContentProps> = ({
     setFilterData,

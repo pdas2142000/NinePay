@@ -1,9 +1,15 @@
+/**React Imports */
 import React from 'react';
 import { Text, View } from 'react-native';
 
+/**Components */
 import ActionModal from '@comp/action-modal';
 import Button from '@comp/button';
+
+/**Icons */
 import InfoIcon from '@svgs/info.svg';
+
+/**Styles */
 import { colors, IconProps } from '@theme';
 import { NetworkQualityModalStyles as styles } from './styles';
 

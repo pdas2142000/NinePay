@@ -1,5 +1,7 @@
+/**React Imports */
 import React from 'react';
 
+/**Components */
 import InstructionContent, {
     InstructionSection,
 } from '@comp/instruction-content';
@@ -18,14 +20,14 @@ const sections: InstructionSection[] = [
     {
         title: 'Required information',
         items: [
-            'Deposit Mode — Select how the deposit was completed.',
-            'Branch Location — Enter the bank branch location.',
-            'Deposit Receipt — Upload a clear image of the receipt.',
-            'Deposit Date — Select the date of deposit.',
-            'IFSC Code — Enter the branch IFSC code.',
-            'Depositor Name — Enter the name used during deposit.',
-            'Amount — Enter the exact deposited amount.',
-            'Note — Add extra information if required (optional).',
+            'Deposit Mode â€” Select how the deposit was completed.',
+            'Branch Location â€” Enter the bank branch location.',
+            'Deposit Receipt â€” Upload a clear image of the receipt.',
+            'Deposit Date â€” Select the date of deposit.',
+            'IFSC Code â€” Enter the branch IFSC code.',
+            'Depositor Name â€” Enter the name used during deposit.',
+            'Amount â€” Enter the exact deposited amount.',
+            'Note â€” Add extra information if required (optional).',
         ],
     },
     {

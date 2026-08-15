@@ -1,6 +1,9 @@
+/**React Imports */
 import { Text, TouchableOpacity, View } from 'react-native';
-import { ToggleButtonStyles as styles } from './styles';
 import { Dispatch, SetStateAction } from 'react';
+
+/**Styles */
+import { ToggleButtonStyles as styles } from './styles';
 
 interface ToggleOption<T extends string> {
     label: string;

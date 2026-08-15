@@ -2,10 +2,12 @@
 import { View, TouchableOpacity } from 'react-native';
 import React from 'react';
 
-/**Local Import */
+/**Components */
+import ImageBox from '@comp/image-box';
+
+/**Styles */
 import { ListItemStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
-import ImageBox from '@comp/image-box';
 
 /**Types */
 interface ListItemProps {

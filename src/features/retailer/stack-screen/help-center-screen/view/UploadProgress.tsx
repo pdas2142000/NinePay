@@ -1,5 +1,8 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
+
+/**Styles */
 import { HelpCenterStyles as styles } from './styles';
 
 type UploadProgressProps = {

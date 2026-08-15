@@ -1,11 +1,16 @@
-/** React Imports */
+/**React Imports */
 import React from 'react';
 import { Linking, Text, View } from 'react-native';
 
-/** Libraries */
+/**Library */
 import ViewShot from 'react-native-view-shot';
 
-/** Components */
+/**Local Import */
+import { formatDate, formatWithCommas } from '@utils';
+import { AccountInfoRowProps } from '../model/transactionHistory.model';
+import useTransactionHistoryViewModel from '../viewmodel/useTransactionHistoryViewModel';
+
+/**Components */
 import ActionListCard from '@comp/action-list-card';
 import AnimatedLottie from '@comp/animated-lottie';
 import ImageBox from '@comp/image-box';
@@ -13,18 +18,13 @@ import ReceiptActions from '@comp/receipt-actions';
 import SectionHeader from '@comp/section-header';
 import { ContentLayout } from '@layout';
 
-/** Local Imports */
-import { formatDate, formatWithCommas } from '@utils';
-import { AccountInfoRowProps } from '../model/transactionHistory.model';
-import useTransactionHistoryViewModel from '../viewmodel/useTransactionHistoryViewModel';
-import { TransactionHistoryScreenStyles as styles } from './styles';
-
-/** Icons */
+/**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
 import EmailIcon from '@svgs/register/email.svg';
 import CallIcon from '@svgs/register/phone-call.svg';
 
-/** Theme */
+/**Styles */
+import { TransactionHistoryScreenStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
 
 const TransactionHistoryScreen: React.FC = () => {

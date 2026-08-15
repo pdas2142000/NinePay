@@ -3,19 +3,20 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
 
 /**Local Import */
-import { HelpCenterStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
 import { UploadFieldsProps } from '../model/helpCenter.model';
-
-/**Icons */
-import EyeIcon from '@svgs/eye.svg';
+import UploadProgress from './UploadProgress';
 
 /**Components */
 import ActionModal from '@comp/action-modal';
 import { AudioPreview, ImagePreview, VideoPreview } from '@mediaPreview';
-import UploadProgress from './UploadProgress';
 
-/**Main Export */
+/**Icons */
+import EyeIcon from '@svgs/eye.svg';
+
+/**Styles */
+import { HelpCenterStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
+
 const UploadFields: React.FC<UploadFieldsProps> = ({
     headerTitle,
     headerSubText,

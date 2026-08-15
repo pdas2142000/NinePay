@@ -1,7 +1,13 @@
+/**React Imports */
 import { View, Text, StyleSheet } from 'react-native';
 import React from 'react';
+
+/**Components */
 import Pulse from '@comp/pulse';
+
+/**Styles */
 import { colors, fonts, ms } from '@theme';
+
 interface PulseButtonProps {
     value: string;
     color: string;

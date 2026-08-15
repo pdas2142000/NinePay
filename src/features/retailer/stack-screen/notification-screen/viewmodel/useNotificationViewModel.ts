@@ -1,7 +1,21 @@
 /**React Imports */
 import { useState } from 'react';
 
-/*Context */
+/**Local Import */
+import {
+    NotificationItem,
+    NotificationResponse,
+} from '../model/notification.model';
+import {
+    useDeleteAllNotification,
+    useDeleteSingleNotification,
+    useNotification,
+    useReadAllNotification,
+    useReadSingleNotification,
+} from '../api/notification.query';
+import { notificationKeys } from '../api/notification.key';
+
+/**Context */
 import { useToast } from '@store/toast/toast.selector';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
@@ -12,26 +26,9 @@ import {
     useScrollHandler,
 } from '@hooks';
 
-/**Local Imports */
-import {
-    NotificationItem,
-    NotificationResponse,
-} from '../model/notification.model';
-
-/**Service */
-import {
-    useDeleteAllNotification,
-    useDeleteSingleNotification,
-    useNotification,
-    useReadAllNotification,
-    useReadSingleNotification,
-} from '../api/notification.query';
-import { notificationKeys } from '../api/notification.key';
-
 /**Icons */
 import Notification from '@svgs/bell-notification.svg';
 
-/**Main export */
 const useNotificationViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const [showModal, setShowModal] = useState<boolean>(false);

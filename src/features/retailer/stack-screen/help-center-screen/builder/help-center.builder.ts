@@ -1,10 +1,7 @@
+/**Library */
 import { Control } from 'react-hook-form';
-import CategoryIcon from '@svgs/category.svg';
-import PhotoIcon from '@svgs/help-center/photo.svg';
-import VideoIcon from '@svgs/help-center/video.svg';
-import MicIcon from '@svgs/help-center/mic.svg';
-import UploadIcon from '@svgs/upload.svg';
 
+/**Local Import */
 import {
     DropdownItem,
     HelpCenterAttachmentBuilderItem,
@@ -12,6 +9,13 @@ import {
     IssueDetailsFormValues,
 } from '../model/helpCenter.model';
 import { HelpCenterCategoryOptions } from '../helper/help-center.helper';
+
+/**Icons */
+import CategoryIcon from '@svgs/category.svg';
+import PhotoIcon from '@svgs/help-center/photo.svg';
+import VideoIcon from '@svgs/help-center/video.svg';
+import MicIcon from '@svgs/help-center/mic.svg';
+import UploadIcon from '@svgs/upload.svg';
 
 export const HelpCenterBuilder = (
     control: Control<IssueDetailsFormValues>,

@@ -3,14 +3,15 @@ import { View, Text } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { colors, IconProps } from '@theme';
 import { listItemDataProps } from '../model/contactUs.model';
-import { ContactUsScreenStyles as styles } from './styles';
 
 /**Icons */
 import RightIcon from '@svgs/angle-right.svg';
 
-/**Mian Export */
+/**Styles */
+import { colors, IconProps } from '@theme';
+import { ContactUsScreenStyles as styles } from './styles';
+
 const ListData: React.FC<listItemDataProps> = ({ data }) => {
     return (
         <View style={styles.np_list_item_box}>

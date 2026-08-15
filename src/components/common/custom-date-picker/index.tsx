@@ -5,11 +5,11 @@ import React, { Dispatch, SetStateAction, useMemo } from 'react';
 import { Calendar } from 'react-native-calendars';
 import dayjs from 'dayjs';
 
-/**Local Import */
-import { colors, fonts, ms } from '@theme';
-
 /**Components */
 import ActionModal from '@comp/action-modal';
+
+/**Styles */
+import { colors, fonts, ms } from '@theme';
 
 export type PickerType = 'single' | 'range';
 

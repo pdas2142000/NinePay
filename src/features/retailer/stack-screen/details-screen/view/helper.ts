@@ -1,11 +1,16 @@
+/**React Imports */
+import { ImageSourcePropType } from 'react-native';
+
+/**Local Import */
 import { formatText } from '@utils';
+
+/**Icons */
 import UserIcon from '@svgs/user.svg';
 import PhoneCallIcon from '@svgs/register/phone-call.svg';
 import EmailIcon from '@svgs/register/email.svg';
 import UserShopOutline from '@svgs/user-shop-outline.svg';
 import ShopRegistration from '@svgs/user-id.svg';
 import StatusBadge from '@svgs/status-badge.svg';
-import { ImageSourcePropType } from 'react-native';
 
 export type UserResponseData = {
     fullName: string;

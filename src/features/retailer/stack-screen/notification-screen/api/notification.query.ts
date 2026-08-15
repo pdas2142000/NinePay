@@ -1,8 +1,11 @@
+/**Library */
+import { useMutation, useQuery } from '@tanstack/react-query';
+
+/**Local Import */
 import {
     NotificationResponse,
     ReadSingleNotificationParams,
 } from '../model/notification.model';
-import { useMutation, useQuery } from '@tanstack/react-query';
 import {
     deleteAllNotification,
     deleteSingleNotification,
@@ -12,12 +15,6 @@ import {
 } from './notification.api';
 import { notificationKeys } from './notification.key';
 
-/**
- * Fetches notifications for a specific user.
- *
- * @param userId - The authenticated user's ID.
- * @returns Notification list, unread count, and pagination details.
- */
 export const useNotification = (userId: string | null) => {
     return useQuery<NotificationResponse>({
         queryKey: notificationKeys.list(userId ?? ''),

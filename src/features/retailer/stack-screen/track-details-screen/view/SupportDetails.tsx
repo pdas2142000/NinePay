@@ -1,11 +1,18 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
-import InfoBox from '@comp/info-box';
+
+/**Local Import */
 import { formatDate, formatText } from '@utils';
-import { TrackDetailsScreenStyles as styles } from './styles';
-import PulseButton from '@comp/pulse-button';
 import { SupportDetailsProps } from '../model/trackDetails.model';
+
+/**Components */
+import InfoBox from '@comp/info-box';
+import PulseButton from '@comp/pulse-button';
 import SectionHeader from '@comp/section-header';
+
+/**Styles */
+import { TrackDetailsScreenStyles as styles } from './styles';
 
 const SupportDetails: React.FC<SupportDetailsProps> = ({
     supportDetailsData,

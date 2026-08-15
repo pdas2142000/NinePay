@@ -1,22 +1,30 @@
+/**React Imports */
 import React from 'react';
 import { Pressable, Text, TouchableOpacity, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+/**Local Import */
 import { HomeHeaderStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
 import { navigate } from '@navigation/navigationService';
-import { useAuth } from '@store/auth-session/authSession.selector';
 import { useUserKycDetails } from '@features/retailer/tab-screen/profile-screen/api/profile.query';
 import { useGetSingleDocument } from '@features/retailer/stack-screen/details-screen/api/details.query';
 import { combineLoading } from '@utils';
 
+/**Context */
+import { useAuth } from '@store/auth-session/authSession.selector';
+
+/**Components */
 import ImageBox from '@comp/image-box';
 import Spinner from '@comp/spinner';
 
+/**Icons */
 import SupportIcon from '@svgs/support.svg';
 import BellIcon from '@svgs/bell.svg';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ms } from '@theme';
 
+/**Styles */
+import { colors, IconProps, ms } from '@theme';
+
+/**Main Export */
 const HomeHeader: React.FC = () => {
     const insets = useSafeAreaInsets();
     const { extractUserData, userId } = useAuth();

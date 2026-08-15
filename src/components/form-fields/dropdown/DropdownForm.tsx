@@ -2,23 +2,25 @@
 import { View, Text, Pressable } from 'react-native';
 import React, { useState } from 'react';
 
-/** Library*/
+/**Library */
 import { Control, Controller, FieldValues, Path } from 'react-hook-form';
 
-/*Local Import*/
-import { DropdownFormStyles as styles } from './styles';
-import { colors, IconProps, ms } from '@theme';
+/**Local Import */
 import Formfields from '@core/forms/formFields.json';
 import DropdownContent from './DropdownContent';
-
-/*Icons*/
-import DownIcon from '@svgs/down.svg';
 
 /**Components */
 import ActionModal from '@comp/action-modal';
 import SelectionList from '@comp/selection-list';
 import NotFound from '@comp/not-found';
 import DataStateWrapper from '@comp/view-state';
+
+/**Icons */
+import DownIcon from '@svgs/down.svg';
+
+/**Styles */
+import { DropdownFormStyles as styles } from './styles';
+import { colors, IconProps, ms } from '@theme';
 
 interface DropdownItem {
     id: string;

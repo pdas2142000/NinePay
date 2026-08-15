@@ -1,7 +1,12 @@
+/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
-import { DropdownContentStyles as styles } from './DropdownContent.styles';
+
+/**Icons */
 import CheckCircleIcon from '@svgs/check-circle.svg';
+
+/**Styles */
+import { DropdownContentStyles as styles } from './DropdownContent.styles';
 import { colors, IconProps, ms } from '@theme';
 
 interface DropdownItem {

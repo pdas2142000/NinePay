@@ -1,6 +1,10 @@
+/**Library */
 import { useMutation } from '@tanstack/react-query';
+
+/**Local Import */
 import {
     AddAttachmentProps,
+    CompleteSupportTicketProps,
     CreateTicketMutationParams,
 } from '../model/helpCenter.model';
 import {
@@ -8,12 +12,7 @@ import {
     completeSupportTicket,
     createSupportTicket,
 } from './helpCenter.api';
-import { CompleteSupportTicketProps } from '@features/retailer/stack-screen/track-request-single-screen/model/trackRequestDetails.model';
 
-/**
- * create support ticket
- * @returns
- */
 export const useCreateSupportTicketMutation = () => {
     return useMutation({
         mutationFn: (params: CreateTicketMutationParams) =>

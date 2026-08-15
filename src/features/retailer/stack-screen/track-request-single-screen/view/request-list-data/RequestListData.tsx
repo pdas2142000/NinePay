@@ -1,15 +1,22 @@
+/**React Imports */
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
-import { AnimatedFlatList } from '@comp/animated-list';
-import PulseButton from '@comp/pulse-button';
+/**Local Import */
 import { navigate } from '@navigation/navigationService';
 import { formatDate, formatText } from '@utils';
 import { RequestListDataProps } from '../../model/trackRequestSingle.model';
-import { RequestListDataStyles as styles } from './styles';
 
-import { colors, IconProps } from '@theme';
+/**Components */
+import { AnimatedFlatList } from '@comp/animated-list';
+import PulseButton from '@comp/pulse-button';
+
+/**Icons */
 import RightIcon from '@svgs/angle-right.svg';
+
+/**Styles */
+import { RequestListDataStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 const RequestListData: React.FC<RequestListDataProps> = ({
     ListData,

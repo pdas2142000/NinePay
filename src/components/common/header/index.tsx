@@ -2,13 +2,6 @@
 import { View, Text, TouchableOpacity, BackHandler } from 'react-native';
 import React, { useCallback } from 'react';
 
-/**Local Import */
-import { HeaderStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
-
-/**Icons */
-import LeftIcon from '@svgs/left.svg';
-
 /**Library */
 import Animated, {
     Extrapolation,
@@ -17,6 +10,13 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+/**Icons */
+import LeftIcon from '@svgs/left.svg';
+
+/**Styles */
+import { HeaderStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 /**Types */
 interface HeaderProps {

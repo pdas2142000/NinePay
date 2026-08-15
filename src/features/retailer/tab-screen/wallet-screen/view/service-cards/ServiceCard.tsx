@@ -4,7 +4,6 @@ import React from 'react';
 
 /**Local Import */
 import { WalletScreenStyles as styles } from '../styles';
-import { colors, IconProps } from '@theme';
 import { formatWithCommas } from '@utils';
 
 /**Icons*/
@@ -17,6 +16,9 @@ import Pulse from '@comp/pulse';
 
 /**Context */
 import { useWallet } from '@store/wallet/wallet.selector';
+
+/**Styles */
+import { colors, IconProps } from '@theme';
 
 const ServiceCard: React.FC = () => {
     const { walletDetails } = useWallet();

@@ -1,14 +1,20 @@
+/**React Imports */
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
-import { PlayerContentStyles as styles } from './styles';
+/**Local Import */
 import usePlayerContent from './useAudioPlayer';
-import { colors, IconProps } from '@theme';
 
+/**Components */
 import AnimatedLottie from '@comp/animated-lottie';
 
+/**Icons */
 import PlayIcon from '@svgs/help-center/play.svg';
 import PauseIcon from '@svgs/help-center/pause.svg';
+
+/**Styles */
+import { PlayerContentStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 interface PlayerContentProps {
     url: string;

@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { SetupYourWalletStyles as styles } from './styles';
 import SetupYourWalletForm from './SetupYourWalletForm';
 import WalletDocument from './WalletDocument';
 import useSetupYourWalletViewModel from '../viewmodel/useSetupYourWalletViewModel';
@@ -11,10 +10,14 @@ import useSetupYourWalletViewModel from '../viewmodel/useSetupYourWalletViewMode
 /**Components */
 import { ContentLayout } from '@layout';
 import NoticeCard from '@comp/notice-card';
-import { colors, IconProps } from '@theme';
+
+/**Icons */
 import WalletIcon from '@svgs/wallet.svg';
 
-/**Main Export */
+/**Styles */
+import { SetupYourWalletStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
+
 const SetupYourWalletScreen: React.FC = () => {
     const walletHook = useSetupYourWalletViewModel();
     const {

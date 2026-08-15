@@ -2,12 +2,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, View } from 'react-native';
 
-/*library*/
+/**Library */
 import FastImage from 'react-native-fast-image';
 
-/*Local Import*/
-import { ImageBoxStyles as styles } from './styles';
+/**Components */
 import Spinner from '@comp/spinner';
+
+/**Styles */
+import { ImageBoxStyles as styles } from './styles';
 
 /*Types*/
 interface ImageBoxProps {

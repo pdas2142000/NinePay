@@ -2,9 +2,11 @@
 import { Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
-/*Local Import*/
-import { StatusButtonStyles as styles } from './styles';
+/**Components */
 import Spinner from '@comp/spinner';
+
+/**Styles */
+import { StatusButtonStyles as styles } from './styles';
 
 /**Types*/
 interface StatusButtonProps {

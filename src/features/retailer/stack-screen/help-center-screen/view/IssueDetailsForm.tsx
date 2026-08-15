@@ -4,7 +4,6 @@ import React from 'react';
 
 /**Local Import */
 import useIssueDetailsForm from '../viewmodel/useIssueDetailsForm';
-import { HelpCenterStyles as styles } from './styles';
 import { IssueDetailsFormProps } from '../model/helpCenter.model';
 import { HelpCenterBuilder } from '../builder/help-center.builder';
 
@@ -12,7 +11,9 @@ import { HelpCenterBuilder } from '../builder/help-center.builder';
 import Button from '@comp/button';
 import { DropdownForm, InputForm } from '@formFields';
 
-/** Main Export */
+/**Styles */
+import { HelpCenterStyles as styles } from './styles';
+
 const IssueDetailsForm: React.FC<IssueDetailsFormProps> = ({
     setTicketId,
     issueFormRef,

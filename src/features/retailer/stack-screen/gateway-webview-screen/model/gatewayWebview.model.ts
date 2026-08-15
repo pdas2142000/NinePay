@@ -1,3 +1,4 @@
+/**Library */
 import { RouteProp } from '@react-navigation/native';
 
 type GatewayWebviewRouteParams = {

@@ -4,15 +4,19 @@ import React, { useState } from 'react';
 
 /**Library */
 import { Controller } from 'react-hook-form';
-import { DateInputFormstyles as styles } from './styles';
+
+/**Local Import */
 import Formfields from '@core/forms/formFields.json';
-import { colors, IconProps } from '@theme';
 import { formatDate, formatDateRange } from '@utils';
 
 /**Components */
 import CustomDatePicker, {
     PickerType,
 } from '@comp/custom-date-picker';
+
+/**Styles */
+import { DateInputFormstyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 interface DateInputFormProps {
     name: string;

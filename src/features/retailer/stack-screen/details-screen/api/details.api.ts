@@ -1,26 +1,14 @@
+/**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
 import { locationApi } from '@core/network/api';
 import {
     DeclarationResponse,
-    UserDocumentsResponse,
     UserReviewResponse,
 } from '@features/retailer/stack-screen/details-screen/model/documentReview.model';
 
-/** Gets location details for a six-digit pincode. */
 export const getLocationByPincode = async (pincode: string) => {
     const response = await locationApi.get(`/${pincode}`);
     return response.data;
-};
-
-/** Gets a user's KYC documents. */
-export const userDocuments = async (
-    userId: string,
-): Promise<UserDocumentsResponse> => {
-    return makeRequest<UserDocumentsResponse>({
-        service: 'onboard',
-        method: 'get',
-        url: `/api/v1/kyc/${userId}`,
-    });
 };
 
 /** Gets a user's profile information for the review flow. */

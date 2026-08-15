@@ -1,5 +1,8 @@
-import { Control } from 'react-hook-form';
+/**React Imports */
 import { KeyboardTypeOptions } from 'react-native';
+
+/**Library */
+import { Control } from 'react-hook-form';
 
 export interface RechargeWalletOnlineformValue {
     amount: string;

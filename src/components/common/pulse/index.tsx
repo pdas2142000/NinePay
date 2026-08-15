@@ -11,7 +11,7 @@ import Animated, {
     withTiming,
 } from 'react-native-reanimated';
 
-/**Local Import */
+/**Styles */
 import { colors } from '@theme';
 
 /**Types */

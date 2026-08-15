@@ -2,22 +2,21 @@
 import React from 'react';
 import { View } from 'react-native';
 
-/**Local Import */
-import useGatewayWebviewViewModel from '../viewmodel/useGatewayWebviewViewModel';
-
-/**Component */
-import ActionModal from '@comp/action-modal';
-import ActionInfo from '@comp/action-info';
-
 /**Library */
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 
-/**Styles */
-import { GatewayWebviewStyles as styles } from './styles';
+/**Local Import */
+import useGatewayWebviewViewModel from '../viewmodel/useGatewayWebviewViewModel';
 import { gatewayInjectedScript } from '../viewmodel/injectedScript';
 
-/**Main Export */
+/**Components */
+import ActionModal from '@comp/action-modal';
+import ActionInfo from '@comp/action-info';
+
+/**Styles */
+import { GatewayWebviewStyles as styles } from './styles';
+
 const GatewayWebview: React.FC = () => {
     const {
         paymentHtml,

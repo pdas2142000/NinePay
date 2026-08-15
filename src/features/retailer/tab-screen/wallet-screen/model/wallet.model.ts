@@ -1,5 +1,10 @@
+/**Components */
 import { PickerType } from '@comp/custom-date-picker';
+
+/**Library */
 import { Control } from 'react-hook-form';
+
+/**React Imports */
 import { KeyboardTypeOptions } from 'react-native';
 
 export type PaymentMode =

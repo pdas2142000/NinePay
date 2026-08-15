@@ -1,11 +1,18 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
-import { TrackDetailsScreenStyles as styles } from './styles';
-import PulseButton from '@comp/pulse-button';
+
+/**Local Import */
 import { formatDate, formatWithCommas, getStatusText } from '@utils';
-import InfoBox from '@comp/info-box';
 import { RechargeDetailsProps } from '../model/trackDetails.model';
+
+/**Components */
+import PulseButton from '@comp/pulse-button';
+import InfoBox from '@comp/info-box';
 import SectionHeader from '@comp/section-header';
+
+/**Styles */
+import { TrackDetailsScreenStyles as styles } from './styles';
 
 const RechargeDetails: React.FC<RechargeDetailsProps> = ({
     getStatusColor,

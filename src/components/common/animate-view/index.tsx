@@ -2,7 +2,7 @@
 import React, { memo, useCallback } from 'react';
 import { StyleProp, ViewStyle } from 'react-native';
 
-/**Library*/
+/**Library */
 import Animated, {
     useSharedValue,
     useAnimatedStyle,

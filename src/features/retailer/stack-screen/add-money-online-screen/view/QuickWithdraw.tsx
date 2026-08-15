@@ -1,6 +1,11 @@
+/**React Imports */
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
+
+/**Local Import */
 import { QuickWithdrawProps } from '../model/addMoneyOnline.model';
+
+/**Styles */
 import { AddMoneyOnlineStyles as styles } from './styles';
 
 const QuickWithdraw: React.FC<QuickWithdrawProps> = ({
@@ -15,7 +20,7 @@ const QuickWithdraw: React.FC<QuickWithdrawProps> = ({
                     style={styles.np_amountCard}
                     onPress={() => handleAmountSelect(item)}
                 >
-                    <Text style={styles.np_amountText}>₹{item.amount}</Text>
+                    <Text style={styles.np_amountText}>â‚¹{item.amount}</Text>
                 </Pressable>
             ))}
         </View>

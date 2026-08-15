@@ -1,7 +1,6 @@
 /**Library */
 import { useRoute } from '@react-navigation/native';
 
-/**Icons */
 // import PhotoIcon from '@svgs/help-center/photo.svg';
 // import VideoIcon from '@svgs/help-center/video.svg';
 // import MicIcon from '@svgs/help-center/mic.svg';

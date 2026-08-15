@@ -2,16 +2,16 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
-/**Local Import*/
-import { SelectionListStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
-
 /**Components */
 import ImageBox from '@comp/image-box';
 
 /**Icons */
 import CheckCircle from '@svgs/check-circle.svg';
 import CircleIcon from '@svgs/circle.svg';
+
+/**Styles */
+import { SelectionListStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 /**Types */
 interface SelectionListProps {

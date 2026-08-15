@@ -1,24 +1,33 @@
-import { usePullToRefresh, useScrollHandler } from '@hooks';
+/**React Imports */
+import { useEffect, useState } from 'react';
+
+/**Library */
+import { useNavigation, useRoute } from '@react-navigation/native';
+
+/**Local Import */
 import {
     attachmentDataType,
     TrackDetailsRouteProp,
 } from '../model/trackDetails.model';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import { useEffect, useState } from 'react';
 import {
     useAirpaySingleStatus,
     useAttachment,
     useRechargeDetails,
     useSupportTicketDetails,
 } from '../api/trackDetails.query';
+import { formatFileSize, getStatusColor } from '@utils';
+import { navigate } from '@navigation/navigationService';
+
+/**Context */
+import { useAuth } from '@store/auth-session/authSession.selector';
+
+/**Hooks */
+import { usePullToRefresh, useScrollHandler } from '@hooks';
 
 /**Icons */
 import PhotoIcon from '@svgs/help-center/photo.svg';
 import VideoIcon from '@svgs/help-center/video.svg';
 import MicIcon from '@svgs/help-center/mic.svg';
-import { formatFileSize, getStatusColor } from '@utils';
-import { navigate } from '@navigation/navigationService';
-import { useAuth } from '@store/auth-session/authSession.selector';
 
 const useTrackDetailsViewModel = () => {
     const route = useRoute<TrackDetailsRouteProp>();

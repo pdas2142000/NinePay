@@ -3,14 +3,12 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { ContentLayout } from '@layout';
-import { NotificationScreenStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
 import { formatDate, timeFormatter } from '@utils';
 import useNotificationViewModel from '../viewmodel/useNotificationViewModel';
 import NotificationSkeleton from './notification-skeleton/NotificationSkeleton';
 
 /**Components */
+import { ContentLayout } from '@layout';
 import { AnimatedFlatList } from '@comp/animated-list';
 import ActionModal from '@comp/action-modal';
 import Spinner from '@comp/spinner';
@@ -26,7 +24,10 @@ import ReadIcon from '@svgs/read-all.svg';
 import TrashIcon from '@svgs/trash.svg';
 import NotificationIcon from '@svgs/bell-notification.svg';
 
-/**Main Export */
+/**Styles */
+import { NotificationScreenStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
+
 const NotificationScreen: React.FC = () => {
     const {
         onScroll,

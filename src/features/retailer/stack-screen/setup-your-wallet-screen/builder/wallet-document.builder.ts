@@ -1,4 +1,7 @@
+/**Library */
 import { Control } from 'react-hook-form';
+
+/**Local Import */
 import { WalletDocumentBuilderItem } from '../model/walletDocument.model';
 
 export const WalletDocumentBuilder = (

@@ -1,3 +1,4 @@
+/**React Imports */
 import {
     View,
     Text,
@@ -6,10 +7,14 @@ import {
     TouchableOpacity,
 } from 'react-native';
 import React, { useRef } from 'react';
+
+/**Library */
 import Swipeable, {
     SwipeableMethods,
 } from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Animated from 'react-native-reanimated';
+
+/**Styles */
 import { SwipeableItemStyles as styles } from './styles';
 
 interface SwipeableItemProps {

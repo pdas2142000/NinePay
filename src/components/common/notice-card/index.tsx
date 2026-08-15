@@ -1,6 +1,8 @@
+/**React Imports */
 import React from 'react';
 import { StyleProp, Text, View, ViewStyle } from 'react-native';
 
+/**Styles */
 import { NoticeCardStyles as styles } from './styles';
 
 interface NoticeCardProps {

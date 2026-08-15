@@ -4,9 +4,12 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 /**Local Import */
 import { HomeBannerStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
 import { navigate } from '@navigation/navigationService';
 import { PendingWalletContentProps } from '../../model/home.model';
+
+/**Context */
+import { useWallet } from '@store/wallet/wallet.selector';
+import { useToast } from '@store/toast/toast.selector';
 
 /**Components */
 import AnimateView from '@comp/animate-view';
@@ -19,9 +22,8 @@ import UploadDocumentIcon from '@svgs/document-fill.svg';
 import PendingIcon from '@svgs/pending.svg';
 import ErrorIcon from '@svgs/error-cross.svg';
 
-/**Context */
-import { useWallet } from '@store/wallet/wallet.selector';
-import { useToast } from '@store/toast/toast.selector';
+/**Styles */
+import { colors, IconProps } from '@theme';
 
 const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
     shouldAnimate,

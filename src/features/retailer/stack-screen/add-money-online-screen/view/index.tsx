@@ -6,6 +6,7 @@ import { Text, View } from 'react-native';
 import QuickWithdraw from './QuickWithdraw';
 import { OnlineAmountBuilder } from '../builder/add-money-online.builder';
 import useAddMoneyOnlineViewModel from '../viewmodel/useAddMoneyOnlineViewModel';
+import { MethordDataType } from '../model/addMoneyOnline.model';
 
 /**Components */
 import Button from '@comp/button';
@@ -15,21 +16,19 @@ import NoticeCard from '@comp/notice-card';
 import SectionHeader from '@comp/section-header';
 import { ContentLayout } from '@layout';
 import { AmountInputForm } from '@formFields';
+import ImageBox from '@comp/image-box';
+import ActionModal from '@comp/action-modal';
+import SelectionList from '@comp/selection-list';
+
+/**Icons */
+import RupeeIcon from '@svgs/rupee.svg';
+import LockOutline from '@svgs/lock-out.svg';
+import ShildCheck from '@svgs/shield-check-outline.svg';
 
 /**Styles */
 import { AddMoneyOnlineStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
 
-/**Icons */
-import RupeeIcon from '@svgs/rupee.svg';
-import LockOutline from '@svgs/lock-out.svg';
-import ImageBox from '@comp/image-box';
-import ShildCheck from '@svgs/shield-check-outline.svg';
-import ActionModal from '@comp/action-modal';
-import SelectionList from '@comp/selection-list';
-import { MethordDataType } from '../model/addMoneyOnline.model';
-
-/**Main Export */
 const AddMoneyOnline: React.FC = () => {
     const {
         control,

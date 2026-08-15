@@ -4,8 +4,10 @@ import React from 'react';
 
 /**Local Import */
 import { PopularServicesStyles as styles } from './styles';
-import ServiceCardButton from '@comp/service-card-button';
 import { PopularServicesData } from '../../helper/home.helper';
+
+/**Components */
+import ServiceCardButton from '@comp/service-card-button';
 
 /**Main Export */
 const PopularServices: React.FC = () => {

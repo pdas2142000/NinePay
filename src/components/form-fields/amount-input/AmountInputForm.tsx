@@ -1,8 +1,15 @@
+/**React Imports */
 import { View, TextInput } from 'react-native';
 import React from 'react';
-import { AmountInputFormStyles as styles } from './styles';
+
+/**Library */
 import { Controller } from 'react-hook-form';
+
+/**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
+
+/**Styles */
+import { AmountInputFormStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
 
 /*Types*/

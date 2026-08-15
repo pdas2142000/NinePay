@@ -2,13 +2,15 @@
 import { Keyboard, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
-/*Local Import*/
+/**Library */
+import LinearGradient from 'react-native-linear-gradient';
+
+/**Components */
+import Spinner from '@comp/spinner';
+
+/**Styles */
 import { ButtonStyles as styles } from './styles';
 import { colors } from '@theme';
-
-/** Library*/
-import LinearGradient from 'react-native-linear-gradient';
-import Spinner from '@comp/spinner';
 
 /*Types*/
 interface ButtonProps {

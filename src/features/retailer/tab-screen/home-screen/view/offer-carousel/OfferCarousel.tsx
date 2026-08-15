@@ -1,9 +1,13 @@
+/**React Imports */
 import React, { useEffect, useMemo, useState } from 'react';
 import { PanResponder, View } from 'react-native';
 
+/**Local Import */
 import { homeBannerResponse } from '../../model/home.model';
-import ImageBox from '@comp/image-box';
 import { OfferCarouselStyles as styles } from './styles';
+
+/**Components */
+import ImageBox from '@comp/image-box';
 
 interface OfferCarouselProps {
     offers: homeBannerResponse[];

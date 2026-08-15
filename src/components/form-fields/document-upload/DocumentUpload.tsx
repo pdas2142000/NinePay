@@ -1,25 +1,38 @@
+/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useRef, useState } from 'react';
-import { DocumentUploadFormstyles as styles } from './styles';
+
+/**Library */
 import { Controller } from 'react-hook-form';
+import { types } from '@react-native-documents/picker';
+
+/**Local Import */
 import {
     openCamera,
     openGallery,
 } from '@core/media/image.service';
 import Formfields from '@core/forms/formFields.json';
-import UploadIcon from '@svgs/upload.svg';
-import { colors, IconProps } from '@theme';
-import ActionModal from '@comp/action-modal';
-import ImageBox from '@comp/image-box';
 import { formatFileSize } from '@utils';
 import { pickDocument } from '@core/media/document.service';
-import { types } from '@react-native-documents/picker';
-import AnimatedLottie from '@comp/animated-lottie';
 import VoiceRecordContent, {
     VoiceRecordRef,
 } from './voice-record';
+
+/**Context */
 import { useToast } from '@store/toast/toast.selector';
 import { useBiometric } from '@store/biometric/biometric.selector';
+
+/**Components */
+import ActionModal from '@comp/action-modal';
+import ImageBox from '@comp/image-box';
+import AnimatedLottie from '@comp/animated-lottie';
+
+/**Icons */
+import UploadIcon from '@svgs/upload.svg';
+
+/**Styles */
+import { DocumentUploadFormstyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 interface DocumentUploadProps {
     parent?: string;

@@ -1,15 +1,5 @@
-export type SupportTicket = {
-    ticketId: string;
-    ticketRef: string;
-    userId: string;
-    displayId: string;
-    category: string;
-    subCategory: string;
-    message: string;
-    status: string;
-    createdAt: string;
-    updatedAt: string;
-};
+/**Local Import */
+import type { SupportTicketItem } from '@features/retailer/shared/model/retailerShared.model';
 
 export interface TrackRequestFilterData {
     category: string | null;
@@ -30,28 +20,6 @@ export interface ToggleOption<T extends string> {
 
 export type RequestType = 'SUPPORT' | 'WALLET';
 
-export interface SupportTicketItem {
-    category: string;
-    createdAt: string;
-    displayId: string;
-    message: string;
-    status: string;
-    subCategory: string;
-    ticketId: string;
-    ticketRef: string;
-    updatedAt: string;
-    userId: string;
-}
-
-export interface SupportTicketListResponse {
-    data: SupportTicketItem[];
-    isLast: boolean;
-    totalPages: number;
-    pageSize: number;
-    currentPage: number;
-    totalElements: number;
-}
-
 export type RequestTabType = 'SUPPORT' | 'RECHARGE' | 'WITHDRAW';
 
 export interface ToggleType<T extends string> {
@@ -62,34 +30,6 @@ export interface ToggleType<T extends string> {
 export interface SupportRequestDataProps {
     AllTicketsData: SupportTicketItem[];
     getStatusColor: (status: string) => string;
-}
-
-export interface RechargeRequestItem {
-    amount: number;
-    paymentMode: string;
-    transactionId: string;
-    rechargeRequestId: string;
-    isReceiptUploaded: boolean;
-    status: string;
-    walletId: string;
-    customeRechargeRequestId: string;
-    email: string;
-    phone: string;
-    role: string;
-    createdAt: string;
-    companyBankName: string;
-    companyBankLogoUrl: string;
-}
-
-export interface RechargeRequestResponse {
-    content: RechargeRequestItem[];
-    totalPages: number;
-    pageSize: number;
-    pageable: {
-        pageNumber: number;
-        pageSize: number;
-    };
-    totalElements: number;
 }
 
 export interface WithdrawRequestItem {

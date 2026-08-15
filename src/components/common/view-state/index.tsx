@@ -1,3 +1,4 @@
+/**Components */
 import InternalError from '@comp/internal-error';
 
 type DataStateWrapperProps = {

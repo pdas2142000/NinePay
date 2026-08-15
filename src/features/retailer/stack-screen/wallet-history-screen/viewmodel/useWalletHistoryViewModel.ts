@@ -1,11 +1,22 @@
-import { useAuth } from '@store/auth-session/authSession.selector';
-import { usePullToRefresh, useScrollHandler } from '@hooks';
+/**React Imports */
+import { useState } from 'react';
+
+/**Local Import */
 import { useWalletHistory } from '../api/walletHistory.query';
+import { FilterData } from '../model/historyFilter.model';
+
+/**Context */
+import { useAuth } from '@store/auth-session/authSession.selector';
+
+/**Hooks */
+import { usePullToRefresh, useScrollHandler } from '@hooks';
+
+/**Icons */
 import ArrowUpIcon from '@svgs/arrow-up.svg';
 import ArrowDownIcon from '@svgs/arrow-down.svg';
+
+/**Styles */
 import { colors } from '@theme';
-import { FilterData } from '../model/historyFilter.model';
-import { useState } from 'react';
 
 const defaultFilterData: FilterData = {
     minAmount: null,

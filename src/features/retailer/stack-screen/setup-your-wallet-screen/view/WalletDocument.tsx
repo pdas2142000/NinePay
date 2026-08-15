@@ -3,18 +3,19 @@ import React from 'react';
 import { View } from 'react-native';
 
 /**Local Import */
-import { SetupYourWalletStyles as styles } from './styles';
 import useWalletViewModel from '../viewmodel/useWalletViewModel';
-import { colors } from '@theme';
-import { FileUploadForm } from '@formFields';
 
 /**Components */
+import { FileUploadForm } from '@formFields';
 import AnimateView from '@comp/animate-view';
 import Button from '@comp/button';
 import StatusButton from '@comp/status-button';
 import SectionHeader from '@comp/section-header';
 
-/**Types */
+/**Styles */
+import { SetupYourWalletStyles as styles } from './styles';
+import { colors } from '@theme';
+
 interface WalletDocumentProps {
     gstin?: string | null | undefined;
     WalletSubmissionId?: any;

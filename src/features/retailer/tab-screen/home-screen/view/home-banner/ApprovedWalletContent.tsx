@@ -1,20 +1,25 @@
+/**React Imports */
 import React, { useCallback, useState } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+/**Local Import */
 import { HomeBannerStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
 import { navigate } from '@navigation/navigationService';
-import { useWallet } from '@store/wallet/wallet.selector';
-import { useAuth } from '@store/auth-session/authSession.selector';
 import { useUserKycDetails } from '@features/retailer/tab-screen/profile-screen/api/profile.query';
 import { useGetSingleDocument } from '@features/retailer/stack-screen/details-screen/api/details.query';
 import { combineLoading } from '@utils';
 
+/**Context */
+import { useWallet } from '@store/wallet/wallet.selector';
+import { useAuth } from '@store/auth-session/authSession.selector';
+
+/**Components */
 import AnimateView from '@comp/animate-view';
 import ImageBox from '@comp/image-box';
 import Pulse from '@comp/pulse';
 import Spinner from '@comp/spinner';
 
+/**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
 import ViewIcon from '@svgs/view.svg';
 import ViewSlashIcon from '@svgs/view-slash.svg';
@@ -22,6 +27,9 @@ import NotificationIcon from '@svgs/bell-notification.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
 import PlusIcon from '@svgs/plus-small.svg';
+
+/**Styles */
+import { colors, IconProps } from '@theme';
 
 interface ApprovedWalletContentProps {
     shouldAnimate: boolean;

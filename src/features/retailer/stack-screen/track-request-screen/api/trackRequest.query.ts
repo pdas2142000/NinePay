@@ -1,51 +1,50 @@
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+/**Library */
+import { useInfiniteQuery } from '@tanstack/react-query';
+
+/**Local Import */
 import {
-    getAttachment,
-    getRechargeRequest,
-    getSingleRechargeRequest,
-    getSingleTicketRequest,
-    getTicketRequest,
     getWithdrawRequest,
 } from './trackRequest.api';
+import {
+    useInfiniteRechargeRequestsQuery,
+    useInfiniteSupportRequestsQuery,
+    useRechargeDetailsQuery,
+    useRequestAttachmentQuery,
+    useSupportTicketQuery,
+} from '@features/retailer/shared/api/retailerShared.query';
 import {
     RequestTabType,
     TrackRequestFilterData,
 } from '@features/retailer/stack-screen/track-request-screen/model/trackRequestFilter.model';
-import {
-    RechargeRequestDetailsResponse,
-    // RechargeRequestDetailsResponse,
-    SingleTicketDetailsResponse,
-} from '@features/retailer/stack-screen/track-request-single-screen/model/trackRequestDetails.model';
 import { trackRequestKeys } from './trackRequest.key';
+import { formatDate } from '@utils';
 
-/**
- * Fetch support tickets with infinite pagination.
- * @param userId
- * @param filterData
- * @returns
- */
 export const useTrackRequest = (
     userId: string | null,
     filterData: TrackRequestFilterData,
     activeToggle: RequestTabType,
 ) => {
-    return useInfiniteQuery({
-        queryKey: trackRequestKeys.list(
+    return useInfiniteSupportRequestsQuery(
+        userId,
+        trackRequestKeys.list(
             userId ?? '',
             filterData,
             activeToggle,
         ),
-        queryFn: ({ pageParam }: { pageParam: number }) =>
-            getTicketRequest(userId!, filterData, pageParam),
-        enabled: !!userId && activeToggle === 'SUPPORT',
-        initialPageParam: 0,
-        getNextPageParam: (lastPage) => {
-            const currentPage = lastPage?.currentPage ?? 0;
-            const totalPages = lastPage.totalPages;
-
-            return currentPage + 1 < totalPages ? currentPage + 1 : undefined;
-        },
-    });
+        !!userId && activeToggle === 'SUPPORT',
+        (page) => ({
+            ...(filterData.status && { status: filterData.status }),
+            ...(filterData.startDate && {
+                startDate: formatDate(filterData.startDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData.endDate && {
+                endDate: formatDate(filterData.endDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData.category && { category: filterData.category }),
+            size: '10',
+            page,
+        }),
+    );
 };
 
 /**
@@ -54,11 +53,11 @@ export const useTrackRequest = (
  * @returns
  */
 export const useSingleTicketDetails = (ticketId: string, type?: string) => {
-    return useQuery<SingleTicketDetailsResponse>({
-        queryKey: trackRequestKeys.single(ticketId),
-        queryFn: () => getSingleTicketRequest(ticketId),
-        enabled: !!ticketId && type === 'support',
-    });
+    return useSupportTicketQuery(
+        ticketId,
+        trackRequestKeys.single(ticketId),
+        !!ticketId && type === 'support',
+    );
 };
 /**
  *  Fetch details for a single support ticket.
@@ -66,11 +65,11 @@ export const useSingleTicketDetails = (ticketId: string, type?: string) => {
  * @returns
  */
 export const useSingleRechargeDetails = (rechargeId: string, type: string) => {
-    return useQuery<RechargeRequestDetailsResponse>({
-        queryKey: trackRequestKeys.singleRecharge(rechargeId),
-        queryFn: () => getSingleRechargeRequest(rechargeId),
-        enabled: !!rechargeId && type === 'recharge',
-    });
+    return useRechargeDetailsQuery(
+        rechargeId,
+        trackRequestKeys.singleRecharge(rechargeId),
+        !!rechargeId && type === 'recharge',
+    );
 };
 
 /**
@@ -79,11 +78,12 @@ export const useSingleRechargeDetails = (rechargeId: string, type: string) => {
  * @returns
  */
 export const useAttachment = (ticketId: string, type: string) => {
-    return useQuery<string>({
-        queryKey: trackRequestKeys.attachment(ticketId),
-        queryFn: () => getAttachment(ticketId, type),
-        enabled: !!ticketId,
-    });
+    return useRequestAttachmentQuery(
+        ticketId,
+        type,
+        trackRequestKeys.attachment(ticketId),
+        !!ticketId,
+    );
 };
 
 /**
@@ -97,23 +97,16 @@ export const useRechargeRequest = (
     filterData: TrackRequestFilterData,
     activeToggle: RequestTabType,
 ) => {
-    return useInfiniteQuery({
-        queryKey: trackRequestKeys.rechargeList(
+    return useInfiniteRechargeRequestsQuery(
+        userId,
+        trackRequestKeys.rechargeList(
             userId ?? '',
             filterData,
             activeToggle,
         ),
-        queryFn: ({ pageParam }: { pageParam: number }) =>
-            getRechargeRequest(userId!, filterData, pageParam),
-        enabled: !!userId && activeToggle === 'RECHARGE',
-        initialPageParam: 0,
-        getNextPageParam: (lastPage) => {
-            const currentPage = lastPage?.pageable?.pageNumber ?? 0;
-            const totalPages = lastPage.pageable?.pageSize;
-
-            return currentPage + 1 < totalPages ? currentPage + 1 : undefined;
-        },
-    });
+        !!userId && activeToggle === 'RECHARGE',
+        (page) => ({ size: '10', page }),
+    );
 };
 
 /**

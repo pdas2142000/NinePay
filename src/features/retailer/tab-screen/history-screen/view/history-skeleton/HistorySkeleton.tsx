@@ -1,9 +1,14 @@
+/**React Imports */
 import React from 'react';
 import { View } from 'react-native';
 
+/**Components */
 import { Skeleton } from '@comp/skeleton';
+
+/**Local Import */
 import { HistorySkeletonStyles as styles } from './styles';
 
+/**Main Export */
 const HistorySkeleton: React.FC = () => (
     <View style={styles.container}>
         <Skeleton width="100%" height={106} borderRadius={18} />

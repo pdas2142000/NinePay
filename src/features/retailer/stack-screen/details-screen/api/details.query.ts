@@ -1,14 +1,16 @@
+/**Library */
 import { useMutation, useQuery } from '@tanstack/react-query';
+
+/**Local Import */
 import {
     agreeDeclaration,
     getLocationByPincode,
-    userDocuments,
     userInformation,
     userSingleDocument,
 } from './details.api';
+import { useUserKycQuery } from '@features/retailer/shared/api/retailerShared.query';
 import { detailsKeys } from './details.key';
 
-/** Queries location data only when a complete pincode is available. */
 export const useLocation = (pincode: string) =>
     useQuery({
         queryKey: detailsKeys.location(pincode),
@@ -20,11 +22,11 @@ export const useLocation = (pincode: string) =>
 
 /** Queries a user's KYC documents. */
 export const useGetUserDocuments = (userId: string) =>
-    useQuery({
-        queryKey: detailsKeys.documents(userId),
-        queryFn: () => userDocuments(userId),
-        enabled: !!userId,
-    });
+    useUserKycQuery(
+        userId,
+        detailsKeys.documents(userId),
+        !!userId,
+    );
 
 /** Queries a user's information for profile review. */
 export const useGetUserInformation = (userId: string) =>

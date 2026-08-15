@@ -1,3 +1,4 @@
+/**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
 import {
     NotificationResponse,
@@ -5,12 +6,6 @@ import {
     ReadSingleNotificationResponse,
 } from '../model/notification.model';
 
-/**
- * Fetch all notifications for a user.
- *
- * @param userId - Unique identifier of the user.
- * @returns Notifications, unread count, and pagination information.
- */
 export const notification = async (
     userId: string,
 ): Promise<NotificationResponse> => {

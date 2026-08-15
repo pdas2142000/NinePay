@@ -1,0 +1,154 @@
+import {
+    QueryKey,
+    useInfiniteQuery,
+    useQuery,
+} from '@tanstack/react-query';
+import {
+    fetchPgTransactions,
+    fetchPgTransactionStatus,
+    fetchRechargeRequestDetails,
+    fetchRechargeRequests,
+    fetchRequestAttachment,
+    fetchSupportRequests,
+    fetchSupportTicket,
+    fetchUserKyc,
+} from './retailerShared.api';
+type Params = Record<string, unknown>;
+
+export const useInfinitePgTransactionsQuery = (
+    userId: string | null,
+    queryKey: QueryKey,
+    enabled: boolean,
+    size: number | string = 10,
+) =>
+    useInfiniteQuery({
+        queryKey,
+        queryFn: ({ pageParam }) =>
+            fetchPgTransactions(userId, pageParam, size),
+        initialPageParam: 0,
+        enabled,
+        getNextPageParam: (lastPage) => {
+            const nextPage = lastPage.currentPage + 1;
+            return nextPage < lastPage.totalPages ? nextPage : undefined;
+        },
+    });
+
+export const usePgTransactionsQuery = (
+    userId: string | null,
+    queryKey: QueryKey,
+    enabled: boolean,
+) =>
+    useQuery({
+        queryKey,
+        queryFn: () =>
+            fetchPgTransactions(userId, 0, 10),
+        enabled,
+    });
+
+export const useInfiniteSupportRequestsQuery = (
+    userId: string | null,
+    queryKey: QueryKey,
+    enabled: boolean,
+    getParams: (page: number) => Params,
+) =>
+    useInfiniteQuery({
+        queryKey,
+        queryFn: ({ pageParam }) =>
+            fetchSupportRequests(userId!, getParams(pageParam)),
+        initialPageParam: 0,
+        enabled,
+        getNextPageParam: (lastPage) =>
+            lastPage.isLast ? undefined : lastPage.currentPage + 1,
+    });
+
+export const useInfiniteRechargeRequestsQuery = (
+    userId: string | null,
+    queryKey: QueryKey,
+    enabled: boolean,
+    getParams: (page: number) => Params,
+) =>
+    useInfiniteQuery({
+        queryKey,
+        queryFn: ({ pageParam }) =>
+            fetchRechargeRequests(userId, getParams(pageParam)),
+        initialPageParam: 0,
+        enabled,
+        getNextPageParam: (lastPage) => {
+            const nextPage = lastPage.pageable.pageNumber + 1;
+            return nextPage < lastPage.totalPages ? nextPage : undefined;
+        },
+    });
+
+export const useRechargeRequestsQuery = (
+    userId: string | null,
+    queryKey: QueryKey,
+    enabled: boolean,
+) =>
+    useQuery({
+        queryKey,
+        queryFn: () =>
+            fetchRechargeRequests(userId, {
+                size: '10',
+            }),
+        enabled,
+    });
+
+export const useSupportTicketQuery = (
+    ticketId: string,
+    queryKey: QueryKey,
+    enabled: boolean,
+) =>
+    useQuery({
+        queryKey,
+        queryFn: () =>
+            fetchSupportTicket(ticketId),
+        enabled,
+    });
+
+export const useRechargeDetailsQuery = (
+    rechargeId: string,
+    queryKey: QueryKey,
+    enabled: boolean,
+) =>
+    useQuery({
+        queryKey,
+        queryFn: () =>
+            fetchRechargeRequestDetails(rechargeId),
+        enabled,
+    });
+
+export const useRequestAttachmentQuery = (
+    id: string,
+    type: string,
+    queryKey: QueryKey,
+    enabled: boolean,
+) =>
+    useQuery<string>({
+        queryKey,
+        queryFn: () => fetchRequestAttachment(id, type),
+        enabled,
+    });
+
+export const usePgTransactionStatusQuery = (
+    userId: string | null,
+    orderId: string,
+    queryKey: QueryKey,
+    enabled: boolean = true,
+) =>
+    useQuery({
+        queryKey,
+        queryFn: () =>
+            fetchPgTransactionStatus(userId, orderId),
+        enabled,
+    });
+
+export const useUserKycQuery = (
+    userId: string,
+    queryKey: QueryKey,
+    enabled: boolean,
+) =>
+    useQuery({
+        queryKey,
+        queryFn: () => fetchUserKyc(userId),
+        enabled,
+    });

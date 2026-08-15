@@ -1,7 +1,11 @@
+/**React Imports */
 import React from 'react';
 import { View } from 'react-native';
 
+/**Components */
 import { Skeleton } from '@comp/skeleton';
+
+/**Local Import */
 import { ProfileSkeletonStyles as styles } from './styles';
 
 const MenuSectionSkeleton = ({

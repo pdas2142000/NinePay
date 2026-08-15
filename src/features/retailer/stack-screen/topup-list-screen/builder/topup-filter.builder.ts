@@ -1,7 +1,6 @@
 /**Library */
 import { Control } from 'react-hook-form';
 
-/**Icon */
 // import IDIcon from '@svgs/user-id.svg';
 // import RupeeIcon from '@svgs/rupee.svg';
 // import DateIcon from '@svgs/date.svg';

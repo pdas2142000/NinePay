@@ -1,4 +1,7 @@
+/**React Imports */
 import { StyleSheet } from 'react-native';
+
+/**Styles */
 import { colors, ms } from '@theme';
 
 export const WalletSkeletonStyles = StyleSheet.create({

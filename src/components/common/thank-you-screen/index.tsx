@@ -2,22 +2,25 @@
 import { View, Text, BackHandler } from 'react-native';
 import React, { useCallback } from 'react';
 
-/**Local Import*/
-import { colors, IconProps } from '@theme';
-import { ThankYouScreenStyles as styles } from './styles';
-
-/** Library */
+/**Library */
 import LottieView from 'lottie-react-native';
 import { useFocusEffect } from '@react-navigation/native';
 
-/** Components */
+/**Local Import */
+import { useAuthStore } from '../../../store/auth/auth.store';
+
+/**Components */
 import Button from '@comp/button';
 import AnimateView from '@comp/animate-view';
+import AnimatedLottie from '@comp/animated-lottie';
 
+/**Icons */
 import ShieldIcon from '@svgs/shield.svg';
 import CheckedIcon from '@svgs/check-circle.svg';
-import AnimatedLottie from '@comp/animated-lottie';
-import { useAuthStore } from '../../../store/auth/auth.store';
+
+/**Styles */
+import { colors, IconProps } from '@theme';
+import { ThankYouScreenStyles as styles } from './styles';
 
 /**Types */
 interface ThankYouScreenProps {

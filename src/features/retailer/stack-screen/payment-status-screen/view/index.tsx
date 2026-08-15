@@ -1,15 +1,23 @@
-/** React Imports */
+/**React Imports */
 import React from 'react';
 import { Linking, Text, TouchableOpacity, View } from 'react-native';
+
+/**Library */
+import ViewShot from 'react-native-view-shot';
 
 /**Local Import */
 import { AccountInfoRowProps } from '../model/paymentStatus.model';
 import usePaymentStatusViewModel from '../viewmodel/usePaymentStatusViewModel';
+import PaymentSuccessSkeleton from './payment-status-skeleton/PaymentStatusSkeleton';
 
 /**Components */
 import { ContentLayout } from '@layout';
 import AnimatedLottie from '@comp/animated-lottie';
 import Button from '@comp/button';
+import InfoBanner from '@comp/info-banner';
+import ReceiptActions from '@comp/receipt-actions';
+import ActionListCard from '@comp/action-list-card';
+import SectionHeader from '@comp/section-header';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
@@ -22,14 +30,7 @@ import CallIcon from '@svgs/register/phone-call.svg';
 /**Styles */
 import { PaymentStatusScreenStyles as styles } from './styles';
 import { colors, IconProps, ms } from '@theme';
-import InfoBanner from '@comp/info-banner';
-import PaymentSuccessSkeleton from './payment-status-skeleton/PaymentStatusSkeleton';
-import ViewShot from 'react-native-view-shot';
-import ReceiptActions from '@comp/receipt-actions';
-import ActionListCard from '@comp/action-list-card';
-import SectionHeader from '@comp/section-header';
 
-/**Main Export */
 const PaymentStatusScreen: React.FC = () => {
     const {
         onScroll,
@@ -136,7 +137,7 @@ const PaymentStatusScreen: React.FC = () => {
                                             title:
                                                 status === 'SUCCESS'
                                                     ? 'Your payment is safe and secure'
-                                                    : 'Any deducted amount will be refunded within 3–7 business days.',
+                                                    : 'Any deducted amount will be refunded within 3â€“7 business days.',
                                             bannerColor:
                                                 status === 'SUCCESS'
                                                     ? colors.np_green

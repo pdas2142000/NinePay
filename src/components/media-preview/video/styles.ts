@@ -1,4 +1,7 @@
+/**React Imports */
 import { StyleSheet } from 'react-native';
+
+/**Styles */
 import { colors, fonts, ms } from '@theme';
 
 export const VideoPlayerContentStyles = StyleSheet.create({
@@ -36,7 +39,7 @@ export const VideoPlayerContentStyles = StyleSheet.create({
         height: '100%',
     },
     np_loader_box: {
-        ...StyleSheet.absoluteFillObject,
+        ...StyleSheet.absoluteFill,
         justifyContent: 'center',
         alignItems: 'center',
         gap: ms(10),

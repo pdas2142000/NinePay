@@ -1,6 +1,3 @@
-/**Hooks */
-import { useReceiptActions, useScrollHandler } from '@hooks';
-
 /**Library */
 import { useRoute } from '@react-navigation/native';
 
@@ -11,7 +8,9 @@ import {
 } from '../model/transactionHistory.model';
 import { formatDate, formatText } from '@utils';
 
-/**Main Export */
+/**Hooks */
+import { useReceiptActions, useScrollHandler } from '@hooks';
+
 const useTransactionHistoryViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const route = useRoute<TransactionHistoryRouteProp>();

@@ -6,17 +6,20 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
-import { useToast } from '@store/toast/toast.selector';
 import { WalletDocumentSchema } from '../schema/wallet-document.schema';
 import { WalletDocumentBuilder } from '../builder/wallet-document.builder';
 import { replace } from '@navigation/navigationService';
-import { useAuth } from '@store/auth-session/authSession.selector';
 import { useSetUpWalletDocuments } from '../api/setupYourWallet.query';
 import { handleApiError } from '@utils';
-import { useInvalidateQueries } from '@hooks';
 import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 
-/**Main Export */
+/**Context */
+import { useToast } from '@store/toast/toast.selector';
+import { useAuth } from '@store/auth-session/authSession.selector';
+
+/**Hooks */
+import { useInvalidateQueries } from '@hooks';
+
 const useWalletViewModel = (
     gstin?: string | null | undefined,
     WalletSubmissionId?: string,

@@ -4,13 +4,14 @@ import { Linking } from 'react-native';
 /**Local Import */
 import { ContactOptionType } from '../model/contactUs.model';
 
+/**Hooks */
+import { useScrollHandler } from '@hooks';
+
 /**Icons */
 import EmailIcon from '@svgs/contact-us/email.svg';
 import PhoneCallIcon from '@svgs/phone-call.svg';
 import WhatsappIcon from '@svgs/contact-us/whatsapp.svg';
-import { useScrollHandler } from '@hooks';
 
-/**Main Export */
 const useContactUsViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
 

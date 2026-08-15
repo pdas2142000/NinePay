@@ -1,0 +1,33 @@
+export const transactionHistoryKeys = {
+    list: (userId: string) => ['transaction_history_airpay', userId] as const,
+};
+
+export const topupListKeys = {
+    online: (userId: string | null, type: string) =>
+        ['online_topup_history', userId, type] as const,
+    manual: (userId: string | null, type: string, filters: unknown) =>
+        ['recharge_request', userId, type, filters] as const,
+};
+
+export const trackRequestSingleKeys = {
+    support: (userId: string | null) =>
+        ['track_support_request', userId, 'SUPPORT'] as const,
+    recharge: (userId: string | null) =>
+        ['recharge_request', userId, 'RECHARGE'] as const,
+    paymentHistory: (userId: string | null) =>
+        ['pg_transaction_request_history', userId] as const,
+};
+
+export const trackDetailsKeys = {
+    support: (ticketId: string) => ['support_details_key', ticketId] as const,
+    recharge: (rechargeId: string) =>
+        ['recharge_details_key', rechargeId] as const,
+    attachment: (ticketId: string) => ['attachment_key', ticketId] as const,
+    payment: (userId: string | null, orderId: string) =>
+        ['airpay_single_status', userId, orderId] as const,
+};
+
+export const paymentStatusKeys = {
+    detail: (userId: string | null, orderId: string) =>
+        ['payment-status', userId, orderId] as const,
+};

@@ -7,7 +7,11 @@ import {
     useSharedValue,
     withTiming,
 } from 'react-native-reanimated';
+
+/**Context */
 import { useWallet } from '@store/wallet/wallet.selector';
+
+/**Local Import */
 import { homeBannerResponse } from '../model/home.model';
 
 /**Main Export */

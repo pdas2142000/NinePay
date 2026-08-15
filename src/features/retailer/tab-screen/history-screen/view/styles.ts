@@ -1,5 +1,7 @@
+/**React Imports */
 import { StyleSheet } from 'react-native';
 
+/**Styles */
 import { ms } from '@theme';
 
 export const HistoryScreenStyles = StyleSheet.create({

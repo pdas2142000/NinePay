@@ -2,22 +2,28 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import React, { useCallback, useState } from 'react';
 
+/**Library */
+import LinearGradient from 'react-native-linear-gradient';
+
 /**Local Import */
-import { WalletBannerStyles as styles } from './styles';
-import { useWallet } from '@store/wallet/wallet.selector';
 import { WalletBannerProps } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
-import { colors, IconProps } from '@theme';
+
+/**Context */
+import { useWallet } from '@store/wallet/wallet.selector';
 
 /**Components */
 import ImageBox from '@comp/image-box';
+import Pulse from '@comp/pulse';
 
-import LinearGradient from 'react-native-linear-gradient';
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
-import Pulse from '@comp/pulse';
 import ViewIcon from '@svgs/view.svg';
 import ViewSlashIcon from '@svgs/view-slash.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
+
+/**Styles */
+import { WalletBannerStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 const WalletBanner: React.FC<WalletBannerProps> = ({
     imageUri,

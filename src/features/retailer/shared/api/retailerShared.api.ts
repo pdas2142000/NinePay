@@ -1,0 +1,96 @@
+import { makeRequest } from '@core/network/makeRequest';
+import {
+    KycSubmissionResponse,
+    PgTransactionListResponse,
+    PgTransactionStatusResponse,
+    RechargeRequestDetailsResponse,
+    RechargeRequestListResponse,
+    SupportTicketDetailsResponse,
+    SupportTicketListResponse,
+} from '../model/retailerShared.model';
+
+type RequestParams = Record<string, unknown>;
+
+export const fetchPgTransactions = (
+    userId: string | null,
+    page: number = 0,
+    size: number | string = 10,
+): Promise<PgTransactionListResponse> =>
+    makeRequest<PgTransactionListResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: '/api/v1/users/wallet/pg-transactions/all',
+        params: { userId, page, size },
+    });
+
+export const fetchRechargeRequests = (
+    userId: string | null,
+    params: RequestParams = {},
+): Promise<RechargeRequestListResponse> =>
+    makeRequest<RechargeRequestListResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/wallet/recharge/details/${userId}/all`,
+        params,
+    });
+
+export const fetchSupportRequests = (
+    userId: string,
+    params: RequestParams = {},
+): Promise<SupportTicketListResponse> =>
+    makeRequest<SupportTicketListResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/support/${userId}`,
+        params,
+    });
+
+export const fetchSupportTicket = (
+    ticketId: string,
+): Promise<SupportTicketDetailsResponse> =>
+    makeRequest<SupportTicketDetailsResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/support/ticket/${ticketId}`,
+    });
+
+export const fetchRechargeRequestDetails = (
+    rechargeId: string,
+): Promise<RechargeRequestDetailsResponse> =>
+    makeRequest<RechargeRequestDetailsResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/wallet/recharge/details/${rechargeId}`,
+    });
+
+export const fetchRequestAttachment = (
+    id: string,
+    type: string,
+): Promise<string> =>
+    makeRequest<string>({
+        service: 'wallet',
+        method: 'get',
+        url:
+            type.toUpperCase() === 'RECHARGE'
+                ? `/api/v1/users/wallet/document/${id}/presigned-url`
+                : `/api/v1/users/support/${id}/presigned-url`,
+    });
+
+export const fetchPgTransactionStatus = (
+    userId: string | null,
+    orderId: string,
+): Promise<PgTransactionStatusResponse> =>
+    makeRequest<PgTransactionStatusResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/wallet/pg-transactions/${userId}/${orderId}/status`,
+    });
+
+export const fetchUserKyc = (
+    userId: string,
+): Promise<KycSubmissionResponse> =>
+    makeRequest<KycSubmissionResponse>({
+        service: 'onboard',
+        method: 'get',
+        url: `/api/v1/kyc/${userId}`,
+    });

@@ -1,4 +1,7 @@
+/**Library */
 import { useInfiniteQuery } from '@tanstack/react-query';
+
+/**Local Import */
 import { TransactionHistoryResponse } from '../model/walletHistory.model';
 import { walletHistoryApi } from './walletHistory.api';
 import { FilterData } from '../model/historyFilter.model';

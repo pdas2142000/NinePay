@@ -1,6 +1,11 @@
+/**React Imports */
 import React from 'react';
 import { ScrollView, View } from 'react-native';
+
+/**Components */
 import { Skeleton } from '@comp/skeleton';
+
+/**Styles */
 import { HistorySkeletonStyles as styles } from './styles';
 
 const HistorySkeleton = () => {

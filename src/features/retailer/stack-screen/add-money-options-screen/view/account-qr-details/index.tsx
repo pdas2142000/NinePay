@@ -1,15 +1,21 @@
+/**React Imports */
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
-import { AccountQRDetailsContentstyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
+/**Local Import */
 import { BankAccountResponseType } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
 
+/**Components */
 import ImageBox from '@comp/image-box';
 import NoticeCard from '@comp/notice-card';
 
+/**Icons */
 import CopyIcon from '@svgs/copy-outline.svg';
 import ShieldCheck from '@svgs/shield-check.svg';
+
+/**Styles */
+import { AccountQRDetailsContentstyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 interface AccountQRDetailsContentProps {
     selectAccountDetails: BankAccountResponseType | null;

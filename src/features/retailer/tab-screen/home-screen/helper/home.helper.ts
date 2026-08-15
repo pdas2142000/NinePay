@@ -1,3 +1,4 @@
+/**Icons */
 import CmsIcon from '@svgs/cms.svg';
 import DepositIcon from '@svgs/deposit.svg';
 import AtmIcon from '@svgs/atm.svg';
@@ -16,7 +17,11 @@ import MobilePostpaidIcon from '@svgs/categories/mobile-postpaid.svg';
 import MobilePrepaidIcon from '@svgs/categories/mobile-prepaid.svg';
 import DthIcon from '@svgs/categories/dth.svg';
 import ElectricityIcon from '@svgs/categories/electricity.svg';
+
+/**Components */
 import type { CategoryGridItem } from '@comp/category-grid';
+
+/**Styles */
 import { colors } from '@theme';
 
 interface ListType {

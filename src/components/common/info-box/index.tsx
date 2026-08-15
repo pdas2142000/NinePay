@@ -1,6 +1,11 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
+
+/**Local Import */
 import { IssueInfoBoxProps } from '@features/retailer/stack-screen/track-request-single-screen/model/trackRequestDetails.model';
+
+/**Styles */
 import { InfoBoxStyles as styles } from './styles';
 
 const InfoBox: React.FC<IssueInfoBoxProps> = ({ title, value }) => {

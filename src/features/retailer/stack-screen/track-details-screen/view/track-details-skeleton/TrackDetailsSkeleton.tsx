@@ -1,7 +1,11 @@
+/**React Imports */
 import React from 'react';
 import { View } from 'react-native';
 
+/**Components */
 import { Skeleton } from '@comp/skeleton';
+
+/**Styles */
 import { TrackDetailsSkeletonStyles as styles } from './styles';
 
 const SectionHeadingSkeleton = () => (

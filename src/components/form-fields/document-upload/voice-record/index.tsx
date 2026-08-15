@@ -1,14 +1,20 @@
+/**React Imports */
 import React, { forwardRef, useImperativeHandle } from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
-import { VoiceRecordContentStyles as styles } from './styles';
+/**Local Import */
 import { useVoiceRecord } from './useVoiceRecord';
-import { colors, IconProps } from '@theme';
 
+/**Components */
 import AnimatedLottie from '@comp/animated-lottie';
 
+/**Icons */
 import RecordStartIcon from '@svgs/help-center/record-start.svg';
 import RecordStopIcon from '@svgs/help-center/record-stop.svg';
+
+/**Styles */
+import { VoiceRecordContentStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 type AudioInfo = {
     fileUri: string;

@@ -8,19 +8,21 @@ import { WalletScreenStyles as styles } from './styles';
 import useWalletInfoViewModel from '../viewmodel/useWalletInfoViewModel';
 import WalletActiveRequest from './wallet-active-request/WalletActiveRequest';
 import WalletSkeleton from './wallet-skeleton/WalletSkeleton';
-import { colors, IconProps } from '@theme';
 import Transactions from './transactions/Transactions';
 import { navigate } from '@navigation/navigationService';
+import WalletInfoCard from './wallet-info-card/WalletInfoCard';
 
 /**Components */
 import { ContentLayout } from '@layout';
 import AppFooter from '@comp/app-footer';
 import InternalError from '@comp/internal-error';
+import ActionListCard from '@comp/action-list-card';
 
 /**Icons */
 import WalletIcon from '@svgs/wallet.svg';
-import WalletInfoCard from './wallet-info-card/WalletInfoCard';
-import ActionListCard from '@comp/action-list-card';
+
+/**Styles */
+import { colors, IconProps } from '@theme';
 
 /**Main Export */
 const WalletScreen: React.FC = () => {

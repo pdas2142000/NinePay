@@ -1,9 +1,11 @@
 /**React Imports */
 import { Text, View } from 'react-native';
 import React from 'react';
+
+/**Library */
 import LinearGradient from 'react-native-linear-gradient';
 
-/*Local Import*/
+/**Local Import */
 import { ProfileScreenStyles as styles } from './styles';
 import ProfileMenu from './profile-menu/ProfileMenu';
 import {
@@ -11,7 +13,6 @@ import {
     LegalData,
     SupportData,
 } from '../helper/profile.helper';
-import { colors, IconProps } from '@theme';
 import useProfileViewModel from '../viewmodel/useProfileViewModel';
 import ProfileSkeleton from './profile-skeleton/ProfileSkeleton';
 
@@ -22,14 +23,17 @@ import ActionModal from '@comp/action-modal';
 import StatusButton from '@comp/status-button';
 import AnimateView from '@comp/animate-view';
 import { ContentLayout } from '@layout';
+import ActionInfo from '@comp/action-info';
+import Spinner from '@comp/spinner';
 
 /**Icons */
 import UserShopIcon from '@svgs/user-shop.svg';
 import UserIdIcon from '@svgs/id-badge.svg';
-import ActionInfo from '@comp/action-info';
-import Spinner from '@comp/spinner';
 
-/**Main Export*/
+/**Styles */
+import { colors, IconProps } from '@theme';
+
+/**Main Export */
 const ProfileScreen: React.FC = () => {
     const {
         isModalVisible,

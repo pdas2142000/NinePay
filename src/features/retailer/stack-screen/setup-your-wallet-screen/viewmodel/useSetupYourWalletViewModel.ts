@@ -1,12 +1,13 @@
-/*React Imports*/
+/**React Imports */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-/*Library*/
+/**Library */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useFocusEffect } from '@react-navigation/native';
+import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
 
-/*Local Import*/
+/**Local Import */
 import {
     ReviewWalletItem,
     SetupYourWalletFormValue,
@@ -14,19 +15,11 @@ import {
 } from '../model/setupYourWallet.model';
 import { SetupYourWalletSchema } from '../schema/setup-your-wallet.schema';
 import { handleApiError } from '@utils';
-
-/**Services */
 import {
     getCurrentLocation,
     requestLocationPermission,
 } from '@core/media/location.service';
 import { useSetUpWalletMutation } from '../api/setupYourWallet.query';
-
-/**Hooks */
-import { useScrollHandler } from '@hooks';
-
-/**Library */
-import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
@@ -35,7 +28,9 @@ import { useWallet } from '@store/wallet/wallet.selector';
 import { useBiometric } from '@store/biometric/biometric.selector';
 import { useAuthStore } from '@store/auth/auth.store';
 
-/**Main Export */
+/**Hooks */
+import { useScrollHandler } from '@hooks';
+
 const useSetupYourWalletViewModel = () => {
     const [showWalletModal, setShowWalletModal] = useState<boolean>(false);
     const [walletData, setWalletData] = useState<ReviewWalletItem[]>();

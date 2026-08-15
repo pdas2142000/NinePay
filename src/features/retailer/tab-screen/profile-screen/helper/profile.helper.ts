@@ -6,7 +6,6 @@ import { Linking } from 'react-native';
 /**
  * Local Imports
  */
-import { ms } from '@theme';
 import { navigate } from '@navigation/navigationService';
 
 /**
@@ -23,6 +22,11 @@ import RefundIcon from '@svgs/refund.svg';
 import TermsCheckIcon from '@svgs/terms-check.svg';
 import SettlementPolicyIcon from '@svgs/settlement-policy.svg';
 import DocumentIcon from '@svgs/document-fill.svg';
+
+/**
+ * Styles
+ */
+import { ms } from '@theme';
 
 export const AccountMenuData = [
     {

@@ -1,5 +1,9 @@
+/**React Imports */
 import { Dimensions, StyleSheet } from 'react-native';
+
+/**Styles */
 import { colors, fonts, ms } from '@theme';
+
 const { width } = Dimensions.get('window');
 
 const CONTAINER_PADDING = 30;

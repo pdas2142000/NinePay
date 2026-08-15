@@ -1,3 +1,4 @@
+/**React Imports */
 import React, { memo } from 'react';
 import { FlatList, FlatListProps } from 'react-native';
 

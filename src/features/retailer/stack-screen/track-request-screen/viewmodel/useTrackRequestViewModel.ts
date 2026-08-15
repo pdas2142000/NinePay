@@ -1,12 +1,14 @@
-/**Hook */
+/**Local Import */
+import { ServiceRequestType } from '../model/trackRequest.model';
+import { navigate } from '@navigation/navigationService';
+
+/**Hooks */
 import { useScrollHandler } from '@hooks';
 
-/**Icon */
+/**Icons */
 import SupportIcon from '@svgs/support.svg';
 import WithdrawalIcon from '@svgs/wallet/withdraw.svg';
 import RechargeIcon from '@svgs/wallet/add-money.svg';
-import { ServiceRequestType } from '../model/trackRequest.model';
-import { navigate } from '@navigation/navigationService';
 
 const useTrackRequestViewModel = () => {
     /**Hook */

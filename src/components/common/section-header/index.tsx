@@ -1,3 +1,4 @@
+/**React Imports */
 import React from 'react';
 import {
     StyleProp,
@@ -7,10 +8,12 @@ import {
     ViewStyle,
 } from 'react-native';
 
+/**Icons */
+import RightIcon from '@svgs/angle-right.svg';
+
+/**Styles */
 import { colors, IconProps } from '@theme';
 import { SectionHeaderStyles as styles } from './styles';
-
-import RightIcon from '@svgs/angle-right.svg';
 
 interface SectionHeaderProps {
     title: string;

@@ -1,3 +1,4 @@
+/**React Imports */
 import { StyleSheet } from 'react-native';
 
 export const ImageBoxStyles = StyleSheet.create({

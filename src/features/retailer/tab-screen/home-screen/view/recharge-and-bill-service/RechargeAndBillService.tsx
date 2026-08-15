@@ -4,10 +4,10 @@ import React from 'react';
 
 /**Local Import */
 import { RechargeAndBillServiceStyles as styles } from './styles';
-import ServiceCardButton from '@comp/service-card-button';
-
-/**Icons */
 import { RechargeAndBillServiceData } from '../../helper/home.helper';
+
+/**Components */
+import ServiceCardButton from '@comp/service-card-button';
 
 /**Main Export */
 const RechargeAndBillService: React.FC = () => {

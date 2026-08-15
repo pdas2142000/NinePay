@@ -1,5 +1,8 @@
+/**React Imports */
 import { useRef, useState } from 'react';
+import { Platform } from 'react-native';
 
+/**Local Import */
 import {
     startRecording,
     stopRecording,
@@ -7,7 +10,8 @@ import {
     pauseRecording,
 } from '@core/media/recording.service';
 import { requestAudioPermission } from '@core/media/permission.service';
-import { Platform } from 'react-native';
+
+/**Context */
 import { useBiometric } from '@store/biometric/biometric.selector';
 
 type AudioInfo = {

@@ -1,8 +1,13 @@
+/**Library */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+
+/**Local Import */
 import { SetupYourWalletFormValue } from '../model/setupYourWallet.model';
 import { SetupYourWalletSchema } from '../schema/setup-your-wallet.schema';
 import { useVerifyBanks } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
+
+/**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useAuthStore } from '@store/auth/auth.store';
 

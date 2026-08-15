@@ -1,6 +1,8 @@
+/**React Imports */
 import React from 'react';
 import { Text, View } from 'react-native';
 
+/**Styles */
 import { InstructionContentStyles as styles } from './styles';
 
 export interface InstructionSection {

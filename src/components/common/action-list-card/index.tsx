@@ -1,3 +1,4 @@
+/**React Imports */
 import React from 'react';
 import {
     StyleProp,
@@ -8,8 +9,11 @@ import {
     ViewStyle,
 } from 'react-native';
 
-import { colors, IconProps } from '@theme';
+/**Icons */
 import RightIcon from '@svgs/angle-right.svg';
+
+/**Styles */
+import { colors, IconProps } from '@theme';
 import { ActionListCardStyles as styles } from './styles';
 
 interface ActionListCardProps {

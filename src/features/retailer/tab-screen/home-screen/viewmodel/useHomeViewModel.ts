@@ -1,8 +1,8 @@
-/*React Imports*/
+/**React Imports */
 import { useCallback, useEffect, useRef } from 'react';
 import { StatusBar } from 'react-native';
 
-/*Local Import*/
+/**Local Import */
 import { combineLoading } from '@utils';
 import {
     useHomeBanner,

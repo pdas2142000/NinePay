@@ -1,16 +1,25 @@
+/**React Imports */
 import React, { useMemo } from 'react';
 import { PanResponder, StyleSheet, View } from 'react-native';
+
+/**Libraries */
 import Animated from 'react-native-reanimated';
 import LinearGradient from 'react-native-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ms } from '@theme';
 
+/**Local Import */
 import { HomeBannerStyles as styles } from './styles';
 import useHomeBannerViewModel from '../../viewmodel/useHomeBannerViewModel';
-import ImageBox from '@comp/image-box';
 import ApprovedWalletContent from './ApprovedWalletContent';
 import PendingWalletContent from './PendingWalletContent';
 
+/**Components */
+import ImageBox from '@comp/image-box';
+
+/**Styles */
+import { ms } from '@theme';
+
+/**Main Export */
 const HomeBanner: React.FC = () => {
     const insets = useSafeAreaInsets();
     const {

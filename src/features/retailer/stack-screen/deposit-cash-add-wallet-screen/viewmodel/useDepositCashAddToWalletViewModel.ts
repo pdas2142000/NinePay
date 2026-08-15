@@ -1,13 +1,12 @@
-/** React Imports */
+/**React Imports */
 import { useState } from 'react';
 
-/** Library*/
+/**Library */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
 import { DepositSlipSchema } from '../schema/deposit-slip.schema';
-
 import {
     useDepositMoneyDetailsMutation,
     useDepositRecipt,
@@ -15,24 +14,21 @@ import {
 } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
 import { handleApiError } from '@utils';
 import { navigate } from '@navigation/navigationService';
-
-/**Hooks */
-import { useInvalidateQueries, useScrollHandler } from '@hooks';
-
-/**Types */
 import {
     DepositMoneyPayload,
     DepositSlipformValue,
     PaymentMode,
     RechargeWalletformValue,
 } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
+import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
-import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 
-/**Main Export */
+/**Hooks */
+import { useInvalidateQueries, useScrollHandler } from '@hooks';
+
 const useDepositCashAddToWalletViewModel = () => {
     const [showModal, setShowModal] = useState<boolean>(false);
     const [walletRechargeId, setWalletRechargeId] = useState<string | null>('');
@@ -137,7 +133,7 @@ const useDepositCashAddToWalletViewModel = () => {
                     setTimeout(() => {
                         navigate('ThankYouScreen', {
                             title: 'Request Submitted',
-                            subtext: `Thanks! We’ve received your add money request. Your reference ID is "${res?.customeRequestId}".Please keep this for future reference.`,
+                            subtext: `Thanks! Weâ€™ve received your add money request. Your reference ID is "${res?.customeRequestId}".Please keep this for future reference.`,
                             buttonName: 'Track Status',
                             onNavigate: () =>
                                 navigate('TrackDetailsScreen', {

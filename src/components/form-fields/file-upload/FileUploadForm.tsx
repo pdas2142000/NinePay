@@ -8,13 +8,15 @@ import {
 } from 'react-native';
 import React, { useState } from 'react';
 
-/*Local Import*/
-import { FileUploadFormstyles as styles } from './styles';
-import Formfields from '@core/forms/formFields.json';
-import { colors, IconProps } from '@theme';
-
-/** Library*/
+/**Library */
 import { Controller } from 'react-hook-form';
+
+/**Local Import */
+import Formfields from '@core/forms/formFields.json';
+
+/**Styles */
+import { FileUploadFormstyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 /*Icons*/
 // import EyeIcon from '@svgs/eye.svg';

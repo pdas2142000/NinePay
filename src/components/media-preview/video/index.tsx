@@ -1,12 +1,17 @@
+/**React Imports */
 import React, { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
+
+/**Library */
 import Video from 'react-native-video';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
+/**Components */
+import Spinner from '@comp/spinner';
+
+/**Styles */
 import { VideoPlayerContentStyles as styles } from './styles';
 import { colors } from '@theme';
-
-import Spinner from '@comp/spinner';
 
 interface VideoPlayerContentProps {
     url: string;

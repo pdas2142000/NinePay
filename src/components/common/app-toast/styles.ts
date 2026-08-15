@@ -1,4 +1,4 @@
-/** React Imports */
+/**React Imports */
 import { Dimensions, StyleSheet } from 'react-native';
 
 /** Local Imports */

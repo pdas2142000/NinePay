@@ -1,15 +1,14 @@
 /**React Imports */
 import { ComponentRef, useEffect, useRef, useState } from 'react';
+import { BackHandler } from 'react-native';
 
 /**Library */
-import { BackHandler } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { useNavigation, useRoute } from '@react-navigation/native';
 
 /**Local Import */
 import { GatewayWebviewRouteProp } from '../model/gatewayWebview.model';
 
-/**Main Export */
 export const useGatewayWebviewViewModel = () => {
     const route = useRoute<GatewayWebviewRouteProp>();
     const { paymentHtml, checkoutUrl, orderId: routeOrderId } = route.params;

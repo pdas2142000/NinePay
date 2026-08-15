@@ -12,7 +12,7 @@ import Animated, {
     Easing,
 } from 'react-native-reanimated';
 
-/**Local Import */
+/**Styles */
 import { colors } from '@theme';
 
 const AnimatedView = Animated.createAnimatedComponent(View);

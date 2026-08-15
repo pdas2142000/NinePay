@@ -1,7 +1,12 @@
+/**React Imports */
 import { View } from 'react-native';
 import React from 'react';
-import { SingleDetailsSkeletonStyles as styles } from './style';
+
+/**Components */
 import { Skeleton } from '@comp/skeleton';
+
+/**Styles */
+import { SingleDetailsSkeletonStyles as styles } from './style';
 
 const SingleDetailsSkeleton = () => {
     return (

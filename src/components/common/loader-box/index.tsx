@@ -1,7 +1,12 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React from 'react';
-import { LoaderBoxStyles as styles } from './styles';
+
+/**Components */
 import Spinner from '@comp/spinner';
+
+/**Styles */
+import { LoaderBoxStyles as styles } from './styles';
 import { colors, ms } from '@theme';
 
 const LoaderBox: React.FC = () => {

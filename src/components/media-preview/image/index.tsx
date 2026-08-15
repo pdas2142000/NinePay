@@ -1,9 +1,12 @@
+/**React Imports */
 import React from 'react';
 import { Text, View } from 'react-native';
 
-import { ImageContentStyles as styles } from './styles';
-
+/**Components */
 import ImageBox from '@comp/image-box';
+
+/**Styles */
+import { ImageContentStyles as styles } from './styles';
 
 interface ImageContentProps {
     url: string;

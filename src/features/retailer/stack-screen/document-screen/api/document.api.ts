@@ -1,3 +1,4 @@
+/**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
 import { RetailerDocumentsResponse } from '../model/document.model';
 

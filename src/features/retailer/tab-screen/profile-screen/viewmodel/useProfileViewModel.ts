@@ -7,22 +7,23 @@ import {
     useUserDetails,
     useUserKycDetails,
 } from '../api/profile.query';
+import { useGetSingleDocument } from '@features/retailer/stack-screen/details-screen/api/details.query';
+import { combineLoading } from '@utils';
+import { LogoutPayload } from '../model/profile.model';
 
 /** Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
+import { useToast } from '@store/toast/toast.selector';
 
 /** Hooks */
 import { usePullToRefresh, useScrollHandler } from '@hooks';
 
 /**Library */
 import messaging from '@react-native-firebase/messaging';
-import { useGetSingleDocument } from '@features/retailer/stack-screen/details-screen/api/details.query';
-import { combineLoading } from '@utils';
 import DeviceInfo from 'react-native-device-info';
-import { LogoutPayload } from '../model/profile.model';
-import { useToast } from '@store/toast/toast.selector';
 
-/** Main Export */ const useProfileViewModel = () => {
+/** Main Export */
+const useProfileViewModel = () => {
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [modalType, setModalType] = useState<string>('');
 

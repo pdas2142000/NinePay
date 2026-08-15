@@ -1,5 +1,7 @@
+/**React Imports */
 import React from 'react';
 
+/**Components */
 import InstructionContent, {
     InstructionSection,
 } from '@comp/instruction-content';

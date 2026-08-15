@@ -1,4 +1,7 @@
+/**React Imports */
 import { StyleSheet } from 'react-native';
+
+/**Styles */
 import { colors, fonts, ms } from '@theme';
 
 export const WalletInfoCardStyle = StyleSheet.create({

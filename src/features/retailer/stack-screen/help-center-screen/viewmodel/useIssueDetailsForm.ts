@@ -1,4 +1,7 @@
-/** Library*/
+/**React Imports */
+import { useEffect } from 'react';
+
+/**Library */
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
 
@@ -11,13 +14,15 @@ import {
 } from '../model/helpCenter.model';
 import { HelpCenterSubCategoryOptions } from '../helper/help-center.helper';
 import { useCreateSupportTicketMutation } from '../api/helpCenter.query';
+import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
+
+/**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
-import { useInvalidateQueries } from '@hooks';
-import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
-import { useEffect } from 'react';
 
-/** Main Export */
+/**Hooks */
+import { useInvalidateQueries } from '@hooks';
+
 const useIssueDetailsForm = ({
     setTicketId,
     issueFormRef,

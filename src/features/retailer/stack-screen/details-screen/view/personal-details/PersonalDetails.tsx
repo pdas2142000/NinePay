@@ -2,16 +2,18 @@
 import { View, Text } from 'react-native';
 import React from 'react';
 
-/**Local Imports */
+/**Local Import */
 import { extendedReviewData } from '../../model/documentReview.model';
-import { DetailsScreenStyles as styles } from '../styles';
-import { IconProps, colors, ms } from '@theme';
 import { dateFormatter, formatText } from '@utils';
 import { PersonalDetailsProps } from '../../model/details.model';
+import { userInfo } from '../helper';
+
+/**Components */
 import SectionHeader from '@comp/section-header';
 
-/**Icon */
-import { userInfo } from '../helper';
+/**Styles */
+import { DetailsScreenStyles as styles } from '../styles';
+import { IconProps, colors, ms } from '@theme';
 
 const PersonalDetails: React.FC<PersonalDetailsProps> = ({
     userResponseData,

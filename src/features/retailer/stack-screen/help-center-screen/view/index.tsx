@@ -3,20 +3,21 @@ import { Text, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { HelpCenterStyles as styles } from './styles';
 import IssueDetailsForm from './IssueDetailsForm';
 import AttachmentForm from './AttachmentForm';
-import { colors, IconProps } from '@theme';
+import useHelpCenterViewModel from '../viewmodel/useHelpCenterViewModel';
 
 /**Components */
 import { ContentLayout } from '@layout';
+import SectionHeader from '@comp/section-header';
 
 /**Icons */
 import LockIcon from '@svgs/lock.svg';
-import useHelpCenterViewModel from '../viewmodel/useHelpCenterViewModel';
-import SectionHeader from '@comp/section-header';
 
-/**Main Export */
+/**Styles */
+import { HelpCenterStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
+
 const HelpCenterScreen: React.FC = () => {
     const {
         isAttachmentDisabled,

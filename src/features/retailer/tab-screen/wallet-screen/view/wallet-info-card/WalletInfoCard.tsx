@@ -3,8 +3,11 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 /**Local Import */
 import { WalletInfoCardStyle as styles } from './styles';
-import { colors, IconProps } from '@theme';
 import { navigate } from '@navigation/navigationService';
+
+/**Context */
+import { useToast } from '@store/toast/toast.selector';
+import { useWallet } from '@store/wallet/wallet.selector';
 
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
@@ -15,10 +18,11 @@ import WalletBalance from '@svgs/wallet/payout-balance.svg';
 import LockIcon from '@svgs/lock.svg';
 
 /**Components */
-import { useToast } from '@store/toast/toast.selector';
-import { useWallet } from '@store/wallet/wallet.selector';
 import WalletBanner from '@comp/wallet-banner';
 import SectionHeader from '@comp/section-header';
+
+/**Styles */
+import { colors, IconProps } from '@theme';
 
 /**Main Export */
 const WalletInfoCard: React.FC = () => {

@@ -1,24 +1,19 @@
-import { useQuery } from '@tanstack/react-query';
+/**Local Import */
 import {
-    AirpaySingleTransactionApi,
-    getAttachment,
-    getRechargeRequest,
-    getSupportTicketRequest,
-} from './trackDetails.api';
-import { trackDetailsKeys } from './trackDetails.key';
+    usePgTransactionStatusQuery,
+    useRechargeDetailsQuery,
+    useRequestAttachmentQuery,
+    useSupportTicketQuery,
+} from '@features/retailer/shared/api/retailerShared.query';
+import { trackDetailsKeys } from '@features/retailer/shared/api/retailerShared.key';
 import { AirpaySingleTransactionProps } from '../model/trackDetails.model';
 
-/**
- *  Fetch details for a single support ticket.
- * @param ticketId
- * @returns
- */
 export const useSupportTicketDetails = (ticketId: string, type?: string) => {
-    return useQuery({
-        queryKey: trackDetailsKeys.support(ticketId),
-        queryFn: () => getSupportTicketRequest(ticketId),
-        enabled: !!ticketId && type === 'SUPPORT',
-    });
+    return useSupportTicketQuery(
+        ticketId,
+        trackDetailsKeys.support(ticketId),
+        !!ticketId && type === 'SUPPORT',
+    );
 };
 
 /**
@@ -31,11 +26,11 @@ export const useRechargeDetails = (
     type: string,
     headerType?: string,
 ) => {
-    return useQuery({
-        queryKey: trackDetailsKeys.recharge(rechargeId),
-        queryFn: () => getRechargeRequest(rechargeId),
-        enabled: !!rechargeId && type === 'RECHARGE' && headerType === 'manual',
-    });
+    return useRechargeDetailsQuery(
+        rechargeId,
+        trackDetailsKeys.recharge(rechargeId),
+        !!rechargeId && type === 'RECHARGE' && headerType === 'manual',
+    );
 };
 
 /**
@@ -44,11 +39,12 @@ export const useRechargeDetails = (
  * @returns
  */
 export const useAttachment = (ticketId: string, type: string) => {
-    return useQuery<string>({
-        queryKey: trackDetailsKeys.attachment(ticketId),
-        queryFn: () => getAttachment(ticketId, type),
-        enabled: !!ticketId,
-    });
+    return useRequestAttachmentQuery(
+        ticketId,
+        type,
+        trackDetailsKeys.attachment(ticketId),
+        !!ticketId,
+    );
 };
 
 /**
@@ -59,9 +55,10 @@ export const useAirpaySingleStatus = ({
     orderId,
     headerType,
 }: AirpaySingleTransactionProps) => {
-    return useQuery({
-        queryKey: trackDetailsKeys.payment(userId, orderId),
-        queryFn: () => AirpaySingleTransactionApi(userId, orderId),
-        enabled: !!userId && headerType === 'online',
-    });
+    return usePgTransactionStatusQuery(
+        userId,
+        orderId,
+        trackDetailsKeys.payment(userId, orderId),
+        !!userId && headerType === 'online',
+    );
 };

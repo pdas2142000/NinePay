@@ -1,3 +1,4 @@
+/**Local Import */
 import { gatewayLoadingHtml } from './loadingHtml';
 
 const html = JSON.stringify(gatewayLoadingHtml);

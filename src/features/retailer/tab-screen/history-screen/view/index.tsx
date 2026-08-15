@@ -1,13 +1,19 @@
+/**React Imports */
 import React from 'react';
 import { View } from 'react-native';
 
+/**Local Import */
 import useHistoryScreenViewModel from '../viewmodel/useHistoryScreenViewModel';
 import { HistoryScreenStyles as styles } from './styles';
 
+/**Components */
 import ActionListCard from '@comp/action-list-card';
 import { ContentLayout } from '@layout';
+
+/**Styles */
 import { colors, IconProps } from '@theme';
 
+/**Main Export */
 const HistoryScreen: React.FC = () => {
     const { scrollY, onScroll, scrollRef, serviceHistory } =
         useHistoryScreenViewModel();

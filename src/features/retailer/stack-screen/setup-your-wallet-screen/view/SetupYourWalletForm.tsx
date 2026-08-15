@@ -3,17 +3,20 @@ import { ActivityIndicator, Text, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { SetupYourWalletStyles as styles } from './styles';
-import { InputForm } from '@formFields';
 import {
     BusinessAccountDetailsBuilder,
     BusinessAddressDetailsBuilder,
     BusinessGstBuilder,
 } from '../builder/business-details.builder';
-import { colors, IconProps, ms } from '@theme';
 
 /**Components */
+import { InputForm } from '@formFields';
 import ToggleSwitch from '@comp/toggle-switch';
+
+/**Styles */
+import { SetupYourWalletStyles as styles } from './styles';
+import { colors, IconProps, ms } from '@theme';
+
 // import InfoBanner from '@comp/info-banner';
 import Button from '@comp/button';
 import ActionModal from '@comp/action-modal';
@@ -70,7 +73,7 @@ const SetupYourWalletForm: React.FC<any> = ({
                             { marginTop: ms(-2), lineHeight: ms(17) },
                         ]}
                     >
-                        Please make sure the address below matches your shop’s
+                        Please make sure the address below matches your shopâ€™s
                         current location.
                     </Text>
                 </View>

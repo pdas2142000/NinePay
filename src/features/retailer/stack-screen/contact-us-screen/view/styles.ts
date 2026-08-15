@@ -1,4 +1,7 @@
+/**React Imports */
 import { StyleSheet } from 'react-native';
+
+/**Styles */
 import { colors, fonts, ms } from '@theme';
 
 export const ContactUsScreenStyles = StyleSheet.create({
@@ -13,6 +16,29 @@ export const ContactUsScreenStyles = StyleSheet.create({
     },
     np_list_box: {
         gap: ms(12),
+    },
+    np_list_item_box: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingHorizontal: ms(12),
+        paddingVertical: ms(10),
+        borderRadius: ms(12),
+        backgroundColor: colors.np_white,
+    },
+    np_file_name_box: {
+        flex: 1,
+        gap: ms(2),
+    },
+    np_file_name_text: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(12),
+    },
+    np_file_size_text: {
+        color: colors.np_text + '73',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(10),
     },
     np_contact_card: {
         minHeight: ms(84),

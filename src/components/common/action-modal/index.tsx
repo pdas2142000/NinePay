@@ -2,12 +2,12 @@
 import { View, Text, Modal, ScrollView, TouchableOpacity } from 'react-native';
 import React from 'react';
 
-/*Local Import*/
+/**Icons */
+import CrossIcon from '@svgs/cross.svg';
+
+/**Styles */
 import { ActionModalStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
-
-/*Icons*/
-import CrossIcon from '@svgs/cross.svg';
 
 /*Types*/
 interface ActionModalProps {

@@ -1,6 +1,11 @@
-import { HistoryFilterContentProps } from '@features/retailer/stack-screen/wallet-history-screen/model/historyFilter.model';
+/**React Imports */
 import { useEffect } from 'react';
+
+/**Library */
 import { useForm } from 'react-hook-form';
+
+/**Local Import */
+import { HistoryFilterContentProps } from '@features/retailer/stack-screen/wallet-history-screen/model/historyFilter.model';
 
 const useHistoryFilterContentViewModel = ({
     setFilterData,

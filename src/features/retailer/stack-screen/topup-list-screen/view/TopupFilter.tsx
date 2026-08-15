@@ -1,11 +1,18 @@
+/**React Imports */
 import { View } from 'react-native';
 import React from 'react';
-import { TopupListScreenStyles as styles } from './styles';
+
+/**Local Import */
 import { TopupFilterContentProps } from '../model/topupList.model';
 import useTopupFilterViewModel from '../viewmodel/useTopupFilterViewModel';
 import { TopupFilterBuilder } from '../builder/topup-filter.builder';
+
+/**Components */
 import { DateInputForm, DropdownForm, InputForm } from '@formFields';
 import Button from '@comp/button';
+
+/**Styles */
+import { TopupListScreenStyles as styles } from './styles';
 
 const TopupFilter: React.FC<TopupFilterContentProps> = ({
     setFilterData,

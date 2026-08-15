@@ -1,9 +1,14 @@
+/**React Imports */
 import React from 'react';
 import { View } from 'react-native';
 
+/**Components */
 import { Skeleton } from '@comp/skeleton';
+
+/**Local Import */
 import { WalletSkeletonStyles as styles } from './styles';
 
+/**Main Export */
 const WalletSkeleton = () => (
     <View style={styles.container}>
         <View style={styles.walletCard}>

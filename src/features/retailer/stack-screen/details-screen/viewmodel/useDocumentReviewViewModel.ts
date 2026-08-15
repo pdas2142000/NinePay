@@ -2,24 +2,21 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BackHandler } from 'react-native';
 
-/**Context */
-import { useUserProfile } from '@store/user-profile/userProfile.selector';
-
-/**Types */
+/**Local Import */
 import {
     DocumentDataType,
     DocumentReviewProps,
     ModalType,
 } from '../model/documentReview.model';
-
-/**Services */
 import {
     useGetSingleDocument,
     useGetUserDocuments,
     useGetUserInformation,
 } from '../api/details.query';
 
-/**Main Export */
+/**Context */
+import { useUserProfile } from '@store/user-profile/userProfile.selector';
+
 const useDocumentReviewViewModel = ({ prevStep }: DocumentReviewProps) => {
     const { user, clearUser } = useUserProfile();
 

@@ -1,22 +1,23 @@
 /**React Imports */
 import { useState } from 'react';
 
-/** Library*/
+/**Library */
 import { useForm } from 'react-hook-form';
 
-/**Services */
-import { navigate, replace } from '@navigation/navigationService';
-
 /**Local Import */
+import { navigate, replace } from '@navigation/navigationService';
 import {
     useAddAttachments,
     useCompleteSupportTicket,
 } from '../api/helpCenter.query';
-import { useInvalidateQueries } from '@hooks';
 import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
+
+/**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
 
-/**Main Export */
+/**Hooks */
+import { useInvalidateQueries } from '@hooks';
+
 const useAttachmentViewModal = (
     ticketId: string | null,
     ticketRef: string | null,
@@ -190,7 +191,7 @@ const useAttachmentViewModal = (
                         setShowModal(false);
                         navigate('ThankYouScreen', {
                             title: 'Request Submitted',
-                            subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
+                            subtext: `Your request ID is ${ticketRef}. Weâ€™ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
                             buttonName: 'Track Status',
                             onNavigate: () =>
                                 replace('TrackDetailsScreen', {
@@ -220,7 +221,7 @@ const useAttachmentViewModal = (
                     setShowModal(false);
                     navigate('ThankYouScreen', {
                         title: 'Request Submitted',
-                        subtext: `Your request ID is ${ticketRef}. We’ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
+                        subtext: `Your request ID is ${ticketRef}. Weâ€™ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
                         buttonName: 'Track Status',
                         onNavigate: () =>
                             replace('TrackDetailsScreen', {

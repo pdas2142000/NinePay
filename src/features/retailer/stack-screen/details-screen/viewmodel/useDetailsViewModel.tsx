@@ -1,31 +1,28 @@
 /**React Imports */
 import { useCallback, useState } from 'react';
 
-/**Local Imports */
+/**Library */
+import { useFocusEffect } from '@react-navigation/native';
+
+/**Local Import */
 import {
     DetailsToggleOption,
     DetailsType,
 } from '../model/details.model';
 import { DocumentDataType } from '@features/retailer/stack-screen/details-screen/model/documentReview.model';
-
-/**Hooks */
-import { useScrollHandler } from '@hooks';
-
-/**Library */
-import { useFocusEffect } from '@react-navigation/native';
-
-/**Context */
-import { useAuth } from '@store/auth-session/authSession.selector';
-import { useWallet } from '@store/wallet/wallet.selector';
-
-/**Services */
 import {
     useGetSingleDocument,
     useGetUserInformation,
 } from '../api/details.query';
 import { useWalletInfo } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
 
-/**Main export  */
+/**Context */
+import { useAuth } from '@store/auth-session/authSession.selector';
+import { useWallet } from '@store/wallet/wallet.selector';
+
+/**Hooks */
+import { useScrollHandler } from '@hooks';
+
 const useDetailsViewModel = () => {
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
 

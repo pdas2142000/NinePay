@@ -2,12 +2,14 @@
 import { View, Text } from 'react-native';
 import React from 'react';
 
-/**Local Import*/
-import { WorkInProgressStyles as styles } from './styles';
+/**Library */
 import LottieView from 'lottie-react-native';
 
-/** Components */
+/**Components */
 import AnimateView from '@comp/animate-view';
+
+/**Styles */
+import { WorkInProgressStyles as styles } from './styles';
 
 /**Main export */
 const WorkInProgress: React.FC = () => {

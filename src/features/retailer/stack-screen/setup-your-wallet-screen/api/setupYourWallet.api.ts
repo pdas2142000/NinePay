@@ -1,15 +1,10 @@
+/**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
 import {
     WalletSetupRequestPayload,
     WalletSubmissionDocumentResponse,
 } from '../model/setupYourWallet.model';
 
-/**
- * set up wallet
- * @param data
- * @param userId
- * @returns
- */
 export const setUpWallet = async (
     data: WalletSetupRequestPayload,
     userId: string,

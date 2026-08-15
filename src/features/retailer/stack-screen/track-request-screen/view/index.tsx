@@ -1,17 +1,22 @@
+/**React Imports */
 import React from 'react';
 import { Text, View } from 'react-native';
 
+/**Local Import */
 import useTrackRequestViewModel from '../viewmodel/useTrackRequestViewModel';
 
+/**Components */
 import { ContentLayout } from '@layout';
-
-import { colors, IconProps } from '@theme';
-import { TrackRequestScreenStyles as styles } from './styles';
-
-import SupportIcon from '@svgs/support.svg';
 import SectionHeader from '@comp/section-header';
 import ActionListCard from '@comp/action-list-card';
 import IntroBanner from '@comp/intro-banner';
+
+/**Icons */
+import SupportIcon from '@svgs/support.svg';
+
+/**Styles */
+import { colors, IconProps } from '@theme';
+import { TrackRequestScreenStyles as styles } from './styles';
 
 const TrackRequestScreen: React.FC = () => {
     const { onScroll, scrollRef, scrollY, serviceRequests } =

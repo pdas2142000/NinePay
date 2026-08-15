@@ -1,42 +1,47 @@
+/**Library */
 import { useMutation, useQuery } from '@tanstack/react-query';
+
+/**Local Import */
 import {
     DepositMenuallyDetails,
     DepositSlip,
     ownerBanks,
-    PGTransactionHistoryApi,
-    RechargeRequest,
     VerifyBanksApi,
     walletInfo,
 } from './wallet.api';
+import {
+    usePgTransactionsQuery,
+    useRechargeRequestsQuery,
+} from '@features/retailer/shared/api/retailerShared.query';
 import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 import {
     DepositMoneyMutationPayload,
     DepositMoneyResponse,
     DocumentResponse,
 } from '../model/wallet.model';
-import { transactionHistoryKeys } from '@features/retailer/stack-screen/transaction-history-screen/api/transactionHistory.key';
+import { transactionHistoryKeys } from '@features/retailer/shared/api/retailerShared.key';
 import { walletKeys } from './wallet.key';
 
 /**
  * Get PG transaction history
  */
 export const usePGTransactionHistory = (userId: string | null) => {
-    return useQuery({
-        queryKey: transactionHistoryKeys.list(userId ?? ''),
-        queryFn: () => PGTransactionHistoryApi(userId),
-        enabled: !!userId,
-    });
+    return usePgTransactionsQuery(
+        userId,
+        transactionHistoryKeys.list(userId ?? ''),
+        !!userId,
+    );
 };
 
 /**
  * Get recharge request details
  */
 export const useRechargeRequest = (userId: string | null) => {
-    return useQuery({
-        queryKey: trackRequestKeys.rechargeList(userId ?? ''),
-        queryFn: () => RechargeRequest(userId),
-        enabled: !!userId,
-    });
+    return useRechargeRequestsQuery(
+        userId,
+        trackRequestKeys.rechargeList(userId ?? ''),
+        !!userId,
+    );
 };
 
 export const useDepositMoneyDetailsMutation = () => {

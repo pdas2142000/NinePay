@@ -1,20 +1,19 @@
-import { useInfiniteQuery } from '@tanstack/react-query';
-import { ManualTopupHistoryApi, OnlineTopupHistoryApi } from './topupList.api';
+/**Local Import */
+import {
+    useInfinitePgTransactionsQuery,
+    useInfiniteRechargeRequestsQuery,
+} from '@features/retailer/shared/api/retailerShared.query';
 import { TopupFilterData } from '../model/topupList.model';
-import { topupListKeys } from './topupList.key';
+import { topupListKeys } from '@features/retailer/shared/api/retailerShared.key';
+import { formatDate } from '@utils';
 
 export const useOnlineTopupHistory = (userId: string | null, type: string) => {
-    return useInfiniteQuery({
-        queryKey: topupListKeys.online(userId, type),
-        enabled: !!userId && type === 'online',
-        initialPageParam: 0,
-        queryFn: ({ pageParam = 0 }) =>
-            OnlineTopupHistoryApi(userId, pageParam),
-        getNextPageParam: (lastPage) => {
-            const nextPage = lastPage.currentPage + 1;
-            return nextPage < lastPage.totalPages ? nextPage : undefined;
-        },
-    });
+    return useInfinitePgTransactionsQuery(
+        userId,
+        topupListKeys.online(userId, type),
+        !!userId && type === 'online',
+        '10',
+    );
 };
 
 /**
@@ -27,19 +26,22 @@ export const useManualTopupHistory = (
     type: string,
     filterData: TopupFilterData,
 ) => {
-    return useInfiniteQuery({
-        queryKey: topupListKeys.manual(userId, type, filterData),
-        enabled: !!userId && type === 'manual',
-        initialPageParam: 0,
-
-        queryFn: ({ pageParam = 0 }) =>
-            ManualTopupHistoryApi(userId!, filterData, pageParam),
-
-        getNextPageParam: (lastPage) => {
-            const currentPage = lastPage.pageable.pageNumber;
-            const totalPages = lastPage.totalPages;
-
-            return currentPage + 1 < totalPages ? currentPage + 1 : undefined;
-        },
-    });
+    return useInfiniteRechargeRequestsQuery(
+        userId,
+        topupListKeys.manual(userId, type, filterData),
+        !!userId && type === 'manual',
+        (page) => ({
+            ...(filterData.status && { status: filterData.status }),
+            ...(filterData.startDate && {
+                startDate: formatDate(filterData.startDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData.endDate && {
+                endDate: formatDate(filterData.endDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData.rqtId && { rqtId: filterData.rqtId }),
+            ...(filterData.mode && { mode: filterData.mode }),
+            size: '10',
+            page,
+        }),
+    );
 };

@@ -2,8 +2,7 @@
 import { View } from 'react-native';
 import React from 'react';
 
-/*Local Import*/
-import { DepositCashAddToWalletScreenStyles as styles } from './styles';
+/**Local Import */
 import {
     AmountBuilder,
     DepositSlipBuilder,
@@ -18,11 +17,6 @@ import ActionModal from '@comp/action-modal';
 import NoticeCard from '@comp/notice-card';
 import SectionHeader from '@comp/section-header';
 import { ContentLayout } from '@layout';
-import { colors, IconProps } from '@theme';
-
-import ShieldCheckIcon from '@svgs/shield-check-outline.svg';
-
-/**Forms */
 import {
     AmountInputForm,
     DateInputForm,
@@ -30,6 +24,13 @@ import {
     DropdownForm,
     InputForm,
 } from '@formFields';
+
+/**Icons */
+import ShieldCheckIcon from '@svgs/shield-check-outline.svg';
+
+/**Styles */
+import { DepositCashAddToWalletScreenStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 const DepositCashAddToWalletScreen: React.FC = () => {
     const {

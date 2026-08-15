@@ -2,16 +2,16 @@
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
-/**Local Import */
-import { InfoBannerStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
-
 /**Components */
 import Pulse from '@comp/pulse';
 import ImageBox from '@comp/image-box';
 
 /**Icons */
 import RightIcon from '@svgs/angle-right.svg';
+
+/**Styles */
+import { InfoBannerStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 /**Types */
 interface InfoBannerProps {

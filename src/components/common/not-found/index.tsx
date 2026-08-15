@@ -1,7 +1,12 @@
+/**React Imports */
 import { View, Text, ViewStyle, StyleProp } from 'react-native';
 import React from 'react';
-import { NotFoundStyles as styles } from './styles';
+
+/**Components */
 import AnimatedLottie from '@comp/animated-lottie';
+
+/**Styles */
+import { NotFoundStyles as styles } from './styles';
 
 interface NotFoundProps {
     title?: string;

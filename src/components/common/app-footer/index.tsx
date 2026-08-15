@@ -2,13 +2,6 @@
 import React, { useEffect } from 'react';
 import { Text, View } from 'react-native';
 
-/**Local Import */
-import { AppFooterStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
-
-/**Icons */
-import HeartIcon from '@svgs/heart.svg';
-
 /**Library */
 import Animated, {
     Easing,
@@ -18,6 +11,13 @@ import Animated, {
     withSequence,
     withTiming,
 } from 'react-native-reanimated';
+
+/**Icons */
+import HeartIcon from '@svgs/heart.svg';
+
+/**Styles */
+import { AppFooterStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 const AnimatedHeart = Animated.createAnimatedComponent(HeartIcon);
 

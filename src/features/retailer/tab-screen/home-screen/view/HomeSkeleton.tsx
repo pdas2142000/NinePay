@@ -1,8 +1,14 @@
+/**React Imports */
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
+
+/**Library */
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+/**Components */
 import { Skeleton } from '@comp/skeleton';
+
+/**Styles */
 import { colors, ms } from '@theme';
 
 const ServiceItemSkeleton = () => (

@@ -1,4 +1,7 @@
+/**React Imports */
 import { StyleSheet } from 'react-native';
+
+/**Styles */
 import { fonts, ms } from '@theme';
 
 export const StatusButtonStyles = StyleSheet.create({

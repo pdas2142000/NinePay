@@ -2,7 +2,7 @@
 import { View, Text } from 'react-native';
 import React from 'react';
 
-/**Local Import */
+/**Styles */
 import { ListItemDataStyles as styles } from './styles';
 
 /**Types */

@@ -1,11 +1,20 @@
+/**React Imports */
 import { useEffect, useState } from 'react';
-import { useScrollHandler } from '@hooks';
-import AddMoneyOnlineIcon from '@svgs/wallet/add-money.svg';
-import DepositIcon from '@svgs/dmt.svg';
+
+/**Library */
+import Clipboard from '@react-native-clipboard/clipboard';
+
+/**Local Import */
 import { navigate } from '@navigation/navigationService';
 import { useGetAllOwnerBank } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
 import { BankAccountResponseType } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
-import Clipboard from '@react-native-clipboard/clipboard';
+
+/**Hooks */
+import { useScrollHandler } from '@hooks';
+
+/**Icons */
+import AddMoneyOnlineIcon from '@svgs/wallet/add-money.svg';
+import DepositIcon from '@svgs/dmt.svg';
 
 type WalletOption = {
     id: string;

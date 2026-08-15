@@ -1,4 +1,6 @@
+/**Library */
 import { RouteProp } from '@react-navigation/native';
+
 type TrackRequestRouteParams = {
     header: string;
     type: string;
@@ -26,56 +28,6 @@ export interface TrackRequestFilterData {
     status: string | null;
 }
 
-export interface SupportTicketItem {
-    category: string;
-    createdAt: string;
-    displayId: string;
-    message: string;
-    status: string;
-    subCategory: string;
-    ticketId: string;
-    ticketRef: string;
-    updatedAt: string;
-    userId: string;
-}
-
-export interface SupportTicketListResponse {
-    data: SupportTicketItem[];
-    isLast: boolean;
-    totalPages: number;
-    pageSize: number;
-    currentPage: number;
-    totalElements: number;
-}
-
-export interface RechargeRequestItem {
-    amount: number;
-    paymentMode: string;
-    transactionId: string;
-    rechargeRequestId: string;
-    isReceiptUploaded: boolean;
-    status: string;
-    walletId: string;
-    customeRechargeRequestId: string;
-    email: string;
-    phone: string;
-    role: string;
-    createdAt: string;
-    companyBankName: string;
-    companyBankLogoUrl: string;
-}
-
-export interface RechargeRequestResponse {
-    content: RechargeRequestItem[];
-    totalPages: number;
-    pageSize: number;
-    pageable: {
-        pageNumber: number;
-        pageSize: number;
-    };
-    totalElements: number;
-}
-
 export interface Sort {
     unsorted: boolean;
     sorted: boolean;
@@ -90,8 +42,3 @@ export interface Pageable {
     offset: number;
     sort: Sort;
 }
-
-export type {
-    OnlineTopupRequestHistoryItem as AirpayTransactionRequestHistoryItem,
-    OnlineTopupHistoryResponse as AirpayTransactionRequestHistoryResponse,
-} from '../../transaction-history-screen/model/transactionHistory.model';

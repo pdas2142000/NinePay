@@ -1,15 +1,13 @@
+/**Library */
 import { useMutation } from '@tanstack/react-query';
+
+/**Local Import */
 import { setUpWallet, setUpWalletDocument } from './setupYourWallet.api';
 import {
     SetUpWalletMutationParams,
     useSetUpWalletDocumentsProps,
 } from '../model/walletDocument.model';
 
-/**
- * set up wallet
- * @param param0
- * @returns
- */
 export const useSetUpWalletMutation = () => {
     return useMutation({
         mutationFn: ({ payload, userId }: SetUpWalletMutationParams) =>

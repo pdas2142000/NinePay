@@ -7,6 +7,10 @@ import { HomeScreenStyles as styles } from './styles';
 import Categories from './categories/Categories';
 import BankingServices from './banking-services/BankingServices';
 import BbpsServiceBanner from './bbps-service-banner/BbpsServiceBanner';
+import useHomeViewModel from '../viewmodel/useHomeViewModel';
+import HomeBanner from './home-banner/HomeBanner';
+import { HomeSkeleton } from './HomeSkeleton';
+import OfferCarousel from './offer-carousel/OfferCarousel';
 
 /**Components */
 import AppFooter from '@comp/app-footer';
@@ -18,10 +22,6 @@ import Animated, {
     interpolate,
     useAnimatedStyle,
 } from 'react-native-reanimated';
-import useHomeViewModel from '../viewmodel/useHomeViewModel';
-import HomeBanner from './home-banner/HomeBanner';
-import { HomeSkeleton } from './HomeSkeleton';
-import OfferCarousel from './offer-carousel/OfferCarousel';
 
 /**Main export */
 const HomeScreen: React.FC = () => {

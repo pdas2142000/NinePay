@@ -10,19 +10,19 @@ import {
     ActivityIndicator,
 } from 'react-native';
 
-/*Icons*/
-import EyeIcon from '@svgs/eye.svg';
-import EyeSlashIcon from '@svgs/eye-slash.svg';
-import VerifyCheckIcon from '@svgs/verify-check.svg';
-
 /**Library */
 import { Controller } from 'react-hook-form';
 
-/*Local Import*/
+/**Local Import */
 import Formfields from '@core/forms/formFields.json';
 
 /**Components */
 import Spinner from '@comp/spinner';
+
+/**Icons */
+import EyeIcon from '@svgs/eye.svg';
+import EyeSlashIcon from '@svgs/eye-slash.svg';
+import VerifyCheckIcon from '@svgs/verify-check.svg';
 
 /**Styles */
 import { InputFormStyles as styles } from './styles';

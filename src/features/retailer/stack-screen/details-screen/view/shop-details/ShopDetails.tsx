@@ -3,19 +3,21 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { DetailsScreenStyles as styles } from '../styles';
-
-/**Local Imports */
-import { colors, IconProps, ms } from '@theme';
 import { formatDate, formatText } from '@utils';
 import { ShopDetailsProps } from '../../model/details.model';
-import SectionHeader from '@comp/section-header';
+import { userInfo } from '../helper';
 
-/**Icon */
+/**Components */
+import SectionHeader from '@comp/section-header';
+import Spinner from '@comp/spinner';
+
+/**Icons */
 import EyeIcon from '@svgs/eye.svg';
 import PhotoIcon from '@svgs/help-center/photo.svg';
-import Spinner from '@comp/spinner';
-import { userInfo } from '../helper';
+
+/**Styles */
+import { DetailsScreenStyles as styles } from '../styles';
+import { colors, IconProps, ms } from '@theme';
 
 const ShopDetails: React.FC<ShopDetailsProps> = ({
     WalletInfo,

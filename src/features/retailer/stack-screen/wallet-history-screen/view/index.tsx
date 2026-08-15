@@ -1,18 +1,27 @@
+/**React Imports */
 import { View, Text } from 'react-native';
 import React, { useMemo } from 'react';
+
+/**Local Import */
 import useWalletHistoryViewModel from '../viewmodel/useWalletHistoryViewModel';
-import { WalletHistoryScreenStyles as styles } from './styles';
-import { ContentLayout } from '@layout';
-import DataStateWrapper from '@comp/view-state';
 import HistorySkeleton from './history-skeleton/HistorySkeleton';
-import NotFound from '@comp/not-found';
-import { AnimatedFlatList } from '@comp/animated-list';
 import { navigate } from '@navigation/navigationService';
 import { formatDate, formatWithCommas, timeFormatter } from '@utils';
-import { colors, IconProps } from '@theme';
-import RupeeIcon from '@svgs/rupee.svg';
 import HistoryFilterContent from './history-filter';
+
+/**Components */
+import { ContentLayout } from '@layout';
+import DataStateWrapper from '@comp/view-state';
+import NotFound from '@comp/not-found';
+import { AnimatedFlatList } from '@comp/animated-list';
 import ActionListCard from '@comp/action-list-card';
+
+/**Icons */
+import RupeeIcon from '@svgs/rupee.svg';
+
+/**Styles */
+import { WalletHistoryScreenStyles as styles } from './styles';
+import { colors, IconProps } from '@theme';
 
 const WalletHistoryScreen: React.FC = () => {
     const {
@@ -172,7 +181,7 @@ const WalletHistoryScreen: React.FC = () => {
                                                 item?.createdAt,
                                                 'Do MMM YYYY',
                                             )}{' '}
-                                            • {timeFormatter(item?.createdAt)}
+                                            â€¢ {timeFormatter(item?.createdAt)}
                                         </Text>
                                     </View>
                                 }

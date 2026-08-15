@@ -1,11 +1,11 @@
+/**Library */
 import { useMutation, useQuery } from '@tanstack/react-query';
+
+/**Local Import */
 import { AirpayInitialApi, UrbanrupeeInitialApi } from './addMoneyOnline.api';
 import { addMoneyOnlineKeys } from './addMoneyOnline.key';
 import { UrbanrupeeInitialPayload } from '../model/addMoneyOnline.model';
 
-/**
- * New user agree declaration complete
- */
 export const useAirpayInitial = (userId: string | null, amount: number) => {
     return useQuery({
         queryKey: addMoneyOnlineKeys.initialPayment(userId, amount),

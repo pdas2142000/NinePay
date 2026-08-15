@@ -1,7 +1,7 @@
-import UserIdIcon from '@svgs/user-id.svg';
+/**Library */
 import { Control } from 'react-hook-form';
-import DateIcon from '@svgs/date.svg';
-import ModeIcon from '@svgs/wallet/mode.svg';
+
+/**Local Import */
 import {
     DepositSlipBuilderItem,
     DepositSlipformValue,
@@ -9,6 +9,11 @@ import {
     RechargeWalletformValue,
 } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
 import { DropdownItem } from '@features/retailer/stack-screen/help-center-screen/model/helpCenter.model';
+
+/**Icons */
+import UserIdIcon from '@svgs/user-id.svg';
+import DateIcon from '@svgs/date.svg';
+import ModeIcon from '@svgs/wallet/mode.svg';
 
 export const RechargeWalletBuilder = (
     control: Control<RechargeWalletformValue>,

@@ -1,14 +1,20 @@
+/**React Imports */
+import { useEffect } from 'react';
+
+/**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
+import { useWallet } from '@store/wallet/wallet.selector';
+
+/**Hooks */
 import {
     usePullToRefresh,
     useScrollHandler,
     useScrollToTopOnFocus,
 } from '@hooks';
+
+/**Local Import */
 import { useWalletStatus } from '@features/retailer/tab-screen/home-screen/api/home.query';
 import { combineLoading } from '@utils';
-import { useEffect } from 'react';
-import { useWallet } from '@store/wallet/wallet.selector';
-
 import {
     useRechargeRequest,
     usePGTransactionHistory,

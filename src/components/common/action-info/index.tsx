@@ -1,9 +1,14 @@
+/**React Imports */
 import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
-import { ActionInfoStyles as styles } from './styles';
+
+/**Components */
 import AnimateView from '@comp/animate-view';
-import { colors } from '@theme';
 import Spinner from '@comp/spinner';
+
+/**Styles */
+import { ActionInfoStyles as styles } from './styles';
+import { colors } from '@theme';
 
 interface ActionInfoProps {
     setIsCloseModal: React.Dispatch<React.SetStateAction<boolean>>;

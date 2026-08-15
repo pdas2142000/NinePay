@@ -3,19 +3,20 @@ import { View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { HelpCenterStyles as styles } from './styles';
 import UploadFields from './UploadFields';
 import { HelpCenterAttachmentBuilder } from '../builder/help-center.builder';
-import { DocumentUpload } from '@formFields';
 import useAttachmentViewModal from '../viewmodel/useAttachmentViewModal';
 import { AttachmentFormProps } from '../model/helpCenter.model';
 
 /**Components */
+import { DocumentUpload } from '@formFields';
 import Button from '@comp/button';
 import ActionModal from '@comp/action-modal';
 import ActionInfo from '@comp/action-info';
 
-/** Main Export */
+/**Styles */
+import { HelpCenterStyles as styles } from './styles';
+
 const AttachmentForm: React.FC<AttachmentFormProps> = ({
     ticketId,
     ticketRef,

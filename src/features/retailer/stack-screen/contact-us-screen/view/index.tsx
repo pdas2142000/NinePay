@@ -1,19 +1,24 @@
+/**React Imports */
 import React from 'react';
 import { Text, View } from 'react-native';
 
+/**Local Import */
 import useContactUsViewModel from '../viewmodel/useContactUsViewModel';
 
+/**Components */
 import { ContentLayout } from '@layout';
-
-import { colors, IconProps } from '@theme';
-import { ContactUsScreenStyles as styles } from './styles';
-
-import SupportIcon from '@svgs/user-headset.svg';
-import ShieldIcon from '@svgs/shield-check.svg';
 import SectionHeader from '@comp/section-header';
 import ActionListCard from '@comp/action-list-card';
 import IntroBanner from '@comp/intro-banner';
 import NoticeCard from '@comp/notice-card';
+
+/**Icons */
+import SupportIcon from '@svgs/user-headset.svg';
+import ShieldIcon from '@svgs/shield-check.svg';
+
+/**Styles */
+import { colors, IconProps } from '@theme';
+import { ContactUsScreenStyles as styles } from './styles';
 
 const contactHelperText: Record<string, string> = {
     email: 'Send us a detailed message',

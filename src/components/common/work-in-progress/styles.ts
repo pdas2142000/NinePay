@@ -1,4 +1,7 @@
+/**React Imports */
 import { StyleSheet } from 'react-native';
+
+/**Styles */
 import { colors, fonts, ms, spacing } from '@theme';
 
 export const WorkInProgressStyles = StyleSheet.create({

@@ -1,6 +1,9 @@
+/**React Imports */
 import React, { forwardRef } from 'react';
-import LottieView from 'lottie-react-native';
 import { StyleProp, StyleSheet, ViewStyle } from 'react-native';
+
+/**Library */
+import LottieView from 'lottie-react-native';
 
 interface AnimatedLottieProps {
     source: any;
