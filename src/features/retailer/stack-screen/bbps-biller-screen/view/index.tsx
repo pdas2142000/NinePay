@@ -13,6 +13,7 @@ import DataStateWrapper from '@comp/view-state';
 import NotFound from '@comp/not-found';
 import Spinner from '@comp/spinner';
 import AppFooter from '@comp/app-footer';
+import SearchBar from '@comp/search-bar';
 
 const BbpsBillerScreen: React.FC = () => {
     const {
@@ -25,6 +26,9 @@ const BbpsBillerScreen: React.FC = () => {
         isError,
         refreshing,
         onRefresh,
+        searchText,
+        setSearchText,
+        clearSearch,
     } = useBbpsBillerViewModel();
 
     return (
@@ -40,6 +44,17 @@ const BbpsBillerScreen: React.FC = () => {
             refreshing={refreshing}
             onRefresh={onRefresh}
         >
+            {!isLoading && !isError ? (
+                <SearchBar
+                    value={searchText}
+                    onChangeText={setSearchText}
+                    onClear={clearSearch}
+                    placeholder="Search biller"
+                    accessibilityLabel="Search billers"
+                    clearAccessibilityLabel="Clear biller search"
+                    style={styles.np_search_bar}
+                />
+            ) : null}
             <DataStateWrapper
                 isLoading={isLoading}
                 isError={isError}
@@ -51,7 +66,11 @@ const BbpsBillerScreen: React.FC = () => {
                 }
                 emptyComponent={
                     <NotFound
-                        title={`No ${displayName} billers available`}
+                        title={
+                            searchText.trim()
+                                ? `No billers found for "${searchText.trim()}"`
+                                : `No ${displayName} billers available`
+                        }
                         containerStyle={styles.np_state_container}
                         isShowAnim
                     />

@@ -13,6 +13,9 @@ export const BbpsBillerScreenStyles = StyleSheet.create({
     np_list: {
         gap: ms(12),
     },
+    np_search_bar: {
+        marginBottom: ms(16),
+    },
     np_biller_icon: {
         width: ms(25),
         height: ms(25),
