@@ -10,19 +10,34 @@ import { ContentLayout } from '@layout';
 import ActionListCard from '@comp/action-list-card';
 import ImageBox from '@comp/image-box';
 import { View } from 'react-native';
+import DataStateWrapper from '@comp/view-state';
+import LoaderBox from '@comp/loader-box';
+import NotFound from '@comp/not-found';
+import BbpsDynamicForm from './dynamic-biller-form';
 
 const BbpsFinalFormScreen: React.FC = () => {
-    const { scrollY, onScroll, scrollRef, biller, displayName } =
-        useBbpsFinalFormViewModel();
+    const {
+        scrollY,
+        onScroll,
+        scrollRef,
+        biller,
+        displayName,
+        inputParams,
+        control,
+        isLoading,
+        isError,
+        onSubmit,
+    } = useBbpsFinalFormViewModel();
 
     return (
         <ContentLayout
-            screenName={displayName}
+            screenName={`Fetch ${displayName} Bill`}
             isScreenBack
             scrollY={scrollY}
             onScroll={onScroll}
             scrollRef={scrollRef}
             contentStyle={styles.np_container}
+            isScrollWhenLoading={isLoading}
             headerChildren={
                 <View style={styles.np_bharat_connect_logo}>
                     <ImageBox
@@ -47,6 +62,24 @@ const BbpsFinalFormScreen: React.FC = () => {
                     </View>
                 }
             />
+            <DataStateWrapper
+                isLoading={isLoading}
+                isError={isError}
+                isEmpty={inputParams.length === 0}
+                loadingComponent={<LoaderBox />}
+                emptyComponent={
+                    <NotFound
+                        title="No input fields available for this biller"
+                        containerStyle={styles.np_state_container}
+                    />
+                }
+            >
+                <BbpsDynamicForm
+                    inputParams={inputParams}
+                    control={control}
+                    onSubmit={onSubmit}
+                />
+            </DataStateWrapper>
         </ContentLayout>
     );
 };

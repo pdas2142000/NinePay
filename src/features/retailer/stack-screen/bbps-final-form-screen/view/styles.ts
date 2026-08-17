@@ -18,4 +18,9 @@ export const BbpsFinalFormScreenStyles = StyleSheet.create({
         width: ms(96),
         height: ms(35),
     },
+    np_state_container: {
+        minHeight: ms(260),
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
 });
