@@ -31,3 +31,7 @@ export const paymentStatusKeys = {
     detail: (userId: string | null, orderId: string) =>
         ['payment-status', userId, orderId] as const,
 };
+
+export const serviceCatalogKeys = {
+    list: (userId: string) => ['service_catalog', userId] as const,
+};

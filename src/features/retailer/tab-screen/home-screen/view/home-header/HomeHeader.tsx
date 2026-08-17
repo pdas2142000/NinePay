@@ -88,10 +88,7 @@ const HomeHeader: React.FC = () => {
                     accessibilityRole="button"
                     accessibilityLabel="Contact support"
                 >
-                    <SupportIcon
-                        {...IconProps(17)}
-                        fill={colors.np_primary}
-                    />
+                    <SupportIcon {...IconProps(17)} fill={colors.np_primary} />
                 </TouchableOpacity>
                 <View style={styles.np_action_divider} />
                 <TouchableOpacity

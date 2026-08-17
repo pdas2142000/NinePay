@@ -69,6 +69,14 @@ export type ContentStackParamList = {
     };
     WalletHistoryScreen: undefined;
     TopupListScreen: undefined;
+    SingleServiceScreen: {
+        serviceId: number | string;
+        displayName: string;
+    };
+    BbpsBillerScreen: {
+        subServiceId: number | string;
+        displayName: string;
+    };
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();

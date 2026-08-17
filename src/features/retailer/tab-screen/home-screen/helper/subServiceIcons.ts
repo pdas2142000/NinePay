@@ -5,7 +5,7 @@ import PhoneIcon from '@svgs/phone.svg';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
-import type { SubServiceResponse } from '../model/home.model';
+import type { SubServiceResponse } from '@features/retailer/shared/model/retailerShared.model';
 
 /**Styles */
 import { colors } from '@theme';

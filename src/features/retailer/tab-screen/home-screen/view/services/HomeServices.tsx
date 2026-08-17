@@ -4,7 +4,7 @@ import React from 'react';
 /**Local Imports */
 import ServiceSection from './ServiceSection';
 import { ServiceSectionStyles as styles } from './styles';
-import type { ServiceWithSubServices } from '../../model/home.model';
+import type { ServiceWithSubServices } from '@features/retailer/shared/model/retailerShared.model';
 import useHomeServicesViewModel from '../../viewmodel/useHomeServicesViewModel';
 
 /**Components */
@@ -49,8 +49,8 @@ const HomeServices: React.FC<HomeServicesProps> = ({
     return (
         <>
             {aepsService ? <ServiceSection service={aepsService} /> : null}
-            {children}
             {bbpsService ? <ServiceSection service={bbpsService} /> : null}
+            {children}
         </>
     );
 };

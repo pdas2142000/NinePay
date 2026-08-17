@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 /**Local Imports */
 import { ServiceSectionStyles as styles } from './styles';
-import type { ServiceWithSubServices } from '../../model/home.model';
+import type { ServiceWithSubServices } from '@features/retailer/shared/model/retailerShared.model';
 import useServiceSectionViewModel from '../../viewmodel/useServiceSectionViewModel';
 
 /**Components */

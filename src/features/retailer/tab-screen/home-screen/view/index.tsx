@@ -96,9 +96,9 @@ const HomeScreen: React.FC = () => {
                             services={serviceCatalogData ?? []}
                             isError={serviceCatalogError}
                         >
-                            <OfferCarousel offers={homeBannerData ?? []} />
+                            <BbpsServiceBanner />
                         </HomeServices>
-                        <BbpsServiceBanner />
+                        <OfferCarousel offers={homeBannerData ?? []} />
                         <AppFooter />
                     </View>
                 </>

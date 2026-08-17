@@ -62,6 +62,8 @@ import TrackRequestSingleScreen from '@features/retailer/stack-screen/track-requ
 import TrackDetailsScreen from '@features/retailer/stack-screen/track-details-screen/view';
 import WalletHistoryScreen from '@features/retailer/stack-screen/wallet-history-screen/view';
 import TopupListScreen from '@features/retailer/stack-screen/topup-list-screen/view';
+import SingleServiceScreen from '@features/retailer/stack-screen/single-service-screen/view';
+import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-biller-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -112,6 +114,8 @@ const MainStackScreens = [
     ['TransactionHistoryScreen', TransactionHistoryScreen],
     ['WalletHistoryScreen', WalletHistoryScreen],
     ['TopupListScreen', TopupListScreen],
+    ['SingleServiceScreen', SingleServiceScreen],
+    ['BbpsBillerScreen', BbpsBillerScreen],
 ] as const;
 
 /**

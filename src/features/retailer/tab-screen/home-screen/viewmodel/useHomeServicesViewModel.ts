@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 
 /**Types */
-import type { ServiceWithSubServices } from '../model/home.model';
+import type { ServiceWithSubServices } from '@features/retailer/shared/model/retailerShared.model';
 
 const getServiceCode = (service: ServiceWithSubServices) =>
     service.serviceCode

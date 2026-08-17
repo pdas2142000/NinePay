@@ -16,9 +16,11 @@ import {
 import { useWalletStatus } from '@features/retailer/tab-screen/home-screen/api/home.query';
 import { combineLoading } from '@utils';
 import {
-    useRechargeRequest,
-    usePGTransactionHistory,
-} from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
+    usePgTransactionsQuery,
+    useRechargeRequestsQuery,
+} from '@features/retailer/shared/api/retailerShared.query';
+import { transactionHistoryKeys } from '@features/retailer/shared/api/retailerShared.key';
+import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 
 const useWalletInfoViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -46,12 +48,20 @@ const useWalletInfoViewModel = () => {
         data: PGTransation,
         isLoading: transactionHistoryLoading,
         refetch: refetchPGTransactionHistory,
-    } = usePGTransactionHistory(userId ?? null);
+    } = usePgTransactionsQuery(
+        userId,
+        transactionHistoryKeys.list(userId ?? ''),
+        !!userId,
+    );
     const {
         data: RechargeRequestData,
         isLoading: RechargeRequestLoading,
         refetch: refetchRechargeRequest,
-    } = useRechargeRequest(userId ?? null);
+    } = useRechargeRequestsQuery(
+        userId,
+        trackRequestKeys.rechargeList(userId ?? ''),
+        !!userId,
+    );
 
     const AllTransactions = [
         // need to add updated id to filter

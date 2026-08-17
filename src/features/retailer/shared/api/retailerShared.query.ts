@@ -1,8 +1,4 @@
-import {
-    QueryKey,
-    useInfiniteQuery,
-    useQuery,
-} from '@tanstack/react-query';
+import { QueryKey, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import {
     fetchPgTransactions,
     fetchPgTransactionStatus,
@@ -12,7 +8,10 @@ import {
     fetchSupportRequests,
     fetchSupportTicket,
     fetchUserKyc,
+    fetchServiceCatalog,
 } from './retailerShared.api';
+import type { ServiceWithSubServices } from '../model/retailerShared.model';
+import { serviceCatalogKeys } from './retailerShared.key';
 type Params = Record<string, unknown>;
 
 export const useInfinitePgTransactionsQuery = (
@@ -40,8 +39,7 @@ export const usePgTransactionsQuery = (
 ) =>
     useQuery({
         queryKey,
-        queryFn: () =>
-            fetchPgTransactions(userId, 0, 10),
+        queryFn: () => fetchPgTransactions(userId, 0, 10),
         enabled,
     });
 
@@ -100,8 +98,7 @@ export const useSupportTicketQuery = (
 ) =>
     useQuery({
         queryKey,
-        queryFn: () =>
-            fetchSupportTicket(ticketId),
+        queryFn: () => fetchSupportTicket(ticketId),
         enabled,
     });
 
@@ -112,8 +109,7 @@ export const useRechargeDetailsQuery = (
 ) =>
     useQuery({
         queryKey,
-        queryFn: () =>
-            fetchRechargeRequestDetails(rechargeId),
+        queryFn: () => fetchRechargeRequestDetails(rechargeId),
         enabled,
     });
 
@@ -137,8 +133,7 @@ export const usePgTransactionStatusQuery = (
 ) =>
     useQuery({
         queryKey,
-        queryFn: () =>
-            fetchPgTransactionStatus(userId, orderId),
+        queryFn: () => fetchPgTransactionStatus(userId, orderId),
         enabled,
     });
 
@@ -151,4 +146,11 @@ export const useUserKycQuery = (
         queryKey,
         queryFn: () => fetchUserKyc(userId),
         enabled,
+    });
+
+export const useServiceCatalog = (userId: string | null) =>
+    useQuery<ServiceWithSubServices[]>({
+        queryKey: serviceCatalogKeys.list(userId ?? ''),
+        queryFn: () => fetchServiceCatalog(userId!),
+        enabled: !!userId,
     });

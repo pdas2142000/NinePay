@@ -3,10 +3,7 @@ import { useCallback, useMemo } from 'react';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
-import type { ServiceWithSubServices } from '../model/home.model';
-
-/**Context */
-import { useToast } from '@store/toast/toast.selector';
+import type { ServiceWithSubServices } from '@features/retailer/shared/model/retailerShared.model';
 
 /**Navigation */
 import { navigate } from '@navigation/navigationService';
@@ -16,9 +13,13 @@ import { getSubServiceIcon } from '../helper/subServiceIcons';
 
 const HOME_SUB_SERVICE_LIMIT = 4;
 
-const useServiceSectionViewModel = (service: ServiceWithSubServices) => {
-    const { showToast } = useToast();
+const getServiceCode = (service: ServiceWithSubServices) =>
+    service.serviceCode
+        .trim()
+        .toUpperCase()
+        .replace(/[\s_-]/g, '');
 
+const useServiceSectionViewModel = (service: ServiceWithSubServices) => {
     const title = service.displayName || service.serviceName;
     const items = useMemo<CategoryGridItem[]>(
         () =>
@@ -34,9 +35,32 @@ const useServiceSectionViewModel = (service: ServiceWithSubServices) => {
 
     const handleSubServicePress = useCallback(
         (item: CategoryGridItem) => {
-            showToast('info', `${item.title} is work in progress`);
+            const subService = service.subServices.find(
+                (entry) => entry.id === item.id,
+            );
+
+            if (!subService) return;
+
+            const serviceCode = getServiceCode(service);
+            const displayName =
+                subService.displayName || subService.subServiceName;
+
+            if (serviceCode === 'BBPS') {
+                navigate('BbpsBillerScreen', {
+                    subServiceId: subService.id,
+                    displayName,
+                });
+                return;
+            }
+
+            if (['AEPSS', 'AEPS'].includes(serviceCode)) {
+                navigate('SingleServiceScreen', {
+                    serviceId: service.id,
+                    displayName,
+                });
+            }
         },
-        [showToast],
+        [service],
     );
 
     const handleViewAll = useCallback(() => {

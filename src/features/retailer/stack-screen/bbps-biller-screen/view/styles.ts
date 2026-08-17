@@ -1,0 +1,26 @@
+/**React Imports */
+import { StyleSheet } from 'react-native';
+
+/**Styles */
+import { colors, ms } from '@theme';
+
+export const BbpsBillerScreenStyles = StyleSheet.create({
+    np_container: {
+        flex: 1,
+        padding: ms(16),
+        backgroundColor: colors.np_background,
+    },
+    np_list: {
+        gap: ms(12),
+    },
+    np_biller_icon: {
+        width: ms(25),
+        height: ms(25),
+    },
+    np_state_container: {
+        flex: 1,
+        minHeight: ms(300),
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+});

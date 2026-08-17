@@ -4,11 +4,8 @@ import { StatusBar } from 'react-native';
 
 /**Local Import */
 import { combineLoading } from '@utils';
-import {
-    useHomeBanner,
-    useServiceCatalog,
-    useWalletStatus,
-} from '../api/home.query';
+import { useHomeBanner, useWalletStatus } from '../api/home.query';
+import { useServiceCatalog } from '@features/retailer/shared/api/retailerShared.query';
 
 /**Hooks */
 import { useAnimatedHeader, usePullToRefresh } from '@hooks';
