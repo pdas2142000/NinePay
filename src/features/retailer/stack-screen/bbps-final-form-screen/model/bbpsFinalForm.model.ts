@@ -6,7 +6,7 @@ export interface BbpsBillerMetadataResponse {
     metadataVersion: number;
     jsonData: Record<string, unknown>;
     current: boolean;
-    changed: boolean;
+    changed: boolean | null;
     syncedAt: string;
     createdAt: string;
     updatedAt: string;

@@ -3,6 +3,7 @@ import { useScrollHandler } from '@hooks';
 
 /**Libraries */
 import { RouteProp, useRoute } from '@react-navigation/native';
+import { useEffect } from 'react';
 
 /**Types */
 import type { ContentStackParamList } from '@navigation/navigationTypes';
@@ -27,7 +28,11 @@ const useBbpsFinalFormViewModel = () => {
         biller.id,
     );
 
-    console.log('Biller metadata:', billerMetadata);
+    useEffect(() => {
+        if (billerMetadata) {
+            console.log('Biller metadata:', billerMetadata);
+        }
+    }, [billerMetadata]);
 
     return {
         scrollY,
@@ -35,6 +40,7 @@ const useBbpsFinalFormViewModel = () => {
         scrollRef,
         biller,
         displayName,
+        billerMetadata,
     };
 };
 

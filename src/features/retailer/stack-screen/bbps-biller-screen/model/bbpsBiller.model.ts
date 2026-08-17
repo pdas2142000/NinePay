@@ -35,3 +35,7 @@ export interface BbpsBillersPageResponse {
     totalPages: number;
     last: boolean;
 }
+
+export type BbpsBillersApiResponse =
+    | BbpsBillersPageResponse
+    | BbpsBillerResponse[];

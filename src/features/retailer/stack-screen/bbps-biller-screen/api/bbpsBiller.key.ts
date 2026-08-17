@@ -1,4 +1,4 @@
 export const bbpsBillerKeys = {
     list: (userId: string, subServiceId: number | string) =>
-        ['bbps_billers', userId, subServiceId] as const,
+        ['bbps_billers_infinite', userId, subServiceId] as const,
 };

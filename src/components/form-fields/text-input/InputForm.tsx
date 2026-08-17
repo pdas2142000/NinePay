@@ -89,10 +89,17 @@ export const InputForm: React.FC<CustomInputProps> = ({
                         {label ? (
                             <Text style={styles.np_form_label}>
                                 {FieldName?.label}
-                                {required && <Text style={styles.np_required_star}>*</Text>}
-                                {`${name === 'transaction_id' &&
-                                    mode === 'CHEQUE' ? '/ cheque number' : ''
-                                    }`}
+                                {required && (
+                                    <Text style={styles.np_required_star}>
+                                        *
+                                    </Text>
+                                )}
+                                {`${
+                                    name === 'transaction_id' &&
+                                    mode === 'CHEQUE'
+                                        ? '/ cheque number'
+                                        : ''
+                                }`}
                                 <Text />
                                 <Text style={{ color: colors.np_gray }}>
                                     {FieldName?.optional}

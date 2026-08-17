@@ -36,6 +36,8 @@ const BbpsBillerScreen: React.FC = () => {
         handleBillerPress,
     } = useBbpsBillerViewModel();
 
+    console.log('billers', billers);
+
     return (
         <ContentLayout
             screenName="Select Biller"
@@ -89,23 +91,26 @@ const BbpsBillerScreen: React.FC = () => {
                 }
             >
                 <View style={styles.np_list}>
-                    {(billers ?? []).map((biller) => (
-                        <ActionListCard
-                            key={biller.id}
-                            title={biller.billerName}
-                            onPress={() => handleBillerPress(biller)}
-                            accessibilityLabel={`Select ${biller.billerName}`}
-                            showChevron
-                            leading={
-                                <View style={styles.np_biller_icon}>
-                                    <ImageBox
-                                        source={require('@images/bill.png')}
-                                        resizeMode="contain"
-                                    />
-                                </View>
-                            }
-                        />
-                    ))}
+                    {(billers ?? []).map((biller) => {
+                        // console.log('biller info', biller);
+                        return (
+                            <ActionListCard
+                                key={biller?.id}
+                                title={biller?.billerName}
+                                onPress={() => handleBillerPress(biller)}
+                                accessibilityLabel={`Select ${biller?.billerName}`}
+                                showChevron
+                                leading={
+                                    <View style={styles.np_biller_icon}>
+                                        <ImageBox
+                                            source={require('@images/bill.png')}
+                                            resizeMode="contain"
+                                        />
+                                    </View>
+                                }
+                            />
+                        );
+                    })}
                 </View>
             </DataStateWrapper>
             <AppFooter />
