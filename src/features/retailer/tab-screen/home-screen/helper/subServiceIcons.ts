@@ -3,6 +3,7 @@ import EnquiryIcon from '@svgs/enquiry.svg';
 import GasIcon from '@svgs/gas.svg';
 import PhoneIcon from '@svgs/phone.svg';
 import WaterIcon from '@svgs/water.svg';
+import ElectricityIcon from '@svgs/electricity.svg';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
@@ -29,12 +30,17 @@ const iconRegistry: Record<string, SubServiceIcon> = {
     },
     MOBILE: {
         icon: PhoneIcon,
-        iconSize: 21,
+        iconSize: 20,
         iconColor: colors.np_primary,
     },
     WATER: {
         icon: WaterIcon,
         iconSize: 27,
+        iconColor: colors.np_primary,
+    },
+    ELECTRICITY: {
+        icon: ElectricityIcon,
+        iconSize: 30,
         iconColor: colors.np_primary,
     },
 };

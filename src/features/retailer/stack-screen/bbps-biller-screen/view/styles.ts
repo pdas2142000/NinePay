@@ -16,6 +16,10 @@ export const BbpsBillerScreenStyles = StyleSheet.create({
     np_search_bar: {
         marginBottom: ms(16),
     },
+    np_bharat_connect_logo: {
+        width: ms(96),
+        height: ms(35),
+    },
     np_biller_icon: {
         width: ms(25),
         height: ms(25),

@@ -1,0 +1,15 @@
+/**Network */
+import { makeRequest } from '@core/network/makeRequest';
+
+/**Types */
+import type { BbpsBillerMetadataResponse } from '../model/bbpsFinalForm.model';
+
+export const getCurrentBillerMetadata = (
+    userId: string,
+    billerId: number | string,
+): Promise<BbpsBillerMetadataResponse> =>
+    makeRequest<BbpsBillerMetadataResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/catalog/${userId}/billers/${billerId}/metadata/current`,
+    });

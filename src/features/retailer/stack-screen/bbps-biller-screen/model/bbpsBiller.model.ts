@@ -26,3 +26,12 @@ export interface BbpsBillerResponse {
     updatedAt: string;
     deletedAt: string | null;
 }
+
+export interface BbpsBillersPageResponse {
+    data: BbpsBillerResponse[];
+    currentPage: number;
+    pageSize: number;
+    totalElements: number;
+    totalPages: number;
+    last: boolean;
+}

@@ -1,6 +1,6 @@
 /**React Imports */
 import React from 'react';
-import { Image, View } from 'react-native';
+import { View } from 'react-native';
 
 /**Local Imports */
 import { BbpsBillerScreenStyles as styles } from './styles';
@@ -11,9 +11,10 @@ import { ContentLayout } from '@layout';
 import ActionListCard from '@comp/action-list-card';
 import DataStateWrapper from '@comp/view-state';
 import NotFound from '@comp/not-found';
-import Spinner from '@comp/spinner';
 import AppFooter from '@comp/app-footer';
 import SearchBar from '@comp/search-bar';
+import LoaderBox from '@comp/loader-box';
+import ImageBox from '@comp/image-box';
 
 const BbpsBillerScreen: React.FC = () => {
     const {
@@ -29,6 +30,10 @@ const BbpsBillerScreen: React.FC = () => {
         searchText,
         setSearchText,
         clearSearch,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
+        handleBillerPress,
     } = useBbpsBillerViewModel();
 
     return (
@@ -43,6 +48,17 @@ const BbpsBillerScreen: React.FC = () => {
             enableRefresh
             refreshing={refreshing}
             onRefresh={onRefresh}
+            onLoadMore={fetchNextPage}
+            hasNextPage={hasNextPage}
+            loadingMore={isFetchingNextPage}
+            headerChildren={
+                <View style={styles.np_bharat_connect_logo}>
+                    <ImageBox
+                        source={require('@images/bharat-connect/BC_primary.png')}
+                        resizeMode="contain"
+                    />
+                </View>
+            }
         >
             {!isLoading && !isError ? (
                 <SearchBar
@@ -59,11 +75,7 @@ const BbpsBillerScreen: React.FC = () => {
                 isLoading={isLoading}
                 isError={isError}
                 isEmpty={billers?.length === 0}
-                loadingComponent={
-                    <View style={styles.np_state_container}>
-                        <Spinner />
-                    </View>
-                }
+                loadingComponent={<LoaderBox />}
                 emptyComponent={
                     <NotFound
                         title={
@@ -81,14 +93,16 @@ const BbpsBillerScreen: React.FC = () => {
                         <ActionListCard
                             key={biller.id}
                             title={biller.billerName}
+                            onPress={() => handleBillerPress(biller)}
                             accessibilityLabel={`Select ${biller.billerName}`}
                             showChevron
                             leading={
-                                <Image
-                                    source={require('@images/bill.png')}
-                                    resizeMode="contain"
-                                    style={styles.np_biller_icon}
-                                />
+                                <View style={styles.np_biller_icon}>
+                                    <ImageBox
+                                        source={require('@images/bill.png')}
+                                        resizeMode="contain"
+                                    />
+                                </View>
                             }
                         />
                     ))}
