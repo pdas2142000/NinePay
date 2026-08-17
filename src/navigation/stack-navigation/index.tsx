@@ -15,14 +15,15 @@ import { useAuthSessionStore } from '@store/auth-session/authSession.store';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 /** Main Export */
-const MINIMUM_SPLASH_DURATION_MS = 1200;
+const MINIMUM_SPLASH_DURATION_MS = 1000;
 
 const AppNavigation: React.FC = () => {
     const [isMinimumSplashTimeElapsed, setIsMinimumSplashTimeElapsed] =
         useState(false);
     const token = useAuthSessionStore((state) => state.token);
     const isLoading = useAuthSessionStore((state) => state.isLoading);
-    const { isUnlocked, isBiometricEnabled, isBiometricLoading } = useBiometric();
+    const { isUnlocked, isBiometricEnabled, isBiometricLoading } =
+        useBiometric();
 
     const shouldShowLockScreen = !!token && isBiometricEnabled && !isUnlocked;
 
