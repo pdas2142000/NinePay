@@ -172,4 +172,15 @@ export const WalletScreenStyles = StyleSheet.create({
         fontSize: ms(14),
         fontFamily: fonts.Font_600,
     },
+    np_cancelled_badge: {
+        paddingHorizontal: ms(7),
+        paddingVertical: ms(3),
+        borderRadius: ms(8),
+        backgroundColor: colors.np_error + '0D',
+    },
+    np_cancelled_text: {
+        color: colors.np_error + 'CC',
+        fontSize: ms(9),
+        fontFamily: fonts.Font_600,
+    },
 });

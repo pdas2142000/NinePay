@@ -64,13 +64,15 @@ const useWalletInfoViewModel = () => {
     );
 
     const AllTransactions = [
-        // need to add updated id to filter
-        ...(PGTransation?.data?.filter(
-            (item) =>
-                !['PAYMENT_FORM_CREATED', 'INITIATED'].includes(
-                    item.transactionPaymentStatus,
-                ),
-        ) ?? []),
+        ...(PGTransation?.data?.map((item) => ({
+            ...item,
+            transactionPaymentStatus: [
+                'PAYMENT_FORM_CREATED',
+                'INITIATED',
+            ].includes(item.transactionPaymentStatus)
+                ? 'CANCELLED'
+                : item.transactionPaymentStatus,
+        })) ?? []),
         ...(RechargeRequestData?.content?.filter(
             (item) => item.status !== 'DRAFT',
         ) ?? []),

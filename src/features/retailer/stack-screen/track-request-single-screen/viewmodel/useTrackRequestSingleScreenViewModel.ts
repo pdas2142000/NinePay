@@ -61,11 +61,16 @@ const useTrackRequestSingleScreenViewModel = () => {
         getRechargeData?.content?.filter((item) => item?.status !== 'DRAFT') ??
         [];
 
-    const excludedStatuses = ['PAYMENT_FORM_CREATED', 'INITIATED'];
     const filterOnlineData =
-        PGTransactionRequestHistory?.data?.filter(
-            (item) => !excludedStatuses.includes(item.transactionPaymentStatus),
-        ) ?? [];
+        PGTransactionRequestHistory?.data?.map((item) => ({
+            ...item,
+            transactionPaymentStatus: [
+                'PAYMENT_FORM_CREATED',
+                'INITIATED',
+            ].includes(item.transactionPaymentStatus)
+                ? 'CANCELLED'
+                : item.transactionPaymentStatus,
+        })) ?? [];
 
     const hasManualData = filteredRechargeData.length > 0;
     const hasOnlineData = filterOnlineData.length > 0;
