@@ -22,6 +22,7 @@ import RefundIcon from '@svgs/refund.svg';
 import TermsCheckIcon from '@svgs/terms-check.svg';
 import SettlementPolicyIcon from '@svgs/settlement-policy.svg';
 import DocumentIcon from '@svgs/document-fill.svg';
+import BankIcon from '@svgs/dmt.svg';
 
 /**
  * Styles
@@ -68,6 +69,18 @@ export const AccountMenuData = [
     },
     {
         id: 4,
+        menu: 'Add Bank Accounts',
+        size: ms(14),
+        icon: BankIcon,
+        isLine: true,
+        navIcon: true,
+        type: 'document',
+        onClickButton: () => {
+            navigate('AddBankAccountScreen');
+        },
+    },
+    {
+        id: 5,
         menu: 'App Lock',
         size: ms(16),
         icon: LockIcon,
