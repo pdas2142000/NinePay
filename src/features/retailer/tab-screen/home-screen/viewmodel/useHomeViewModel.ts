@@ -6,6 +6,7 @@ import { StatusBar } from 'react-native';
 import { combineLoading } from '@utils';
 import {
     useHomeBanner,
+    useServiceCatalog,
     useWalletStatus,
 } from '../api/home.query';
 
@@ -48,17 +49,27 @@ const useHomeViewModel = () => {
         data: walletStatusData,
         refetch: refreshWalletStatus,
         isLoading: dashboardWalletLoading,
-        isError: dashboardError,
     } = useWalletStatus(userId);
 
     const { data: homeBannerData, refetch: homeBannerRefetch } =
         useHomeBanner();
 
-    const DashboardLoading = combineLoading(dashboardWalletLoading);
+    const {
+        data: serviceCatalogData,
+        refetch: serviceCatalogRefetch,
+        isLoading: serviceCatalogLoading,
+        isError: serviceCatalogError,
+    } = useServiceCatalog(userId);
+
+    const isHomeLoading = combineLoading(
+        dashboardWalletLoading,
+        serviceCatalogLoading,
+    );
 
     const { refreshing, onRefresh } = usePullToRefresh([
         refreshWalletStatus,
         homeBannerRefetch,
+        serviceCatalogRefetch,
     ]);
 
     const scrollRef = useRef<Animated.ScrollView>(null);
@@ -99,9 +110,10 @@ const useHomeViewModel = () => {
         scrollRef,
         onRefresh,
         refreshing,
-        DashboardLoading,
-        isError: dashboardError,
+        isHomeLoading,
         homeBannerData,
+        serviceCatalogData,
+        serviceCatalogError,
     };
 };
 

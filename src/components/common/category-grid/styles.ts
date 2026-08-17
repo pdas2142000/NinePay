@@ -35,4 +35,10 @@ export const CategoryGridStyles = StyleSheet.create({
         lineHeight: ms(13),
         textAlign: 'center',
     },
+    np_icon_text: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(22),
+        lineHeight: ms(27),
+    },
 });

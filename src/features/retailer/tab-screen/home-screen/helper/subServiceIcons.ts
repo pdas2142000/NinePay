@@ -1,0 +1,39 @@
+/**Icons */
+import EnquiryIcon from '@svgs/enquiry.svg';
+import GasIcon from '@svgs/gas.svg';
+import PhoneIcon from '@svgs/phone.svg';
+
+/**Types */
+import type { CategoryGridItem } from '@comp/category-grid';
+import type { SubServiceResponse } from '../model/home.model';
+
+/**Styles */
+import { colors } from '@theme';
+
+type SubServiceIcon = Pick<
+    CategoryGridItem,
+    'icon' | 'iconText' | 'iconSize' | 'iconColor'
+>;
+
+const iconRegistry: Record<string, SubServiceIcon> = {
+    BALANCE_ENQUIRE: {
+        icon: EnquiryIcon,
+        iconSize: 20,
+        iconColor: colors.np_primary,
+    },
+    LPG: {
+        icon: GasIcon,
+        iconSize: 22,
+        iconColor: colors.np_primary,
+    },
+    MOBILE: {
+        icon: PhoneIcon,
+        iconSize: 21,
+        iconColor: colors.np_primary,
+    },
+};
+
+export const getSubServiceIcon = (
+    subService: SubServiceResponse,
+): SubServiceIcon =>
+    iconRegistry[subService.subServiceCode] ?? { iconText: 'I' };

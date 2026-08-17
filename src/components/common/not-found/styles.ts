@@ -6,7 +6,6 @@ import { colors, fonts, ms } from '@theme';
 
 export const NotFoundStyles = StyleSheet.create({
     np_container: {
-        flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',

@@ -4,8 +4,7 @@ import React from 'react';
 
 /**Local Import */
 import { HomeScreenStyles as styles } from './styles';
-import Categories from './categories/Categories';
-import BankingServices from './banking-services/BankingServices';
+import HomeServices from './services/HomeServices';
 import BbpsServiceBanner from './bbps-service-banner/BbpsServiceBanner';
 import useHomeViewModel from '../viewmodel/useHomeViewModel';
 import HomeBanner from './home-banner/HomeBanner';
@@ -32,8 +31,10 @@ const HomeScreen: React.FC = () => {
         scrollRef,
         refreshing,
         onRefresh,
-        DashboardLoading,
+        isHomeLoading,
         homeBannerData,
+        serviceCatalogData,
+        serviceCatalogError,
     } = useHomeViewModel();
 
     const bannerParallaxStyle = useAnimatedStyle(() => {
@@ -78,10 +79,10 @@ const HomeScreen: React.FC = () => {
                 refreshing: refreshing,
                 onRefresh: onRefresh,
                 enableRefresh: true,
-                isScrollWhenLoading: DashboardLoading,
+                isScrollWhenLoading: isHomeLoading,
             }}
         >
-            {DashboardLoading ? (
+            {isHomeLoading ? (
                 <HomeSkeleton />
             ) : (
                 <>
@@ -91,9 +92,12 @@ const HomeScreen: React.FC = () => {
                         <HomeBanner />
                     </Animated.View>
                     <View style={styles.np_inner_container}>
-                        <Categories />
-                        <OfferCarousel offers={homeBannerData ?? []} />
-                        <BankingServices />
+                        <HomeServices
+                            services={serviceCatalogData ?? []}
+                            isError={serviceCatalogError}
+                        >
+                            <OfferCarousel offers={homeBannerData ?? []} />
+                        </HomeServices>
                         <BbpsServiceBanner />
                         <AppFooter />
                     </View>
