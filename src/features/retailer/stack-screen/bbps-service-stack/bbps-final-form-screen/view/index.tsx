@@ -23,6 +23,7 @@ const BbpsFinalFormScreen: React.FC = () => {
         biller,
         displayName,
         inputParams,
+        isMobileChannelSupported,
         control,
         isLoading,
         isError,
@@ -65,11 +66,17 @@ const BbpsFinalFormScreen: React.FC = () => {
             <DataStateWrapper
                 isLoading={isLoading}
                 isError={isError}
-                isEmpty={inputParams.length === 0}
+                isEmpty={
+                    !isMobileChannelSupported || inputParams.length === 0
+                }
                 loadingComponent={<LoaderBox />}
                 emptyComponent={
                     <NotFound
-                        title="No input fields available for this biller"
+                        title={
+                            !isMobileChannelSupported
+                                ? 'This biller does not support payments through the mobile channel.'
+                                : 'No input fields available for this biller'
+                        }
                         containerStyle={styles.np_state_container}
                     />
                 }

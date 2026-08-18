@@ -2,7 +2,7 @@ import { AxiosError, AxiosRequestConfig } from 'axios';
 import { API } from '@core/network/api';
 import { getBaseUrl } from '@core/network/serviceUrl';
 
-type ApiService = 'onboard' | 'wallet';
+type ApiService = 'onboard' | 'wallet' | 'bbps';
 
 type RequestConfig<TRequest = unknown> = AxiosRequestConfig<TRequest> & {
     service: ApiService;

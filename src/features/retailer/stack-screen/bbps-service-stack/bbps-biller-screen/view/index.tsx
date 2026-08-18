@@ -36,8 +36,6 @@ const BbpsBillerScreen: React.FC = () => {
         handleBillerPress,
     } = useBbpsBillerViewModel();
 
-    console.log('billers', billers);
-
     return (
         <ContentLayout
             screenName="Select Biller"

@@ -8,13 +8,12 @@ export const CategoryGridStyles = StyleSheet.create({
     np_grid: {
         flexDirection: 'row',
         flexWrap: 'wrap',
-        rowGap: ms(14),
+        rowGap: ms(5),
         paddingHorizontal: ms(8),
     },
     np_item: {
         width: '25%',
         alignItems: 'center',
-        paddingVertical: ms(2),
     },
     np_icon_container: {
         width: ms(52),

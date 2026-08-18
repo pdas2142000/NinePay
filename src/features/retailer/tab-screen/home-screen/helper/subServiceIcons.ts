@@ -4,6 +4,7 @@ import GasIcon from '@svgs/gas.svg';
 import PhoneIcon from '@svgs/phone.svg';
 import WaterIcon from '@svgs/water.svg';
 import ElectricityIcon from '@svgs/electricity.svg';
+import FastagIcon from '@svgs/fastag.svg';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
@@ -42,6 +43,10 @@ const iconRegistry: Record<string, SubServiceIcon> = {
         icon: ElectricityIcon,
         iconSize: 30,
         iconColor: colors.np_primary,
+    },
+    FASTAG: {
+        icon: FastagIcon,
+        iconSize: 40,
     },
 };
 

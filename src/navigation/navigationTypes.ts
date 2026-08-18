@@ -7,7 +7,7 @@ import {
     createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
 import { NavigatorScreenParams } from '@react-navigation/native';
-import type { BbpsBillerResponse } from '@features/retailer/stack-screen/bbps-biller-screen/model/bbpsBiller.model';
+import type { BbpsBillerResponse } from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/model/bbpsBiller.model';
 
 // -----------------------------
 // Stack Param List & Navigation

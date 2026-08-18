@@ -11,7 +11,7 @@ import { navigate } from '@navigation/navigationService';
 /**Local Imports */
 import { getSubServiceIcon } from '../helper/subServiceIcons';
 
-const HOME_SUB_SERVICE_LIMIT = 4;
+const HOME_SUB_SERVICE_LIMIT = 8;
 
 const getServiceCode = (service: ServiceWithSubServices) =>
     service.serviceCode

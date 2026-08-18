@@ -11,7 +11,7 @@ import {
     DynamicDropdown,
     DynamicTextInput,
     type DynamicDropdownOption,
-} from '../../../../../../components/dynamic-fields';
+} from '../../../../../../../components/dynamic-fields';
 
 /**Types */
 import type {

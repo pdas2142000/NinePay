@@ -25,6 +25,15 @@ export interface BbpsMetadataBiller {
     billerInputParams?: {
         paramsList?: BbpsInputParam[];
     };
+    billerPaymentChannels?: {
+        paymentChannelList?: BbpsPaymentChannel[];
+    };
+}
+
+export interface BbpsPaymentChannel {
+    maxAmount: string;
+    minAmount: string;
+    paymentChannelName: string;
 }
 
 export interface BbpsInputParam {
@@ -39,3 +48,21 @@ export interface BbpsInputParam {
 }
 
 export type BbpsDynamicFormValues = Record<string, string>;
+
+export interface BbpsFetchBillInputParam {
+    paramName: string;
+    paramValue: string;
+}
+
+export interface BbpsFetchBillPayload {
+    billerId: string;
+    customerMobile: string;
+    device: {
+        initChannel: string;
+        ip: string;
+        os: string;
+        imei: string;
+        app: string;
+    };
+    inputParams: BbpsFetchBillInputParam[];
+}

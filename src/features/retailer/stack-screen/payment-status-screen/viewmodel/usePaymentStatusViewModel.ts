@@ -66,7 +66,6 @@ const usePaymentStatusViewModel = () => {
         if (statusData?.transactionPaymentStatus) {
             setStatus(statusData.transactionPaymentStatus);
         }
-
         if (isSuccess && userId) {
             invalidate(homeKeys.walletStatus(userId));
             invalidate(transactionHistoryKeys.list(userId));
@@ -200,7 +199,7 @@ const usePaymentStatusViewModel = () => {
         isCapturing,
         handleShare,
         handleDownload,
-        insets
+        insets,
     };
 };
 
