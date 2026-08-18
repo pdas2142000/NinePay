@@ -64,7 +64,7 @@ const useForgotViewModel = () => {
                 onScreenNavigation();
             },
             onError: (error) => {
-                handleApiError(error, showToast);
+                handleApiError(error, showToast, error?.message);
             },
         });
     };
