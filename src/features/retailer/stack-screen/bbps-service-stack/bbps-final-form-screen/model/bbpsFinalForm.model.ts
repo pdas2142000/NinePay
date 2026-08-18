@@ -61,8 +61,53 @@ export interface BbpsFetchBillPayload {
         initChannel: string;
         ip: string;
         os: string;
-        imei: string;
+        imei?: string;
         app: string;
     };
     inputParams: BbpsFetchBillInputParam[];
+}
+
+export interface BbpsFetchBillResponse {
+    requestId: string;
+    responseCode: string;
+    errorInfo: BbpsFetchBillErrorInfo | null;
+    inputParams: {
+        input: BbpsFetchBillInputParam[];
+    };
+    billerResponse: BbpsFetchedBill | null;
+    additionalInfo: BbpsBillAdditionalInfo | null;
+}
+
+export interface BbpsFetchBillErrorInfo {
+    errorCode: string;
+    errorMessage: string;
+    error: string;
+}
+
+export interface BbpsFetchedBill {
+    amountOptions: BbpsBillAmountOptions | null;
+    billAmount: string;
+    billDate: string;
+    billNumber: string;
+    billPeriod: string;
+    customerName: string;
+    dueDate: string;
+}
+
+export interface BbpsBillAmountOptions {
+    option: BbpsBillAmountOption[];
+}
+
+export interface BbpsBillAmountOption {
+    amountName: string;
+    amountValue: string;
+}
+
+export interface BbpsBillAdditionalInfo {
+    info: BbpsBillAdditionalInfoItem[];
+}
+
+export interface BbpsBillAdditionalInfoItem {
+    infoName: string;
+    infoValue: string;
 }

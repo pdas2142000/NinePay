@@ -2,7 +2,11 @@
 import { makeRequest } from '@core/network/makeRequest';
 
 /**Types */
-import type { BbpsBillerMetadataResponse } from '../model/bbpsFinalForm.model';
+import type {
+    BbpsBillerMetadataResponse,
+    BbpsFetchBillPayload,
+    BbpsFetchBillResponse,
+} from '../model/bbpsFinalForm.model';
 
 export const getCurrentBillerMetadata = (
     userId: string,
@@ -12,4 +16,14 @@ export const getCurrentBillerMetadata = (
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/catalog/${userId}/billers/${billerId}/metadata/current`,
+    });
+
+export const fetchBbpsBill = (
+    payload: BbpsFetchBillPayload,
+): Promise<BbpsFetchBillResponse> =>
+    makeRequest<BbpsFetchBillResponse, BbpsFetchBillPayload>({
+        service: 'bbps',
+        method: 'post',
+        url: '/api/bbps/bill-fetch',
+        data: payload,
     });

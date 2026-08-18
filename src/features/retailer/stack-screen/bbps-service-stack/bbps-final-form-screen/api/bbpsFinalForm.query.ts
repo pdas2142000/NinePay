@@ -1,12 +1,19 @@
 /**Libraries */
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 
 /**Local Imports */
-import { getCurrentBillerMetadata } from './bbpsFinalForm.api';
+import {
+    fetchBbpsBill,
+    getCurrentBillerMetadata,
+} from './bbpsFinalForm.api';
 import { bbpsFinalFormKeys } from './bbpsFinalForm.key';
 
 /**Types */
-import type { BbpsBillerMetadataResponse } from '../model/bbpsFinalForm.model';
+import type {
+    BbpsBillerMetadataResponse,
+    BbpsFetchBillPayload,
+    BbpsFetchBillResponse,
+} from '../model/bbpsFinalForm.model';
 
 export const useCurrentBillerMetadata = (
     userId: string | null,
@@ -16,4 +23,9 @@ export const useCurrentBillerMetadata = (
         queryKey: bbpsFinalFormKeys.metadata(userId ?? '', billerId),
         queryFn: () => getCurrentBillerMetadata(userId!, billerId),
         enabled: !!userId && !!billerId,
+    });
+
+export const useFetchBbpsBill = () =>
+    useMutation<BbpsFetchBillResponse, Error, BbpsFetchBillPayload>({
+        mutationFn: fetchBbpsBill,
     });

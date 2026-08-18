@@ -66,6 +66,7 @@ import TopupListScreen from '@features/retailer/stack-screen/topup-list-screen/v
 import SingleServiceScreen from '@features/retailer/stack-screen/single-service-screen/view';
 import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/view';
 import BbpsFinalFormScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/view';
+import BbpsBillDetailsScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-bill-details-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -120,6 +121,7 @@ const MainStackScreens = [
     ['SingleServiceScreen', SingleServiceScreen],
     ['BbpsBillerScreen', BbpsBillerScreen],
     ['BbpsFinalFormScreen', BbpsFinalFormScreen],
+    ['BbpsBillDetailsScreen', BbpsBillDetailsScreen],
 ] as const;
 
 /**

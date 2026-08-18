@@ -9,12 +9,20 @@ import DeviceInfo from 'react-native-device-info';
 
 /**Types */
 import type { ContentStackParamList } from '@navigation/navigationTypes';
+import { navigate } from '@navigation/navigationService';
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
+import { useToast } from '@store/toast/toast.selector';
+
+/**Utils */
+import { handleApiError } from '@utils';
 
 /**Local Imports */
-import { useCurrentBillerMetadata } from '../api/bbpsFinalForm.query';
+import {
+    useCurrentBillerMetadata,
+    useFetchBbpsBill,
+} from '../api/bbpsFinalForm.query';
 import type {
     BbpsDynamicFormValues,
     BbpsFetchBillPayload,
@@ -28,13 +36,21 @@ type BbpsFinalFormRoute = RouteProp<
 const useBbpsFinalFormViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { biller, displayName } = useRoute<BbpsFinalFormRoute>().params;
-    const { userId, phone_number } = useAuth();
+    const { userId } = useAuth();
+    const { showToast } = useToast();
 
     const {
         data: billerMetadata,
         isLoading,
         isError,
     } = useCurrentBillerMetadata(userId, biller.id);
+
+    const {
+        mutate: fetchBill,
+        data: billFetchResponse,
+        isPending: isBillFetchPending,
+    } = useFetchBbpsBill();
+
     const { control, handleSubmit } = useForm<BbpsDynamicFormValues>({
         mode: 'onChange',
         defaultValues: {},
@@ -69,7 +85,7 @@ const useBbpsFinalFormViewModel = () => {
         () =>
             metadataBiller?.billerPaymentChannels?.paymentChannelList?.some(
                 ({ paymentChannelName }) =>
-                    paymentChannelName.toUpperCase() === 'MOB',
+                    paymentChannelName.toUpperCase() === 'AGT',
             ) ?? false,
         [metadataBiller],
     );
@@ -80,20 +96,16 @@ const useBbpsFinalFormViewModel = () => {
     const onSubmit = handleSubmit(async (data) => {
         if (!isMobileChannelSupported) return;
 
-        const [ip, deviceId] = await Promise.all([
-            DeviceInfo.getIpAddress().catch(() => ''),
-            DeviceInfo.getUniqueId().catch(() => ''),
-        ]);
+        const ip = await DeviceInfo.getIpAddress().catch(() => '');
 
         const payload: BbpsFetchBillPayload = {
             billerId: biller.providerBillerId,
-            customerMobile: phone_number ?? '',
+            customerMobile: '7207055501',
             device: {
-                initChannel: 'MOB',
+                initChannel: 'AGT',
                 ip,
-                imei: deviceId,
                 os: DeviceInfo.getSystemName().toLowerCase(),
-                app: DeviceInfo.getApplicationName(),
+                app: 'NINEPAY',
             },
             inputParams: inputParams.map(({ paramName }) => ({
                 paramName,
@@ -101,7 +113,31 @@ const useBbpsFinalFormViewModel = () => {
             })),
         };
 
-        console.log('payload', payload);
+        fetchBill(payload, {
+            onSuccess: (response) => {
+                if (
+                    response.responseCode !== '000' ||
+                    !response.billerResponse
+                ) {
+                    showToast('error', 'Unable to fetch bill details.');
+                    return;
+                }
+                showToast('success', 'Bill fetched successfully.');
+                navigate('BbpsBillDetailsScreen', {
+                    billFetchResponse: response,
+                    billerTimeoutMinutes: biller.billerTimeoutMinutes,
+                    billerName: biller.billerName,
+                    billerIcon: biller.billerIcon,
+                });
+            },
+            onError: (error) => {
+                handleApiError(
+                    error,
+                    showToast,
+                    'Unable to fetch bill details. Please try again.',
+                );
+            },
+        });
     });
 
     return {
@@ -111,11 +147,13 @@ const useBbpsFinalFormViewModel = () => {
         biller,
         displayName,
         billerMetadata,
+        billFetchResponse,
         inputParams,
         isMobileChannelSupported,
         control,
         isLoading,
         isError,
+        isBillFetchPending,
         onSubmit,
     };
 };

@@ -27,6 +27,7 @@ const BbpsFinalFormScreen: React.FC = () => {
         control,
         isLoading,
         isError,
+        isBillFetchPending,
         onSubmit,
     } = useBbpsFinalFormViewModel();
 
@@ -66,15 +67,13 @@ const BbpsFinalFormScreen: React.FC = () => {
             <DataStateWrapper
                 isLoading={isLoading}
                 isError={isError}
-                isEmpty={
-                    !isMobileChannelSupported || inputParams.length === 0
-                }
+                isEmpty={!isMobileChannelSupported || inputParams.length === 0}
                 loadingComponent={<LoaderBox />}
                 emptyComponent={
                     <NotFound
                         title={
                             !isMobileChannelSupported
-                                ? 'This biller does not support payments through the mobile channel.'
+                                ? 'This biller does not support payments through the agent channel.'
                                 : 'No input fields available for this biller'
                         }
                         containerStyle={styles.np_state_container}
@@ -85,6 +84,7 @@ const BbpsFinalFormScreen: React.FC = () => {
                     inputParams={inputParams}
                     control={control}
                     onSubmit={onSubmit}
+                    isSubmitting={isBillFetchPending}
                 />
             </DataStateWrapper>
         </ContentLayout>

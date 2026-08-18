@@ -26,6 +26,7 @@ interface BbpsDynamicFormProps {
     inputParams: BbpsInputParam[];
     control: Control<BbpsDynamicFormValues>;
     onSubmit: () => void;
+    isSubmitting: boolean;
 }
 
 const getDropdownOptions = (values: unknown): DynamicDropdownOption[] => {
@@ -61,6 +62,7 @@ const BbpsDynamicForm: React.FC<BbpsDynamicFormProps> = ({
     inputParams,
     control,
     onSubmit,
+    isSubmitting,
 }) => (
     <View style={styles.np_form}>
         {inputParams.map((param) => {
@@ -131,7 +133,13 @@ const BbpsDynamicForm: React.FC<BbpsDynamicFormProps> = ({
                 selected biller through Bharat Connect.
             </Text>
         </View>
-        <Button title="Fetch Bill" onPress={onSubmit} topMargin={0} />
+        <Button
+            title="Fetch Bill"
+            onPress={onSubmit}
+            loading={isSubmitting}
+            disabled={isSubmitting}
+            topMargin={0}
+        />
     </View>
 );
 
