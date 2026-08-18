@@ -21,6 +21,7 @@ import type {
 
 /**Styles */
 import { BbpsDynamicFormStyles as styles } from './styles';
+import { ms } from '@core/theme';
 
 interface BbpsDynamicFormProps {
     inputParams: BbpsInputParam[];
@@ -127,19 +128,21 @@ const BbpsDynamicForm: React.FC<BbpsDynamicFormProps> = ({
                 />
             );
         })}
-        <View style={styles.np_consent_note}>
-            <Text style={styles.np_consent_text}>
-                By continuing, you consent to fetch your bill details from the
-                selected biller through Bharat Connect.
-            </Text>
+        <View style={{ gap: ms(20) }}>
+            <View style={styles.np_consent_note}>
+                <Text style={styles.np_consent_text}>
+                    By continuing, you consent to fetch your bill details from
+                    the selected biller through Bharat Connect.
+                </Text>
+            </View>
+            <Button
+                title="Fetch Bill"
+                onPress={onSubmit}
+                loading={isSubmitting}
+                disabled={isSubmitting}
+                topMargin={0}
+            />
         </View>
-        <Button
-            title="Fetch Bill"
-            onPress={onSubmit}
-            loading={isSubmitting}
-            disabled={isSubmitting}
-            topMargin={0}
-        />
     </View>
 );
 

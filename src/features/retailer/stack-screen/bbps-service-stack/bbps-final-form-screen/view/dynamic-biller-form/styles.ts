@@ -7,7 +7,7 @@ import { colors, fonts, ms } from '@theme';
 export const BbpsDynamicFormStyles = StyleSheet.create({
     np_form: {
         marginTop: ms(18),
-        gap: ms(10),
+        gap: ms(15),
     },
     np_consent_note: {
         marginTop: ms(6),

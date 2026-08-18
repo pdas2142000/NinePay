@@ -6,7 +6,6 @@ import { colors, ms } from '@theme';
 
 export const BbpsFinalFormScreenStyles = StyleSheet.create({
     np_container: {
-        flex: 1,
         padding: ms(16),
         backgroundColor: colors.np_background,
     },
