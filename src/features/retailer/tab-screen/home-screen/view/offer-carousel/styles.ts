@@ -6,7 +6,7 @@ import { colors, fonts, ms, spacing } from '@theme';
 
 export const OfferCarouselStyles = StyleSheet.create({
     np_section: {
-        marginTop: ms(22),
+        marginTop: ms(6),
         marginBottom: ms(20),
         paddingHorizontal: spacing.md,
     },

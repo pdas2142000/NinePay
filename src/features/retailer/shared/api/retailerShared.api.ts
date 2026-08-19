@@ -7,6 +7,10 @@ import {
     RechargeRequestListResponse,
     SupportTicketDetailsResponse,
     SupportTicketListResponse,
+    CatalogId,
+    ServiceResponse,
+    ServiceWithSubServices,
+    SubServiceResponse,
 } from '../model/retailerShared.model';
 
 type RequestParams = Record<string, unknown>;
@@ -86,11 +90,57 @@ export const fetchPgTransactionStatus = (
         url: `/api/v1/users/wallet/pg-transactions/${userId}/${orderId}/status`,
     });
 
-export const fetchUserKyc = (
-    userId: string,
-): Promise<KycSubmissionResponse> =>
+export const fetchUserKyc = (userId: string): Promise<KycSubmissionResponse> =>
     makeRequest<KycSubmissionResponse>({
         service: 'onboard',
         method: 'get',
         url: `/api/v1/kyc/${userId}`,
     });
+
+export const fetchServices = (userId: string): Promise<ServiceResponse[]> =>
+    makeRequest<ServiceResponse[]>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/catalog/${userId}/services`,
+    });
+
+export const fetchSubServices = (
+    userId: string,
+    serviceId: CatalogId,
+): Promise<SubServiceResponse[]> =>
+    makeRequest<SubServiceResponse[]>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/catalog/${userId}/services/${serviceId}/sub-services`,
+    });
+
+export const fetchServiceCatalog = async (
+    userId: string,
+): Promise<ServiceWithSubServices[]> => {
+    const services = await fetchServices(userId);
+
+    if (!Array.isArray(services)) {
+        throw { message: 'Invalid services response' };
+    }
+
+    const sortedServices = [...services].sort(
+        (first, second) => first.sortOrder - second.sortOrder,
+    );
+
+    return Promise.all(
+        sortedServices.map(async (serviceItem) => {
+            const subServices = await fetchSubServices(userId, serviceItem.id);
+
+            if (!Array.isArray(subServices)) {
+                throw { message: 'Invalid sub-services response' };
+            }
+
+            return {
+                ...serviceItem,
+                subServices: [...subServices].sort(
+                    (first, second) => first.sortOrder - second.sortOrder,
+                ),
+            };
+        }),
+    );
+};

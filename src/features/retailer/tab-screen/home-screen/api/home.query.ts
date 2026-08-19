@@ -3,10 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 
 /**Local Import */
 import { homeBanner, WalletStatus } from './home.api';
-import {
-    WalletDetailsResponse,
-    homeBannerResponse,
-} from '../model/home.model';
+import { WalletDetailsResponse, homeBannerResponse } from '../model/home.model';
 import { homeKeys } from './home.key';
 
 export const useWalletStatus = (userId: string | null) => {

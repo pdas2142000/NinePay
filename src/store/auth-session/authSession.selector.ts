@@ -19,6 +19,7 @@ export const useAuth = () =>
                 login: state.login,
                 logout: state.logout,
                 extractUserData: state.extractUserData,
+                phone_number: decodedUser?.phone_number,
             };
         }),
     );

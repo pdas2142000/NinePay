@@ -46,6 +46,14 @@ const getTransactionAppearance = (status?: string | null) => {
         };
     }
 
+    if (status === 'CANCELLED') {
+        return {
+            Icon: FailedIcon,
+            color: colors.np_gray,
+            iconSize: 23,
+        };
+    }
+
     return {
         Icon: FailedIcon,
         color: colors.np_error,

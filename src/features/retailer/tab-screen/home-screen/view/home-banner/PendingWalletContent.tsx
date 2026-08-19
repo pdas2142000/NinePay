@@ -76,10 +76,7 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                     activeOpacity={0.8}
                     style={styles.np_btn_box}
                     onPress={() =>
-                        showToast(
-                            'info',
-                            'Language selection is coming soon',
-                        )
+                        showToast('info', 'Language selection is coming soon')
                     }
                     accessibilityRole="button"
                     accessibilityLabel="Change language"

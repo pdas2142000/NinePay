@@ -8,13 +8,12 @@ export const CategoryGridStyles = StyleSheet.create({
     np_grid: {
         flexDirection: 'row',
         flexWrap: 'wrap',
-        rowGap: ms(14),
+        rowGap: ms(5),
         paddingHorizontal: ms(8),
     },
     np_item: {
         width: '25%',
         alignItems: 'center',
-        paddingVertical: ms(2),
     },
     np_icon_container: {
         width: ms(52),
@@ -34,5 +33,11 @@ export const CategoryGridStyles = StyleSheet.create({
         fontSize: ms(10.5),
         lineHeight: ms(13),
         textAlign: 'center',
+    },
+    np_icon_text: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(22),
+        lineHeight: ms(27),
     },
 });

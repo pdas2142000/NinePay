@@ -9,7 +9,8 @@ import { CategoryGridStyles as styles } from './styles';
 export interface CategoryGridItem {
     id: number | string;
     title: string;
-    icon: React.ComponentType<any>;
+    icon?: React.ComponentType<any>;
+    iconText?: string;
     iconSize?: number;
     iconColor?: string;
 }
@@ -35,12 +36,18 @@ const CategoryGrid: React.FC<CategoryGridProps> = ({ data, onItemPress }) => {
                         onPress={() => onItemPress?.(item)}
                     >
                         <View style={styles.np_icon_container}>
-                            <Icon
-                                {...IconProps(item.iconSize ?? 25)}
-                                {...(item.iconColor
-                                    ? { fill: item.iconColor }
-                                    : {})}
-                            />
+                            {Icon ? (
+                                <Icon
+                                    {...IconProps(item.iconSize ?? 25)}
+                                    {...(item.iconColor
+                                        ? { fill: item.iconColor }
+                                        : {})}
+                                />
+                            ) : (
+                                <Text style={styles.np_icon_text}>
+                                    {item.iconText ?? 'I'}
+                                </Text>
+                            )}
                         </View>
                         <Text
                             numberOfLines={2}

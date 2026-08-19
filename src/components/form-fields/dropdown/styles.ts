@@ -6,7 +6,7 @@ import { colors, fonts, isTab, ms } from '@theme';
 
 export const DropdownFormStyles = StyleSheet.create({
     np_dropdown_form: {
-        marginBottom: ms(15),
+        // marginBottom: ms(15),
     },
     np_form_label: {
         color: colors.np_text,

@@ -7,6 +7,8 @@ import {
     createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
 import { NavigatorScreenParams } from '@react-navigation/native';
+import type { BbpsBillerResponse } from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/model/bbpsBiller.model';
+import type { BbpsFetchBillResponse } from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/model/bbpsFinalForm.model';
 
 // -----------------------------
 // Stack Param List & Navigation
@@ -35,6 +37,7 @@ export type ContentStackParamList = {
     BottomNavigation: NavigatorScreenParams<BottomTabParamList> | undefined;
     WorkInProgress: undefined;
     SetupYourWalletScreen: undefined;
+    AddBankAccountScreen: undefined;
     TransactionHistoryScreen: undefined;
     ThankYouScreen: {
         title?: string;
@@ -69,6 +72,24 @@ export type ContentStackParamList = {
     };
     WalletHistoryScreen: undefined;
     TopupListScreen: undefined;
+    SingleServiceScreen: {
+        serviceId: number | string;
+        displayName: string;
+    };
+    BbpsBillerScreen: {
+        subServiceId: number | string;
+        displayName: string;
+    };
+    BbpsFinalFormScreen: {
+        biller: BbpsBillerResponse;
+        displayName: string;
+    };
+    BbpsBillDetailsScreen: {
+        billFetchResponse: BbpsFetchBillResponse;
+        billerTimeoutMinutes: number;
+        billerName: string;
+        billerIcon: string | null;
+    };
 };
 
 export const Stack = createNativeStackNavigator<AuthStackParamList>();

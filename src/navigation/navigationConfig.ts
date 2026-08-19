@@ -16,6 +16,7 @@ import ContactUsScreen from '@features/retailer/stack-screen/contact-us-screen/v
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import NotificationScreen from '@features/retailer/stack-screen/notification-screen/view';
 import DetailsScreen from '@features/retailer/stack-screen/details-screen/view';
+import AddBankAccountScreen from '@features/retailer/stack-screen/add-bank-account-screen/view';
 
 //Distributor
 import DistributorHomeScreen from '@features/distributor/tab-screen/home-screen';
@@ -62,6 +63,10 @@ import TrackRequestSingleScreen from '@features/retailer/stack-screen/track-requ
 import TrackDetailsScreen from '@features/retailer/stack-screen/track-details-screen/view';
 import WalletHistoryScreen from '@features/retailer/stack-screen/wallet-history-screen/view';
 import TopupListScreen from '@features/retailer/stack-screen/topup-list-screen/view';
+import SingleServiceScreen from '@features/retailer/stack-screen/single-service-screen/view';
+import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/view';
+import BbpsFinalFormScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/view';
+import BbpsBillDetailsScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-bill-details-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -95,6 +100,7 @@ const MainStackScreens = [
     ['BottomNavigation', BottomNavigation],
     ['WorkInProgress', WorkInProgress],
     ['SetupYourWalletScreen', SetupYourWalletScreen],
+    ['AddBankAccountScreen', AddBankAccountScreen],
     ['ThankYouScreen', ThankYouScreen],
     ['HelpCenterScreen', HelpCenterScreen],
     ['AddMoneyOptionsScreen', AddMoneyOptionsScreen],
@@ -112,6 +118,10 @@ const MainStackScreens = [
     ['TransactionHistoryScreen', TransactionHistoryScreen],
     ['WalletHistoryScreen', WalletHistoryScreen],
     ['TopupListScreen', TopupListScreen],
+    ['SingleServiceScreen', SingleServiceScreen],
+    ['BbpsBillerScreen', BbpsBillerScreen],
+    ['BbpsFinalFormScreen', BbpsFinalFormScreen],
+    ['BbpsBillDetailsScreen', BbpsBillDetailsScreen],
 ] as const;
 
 /**

@@ -6,9 +6,9 @@ import { colors, fonts, ms } from '@theme';
 
 export const ActionListCardStyles = StyleSheet.create({
     container: {
-        minHeight: ms(72),
+        minHeight: ms(65),
         paddingHorizontal: ms(12),
-        paddingVertical: ms(11),
+        paddingVertical: ms(8),
         flexDirection: 'row',
         alignItems: 'center',
         gap: ms(11),

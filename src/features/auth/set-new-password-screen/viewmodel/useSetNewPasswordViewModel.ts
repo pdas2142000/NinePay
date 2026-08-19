@@ -97,7 +97,7 @@ const useSetNewPasswordViewModel = ({
                 setIsResendDisabled(true);
             },
             onError: (error) => {
-                handleApiError(error, showToast);
+                handleApiError(error, showToast, error?.message);
             },
         });
     };
@@ -119,9 +119,8 @@ const useSetNewPasswordViewModel = ({
                     'Your password has been updated successfully. Please log in again to continue.',
                 );
             },
-
             onError: (error) => {
-                handleApiError(error, showToast);
+                handleApiError(error, showToast, error?.message);
             },
         });
     };

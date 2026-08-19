@@ -20,7 +20,7 @@ const QuickWithdraw: React.FC<QuickWithdrawProps> = ({
                     style={styles.np_amountCard}
                     onPress={() => handleAmountSelect(item)}
                 >
-                    <Text style={styles.np_amountText}>â‚¹{item.amount}</Text>
+                    <Text style={styles.np_amountText}>{item.amount}</Text>
                 </Pressable>
             ))}
         </View>

@@ -60,11 +60,11 @@ const AppFooter: React.FC = () => {
                 <Text style={styles.np_support_text}>Made with love by</Text>
                 <Text style={styles.np_brand_text}>NinePay</Text>
             </View>
-            <View style={styles.np_refer_box}>
+            {/* <View style={styles.np_refer_box}>
                 <Text style={styles.np_refer_text}>
                     Refer & earn ₹150 Pay Voucher
                 </Text>
-            </View>
+            </View> */}
         </View>
     );
 };

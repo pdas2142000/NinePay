@@ -3,8 +3,8 @@ import { config } from '@core/config/config';
 
 const UAT_PORTS = {
     onboard: '8080',
-    // onboard: '8081',
     wallet: '8086',
+    bbps: '8088',
 };
 
 const isUat = DeviceInfo.getBundleId() === 'com.ninepayuat';

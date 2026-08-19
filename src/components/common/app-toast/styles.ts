@@ -11,7 +11,7 @@ import { colors, fonts, ms } from '@theme';
 export const AppToastStyles = StyleSheet.create({
     np_toast_container: {
         position: 'absolute',
-        top: ms(25),
+        top: ms(40),
         width: '100%',
         alignItems: 'center',
         zIndex: 9999,
@@ -27,7 +27,6 @@ export const AppToastStyles = StyleSheet.create({
         paddingVertical: ms(10),
         paddingHorizontal: ms(18),
         borderRadius: ms(100),
-        // backgroundColor: colors.np_black,
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
