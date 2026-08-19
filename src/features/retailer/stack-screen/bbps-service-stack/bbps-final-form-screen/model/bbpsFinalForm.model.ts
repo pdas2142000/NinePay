@@ -22,12 +22,32 @@ export interface BbpsMetadataJsonData {
 
 export interface BbpsMetadataBiller {
     billerId: string;
+    billerName?: string;
+    billerAliasName?: string;
+    billerCategory?: string;
+    billerStatus?: string;
+    billerAdhoc?: string | boolean | null;
+    billerFetchRequiremet?: string;
+    billerPaymentExactness?: string;
+    billerAmountOptions?: string;
+    supportPendingStatus?: string | boolean | null;
+    supportDeemed?: string | boolean | null;
+    billerTimeout?: string | null;
     billerInputParams?: {
         paramsList?: BbpsInputParam[];
+    };
+    billerPaymentModes?: {
+        paymentModeList?: BbpsPaymentMode[];
     };
     billerPaymentChannels?: {
         paymentChannelList?: BbpsPaymentChannel[];
     };
+}
+
+export interface BbpsPaymentMode {
+    maxAmount: string;
+    minAmount: string;
+    paymentModeName: string;
 }
 
 export interface BbpsPaymentChannel {
@@ -87,11 +107,11 @@ export interface BbpsFetchBillErrorInfo {
 export interface BbpsFetchedBill {
     amountOptions: BbpsBillAmountOptions | null;
     billAmount: string;
-    billDate: string;
-    billNumber: string;
-    billPeriod: string;
-    customerName: string;
-    dueDate: string;
+    billDate: string | null;
+    billNumber: string | null;
+    billPeriod: string | null;
+    customerName: string | null;
+    dueDate: string | null;
 }
 
 export interface BbpsBillAmountOptions {

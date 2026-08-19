@@ -13,6 +13,7 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
         flex: 1,
         paddingHorizontal: ms(16),
         paddingTop: ms(16),
+        paddingBottom: ms(20),
     },
     np_bharat_connect_logo: {
         width: ms(96),
@@ -206,6 +207,41 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
         color: '#FFD2D2',
         letterSpacing: 0,
     },
+    np_payment_notice: {
+        marginTop: ms(12),
+    },
+    np_amount_input_box: {
+        marginBottom: ms(12),
+    },
+    np_amount_input_label: {
+        marginBottom: ms(6),
+        color: colors.np_text + '99',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(11),
+    },
+    np_amount_input_row: {
+        minHeight: ms(48),
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingHorizontal: ms(12),
+        borderRadius: ms(13),
+        backgroundColor: colors.np_primary + '05',
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+    },
+    np_amount_input_currency: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_700,
+        fontSize: ms(16),
+    },
+    np_amount_input: {
+        flex: 1,
+        paddingVertical: ms(10),
+        paddingHorizontal: ms(7),
+        color: colors.np_text,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(15),
+    },
     np_section_card: {
         marginTop: ms(16),
         padding: ms(14),
@@ -307,5 +343,39 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
         fontFamily: fonts.Font_500,
         fontSize: ms(10),
         lineHeight: ms(14),
+    },
+    np_confirmation_content: {
+        gap: ms(14),
+        padding: ms(16),
+    },
+    np_confirmation_amount_box: {
+        alignItems: 'center',
+        padding: ms(18),
+        borderRadius: ms(16),
+        backgroundColor: colors.np_primary + '08',
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+    },
+    np_confirmation_label: {
+        color: colors.np_text + '80',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(11),
+    },
+    np_confirmation_amount: {
+        marginTop: ms(3),
+        color: colors.np_primary,
+        fontFamily: fonts.Font_700,
+        fontSize: ms(25),
+    },
+    np_confirmation_wallet_card: {
+        backgroundColor: colors.np_white,
+        borderColor: colors.np_primary + '12',
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.07)',
+    },
+    np_confirmation_wallet_amount: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_700,
+        fontSize: ms(15),
+        textAlign: 'right',
     },
 });

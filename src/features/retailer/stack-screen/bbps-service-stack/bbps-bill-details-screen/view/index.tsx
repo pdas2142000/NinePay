@@ -1,6 +1,6 @@
 /**React Imports */
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Text, TextInput, View } from 'react-native';
 
 /**Libraries */
 import LinearGradient from 'react-native-linear-gradient';
@@ -13,13 +13,14 @@ import AppFooter from '@comp/app-footer';
 import ImageBox from '@comp/image-box';
 import SectionHeader from '@comp/section-header';
 import Button from '@comp/button';
+import ActionModal from '@comp/action-modal';
+import NoticeCard from '@comp/notice-card';
 
 /**Icons */
 import CheckCircleIcon from '@svgs/check-circle.svg';
 import InfoIcon from '@svgs/info.svg';
-
-/**Context */
-import { useToast } from '@store/toast/toast.selector';
+import ShieldCheckIcon from '@svgs/shield-check-outline.svg';
+import WalletIcon from '@svgs/wallet.svg';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
@@ -30,20 +31,29 @@ import useBbpsBillDetailsViewModel from '../viewmodel/useBbpsBillDetailsViewMode
 
 const BbpsBillDetailsScreen: React.FC = () => {
     const insets = useSafeAreaInsets();
-    const { showToast } = useToast();
     const {
         scrollY,
         onScroll,
         scrollRef,
         billFetchResponse,
-        billerTimeoutMinutes,
         billerName,
         billerIcon,
         bill,
         billDetails,
         formattedAmount,
-        countdown,
-        isBillExpired,
+        amountLabel,
+        tagStatus,
+        formattedTopUpRange,
+        availableBalance,
+        canEditAmount,
+        paymentAmount,
+        setPaymentAmount,
+        paymentBlockReason,
+        isConfirmVisible,
+        setIsConfirmVisible,
+        isPaymentPending,
+        openPaymentConfirmation,
+        handleDummyPayment,
     } = useBbpsBillDetailsViewModel();
 
     const inputParams = billFetchResponse.inputParams?.input ?? [];
@@ -136,7 +146,7 @@ const BbpsBillDetailsScreen: React.FC = () => {
                             <View style={styles.np_amount_top_row}>
                                 <View style={styles.np_amount_copy}>
                                     <Text style={styles.np_amount_label}>
-                                        Total bill amount
+                                        {amountLabel}
                                     </Text>
                                     <Text style={styles.np_amount}>
                                         {formattedAmount}
@@ -166,23 +176,13 @@ const BbpsBillDetailsScreen: React.FC = () => {
                                 ) : (
                                     <View style={styles.np_customer_copy} />
                                 )}
-                                {billerTimeoutMinutes > 0 ? (
+                                {tagStatus ? (
                                     <View style={styles.np_timeout_badge}>
                                         <Text style={styles.np_timeout_label}>
-                                            {isBillExpired
-                                                ? 'BILL STATUS'
-                                                : 'EXPIRES IN'}
+                                            TAG STATUS
                                         </Text>
-                                        <Text
-                                            style={[
-                                                styles.np_timeout_text,
-                                                isBillExpired &&
-                                                    styles.np_timeout_expired,
-                                            ]}
-                                        >
-                                            {isBillExpired
-                                                ? 'Expired'
-                                                : countdown}
+                                        <Text style={styles.np_timeout_text}>
+                                            {tagStatus}
                                         </Text>
                                     </View>
                                 ) : null}
@@ -229,6 +229,79 @@ const BbpsBillDetailsScreen: React.FC = () => {
                             )}
                         </View>
                     ) : null}
+                    <View style={styles.np_section_card}>
+                        <SectionHeader
+                            title="Payment Summary"
+                            subtitle="Review the payment setup before continuing"
+                            style={styles.np_section_header}
+                        />
+                        {canEditAmount ? (
+                            <View style={styles.np_amount_input_box}>
+                                <Text style={styles.np_amount_input_label}>
+                                    Payment amount
+                                </Text>
+                                <View style={styles.np_amount_input_row}>
+                                    <Text
+                                        style={styles.np_amount_input_currency}
+                                    >
+                                        ₹
+                                    </Text>
+                                    <TextInput
+                                        value={paymentAmount}
+                                        onChangeText={setPaymentAmount}
+                                        keyboardType="decimal-pad"
+                                        placeholder="0.00"
+                                        placeholderTextColor={
+                                            colors.np_text + '4D'
+                                        }
+                                        style={styles.np_amount_input}
+                                        editable={!isPaymentPending}
+                                        maxLength={10}
+                                        accessibilityLabel="Payment amount"
+                                    />
+                                </View>
+                            </View>
+                        ) : null}
+                        {renderRows([
+                            {
+                                label: 'Payment source',
+                                value: 'NinePay Wallet',
+                            },
+                            ...(formattedTopUpRange
+                                ? [
+                                      {
+                                          label: 'Permitted range',
+                                          value: formattedTopUpRange,
+                                      },
+                                  ]
+                                : []),
+                        ])}
+                        <NoticeCard
+                            title={
+                                paymentBlockReason
+                                    ? 'Payment unavailable'
+                                    : 'Protected payment'
+                            }
+                            description={
+                                paymentBlockReason ??
+                                'The amount will be debited only after you confirm the payment.'
+                            }
+                            icon={
+                                paymentBlockReason ? (
+                                    <InfoIcon
+                                        {...IconProps(16)}
+                                        fill={colors.np_error}
+                                    />
+                                ) : (
+                                    <ShieldCheckIcon
+                                        {...IconProps(16)}
+                                        fill={colors.np_primary}
+                                    />
+                                )
+                            }
+                            style={styles.np_payment_notice}
+                        />
+                    </View>
                     <View style={styles.np_reference_box}>
                         <Text style={styles.np_reference_label}>
                             Request ID
@@ -251,23 +324,76 @@ const BbpsBillDetailsScreen: React.FC = () => {
                         <InfoIcon {...IconProps(13)} fill={colors.np_primary} />
                     </View>
                     <Text style={styles.np_footer_info_text}>
-                        Verify the bill details before continuing. The fetched
-                        bill is valid until the timer expires.
+                        Verify the bill details before continuing. Do not retry
+                        a payment while its status is being confirmed.
                     </Text>
                 </View>
                 <Button
-                    title={
-                        isBillExpired
-                            ? 'Bill Expired'
-                            : `Proceed to Pay ${formattedAmount}`
-                    }
-                    onPress={() =>
-                        showToast('info', 'Payment flow is coming next.')
-                    }
-                    disabled={isBillExpired}
+                    title={`Proceed to Pay ${formattedAmount}`}
+                    onPress={openPaymentConfirmation}
+                    disabled={Boolean(paymentBlockReason)}
                     topMargin={0}
                 />
             </View>
+            <ActionModal
+                isModalVisible={isConfirmVisible}
+                setIsModalVisible={setIsConfirmVisible}
+                header="Confirm BBPS Payment"
+                onCloseModal={() => setIsConfirmVisible(false)}
+            >
+                <View style={styles.np_confirmation_content}>
+                    <View style={styles.np_confirmation_amount_box}>
+                        <Text style={styles.np_confirmation_label}>
+                            Total payable
+                        </Text>
+                        <Text style={styles.np_confirmation_amount}>
+                            {formattedAmount}
+                        </Text>
+                    </View>
+                    {renderRows([
+                        { label: 'Biller', value: billerName },
+                        {
+                            label: 'Payment source',
+                            value: 'NinePay Wallet',
+                        },
+                    ])}
+                    <NoticeCard
+                        title="Payment API pending"
+                        description="This confirmation is currently a safe dummy handoff. No wallet amount will be debited."
+                        icon={
+                            <InfoIcon
+                                {...IconProps(16)}
+                                fill={colors.np_orange}
+                            />
+                        }
+                    />
+                    <ActionListCard
+                        title="NinePay Wallet"
+                        subtitle="Available balance"
+                        style={styles.np_confirmation_wallet_card}
+                        leading={
+                            <WalletIcon
+                                {...IconProps(20)}
+                                fill={colors.np_primary}
+                            />
+                        }
+                        trailing={
+                            <Text
+                                style={styles.np_confirmation_wallet_amount}
+                            >
+                                {availableBalance}
+                            </Text>
+                        }
+                    />
+                    <Button
+                        title="Confirm Payment"
+                        onPress={handleDummyPayment}
+                        loading={isPaymentPending}
+                        disabled={isPaymentPending}
+                        topMargin={0}
+                    />
+                </View>
+            </ActionModal>
         </>
     );
 };

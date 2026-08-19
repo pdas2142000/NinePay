@@ -125,7 +125,7 @@ const useBbpsFinalFormViewModel = () => {
                 showToast('success', 'Bill fetched successfully.');
                 navigate('BbpsBillDetailsScreen', {
                     billFetchResponse: response,
-                    billerTimeoutMinutes: biller.billerTimeoutMinutes,
+                    billerMetadata: metadataBiller,
                     billerName: biller.billerName,
                     billerIcon: biller.billerIcon,
                 });
