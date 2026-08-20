@@ -344,38 +344,4 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
         fontSize: ms(10),
         lineHeight: ms(14),
     },
-    np_confirmation_content: {
-        gap: ms(14),
-        padding: ms(16),
-    },
-    np_confirmation_amount_box: {
-        alignItems: 'center',
-        padding: ms(18),
-        borderRadius: ms(16),
-        backgroundColor: colors.np_primary + '08',
-        borderWidth: 1,
-        borderColor: colors.np_primary + '12',
-    },
-    np_confirmation_label: {
-        color: colors.np_text + '80',
-        fontFamily: fonts.Font_500,
-        fontSize: ms(11),
-    },
-    np_confirmation_amount: {
-        marginTop: ms(3),
-        color: colors.np_primary,
-        fontFamily: fonts.Font_700,
-        fontSize: ms(25),
-    },
-    np_confirmation_wallet_card: {
-        backgroundColor: colors.np_white,
-        borderColor: colors.np_primary + '12',
-        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.07)',
-    },
-    np_confirmation_wallet_amount: {
-        color: colors.np_primary,
-        fontFamily: fonts.Font_700,
-        fontSize: ms(15),
-        textAlign: 'right',
-    },
 });

@@ -21,7 +21,6 @@ const BbpsFinalFormScreen: React.FC = () => {
         onScroll,
         scrollRef,
         biller,
-        displayName,
         inputParams,
         isMobileChannelSupported,
         control,
@@ -33,7 +32,7 @@ const BbpsFinalFormScreen: React.FC = () => {
 
     return (
         <ContentLayout
-            screenName={`Fetch ${displayName} Bill`}
+            screenName={`Fetch Bill`}
             isScreenBack
             scrollY={scrollY}
             onScroll={onScroll}

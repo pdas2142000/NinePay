@@ -36,7 +36,7 @@ type BbpsFinalFormRoute = RouteProp<
 const useBbpsFinalFormViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { biller, displayName } = useRoute<BbpsFinalFormRoute>().params;
-    const { userId } = useAuth();
+    const { userId, phone_number, extractUserData } = useAuth();
     const { showToast } = useToast();
 
     const {
@@ -97,10 +97,14 @@ const useBbpsFinalFormViewModel = () => {
         if (!isMobileChannelSupported) return;
 
         const ip = await DeviceInfo.getIpAddress().catch(() => '');
+        const customerMobile = String(phone_number ?? '')
+            .replace(/\D/g, '')
+            .slice(-10);
+        const customerEmail = extractUserData()?.email ?? '';
 
         const payload: BbpsFetchBillPayload = {
             billerId: biller.providerBillerId,
-            customerMobile: '7207055501',
+            customerMobile,
             device: {
                 initChannel: 'AGT',
                 ip,
@@ -119,7 +123,11 @@ const useBbpsFinalFormViewModel = () => {
                     response.responseCode !== '000' ||
                     !response.billerResponse
                 ) {
-                    showToast('error', 'Unable to fetch bill details.');
+                    showToast(
+                        'error',
+                        response.errorInfo?.errorMessage ??
+                            'Unable to fetch bill details. Please try again.',
+                    );
                     return;
                 }
                 showToast('success', 'Bill fetched successfully.');
@@ -128,6 +136,8 @@ const useBbpsFinalFormViewModel = () => {
                     billerMetadata: metadataBiller,
                     billerName: biller.billerName,
                     billerIcon: biller.billerIcon,
+                    customerMobile,
+                    customerEmail,
                 });
             },
             onError: (error) => {

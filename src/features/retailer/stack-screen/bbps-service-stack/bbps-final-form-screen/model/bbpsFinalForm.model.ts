@@ -99,9 +99,9 @@ export interface BbpsFetchBillResponse {
 }
 
 export interface BbpsFetchBillErrorInfo {
-    errorCode: string;
-    errorMessage: string;
-    error: string;
+    errorCode: string | null;
+    errorMessage: string | null;
+    error: string | null;
 }
 
 export interface BbpsFetchedBill {

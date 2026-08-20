@@ -1,10 +1,13 @@
 /**Icons */
-import EnquiryIcon from '@svgs/enquiry.svg';
-import GasIcon from '@svgs/gas.svg';
-import PhoneIcon from '@svgs/phone.svg';
-import WaterIcon from '@svgs/water.svg';
-import ElectricityIcon from '@svgs/electricity.svg';
-import FastagIcon from '@svgs/fastag.svg';
+import EnquiryIcon from '@svgs/sub-services/enquiry.svg';
+import GasIcon from '@svgs/sub-services/gas.svg';
+import PhoneIcon from '@svgs/sub-services/phone.svg';
+import WaterIcon from '@svgs/sub-services/water.svg';
+import ElectricityIcon from '@svgs/sub-services/electricity.svg';
+import FastagIcon from '@svgs/sub-services/fastag.svg';
+import BroadbandIcon from '@svgs/sub-services/broadband.svg';
+import InsuranceIcon from '@svgs/sub-services/insurance.svg';
+import LoanIcon from '@svgs/sub-services/loan.svg';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
@@ -47,6 +50,21 @@ const iconRegistry: Record<string, SubServiceIcon> = {
     FASTAG: {
         icon: FastagIcon,
         iconSize: 40,
+    },
+    BROADBAND_POSTPAID: {
+        icon: BroadbandIcon,
+        iconSize: 20,
+        iconColor: colors.np_primary,
+    },
+    INSURANCE: {
+        icon: InsuranceIcon,
+        iconSize: 17,
+        iconColor: colors.np_primary,
+    },
+    LOAN_REPAYMENT: {
+        icon: LoanIcon,
+        iconSize: 17,
+        iconColor: colors.np_primary,
     },
 };
 

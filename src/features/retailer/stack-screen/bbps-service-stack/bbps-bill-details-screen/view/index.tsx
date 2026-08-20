@@ -9,18 +9,17 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 /**Components */
 import { ContentLayout } from '@layout';
 import ActionListCard from '@comp/action-list-card';
+import ActionModal from '@comp/action-modal';
 import AppFooter from '@comp/app-footer';
 import ImageBox from '@comp/image-box';
 import SectionHeader from '@comp/section-header';
 import Button from '@comp/button';
-import ActionModal from '@comp/action-modal';
 import NoticeCard from '@comp/notice-card';
 
 /**Icons */
 import CheckCircleIcon from '@svgs/check-circle.svg';
 import InfoIcon from '@svgs/info.svg';
 import ShieldCheckIcon from '@svgs/shield-check-outline.svg';
-import WalletIcon from '@svgs/wallet.svg';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
@@ -28,6 +27,7 @@ import { BbpsBillDetailsScreenStyles as styles } from './styles';
 
 /**Local Imports */
 import useBbpsBillDetailsViewModel from '../viewmodel/useBbpsBillDetailsViewModel';
+import ActionInfo from './action-info';
 
 const BbpsBillDetailsScreen: React.FC = () => {
     const insets = useSafeAreaInsets();
@@ -51,9 +51,9 @@ const BbpsBillDetailsScreen: React.FC = () => {
         paymentBlockReason,
         isConfirmVisible,
         setIsConfirmVisible,
-        isPaymentPending,
         openPaymentConfirmation,
-        handleDummyPayment,
+        handlePayment,
+        isPaymentPending,
     } = useBbpsBillDetailsViewModel();
 
     const inputParams = billFetchResponse.inputParams?.input ?? [];
@@ -341,58 +341,13 @@ const BbpsBillDetailsScreen: React.FC = () => {
                 header="Confirm BBPS Payment"
                 onCloseModal={() => setIsConfirmVisible(false)}
             >
-                <View style={styles.np_confirmation_content}>
-                    <View style={styles.np_confirmation_amount_box}>
-                        <Text style={styles.np_confirmation_label}>
-                            Total payable
-                        </Text>
-                        <Text style={styles.np_confirmation_amount}>
-                            {formattedAmount}
-                        </Text>
-                    </View>
-                    {renderRows([
-                        { label: 'Biller', value: billerName },
-                        {
-                            label: 'Payment source',
-                            value: 'NinePay Wallet',
-                        },
-                    ])}
-                    <NoticeCard
-                        title="Payment API pending"
-                        description="This confirmation is currently a safe dummy handoff. No wallet amount will be debited."
-                        icon={
-                            <InfoIcon
-                                {...IconProps(16)}
-                                fill={colors.np_orange}
-                            />
-                        }
-                    />
-                    <ActionListCard
-                        title="NinePay Wallet"
-                        subtitle="Available balance"
-                        style={styles.np_confirmation_wallet_card}
-                        leading={
-                            <WalletIcon
-                                {...IconProps(20)}
-                                fill={colors.np_primary}
-                            />
-                        }
-                        trailing={
-                            <Text
-                                style={styles.np_confirmation_wallet_amount}
-                            >
-                                {availableBalance}
-                            </Text>
-                        }
-                    />
-                    <Button
-                        title="Confirm Payment"
-                        onPress={handleDummyPayment}
-                        loading={isPaymentPending}
-                        disabled={isPaymentPending}
-                        topMargin={0}
-                    />
-                </View>
+                <ActionInfo
+                    formattedAmount={formattedAmount}
+                    billerName={billerName}
+                    availableBalance={availableBalance}
+                    onConfirm={handlePayment}
+                    isPaymentPending={isPaymentPending}
+                />
             </ActionModal>
         </>
     );

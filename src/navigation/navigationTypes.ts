@@ -92,6 +92,8 @@ export type ContentStackParamList = {
         billerMetadata: BbpsMetadataBiller;
         billerName: string;
         billerIcon: string | null;
+        customerMobile: string;
+        customerEmail: string;
     };
 };
 

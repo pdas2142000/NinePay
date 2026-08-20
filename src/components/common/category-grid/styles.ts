@@ -14,6 +14,7 @@ export const CategoryGridStyles = StyleSheet.create({
     np_item: {
         width: '25%',
         alignItems: 'center',
+        marginBottom: ms(5),
     },
     np_icon_container: {
         width: ms(52),

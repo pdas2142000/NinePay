@@ -5,6 +5,7 @@ import { useScrollHandler } from '@hooks';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import dayjs from 'dayjs';
 import { useMemo, useRef, useState } from 'react';
+import DeviceInfo from 'react-native-device-info';
 
 /**Types */
 import type { ContentStackParamList } from '@navigation/navigationTypes';
@@ -12,6 +13,14 @@ import type { ContentStackParamList } from '@navigation/navigationTypes';
 /**Context */
 import { useToast } from '@store/toast/toast.selector';
 import { useWallet } from '@store/wallet/wallet.selector';
+import { useAuth } from '@store/auth-session/authSession.selector';
+
+/**Utils */
+import { handleApiError } from '@utils';
+
+/**Local Imports */
+import { usePayBbpsBill } from '../api/bbpsBillDetails.query';
+import type { BbpsBillPaymentRequestDto } from '../model/bbpsBillDetails.dto';
 
 type BbpsBillDetailsRoute = RouteProp<
     ContentStackParamList,
@@ -40,20 +49,31 @@ const isTrue = (value: string | boolean | null | undefined) =>
 const normalizeLabel = (value: string) =>
     value.toLowerCase().replace(/[^a-z0-9]/g, '');
 
+const createTransactionRef = () => `BBPS${dayjs().format('YYYYMMDDHHmmssSSS')}`;
+
+const DUMMY_IMEI = '490154203237518';
+
 const useBbpsBillDetailsViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { showToast } = useToast();
     const { walletDetails } = useWallet();
-    const { billFetchResponse, billerMetadata, billerName, billerIcon } =
-        useRoute<BbpsBillDetailsRoute>().params;
+    const { extractUserData } = useAuth();
+    const {
+        billFetchResponse,
+        billerMetadata,
+        billerName,
+        billerIcon,
+        customerMobile,
+    } = useRoute<BbpsBillDetailsRoute>().params;
     const bill = billFetchResponse.billerResponse;
     const fetchedAmountInPaise = parsePaise(bill?.billAmount);
     const fetchedAmountInRupees = (fetchedAmountInPaise ?? 0) / 100;
     const [isConfirmVisible, setIsConfirmVisible] = useState(false);
-    const [isPaymentPending, setIsPaymentPending] = useState(false);
     const [paymentAmount, setPaymentAmount] = useState(() =>
         String(fetchedAmountInRupees || ''),
     );
+    const { mutateAsync: payBill, isPending: isPaymentPending } =
+        usePayBbpsBill();
     const paymentGuardRef = useRef(false);
 
     const billDetails = [
@@ -103,10 +123,8 @@ const useBbpsBillDetailsViewModel = () => {
     const selectedPaymentMode =
         paymentModes.find(
             ({ paymentModeName }) => paymentModeName.toUpperCase() === 'CASH',
-        )?.paymentModeName ??
-        paymentModes[0]?.paymentModeName ??
-        null;
-    const supportsAgentChannel =
+        )?.paymentModeName ?? null;
+    const supportsPaymentChannel =
         billerMetadata.billerPaymentChannels?.paymentChannelList?.some(
             ({ paymentChannelName }) =>
                 paymentChannelName.toUpperCase() === 'AGT',
@@ -174,14 +192,17 @@ const useBbpsBillDetailsViewModel = () => {
         }
         if (amountValidationError) return amountValidationError;
         if (!isBillerActive) return 'This biller is currently unavailable.';
-        if (!supportsAgentChannel) {
-            return 'This biller does not support the agent payment channel.';
+        if (!supportsPaymentChannel) {
+            return 'This biller does not support the mobile payment channel.';
         }
         if (!isTagActive) {
             return `Payment is unavailable because the tag status is ${tagStatus}.`;
         }
         if (!selectedPaymentMode) {
             return 'No supported payment mode is available for this biller.';
+        }
+        if (!/^\d{10}$/.test(customerMobile)) {
+            return 'A valid customer mobile number is required for payment.';
         }
         if (!hasEnoughBalance) {
             return 'Your NinePay wallet balance is insufficient for this payment.';
@@ -195,8 +216,9 @@ const useBbpsBillDetailsViewModel = () => {
         isBillerActive,
         isTagActive,
         selectedPaymentMode,
-        supportsAgentChannel,
+        supportsPaymentChannel,
         tagStatus,
+        customerMobile,
     ]);
 
     const openPaymentConfirmation = () => {
@@ -207,24 +229,95 @@ const useBbpsBillDetailsViewModel = () => {
         setIsConfirmVisible(true);
     };
 
-    const handleDummyPayment = async () => {
-        if (paymentGuardRef.current || paymentBlockReason) return;
+    const buildPaymentPayload =
+        async (): Promise<BbpsBillPaymentRequestDto> => {
+            const transactionRef = createTransactionRef();
+            const [ip, mac] = await Promise.all([
+                DeviceInfo.getIpAddress().catch(() => ''),
+                DeviceInfo.getMacAddress().catch(() => ''),
+            ]);
+            const authenticatedUser = extractUserData();
+
+            return {
+                transactionRef,
+                requestId: billFetchResponse.requestId,
+                billerId: billerMetadata.billerId,
+                customerMobile,
+                customerEmail: authenticatedUser?.email ?? '',
+                device: {
+                    app: 'NINEPAY',
+                    imei: DUMMY_IMEI,
+                    initChannel: 'AGT',
+                    ip,
+                    os: DeviceInfo.getSystemName().toLowerCase(),
+                    mac,
+                },
+                inputParams: billFetchResponse.inputParams?.input ?? [],
+                billerResponse: {
+                    amountOptions: bill?.amountOptions?.option ?? [],
+                    billAmount: bill?.billAmount ?? '',
+                    billDate: bill?.billDate ?? '',
+                    billNumber: bill?.billNumber ?? '',
+                    billPeriod: bill?.billPeriod ?? '',
+                    customerName: bill?.customerName ?? '',
+                    dueDate: bill?.dueDate ?? '',
+                },
+                additionalInfo: billFetchResponse.additionalInfo?.info ?? [],
+                billerAdhoc: acceptsAdhocAmount,
+                amountPaise: Math.round(amountInRupees * 100),
+                customerConvenienceFee: 0,
+                ccf1Fee: 0,
+                currency: '356',
+                paymentMode: selectedPaymentMode ?? 'CASH',
+                paymentChannel: 'AGT',
+                paymentRefId: transactionRef,
+                paymentAccountInfo: customerMobile,
+                remitterName:
+                    authenticatedUser?.name ?? bill?.customerName ?? 'Customer',
+                customerConsent: true,
+                quickPay: false,
+                splitPay: false,
+                amountTags: [],
+                paymentInfo: [],
+            };
+        };
+
+    const handlePayment = async () => {
+        if (paymentGuardRef.current || isPaymentPending) return;
+        if (paymentBlockReason) {
+            showToast('error', paymentBlockReason);
+            return;
+        }
 
         paymentGuardRef.current = true;
-        setIsPaymentPending(true);
 
         try {
-            await new Promise<void>((resolve) =>
-                setTimeout(() => resolve(), 700),
-            );
+            const response = await payBill(await buildPaymentPayload());
+
+            if (response.responseCode !== '000') {
+                showToast(
+                    'error',
+                    response.errorInfo?.errorMessage ||
+                        response.responseReason ||
+                        'BBPS payment could not be completed.',
+                );
+                return;
+            }
+
             setIsConfirmVisible(false);
             showToast(
-                'info',
-                'Payment API is not connected yet. No wallet amount was debited.',
+                'success',
+                response.responseReason ||
+                    'BBPS payment completed successfully.',
+            );
+        } catch (error) {
+            handleApiError(
+                error,
+                showToast,
+                'Unable to complete the BBPS payment. Please try again.',
             );
         } finally {
             paymentGuardRef.current = false;
-            setIsPaymentPending(false);
         }
     };
 
@@ -244,7 +337,10 @@ const useBbpsBillDetailsViewModel = () => {
         amountLabel: 'Payable amount',
         tagStatus,
         formattedTopUpRange,
+        selectedPaymentMode,
         availableBalance: formatRupees(availableBalance),
+        // acceptsAdhocAmount,
+        // paymentExactness,
         canEditAmount,
         paymentAmount,
         setPaymentAmount: (value: string) =>
@@ -252,9 +348,9 @@ const useBbpsBillDetailsViewModel = () => {
         paymentBlockReason,
         isConfirmVisible,
         setIsConfirmVisible,
-        isPaymentPending,
         openPaymentConfirmation,
-        handleDummyPayment,
+        handlePayment,
+        isPaymentPending,
     };
 };
 
