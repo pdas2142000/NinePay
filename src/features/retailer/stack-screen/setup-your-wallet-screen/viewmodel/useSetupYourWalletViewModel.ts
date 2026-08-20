@@ -48,7 +48,6 @@ const useSetupYourWalletViewModel = () => {
     const [isAddressLoading, setIsAddressLoading] = useState<boolean>(false);
     const [isActive, setIsActive] = useState<boolean>(false);
     const [isGstModal, setIsGstModal] = useState<boolean>(false);
-    const [isCorrectAddress, setIsCorrectAddress] = useState<boolean>(false);
     const [modalType, setModalType] = useState<string | null>(null);
     const { userId } = useAuth();
     const { showToast } = useToast();
@@ -116,8 +115,8 @@ const useSetupYourWalletViewModel = () => {
             return;
         }
 
-        const isValid = await trigger('gstin');
-        if (!isValid) {
+        const isValidGst = await trigger('gstin');
+        if (!isValidGst) {
             return;
         }
 
@@ -165,6 +164,29 @@ const useSetupYourWalletViewModel = () => {
         if (!value) {
             setGst(null);
             setValue('gstin', null, { shouldValidate: true });
+        }
+    };
+
+    const handleOpenGstModal = async () => {
+        const areDetailsValid = await trigger([
+            'business_name',
+            'business_address',
+            'trade_license_number',
+            'district',
+            'state',
+            'city',
+            'pincode',
+            'bank_account_number',
+            'bank_name',
+            'ifsc_code',
+            'bank_branch_name',
+            'bank_branch_city',
+            'bank_branch_address',
+            'bank_account_name',
+        ]);
+
+        if (areDetailsValid) {
+            setIsGstModal(true);
         }
     };
 
@@ -230,7 +252,7 @@ const useSetupYourWalletViewModel = () => {
         },
         {
             label: 'Bank Account Number',
-            value: data?.bank_account_name || '---',
+            value: data?.bank_account_number || '---',
         },
         {
             label: 'IFSC Code',
@@ -246,7 +268,7 @@ const useSetupYourWalletViewModel = () => {
         },
         {
             label: 'Bank Branch Address',
-            value: data?.bank_account_name || '---',
+            value: data?.bank_branch_address || '---',
         },
         {
             label: 'Shop Address',
@@ -315,8 +337,8 @@ const useSetupYourWalletViewModel = () => {
                     ...(isActive &&
                         isGstVerified &&
                         verifiedGst?.gstin && {
-                            gstNumber: verifiedGst.gstin,
-                        }),
+                        gstNumber: verifiedGst.gstin,
+                    }),
                     district: data?.district || '',
                     pincode: data?.pincode || '',
                     state: data?.state || '',
@@ -357,7 +379,6 @@ const useSetupYourWalletViewModel = () => {
         setValue('bank_branch_city', 'Kolkata');
         setValue('bank_branch_name', 'Park Street');
         setValue('city', 'Kolkata');
-        // setValue('gstin', '27ABCDE1234F1Z5');
         setValue('district', 'Kolkata');
         setValue('state', 'West Bengal');
         setValue('trade_license_number', 'TL7026KOL4456');
@@ -483,12 +504,18 @@ const useSetupYourWalletViewModel = () => {
      */
     useFocusEffect(
         useCallback(() => {
-            const shouldFetchLocation = !currentAddress && !WalletSubmissionId;
+            const shouldFetchLocation =
+                isBankVerified && !currentAddress && !WalletSubmissionId;
 
             if (shouldFetchLocation) {
                 fetchLocation();
             }
-        }, [fetchLocation, WalletSubmissionId, currentAddress]),
+        }, [
+            fetchLocation,
+            WalletSubmissionId,
+            currentAddress,
+            isBankVerified,
+        ]),
     );
 
     /**
@@ -505,20 +532,18 @@ const useSetupYourWalletViewModel = () => {
         isWalletFormFill,
         headerContent,
         openModal,
-        watch,
         gstin,
         scrollRef,
         isAddressLoading,
         currentAddress,
         isActive,
         handleGstToggle,
+        handleOpenGstModal,
         handleGstVerify,
         isGstVerified,
         isGstVerificationPending,
         isGstModal,
         setIsGstModal,
-        isCorrectAddress,
-        setIsCorrectAddress,
         scrollY,
         onScroll,
         isPending,

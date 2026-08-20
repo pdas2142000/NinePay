@@ -38,7 +38,7 @@ const useWalletViewModel = (
     /**hooks */
     const { invalidate } = useInvalidateQueries();
 
-    const { mutate: UploadWalletDocument } = useSetUpWalletDocuments();
+    const { mutateAsync: uploadWalletDocument } = useSetUpWalletDocuments();
 
     /**
      * Form Handler
@@ -81,31 +81,19 @@ const useWalletViewModel = (
              * API CALL
              */
 
-            await UploadWalletDocument(
-                {
-                    data: formData,
-                    userId: userId || '',
-                    walletSubmissionId: WalletSubmissionId || '',
-                },
-                {
-                    onSuccess: () => {
-                        setUploadedDocuments((prev) => ({
-                            ...prev,
-                            [fieldName]: true,
-                        }));
-                        showToast('success', 'Document uploaded successfully');
-                    },
-                    onError: (err) => {
-                        handleApiError(err, showToast);
-                    },
-                },
-            );
+            await uploadWalletDocument({
+                data: formData,
+                userId: userId || '',
+                walletSubmissionId: WalletSubmissionId || '',
+            });
 
-            await new Promise<void>((resolve) => setTimeout(resolve, 2000));
+            setUploadedDocuments((prev) => ({
+                ...prev,
+                [fieldName]: true,
+            }));
+            showToast('success', 'Document uploaded successfully');
         } catch (error) {
-            console.log(error);
-
-            showToast('error', 'Something went wrong');
+            handleApiError(error, showToast, 'Document upload failed');
         } finally {
             setUploadingDocument(null);
         }

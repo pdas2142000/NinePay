@@ -1,6 +1,6 @@
 /**React Imports */
-import { ActivityIndicator, Text, View } from 'react-native';
 import React from 'react';
+import { ActivityIndicator, Text, View } from 'react-native';
 
 /**Local Import */
 import {
@@ -10,22 +10,21 @@ import {
 } from '../builder/business-details.builder';
 
 /**Components */
+import Button from '@comp/button';
 import { InputForm } from '@formFields';
+import ActionModal from '@comp/action-modal';
 import ToggleSwitch from '@comp/toggle-switch';
+import SectionHeader from '@comp/section-header';
 
 /**Styles */
-import { SetupYourWalletStyles as styles } from './styles';
 import { colors, IconProps, ms } from '@theme';
-
-// import InfoBanner from '@comp/info-banner';
-import Button from '@comp/button';
-import ActionModal from '@comp/action-modal';
-import SectionHeader from '@comp/section-header';
+import { SetupYourWalletStyles as styles } from './styles';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
-import WalletIcon from '@svgs/wallet.svg';
 import VerifyBank from './VerifyBank';
+import WalletIcon from '@svgs/wallet.svg';
+import VerifyCheckIcon from '@svgs/verify-check.svg';
 import ActionListCard from '@comp/action-list-card';
 
 /**Main Export */
@@ -47,115 +46,136 @@ const SetupYourWalletForm: React.FC<any> = ({
     isGstVerificationPending,
     isGstModal,
     setIsGstModal,
-    isCorrectAddress,
-    setIsCorrectAddress,
     isPending,
     modalType,
     isBankVerified,
 }) => {
     return (
         <View style={styles.np_form_container}>
-            <View style={styles.np_note_container}>
-                <View style={styles.np_info_container}>
-                    <InfoIcon {...IconProps(13)} fill={colors.np_primary} />
-                    <Text
-                        style={[
-                            styles.np_toggle_text,
-                            { marginTop: ms(-2), lineHeight: ms(17) },
-                        ]}
-                    >
-                        All fields marked with (*) are mandatory and must be
-                        completed.
-                    </Text>
-                </View>
-                <View style={styles.np_info_container}>
-                    <InfoIcon {...IconProps(13)} fill={colors.np_primary} />
-                    <Text
-                        style={[
-                            styles.np_toggle_text,
-                            { marginTop: ms(-2), lineHeight: ms(17) },
-                        ]}
-                    >
-                        Please make sure the address below matches your shopâ€™s
-                        current location.
-                    </Text>
-                </View>
-            </View>
-            <SectionHeader
-                title="Confirm Location"
-                subtitle="Verify your current business address"
-                style={styles.np_section_heading}
-            />
-            <View style={styles.np_toggle_container}>
-                {isAddressLoading ? (
-                    <View style={styles.np_loading_address}>
-                        <ActivityIndicator
-                            size={ms(15)}
-                            color={colors.np_orange}
-                        />
-                        <Text style={styles.np_toggle_text}>
-                            Fetching location...
-                        </Text>
-                    </View>
-                ) : (
-                    <Text style={styles.np_toggle_text}>{currentAddress}</Text>
-                )}
-                {!isAddressLoading && (
-                    <ToggleSwitch
-                        {...{
-                            isActive: isCorrectAddress,
-                            onToggle: setIsCorrectAddress,
-                            nagativeText: 'No',
-                            positiveText: 'Yes',
-                            toggleColor: colors.np_primary,
-                        }}
-                    />
-                )}
-            </View>
             <ActionListCard
-                title="Verify your bank account details"
+                title={
+                    isBankVerified
+                        ? 'Bank account verified'
+                        : 'Verify your bank account details'
+                }
+                subtitle={
+                    isBankVerified
+                        ? 'Tap to review or change your bank account.'
+                        : 'Verify your bank account to continue.'
+                }
                 onPress={() => openModal(undefined, 'BANK_VERIFY')}
-                accessibilityLabel="Verify your bank account details"
+                accessibilityLabel={
+                    isBankVerified
+                        ? 'Review or change your verified bank account'
+                        : 'Verify your bank account details'
+                }
                 leading={
                     <WalletIcon {...IconProps(19)} fill={colors.np_primary} />
                 }
+                titleAccessory={
+                    isBankVerified ? (
+                        <VerifyCheckIcon
+                            {...IconProps(18)}
+                            fill={colors.np_green}
+                        />
+                    ) : undefined
+                }
+                highlighted={isBankVerified}
                 showChevron
             />
-            <SectionHeader
-                title="Business Details"
-                subtitle="Tell us about your business"
-                style={styles.np_section_heading}
-            />
-            <View style={styles.np_input_container}>
-                {BusinessAccountDetailsBuilder(control, isBankVerified).map((item, index) => {
-                    if (item.type === 'text') {
-                        return <InputForm {...item} key={index} />;
-                    }
-                })}
-            </View>
-            <SectionHeader
-                title="Business Address"
-                subtitle="Enter the registered business location"
-                style={styles.np_section_heading}
-            />
-            <View style={styles.np_input_container}>
-                {BusinessAddressDetailsBuilder(control).map((item, index) => {
-                    if (item.type === 'text') {
-                        return <InputForm {...item} key={index} />;
-                    }
-                })}
-            </View>
-
-            <Button
-                {...{
-                    title: 'Next',
-                    // Validate the business and bank fields before moving to
-                    // the GST step.
-                    onPress: handleSubmit(() => setIsGstModal(true)),
-                    loading: false,
-                    disabled: !isCorrectAddress,
-                }}
-            />
+            {isBankVerified && (
+                <>
+                    <View style={styles.np_note_container}>
+                        <View style={styles.np_info_container}>
+                            <InfoIcon
+                                {...IconProps(13)}
+                                fill={colors.np_primary}
+                            />
+                            <Text
+                                style={[
+                                    styles.np_toggle_text,
+                                    {
+                                        marginTop: ms(-2),
+                                        lineHeight: ms(17),
+                                    },
+                                ]}
+                            >
+                                All fields marked with (
+                                <Text style={{ color: colors.np_error }}>
+                                    *
+                                </Text>
+                                ) are mandatory and must be completed.
+                            </Text>
+                        </View>
+                        <View style={styles.np_info_container}>
+                            <InfoIcon
+                                {...IconProps(13)}
+                                fill={colors.np_primary}
+                            />
+                            <Text
+                                style={[
+                                    styles.np_toggle_text,
+                                    {
+                                        marginTop: ms(-2),
+                                        lineHeight: ms(17),
+                                    },
+                                ]}
+                            >
+                                Please make sure the address below matches your
+                                shop's current location.
+                            </Text>
+                        </View>
+                    </View>
+                    <View style={styles.np_toggle_container}>
+                        {isAddressLoading ? (
+                            <View style={styles.np_loading_address}>
+                                <ActivityIndicator
+                                    size={ms(15)}
+                                    color={colors.np_orange}
+                                />
+                                <Text style={styles.np_toggle_text}>
+                                    Fetching location...
+                                </Text>
+                            </View>
+                        ) : (
+                            <Text style={styles.np_toggle_text}>
+                                {currentAddress}
+                            </Text>
+                        )}
+                    </View>
+                    <SectionHeader
+                        title="Banking Details"
+                        subtitle="Add your bank details for seamless payouts and refunds."
+                        style={styles.np_section_heading}
+                    />
+                    <View style={styles.np_input_container}>
+                        {BusinessAccountDetailsBuilder(
+                            control,
+                            isBankVerified,
+                        ).map((item, index) => {
+                            if (item.type === 'text') {
+                                return <InputForm {...item} key={index} />;
+                            }
+                            return null;
+                        })}
+                    </View>
+                    <SectionHeader
+                        title="Business Information"
+                        subtitle="Enter your registered business details to complete setup."
+                        style={styles.np_section_heading}
+                    />
+                    <View style={styles.np_input_container}>
+                        {BusinessAddressDetailsBuilder(control).map(
+                            (item, index) => {
+                                if (item.type === 'text') {
+                                    return <InputForm {...item} key={index} />;
+                                }
+                                return null;
+                            },
+                        )}
+                    </View>
+                </>
+            )}
             <ActionModal
                 {...{
                     isModalVisible: showWalletModal,
@@ -252,7 +272,7 @@ const SetupYourWalletForm: React.FC<any> = ({
                             title: 'Review Details',
                             onPress: handleSubmit(openModal),
                             loading: false,
-                            disabled: !isCorrectAddress || isGstVerificationPending || (isActive && !isGstVerified),
+                            disabled: isGstVerificationPending || (isActive && !isGstVerified),
                         }}
                     />
                 </View>
