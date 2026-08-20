@@ -165,7 +165,8 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     }
                                     if (
                                         name === 'pan_number' ||
-                                        name === 'ifsc_code'
+                                        name === 'ifsc_code' ||
+                                        name === 'gstin'
                                     ) {
                                         const formattedText =
                                             text.toUpperCase();
@@ -176,7 +177,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 }}
                                 placeholderTextColor={colors.np_text + '80'}
                                 autoCapitalize={
-                                    name === 'pan_number'
+                                    name === 'pan_number' || name === 'gstin'
                                         ? 'characters'
                                         : 'none'
                                 }

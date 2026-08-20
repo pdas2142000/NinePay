@@ -1,6 +1,6 @@
 /**React Imports */
-import { Text, View } from 'react-native';
 import React from 'react';
+import { Text, View } from 'react-native';
 
 /**Library */
 import LinearGradient from 'react-native-linear-gradient';
@@ -17,14 +17,14 @@ import useProfileViewModel from '../viewmodel/useProfileViewModel';
 import ProfileSkeleton from './profile-skeleton/ProfileSkeleton';
 
 /**Components */
-import ImageBox from '@comp/image-box';
 import Pulse from '@comp/pulse';
-import ActionModal from '@comp/action-modal';
-import StatusButton from '@comp/status-button';
-import AnimateView from '@comp/animate-view';
+import Spinner from '@comp/spinner';
+import ImageBox from '@comp/image-box';
 import { ContentLayout } from '@layout';
 import ActionInfo from '@comp/action-info';
-import Spinner from '@comp/spinner';
+import AnimateView from '@comp/animate-view';
+import ActionModal from '@comp/action-modal';
+import StatusButton from '@comp/status-button';
 
 /**Icons */
 import UserShopIcon from '@svgs/user-shop.svg';
@@ -35,6 +35,7 @@ import { colors, IconProps } from '@theme';
 
 /**Main Export */
 const ProfileScreen: React.FC = () => {
+
     const {
         isModalVisible,
         setIsModalVisible,
@@ -158,23 +159,26 @@ const ProfileScreen: React.FC = () => {
                                 </View>
                                 <View style={styles.np_banner_bottom}>
                                     <View style={styles.np_shop_info_wrapper}>
-                                        <View
-                                            style={
-                                                styles.np_shop_info_container
-                                            }
-                                        >
-                                            <UserShopIcon
-                                                {...IconProps(13)}
-                                                fill={colors.np_white}
-                                            />
-                                            <Text
-                                                style={styles.np_shop_name}
-                                                numberOfLines={1}
+                                        {
+                                            userProfileData?.businessName &&
+                                            <View
+                                                style={
+                                                    styles.np_shop_info_container
+                                                }
                                             >
-                                                {userProfileData?.businessName ||
-                                                    '--'}
-                                            </Text>
-                                        </View>
+                                                <UserShopIcon
+                                                    {...IconProps(13)}
+                                                    fill={colors.np_white}
+                                                />
+                                                <Text
+                                                    style={styles.np_shop_name}
+                                                    numberOfLines={1}
+                                                >
+                                                    {userProfileData?.businessName ||
+                                                        '--'}
+                                                </Text>
+                                            </View>
+                                        }
                                         <View
                                             style={
                                                 styles.np_shop_info_container

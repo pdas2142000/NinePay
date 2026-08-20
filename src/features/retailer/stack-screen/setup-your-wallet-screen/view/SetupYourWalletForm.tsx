@@ -41,7 +41,10 @@ const SetupYourWalletForm: React.FC<any> = ({
     isAddressLoading,
     currentAddress,
     isActive,
-    setIsActive,
+    handleGstToggle,
+    handleGstVerify,
+    isGstVerified,
+    isGstVerificationPending,
     isGstModal,
     setIsGstModal,
     isCorrectAddress,
@@ -223,7 +226,7 @@ const SetupYourWalletForm: React.FC<any> = ({
                         <ToggleSwitch
                             {...{
                                 isActive: isActive,
-                                onToggle: setIsActive,
+                                onToggle: handleGstToggle,
                                 nagativeText: 'No',
                                 positiveText: 'Yes',
                                 toggleColor: colors.np_primary,
@@ -233,7 +236,15 @@ const SetupYourWalletForm: React.FC<any> = ({
                     {isActive &&
                         BusinessGstBuilder(control).map((item, index) => {
                             if (item.type === 'text') {
-                                return <InputForm {...item} key={index} />;
+                                return (
+                                    <InputForm
+                                        {...item}
+                                        key={index}
+                                        openVerifyModal={handleGstVerify}
+                                        isLoading={isGstVerificationPending}
+                                        isVerified={isGstVerified}
+                                    />
+                                );
                             }
                         })}
                     <Button
@@ -241,7 +252,7 @@ const SetupYourWalletForm: React.FC<any> = ({
                             title: 'Review Details',
                             onPress: handleSubmit(openModal),
                             loading: false,
-                            disabled: !isCorrectAddress,
+                            disabled: !isCorrectAddress || isGstVerificationPending || (isActive && !isGstVerified),
                         }}
                     />
                 </View>
