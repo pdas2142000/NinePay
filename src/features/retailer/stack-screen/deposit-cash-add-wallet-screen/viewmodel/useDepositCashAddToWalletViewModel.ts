@@ -133,7 +133,7 @@ const useDepositCashAddToWalletViewModel = () => {
                     setTimeout(() => {
                         navigate('ThankYouScreen', {
                             title: 'Request Submitted',
-                            subtext: `Thanks! Weâ€™ve received your add money request. Your reference ID is "${res?.customeRequestId}".Please keep this for future reference.`,
+                            subtext: `Thanks! We have received your add money request. Your reference ID is "${res?.customeRequestId}".Please keep this for future reference.`,
                             buttonName: 'Track Status',
                             onNavigate: () =>
                                 navigate('TrackDetailsScreen', {

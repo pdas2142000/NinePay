@@ -8,7 +8,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 /**Local Import */
 import { WalletDocumentSchema } from '../schema/wallet-document.schema';
 import { WalletDocumentBuilder } from '../builder/wallet-document.builder';
-import { replace } from '@navigation/navigationService';
+import { navigate, replace } from '@navigation/navigationService';
 import { useSetUpWalletDocuments } from '../api/setupYourWallet.query';
 import { handleApiError } from '@utils';
 import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
@@ -138,6 +138,8 @@ const useWalletViewModel = (
             title: 'Your Wallet Setup Request Has Been Submitted',
             subtext:
                 'Your documents are under review. Your wallet will be activated after verification',
+            onNavigate: () =>
+                navigate('HomeScreen'),
         });
     };
 

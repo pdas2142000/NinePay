@@ -159,6 +159,29 @@ const ProfileScreen: React.FC = () => {
                                 </View>
                                 <View style={styles.np_banner_bottom}>
                                     <View style={styles.np_shop_info_wrapper}>
+                                        <View
+                                            style={
+                                                styles.np_shop_info_container
+                                            }
+                                        >
+                                            <UserIdIcon
+                                                {...IconProps(13)}
+                                                fill={colors.np_white}
+                                            />
+                                            <Text
+                                                style={[
+                                                    styles.np_shop_name,
+                                                    {
+                                                        textTransform:
+                                                            'uppercase',
+                                                    },
+                                                ]}
+                                                numberOfLines={1}
+                                                selectable
+                                            >
+                                                {userData.userDisplayId || ''}
+                                            </Text>
+                                        </View>
                                         {
                                             userProfileData?.businessName &&
                                             <View
@@ -179,28 +202,6 @@ const ProfileScreen: React.FC = () => {
                                                 </Text>
                                             </View>
                                         }
-                                        <View
-                                            style={
-                                                styles.np_shop_info_container
-                                            }
-                                        >
-                                            <UserIdIcon
-                                                {...IconProps(13)}
-                                                fill={colors.np_white}
-                                            />
-                                            <Text
-                                                style={[
-                                                    styles.np_shop_name,
-                                                    {
-                                                        textTransform:
-                                                            'uppercase',
-                                                    },
-                                                ]}
-                                                numberOfLines={1}
-                                            >
-                                                {userData.userDisplayId || ''}
-                                            </Text>
-                                        </View>
                                     </View>
                                 </View>
                             </LinearGradient>
