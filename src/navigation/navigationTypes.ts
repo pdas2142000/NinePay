@@ -95,6 +95,7 @@ export type ContentStackParamList = {
         billerIcon: string | null;
         customerMobile: string;
         customerEmail: string;
+        isDirectPay?: boolean;
     };
 };
 

@@ -1,30 +1,28 @@
 /**React Imports */
-import { View, TextInput } from 'react-native';
 import React from 'react';
 
 /**Library */
 import { Controller } from 'react-hook-form';
 
-/**Icons */
-import RupeeIcon from '@svgs/rupee.svg';
-
-/**Styles */
-import { AmountInputFormStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
+/**Components */
+import DepositAmountForm, {
+    type DepositQuickAmount,
+} from '@comp/deposit-amount-form';
 
 /*Types*/
 interface AmountInputFormProps {
     name: string;
     control: any;
+    quickAmounts?: DepositQuickAmount[];
+    onQuickAmountSelect?: (item: DepositQuickAmount) => void;
 }
 
-const AmountInputForm: React.FC<AmountInputFormProps> = ({ name, control }) => {
-    const formatAmount = (amount: string) => {
-        if (!amount) return '';
-
-        return Number(amount).toLocaleString('en-IN');
-    };
-
+const AmountInputForm: React.FC<AmountInputFormProps> = ({
+    name,
+    control,
+    quickAmounts,
+    onQuickAmountSelect,
+}) => {
     return (
         <Controller
             control={control}
@@ -34,33 +32,14 @@ const AmountInputForm: React.FC<AmountInputFormProps> = ({ name, control }) => {
                 fieldState: { error },
             }) => {
                 return (
-                    <View
-                        style={[styles.amountWrapper, error && styles.np_error]}
-                    >
-                        <RupeeIcon
-                            {...IconProps(17)}
-                            fill={
-                                value ? colors.np_text : colors.np_text + '80'
-                            }
-                        />
-                        <TextInput
-                            keyboardType="number-pad"
-                            value={value ? formatAmount(value) : ''}
-                            placeholder="0"
-                            placeholderTextColor={colors.np_text + '80'}
-                            textAlign="left"
-                            selectionColor={colors.np_primary}
-                            scrollEnabled={false}
-                            multiline={false}
-                            maxLength={8}
-                            style={[styles.input]}
-                            onBlur={onBlur}
-                            onChangeText={(text) => {
-                                let numeric = text.replace(/[^\d]/g, '');
-                                onChange(numeric);
-                            }}
-                        />
-                    </View>
+                    <DepositAmountForm
+                        value={String(value ?? '')}
+                        onChangeText={onChange}
+                        onBlur={onBlur}
+                        quickAmounts={quickAmounts}
+                        onQuickAmountSelect={onQuickAmountSelect}
+                        hasError={Boolean(error)}
+                    />
                 );
             }}
         />

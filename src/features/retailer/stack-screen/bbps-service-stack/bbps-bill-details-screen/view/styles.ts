@@ -210,38 +210,6 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
     np_payment_notice: {
         marginTop: ms(12),
     },
-    np_amount_input_box: {
-        marginBottom: ms(12),
-    },
-    np_amount_input_label: {
-        marginBottom: ms(6),
-        color: colors.np_text + '99',
-        fontFamily: fonts.Font_500,
-        fontSize: ms(11),
-    },
-    np_amount_input_row: {
-        minHeight: ms(48),
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingHorizontal: ms(12),
-        borderRadius: ms(13),
-        backgroundColor: colors.np_primary + '05',
-        borderWidth: 1,
-        borderColor: colors.np_primary + '12',
-    },
-    np_amount_input_currency: {
-        color: colors.np_primary,
-        fontFamily: fonts.Font_700,
-        fontSize: ms(16),
-    },
-    np_amount_input: {
-        flex: 1,
-        paddingVertical: ms(10),
-        paddingHorizontal: ms(7),
-        color: colors.np_text,
-        fontFamily: fonts.Font_600,
-        fontSize: ms(15),
-    },
     np_section_card: {
         marginTop: ms(16),
         padding: ms(14),
@@ -274,6 +242,17 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
     np_last_row: {
         borderBottomWidth: 0,
     },
+    np_before_highlighted_row: {
+        borderBottomWidth: 0,
+    },
+    np_highlighted_row: {
+        minHeight: ms(48),
+        marginHorizontal: 0,
+        borderBottomWidth: 0,
+        borderTopWidth: 1,
+        borderTopColor: colors.np_primary + '1F',
+        backgroundColor: 'transparent',
+    },
     np_detail_label: {
         flex: 1,
         color: colors.np_text + '73',
@@ -286,6 +265,15 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         fontSize: ms(11.5),
         textAlign: 'right',
+    },
+    np_highlighted_label: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_600,
+    },
+    np_highlighted_value: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_700,
+        fontSize: ms(12.5),
     },
     np_reference_box: {
         alignItems: 'center',

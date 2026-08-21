@@ -33,6 +33,7 @@ export interface BbpsMetadataBiller {
     supportPendingStatus?: string | boolean | null;
     supportDeemed?: string | boolean | null;
     billerTimeout?: string | null;
+    interchangeFeeCCF1?: BbpsInterchangeFee | null;
     billerInputParams?: {
         paramsList?: BbpsInputParam[];
     };
@@ -42,6 +43,15 @@ export interface BbpsMetadataBiller {
     billerPaymentChannels?: {
         paymentChannelList?: BbpsPaymentChannel[];
     };
+}
+
+export interface BbpsInterchangeFee {
+    feeCode?: string | null;
+    feeDirection?: string | null;
+    flatFee?: string | null;
+    percentFee?: string | null;
+    feeMinAmt?: string | null;
+    feeMaxAmt?: string | null;
 }
 
 export interface BbpsPaymentMode {

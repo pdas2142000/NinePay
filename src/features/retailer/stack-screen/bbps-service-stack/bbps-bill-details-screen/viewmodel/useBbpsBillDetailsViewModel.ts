@@ -50,7 +50,35 @@ const isTrue = (value: string | boolean | null | undefined) =>
 const normalizeLabel = (value: string) =>
     value.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-const createTransactionRef = () => `BBPS${dayjs().format('YYYYMMDDHHmmssSSS')}`;
+const toNonNegativeNumber = (value?: string | null) => {
+    const parsedValue = Number(value ?? 0);
+    return Number.isFinite(parsedValue) && parsedValue >= 0 ? parsedValue : 0;
+};
+
+const calculateCcf1Fee = (
+    amountPaise: number,
+    flatFee?: string | null,
+    percentFee?: string | null,
+) => {
+    const flatFeePaise = toNonNegativeNumber(flatFee);
+    const percentage = toNonNegativeNumber(percentFee);
+    const percentageFeePaise = (amountPaise * percentage) / 100;
+    const baseCcf1Paise = flatFeePaise + percentageFeePaise;
+    const gstPaise = (baseCcf1Paise * 18) / 100;
+
+    // BillAvenue requires flooring only after CCF1 and GST are added.
+    const finalCcf1Paise = Math.floor(baseCcf1Paise + gstPaise);
+
+    return {
+        flatFeePaise,
+        percentage,
+        percentageFeePaise,
+        baseCcf1Paise,
+        gstPaise,
+        finalCcf1Paise,
+        totalPayablePaise: amountPaise + finalCcf1Paise,
+    };
+};
 
 const DUMMY_IMEI = '490154203237518';
 
@@ -65,6 +93,7 @@ const useBbpsBillDetailsViewModel = () => {
         billerName,
         billerIcon,
         customerMobile,
+        isDirectPay = false,
     } = useRoute<BbpsBillDetailsRoute>().params;
     const bill = billFetchResponse.billerResponse;
     const fetchedAmountInPaise = parsePaise(bill?.billAmount);
@@ -102,17 +131,28 @@ const useBbpsBillDetailsViewModel = () => {
 
     const tagStatus = getAdditionalValue('Tag Status');
     const isTagActive = !tagStatus || tagStatus.toUpperCase() === 'ACTIVE';
+    const agentPaymentChannel =
+        billerMetadata.billerPaymentChannels?.paymentChannelList?.find(
+            ({ paymentChannelName }) =>
+                paymentChannelName.toUpperCase() === 'AGT',
+        );
+    const directPayMinAmount = agentPaymentChannel
+        ? Number(agentPaymentChannel.minAmount) / 100
+        : Number.NaN;
+    const directPayMaxAmount = agentPaymentChannel
+        ? Number(agentPaymentChannel.maxAmount) / 100
+        : Number.NaN;
     const minTopUp = Number(
         getAdditionalValue(
             'Minimum Amount for Top-up',
             'Minimum Recharge Amount',
-        ),
+        ) ?? (isDirectPay ? directPayMinAmount : undefined),
     );
     const maxTopUp = Number(
         getAdditionalValue(
             'Maximum Permissible Recharge Amount',
             'Maximum Recharge Amount',
-        ),
+        ) ?? (isDirectPay ? directPayMaxAmount : undefined),
     );
     const formattedTopUpRange =
         Number.isFinite(minTopUp) && Number.isFinite(maxTopUp)
@@ -134,11 +174,28 @@ const useBbpsBillDetailsViewModel = () => {
         !billerMetadata.billerStatus ||
         billerMetadata.billerStatus.toUpperCase() === 'ACTIVE';
     const amountInRupees = Number(paymentAmount);
+    const amountInPaise = Number.isFinite(amountInRupees)
+        ? Math.round(amountInRupees * 100)
+        : 0;
+    const interchangeFee = billerMetadata.interchangeFeeCCF1;
+    const shouldChargeCcf1 =
+        Boolean(interchangeFee) &&
+        (!interchangeFee?.feeDirection ||
+            interchangeFee.feeDirection.toUpperCase() === 'C2B');
+    const ccf1 = calculateCcf1Fee(
+        amountInPaise,
+        shouldChargeCcf1 ? interchangeFee?.flatFee : '0',
+        shouldChargeCcf1 ? interchangeFee?.percentFee : '0',
+    );
+    const customerConvenienceFeePaise = Math.floor(ccf1.baseCcf1Paise);
+    const displayedGstPaise = ccf1.finalCcf1Paise - customerConvenienceFeePaise;
+    const totalPayableInRupees = ccf1.totalPayablePaise / 100;
     const availableBalance = Number(walletDetails?.payInAvailableBalance ?? 0);
-    const hasEnoughBalance = availableBalance >= amountInRupees;
+    const hasEnoughBalance = availableBalance >= totalPayableInRupees;
     const acceptsAdhocAmount = isTrue(billerMetadata.billerAdhoc);
     const paymentExactness =
-        billerMetadata.billerPaymentExactness?.trim() || 'Exact';
+        billerMetadata.billerPaymentExactness?.trim() ||
+        (acceptsAdhocAmount ? '' : 'Exact');
     const normalizedExactness = paymentExactness.toLowerCase();
     const canEditAmount = acceptsAdhocAmount || normalizedExactness !== 'exact';
 
@@ -232,7 +289,6 @@ const useBbpsBillDetailsViewModel = () => {
 
     const buildPaymentPayload =
         async (): Promise<BbpsBillPaymentRequestDto> => {
-            const transactionRef = createTransactionRef();
             const [ip, mac] = await Promise.all([
                 DeviceInfo.getIpAddress().catch(() => ''),
                 DeviceInfo.getMacAddress().catch(() => ''),
@@ -240,7 +296,6 @@ const useBbpsBillDetailsViewModel = () => {
             const authenticatedUser = extractUserData();
 
             return {
-                transactionRef,
                 requestId: billFetchResponse.requestId,
                 billerId: billerMetadata.billerId,
                 customerMobile,
@@ -265,18 +320,17 @@ const useBbpsBillDetailsViewModel = () => {
                 },
                 additionalInfo: billFetchResponse.additionalInfo?.info ?? [],
                 billerAdhoc: acceptsAdhocAmount,
-                amountPaise: Math.round(amountInRupees * 100),
+                amountPaise: amountInPaise,
                 customerConvenienceFee: 0,
-                ccf1Fee: 0,
+                ccf1Fee: ccf1.finalCcf1Paise,
                 currency: '356',
                 paymentMode: selectedPaymentMode ?? 'CASH',
                 paymentChannel: 'AGT',
-                paymentRefId: transactionRef,
                 paymentAccountInfo: customerMobile,
                 remitterName:
                     authenticatedUser?.name ?? bill?.customerName ?? 'Customer',
                 customerConsent: true,
-                quickPay: false,
+                quickPay: isDirectPay,
                 splitPay: false,
                 amountTags: [],
                 paymentInfo: [],
@@ -338,11 +392,17 @@ const useBbpsBillDetailsViewModel = () => {
         billDetails,
         additionalInfo,
         formattedAmount: Number.isFinite(amountInRupees)
-            ? formatRupees(amountInRupees)
+            ? formatRupees(totalPayableInRupees)
             : '₹0.00',
-        amountLabel: 'Payable amount',
+        amountLabel: 'Total payable',
+        rechargeAmount: formatRupees(amountInRupees || 0),
+        customerConvenienceFee: formatRupees(customerConvenienceFeePaise / 100),
+        ccf1Gst: formatRupees(displayedGstPaise / 100),
+        hasCcf1Fee: ccf1.finalCcf1Paise > 0,
+        isDirectPay,
         tagStatus,
         formattedTopUpRange,
+        amountValidationError,
         selectedPaymentMode,
         availableBalance: formatRupees(availableBalance),
         // acceptsAdhocAmount,

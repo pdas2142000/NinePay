@@ -24,7 +24,6 @@ export interface BbpsBillPaymentAmountTagDto {
 }
 
 export interface BbpsBillPaymentRequestDto {
-    transactionRef: string;
     requestId: string;
     billerId: string;
     customerMobile: string;
@@ -48,7 +47,6 @@ export interface BbpsBillPaymentRequestDto {
     currency: string;
     paymentMode: string;
     paymentChannel: string;
-    paymentRefId: string;
     paymentAccountInfo: string;
     remitterName: string;
     customerConsent: boolean;

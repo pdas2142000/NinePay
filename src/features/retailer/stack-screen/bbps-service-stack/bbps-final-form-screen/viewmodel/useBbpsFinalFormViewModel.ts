@@ -78,6 +78,18 @@ const useBbpsFinalFormViewModel = () => {
         );
     }, [metadataBiller]);
 
+    const isDirectPay =
+        metadataBiller?.billerFetchRequiremet?.toUpperCase() ===
+        'NOT_SUPPORTED';
+
+    const agentPaymentChannel = useMemo(
+        () =>
+            metadataBiller?.billerPaymentChannels?.paymentChannelList?.find(
+                ({ paymentChannelName }) =>
+                    paymentChannelName.toUpperCase() === 'AGT',
+            ),
+        [metadataBiller],
+    );
     /**
      * Check if mobile channel is supported
      */
@@ -116,6 +128,41 @@ const useBbpsFinalFormViewModel = () => {
                 paramValue: String(data[paramName] ?? ''),
             })),
         };
+
+        if (isDirectPay) {
+            const minimumAmountPaise = Number(
+                agentPaymentChannel?.minAmount ?? 0,
+            );
+            const amountPaise =
+                Number.isFinite(minimumAmountPaise) && minimumAmountPaise > 0
+                    ? minimumAmountPaise
+                    : 0;
+            navigate('BbpsBillDetailsScreen', {
+                billFetchResponse: {
+                    requestId: '',
+                    responseCode: '000',
+                    errorInfo: null,
+                    inputParams: { input: payload.inputParams },
+                    billerResponse: {
+                        amountOptions: null,
+                        billAmount: String(amountPaise),
+                        billDate: null,
+                        billNumber: null,
+                        billPeriod: null,
+                        customerName: null,
+                        dueDate: null,
+                    },
+                    additionalInfo: null,
+                },
+                billerMetadata: metadataBiller,
+                billerName: biller.billerName,
+                billerIcon: biller.billerIcon,
+                customerMobile,
+                customerEmail,
+                isDirectPay: true,
+            });
+            return;
+        }
 
         fetchBill(payload, {
             onSuccess: (response) => {
@@ -164,6 +211,7 @@ const useBbpsFinalFormViewModel = () => {
         isLoading,
         isError,
         isBillFetchPending,
+        isDirectPay,
         onSubmit,
     };
 };
