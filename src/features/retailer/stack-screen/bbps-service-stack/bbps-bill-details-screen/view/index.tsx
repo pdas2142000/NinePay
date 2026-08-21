@@ -395,7 +395,7 @@ const BbpsBillDetailsScreen: React.FC = () => {
             <ActionModal
                 isModalVisible={isConfirmVisible}
                 setIsModalVisible={setIsConfirmVisible}
-                header="Confirm BBPS Payment"
+                header="Confirm Bill Payment"
                 onCloseModal={() => setIsConfirmVisible(false)}
             >
                 <ActionInfo

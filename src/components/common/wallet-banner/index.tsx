@@ -114,7 +114,7 @@ const WalletBanner: React.FC<WalletBannerProps> = ({
                             </>
                         ) : (
                             <>
-                                <Pulse size={5} color="#7CFF9B" />
+                                <Pulse size={5} color={colors.np_green_light} />
                                 <Text style={styles.np_available_text}>
                                     Active
                                 </Text>

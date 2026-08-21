@@ -146,7 +146,7 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
         width: ms(5),
         height: ms(5),
         borderRadius: ms(3),
-        backgroundColor: '#7CFF9B',
+        backgroundColor: colors.np_green_light,
     },
     np_ready_text: {
         color: colors.np_white,
