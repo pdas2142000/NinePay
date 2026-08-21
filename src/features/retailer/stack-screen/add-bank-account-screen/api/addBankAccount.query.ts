@@ -1,8 +1,12 @@
 /** Library */
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 
 /** Local Imports */
-import { getUserBankAccounts } from './addBankAccount.api';
+import {
+    addUserBankAccount,
+    getUserBankAccounts,
+} from './addBankAccount.api';
+import { AddBankAccountMutationParams } from '../model/addBankAccount.model';
 
 export const BANK_ACCOUNTS_QUERY_KEY = 'userBankAccounts';
 
@@ -14,5 +18,15 @@ export const useUserBankAccountsQuery = (userId: string) => {
         queryKey: [BANK_ACCOUNTS_QUERY_KEY, userId],
         queryFn: () => getUserBankAccounts(userId),
         enabled: Boolean(userId),
+    });
+};
+
+/**
+ * TanStack mutation hook for adding a bank account.
+ */
+export const useAddUserBankAccountMutation = () => {
+    return useMutation({
+        mutationFn: (params: AddBankAccountMutationParams) =>
+            addUserBankAccount(params),
     });
 };

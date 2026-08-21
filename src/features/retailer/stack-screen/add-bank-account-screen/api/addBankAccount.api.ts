@@ -1,10 +1,13 @@
 /** Local Imports */
 import { makeRequest } from '@core/network/makeRequest';
-import { UserBankAccountsResponse } from '../model/addBankAccount.model';
+import {
+    AddBankAccountMutationParams,
+    BankAccountItem,
+    UserBankAccountsResponse,
+} from '../model/addBankAccount.model';
 
-/**
- * Fetches all registered bank accounts for the user wallet profile.
- */
+
+/** Get user bank accounts */
 export const getUserBankAccounts = async (
     userId: string,
 ): Promise<UserBankAccountsResponse> => {
@@ -12,5 +15,18 @@ export const getUserBankAccounts = async (
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/wallet-profile/${userId}/banks`,
+    });
+};
+
+/** Add user bank account */
+export const addUserBankAccount = async ({
+    userId,
+    payload,
+}: AddBankAccountMutationParams): Promise<BankAccountItem> => {
+    return makeRequest<BankAccountItem, typeof payload>({
+        service: 'wallet',
+        method: 'post',
+        url: `/api/v1/users/${userId}/banks`,
+        data: payload,
     });
 };

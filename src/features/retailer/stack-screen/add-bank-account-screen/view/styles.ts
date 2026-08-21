@@ -5,11 +5,17 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '@theme';
 
 export const AddBankAccountScreenStyles = StyleSheet.create({
+
     np_container: {
         paddingHorizontal: ms(16),
         paddingTop: ms(16),
         paddingBottom: ms(32),
         gap: ms(16),
+    },
+
+    np_bank_list: {
+        gap: ms(20),
+        marginTop: ms(10),
     },
 
     // Add Bank Top Card
@@ -61,21 +67,19 @@ export const AddBankAccountScreenStyles = StyleSheet.create({
 
     // Bank Card List Item
     np_bank_card: {
+        position: 'relative',
         backgroundColor: colors.np_white,
         borderRadius: ms(16),
         padding: ms(14),
         borderWidth: 1,
         borderColor: colors.np_primary + '12',
-        gap: ms(12),
+        gap: ms(15),
         boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
     },
     np_bank_card_top: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        paddingBottom: ms(10),
-        borderBottomWidth: 1,
-        borderBottomColor: colors.np_primary + '0D',
     },
     np_bank_identity_box: {
         flexDirection: 'row',
@@ -109,21 +113,68 @@ export const AddBankAccountScreenStyles = StyleSheet.create({
         fontSize: ms(11.5),
         color: colors.np_text + '80',
     },
-    np_verified_badge: {
+    np_bank_header_actions: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(8),
+    },
+    np_primary_badge: {
+        position: 'absolute',
+        top: ms(-11),
+        right: ms(14),
+        zIndex: 2,
         flexDirection: 'row',
         alignItems: 'center',
         gap: ms(4),
-        backgroundColor: colors.np_green + '12',
-        paddingHorizontal: ms(8),
+        backgroundColor: colors.np_green,
+        paddingHorizontal: ms(10),
         paddingVertical: ms(4),
         borderRadius: ms(20),
-        borderWidth: 1,
-        borderColor: colors.np_green + '26',
+        boxShadow: '0px 3px 8px rgba(19, 158, 83, 0.25)',
     },
-    np_verified_text: {
+    np_primary_badge_text: {
         fontFamily: fonts.Font_600,
         fontSize: ms(10),
-        color: colors.np_green,
+        color: colors.np_white,
+    },
+    np_expand_button: {
+        width: ms(30),
+        height: ms(30),
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        borderRadius: ms(8),
+        backgroundColor: colors.np_primary + '08',
+    },
+    np_remove_button: {
+        width: ms(30),
+        height: ms(30),
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderWidth: 1,
+        borderColor: colors.np_error + '1F',
+        borderRadius: ms(8),
+        backgroundColor: colors.np_error + '0D',
+    },
+    np_primary_toggle_row: {
+        minHeight: ms(48),
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: ms(12),
+        paddingHorizontal: ms(12),
+        paddingVertical: ms(8),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '0D',
+        borderRadius: ms(12),
+        backgroundColor: colors.np_primary + '05',
+    },
+    np_primary_toggle_text: {
+        flex: 1,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(12.5),
+        color: colors.np_text,
     },
 
     // Grid details

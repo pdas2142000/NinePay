@@ -17,6 +17,7 @@ import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import NotificationScreen from '@features/retailer/stack-screen/notification-screen/view';
 import DetailsScreen from '@features/retailer/stack-screen/details-screen/view';
 import AddBankAccountScreen from '@features/retailer/stack-screen/add-bank-account-screen/view';
+import AddNewBankAccountScreen from '@features/retailer/stack-screen/add-new-bank-account-screen/view';
 
 //Distributor
 import DistributorHomeScreen from '@features/distributor/tab-screen/home-screen';
@@ -101,6 +102,7 @@ const MainStackScreens = [
     ['WorkInProgress', WorkInProgress],
     ['SetupYourWalletScreen', SetupYourWalletScreen],
     ['AddBankAccountScreen', AddBankAccountScreen],
+    ['AddNewBankAccountScreen', AddNewBankAccountScreen],
     ['ThankYouScreen', ThankYouScreen],
     ['HelpCenterScreen', HelpCenterScreen],
     ['AddMoneyOptionsScreen', AddMoneyOptionsScreen],

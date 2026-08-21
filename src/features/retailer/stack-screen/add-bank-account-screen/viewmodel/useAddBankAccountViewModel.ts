@@ -8,20 +8,28 @@ import { useAnimatedHeader, usePullToRefresh } from '@hooks';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
 /** Local Imports */
-import { useUserBankAccountsQuery } from '../api/addBankAccount.query';
+import { navigate } from '@navigation/navigationService';
 import { BankAccountItem } from '../model/addBankAccount.model';
+import { useUserBankAccountsQuery } from '../api/addBankAccount.query';
 
 /** Libraries */
 import Animated from 'react-native-reanimated';
 
-/**
- * Owns bank account listing, pull-to-refresh, loading states, and add bank interactions.
- */
+
+/** Main Export */
 const useAddBankAccountViewModel = () => {
+    
     const { userId } = useAuth();
     const scrollRef = useRef<Animated.ScrollView>(null);
     const { scrollY, onScroll, headerAnimatedStyle } = useAnimatedHeader();
-    const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+    const [expandedBankId, setExpandedBankId] = useState<string | null>(null);
+    const [primarySelections, setPrimarySelections] = useState<
+        Record<string, boolean>
+    >({});
+    const [isRemoveModalVisible, setIsRemoveModalVisible] = useState(false);
+    const [selectedBank, setSelectedBank] = useState<BankAccountItem | null>(
+        null,
+    );
 
     /** Query to fetch bank accounts */
     const {
@@ -39,12 +47,39 @@ const useAddBankAccountViewModel = () => {
 
     /** Add bank press handler */
     const onAddBankPress = useCallback(() => {
-        setIsAddModalOpen(true);
+        navigate('AddNewBankAccountScreen');
     }, []);
 
-    const onAddModalClose = useCallback(() => {
-        setIsAddModalOpen(false);
+    const onToggleBankDetails = useCallback((bankDetailsId: string) => {
+        setExpandedBankId((current) =>
+            current === bankDetailsId ? null : bankDetailsId,
+        );
     }, []);
+
+    const onTogglePrimary = useCallback(
+        (bankDetailsId: string, value: boolean) => {
+            setPrimarySelections((current) => ({
+                ...current,
+                [bankDetailsId]: value,
+            }));
+        },
+        [],
+    );
+
+    const onRemoveBankPress = useCallback((bank: BankAccountItem) => {
+        setSelectedBank(bank);
+        setIsRemoveModalVisible(true);
+    }, []);
+
+    const onRemoveModalClose = useCallback(() => {
+        setIsRemoveModalVisible(false);
+        setSelectedBank(null);
+    }, []);
+
+    const onRemoveBankConfirm = useCallback(() => {
+        console.log('Remove bank account:', selectedBank);
+        onRemoveModalClose();
+    }, [onRemoveModalClose, selectedBank]);
 
     return {
         scrollY,
@@ -57,9 +92,17 @@ const useAddBankAccountViewModel = () => {
         isEmpty,
         refreshing,
         onRefresh,
-        isAddModalOpen,
         onAddBankPress,
-        onAddModalClose,
+        expandedBankId,
+        primarySelections,
+        isRemoveModalVisible,
+        setIsRemoveModalVisible,
+        selectedBank,
+        onToggleBankDetails,
+        onTogglePrimary,
+        onRemoveBankPress,
+        onRemoveModalClose,
+        onRemoveBankConfirm,
     };
 };
 
