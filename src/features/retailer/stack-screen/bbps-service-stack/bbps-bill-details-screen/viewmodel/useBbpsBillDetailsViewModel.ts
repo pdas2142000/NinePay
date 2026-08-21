@@ -50,36 +50,6 @@ const isTrue = (value: string | boolean | null | undefined) =>
 const normalizeLabel = (value: string) =>
     value.toLowerCase().replace(/[^a-z0-9]/g, '');
 
-const toNonNegativeNumber = (value?: string | null) => {
-    const parsedValue = Number(value ?? 0);
-    return Number.isFinite(parsedValue) && parsedValue >= 0 ? parsedValue : 0;
-};
-
-const calculateCcf1Fee = (
-    amountPaise: number,
-    flatFee?: string | null,
-    percentFee?: string | null,
-) => {
-    const flatFeePaise = toNonNegativeNumber(flatFee);
-    const percentage = toNonNegativeNumber(percentFee);
-    const percentageFeePaise = (amountPaise * percentage) / 100;
-    const baseCcf1Paise = flatFeePaise + percentageFeePaise;
-    const gstPaise = (baseCcf1Paise * 18) / 100;
-
-    // BillAvenue requires flooring only after CCF1 and GST are added.
-    const finalCcf1Paise = Math.floor(baseCcf1Paise + gstPaise);
-
-    return {
-        flatFeePaise,
-        percentage,
-        percentageFeePaise,
-        baseCcf1Paise,
-        gstPaise,
-        finalCcf1Paise,
-        totalPayablePaise: amountPaise + finalCcf1Paise,
-    };
-};
-
 const DUMMY_IMEI = '490154203237518';
 
 const useBbpsBillDetailsViewModel = () => {
@@ -178,20 +148,8 @@ const useBbpsBillDetailsViewModel = () => {
         ? Math.round(amountInRupees * 100)
         : 0;
     const interchangeFee = billerMetadata.interchangeFeeCCF1;
-    const shouldChargeCcf1 =
-        Boolean(interchangeFee) &&
-        (!interchangeFee?.feeDirection ||
-            interchangeFee.feeDirection.toUpperCase() === 'C2B');
-    const ccf1 = calculateCcf1Fee(
-        amountInPaise,
-        shouldChargeCcf1 ? interchangeFee?.flatFee : '0',
-        shouldChargeCcf1 ? interchangeFee?.percentFee : '0',
-    );
-    const customerConvenienceFeePaise = Math.floor(ccf1.baseCcf1Paise);
-    const displayedGstPaise = ccf1.finalCcf1Paise - customerConvenienceFeePaise;
-    const totalPayableInRupees = ccf1.totalPayablePaise / 100;
     const availableBalance = Number(walletDetails?.payInAvailableBalance ?? 0);
-    const hasEnoughBalance = availableBalance >= totalPayableInRupees;
+    const hasEnoughBalance = availableBalance >= amountInRupees;
     const acceptsAdhocAmount = isTrue(billerMetadata.billerAdhoc);
     const paymentExactness =
         billerMetadata.billerPaymentExactness?.trim() ||
@@ -322,7 +280,7 @@ const useBbpsBillDetailsViewModel = () => {
                 billerAdhoc: acceptsAdhocAmount,
                 amountPaise: amountInPaise,
                 customerConvenienceFee: 0,
-                ccf1Fee: ccf1.finalCcf1Paise,
+                ccf1Fee: 0,
                 currency: '356',
                 paymentMode: selectedPaymentMode ?? 'CASH',
                 paymentChannel: 'AGT',
@@ -392,13 +350,11 @@ const useBbpsBillDetailsViewModel = () => {
         billDetails,
         additionalInfo,
         formattedAmount: Number.isFinite(amountInRupees)
-            ? formatRupees(totalPayableInRupees)
+            ? formatRupees(amountInRupees)
             : '₹0.00',
         amountLabel: 'Total payable',
         rechargeAmount: formatRupees(amountInRupees || 0),
-        customerConvenienceFee: formatRupees(customerConvenienceFeePaise / 100),
-        ccf1Gst: formatRupees(displayedGstPaise / 100),
-        hasCcf1Fee: ccf1.finalCcf1Paise > 0,
+        hasCcf1Fee: Boolean(interchangeFee),
         isDirectPay,
         tagStatus,
         formattedTopUpRange,

@@ -44,8 +44,6 @@ const BbpsBillDetailsScreen: React.FC = () => {
         formattedAmount,
         amountLabel,
         rechargeAmount,
-        customerConvenienceFee,
-        ccf1Gst,
         hasCcf1Fee,
         isDirectPay,
         tagStatus,
@@ -316,11 +314,7 @@ const BbpsBillDetailsScreen: React.FC = () => {
                                 ? [
                                       {
                                           label: 'Customer Convenience Fee',
-                                          value: customerConvenienceFee,
-                                      },
-                                      {
-                                          label: 'GST (18%)',
-                                          value: ccf1Gst,
+                                          value: '0',
                                       },
                                   ]
                                 : []),
