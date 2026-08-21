@@ -6,10 +6,12 @@ import { paymentStatusKeys } from '@features/retailer/shared/api/retailerShared.
 export const usePaymentStatus = ({
     userId,
     orderId,
+    enabled = true,
 }: PaymentStatusApiProps) => {
     return usePgTransactionStatusQuery(
         userId,
         orderId,
         paymentStatusKeys.detail(userId, orderId),
+        enabled,
     );
 };

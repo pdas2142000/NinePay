@@ -39,38 +39,60 @@ const usePaymentStatusViewModel = () => {
 
     const { invalidate } = useInvalidateQueries();
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
-    const { orderId, type } = route.params;
+    const { orderId = '', type, bbpsPaymentResponse, paidAt } = route.params;
+    const isBbpsPayment = type === 'BBPS' && Boolean(bbpsPaymentResponse);
     const { userId } = useAuth();
 
-    const [status, setStatus] = useState<string | null>(null);
+    const [status, setStatus] = useState<string | null>(
+        bbpsPaymentResponse?.status ?? null,
+    );
     const successSoundRef = useRef<Sound | null>(null);
     const hasPlayedSuccessSoundRef = useRef(false);
 
     const { viewShotRef, isCapturing, handleShare, handleDownload } =
         useReceiptActions({
-            shareMessage:
-                'Thank you for using NinePay. Your transaction receipt is attached.',
+            fileNamePrefix: isBbpsPayment
+                ? 'NinePay_BBPS_Receipt'
+                : 'NinePay_Receipt',
+            shareTitle: isBbpsPayment
+                ? 'BBPS Payment Receipt'
+                : 'Transaction Receipt',
+            shareMessage: isBbpsPayment
+                ? 'BBPS payment successful! Your Bharat Connect payment receipt is attached.'
+                : 'Thank you for using NinePay. Your transaction receipt is attached.',
         });
 
     /**Service */
     const {
         data: statusData,
-        isLoading: statusLoading,
+        isLoading: apiStatusLoading,
         isSuccess,
     } = usePaymentStatus({
         userId: userId ?? '',
         orderId,
+        enabled: !isBbpsPayment && Boolean(userId) && Boolean(orderId),
     });
 
+    const statusLoading = isBbpsPayment ? false : apiStatusLoading;
+
     useEffect(() => {
-        if (statusData?.transactionPaymentStatus) {
+        if (bbpsPaymentResponse) {
+            setStatus(bbpsPaymentResponse.status || 'SUCCESS');
+        } else if (statusData?.transactionPaymentStatus) {
             setStatus(statusData.transactionPaymentStatus);
         }
-        if (isSuccess && userId) {
+        if ((isSuccess || isBbpsPayment) && userId) {
             invalidate(homeKeys.walletStatus(userId));
             invalidate(transactionHistoryKeys.list(userId));
         }
-    }, [statusData, isSuccess, userId, invalidate]);
+    }, [
+        bbpsPaymentResponse,
+        statusData,
+        isSuccess,
+        isBbpsPayment,
+        userId,
+        invalidate,
+    ]);
 
     useEffect(() => {
         return () => {
@@ -89,7 +111,7 @@ const usePaymentStatusViewModel = () => {
         Sound.setCategory('Playback');
 
         const successSound = new Sound(
-            'payment_success',
+            isBbpsPayment ? 'bill_pay_success' : 'payment_success',
             Sound.MAIN_BUNDLE,
             (error) => {
                 if (error) {
@@ -120,42 +142,107 @@ const usePaymentStatusViewModel = () => {
         );
 
         successSoundRef.current = successSound;
-    }, [status]);
+    }, [isBbpsPayment, status]);
 
     /**Account details */
-    const accountDetails: accountDetailsType[] = [
-        {
-            label: 'Amount',
-            value: formatWithCommas(statusData?.amount ?? 0),
-            status: statusData?.transactionPaymentStatus,
-        },
-        {
-            label: 'Status',
-            value: statusData?.statusMessage ?? '--',
-        },
-        {
-            label: 'Payment Mode',
-            value: statusData?.chmod?.toUpperCase() ?? '--',
-        },
-        {
-            label: 'Transaction ID',
-            value: statusData?.orderId ?? '--',
-            isCopy: true,
-            handleCopy: (text: string) => {
-                Clipboard?.setString(text);
-            },
-        },
-        {
-            label: 'Date & Time',
-            value: formatDate(
-                statusData?.createdAt ?? '',
-                'DD MMM YYYY, h:mm a',
-            ),
-        },
-    ];
+    const copyValue = (text: string) => Clipboard?.setString(text);
+
+    const accountDetails: accountDetailsType[] = bbpsPaymentResponse
+        ? [
+              {
+                  label: 'Amount',
+                  value: formatWithCommas(bbpsPaymentResponse.amountRupees),
+                  status: 'SUCCESS',
+              },
+              {
+                  label: 'Status',
+                  value: bbpsPaymentResponse.responseReason || 'Successful',
+              },
+              {
+                  label: 'Transaction ID',
+                  value: bbpsPaymentResponse.transactionRef || '--',
+                  isCopy: true,
+                  handleCopy: copyValue,
+              },
+              ...(bbpsPaymentResponse.billNumber
+                  ? [
+                        {
+                            label: 'Bill Number',
+                            value: bbpsPaymentResponse.billNumber,
+                        },
+                    ]
+                  : []),
+              {
+                  label: 'Customer Name',
+                  value: bbpsPaymentResponse.customerName || '--',
+              },
+              ...(bbpsPaymentResponse.billPeriod
+                  ? [
+                        {
+                            label: 'Bill Period',
+                            value: bbpsPaymentResponse.billPeriod,
+                        },
+                    ]
+                  : []),
+              ...(bbpsPaymentResponse.dueDate
+                  ? [
+                        {
+                            label: 'Due Date',
+                            value: formatDate(
+                                bbpsPaymentResponse.dueDate,
+                                'DD MMM YYYY',
+                            ),
+                        },
+                    ]
+                  : []),
+              {
+                  label: 'Date & Time',
+                  value: formatDate(paidAt ?? '', 'DD MMM YYYY, h:mm a'),
+              },
+          ]
+        : [
+              {
+                  label: 'Amount',
+                  value: formatWithCommas(statusData?.amount ?? 0),
+                  status: statusData?.transactionPaymentStatus,
+              },
+              {
+                  label: 'Status',
+                  value: statusData?.statusMessage ?? '--',
+              },
+              {
+                  label: 'Payment Mode',
+                  value: statusData?.chmod?.toUpperCase() ?? '--',
+              },
+              {
+                  label: 'Transaction ID',
+                  value: statusData?.orderId ?? '--',
+                  isCopy: true,
+                  handleCopy: copyValue,
+              },
+              {
+                  label: 'Date & Time',
+                  value: formatDate(
+                      statusData?.createdAt ?? '',
+                      'DD MMM YYYY, h:mm a',
+                  ),
+              },
+          ];
 
     const GoBack = useCallback(() => {
         setStatus(null);
+        if (isBbpsPayment) {
+            navigation.reset({
+                index: 0,
+                routes: [
+                    {
+                        name: 'BottomNavigation',
+                        params: { screen: 'HomeScreen' },
+                    },
+                ],
+            });
+            return;
+        }
         if (type === 'VIEW_TRANSACTION') {
             navigation.goBack();
             return;
@@ -170,7 +257,7 @@ const usePaymentStatusViewModel = () => {
                 },
             ],
         });
-    }, [navigation, type]);
+    }, [isBbpsPayment, navigation, type]);
 
     useFocusEffect(
         useCallback(() => {
@@ -200,6 +287,9 @@ const usePaymentStatusViewModel = () => {
         handleShare,
         handleDownload,
         insets,
+        isBbpsPayment,
+        bbpsRequestId: bbpsPaymentResponse?.requestId,
+        handleCopy: copyValue,
     };
 };
 

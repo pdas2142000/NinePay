@@ -9,6 +9,7 @@ import DeviceInfo from 'react-native-device-info';
 
 /**Types */
 import type { ContentStackParamList } from '@navigation/navigationTypes';
+import { navigate } from '@navigation/navigationService';
 
 /**Context */
 import { useToast } from '@store/toast/toast.selector';
@@ -310,6 +311,11 @@ const useBbpsBillDetailsViewModel = () => {
                 response.responseReason ||
                     'BBPS payment completed successfully.',
             );
+            navigate('PaymentStatusScreen', {
+                type: 'BBPS',
+                bbpsPaymentResponse: response,
+                paidAt: new Date().toISOString(),
+            });
         } catch (error) {
             handleApiError(
                 error,

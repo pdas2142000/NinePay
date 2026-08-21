@@ -12,6 +12,7 @@ import type {
     BbpsFetchBillResponse,
     BbpsMetadataBiller,
 } from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/model/bbpsFinalForm.model';
+import type { PaymentStatusParams } from '@features/retailer/stack-screen/payment-status-screen/model/paymentStatus.model';
 
 // -----------------------------
 // Stack Param List & Navigation
@@ -67,7 +68,7 @@ export type ContentStackParamList = {
     NotificationScreen: undefined;
     DetailsScreen: undefined;
     DocumentScreen: undefined;
-    PaymentStatusScreen: undefined;
+    PaymentStatusScreen: PaymentStatusParams;
     GatewayWebview: {
         paymentHtml?: string;
         checkoutUrl?: string;
