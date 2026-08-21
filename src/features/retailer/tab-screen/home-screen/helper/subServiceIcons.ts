@@ -8,6 +8,7 @@ import FastagIcon from '@svgs/sub-services/fastag.svg';
 import BroadbandIcon from '@svgs/sub-services/broadband.svg';
 import InsuranceIcon from '@svgs/sub-services/insurance.svg';
 import LoanIcon from '@svgs/sub-services/loan.svg';
+import CardIcon from '@svgs/sub-services/card.svg';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
@@ -64,6 +65,11 @@ const iconRegistry: Record<string, SubServiceIcon> = {
     LOAN_REPAYMENT: {
         icon: LoanIcon,
         iconSize: 17,
+        iconColor: colors.np_primary,
+    },
+    NCMC_RECHARGE: {
+        icon: CardIcon,
+        iconSize: 19,
         iconColor: colors.np_primary,
     },
 };

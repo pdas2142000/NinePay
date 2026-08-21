@@ -35,7 +35,7 @@ const BbpsBillDetailsScreen: React.FC = () => {
         scrollY,
         onScroll,
         scrollRef,
-        billFetchResponse,
+        billFetchResponse, 
         billerName,
         billerIcon,
         bill,
