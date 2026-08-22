@@ -13,6 +13,7 @@ import type {
     BbpsMetadataBiller,
 } from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/model/bbpsFinalForm.model';
 import type { PaymentStatusParams } from '@features/retailer/stack-screen/payment-status-screen/model/paymentStatus.model';
+import type { DetailsHistoryScreenParams } from '@features/retailer/stack-screen/details-history-screen/model/detailsHistory.model';
 
 // -----------------------------
 // Stack Param List & Navigation
@@ -75,6 +76,7 @@ export type ContentStackParamList = {
         orderId?: string;
     };
     WalletHistoryScreen: undefined;
+    DetailsHistoryScreen: DetailsHistoryScreenParams;
     TopupListScreen: undefined;
     SingleServiceScreen: {
         serviceId: number | string;

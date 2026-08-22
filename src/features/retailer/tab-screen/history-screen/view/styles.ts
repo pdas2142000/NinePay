@@ -10,6 +10,9 @@ export const HistoryScreenStyles = StyleSheet.create({
         paddingTop: ms(16),
         paddingBottom: ms(28),
     },
+    np_search_bar: {
+        marginBottom: ms(16),
+    },
     np_section_heading: {
         marginTop: ms(24),
         marginBottom: ms(12),
@@ -21,5 +24,10 @@ export const HistoryScreenStyles = StyleSheet.create({
     np_service_image: {
         width: ms(24),
         height: ms(26),
+    },
+    np_state_container: {
+        minHeight: ms(300),
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 });
