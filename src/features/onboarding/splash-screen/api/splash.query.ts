@@ -7,9 +7,10 @@ import { splashKeys } from './splash.key';
 
 /** Get company branding images */
 export const useCompanySplashImage = () => {
-
     return useQuery({
         queryKey: splashKeys.companyImage(),
-        queryFn: () => CompanySplashImageApi(),
+        queryFn: ({ signal }) => CompanySplashImageApi(signal),
+        retry: 1,
+        staleTime: 5 * 60 * 1000,
     });
 };

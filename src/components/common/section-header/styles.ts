@@ -16,13 +16,21 @@ export const SectionHeaderStyles = StyleSheet.create({
         minWidth: 0,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: ms(8),
     },
     accent: {
         width: ms(4),
         height: ms(28),
         borderRadius: ms(100),
         backgroundColor: colors.np_primary,
+    },
+    np_image_box: {
+        width: ms(30),
+        height: ms(30),
+        overflow: 'hidden',
+    },
+    leadingImage: {
+        width: '100%',
+        height: '100%',
     },
     copy: {
         flex: 1,

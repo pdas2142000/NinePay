@@ -2,7 +2,6 @@
 import { useCallback } from 'react';
 
 /**Local Import */
-import { handleApiError } from '@utils';
 import { useForgetPasswordQuery } from '../api/forgot.query';
 import { ForgotSchema } from '../schema/forgot.schema';
 import { useToast } from '@store/toast/toast.selector';
@@ -64,7 +63,10 @@ const useForgotViewModel = () => {
                 onScreenNavigation();
             },
             onError: (error) => {
-                handleApiError(error, showToast, error?.message);
+                showToast(
+                    'error',
+                    error?.message ?? 'Unable to send OTP. Please try again.',
+                );
             },
         });
     };

@@ -22,12 +22,42 @@ export interface BbpsMetadataJsonData {
 
 export interface BbpsMetadataBiller {
     billerId: string;
+    billerName?: string;
+    billerAliasName?: string;
+    billerCategory?: string;
+    billerStatus?: string;
+    billerAdhoc?: string | boolean | null;
+    billerFetchRequiremet?: string;
+    billerPaymentExactness?: string;
+    billerAmountOptions?: string;
+    supportPendingStatus?: string | boolean | null;
+    supportDeemed?: string | boolean | null;
+    billerTimeout?: string | null;
+    interchangeFeeCCF1?: BbpsInterchangeFee | null;
     billerInputParams?: {
         paramsList?: BbpsInputParam[];
+    };
+    billerPaymentModes?: {
+        paymentModeList?: BbpsPaymentMode[];
     };
     billerPaymentChannels?: {
         paymentChannelList?: BbpsPaymentChannel[];
     };
+}
+
+export interface BbpsInterchangeFee {
+    feeCode?: string | null;
+    feeDirection?: string | null;
+    flatFee?: string | null;
+    percentFee?: string | null;
+    feeMinAmt?: string | null;
+    feeMaxAmt?: string | null;
+}
+
+export interface BbpsPaymentMode {
+    maxAmount: string;
+    minAmount: string;
+    paymentModeName: string;
 }
 
 export interface BbpsPaymentChannel {
@@ -79,19 +109,19 @@ export interface BbpsFetchBillResponse {
 }
 
 export interface BbpsFetchBillErrorInfo {
-    errorCode: string;
-    errorMessage: string;
-    error: string;
+    errorCode: string | null;
+    errorMessage: string | null;
+    error: string | null;
 }
 
 export interface BbpsFetchedBill {
     amountOptions: BbpsBillAmountOptions | null;
     billAmount: string;
-    billDate: string;
-    billNumber: string;
-    billPeriod: string;
-    customerName: string;
-    dueDate: string;
+    billDate: string | null;
+    billNumber: string | null;
+    billPeriod: string | null;
+    customerName: string | null;
+    dueDate: string | null;
 }
 
 export interface BbpsBillAmountOptions {

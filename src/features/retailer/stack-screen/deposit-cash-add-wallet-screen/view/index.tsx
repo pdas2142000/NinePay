@@ -68,15 +68,11 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                         subtitle="Enter the amount deposited to our bank account"
                         style={styles.np_section_heading}
                     />
-                    <View style={styles.np_deposit_form}>
-                        {AmountBuilder(control).map((item, index) => {
-                            if (item.type === 'amount') {
-                                return (
-                                    <AmountInputForm key={index} {...item} />
-                                );
-                            }
-                        })}
-                    </View>
+                    {AmountBuilder(control).map((item, index) => {
+                        if (item.type === 'amount') {
+                            return <AmountInputForm key={index} {...item} />;
+                        }
+                    })}
                     <SectionHeader
                         title="Payment Details"
                         subtitle="Provide details so we can verify your deposit"

@@ -30,6 +30,7 @@ import CallIcon from '@svgs/register/phone-call.svg';
 /**Styles */
 import { PaymentStatusScreenStyles as styles } from './styles';
 import { colors, IconProps, ms } from '@theme';
+import ImageBox from '@comp/image-box';
 
 const PaymentStatusScreen: React.FC = () => {
     const {
@@ -46,6 +47,9 @@ const PaymentStatusScreen: React.FC = () => {
         isCapturing,
         handleDownload,
         insets,
+        isBbpsPayment,
+        bbpsRequestId,
+        handleCopy,
     } = usePaymentStatusViewModel();
 
     return (
@@ -107,6 +111,14 @@ const PaymentStatusScreen: React.FC = () => {
                                         : 'Your payment could not be processed. Please try again.'}
                                 </Text>
                             </View>
+                            {isBbpsPayment ? (
+                                <View style={styles.np_bbps_assured_image_box}>
+                                    <ImageBox
+                                        source={require('@images/bbps_assured.png')}
+                                        resizeMode="contain"
+                                    />
+                                </View>
+                            ) : null}
                             <View style={styles.np_transaction_box}>
                                 {accountDetails.map((item, index) => (
                                     <AccountInfoRow
@@ -120,6 +132,37 @@ const PaymentStatusScreen: React.FC = () => {
                                     />
                                 ))}
                             </View>
+                            {bbpsRequestId ? (
+                                <View style={styles.np_request_id_box}>
+                                    <View style={styles.np_request_id_content}>
+                                        <Text
+                                            style={styles.np_request_id_label}
+                                        >
+                                            Request ID
+                                        </Text>
+                                        <Text
+                                            style={styles.np_request_id_value}
+                                            selectable
+                                        >
+                                            {bbpsRequestId}
+                                        </Text>
+                                    </View>
+                                    <TouchableOpacity
+                                        style={styles.np_copy_button}
+                                        activeOpacity={0.8}
+                                        onPress={() =>
+                                            handleCopy(bbpsRequestId)
+                                        }
+                                        accessibilityRole="button"
+                                        accessibilityLabel="Copy request ID"
+                                    >
+                                        <CopyIcon
+                                            {...IconProps(16)}
+                                            fill={colors.np_text}
+                                        />
+                                    </TouchableOpacity>
+                                </View>
+                            ) : null}
                         </ViewShot>
                         <View style={styles.np_action_box}>
                             <ReceiptActions
@@ -210,10 +253,11 @@ const PaymentStatusScreen: React.FC = () => {
                 <View style={styles.np_button_box}>
                     <Button
                         {...{
-                            title:
-                                type === 'VIEW_TRANSACTION'
-                                    ? 'Go Back'
-                                    : 'Done',
+                            title: isBbpsPayment
+                                ? 'Go Back to Home'
+                                : type === 'VIEW_TRANSACTION'
+                                ? 'Go Back'
+                                : 'Done',
                             onPress: GoBack,
                             topMargin: 0,
                         }}

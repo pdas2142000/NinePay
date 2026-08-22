@@ -34,6 +34,7 @@ const ActionModal: React.FC<ActionModalProps> = ({
         <Modal
             visible={isModalVisible}
             transparent
+            statusBarTranslucent
             animationType="fade"
             onRequestClose={() => setIsModalVisible(false)}
         >

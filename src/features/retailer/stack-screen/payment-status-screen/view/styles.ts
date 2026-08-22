@@ -22,6 +22,8 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
     np_anim_box: {
         width: '100%',
         height: ms(230),
+        marginTop: ms(30),
+        marginBottom: ms(-15),
     },
     np_action_box: {
         paddingHorizontal: ms(16),
@@ -36,6 +38,12 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
         color: colors.np_primary,
         textAlign: 'center',
         lineHeight: ms(20),
+    },
+    np_bbps_assured_image_box: {
+        width: ms(76),
+        height: ms(76),
+        marginTop: ms(12),
+        alignSelf: 'center',
     },
     np_transaction_box: {
         marginTop: ms(18),
@@ -146,6 +154,32 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
     np_devider: {
         height: ms(1),
         backgroundColor: colors.np_primary + '0D',
+    },
+    np_request_id_box: {
+        marginTop: ms(12),
+        padding: ms(12),
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(10),
+        borderRadius: ms(14),
+        backgroundColor: colors.np_primary + '05',
+        borderWidth: 1,
+        borderColor: colors.np_primary + '0D',
+    },
+    np_request_id_content: {
+        flex: 1,
+        gap: ms(4),
+    },
+    np_request_id_label: {
+        color: colors.np_text + '80',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(10),
+    },
+    np_request_id_value: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(11),
+        lineHeight: ms(16),
     },
     np_button_box: {
         paddingHorizontal: ms(16),

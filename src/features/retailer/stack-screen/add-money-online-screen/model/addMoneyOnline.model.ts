@@ -49,11 +49,6 @@ export interface QuickAmount {
     amount: number;
 }
 
-export type QuickWithdrawProps = {
-    QUICK_AMOUNTS: QuickAmount[];
-    handleAmountSelect: (item: QuickAmount) => void;
-};
-
 export interface MethordDataType {
     id: string;
     title: string;

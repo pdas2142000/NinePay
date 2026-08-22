@@ -17,13 +17,24 @@ export interface ServiceSectionProps {
 }
 
 const ServiceSection: React.FC<ServiceSectionProps> = ({ service }) => {
-    const { title, items, showViewAll, handleSubServicePress, handleViewAll } =
-        useServiceSectionViewModel(service);
+    const {
+        title,
+        serviceCode,
+        items,
+        showViewAll,
+        handleSubServicePress,
+        handleViewAll,
+    } = useServiceSectionViewModel(service);
 
     return (
         <View style={styles.np_section}>
             <SectionHeader
                 title={title}
+                leadingImage={
+                    serviceCode === 'BBPS'
+                        ? require('@images/bharat-connect/BC_small.png')
+                        : undefined
+                }
                 showAction={showViewAll}
                 onActionPress={handleViewAll}
                 style={styles.np_heading_container}

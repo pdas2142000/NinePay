@@ -17,6 +17,7 @@ interface ImageBoxProps {
     fallbackSource?: any;
     resizeMode?: keyof typeof FastImage.resizeMode;
     imageStyle?: any;
+    onLoad?: () => void;
 }
 
 /*Main export*/
@@ -25,6 +26,7 @@ const ImageBox: React.FC<ImageBoxProps> = ({
     fallbackSource,
     resizeMode = 'cover',
     imageStyle,
+    onLoad,
 }) => {
     const [loading, setLoading] = useState<boolean>(false);
     const [showLoader, setShowLoader] = useState<boolean>(false);
@@ -66,6 +68,7 @@ const ImageBox: React.FC<ImageBoxProps> = ({
             duration: 180,
             useNativeDriver: true,
         }).start();
+        onLoad?.();
     };
 
     const handleLoadEnd = () => {

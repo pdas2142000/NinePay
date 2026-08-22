@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { VerificationFieldsSchema } from '../schema/register.schema';
 import { useToast } from '@store/toast/toast.selector';
 import { useAuthStore } from '../../../../store/auth/auth.store';
-import { handleApiError, maskPhoneNumber } from '@utils';
+import { maskPhoneNumber } from '@utils';
 import { goBack, navigate } from '@navigation/navigationService';
 import { useAuthActions } from '../../../../store/auth/auth.selector';
 import {
@@ -242,10 +242,10 @@ const useVerifyViewModel = () => {
                     }
                 },
                 onError: (error) => {
-                    handleApiError(
-                        error,
-                        showToast,
-                        error?.message || 'Something went wrong',
+                    showToast(
+                        'error',
+                        error?.message ??
+                            'Something went wrong. Please try again',
                     );
                 },
                 onSettled: () => {

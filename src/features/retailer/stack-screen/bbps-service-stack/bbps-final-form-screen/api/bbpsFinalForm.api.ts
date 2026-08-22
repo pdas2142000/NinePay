@@ -24,6 +24,6 @@ export const fetchBbpsBill = (
     makeRequest<BbpsFetchBillResponse, BbpsFetchBillPayload>({
         service: 'bbps',
         method: 'post',
-        url: '/api/bbps/bill-fetch',
+        url: '/api/v1/users/bbps/bill-fetch',
         data: payload,
     });

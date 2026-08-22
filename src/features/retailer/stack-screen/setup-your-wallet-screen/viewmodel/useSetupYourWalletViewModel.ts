@@ -14,7 +14,6 @@ import {
     WalletSetupRequestPayload,
 } from '../model/setupYourWallet.model';
 import { SetupYourWalletSchema } from '../schema/setup-your-wallet.schema';
-import { handleApiError } from '@utils';
 import {
     getCurrentLocation,
     requestLocationPermission,
@@ -270,7 +269,11 @@ const useSetupYourWalletViewModel = () => {
                         }
                     },
                     onError: (error) => {
-                        handleApiError(error, showToast, error?.message);
+                        showToast(
+                            'error',
+                            error?.message ??
+                                'Something went wrong. Please try again',
+                        );
                     },
                 },
             );

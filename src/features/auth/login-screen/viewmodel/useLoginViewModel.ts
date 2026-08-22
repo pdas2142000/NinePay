@@ -10,7 +10,6 @@ import { LoginSchema } from '../schema/login.schema';
 import { navigate } from '@navigation/navigationService';
 import { LoginFormValues } from '../model/login.model';
 import { useLoginUserQuery } from '../api/login.query';
-import { handleApiError } from '@utils';
 
 /**Context */
 import { useAuthOtp } from '@store/auth-otp/authOtp.selector';
@@ -79,7 +78,11 @@ const useLoginViewModel = () => {
             },
             onError: (error) => {
                 setTimeout(() => setOtpModal(false), 1000);
-                handleApiError(error, showToast, error?.message);
+                showToast(
+                    'error',
+                    error?.message ??
+                        'Login failed. Please check your credentials.',
+                );
             },
         });
     };

@@ -15,9 +15,6 @@ import { navigate } from '@navigation/navigationService';
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
 
-/**Utils */
-import { handleApiError } from '@utils';
-
 /**Local Imports */
 import {
     useCurrentBillerMetadata,
@@ -36,7 +33,7 @@ type BbpsFinalFormRoute = RouteProp<
 const useBbpsFinalFormViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { biller, displayName } = useRoute<BbpsFinalFormRoute>().params;
-    const { userId } = useAuth();
+    const { userId, phone_number, extractUserData } = useAuth();
     const { showToast } = useToast();
 
     const {
@@ -78,6 +75,18 @@ const useBbpsFinalFormViewModel = () => {
         );
     }, [metadataBiller]);
 
+    const isDirectPay =
+        metadataBiller?.billerFetchRequiremet?.toUpperCase() ===
+        'NOT_SUPPORTED';
+
+    const agentPaymentChannel = useMemo(
+        () =>
+            metadataBiller?.billerPaymentChannels?.paymentChannelList?.find(
+                ({ paymentChannelName }) =>
+                    paymentChannelName.toUpperCase() === 'AGT',
+            ),
+        [metadataBiller],
+    );
     /**
      * Check if mobile channel is supported
      */
@@ -97,10 +106,14 @@ const useBbpsFinalFormViewModel = () => {
         if (!isMobileChannelSupported) return;
 
         const ip = await DeviceInfo.getIpAddress().catch(() => '');
+        const customerMobile = String(phone_number ?? '')
+            .replace(/\D/g, '')
+            .slice(-10);
+        const customerEmail = extractUserData()?.email ?? '';
 
         const payload: BbpsFetchBillPayload = {
             billerId: biller.providerBillerId,
-            customerMobile: '7207055501',
+            customerMobile,
             device: {
                 initChannel: 'AGT',
                 ip,
@@ -113,28 +126,72 @@ const useBbpsFinalFormViewModel = () => {
             })),
         };
 
+        if (isDirectPay) {
+            const minimumAmountPaise = Number(
+                agentPaymentChannel?.minAmount ?? 0,
+            );
+            const amountPaise =
+                Number.isFinite(minimumAmountPaise) && minimumAmountPaise > 0
+                    ? minimumAmountPaise
+                    : 0;
+            navigate('BbpsBillDetailsScreen', {
+                billFetchResponse: {
+                    responseCode: '000',
+                    errorInfo: null,
+                    inputParams: { input: payload.inputParams },
+                    billerResponse: {
+                        amountOptions: null,
+                        billAmount: String(amountPaise),
+                        billDate: null,
+                        billNumber: null,
+                        billPeriod: null,
+                        customerName: null,
+                        dueDate: null,
+                    },
+                    additionalInfo: null,
+                },
+                billerMetadata: metadataBiller,
+                serviceId: biller.serviceId,
+                subServiceId: biller.subServiceId,
+                billerName: biller.billerName,
+                billerIcon: biller.billerIcon,
+                customerMobile,
+                customerEmail,
+                isDirectPay: true,
+            });
+            return;
+        }
+
         fetchBill(payload, {
             onSuccess: (response) => {
                 if (
                     response.responseCode !== '000' ||
                     !response.billerResponse
                 ) {
-                    showToast('error', 'Unable to fetch bill details.');
+                    showToast(
+                        'error',
+                        response.errorInfo?.errorMessage ??
+                            'Unable to fetch bill details. Please try again.',
+                    );
                     return;
                 }
                 showToast('success', 'Bill fetched successfully.');
                 navigate('BbpsBillDetailsScreen', {
                     billFetchResponse: response,
-                    billerTimeoutMinutes: biller.billerTimeoutMinutes,
+                    billerMetadata: metadataBiller,
+                    serviceId: biller.serviceId,
+                    subServiceId: biller.subServiceId,
                     billerName: biller.billerName,
                     billerIcon: biller.billerIcon,
+                    customerMobile,
+                    customerEmail,
                 });
             },
             onError: (error) => {
-                handleApiError(
-                    error,
-                    showToast,
-                    'Unable to fetch bill details. Please try again.',
+                showToast(
+                    'error',
+                    error?.message ??
+                        'Unable to fetch bill details. Please try again.',
                 );
             },
         });
@@ -154,6 +211,7 @@ const useBbpsFinalFormViewModel = () => {
         isLoading,
         isError,
         isBillFetchPending,
+        isDirectPay,
         onSubmit,
     };
 };

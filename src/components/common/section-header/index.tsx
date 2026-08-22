@@ -1,6 +1,7 @@
 /**React Imports */
 import React from 'react';
 import {
+    ImageSourcePropType,
     StyleProp,
     Text,
     TouchableOpacity,
@@ -12,8 +13,9 @@ import {
 import RightIcon from '@svgs/angle-right.svg';
 
 /**Styles */
-import { colors, IconProps } from '@theme';
+import { colors, IconProps, ms } from '@theme';
 import { SectionHeaderStyles as styles } from './styles';
+import ImageBox from '@comp/image-box';
 
 interface SectionHeaderProps {
     title: string;
@@ -23,6 +25,7 @@ interface SectionHeaderProps {
     showAction?: boolean;
     children?: React.ReactNode;
     style?: StyleProp<ViewStyle>;
+    leadingImage?: ImageSourcePropType;
 }
 
 const SectionHeader: React.FC<SectionHeaderProps> = ({
@@ -33,10 +36,16 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
     showAction = false,
     children,
     style,
+    leadingImage,
 }) => (
     <View style={[styles.container, style]}>
-        <View style={styles.headingGroup}>
+        <View style={[styles.headingGroup, { gap: leadingImage ? 0 : ms(8) }]}>
             <View style={styles.accent} />
+            {leadingImage ? (
+                <View style={styles.np_image_box}>
+                    <ImageBox source={leadingImage} resizeMode="contain" />
+                </View>
+            ) : null}
             <View style={styles.copy}>
                 <Text style={styles.title}>{title}</Text>
                 {subtitle ? (

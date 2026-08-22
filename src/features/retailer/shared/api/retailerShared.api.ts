@@ -97,27 +97,34 @@ export const fetchUserKyc = (userId: string): Promise<KycSubmissionResponse> =>
         url: `/api/v1/kyc/${userId}`,
     });
 
-export const fetchServices = (userId: string): Promise<ServiceResponse[]> =>
+export const fetchServices = (
+    userId: string,
+    signal?: AbortSignal,
+): Promise<ServiceResponse[]> =>
     makeRequest<ServiceResponse[]>({
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/catalog/${userId}/services`,
+        signal,
     });
 
 export const fetchSubServices = (
     userId: string,
     serviceId: CatalogId,
+    signal?: AbortSignal,
 ): Promise<SubServiceResponse[]> =>
     makeRequest<SubServiceResponse[]>({
         service: 'wallet',
         method: 'get',
         url: `/api/v1/users/catalog/${userId}/services/${serviceId}/sub-services`,
+        signal,
     });
 
 export const fetchServiceCatalog = async (
     userId: string,
+    signal?: AbortSignal,
 ): Promise<ServiceWithSubServices[]> => {
-    const services = await fetchServices(userId);
+    const services = await fetchServices(userId, signal);
 
     if (!Array.isArray(services)) {
         throw { message: 'Invalid services response' };
@@ -129,7 +136,11 @@ export const fetchServiceCatalog = async (
 
     return Promise.all(
         sortedServices.map(async (serviceItem) => {
-            const subServices = await fetchSubServices(userId, serviceItem.id);
+            const subServices = await fetchSubServices(
+                userId,
+                serviceItem.id,
+                signal,
+            );
 
             if (!Array.isArray(subServices)) {
                 throw { message: 'Invalid sub-services response' };

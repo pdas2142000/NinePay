@@ -200,7 +200,11 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                         </View>
                     </TouchableOpacity>
                     <View style={styles.np_role_badge}>
-                        <Pulse size={5} color="#7CFF9B" duration={1500} />
+                        <Pulse
+                            size={5}
+                            color={colors.np_green_light}
+                            duration={1500}
+                        />
                         <Text style={styles.np_role_text}>
                             {Role?.toLocaleLowerCase()}
                         </Text>
