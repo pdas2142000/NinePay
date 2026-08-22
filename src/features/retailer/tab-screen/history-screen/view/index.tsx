@@ -1,6 +1,6 @@
 /**React Imports */
 import React from 'react';
-import { View } from 'react-native';
+import { Image, View } from 'react-native';
 
 /**Local Import */
 import useHistoryScreenViewModel from '../viewmodel/useHistoryScreenViewModel';
@@ -38,10 +38,18 @@ const HistoryScreen: React.FC = () => {
                             onPress={item.action}
                             accessibilityLabel={`Open ${item.title}`}
                             leading={
-                                <Icon
-                                    {...IconProps(item.size)}
-                                    fill={colors.np_primary}
-                                />
+                                item.imageSource ? (
+                                    <Image
+                                        source={item.imageSource}
+                                        style={styles.np_service_image}
+                                        resizeMode="contain"
+                                    />
+                                ) : Icon ? (
+                                    <Icon
+                                        {...IconProps(item.size)}
+                                        fill={colors.np_primary}
+                                    />
+                                ) : null
                             }
                             showChevron
                         />

@@ -18,4 +18,8 @@ export const HistoryScreenStyles = StyleSheet.create({
         gap: ms(12),
         marginBottom: ms(24),
     },
+    np_service_image: {
+        width: ms(24),
+        height: ms(26),
+    },
 });
