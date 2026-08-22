@@ -91,6 +91,8 @@ export type ContentStackParamList = {
     BbpsBillDetailsScreen: {
         billFetchResponse: BbpsFetchBillResponse;
         billerMetadata: BbpsMetadataBiller;
+        serviceId: number | string;
+        subServiceId: number | string;
         billerName: string;
         billerIcon: string | null;
         customerMobile: string;

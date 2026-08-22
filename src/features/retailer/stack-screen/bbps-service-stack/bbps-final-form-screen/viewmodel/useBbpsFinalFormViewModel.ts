@@ -15,9 +15,6 @@ import { navigate } from '@navigation/navigationService';
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
 
-/**Utils */
-import { handleApiError } from '@utils';
-
 /**Local Imports */
 import {
     useCurrentBillerMetadata,
@@ -139,7 +136,6 @@ const useBbpsFinalFormViewModel = () => {
                     : 0;
             navigate('BbpsBillDetailsScreen', {
                 billFetchResponse: {
-                    requestId: '',
                     responseCode: '000',
                     errorInfo: null,
                     inputParams: { input: payload.inputParams },
@@ -155,6 +151,8 @@ const useBbpsFinalFormViewModel = () => {
                     additionalInfo: null,
                 },
                 billerMetadata: metadataBiller,
+                serviceId: biller.serviceId,
+                subServiceId: biller.subServiceId,
                 billerName: biller.billerName,
                 billerIcon: biller.billerIcon,
                 customerMobile,
@@ -181,6 +179,8 @@ const useBbpsFinalFormViewModel = () => {
                 navigate('BbpsBillDetailsScreen', {
                     billFetchResponse: response,
                     billerMetadata: metadataBiller,
+                    serviceId: biller.serviceId,
+                    subServiceId: biller.subServiceId,
                     billerName: biller.billerName,
                     billerIcon: biller.billerIcon,
                     customerMobile,
@@ -188,10 +188,10 @@ const useBbpsFinalFormViewModel = () => {
                 });
             },
             onError: (error) => {
-                handleApiError(
-                    error,
-                    showToast,
-                    'Unable to fetch bill details. Please try again.',
+                showToast(
+                    'error',
+                    error?.message ??
+                        'Unable to fetch bill details. Please try again.',
                 );
             },
         });

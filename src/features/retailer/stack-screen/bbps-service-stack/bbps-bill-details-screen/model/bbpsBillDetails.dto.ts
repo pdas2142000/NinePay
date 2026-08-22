@@ -26,6 +26,9 @@ export interface BbpsBillPaymentAmountTagDto {
 export interface BbpsBillPaymentRequestDto {
     requestId: string;
     billerId: string;
+    userId: string;
+    serviceId: string;
+    subServiceId: string;
     customerMobile: string;
     customerEmail: string;
     device: BbpsBillPaymentDeviceDto;
@@ -63,7 +66,6 @@ export interface BbpsBillPaymentErrorInfoDto {
 }
 
 export interface BbpsBillPaymentResponseDto {
-    transactionRef: string;
     requestId: string;
     status: string;
     responseCode: string;

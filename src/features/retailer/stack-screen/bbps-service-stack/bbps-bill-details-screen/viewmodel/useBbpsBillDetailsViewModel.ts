@@ -56,13 +56,16 @@ const useBbpsBillDetailsViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { showToast } = useToast();
     const { walletDetails } = useWallet();
-    const { extractUserData } = useAuth();
+    const { extractUserData, userId } = useAuth();
     const {
         billFetchResponse,
         billerMetadata,
+        serviceId,
+        subServiceId,
         billerName,
         billerIcon,
         customerMobile,
+        customerEmail,
         isDirectPay = false,
     } = useRoute<BbpsBillDetailsRoute>().params;
     const bill = billFetchResponse.billerResponse;
@@ -220,6 +223,9 @@ const useBbpsBillDetailsViewModel = () => {
         if (!/^\d{10}$/.test(customerMobile)) {
             return 'A valid customer mobile number is required for payment.';
         }
+        if (!userId) {
+            return 'Your session could not be identified. Please sign in again.';
+        }
         if (!hasEnoughBalance) {
             return 'Your NinePay wallet balance is insufficient for this payment.';
         }
@@ -235,6 +241,7 @@ const useBbpsBillDetailsViewModel = () => {
         supportsPaymentChannel,
         tagStatus,
         customerMobile,
+        userId,
     ]);
 
     const openPaymentConfirmation = () => {
@@ -256,8 +263,11 @@ const useBbpsBillDetailsViewModel = () => {
             return {
                 requestId: billFetchResponse.requestId,
                 billerId: billerMetadata.billerId,
+                userId,
+                serviceId: String(serviceId),
+                subServiceId: String(subServiceId),
                 customerMobile,
-                customerEmail: authenticatedUser?.email ?? '',
+                customerEmail: customerEmail || authenticatedUser?.email || '',
                 device: {
                     app: 'NINEPAY',
                     imei: DUMMY_IMEI,

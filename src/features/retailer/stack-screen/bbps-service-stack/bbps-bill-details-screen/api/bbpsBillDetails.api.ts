@@ -13,6 +13,6 @@ export const payBbpsBill = (
     makeRequest<BbpsBillPaymentResponseDto, BbpsBillPaymentRequestDto>({
         service: 'bbps',
         method: 'post',
-        url: '/api/bbps/bill-payment',
+        url: '/api/v1/users/bbps/bill-payment',
         data: payload,
     });
