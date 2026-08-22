@@ -28,6 +28,7 @@ interface BbpsDynamicFormProps {
     control: Control<BbpsDynamicFormValues>;
     onSubmit: () => void;
     isSubmitting: boolean;
+    isDirectPay: boolean;
 }
 
 const getDropdownOptions = (values: unknown): DynamicDropdownOption[] => {
@@ -64,6 +65,7 @@ const BbpsDynamicForm: React.FC<BbpsDynamicFormProps> = ({
     control,
     onSubmit,
     isSubmitting,
+    isDirectPay,
 }) => (
     <View style={styles.np_form}>
         {inputParams.map((param) => {
@@ -131,12 +133,13 @@ const BbpsDynamicForm: React.FC<BbpsDynamicFormProps> = ({
         <View style={{ gap: ms(20) }}>
             <View style={styles.np_consent_note}>
                 <Text style={styles.np_consent_text}>
-                    By continuing, you consent to fetch your bill details from
-                    the selected biller through Bharat Connect.
+                    {isDirectPay
+                        ? 'By continuing, you consent to process this recharge through Bharat Connect.'
+                        : 'By continuing, you consent to fetch your bill details from the selected biller through Bharat Connect.'}
                 </Text>
             </View>
             <Button
-                title="Fetch Bill"
+                title={isDirectPay ? 'Continue' : 'Fetch Bill'}
                 onPress={onSubmit}
                 loading={isSubmitting}
                 disabled={isSubmitting}

@@ -8,7 +8,6 @@ import { useFocusEffect } from '@react-navigation/native';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
 
 /**Local Import */
-import { handleApiError } from '@utils';
 import { SetupYourWalletSchema } from '../schema/setup-your-wallet.schema';
 import {
     ReviewWalletItem,
@@ -148,11 +147,7 @@ const useSetupYourWalletViewModel = () => {
                 },
                 onError: (error) => {
                     setGst(null);
-                    handleApiError(
-                        error,
-                        showToast,
-                        error?.message || 'GST verification failed',
-                    );
+                    showToast('error', error.message || 'GST verification failed');
                 },
             },
         );
@@ -364,7 +359,11 @@ const useSetupYourWalletViewModel = () => {
                         }
                     },
                     onError: (error) => {
-                        handleApiError(error, showToast, error?.message);
+                        showToast(
+                            'error',
+                            error?.message ??
+                            'Something went wrong. Please try again',
+                        );
                     },
                 },
             );

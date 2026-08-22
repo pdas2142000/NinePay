@@ -21,19 +21,19 @@ const BbpsFinalFormScreen: React.FC = () => {
         onScroll,
         scrollRef,
         biller,
-        displayName,
         inputParams,
         isMobileChannelSupported,
         control,
         isLoading,
         isError,
         isBillFetchPending,
+        isDirectPay,
         onSubmit,
     } = useBbpsFinalFormViewModel();
 
     return (
         <ContentLayout
-            screenName={`Fetch ${displayName} Bill`}
+            screenName={isDirectPay ? 'Recharge Details' : 'Fetch Bill'}
             isScreenBack
             scrollY={scrollY}
             onScroll={onScroll}
@@ -85,6 +85,7 @@ const BbpsFinalFormScreen: React.FC = () => {
                     control={control}
                     onSubmit={onSubmit}
                     isSubmitting={isBillFetchPending}
+                    isDirectPay={isDirectPay}
                 />
             </DataStateWrapper>
         </ContentLayout>

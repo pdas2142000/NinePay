@@ -13,6 +13,7 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
         flex: 1,
         paddingHorizontal: ms(16),
         paddingTop: ms(16),
+        paddingBottom: ms(20),
     },
     np_bharat_connect_logo: {
         width: ms(96),
@@ -145,7 +146,7 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
         width: ms(5),
         height: ms(5),
         borderRadius: ms(3),
-        backgroundColor: '#7CFF9B',
+        backgroundColor: colors.np_green_light,
     },
     np_ready_text: {
         color: colors.np_white,
@@ -206,6 +207,9 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
         color: '#FFD2D2',
         letterSpacing: 0,
     },
+    np_payment_notice: {
+        marginTop: ms(12),
+    },
     np_section_card: {
         marginTop: ms(16),
         padding: ms(14),
@@ -238,6 +242,17 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
     np_last_row: {
         borderBottomWidth: 0,
     },
+    np_before_highlighted_row: {
+        borderBottomWidth: 0,
+    },
+    np_highlighted_row: {
+        minHeight: ms(48),
+        marginHorizontal: 0,
+        borderBottomWidth: 0,
+        borderTopWidth: 1,
+        borderTopColor: colors.np_primary + '1F',
+        backgroundColor: 'transparent',
+    },
     np_detail_label: {
         flex: 1,
         color: colors.np_text + '73',
@@ -250,6 +265,15 @@ export const BbpsBillDetailsScreenStyles = StyleSheet.create({
         fontFamily: fonts.Font_600,
         fontSize: ms(11.5),
         textAlign: 'right',
+    },
+    np_highlighted_label: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_600,
+    },
+    np_highlighted_value: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_700,
+        fontSize: ms(12.5),
     },
     np_reference_box: {
         alignItems: 'center',

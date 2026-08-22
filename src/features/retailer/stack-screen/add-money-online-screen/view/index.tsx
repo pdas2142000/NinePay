@@ -3,7 +3,6 @@ import React from 'react';
 import { Text, View } from 'react-native';
 
 /**Local Import */
-import QuickWithdraw from './QuickWithdraw';
 import { OnlineAmountBuilder } from '../builder/add-money-online.builder';
 import useAddMoneyOnlineViewModel from '../viewmodel/useAddMoneyOnlineViewModel';
 import { MethordDataType } from '../model/addMoneyOnline.model';
@@ -68,23 +67,18 @@ const AddMoneyOnline: React.FC = () => {
                     subtitle="Choose a quick amount or enter a custom value"
                     style={styles.np_section_heading}
                 />
-                <View style={styles.np_deposit_form}>
-                    <View style={styles.np_form_box}>
-                        {OnlineAmountBuilder(control).map((item, index) => {
-                            if (item.type === 'amount') {
-                                return (
-                                    <AmountInputForm key={index} {...item} />
-                                );
-                            }
-                        })}
-                        <QuickWithdraw
-                            {...{
-                                QUICK_AMOUNTS,
-                                handleAmountSelect,
-                            }}
-                        />
-                    </View>
-                </View>
+                {OnlineAmountBuilder(control).map((item, index) => {
+                    if (item.type === 'amount') {
+                        return (
+                            <AmountInputForm
+                                key={index}
+                                {...item}
+                                quickAmounts={QUICK_AMOUNTS}
+                                onQuickAmountSelect={handleAmountSelect}
+                            />
+                        );
+                    }
+                })}
                 <SectionHeader
                     title="Payment Method"
                     subtitle="Choose how you want to add money"

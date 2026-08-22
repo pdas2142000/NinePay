@@ -46,7 +46,7 @@ const useHomeViewModel = () => {
         data: walletStatusData,
         refetch: refreshWalletStatus,
         isLoading: dashboardWalletLoading,
-    } = useWalletStatus(userId);
+    } = useWalletStatus(userId); 
 
     const { data: homeBannerData, refetch: homeBannerRefetch } =
         useHomeBanner();
@@ -56,7 +56,7 @@ const useHomeViewModel = () => {
         refetch: serviceCatalogRefetch,
         isLoading: serviceCatalogLoading,
         isError: serviceCatalogError,
-    } = useServiceCatalog(userId);
+    } = useServiceCatalog(userId); 
 
     const isHomeLoading = combineLoading(
         dashboardWalletLoading,

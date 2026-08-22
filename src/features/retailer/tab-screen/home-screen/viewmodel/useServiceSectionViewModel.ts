@@ -20,7 +20,11 @@ const getServiceCode = (service: ServiceWithSubServices) =>
         .replace(/[\s_-]/g, '');
 
 const useServiceSectionViewModel = (service: ServiceWithSubServices) => {
-    const title = service.displayName || service.serviceName;
+    const serviceCode = getServiceCode(service);
+    const title =
+        serviceCode === 'BBPS'
+            ? 'Pay Your Bills'
+            : service.displayName || service.serviceName;
     const items = useMemo<CategoryGridItem[]>(
         () =>
             service.subServices
@@ -41,7 +45,6 @@ const useServiceSectionViewModel = (service: ServiceWithSubServices) => {
 
             if (!subService) return;
 
-            const serviceCode = getServiceCode(service);
             const displayName =
                 subService.displayName || subService.subServiceName;
 
@@ -60,7 +63,7 @@ const useServiceSectionViewModel = (service: ServiceWithSubServices) => {
                 });
             }
         },
-        [service],
+        [service, serviceCode],
     );
 
     const handleViewAll = useCallback(() => {
@@ -69,6 +72,7 @@ const useServiceSectionViewModel = (service: ServiceWithSubServices) => {
 
     return {
         title,
+        serviceCode,
         items,
         showViewAll: service.subServices.length > HOME_SUB_SERVICE_LIMIT,
         handleSubServicePress,

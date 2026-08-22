@@ -147,7 +147,7 @@ const ProfileScreen: React.FC = () => {
                                         >
                                             <Pulse
                                                 size={5}
-                                                color="#7CFF9B"
+                                                color={colors.np_green_light}
                                                 duration={1500}
                                             />
                                             <Text style={styles.np_status_text}>

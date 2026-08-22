@@ -11,7 +11,10 @@ import {
     fetchServiceCatalog,
 } from './retailerShared.api';
 import type { ServiceWithSubServices } from '../model/retailerShared.model';
-import { serviceCatalogKeys } from './retailerShared.key';
+import {
+    SERVICE_CATALOG_STALE_TIME_MS,
+    serviceCatalogKeys,
+} from './retailerShared.key';
 type Params = Record<string, unknown>;
 
 export const useInfinitePgTransactionsQuery = (
@@ -151,6 +154,7 @@ export const useUserKycQuery = (
 export const useServiceCatalog = (userId: string | null) =>
     useQuery<ServiceWithSubServices[]>({
         queryKey: serviceCatalogKeys.list(userId ?? ''),
-        queryFn: () => fetchServiceCatalog(userId!),
+        queryFn: ({ signal }) => fetchServiceCatalog(userId!, signal),
         enabled: !!userId,
+        staleTime: SERVICE_CATALOG_STALE_TIME_MS,
     });

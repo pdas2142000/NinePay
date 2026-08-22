@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 /**Local Imports */
-import { combineLoading, handleApiError, maskPhoneNumber } from '@utils';
+import { combineLoading, maskPhoneNumber } from '@utils';
 import { OtpSchema } from '../../shared/schema/otp.schema';
 import {
     OtpFormValues,
@@ -101,10 +101,9 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
                 setIsResendDisabled(true);
             },
             onError: (error) => {
-                handleApiError(
-                    error,
-                    showToast,
-                    'Resend OTP failed. Please try again.',
+                showToast(
+                    'error',
+                    error?.message ?? 'Unable to send OTP. Please try again.',
                 );
             },
         });
@@ -175,15 +174,18 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
                     });
                 } catch (error) {
                     /** Session is already active; decoding/FCM failures are non-blocking. */
-                    console.warn('Post-login device registration failed', error);
+                    console.warn(
+                        'Post-login device registration failed',
+                        error,
+                    );
                 }
             },
 
             onError: (error) => {
-                handleApiError(
-                    error,
-                    showToast,
-                    'OTP verification failed. Please try again.',
+                showToast(
+                    'error',
+                    error?.message ??
+                        'OTP verification failed. Please try again.',
                 );
             },
         });

@@ -1,12 +1,13 @@
 import { create } from 'zustand';
 import { jwtDecode } from 'jwt-decode';
-import { setApiToken } from '@core/network/api';
+import { configureApiAuthLifecycle, setApiToken } from '@core/network/api';
 import { DecodedUser, LoginPayload } from './authSession.type';
 import {
     GetAuthUser,
     RemoveAuthUser,
     SetAuthUser,
 } from '@core/storage/auth.storage';
+import { useWalletStore } from '@store/wallet/wallet.store';
 
 type AuthSessionState = {
     token: string | null;
@@ -51,7 +52,9 @@ export const useAuthSessionStore = create<AuthSessionState>((set, get) => ({
 
     /** Clears the in-memory and persisted authenticated session. */
     logout: async () => {
+        setApiToken(null);
         set({ token: null, user: null });
+        useWalletStore.getState().clearWalletDetails();
         await RemoveAuthUser();
     },
 
@@ -70,3 +73,13 @@ export const useAuthSessionStore = create<AuthSessionState>((set, get) => ({
         }
     },
 }));
+
+configureApiAuthLifecycle({
+    onTokensRefreshed: (token, user) => {
+        useAuthSessionStore.setState({ token, user });
+    },
+    onSessionExpired: () => {
+        useAuthSessionStore.setState({ token: null, user: null });
+        useWalletStore.getState().clearWalletDetails();
+    },
+});

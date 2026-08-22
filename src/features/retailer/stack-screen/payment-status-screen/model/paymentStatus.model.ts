@@ -1,6 +1,9 @@
 /**Library */
 import { RouteProp } from '@react-navigation/native';
 
+/**Types */
+import type { BbpsBillPaymentResponseDto } from '../../bbps-service-stack/bbps-bill-details-screen/model/bbpsBillDetails.dto';
+
 export interface accountDetailsType {
     label: string;
     value: string;
@@ -19,11 +22,22 @@ export interface AccountInfoRowProps {
     showDivider?: boolean;
 }
 
+export type PaymentStatusParams =
+    | {
+          orderId: string;
+          type?: 'VIEW_TRANSACTION';
+          bbpsPaymentResponse?: never;
+          paidAt?: never;
+      }
+    | {
+          orderId?: never;
+          type: 'BBPS';
+          bbpsPaymentResponse: BbpsBillPaymentResponseDto;
+          paidAt: string;
+      };
+
 type RootStackParamList = {
-    PaymentStatus: {
-        orderId: string;
-        type: 'VIEW_TRANSACTION';
-    };
+    PaymentStatus: PaymentStatusParams;
 };
 
 export type PaymentStatusRouteProp = RouteProp<
@@ -34,4 +48,5 @@ export type PaymentStatusRouteProp = RouteProp<
 export interface PaymentStatusApiProps {
     userId: string | null;
     orderId: string;
+    enabled?: boolean;
 }

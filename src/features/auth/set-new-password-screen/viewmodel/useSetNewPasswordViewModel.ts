@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
 /** Local Import */
-import { handleApiError } from '@utils';
 import { useSetNewPasswordQuery } from '../api/setNewPassword.query';
 import { useForgetPasswordQuery } from '../../forgot-screen/api/forgot.query';
 import { SetNewPasswordSchema } from '../schema/set-new-password.schema';
@@ -97,7 +96,10 @@ const useSetNewPasswordViewModel = ({
                 setIsResendDisabled(true);
             },
             onError: (error) => {
-                handleApiError(error, showToast, error?.message);
+                showToast(
+                    'error',
+                    error?.message ?? 'Unable to send OTP. Please try again.',
+                );
             },
         });
     };
@@ -120,7 +122,11 @@ const useSetNewPasswordViewModel = ({
                 );
             },
             onError: (error) => {
-                handleApiError(error, showToast, error?.message);
+                showToast(
+                    'error',
+                    error?.message ??
+                        'Password change failed. Please try again',
+                );
             },
         });
     };

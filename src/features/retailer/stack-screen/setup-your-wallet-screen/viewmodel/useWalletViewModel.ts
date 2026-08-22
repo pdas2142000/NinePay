@@ -6,11 +6,10 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
-import { WalletDocumentSchema } from '../schema/wallet-document.schema';
-import { WalletDocumentBuilder } from '../builder/wallet-document.builder';
 import { navigate, replace } from '@navigation/navigationService';
 import { useSetUpWalletDocuments } from '../api/setupYourWallet.query';
-import { handleApiError } from '@utils';
+import { WalletDocumentSchema } from '../schema/wallet-document.schema';
+import { WalletDocumentBuilder } from '../builder/wallet-document.builder';
 import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 
 /**Context */
@@ -20,6 +19,7 @@ import { useAuth } from '@store/auth-session/authSession.selector';
 /**Hooks */
 import { useInvalidateQueries } from '@hooks';
 
+/** Main Export */
 const useWalletViewModel = (
     gstin?: string | null | undefined,
     WalletSubmissionId?: string,
@@ -81,11 +81,25 @@ const useWalletViewModel = (
              * API CALL
              */
 
-            await uploadWalletDocument({
-                data: formData,
-                userId: userId || '',
-                walletSubmissionId: WalletSubmissionId || '',
-            });
+            await uploadWalletDocument(
+                {
+                    data: formData,
+                    userId: userId || '',
+                    walletSubmissionId: WalletSubmissionId || '',
+                },
+                {
+                    onSuccess: () => {
+                        setUploadedDocuments((prev) => ({
+                            ...prev,
+                            [fieldName]: true,
+                        }));
+                        showToast('success', 'Document uploaded successfully');
+                    },
+                    onError: (err) => {
+                        showToast('error', err?.message ?? 'Something went wrong. Please try again',);
+                    },
+                },
+            );
 
             setUploadedDocuments((prev) => ({
                 ...prev,
@@ -93,7 +107,8 @@ const useWalletViewModel = (
             }));
             showToast('success', 'Document uploaded successfully');
         } catch (error) {
-            handleApiError(error, showToast, 'Document upload failed');
+            console.log(error);
+            showToast('error', 'Something went wrong');
         } finally {
             setUploadingDocument(null);
         }
