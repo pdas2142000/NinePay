@@ -12,7 +12,6 @@ import {
     useDepositRecipt,
     useGetAllOwnerBank,
 } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
-import { handleApiError } from '@utils';
 import { navigate } from '@navigation/navigationService';
 import {
     DepositMoneyPayload,
@@ -96,7 +95,7 @@ const useDepositCashAddToWalletViewModel = () => {
                     showToast('success', 'Details submitted successfully');
                 },
                 onError: (err) => {
-                    handleApiError(err, showToast, err?.message);
+                    showToast('error', err?.message ?? 'Something went wrong');
                 },
             },
         );
@@ -147,7 +146,11 @@ const useDepositCashAddToWalletViewModel = () => {
                     }, 1000);
                 },
                 onError: (err) => {
-                    handleApiError(err, showToast, err?.message);
+                    showToast(
+                        'error',
+                        err?.message ??
+                            'Something went wrong. Please try again',
+                    );
                 },
             },
         );

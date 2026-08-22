@@ -17,7 +17,6 @@ import {
     useUrbanrupeeInitial,
 } from '../api/addMoneyOnline.query';
 import { navigate } from '@navigation/navigationService';
-import { handleApiError } from '@utils';
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
@@ -118,10 +117,10 @@ const useAddMoneyOnlineViewModel = () => {
                     }
                 },
                 onError: (error) => {
-                    handleApiError(
-                        error,
-                        showToast,
-                        'Unable to initiate payment. Please try again.',
+                    showToast(
+                        'error',
+                        error?.message ??
+                            'Something went wrong. Please try again',
                     );
                 },
             },

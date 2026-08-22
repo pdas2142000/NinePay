@@ -16,9 +16,6 @@ import { useToast } from '@store/toast/toast.selector';
 import { useWallet } from '@store/wallet/wallet.selector';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
-/**Utils */
-import { handleApiError } from '@utils';
-
 /**Local Imports */
 import { usePayBbpsBill } from '../api/bbpsBillDetails.query';
 import type { BbpsBillPaymentRequestDto } from '../model/bbpsBillDetails.dto';
@@ -339,11 +336,8 @@ const useBbpsBillDetailsViewModel = () => {
                 paidAt: new Date().toISOString(),
             });
         } catch (error) {
-            handleApiError(
-                error,
-                showToast,
-                'Unable to complete the BBPS payment. Please try again.',
-            );
+            console.error(error);
+            showToast('error', 'Something went wrong. Please try again');
         } finally {
             paymentGuardRef.current = false;
         }

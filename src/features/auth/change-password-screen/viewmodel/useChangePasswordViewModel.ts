@@ -16,7 +16,6 @@ import {
 import { useForcePasswordChangeQuery } from '../api/changePassword.query';
 import { useToast } from '@store/toast/toast.selector';
 import { useAuthOtp } from '@store/auth-otp/authOtp.selector';
-import { handleApiError } from '@utils';
 
 /**
  * Validates a replacement password, submits it with the login session, and
@@ -62,10 +61,10 @@ const useChangePasswordViewModel = ({
                 setOtpModal(true);
             },
             onError: (error) => {
-                handleApiError(
-                    error,
-                    showToast,
-                    'Password change failed. Please try again.',
+                showToast(
+                    'error',
+                    error?.message ??
+                        'Password change failed. Please try again',
                 );
             },
         });

@@ -10,7 +10,6 @@ import { WalletDocumentSchema } from '../schema/wallet-document.schema';
 import { WalletDocumentBuilder } from '../builder/wallet-document.builder';
 import { replace } from '@navigation/navigationService';
 import { useSetUpWalletDocuments } from '../api/setupYourWallet.query';
-import { handleApiError } from '@utils';
 import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 
 /**Context */
@@ -96,7 +95,11 @@ const useWalletViewModel = (
                         showToast('success', 'Document uploaded successfully');
                     },
                     onError: (err) => {
-                        handleApiError(err, showToast);
+                        showToast(
+                            'error',
+                            err?.message ??
+                                'Something went wrong. Please try again',
+                        );
                     },
                 },
             );

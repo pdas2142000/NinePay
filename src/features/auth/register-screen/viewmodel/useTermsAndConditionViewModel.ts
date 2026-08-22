@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 
 /** Local Imports */
-import { combineLoading, handleApiError } from '@utils';
+import { combineLoading } from '@utils';
 import { useAuthStore } from '../../../../store/auth/auth.store';
 import { navigate } from '@navigation/navigationService';
 import { useToast } from '@store/toast/toast.selector';
@@ -88,20 +88,19 @@ const useTermsAndConditionViewModel = () => {
                     },
 
                     onError: (error) => {
-                        handleApiError(
-                            error,
-                            showToast,
-                            error?.message ?? 'Something went wrong',
+                        showToast(
+                            'error',
+                            error?.message ??
+                                'Something went wrong. Please try again',
                         );
                     },
                 });
             },
 
             onError: (error) => {
-                handleApiError(
-                    error,
-                    showToast,
-                    error?.message ?? 'Something went wrong',
+                showToast(
+                    'error',
+                    error?.message ?? 'Something went wrong. Please try again',
                 );
             },
         });
