@@ -2,34 +2,46 @@
 import { useCallback, useRef, useState } from 'react';
 
 /** Hooks */
-import { useAnimatedHeader, usePullToRefresh } from '@hooks';
+import {
+    usePullToRefresh,
+    useAnimatedHeader,
+    useInvalidateQueries,
+} from '@hooks';
+
+/** Libraries */
+import Animated from 'react-native-reanimated';
 
 /** Context & Store */
+import { useToast } from '@store/toast/toast.selector';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
 /** Local Imports */
 import { navigate } from '@navigation/navigationService';
 import { BankAccountItem } from '../model/addBankAccount.model';
-import { useUserBankAccountsQuery } from '../api/addBankAccount.query';
-
-/** Libraries */
-import Animated from 'react-native-reanimated';
-
+import {
+    BANK_ACCOUNTS_QUERY_KEY,
+    useDeleteUserBankAccountMutation,
+    useSetPrimaryBankAccountMutation,
+    useUserBankAccountsQuery,
+} from '../api/addBankAccount.query';
 
 /** Main Export */
 const useAddBankAccountViewModel = () => {
-    
+
     const { userId } = useAuth();
+    const { showToast } = useToast();
+    const { invalidate } = useInvalidateQueries();
     const scrollRef = useRef<Animated.ScrollView>(null);
     const { scrollY, onScroll, headerAnimatedStyle } = useAnimatedHeader();
     const [expandedBankId, setExpandedBankId] = useState<string | null>(null);
-    const [primarySelections, setPrimarySelections] = useState<
-        Record<string, boolean>
-    >({});
     const [isRemoveModalVisible, setIsRemoveModalVisible] = useState(false);
     const [selectedBank, setSelectedBank] = useState<BankAccountItem | null>(
         null,
     );
+    const { mutate: deleteBankAccount, isPending: isRemovingBank } =
+        useDeleteUserBankAccountMutation();
+    const { mutate: setPrimaryBankAccount, isPending: isSettingPrimary } =
+        useSetPrimaryBankAccountMutation();
 
     /** Query to fetch bank accounts */
     const {
@@ -58,12 +70,36 @@ const useAddBankAccountViewModel = () => {
 
     const onTogglePrimary = useCallback(
         (bankDetailsId: string, value: boolean) => {
-            setPrimarySelections((current) => ({
-                ...current,
-                [bankDetailsId]: value,
-            }));
+            if (!value || !userId || isSettingPrimary) {
+                return;
+            }
+
+            setPrimaryBankAccount(
+                { userId, bankDetailsId },
+                {
+                    onSuccess: async () => {
+                        await invalidate([BANK_ACCOUNTS_QUERY_KEY, userId]);
+                        showToast(
+                            'success',
+                            'Primary bank account updated successfully',
+                        );
+                    },
+                    onError: (error) => {
+                        showToast(
+                            'error',
+                            error?.message ?? 'Unable to set primary account',
+                        );
+                    },
+                },
+            );
         },
-        [],
+        [
+            invalidate,
+            isSettingPrimary,
+            setPrimaryBankAccount,
+            showToast,
+            userId,
+        ],
     );
 
     const onRemoveBankPress = useCallback((bank: BankAccountItem) => {
@@ -77,32 +113,59 @@ const useAddBankAccountViewModel = () => {
     }, []);
 
     const onRemoveBankConfirm = useCallback(() => {
-        console.log('Remove bank account:', selectedBank);
-        onRemoveModalClose();
-    }, [onRemoveModalClose, selectedBank]);
+        if (!selectedBank || !userId) {
+            return;
+        }
+
+        deleteBankAccount(
+            {
+                userId,
+                bankDetailsId: selectedBank.bankDetailsId,
+            },
+            {
+                onSuccess: async () => {
+                    await invalidate([BANK_ACCOUNTS_QUERY_KEY, userId]);
+                    showToast('success', 'Bank account removed successfully',
+                    );
+                    onRemoveModalClose();
+                },
+                onError: (error) => {
+                    showToast('error', error?.message ?? 'Something went wrong');
+                },
+            },
+        );
+    }, [
+        deleteBankAccount,
+        invalidate,
+        onRemoveModalClose,
+        selectedBank,
+        showToast,
+        userId,
+    ]);
 
     return {
         scrollY,
-        onScroll,
-        headerAnimatedStyle,
-        scrollRef,
-        bankList,
-        isLoading,
         isError,
         isEmpty,
-        refreshing,
+        onScroll,
+        bankList,
+        scrollRef,
+        isLoading,
         onRefresh,
-        onAddBankPress,
-        expandedBankId,
-        primarySelections,
-        isRemoveModalVisible,
-        setIsRemoveModalVisible,
+        refreshing,
         selectedBank,
-        onToggleBankDetails,
+        onAddBankPress,
+        isRemovingBank,
+        expandedBankId,
         onTogglePrimary,
+        isSettingPrimary,
         onRemoveBankPress,
         onRemoveModalClose,
+        onToggleBankDetails,
         onRemoveBankConfirm,
+        headerAnimatedStyle,
+        isRemoveModalVisible,
+        setIsRemoveModalVisible,
     };
 };
 

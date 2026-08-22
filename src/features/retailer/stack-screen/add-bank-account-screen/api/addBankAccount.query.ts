@@ -4,15 +4,19 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 /** Local Imports */
 import {
     addUserBankAccount,
+    deleteUserBankAccount,
     getUserBankAccounts,
+    setUserPrimaryBankAccount,
 } from './addBankAccount.api';
-import { AddBankAccountMutationParams } from '../model/addBankAccount.model';
+import {
+    AddBankAccountMutationParams,
+    DeleteBankAccountMutationParams,
+    SetPrimaryBankAccountMutationParams,
+} from '../model/addBankAccount.model';
 
 export const BANK_ACCOUNTS_QUERY_KEY = 'userBankAccounts';
 
-/**
- * TanStack query hook for fetching user bank accounts
- */
+/** Get user bank accounts */
 export const useUserBankAccountsQuery = (userId: string) => {
     return useQuery({
         queryKey: [BANK_ACCOUNTS_QUERY_KEY, userId],
@@ -21,12 +25,26 @@ export const useUserBankAccountsQuery = (userId: string) => {
     });
 };
 
-/**
- * TanStack mutation hook for adding a bank account.
- */
+/** Add user bank account */
 export const useAddUserBankAccountMutation = () => {
     return useMutation({
         mutationFn: (params: AddBankAccountMutationParams) =>
             addUserBankAccount(params),
+    });
+};
+
+/** Delete user bank account */
+export const useDeleteUserBankAccountMutation = () => {
+    return useMutation({
+        mutationFn: (params: DeleteBankAccountMutationParams) =>
+            deleteUserBankAccount(params),
+    });
+};
+
+/** Set primary bank account */
+export const useSetPrimaryBankAccountMutation = () => {
+    return useMutation({
+        mutationFn: (params: SetPrimaryBankAccountMutationParams) =>
+            setUserPrimaryBankAccount(params),
     });
 };

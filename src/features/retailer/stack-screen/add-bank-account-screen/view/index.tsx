@@ -3,21 +3,25 @@ import React from 'react';
 import { View } from 'react-native';
 
 /** Local Imports */
-import { AddBankAccountScreenStyles as styles } from './styles';
-import AddBankHeaderCard from './add-bank-button/AddBankHeaderCard';
-import BankCard from './bank-card/BankCard';
-import BankSkeleton from './bank-skeleton/BankSkeleton';
+import useAddBankAccountViewModel from '../viewmodel/useAddBankAccountViewModel';
 
 /** Components */
-import { ContentLayout } from '@layout';
-import SectionHeader from '@comp/section-header';
-import DataStateWrapper from '@comp/view-state';
 import NotFound from '@comp/not-found';
-import useAddBankAccountViewModel from '../viewmodel/useAddBankAccountViewModel';
-import ActionModal from '@comp/action-modal';
+import { ContentLayout } from '@layout';
 import ActionInfo from '@comp/action-info';
+import BankCard from './bank-card/BankCard';
+import ActionModal from '@comp/action-modal';
+import DataStateWrapper from '@comp/view-state';
+import SectionHeader from '@comp/section-header';
+import BankSkeleton from './bank-skeleton/BankSkeleton';
+import AddBankHeaderCard from './add-bank-button/AddBankHeaderCard';
 
+/** Styles */
+import { AddBankAccountScreenStyles as styles } from './styles';
+
+/** Main Export */
 const AddBankAccountScreen: React.FC = () => {
+
     const {
         onScroll,
         scrollRef,
@@ -30,7 +34,7 @@ const AddBankAccountScreen: React.FC = () => {
         onRefresh,
         onAddBankPress,
         expandedBankId,
-        primarySelections,
+        isSettingPrimary,
         isRemoveModalVisible,
         setIsRemoveModalVisible,
         selectedBank,
@@ -39,6 +43,7 @@ const AddBankAccountScreen: React.FC = () => {
         onRemoveBankPress,
         onRemoveModalClose,
         onRemoveBankConfirm,
+        isRemovingBank,
     } = useAddBankAccountViewModel();
 
     return (
@@ -87,14 +92,13 @@ const AddBankAccountScreen: React.FC = () => {
                                 isExpanded={
                                     expandedBankId === bank.bankDetailsId
                                 }
-                                isPrimarySelected={
-                                    primarySelections[bank.bankDetailsId] ??
-                                    Boolean(bank.isPrimary)
-                                }
+                                isPrimarySelected={Boolean(bank.isPrimary) ||
+                                    (!bankList?.some((item) => item.isPrimary) && bankList?.[0]?.bankDetailsId === bank.bankDetailsId)}
                                 onToggleDetails={() =>
                                     onToggleBankDetails(bank.bankDetailsId)
                                 }
                                 onTogglePrimary={(value) =>
+                                    !isSettingPrimary &&
                                     onTogglePrimary(bank.bankDetailsId, value)
                                 }
                                 onRemovePress={() => onRemoveBankPress(bank)}
@@ -117,6 +121,7 @@ const AddBankAccountScreen: React.FC = () => {
                     title="Remove this bank account?"
                     description={`Are you sure you want to remove ${selectedBank?.bankName || 'this bank account'
                         }? You will no longer be able to use it for payouts and settlements.`}
+                    isLoading={isRemovingBank}
                 />
             </ActionModal>
         </>

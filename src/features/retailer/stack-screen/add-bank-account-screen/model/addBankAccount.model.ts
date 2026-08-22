@@ -9,7 +9,7 @@ export interface BankAccountItem {
     branchCity: string;
     branchAddress: string;
     createdAt: string;
-    isPrimary?: boolean;
+    isPrimary: boolean;
 }
 
 /** User Bank Accounts Response */
@@ -34,3 +34,27 @@ export interface AddBankAccountMutationParams {
     userId: string;
     payload: AddBankAccountPayload;
 }
+
+/** Delete Bank Account Mutation Params */
+export interface DeleteBankAccountMutationParams {
+    userId: string;
+    bankDetailsId: string;
+}
+
+/** Delete Bank Account Response */
+export interface DeleteBankAccountResponse {
+    bankDetailsId: string;
+    bankName: string;
+    accountNumber: string;
+    ifscCode: string;
+    message: string;
+}
+
+/** Set Primary Bank Account Mutation Params */
+export interface SetPrimaryBankAccountMutationParams {
+    userId: string;
+    bankDetailsId: string;
+}
+
+/** Set Primary Bank Account Response */
+export type SetPrimaryBankAccountResponse = BankAccountItem;

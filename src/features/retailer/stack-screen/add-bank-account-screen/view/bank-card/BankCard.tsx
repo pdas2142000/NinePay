@@ -4,17 +4,17 @@ import { Text, TouchableOpacity, View } from 'react-native';
 
 /** Icons */
 import BankIcon from '@svgs/dmt.svg';
-import VerifyCheckIcon from '@svgs/verify-check.svg';
-import AngleRightIcon from '@svgs/angle-right.svg';
 import TrashIcon from '@svgs/trash.svg';
+import AngleRightIcon from '@svgs/angle-right.svg';
+import VerifyCheckIcon from '@svgs/verify-check.svg';
 
 /** Local Imports */
 import { formatDate, formatText } from '@utils';
 import { BankAccountItem } from '../../model/addBankAccount.model';
 
 /** Components */
-import { BankInfoBox } from '../bank-info-card/bankInfoCard';
 import ToggleSwitch from '@comp/toggle-switch';
+import { BankInfoBox } from '../bank-info-card/BankInfoCard';
 
 /** Styles */
 import { colors, IconProps } from '@theme';
@@ -22,12 +22,12 @@ import { AddBankAccountScreenStyles as styles } from '../styles';
 
 /** Types */
 interface BankCardProps {
-    bank: BankAccountItem;
     isExpanded: boolean;
+    bank: BankAccountItem;
+    onRemovePress: () => void;
     isPrimarySelected: boolean;
     onToggleDetails: () => void;
     onTogglePrimary: (value: boolean) => void;
-    onRemovePress: () => void;
 }
 
 /** Main Export */
@@ -42,7 +42,7 @@ const BankCard: React.FC<BankCardProps> = ({
 
     return (
         <View style={styles.np_bank_card}>
-            {!bank.isPrimary && (
+            {bank.isPrimary && (
                 <View style={styles.np_primary_badge}>
                     <VerifyCheckIcon
                         {...IconProps(11)}
