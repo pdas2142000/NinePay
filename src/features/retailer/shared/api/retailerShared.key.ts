@@ -32,6 +32,8 @@ export const paymentStatusKeys = {
         ['payment-status', userId, orderId] as const,
 };
 
+export const SERVICE_CATALOG_STALE_TIME_MS = 60_000;
+
 export const serviceCatalogKeys = {
     list: (userId: string) => ['service_catalog', userId] as const,
 };
