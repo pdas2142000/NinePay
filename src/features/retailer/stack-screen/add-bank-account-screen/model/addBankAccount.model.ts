@@ -9,7 +9,7 @@ export interface BankAccountItem {
     branchCity: string;
     branchAddress: string;
     createdAt: string;
-    isPrimary: boolean;
+    primary: boolean;
 }
 
 /** User Bank Accounts Response */

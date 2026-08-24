@@ -5,12 +5,12 @@ import { KeyboardTypeOptions } from 'react-native';
 import { Control } from 'react-hook-form';
 
 export interface AddNewBankAccountFormValue {
-    bank_account_number: string;
     ifsc_code: string;
-    bank_account_name: string;
     bank_name: string;
-    bank_branch_name: string;
     bank_branch_city: string;
+    bank_branch_name: string;
+    bank_account_name: string;
+    bank_account_number: string;
     bank_branch_address: string;
 }
 
@@ -25,4 +25,8 @@ export interface AddNewBankAccountBuilderItem {
     Icon: React.ComponentType<any>;
     size: number;
     length?: number;
+    isDisabled?: boolean;
+    isVeifyBtnShow?: boolean;
+    isVerified?: boolean;
+    isEditableWhenVerified?: boolean;
 }

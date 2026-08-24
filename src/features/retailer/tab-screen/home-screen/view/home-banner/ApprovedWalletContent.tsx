@@ -6,7 +6,6 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { HomeBannerStyles as styles } from './styles';
 import { navigate } from '@navigation/navigationService';
 import { useUserKycDetails } from '@features/retailer/tab-screen/profile-screen/api/profile.query';
-import { useGetSingleDocument } from '@features/retailer/stack-screen/details-screen/api/details.query';
 import { combineLoading } from '@utils';
 
 /**Context */
@@ -30,6 +29,7 @@ import PlusIcon from '@svgs/plus-small.svg';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
+import { useGetSingleDocument } from '@features/retailer/stack-screen/account-details-screen/api/details.query';
 
 interface ApprovedWalletContentProps {
     shouldAnimate: boolean;

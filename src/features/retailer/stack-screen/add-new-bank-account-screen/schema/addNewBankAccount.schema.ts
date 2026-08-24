@@ -36,7 +36,10 @@ export const AddNewBankAccountSchema: yup.ObjectSchema<AddNewBankAccountFormValu
             .string()
             .trim()
             .required(fields.bank_account_name.errors.required)
-            .matches(/^[a-zA-Z.\s]+$/, fields.bank_account_name.errors.valid)
+            .matches(
+                /^[a-zA-Z0-9&.'()\-\s]+$/,
+                fields.bank_account_name.errors.valid,
+            )
             .min(
                 fields.bank_account_name.validation.min,
                 fields.bank_account_name.errors.min,
@@ -72,7 +75,10 @@ export const AddNewBankAccountSchema: yup.ObjectSchema<AddNewBankAccountFormValu
             .string()
             .trim()
             .required(fields.bank_branch_city.errors.required)
-            .matches(/^[a-zA-Z.\s]+$/, fields.bank_branch_city.errors.valid)
+            .matches(
+                /^[a-zA-Z0-9,.'()\-\s]+$/,
+                fields.bank_branch_city.errors.valid,
+            )
             .min(
                 fields.bank_branch_city.validation.min,
                 fields.bank_branch_city.errors.min,

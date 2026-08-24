@@ -2,29 +2,31 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
-/**Local Import */
-import { navigate } from '@navigation/navigationService';
-import { formatDate, formatText } from '@utils';
-import { RequestListDataProps } from '../../model/trackRequestSingle.model';
-
-/**Components */
-import { AnimatedFlatList } from '@comp/animated-list';
-import PulseButton from '@comp/pulse-button';
-
 /**Icons */
 import RightIcon from '@svgs/angle-right.svg';
 
-/**Styles */
-import { RequestListDataStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
+/**Local Import */
+import { formatDate, formatText } from '@utils';
+import { navigate } from '@navigation/navigationService';
+import { RequestListDataProps } from '../../model/trackRequestSingle.model';
 
+/**Components */
+import PulseButton from '@comp/pulse-button';
+import { AnimatedFlatList } from '@comp/animated-list';
+
+/**Styles */
+import { colors, IconProps } from '@theme';
+import { RequestListDataStyles as styles } from './styles';
+
+/** Main Export */
 const RequestListData: React.FC<RequestListDataProps> = ({
-    ListData,
-    getStatusColor,
     type,
+    ListData,
     headerType,
     getStatusText,
+    getStatusColor,
 }) => (
+
     <AnimatedFlatList
         data={ListData || []}
         keyExtractor={(item, index) =>
@@ -41,9 +43,9 @@ const RequestListData: React.FC<RequestListDataProps> = ({
             ).toUpperCase();
             const description = formatText(
                 item?.subCategory ??
-                    item?.customeRechargeRequestId ??
-                    item?.orderId ??
-                    '--',
+                item?.customeRechargeRequestId ??
+                item?.orderId ??
+                '--',
             ).toUpperCase();
 
             return (
@@ -58,8 +60,8 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                                 type === 'RECHARGE'
                                     ? item?.rechargeRequestId ?? item?.orderId
                                     : type === 'SUPPORT'
-                                    ? item?.ticketId
-                                    : null,
+                                        ? item?.ticketId
+                                        : null,
                             ref: item?.ticketRef,
                             type,
                             headerType,

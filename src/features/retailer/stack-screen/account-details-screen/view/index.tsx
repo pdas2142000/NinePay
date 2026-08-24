@@ -3,49 +3,50 @@ import React from 'react';
 import { View } from 'react-native';
 
 /**Local Import */
-import PersonalDetails from './personal-details/PersonalDetails';
-import useDetailsViewModel from '../viewmodel/useDetailsViewModel';
+import { formatText } from '@utils';
 import ShopDetails from './shop-details/ShopDetails';
 import DetailsSkeleton from './details-skeleton/DetailsSkeleton';
-import { formatText } from '@utils';
+import PersonalDetails from './personal-details/PersonalDetails';
+import useDetailsViewModel from '../viewmodel/useDetailsViewModel';
 
 /**Components */
 import { ContentLayout } from '@layout';
-import ToggleButton from '@comp/toggle-button';
-import ActionModal from '@comp/action-modal';
-import { PreviewImageBox } from '@mediaPreview';
 import NotFound from '@comp/not-found';
+import ActionModal from '@comp/action-modal';
+import ToggleButton from '@comp/toggle-button';
+import { PreviewImageBox } from '@mediaPreview';
 import DataStateWrapper from '@comp/view-state';
 
 /**Styles */
 import { DetailsScreenStyles as styles } from './styles';
 
+/** Main Export */
 const DetailsScreen: React.FC = () => {
+
     const {
+        TabData,
+        scrollY,
         onScroll,
         scrollRef,
-        scrollY,
-        TabData,
-        selectedType,
-        setSelectedType,
-        userResponseData,
-        isDocumentReviewModal,
-        setIsDocumentReviewModal,
-        selectedItem,
-        singleDocumentData,
         isPending,
         openModal,
         documentId,
         WalletInfo,
+        selectedType,
+        selectedItem,
+        setSelectedType,
+        userResponseData,
+        singleDocumentData,
         isDetailsLoading,
-        isError,
+        isDocumentReviewModal,
+        setIsDocumentReviewModal,
     } = useDetailsViewModel();
 
     return (
         <>
             <ContentLayout
                 {...{
-                    screenName: 'Details',
+                    screenName: 'Account Details',
                     onScroll: onScroll,
                     scrollY: scrollY,
                     scrollRef: scrollRef,
@@ -64,7 +65,6 @@ const DetailsScreen: React.FC = () => {
                 {
                     <DataStateWrapper
                         isLoading={isDetailsLoading}
-                        isError={isError}
                         loadingComponent={
                             <DetailsSkeleton type={selectedType} />
                         }

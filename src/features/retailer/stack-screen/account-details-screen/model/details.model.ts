@@ -1,8 +1,9 @@
 /**Local Import */
-import { UserReviewResponse } from '@features/retailer/stack-screen/details-screen/model/documentReview.model';
 import { WalletInfoResponse } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
+import { UserReviewResponse } from './documentReview.model';
 
 export type DetailsType = 'MY_DETAILS' | 'SHOP_DETAILS';
+
 export interface DetailsToggleOption<T extends string> {
     label: string;
     value: T;

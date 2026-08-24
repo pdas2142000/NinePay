@@ -1,20 +1,21 @@
 /**React Imports */
-import { View, Text } from 'react-native';
 import React from 'react';
+import { View, Text } from 'react-native';
 
 /**Local Import */
-import { extendedReviewData } from '../../model/documentReview.model';
+import { userInfo } from '../helper';
 import { dateFormatter, formatText } from '@utils';
 import { PersonalDetailsProps } from '../../model/details.model';
-import { userInfo } from '../helper';
+import { extendedReviewData } from '../../model/documentReview.model';
 
 /**Components */
 import SectionHeader from '@comp/section-header';
 
 /**Styles */
-import { DetailsScreenStyles as styles } from '../styles';
 import { IconProps, colors, ms } from '@theme';
+import { DetailsScreenStyles as styles } from '../styles';
 
+/** Main Export */
 const PersonalDetails: React.FC<PersonalDetailsProps> = ({
     userResponseData,
 }) => {

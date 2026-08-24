@@ -109,7 +109,7 @@ const HomeBanner: React.FC = () => {
                     { paddingTop: insets.top + ms(13) },
                 ]}
             >
-                {walletDetails?.walletUserStatus === 'PENDING' ? (
+                {walletDetails?.walletUserStatus === 'APPROVED' ? (
                     <ApprovedWalletContent shouldAnimate={isFirstBannerLoad} />
                 ) : (
                     isWalletBanner && (
@@ -129,7 +129,7 @@ const HomeBanner: React.FC = () => {
                             style={[
                                 styles.np_indicator,
                                 currentIndex === index &&
-                                    styles.np_active_indicator,
+                                styles.np_active_indicator,
                             ]}
                         />
                     ))}

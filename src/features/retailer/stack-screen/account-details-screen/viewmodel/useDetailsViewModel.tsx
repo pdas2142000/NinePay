@@ -9,7 +9,6 @@ import {
     DetailsToggleOption,
     DetailsType,
 } from '../model/details.model';
-import { DocumentDataType } from '@features/retailer/stack-screen/details-screen/model/documentReview.model';
 import {
     useGetSingleDocument,
     useGetUserInformation,
@@ -17,15 +16,16 @@ import {
 import { useWalletInfo } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
 
 /**Context */
-import { useAuth } from '@store/auth-session/authSession.selector';
 import { useWallet } from '@store/wallet/wallet.selector';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 /**Hooks */
 import { useScrollHandler } from '@hooks';
+import { DocumentDataType } from '../model/documentReview.model';
 
 const useDetailsViewModel = () => {
-    const { onScroll, scrollRef, scrollY } = useScrollHandler();
 
+    const { onScroll, scrollRef, scrollY } = useScrollHandler();
     const [selectedType, setSelectedType] = useState<DetailsType>('MY_DETAILS');
     const [documentId, setDocumentId] = useState<string | null>(null);
     const [isDocumentReviewModal, setIsDocumentReviewModal] =
@@ -67,7 +67,7 @@ const useDetailsViewModel = () => {
      * Tab Data
      */
     const TabData: DetailsToggleOption<DetailsType>[] = [
-        { label: 'My Details', value: 'MY_DETAILS' },
+        { label: 'Personal Details', value: 'MY_DETAILS' },
         { label: 'Shop Details', value: 'SHOP_DETAILS' },
     ];
 
@@ -91,24 +91,25 @@ const useDetailsViewModel = () => {
     );
 
     return {
+        isError,
+        TabData,
         scrollY,
         onScroll,
+        openModal,
         scrollRef,
+        isPending,
+        WalletInfo,
+        documentId,
         selectedType,
+        selectedItem,
+        walletDetails,
         setSelectedType,
-        TabData,
+        isWalletApprove,
         userResponseData,
+        isDetailsLoading,
+        singleDocumentData,
         isDocumentReviewModal,
         setIsDocumentReviewModal,
-        selectedItem,
-        openModal,
-        singleDocumentData,
-        isPending,
-        documentId,
-        WalletInfo,
-        isDetailsLoading,
-        isWalletApprove,
-        isError,
     };
 };
 

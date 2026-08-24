@@ -32,7 +32,7 @@ import { ms } from '@theme';
 export const AccountMenuData = [
     {
         id: 1,
-        menu: 'Details',
+        menu: 'Account Details',
         size: ms(15),
         icon: ProfileDetailsIcon,
         isLine: true,
@@ -50,14 +50,13 @@ export const AccountMenuData = [
         isLine: true,
         navIcon: true,
         type: 'notification',
-
         onClickButton: () => {
             navigate('NotificationScreen');
         },
     },
     {
         id: 3,
-        menu: 'Documents',
+        menu: 'My Certificates',
         size: ms(14),
         icon: DocumentIcon,
         isLine: true,

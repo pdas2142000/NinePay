@@ -85,25 +85,26 @@ const AddBankAccountScreen: React.FC = () => {
                     }
                 >
                     <View style={styles.np_bank_list}>
-                        {bankList.map((bank) => (
-                            <BankCard
-                                key={bank.bankDetailsId}
-                                bank={bank}
-                                isExpanded={
-                                    expandedBankId === bank.bankDetailsId
-                                }
-                                isPrimarySelected={Boolean(bank.isPrimary) ||
-                                    (!bankList?.some((item) => item.isPrimary) && bankList?.[0]?.bankDetailsId === bank.bankDetailsId)}
-                                onToggleDetails={() =>
-                                    onToggleBankDetails(bank.bankDetailsId)
-                                }
-                                onTogglePrimary={(value) =>
-                                    !isSettingPrimary &&
-                                    onTogglePrimary(bank.bankDetailsId, value)
-                                }
-                                onRemovePress={() => onRemoveBankPress(bank)}
-                            />
-                        ))}
+                        {[...bankList]
+                            .sort((a, b) => Number(Boolean(b.primary)) - Number(Boolean(a.primary)))
+                            .map((bank) => (
+                                <BankCard
+                                    key={bank.bankDetailsId}
+                                    bank={bank}
+                                    isExpanded={
+                                        expandedBankId === bank.bankDetailsId
+                                    }
+                                    isPrimarySelected={Boolean(bank.primary)}
+                                    onToggleDetails={() =>
+                                        onToggleBankDetails(bank.bankDetailsId)
+                                    }
+                                    onTogglePrimary={(value) =>
+                                        !isSettingPrimary &&
+                                        onTogglePrimary(bank.bankDetailsId, value)
+                                    }
+                                    onRemovePress={() => onRemoveBankPress(bank)}
+                                />
+                            ))}
                     </View>
                 </DataStateWrapper>
             </ContentLayout>

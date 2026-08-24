@@ -11,8 +11,9 @@ import {
 import PasswordIcon from '@svgs/password.svg';
 
 /** Builder */
-export const AddNewBankAccountBuilder = (
+export const AddNewBankVerificationBuilder = (
     control: Control<AddNewBankAccountFormValue>,
+    isVerified: boolean,
 ): AddNewBankAccountBuilderItem[] => [
     {
         name: 'bank_account_number',
@@ -25,6 +26,7 @@ export const AddNewBankAccountBuilder = (
         Icon: PasswordIcon,
         size: 18,
         length: 20,
+        isEditableWhenVerified: true,
     },
     {
         name: 'ifsc_code',
@@ -37,7 +39,15 @@ export const AddNewBankAccountBuilder = (
         Icon: PasswordIcon,
         size: 18,
         length: 11,
+        isVeifyBtnShow: true,
+        isVerified,
+        isEditableWhenVerified: true,
     },
+];
+
+export const AddNewBankDetailsBuilder = (
+    control: Control<AddNewBankAccountFormValue>,
+): AddNewBankAccountBuilderItem[] => [
     {
         name: 'bank_account_name',
         parent: 'Setup_Wallet',
@@ -49,6 +59,7 @@ export const AddNewBankAccountBuilder = (
         Icon: PasswordIcon,
         size: 18,
         length: 100,
+        isDisabled: true,
     },
     {
         name: 'bank_name',
@@ -61,6 +72,7 @@ export const AddNewBankAccountBuilder = (
         Icon: PasswordIcon,
         size: 18,
         length: 100,
+        isDisabled: true,
     },
     {
         name: 'bank_branch_name',
@@ -73,6 +85,7 @@ export const AddNewBankAccountBuilder = (
         Icon: PasswordIcon,
         size: 18,
         length: 100,
+        isDisabled: true,
     },
     {
         name: 'bank_branch_city',
@@ -85,6 +98,7 @@ export const AddNewBankAccountBuilder = (
         Icon: PasswordIcon,
         size: 18,
         length: 100,
+        isDisabled: true,
     },
     {
         name: 'bank_branch_address',
@@ -97,5 +111,6 @@ export const AddNewBankAccountBuilder = (
         Icon: PasswordIcon,
         size: 18,
         length: 255,
+        isDisabled: true,
     },
 ];

@@ -47,6 +47,7 @@ interface CustomInputProps {
     required?: boolean;
     isVeifyBtnShow?: boolean;
     isVerified?: boolean;
+    isEditableWhenVerified?: boolean;
     openVerifyModal?: () => void;
 }
 
@@ -69,6 +70,7 @@ export const InputForm: React.FC<CustomInputProps> = ({
     required = false,
     isVeifyBtnShow,
     isVerified = false,
+    isEditableWhenVerified = false,
     openVerifyModal,
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
@@ -117,7 +119,9 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     borderStyle: error ? 'dashed' : 'solid',
                                     backgroundColor: error
                                         ? colors.np_error + '12'
-                                        : isDisabled || isVerified
+                                        : isDisabled ||
+                                          (isVerified &&
+                                              !isEditableWhenVerified)
                                         ? colors.np_black + '12'
                                         : colors.np_primary + '08',
                                 },
@@ -187,7 +191,10 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                 secureTextEntry={
                                     type === 'password' && !isPasswordVisible
                                 }
-                                editable={!isDisabled && !isVerified}
+                                editable={
+                                    !isDisabled &&
+                                    (!isVerified || isEditableWhenVerified)
+                                }
                                 maxLength={length || undefined}
                             />
                             {type === 'password' && (

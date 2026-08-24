@@ -24,10 +24,13 @@ const AddNewBankAccountScreen: React.FC = () => {
         scrollRef,
         onProceed,
         isPending,
+        isVerifying,
         reviewDetails,
         onAddBankAccount,
         onReviewModalClose,
+        onVerifyBankDetails,
         isReviewModalVisible,
+        isBankDetailsVerified,
         setIsReviewModalVisible,
     } = useAddNewBankAccountViewModel();
 
@@ -44,6 +47,9 @@ const AddNewBankAccountScreen: React.FC = () => {
                 <AddNewBankAccountForm
                     control={control}
                     onProceed={onProceed}
+                    onVerify={onVerifyBankDetails}
+                    isBankDetailsVerified={isBankDetailsVerified}
+                    isVerifying={isVerifying}
                 />
             </ContentLayout>
 

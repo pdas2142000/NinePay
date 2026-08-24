@@ -15,7 +15,6 @@ import DepositCashAddToWalletScreen from '@features/retailer/stack-screen/deposi
 import ContactUsScreen from '@features/retailer/stack-screen/contact-us-screen/view';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import NotificationScreen from '@features/retailer/stack-screen/notification-screen/view';
-import DetailsScreen from '@features/retailer/stack-screen/details-screen/view';
 import AddBankAccountScreen from '@features/retailer/stack-screen/add-bank-account-screen/view';
 import AddNewBankAccountScreen from '@features/retailer/stack-screen/add-new-bank-account-screen/view';
 
@@ -55,7 +54,6 @@ import AddMoneyOnline from '@features/retailer/stack-screen/add-money-online-scr
 import VerifyScreen from '@features/auth/register-screen/view/verify-screen';
 import SetRolesScreen from '@features/auth/register-screen/view/set-roles-screen';
 import VerifyOtpScreen from '@features/auth/register-screen/view/verify-otp-screen';
-import DocumentScreen from '@features/retailer/stack-screen/document-screen/view';
 import PaymentStatusScreen from '@features/retailer/stack-screen/payment-status-screen/view';
 import GatewayWebview from '@features/retailer/stack-screen/gateway-webview-screen/view';
 import TransactionHistoryScreen from '@features/retailer/stack-screen/transaction-history-screen/view';
@@ -68,6 +66,8 @@ import SingleServiceScreen from '@features/retailer/stack-screen/single-service-
 import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/view';
 import BbpsFinalFormScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/view';
 import BbpsBillDetailsScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-bill-details-screen/view';
+import DetailsScreen from '@features/retailer/stack-screen/account-details-screen/view';
+import DocumentScreen from '@features/retailer/stack-screen/my-certificates-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',

@@ -42,7 +42,7 @@ const BankCard: React.FC<BankCardProps> = ({
 
     return (
         <View style={styles.np_bank_card}>
-            {bank.isPrimary && (
+            {bank.primary && (
                 <View style={styles.np_primary_badge}>
                     <VerifyCheckIcon
                         {...IconProps(11)}

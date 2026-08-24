@@ -1,24 +1,25 @@
 /**React Imports */
-import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
-
-/**Local Import */
-import { formatDate, formatText } from '@utils';
-import { ShopDetailsProps } from '../../model/details.model';
-import { userInfo } from '../helper';
-
-/**Components */
-import SectionHeader from '@comp/section-header';
-import Spinner from '@comp/spinner';
+import { View, Text, TouchableOpacity } from 'react-native';
 
 /**Icons */
 import EyeIcon from '@svgs/eye.svg';
 import PhotoIcon from '@svgs/help-center/photo.svg';
 
-/**Styles */
-import { DetailsScreenStyles as styles } from '../styles';
-import { colors, IconProps, ms } from '@theme';
+/**Local Import */
+import { userInfo } from '../helper';
+import { formatDate, formatText } from '@utils';
+import { ShopDetailsProps } from '../../model/details.model';
 
+/**Components */
+import Spinner from '@comp/spinner';
+import SectionHeader from '@comp/section-header';
+
+/**Styles */
+import { colors, IconProps, ms } from '@theme';
+import { DetailsScreenStyles as styles } from '../styles';
+
+/** Main Export */
 const ShopDetails: React.FC<ShopDetailsProps> = ({
     WalletInfo,
     openModal,
@@ -148,7 +149,7 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                                     }
                                 >
                                     {isPending &&
-                                    documentId === item?.documentId ? (
+                                        documentId === item?.documentId ? (
                                         <Spinner
                                             {...{
                                                 size: 20,

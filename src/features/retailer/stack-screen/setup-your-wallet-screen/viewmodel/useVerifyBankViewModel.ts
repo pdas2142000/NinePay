@@ -6,7 +6,6 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { SetupYourWalletFormValue } from '../model/setupYourWallet.model';
 import { SetupYourWalletSchema } from '../schema/setup-your-wallet.schema';
 import { useVerifyBanks } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
-import { handleApiError } from '@utils';
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
@@ -65,9 +64,8 @@ const useVerifyBankViewModel = (
                     setShowWalletModal(false);
                 },
                 onError: (error) => {
-                    handleApiError(
-                        error,
-                        showToast,
+                    showToast(
+                        'error',
                         error?.message || 'Bank verification failed',
                     );
                 },

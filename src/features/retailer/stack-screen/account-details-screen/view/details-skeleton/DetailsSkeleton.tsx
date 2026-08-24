@@ -11,10 +11,12 @@ import { Skeleton } from '@comp/skeleton';
 /**Styles */
 import { DetailsSkeletonStyles as styles } from './styles';
 
+/**Types */
 interface DetailsSkeletonProps {
     type: DetailsType;
 }
 
+/** Main Export */
 const DetailsSkeleton: React.FC<DetailsSkeletonProps> = ({ type }) => {
     const isShopDetails = type === 'SHOP_DETAILS';
 
@@ -67,8 +69,8 @@ const DetailsSkeleton: React.FC<DetailsSkeletonProps> = ({ type }) => {
                                         index % 3 === 0
                                             ? '68%'
                                             : index % 3 === 1
-                                            ? '82%'
-                                            : '92%'
+                                                ? '82%'
+                                                : '92%'
                                     }
                                     height={14}
                                     borderRadius={5}
