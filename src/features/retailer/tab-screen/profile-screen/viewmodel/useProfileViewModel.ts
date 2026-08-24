@@ -7,7 +7,6 @@ import {
     useUserDetails,
     useUserKycDetails,
 } from '../api/profile.query';
-import { useGetSingleDocument } from '@features/retailer/stack-screen/details-screen/api/details.query';
 import { combineLoading } from '@utils';
 import { LogoutPayload } from '../model/profile.model';
 
@@ -21,6 +20,7 @@ import { usePullToRefresh, useScrollHandler } from '@hooks';
 /**Library */
 import messaging from '@react-native-firebase/messaging';
 import DeviceInfo from 'react-native-device-info';
+import { useGetSingleDocument } from '@features/retailer/stack-screen/account-details-screen/api/details.query';
 
 /** Main Export */
 const useProfileViewModel = () => {

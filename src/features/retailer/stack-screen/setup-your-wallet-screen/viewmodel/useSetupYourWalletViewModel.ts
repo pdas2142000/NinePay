@@ -8,29 +8,34 @@ import { useFocusEffect } from '@react-navigation/native';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
 
 /**Local Import */
+import { SetupYourWalletSchema } from '../schema/setup-your-wallet.schema';
 import {
     ReviewWalletItem,
     SetupYourWalletFormValue,
     WalletSetupRequestPayload,
 } from '../model/setupYourWallet.model';
-import { SetupYourWalletSchema } from '../schema/setup-your-wallet.schema';
 import {
     getCurrentLocation,
     requestLocationPermission,
 } from '@core/media/location.service';
-import { useSetUpWalletMutation } from '../api/setupYourWallet.query';
+import {
+    useSetUpWalletMutation,
+    useVerifyGstMutation,
+} from '../api/setupYourWallet.query';
 
 /**Context */
-import { useAuth } from '@store/auth-session/authSession.selector';
+import { useAuthStore } from '@store/auth/auth.store';
 import { useToast } from '@store/toast/toast.selector';
 import { useWallet } from '@store/wallet/wallet.selector';
+import { useAuthActions } from '@store/auth/auth.selector';
+import { useAuth } from '@store/auth-session/authSession.selector';
 import { useBiometric } from '@store/biometric/biometric.selector';
-import { useAuthStore } from '@store/auth/auth.store';
 
 /**Hooks */
 import { useScrollHandler } from '@hooks';
 
 const useSetupYourWalletViewModel = () => {
+
     const [showWalletModal, setShowWalletModal] = useState<boolean>(false);
     const [walletData, setWalletData] = useState<ReviewWalletItem[]>();
     const [isWalletFormFill, setIsWalletFormFill] = useState<boolean>(false);
@@ -42,16 +47,15 @@ const useSetupYourWalletViewModel = () => {
     const [isAddressLoading, setIsAddressLoading] = useState<boolean>(false);
     const [isActive, setIsActive] = useState<boolean>(false);
     const [isGstModal, setIsGstModal] = useState<boolean>(false);
-    const [isCorrectAddress, setIsCorrectAddress] = useState<boolean>(false);
     const [modalType, setModalType] = useState<string | null>(null);
-
     const { userId } = useAuth();
     const { showToast } = useToast();
     const { walletDetails } = useWallet();
     const { setSkipAppLock } = useBiometric();
+    const { setGst } = useAuthActions();
     const bankAccount = useAuthStore((state) => state.formData.bank_account);
+    const verifiedGst = useAuthStore((state) => state.formData.gst);
     const isBankVerified = bankAccount?.status.toUpperCase() === 'SUCCESS';
-
     const [WalletSubmissionId, setWalletSubmissionId] = useState<string>(
         walletDetails?.walletSubmissionId ?? '',
     );
@@ -70,6 +74,7 @@ const useSetupYourWalletViewModel = () => {
      * This function is used to set up the wallet.
      */
     const { mutate: setUpWalletMutate, isPending } = useSetUpWalletMutation();
+    const { mutate: verifyGstMutate, isPending: isGstVerificationPending, } = useVerifyGstMutation();
 
     /**
      * This function is used to get the scroll position of the screen.
@@ -85,7 +90,7 @@ const useSetupYourWalletViewModel = () => {
      * This function is used to get the form data from the form.
      * @returns
      */
-    const { control, handleSubmit, watch, setValue } =
+    const { control, handleSubmit, watch, setValue, getValues, trigger } =
         useForm<SetupYourWalletFormValue>({
             resolver: yupResolver(SetupYourWalletSchema),
             mode: 'onChange', // form validation
@@ -98,6 +103,87 @@ const useSetupYourWalletViewModel = () => {
      * This function is used to get the value of the gstin field from the form.
      */
     const gstin = watch('gstin');
+    const normalizedGstin = gstin?.trim().toUpperCase() ?? '';
+    const isGstVerified =
+        verifiedGst?.status.toUpperCase() === 'SUCCESS' &&
+        verifiedGst?.gstinStatus.toUpperCase() === 'ACTIVE' &&
+        verifiedGst?.gstin.toUpperCase() === normalizedGstin;
+
+    const handleGstVerify = async () => {
+        if (isGstVerificationPending) {
+            return;
+        }
+
+        const isValidGst = await trigger('gstin');
+        if (!isValidGst) {
+            return;
+        }
+
+        const gstNumber = getValues('gstin')?.trim().toUpperCase();
+        if (!gstNumber || !userId) {
+            return;
+        }
+
+        verifyGstMutate(
+            { gstin: gstNumber, userId },
+            {
+                onSuccess: (response) => {
+                    const isVerified =
+                        response.status.toUpperCase() === 'SUCCESS' &&
+                        response.gstinStatus.toUpperCase() === 'ACTIVE';
+
+                    if (!isVerified) {
+                        setGst(null);
+                        showToast(
+                            'error',
+                            response.message || 'GST verification failed',
+                        );
+                        return;
+                    }
+
+                    setValue('gstin', gstNumber, { shouldValidate: true });
+                    setGst({ ...response, gstin: gstNumber });
+                    showToast('success', 'GSTIN verified successfully');
+                },
+                onError: (error) => {
+                    setGst(null);
+                    showToast('error', error.message || 'GST verification failed');
+                },
+            },
+        );
+    };
+
+    const handleGstToggle = (value: boolean) => {
+        setIsActive(value);
+
+        if (!value) {
+            setGst(null);
+            setValue('gstin', null, { shouldValidate: true });
+        }
+    };
+
+    const handleOpenGstModal = async () => {
+        const areDetailsValid = await trigger([
+            'business_name',
+            'business_address',
+            'trade_license_number',
+            'district',
+            'state',
+            'city',
+            'pincode',
+            'bank_account_number',
+            'bank_name',
+            'ifsc_code',
+            'bank_branch_name',
+            'bank_branch_city',
+            'bank_branch_address',
+            'bank_account_name',
+        ]);
+
+        if (areDetailsValid) {
+            setIsGstModal(true);
+        }
+    };
 
     /**
      * This function is used to scroll to the top of the screen when the wallet form is filled.
@@ -129,11 +215,11 @@ const useSetupYourWalletViewModel = () => {
         },
         ...(data?.gstin
             ? [
-                  {
-                      label: 'GSTIN',
-                      value: data.gstin,
-                  },
-              ]
+                {
+                    label: 'GSTIN',
+                    value: data.gstin,
+                },
+            ]
             : []),
         {
             label: 'Pincode',
@@ -161,7 +247,7 @@ const useSetupYourWalletViewModel = () => {
         },
         {
             label: 'Bank Account Number',
-            value: data?.bank_account_name || '---',
+            value: data?.bank_account_number || '---',
         },
         {
             label: 'IFSC Code',
@@ -177,7 +263,7 @@ const useSetupYourWalletViewModel = () => {
         },
         {
             label: 'Bank Branch Address',
-            value: data?.bank_account_name || '---',
+            value: data?.bank_branch_address || '---',
         },
         {
             label: 'Shop Address',
@@ -243,7 +329,11 @@ const useSetupYourWalletViewModel = () => {
                     businessType: 'BUSINESS_TYPE',
                     businessRegistrationNumber:
                         data?.trade_license_number || '',
-                    ...(data?.gstin && { gstNumber: data?.gstin }),
+                    ...(isActive &&
+                        isGstVerified &&
+                        verifiedGst?.gstin && {
+                        gstNumber: verifiedGst.gstin,
+                    }),
                     district: data?.district || '',
                     pincode: data?.pincode || '',
                     state: data?.state || '',
@@ -272,7 +362,7 @@ const useSetupYourWalletViewModel = () => {
                         showToast(
                             'error',
                             error?.message ??
-                                'Something went wrong. Please try again',
+                            'Something went wrong. Please try again',
                         );
                     },
                 },
@@ -288,7 +378,6 @@ const useSetupYourWalletViewModel = () => {
         setValue('bank_branch_city', 'Kolkata');
         setValue('bank_branch_name', 'Park Street');
         setValue('city', 'Kolkata');
-        // setValue('gstin', '27ABCDE1234F1Z5');
         setValue('district', 'Kolkata');
         setValue('state', 'West Bengal');
         setValue('trade_license_number', 'TL7026KOL4456');
@@ -320,13 +409,13 @@ const useSetupYourWalletViewModel = () => {
         () =>
             isWalletFormFill
                 ? {
-                      title: 'Upload Wallet Documents',
-                      type: 'UPLOAD_WALLET_DOCUMENTS',
-                  }
+                    title: 'Upload Wallet Documents',
+                    type: 'UPLOAD_WALLET_DOCUMENTS',
+                }
                 : {
-                      title: 'Setup Your Wallet',
-                      type: 'SETUP_YOUR_WALLET',
-                  },
+                    title: 'Setup Your Wallet',
+                    type: 'SETUP_YOUR_WALLET',
+                },
         [isWalletFormFill],
     );
 
@@ -414,12 +503,18 @@ const useSetupYourWalletViewModel = () => {
      */
     useFocusEffect(
         useCallback(() => {
-            const shouldFetchLocation = !currentAddress && !WalletSubmissionId;
+            const shouldFetchLocation =
+                isBankVerified && !currentAddress && !WalletSubmissionId;
 
             if (shouldFetchLocation) {
                 fetchLocation();
             }
-        }, [fetchLocation, WalletSubmissionId, currentAddress]),
+        }, [
+            fetchLocation,
+            WalletSubmissionId,
+            currentAddress,
+            isBankVerified,
+        ]),
     );
 
     /**
@@ -436,17 +531,18 @@ const useSetupYourWalletViewModel = () => {
         isWalletFormFill,
         headerContent,
         openModal,
-        watch,
         gstin,
         scrollRef,
         isAddressLoading,
         currentAddress,
         isActive,
-        setIsActive,
+        handleGstToggle,
+        handleOpenGstModal,
+        handleGstVerify,
+        isGstVerified,
+        isGstVerificationPending,
         isGstModal,
         setIsGstModal,
-        isCorrectAddress,
-        setIsCorrectAddress,
         scrollY,
         onScroll,
         isPending,

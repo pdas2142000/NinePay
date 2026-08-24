@@ -6,6 +6,7 @@ import {
     DepositMenuallyDetails,
     DepositSlip,
     ownerBanks,
+    VerifyIfscApi,
     VerifyBanksApi,
     walletInfo,
 } from './wallet.api';
@@ -13,6 +14,8 @@ import {
     DepositMoneyMutationPayload,
     DepositMoneyResponse,
     DocumentResponse,
+    IfscVerificationPayload,
+    IfscVerificationResponse,
 } from '../model/wallet.model';
 import { walletKeys } from './wallet.key';
 
@@ -62,5 +65,16 @@ export const useVerifyBanks = () => {
             payload: BankVerificationPayload;
             userId: string | null;
         }) => VerifyBanksApi(payload, userId),
+    });
+};
+
+export const useVerifyIfsc = () => {
+    return useMutation<
+        IfscVerificationResponse,
+        Error,
+        { payload: IfscVerificationPayload; userId: string }
+    >({
+        mutationFn: ({ payload, userId }) =>
+            VerifyIfscApi(payload, userId),
     });
 };

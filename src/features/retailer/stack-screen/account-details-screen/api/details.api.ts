@@ -1,10 +1,7 @@
 /**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
 import { locationApi } from '@core/network/api';
-import {
-    DeclarationResponse,
-    UserReviewResponse,
-} from '@features/retailer/stack-screen/details-screen/model/documentReview.model';
+import { DeclarationResponse, UserReviewResponse } from '../model/documentReview.model';
 
 export const getLocationByPincode = async (pincode: string) => {
     const response = await locationApi.get(`/${pincode}`);

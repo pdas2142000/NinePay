@@ -1,10 +1,13 @@
 /**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
 import {
+    GstVerificationPayload,
+    GstVerificationResponse,
     WalletSetupRequestPayload,
     WalletSubmissionDocumentResponse,
 } from '../model/setupYourWallet.model';
 
+/** Set Up Wallet */
 export const setUpWallet = async (
     data: WalletSetupRequestPayload,
     userId: string,
@@ -13,20 +16,12 @@ export const setUpWallet = async (
         service: 'wallet',
         method: 'post',
         url: '/api/v1/users/wallet/activation',
-        params: {
-            userId,
-        },
+        params: { userId, },
         data,
     });
 };
 
-/**
- * Upload wallet document(s) for a wallet submission.
- * @param data
- * @param userId
- * @param walletSubmissionId
- * @returns
- */
+/** Set Up Wallet Document */
 export const setUpWalletDocument = async (
     data: FormData,
     userId: string,
@@ -36,6 +31,20 @@ export const setUpWalletDocument = async (
         service: 'wallet',
         method: 'post',
         url: `/api/v1/users/wallet/${userId}/${walletSubmissionId}`,
+        data,
+    });
+};
+
+/** Gst Verification */
+export const verifyGst = async (
+    data: GstVerificationPayload,
+    userId: string,
+): Promise<GstVerificationResponse> => {
+    return makeRequest<GstVerificationResponse>({
+        service: 'wallet',
+        method: 'post',
+        url: `/api/v1/users/wallet/${userId}/gst/verify`,
+        params: { userId },
         data,
     });
 };

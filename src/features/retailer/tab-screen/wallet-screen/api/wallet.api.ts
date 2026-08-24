@@ -2,11 +2,14 @@
 import { makeRequest } from '@core/network/makeRequest';
 import {
     BankAccountResponseType,
+    BankVerificationApiResponse,
     BankVerificationResponse,
     DepositMoneyPayload,
     DepositMoneyResponse,
     DocumentResponse,
     WalletInfoResponse,
+    IfscVerificationPayload,
+    IfscVerificationResponse,
 } from '../model/wallet.model';
 
 export const DepositMenuallyDetails = async (
@@ -62,10 +65,38 @@ export const VerifyBanksApi = (
     data: BankVerificationPayload,
     userId: string | null,
 ): Promise<BankVerificationResponse> => {
-    return makeRequest<BankVerificationResponse>({
+    return makeRequest<BankVerificationApiResponse>({
         service: 'wallet',
         method: 'post',
         url: `/api/v1/users/wallet/${userId}/bank-account/verify`,
+        data,
+    }).then((response) => ({
+        accountHolderName:
+            response.account_holder_name ?? response.accountHolderName ?? '',
+        beneficiaryAccountNumber:
+            response.beneficiary_account_number ??
+            response.beneficiaryAccountNumber ??
+            '',
+        beneficiaryIfscCode:
+            response.beneficiary_ifsc_code ??
+            response.beneficiaryIfscCode ??
+            '',
+        transactionId:
+            response.transaction_id ?? response.transactionId ?? '',
+        referenceId: response.reference_id ?? response.referenceId ?? '',
+        status: response.status,
+        message: response.message,
+    }));
+};
+
+export const VerifyIfscApi = (
+    data: IfscVerificationPayload,
+    userId: string,
+): Promise<IfscVerificationResponse> => {
+    return makeRequest<IfscVerificationResponse>({
+        service: 'wallet',
+        method: 'post',
+        url: `/api/v1/users/wallet/${userId}/ifsc/verify`,
         data,
     });
 };

@@ -7,7 +7,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HomeHeaderStyles as styles } from './styles';
 import { navigate } from '@navigation/navigationService';
 import { useUserKycDetails } from '@features/retailer/tab-screen/profile-screen/api/profile.query';
-import { useGetSingleDocument } from '@features/retailer/stack-screen/details-screen/api/details.query';
 import { combineLoading } from '@utils';
 
 /**Context */
@@ -23,6 +22,7 @@ import BellIcon from '@svgs/bell.svg';
 
 /**Styles */
 import { colors, IconProps, ms } from '@theme';
+import { useGetSingleDocument } from '@features/retailer/stack-screen/account-details-screen/api/details.query';
 
 /**Main Export */
 const HomeHeader: React.FC = () => {

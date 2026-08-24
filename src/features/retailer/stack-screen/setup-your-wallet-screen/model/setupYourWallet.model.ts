@@ -95,3 +95,15 @@ export type WalletSubmissionDocumentResponse = {
     documentId: string;
     rechargeRequestId: string;
 };
+
+/**Gst Verification */
+export interface GstVerificationPayload {
+    gstin: string;
+}
+
+export interface GstVerificationResponse {
+    gstin: string;
+    gstinStatus: string;
+    message: string;
+    status: string;
+}

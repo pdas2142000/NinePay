@@ -3,23 +3,25 @@ import React from 'react';
 import { View } from 'react-native';
 
 /**Local Import */
-import useTrackRequestSingleScreenViewModel from '../viewmodel/useTrackRequestSingleScreenViewModel';
-import RequestListData from './request-list-data/RequestListData';
-import TicketListSkeleton from '../../track-request-screen/view/ticket-request-skeleton/TicketRequestSkeleton';
-import { RequestTabType } from '../model/trackRequestSingle.model';
 import { navigate } from '@navigation/navigationService';
+import RequestListData from './request-list-data/RequestListData';
+import { RequestTabType } from '../model/trackRequestSingle.model';
+import useTrackRequestSingleScreenViewModel from '../viewmodel/useTrackRequestSingleScreenViewModel';
+import TicketListSkeleton from '../../track-request-screen/view/ticket-request-skeleton/TicketRequestSkeleton';
 
 /**Components */
+import NotFound from '@comp/not-found';
 import { ContentLayout } from '@layout';
 import DataStateWrapper from '@comp/view-state';
-import NotFound from '@comp/not-found';
 import InternalError from '@comp/internal-error';
 import SectionHeader from '@comp/section-header';
 
 /**Styles */
 import { TrackRequestSingleScreenStyles as styles } from './styles';
 
+/** Main Export */
 const TrackRequestSingleScreen: React.FC = () => {
+
     const {
         onScroll,
         scrollRef,
@@ -61,6 +63,7 @@ const TrackRequestSingleScreen: React.FC = () => {
         marginTop = 0,
         headerType: string,
     ) => {
+
         if (data.length === 0) {
             return null;
         }
@@ -70,9 +73,8 @@ const TrackRequestSingleScreen: React.FC = () => {
                 <View style={styles.np_recharge_header_box}>
                     <SectionHeader
                         title={title}
-                        subtitle={`${data.length} ${
-                            data.length === 1 ? 'transaction' : 'transactions'
-                        }`}
+                        subtitle={`${data.length} ${data.length === 1 ? 'transaction' : 'transactions'
+                            }`}
                         showAction={data.length > 5}
                         onActionPress={() =>
                             navigate('TopupListScreen', { type: headerType })
@@ -139,6 +141,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                                 : 'No requests yet. Create a new request whenever you need assistance.'
                         }
                         containerStyle={styles.np_empty_container}
+                        isShowAnim={true}
                     />
                 }
             >
@@ -173,6 +176,8 @@ const TrackRequestSingleScreen: React.FC = () => {
                     />
                 )}
             </DataStateWrapper>
+            {/* <Text style={{ color: 'red' }}>
+                Read Allhi this is track request single screen</Text> */}
         </ContentLayout>
     );
 };

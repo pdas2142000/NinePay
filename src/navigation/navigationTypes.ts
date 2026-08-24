@@ -44,6 +44,7 @@ export type ContentStackParamList = {
     WorkInProgress: undefined;
     SetupYourWalletScreen: undefined;
     AddBankAccountScreen: undefined;
+    AddNewBankAccountScreen: undefined;
     TransactionHistoryScreen: undefined;
     ThankYouScreen: {
         title?: string;

@@ -25,20 +25,17 @@ export const DetailsSkeletonStyles = StyleSheet.create({
     identityCard: {
         gap: ms(8),
     },
-
     row: {
         flexDirection: 'row',
         alignItems: 'center',
         minHeight: ms(38),
         gap: ms(10),
     },
-
     grid: {
         flexDirection: 'row',
         flexWrap: 'wrap',
         justifyContent: 'space-between',
     },
-
     gridItem: {
         width: '31.5%',
         minHeight: ms(44),
@@ -65,7 +62,6 @@ export const DetailsSkeletonStyles = StyleSheet.create({
     documentsSection: {
         marginTop: ms(9),
     },
-
     documentItem: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -79,7 +75,6 @@ export const DetailsSkeletonStyles = StyleSheet.create({
         borderRadius: ms(12),
         backgroundColor: colors.np_primary + '05',
     },
-
     documentLeft: {
         flexDirection: 'row',
         alignItems: 'center',

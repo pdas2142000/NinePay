@@ -220,6 +220,7 @@ export const BusinessGstBuilder = (
             label: true,
             control: control,
             placeholder: true,
+            isVeifyBtnShow: true,
             keyboardType: 'default' as KeyboardTypeOptions,
             Icon: PasswordIcon,
             size: 18,

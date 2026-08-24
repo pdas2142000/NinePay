@@ -2,33 +2,34 @@
 import React from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 
+/**Icons */
+import EyeIcon from '@svgs/eye.svg';
+import DownloadIcon from '@svgs/download.svg';
+
 /**Local Import */
 import useDocumentViewModel from '../viewmodel/useDocumentViewModel';
 
 /**Components */
 import { ContentLayout } from '@layout';
-import { AnimatedFlatList } from '@comp/animated-list';
-import ActionListCard from '@comp/action-list-card';
 import NoticeCard from '@comp/notice-card';
 import SectionHeader from '@comp/section-header';
 import InternalError from '@comp/internal-error';
-
-/**Icons */
-import DownloadIcon from '@svgs/download.svg';
-import EyeIcon from '@svgs/eye.svg';
+import ActionListCard from '@comp/action-list-card';
+import { AnimatedFlatList } from '@comp/animated-list';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
 import { DocumentScreenStyles as styles } from './styles';
 
+/** Main Export */
 const DocumentScreen: React.FC = () => {
     const {
         onScroll,
         scrollRef,
         scrollY,
-        documentList,
-        isLoading,
         isError,
+        isLoading,
+        documentList,
         downloadDocument,
         openDownloadedDocument,
         downloadingDocumentId,
@@ -139,7 +140,7 @@ const DocumentScreen: React.FC = () => {
                                             }
                                         >
                                             {downloadingDocumentId ===
-                                            item.id ? (
+                                                item.id ? (
                                                 <ActivityIndicator
                                                     size="small"
                                                     color={colors.np_primary}

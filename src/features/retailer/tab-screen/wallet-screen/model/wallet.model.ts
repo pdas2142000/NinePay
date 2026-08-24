@@ -264,6 +264,43 @@ export interface BankVerificationResponse {
     message: string;
 }
 
+export interface BankVerificationApiResponse {
+    account_holder_name?: string;
+    beneficiary_account_number?: string;
+    beneficiary_ifsc_code?: string;
+    transaction_id?: string;
+    reference_id?: string;
+    accountHolderName?: string;
+    beneficiaryAccountNumber?: string;
+    beneficiaryIfscCode?: string;
+    transactionId?: string;
+    referenceId?: string;
+    status: string;
+    message: string;
+}
+
+export interface IfscVerificationPayload {
+    ifscCode: string;
+}
+
+export interface IfscVerificationData {
+    bankName: string;
+    branchName: string;
+    branchAddress: string;
+    branchCity: string;
+    ifscCode: string;
+    countryCode: string;
+    networkType: string;
+    stateCode: string;
+}
+
+export interface IfscVerificationResponse {
+    status: boolean;
+    statusCode: number;
+    message: string;
+    data: IfscVerificationData;
+}
+
 export type TransactionsProps = {
     transactionHistoryLoading: boolean;
     transactionHistoryData?: MergedTransactionType[] | null;

@@ -123,4 +123,12 @@ export const SetupYourWalletStyles = StyleSheet.create({
         textAlign: 'right',
         flexShrink: 1,
     },
+    np_sticky_button_container: {
+        paddingHorizontal: ms(16),
+        paddingBottom: ms(16),
+        backgroundColor: colors.np_white,
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
+    },
 });
