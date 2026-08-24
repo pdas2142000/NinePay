@@ -4,7 +4,7 @@ import React from 'react';
 
 /**Local Import */
 import { formatDate, formatText } from '@utils';
-import { SupportDetailsProps } from '../model/trackDetails.model';
+import { SupportDetailsProps } from '../../model/trackDetails.model';
 
 /**Components */
 import InfoBox from '@comp/info-box';
@@ -12,7 +12,7 @@ import PulseButton from '@comp/pulse-button';
 import SectionHeader from '@comp/section-header';
 
 /**Styles */
-import { TrackDetailsScreenStyles as styles } from './styles';
+import { TrackDetailsScreenStyles as styles } from '../styles';
 
 const SupportDetails: React.FC<SupportDetailsProps> = ({
     supportDetailsData,

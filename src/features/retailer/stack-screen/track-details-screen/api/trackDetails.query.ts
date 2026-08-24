@@ -43,7 +43,7 @@ export const useAttachment = (ticketId: string, type: string) => {
         ticketId,
         type,
         trackDetailsKeys.attachment(ticketId),
-        !!ticketId,
+        !!ticketId && ['SUPPORT', 'RECHARGE'].includes(type),
     );
 };
 

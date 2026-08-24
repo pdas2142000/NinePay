@@ -61,6 +61,7 @@ import TrackRequestScreen from '@features/retailer/stack-screen/track-request-sc
 import TrackRequestSingleScreen from '@features/retailer/stack-screen/track-request-single-screen/view';
 import TrackDetailsScreen from '@features/retailer/stack-screen/track-details-screen/view';
 import WalletHistoryScreen from '@features/retailer/stack-screen/wallet-history-screen/view';
+import DetailsHistoryScreen from '@features/retailer/stack-screen/details-history-screen/view';
 import TopupListScreen from '@features/retailer/stack-screen/topup-list-screen/view';
 import SingleServiceScreen from '@features/retailer/stack-screen/single-service-screen/view';
 import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/view';
@@ -68,6 +69,7 @@ import BbpsFinalFormScreen from '@features/retailer/stack-screen/bbps-service-st
 import BbpsBillDetailsScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-bill-details-screen/view';
 import DetailsScreen from '@features/retailer/stack-screen/account-details-screen/view';
 import DocumentScreen from '@features/retailer/stack-screen/my-certificates-screen/view';
+import RaiseComplaintScreen from '@features/retailer/stack-screen/raise-complaint-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -119,6 +121,8 @@ const MainStackScreens = [
     ['GatewayWebview', GatewayWebview],
     ['TransactionHistoryScreen', TransactionHistoryScreen],
     ['WalletHistoryScreen', WalletHistoryScreen],
+    ['DetailsHistoryScreen', DetailsHistoryScreen],
+    ['RaiseComplaintScreen', RaiseComplaintScreen],
     ['TopupListScreen', TopupListScreen],
     ['SingleServiceScreen', SingleServiceScreen],
     ['BbpsBillerScreen', BbpsBillerScreen],

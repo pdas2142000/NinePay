@@ -1,9 +1,4 @@
-import {
-    BackHandler,
-    KeyboardAvoidingView,
-    Platform,
-    ToastAndroid,
-} from 'react-native';
+import { BackHandler, ToastAndroid } from 'react-native';
 import React, { useCallback, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { Tab } from '../navigationTypes';
@@ -54,27 +49,21 @@ export const BottomNavigation: React.FC = () => {
     );
 
     return (
-        <KeyboardAvoidingView
-            style={{ flex: 1 }}
-            behavior={Platform.OS === 'android' ? 'height' : undefined}
-            keyboardVerticalOffset={Platform.OS === 'android' ? -50 : 0}
+        <Tab.Navigator
+            id={undefined}
+            backBehavior="initialRoute"
+            // eslint-disable-next-line react/no-unstable-nested-components
+            tabBar={(props) => (
+                <CustomTabBar {...props} tabs={bottomTabScreens} />
+            )}
+            initialRouteName="HomeScreen"
+            screenOptions={{
+                headerShown: false,
+            }}
         >
-            <Tab.Navigator
-                id={undefined}
-                backBehavior="initialRoute"
-                // eslint-disable-next-line react/no-unstable-nested-components
-                tabBar={(props) => (
-                    <CustomTabBar {...props} tabs={bottomTabScreens} />
-                )}
-                initialRouteName="HomeScreen"
-                screenOptions={{
-                    headerShown: false,
-                }}
-            >
-                {bottomTabScreens.map(({ name, component }) => (
-                    <Tab.Screen key={name} name={name} component={component} />
-                ))}
-            </Tab.Navigator>
-        </KeyboardAvoidingView>
+            {bottomTabScreens.map(({ name, component }) => (
+                <Tab.Screen key={name} name={name} component={component} />
+            ))}
+        </Tab.Navigator>
     );
 };

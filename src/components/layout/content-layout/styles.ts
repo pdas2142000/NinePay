@@ -37,4 +37,14 @@ export const ContentLayoutStyles = StyleSheet.create({
         backgroundColor: colors.np_error + '0D',
         borderColor: colors.np_error + '0D',
     },
+    np_header_bottom_row: {
+        paddingHorizontal: ms(16),
+        paddingBottom: ms(12),
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(10),
+    },
+    np_header_bottom_content: {
+        flex: 1,
+    },
 });

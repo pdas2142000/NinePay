@@ -6,8 +6,9 @@ import React from 'react';
 import useTrackDetailsViewModel from '../viewmodel/useTrackDetailsViewModel';
 import TrackDetailsSkeleton from './track-details-skeleton/TrackDetailsSkeleton';
 import { listItemDataProps } from '../model/trackDetails.model';
-import RechargeDetails from './RechargeDetails';
-import SupportDetails from './SupportDetails';
+import RechargeDetails from './details-content/RechargeDetails';
+import SupportDetails from './details-content/SupportDetails';
+import BillPaymentDetails from './details-content/BillPaymentDetails';
 
 /**Components */
 import { ContentLayout } from '@layout';
@@ -19,6 +20,7 @@ import { AttachmentPreview } from '@mediaPreview';
 import AnimatedLottie from '@comp/animated-lottie';
 import Spinner from '@comp/spinner';
 import SectionHeader from '@comp/section-header';
+import ImageBox from '@comp/image-box';
 
 /**Icons */
 import RightIcon from '@svgs/angle-right.svg';
@@ -55,6 +57,8 @@ const TrackDetailsScreen: React.FC = () => {
         backToProfile,
         onBackNavigate,
         headerType,
+        billPaymentData,
+        isHistoryDetails,
     } = useTrackDetailsViewModel();
 
     const displayedAttachments = rechargeAttachmentData ?? attachmentData;
@@ -71,110 +75,141 @@ const TrackDetailsScreen: React.FC = () => {
                     contentStyle: styles.np_container,
                     onRefresh: onRefresh,
                     refreshing: refreshing,
-                    enableRefresh: true,
-                    isScrollWhenLoading: isLoading,
+                    enableRefresh: !isHistoryDetails,
+                    isScrollWhenLoading: !isHistoryDetails && isLoading,
                     isNestedBack: backToProfile,
                     nestedBackHandler: onBackNavigate,
+                    headerChildren: isHistoryDetails ? (
+                        <View style={styles.np_bharat_connect_logo}>
+                            <ImageBox
+                                source={require('@images/bharat-connect/BC_primary.png')}
+                                resizeMode="contain"
+                            />
+                        </View>
+                    ) : undefined,
                 }}
             >
-                <DataStateWrapper
-                    isLoading={isLoading}
-                    isError={isError}
-                    loadingComponent={<TrackDetailsSkeleton />}
-                >
+                {isHistoryDetails && billPaymentData ? (
                     <View style={styles.np_content_wrapper}>
-                        {supportDetailsData && (
-                            <SupportDetails
-                                {...{
-                                    supportDetailsData: supportDetailsData,
-                                    getStatusColor,
-                                    ClickFinalSubmit,
-                                }}
-                            />
-                        )}
-                        {rechargeDetailsData && (
-                            <RechargeDetails
-                                {...{
-                                    rechargeDetailsData,
-                                    getStatusColor,
-                                    headerType,
-                                }}
-                            />
-                        )}
-
-                        {headerType !== 'online' && (
-                            <View style={styles.np_info_container}>
-                                <SectionHeader
-                                    title="Attachments"
-                                    subtitle="Tap a file to preview"
-                                    style={styles.np_header_box}
+                        <BillPaymentDetails
+                            billPaymentData={billPaymentData}
+                            getStatusColor={getStatusColor}
+                        />
+                    </View>
+                ) : (
+                    <DataStateWrapper
+                        isLoading={isLoading}
+                        isError={isError}
+                        loadingComponent={<TrackDetailsSkeleton />}
+                    >
+                        <View style={styles.np_content_wrapper}>
+                            {supportDetailsData && (
+                                <SupportDetails
+                                    {...{
+                                        supportDetailsData: supportDetailsData,
+                                        getStatusColor,
+                                        ClickFinalSubmit,
+                                    }}
                                 />
-                                {displayedAttachments.length === 0 ? (
-                                    <View style={styles.np_no_attachment}>
-                                        <View
-                                            style={styles.np_no_attachment_anim}
-                                        >
-                                            <AnimatedLottie
-                                                {...{
-                                                    source: require('../../../../../assets/animations/no-attachment.json'),
-                                                }}
-                                            />
-                                        </View>
-                                        <Text
-                                            style={styles.np_no_attachment_text}
-                                        >
-                                            There are no attachments for this
-                                            request.
-                                        </Text>
-                                    </View>
-                                ) : (
-                                    displayedAttachments.map((item, index) => {
-                                        const AttachmentIcon = item.Icon;
-                                        return (
-                                            <TouchableOpacity
-                                                key={item.attachmentId ?? index}
-                                                activeOpacity={0.75}
+                            )}
+                            {rechargeDetailsData && (
+                                <RechargeDetails
+                                    {...{
+                                        rechargeDetailsData,
+                                        getStatusColor,
+                                        headerType,
+                                    }}
+                                />
+                            )}
+
+                            {headerType !== 'online' && (
+                                <View style={styles.np_info_container}>
+                                    <SectionHeader
+                                        title="Attachments"
+                                        subtitle="Tap a file to preview"
+                                        style={styles.np_header_box}
+                                    />
+                                    {displayedAttachments.length === 0 ? (
+                                        <View style={styles.np_no_attachment}>
+                                            <View
                                                 style={
-                                                    styles.np_attachment_card
-                                                }
-                                                accessibilityRole="button"
-                                                accessibilityLabel={`Preview ${item.fileName}`}
-                                                onPress={() =>
-                                                    openModel(item.label, item)
+                                                    styles.np_no_attachment_anim
                                                 }
                                             >
-                                                <View
-                                                    style={
-                                                        styles.np_attachment_icon
-                                                    }
-                                                >
-                                                    {AttachmentIcon && (
-                                                        <AttachmentIcon
-                                                            {...IconProps(
-                                                                item.size ?? 18,
-                                                            )}
-                                                            fill={
-                                                                colors.np_primary
-                                                            }
-                                                        />
-                                                    )}
-                                                </View>
-                                                <ListData
+                                                <AnimatedLottie
                                                     {...{
-                                                        data: item,
-                                                        isFetching,
-                                                        loadingAttachmentId,
+                                                        source: require('../../../../../assets/animations/no-attachment.json'),
                                                     }}
                                                 />
-                                            </TouchableOpacity>
-                                        );
-                                    })
-                                )}
-                            </View>
-                        )}
-                    </View>
-                </DataStateWrapper>
-                {isDraftStatus && (
+                                            </View>
+                                            <Text
+                                                style={
+                                                    styles.np_no_attachment_text
+                                                }
+                                            >
+                                                There are no attachments for
+                                                this request.
+                                            </Text>
+                                        </View>
+                                    ) : (
+                                        displayedAttachments.map(
+                                            (item, index) => {
+                                                const AttachmentIcon =
+                                                    item.Icon;
+                                                return (
+                                                    <TouchableOpacity
+                                                        key={
+                                                            item.attachmentId ??
+                                                            index
+                                                        }
+                                                        activeOpacity={0.75}
+                                                        style={
+                                                            styles.np_attachment_card
+                                                        }
+                                                        accessibilityRole="button"
+                                                        accessibilityLabel={`Preview ${item.fileName}`}
+                                                        onPress={() =>
+                                                            openModel(
+                                                                item.label,
+                                                                item,
+                                                            )
+                                                        }
+                                                    >
+                                                        <View
+                                                            style={
+                                                                styles.np_attachment_icon
+                                                            }
+                                                        >
+                                                            {AttachmentIcon && (
+                                                                <AttachmentIcon
+                                                                    {...IconProps(
+                                                                        item.size ??
+                                                                            18,
+                                                                    )}
+                                                                    fill={
+                                                                        colors.np_primary
+                                                                    }
+                                                                />
+                                                            )}
+                                                        </View>
+                                                        <ListData
+                                                            {...{
+                                                                data: item,
+                                                                isFetching,
+                                                                loadingAttachmentId,
+                                                            }}
+                                                        />
+                                                    </TouchableOpacity>
+                                                );
+                                            },
+                                        )
+                                    )}
+                                </View>
+                            )}
+                        </View>
+                    </DataStateWrapper>
+                )}
+                {!isHistoryDetails && isDraftStatus && (
                     <View style={styles.np_draft_wrapper}>
                         <InfoBanner
                             {...{

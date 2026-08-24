@@ -162,6 +162,8 @@ const Transactions: React.FC<TransactionsProps> = ({
                                         </Text>
                                     </View>
                                 }
+                                stackTrailing
+                                showChevron
                             />
                         );
                     }}

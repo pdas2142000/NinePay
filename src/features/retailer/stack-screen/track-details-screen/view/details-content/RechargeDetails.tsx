@@ -4,7 +4,7 @@ import React from 'react';
 
 /**Local Import */
 import { formatDate, formatWithCommas, getStatusText } from '@utils';
-import { RechargeDetailsProps } from '../model/trackDetails.model';
+import { RechargeDetailsProps } from '../../model/trackDetails.model';
 
 /**Components */
 import PulseButton from '@comp/pulse-button';
@@ -12,7 +12,7 @@ import InfoBox from '@comp/info-box';
 import SectionHeader from '@comp/section-header';
 
 /**Styles */
-import { TrackDetailsScreenStyles as styles } from './styles';
+import { TrackDetailsScreenStyles as styles } from '../styles';
 
 const RechargeDetails: React.FC<RechargeDetailsProps> = ({
     getStatusColor,
