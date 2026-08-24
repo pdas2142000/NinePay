@@ -22,8 +22,8 @@ export const HistoryScreenStyles = StyleSheet.create({
         marginBottom: ms(24),
     },
     np_service_image: {
-        width: ms(24),
-        height: ms(26),
+        width: ms(30),
+        height: ms(30),
     },
     np_state_container: {
         minHeight: ms(300),

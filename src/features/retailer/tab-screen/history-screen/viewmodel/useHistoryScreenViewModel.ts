@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from 'react';
 /** Local Imports */
 import { ServiceRequestType } from '@features/retailer/stack-screen/track-request-screen/model/trackRequest.model';
 import { navigate } from '@navigation/navigationService';
+import { bbpsServiceHistory } from '../helper';
 
 /**Types */
 import type { ImageSourcePropType } from 'react-native';
@@ -35,8 +36,6 @@ const useHistoryScreenViewModel = () => {
                 action: () =>
                     navigate('DetailsHistoryScreen', {
                         historyType: 'AEPS',
-                        title: 'AEPS History',
-                        description: 'View your AEPS transaction history.',
                     }),
                 size: 20,
             },
@@ -48,8 +47,6 @@ const useHistoryScreenViewModel = () => {
                 action: () =>
                     navigate('DetailsHistoryScreen', {
                         historyType: 'DMT',
-                        title: 'DMT History',
-                        description: 'View your DMT transaction history.',
                     }),
                 size: 20,
             },
@@ -61,8 +58,7 @@ const useHistoryScreenViewModel = () => {
                 action: () =>
                     navigate('DetailsHistoryScreen', {
                         historyType: 'BBPS',
-                        title: 'Bill Payments History',
-                        description: 'View your bill payment history.',
+                        historyData: bbpsServiceHistory,
                     }),
                 size: 24,
             },

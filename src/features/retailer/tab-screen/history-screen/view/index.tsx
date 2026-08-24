@@ -1,6 +1,6 @@
 /**React Imports */
 import React from 'react';
-import { Image, View } from 'react-native';
+import { View } from 'react-native';
 
 /**Local Import */
 import useHistoryScreenViewModel from '../viewmodel/useHistoryScreenViewModel';
@@ -8,6 +8,7 @@ import { HistoryScreenStyles as styles } from './styles';
 
 /**Components */
 import ActionListCard from '@comp/action-list-card';
+import ImageBox from '@comp/image-box';
 import NotFound from '@comp/not-found';
 import SearchBar from '@comp/search-bar';
 import { ContentLayout } from '@layout';
@@ -34,6 +35,7 @@ const HistoryScreen: React.FC = () => {
             scrollY={scrollY}
             scrollRef={scrollRef}
             contentStyle={styles.np_content_container}
+            
         >
             <SearchBar
                 value={searchText}
@@ -68,11 +70,12 @@ const HistoryScreen: React.FC = () => {
                                 accessibilityLabel={`Open ${item.title}`}
                                 leading={
                                     item.imageSource ? (
-                                        <Image
-                                            source={item.imageSource}
-                                            style={styles.np_service_image}
-                                            resizeMode="contain"
-                                        />
+                                        <View style={styles.np_service_image}>
+                                            <ImageBox
+                                                source={item.imageSource}
+                                                resizeMode="contain"
+                                            />
+                                        </View>
                                     ) : Icon ? (
                                         <Icon
                                             {...IconProps(item.size)}

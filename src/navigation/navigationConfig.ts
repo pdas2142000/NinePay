@@ -68,6 +68,7 @@ import SingleServiceScreen from '@features/retailer/stack-screen/single-service-
 import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/view';
 import BbpsFinalFormScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/view';
 import BbpsBillDetailsScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-bill-details-screen/view';
+import RaiseComplaintScreen from '@features/retailer/stack-screen/raise-complaint-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -119,6 +120,7 @@ const MainStackScreens = [
     ['TransactionHistoryScreen', TransactionHistoryScreen],
     ['WalletHistoryScreen', WalletHistoryScreen],
     ['DetailsHistoryScreen', DetailsHistoryScreen],
+    ['RaiseComplaintScreen', RaiseComplaintScreen],
     ['TopupListScreen', TopupListScreen],
     ['SingleServiceScreen', SingleServiceScreen],
     ['BbpsBillerScreen', BbpsBillerScreen],

@@ -1,35 +1,54 @@
 /**Libraries */
 import { RouteProp, useRoute } from '@react-navigation/native';
-
-/**Hooks */
-import { useScrollHandler } from '@hooks';
+import { useCallback, useMemo, useState } from 'react';
 
 /**Types */
 import type { DetailsHistoryScreenParams } from '../model/detailsHistory.model';
+import { useScrollHandler } from '@hooks';
 
 type DetailsHistoryRoute = RouteProp<
     { DetailsHistoryScreen: DetailsHistoryScreenParams },
     'DetailsHistoryScreen'
 >;
 
-/**
- * Owns route-derived content and scrolling state for DetailsHistoryScreen so
- * the view remains responsible only for rendering.
- */
 const useDetailsHistoryViewModel = () => {
-    const { scrollY, onScroll, scrollRef } = useScrollHandler();
-    const { historyType, title, description } =
+    const [searchText, setSearchText] = useState('');
+    const [filterModal, setFilterModal] = useState(false);
+    const { historyType, historyData = [] } =
         useRoute<DetailsHistoryRoute>().params;
 
+    const { scrollY, onScroll, scrollRef } = useScrollHandler();
+
+    const filteredHistoryData = useMemo(() => {
+        const searchValue = searchText.trim().toLowerCase();
+
+        if (!searchValue) return historyData;
+
+        return historyData.filter((item) =>
+            [
+                item.billerName,
+                item.serviceName,
+                item.transactionId,
+                item.referenceId,
+                item.paymentMode,
+                item.status,
+            ].some((value) => value.toLowerCase().includes(searchValue)),
+        );
+    }, [historyData, searchText]);
+
+    const clearSearch = useCallback(() => setSearchText(''), []);
+
     return {
+        historyType,
+        historyData: filteredHistoryData,
+        searchText,
+        setSearchText,
+        clearSearch,
+        filterModal,
+        setFilterModal,
         scrollY,
         onScroll,
         scrollRef,
-        screenTitle: title,
-        sectionTitle: `${historyType} Transactions`,
-        sectionSubtitle: 'Your latest service activity',
-        description,
-        emptyMessage: 'Your transaction records will appear here.',
     };
 };
 
