@@ -54,7 +54,6 @@ const HistoryScreen: React.FC = () => {
                             : 'No history available'
                     }
                     containerStyle={styles.np_state_container}
-                    isShowAnim
                 />
             ) : (
                 <View style={styles.np_content_wrapper}>

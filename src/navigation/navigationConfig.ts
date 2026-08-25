@@ -68,7 +68,7 @@ import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-service-stack
 import BbpsFinalFormScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/view';
 import BbpsBillDetailsScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-bill-details-screen/view';
 import DetailsScreen from '@features/retailer/stack-screen/account-details-screen/view';
-import DocumentScreen from '@features/retailer/stack-screen/my-certificates-screen/view';
+import MyCertificatesScreen from '@features/retailer/stack-screen/my-certificates-screen/view';
 import RaiseComplaintScreen from '@features/retailer/stack-screen/raise-complaint-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
@@ -116,7 +116,7 @@ const MainStackScreens = [
     ['ContactUsScreen', ContactUsScreen],
     ['NotificationScreen', NotificationScreen],
     ['DetailsScreen', DetailsScreen],
-    ['DocumentScreen', DocumentScreen],
+    ['MyCertificatesScreen', MyCertificatesScreen],
     ['PaymentStatusScreen', PaymentStatusScreen],
     ['GatewayWebview', GatewayWebview],
     ['TransactionHistoryScreen', TransactionHistoryScreen],

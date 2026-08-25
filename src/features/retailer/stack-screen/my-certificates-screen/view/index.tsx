@@ -16,13 +16,18 @@ import SectionHeader from '@comp/section-header';
 import InternalError from '@comp/internal-error';
 import ActionListCard from '@comp/action-list-card';
 import { AnimatedFlatList } from '@comp/animated-list';
+import DataStateWrapper from '@comp/view-state';
+import NotFound from '@comp/not-found';
+
+/**Local Components */
+import CertificateSkeleton from './certificate-skeleton/CertificateSkeleton';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
-import { DocumentScreenStyles as styles } from './styles';
+import { MyCertificatesScreenStyles as styles } from './styles';
 
 /** Main Export */
-const DocumentScreen: React.FC = () => {
+const MyCertificatesScreen: React.FC = () => {
     const {
         onScroll,
         scrollRef,
@@ -38,7 +43,7 @@ const DocumentScreen: React.FC = () => {
     return (
         <ContentLayout
             {...{
-                screenName: 'Documents',
+                screenName: 'My Certificates',
                 onScroll: onScroll,
                 scrollY: scrollY,
                 scrollRef: scrollRef,
@@ -63,28 +68,21 @@ const DocumentScreen: React.FC = () => {
                     subtitle={`${documentList.length} documents linked to your account`}
                     style={styles.np_section_heading}
                 />
-                {isLoading ? (
-                    <View style={styles.np_state_container}>
-                        <ActivityIndicator
-                            size="small"
-                            color={colors.np_primary}
+                <DataStateWrapper
+                    isLoading={isLoading}
+                    isError={isError}
+                    isEmpty={documentList.length === 0}
+                    loadingComponent={<CertificateSkeleton />}
+                    errorComponent={
+                        <InternalError containerStyle={styles.np_error_state} />
+                    }
+                    emptyComponent={
+                        <NotFound
+                            title="No certificates available. Your certificates will appear here."
+                            containerStyle={styles.np_state_container}
                         />
-                        <Text style={styles.np_state_text}>
-                            Loading your documents...
-                        </Text>
-                    </View>
-                ) : isError ? (
-                    <InternalError containerStyle={styles.np_error_state} />
-                ) : documentList.length === 0 ? (
-                    <View style={styles.np_state_container}>
-                        <Text style={styles.np_empty_title}>
-                            No documents available
-                        </Text>
-                        <Text style={styles.np_state_text}>
-                            Your submitted documents will appear here.
-                        </Text>
-                    </View>
-                ) : (
+                    }
+                >
                     <AnimatedFlatList
                         data={documentList}
                         keyExtractor={(item) => item?.id?.toString()}
@@ -140,7 +138,7 @@ const DocumentScreen: React.FC = () => {
                                             }
                                         >
                                             {downloadingDocumentId ===
-                                                item.id ? (
+                                            item.id ? (
                                                 <ActivityIndicator
                                                     size="small"
                                                     color={colors.np_primary}
@@ -159,10 +157,10 @@ const DocumentScreen: React.FC = () => {
                         scrollEnabled={false}
                         itemSpacing={10}
                     />
-                )}
+                </DataStateWrapper>
             </View>
         </ContentLayout>
     );
 };
 
-export default DocumentScreen;
+export default MyCertificatesScreen;

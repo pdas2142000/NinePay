@@ -48,7 +48,7 @@ const ServiceSection: React.FC<ServiceSectionProps> = ({ service }) => {
                 <NotFound
                     title={`No ${title} services available`}
                     containerStyle={styles.np_empty_state}
-                    isShowAnim={false}
+                    isHideAnim
                 />
             )}
         </View>

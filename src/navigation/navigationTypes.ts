@@ -71,7 +71,7 @@ export type ContentStackParamList = {
     ContactUsScreen: undefined;
     NotificationScreen: undefined;
     DetailsScreen: undefined;
-    DocumentScreen: undefined;
+    MyCertificatesScreen: undefined;
     PaymentStatusScreen: PaymentStatusParams;
     GatewayWebview: {
         paymentHtml?: string;

@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 /**Styles */
 import { colors, fonts, ms } from '@theme';
 
-export const DocumentScreenStyles = StyleSheet.create({
+export const MyCertificatesScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
         paddingTop: ms(16),
@@ -47,24 +47,10 @@ export const DocumentScreenStyles = StyleSheet.create({
         minHeight: ms(180),
         borderRadius: ms(16),
         backgroundColor: colors.np_white,
-        borderWidth: 1,
-        borderColor: colors.np_primary + '0D',
         alignItems: 'center',
         justifyContent: 'center',
         paddingHorizontal: ms(24),
         gap: ms(8),
-    },
-    np_state_text: {
-        color: colors.np_text + '80',
-        fontFamily: fonts.Font_500,
-        fontSize: ms(11.5),
-        lineHeight: ms(17),
-        textAlign: 'center',
-    },
-    np_empty_title: {
-        color: colors.np_text,
-        fontFamily: fonts.Font_600,
-        fontSize: ms(14),
     },
     np_error_state: {
         minHeight: ms(220),
