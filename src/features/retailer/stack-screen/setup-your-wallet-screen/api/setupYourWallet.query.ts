@@ -2,12 +2,12 @@
 import { useMutation } from '@tanstack/react-query';
 
 /**Local Import */
-import { setUpWallet, setUpWalletDocument } from './setupYourWallet.api';
+import { setUpWallet, setUpWalletDocument, verifyGst } from './setupYourWallet.api';
 import {
-    SetUpWalletMutationParams,
-    useSetUpWalletDocumentsProps,
+    SetUpWalletMutationParams, useSetUpWalletDocumentsProps,
 } from '../model/walletDocument.model';
 
+/** Set Up Wallet */
 export const useSetUpWalletMutation = () => {
     return useMutation({
         mutationFn: ({ payload, userId }: SetUpWalletMutationParams) =>
@@ -15,10 +15,7 @@ export const useSetUpWalletMutation = () => {
     });
 };
 
-/**
- *
- * @returns
- */
+/** Set Up Wallet Document */
 export const useSetUpWalletDocuments = () => {
     return useMutation({
         mutationFn: ({
@@ -29,3 +26,15 @@ export const useSetUpWalletDocuments = () => {
             setUpWalletDocument(data, userId, walletSubmissionId),
     });
 };
+
+/** Verify Gst Mutation */
+export const useVerifyGstMutation = () =>
+    useMutation({
+        mutationFn: ({
+            gstin,
+            userId,
+        }: {
+            gstin: string;
+            userId: string;
+        }) => verifyGst({ gstin }, userId),
+    });

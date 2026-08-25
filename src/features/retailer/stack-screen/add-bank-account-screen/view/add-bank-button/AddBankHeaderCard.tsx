@@ -2,23 +2,26 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 
+/** Icons */
+import BankIcon from '@svgs/dmt.svg';
+
 /** Local Imports */
 import { AddBankAccountScreenStyles as styles } from '../styles';
 
 /** Components */
 import Button from '@comp/button';
 
-/** Icons */
-import BankIcon from '@svgs/dmt.svg';
-
 /** Styles */
 import { colors, IconProps, ms } from '@theme';
 
+/** Types */
 interface AddBankHeaderCardProps {
     onPress: () => void;
 }
 
+/** Main Export */
 const AddBankHeaderCard: React.FC<AddBankHeaderCardProps> = ({ onPress }) => {
+
     return (
         <View style={styles.np_add_bank_card}>
             <View style={styles.np_add_bank_header}>

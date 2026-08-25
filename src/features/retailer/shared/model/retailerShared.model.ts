@@ -60,6 +60,7 @@ export interface RechargeRequestItem {
     createdAt: string;
     companyBankName: string;
     companyBankLogoUrl: string;
+    updatedAt?: string;
 }
 
 export interface RechargeRequestListResponse {
@@ -68,6 +69,7 @@ export interface RechargeRequestListResponse {
     pageSize: number;
     pageable: { pageNumber: number; pageSize: number };
     totalElements?: number;
+
 }
 
 export interface TicketAttachment {
@@ -83,6 +85,7 @@ export interface TicketAttachment {
     cdnUrl: string;
     createdAt: string;
     ticketStatus: string;
+    uploadedAt: string;
 }
 
 export interface SupportTicketDetailsResponse extends SupportTicketItem {
@@ -126,11 +129,11 @@ export interface PgTransactionStatusResponse {
     currencyCode: string;
     isoCurrency: string;
     transactionPaymentStatus:
-        | 'SUCCESS'
-        | 'FAILED'
-        | 'INITIATED'
-        | 'PENDING'
-        | 'PAYMENT_FORM_CREATED';
+    | 'SUCCESS'
+    | 'FAILED'
+    | 'INITIATED'
+    | 'PENDING'
+    | 'PAYMENT_FORM_CREATED';
     transactionStatus: number;
     statusMessage: string;
     chmod: string;

@@ -53,8 +53,7 @@ export const HeaderStyles = StyleSheet.create({
         fontSize: ms(14),
     },
     np_bottom_content: {
-        paddingHorizontal: ms(12),
-        paddingBottom: ms(10),
+        paddingTop: ms(5),
     },
     np_screen_header_child: {
         flexDirection: 'row',

@@ -15,6 +15,7 @@ export interface RegistrationFormData {
     aadhaar_number: AadhaarVerificationResponse | null;
     pan_number: PanVerificationResponse | null;
     bank_account: VerifiedBankAccount | null;
+    gst: VerifiedGst | null;
 }
 
 export interface VerifiedBankAccount {
@@ -28,6 +29,13 @@ export interface VerifiedBankAccount {
     bank_name: string;
 }
 
+export interface VerifiedGst {
+    gstin: string;
+    gstinStatus: string;
+    status: string;
+    message: string;
+}
+
 export interface AuthState {
     step: RegistrationStep;
     header: string;
@@ -37,6 +45,7 @@ export interface AuthState {
     setRegistrationStep: () => void;
     setVerificationStep: (key: VerificationField, value: any) => void;
     setBankAccount: (bankAccount: VerifiedBankAccount) => void;
+    setGst: (gst: VerifiedGst | null) => void;
     clearFormData: () => void;
 }
 

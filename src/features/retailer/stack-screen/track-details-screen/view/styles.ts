@@ -13,6 +13,10 @@ export const TrackDetailsScreenStyles = StyleSheet.create({
     np_content_wrapper: {
         gap: ms(20),
     },
+    np_bharat_connect_logo: {
+        width: ms(96),
+        height: ms(35),
+    },
     np_info_container: {
         gap: ms(12),
         padding: ms(14),

@@ -2,26 +2,46 @@
 import { useCallback, useRef, useState } from 'react';
 
 /** Hooks */
-import { useAnimatedHeader, usePullToRefresh } from '@hooks';
-
-/** Context & Store */
-import { useAuth } from '@store/auth-session/authSession.selector';
-
-/** Local Imports */
-import { useUserBankAccountsQuery } from '../api/addBankAccount.query';
-import { BankAccountItem } from '../model/addBankAccount.model';
+import {
+    usePullToRefresh,
+    useAnimatedHeader,
+    useInvalidateQueries,
+} from '@hooks';
 
 /** Libraries */
 import Animated from 'react-native-reanimated';
 
-/**
- * Owns bank account listing, pull-to-refresh, loading states, and add bank interactions.
- */
+/** Context & Store */
+import { useToast } from '@store/toast/toast.selector';
+import { useAuth } from '@store/auth-session/authSession.selector';
+
+/** Local Imports */
+import { navigate } from '@navigation/navigationService';
+import { BankAccountItem } from '../model/addBankAccount.model';
+import {
+    BANK_ACCOUNTS_QUERY_KEY,
+    useDeleteUserBankAccountMutation,
+    useSetPrimaryBankAccountMutation,
+    useUserBankAccountsQuery,
+} from '../api/addBankAccount.query';
+
+/** Main Export */
 const useAddBankAccountViewModel = () => {
+
     const { userId } = useAuth();
+    const { showToast } = useToast();
+    const { invalidate } = useInvalidateQueries();
     const scrollRef = useRef<Animated.ScrollView>(null);
     const { scrollY, onScroll, headerAnimatedStyle } = useAnimatedHeader();
-    const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+    const [expandedBankId, setExpandedBankId] = useState<string | null>(null);
+    const [isRemoveModalVisible, setIsRemoveModalVisible] = useState(false);
+    const [selectedBank, setSelectedBank] = useState<BankAccountItem | null>(
+        null,
+    );
+    const { mutate: deleteBankAccount, isPending: isRemovingBank } =
+        useDeleteUserBankAccountMutation();
+    const { mutate: setPrimaryBankAccount, isPending: isSettingPrimary } =
+        useSetPrimaryBankAccountMutation();
 
     /** Query to fetch bank accounts */
     const {
@@ -39,27 +59,113 @@ const useAddBankAccountViewModel = () => {
 
     /** Add bank press handler */
     const onAddBankPress = useCallback(() => {
-        setIsAddModalOpen(true);
+        navigate('AddNewBankAccountScreen');
     }, []);
 
-    const onAddModalClose = useCallback(() => {
-        setIsAddModalOpen(false);
+    const onToggleBankDetails = useCallback((bankDetailsId: string) => {
+        setExpandedBankId((current) =>
+            current === bankDetailsId ? null : bankDetailsId,
+        );
     }, []);
+
+    const onTogglePrimary = useCallback(
+        (bankDetailsId: string, value: boolean) => {
+            if (!value || !userId || isSettingPrimary) {
+                return;
+            }
+
+            setPrimaryBankAccount(
+                { userId, bankDetailsId },
+                {
+                    onSuccess: async () => {
+                        await invalidate([BANK_ACCOUNTS_QUERY_KEY, userId]);
+                        showToast(
+                            'success',
+                            'Primary bank account updated successfully',
+                        );
+                    },
+                    onError: (error) => {
+                        showToast(
+                            'error',
+                            error?.message ?? 'Unable to set primary account',
+                        );
+                    },
+                },
+            );
+        },
+        [
+            invalidate,
+            isSettingPrimary,
+            setPrimaryBankAccount,
+            showToast,
+            userId,
+        ],
+    );
+
+    const onRemoveBankPress = useCallback((bank: BankAccountItem) => {
+        setSelectedBank(bank);
+        setIsRemoveModalVisible(true);
+    }, []);
+
+    const onRemoveModalClose = useCallback(() => {
+        setIsRemoveModalVisible(false);
+        setSelectedBank(null);
+    }, []);
+
+    const onRemoveBankConfirm = useCallback(() => {
+        if (!selectedBank || !userId) {
+            return;
+        }
+
+        deleteBankAccount(
+            {
+                userId,
+                bankDetailsId: selectedBank.bankDetailsId,
+            },
+            {
+                onSuccess: async () => {
+                    await invalidate([BANK_ACCOUNTS_QUERY_KEY, userId]);
+                    showToast('success', 'Bank account removed successfully',
+                    );
+                    onRemoveModalClose();
+                },
+                onError: (error) => {
+                    showToast('error', error?.message ?? 'Something went wrong');
+                },
+            },
+        );
+    }, [
+        deleteBankAccount,
+        invalidate,
+        onRemoveModalClose,
+        selectedBank,
+        showToast,
+        userId,
+    ]);
 
     return {
         scrollY,
-        onScroll,
-        headerAnimatedStyle,
-        scrollRef,
-        bankList,
-        isLoading,
         isError,
         isEmpty,
-        refreshing,
+        onScroll,
+        bankList,
+        scrollRef,
+        isLoading,
         onRefresh,
-        isAddModalOpen,
+        refreshing,
+        selectedBank,
         onAddBankPress,
-        onAddModalClose,
+        isRemovingBank,
+        expandedBankId,
+        onTogglePrimary,
+        isSettingPrimary,
+        onRemoveBankPress,
+        onRemoveModalClose,
+        onToggleBankDetails,
+        onRemoveBankConfirm,
+        headerAnimatedStyle,
+        isRemoveModalVisible,
+        setIsRemoveModalVisible,
     };
 };
 

@@ -31,7 +31,15 @@ import MicIcon from '@svgs/help-center/mic.svg';
 
 const useTrackDetailsViewModel = () => {
     const route = useRoute<TrackDetailsRouteProp>();
-    const { id, ref, type, backToProfile, headerType } = route.params;
+    const {
+        id,
+        ref,
+        type,
+        backToProfile,
+        headerType,
+        billPaymentData,
+    } = route.params;
+    const isHistoryDetails = type === 'BBPS_HISTORY' && !!billPaymentData;
     const navigation = useNavigation<any>();
     const { userId } = useAuth();
 
@@ -205,7 +213,9 @@ const useTrackDetailsViewModel = () => {
         onScroll,
         scrollRef,
         headerText:
-            type === 'SUPPORT'
+            isHistoryDetails
+                ? 'Bill Payment Details'
+                : type === 'SUPPORT'
                 ? ref
                 : type === 'WITHDRAW'
                 ? 'Withdraw Details'
@@ -233,6 +243,8 @@ const useTrackDetailsViewModel = () => {
         backToProfile,
         onBackNavigate,
         headerType,
+        billPaymentData,
+        isHistoryDetails,
     };
 };
 

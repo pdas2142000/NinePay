@@ -64,6 +64,7 @@ type FilterConfig = {
     content: React.ReactNode;
     hasActiveFilter?: boolean;
     onClearFilter?: () => void;
+    placement?: 'header' | 'headerBottom';
 };
 
 const ContentLayout: React.FC<ContentLayoutProps> = ({
@@ -94,6 +95,26 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     filterConfig,
 }) => {
     const defaultScrollY = useSharedValue(0);
+    const filterActions = filterConfig ? (
+        <>
+            <IconButton onPress={() => filterConfig.setVisible(true)}>
+                <FilterIcon {...IconProps(17)} fill={colors.np_primary} />
+            </IconButton>
+
+            {filterConfig.hasActiveFilter && (
+                <IconButton
+                    onPress={filterConfig.onClearFilter}
+                    btnStyles={styles.np_filter_button}
+                >
+                    <ClearFilterIcon
+                        {...IconProps(16)}
+                        fill={colors.np_error + 'E6'}
+                    />
+                </IconButton>
+            )}
+        </>
+    ) : null;
+
     return (
         <View style={[styles.np_container, containerStyle]}>
             {!hideHeader &&
@@ -112,38 +133,27 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                         title={screenName}
                         isScreenBack={isScreenBack}
                         screenHeaderScrollValue={scrollY ?? defaultScrollY}
-                        bottomContent={headerBottomContent}
+                        bottomContent={
+                            filterConfig?.placement === 'headerBottom' ? (
+                                <View style={styles.np_header_bottom_row}>
+                                    <View
+                                        style={styles.np_header_bottom_content}
+                                    >
+                                        {headerBottomContent}
+                                    </View>
+                                    {filterActions}
+                                </View>
+                            ) : (
+                                headerBottomContent
+                            )
+                        }
                         navBackType={navBackType}
                         isNestedBack={isNestedBack}
                         nestedBackHandler={nestedBackHandler}
                     >
                         {headerChildren}
-                        {filterConfig && (
-                            <>
-                                <IconButton
-                                    onPress={() =>
-                                        filterConfig.setVisible(true)
-                                    }
-                                >
-                                    <FilterIcon
-                                        {...IconProps(17)}
-                                        fill={colors.np_primary}
-                                    />
-                                </IconButton>
-
-                                {filterConfig.hasActiveFilter && (
-                                    <IconButton
-                                        onPress={filterConfig.onClearFilter}
-                                        btnStyles={styles.np_filter_button}
-                                    >
-                                        <ClearFilterIcon
-                                            {...IconProps(16)}
-                                            fill={colors.np_error + 'E6'}
-                                        />
-                                    </IconButton>
-                                )}
-                            </>
-                        )}
+                        {filterConfig?.placement !== 'headerBottom' &&
+                            filterActions}
                     </Header>
                 ))}
             <Animated.ScrollView

@@ -22,6 +22,17 @@ import {
 import { transactionHistoryKeys } from '@features/retailer/shared/api/retailerShared.key';
 import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 
+const getTransactionTimestamp = (transaction: {
+    updatedAt?: string;
+    createdAt?: string;
+}) => {
+    const timestamp = new Date(
+        transaction.updatedAt ?? transaction.createdAt ?? 0,
+    ).getTime();
+
+    return Number.isNaN(timestamp) ? 0 : timestamp;
+};
+
 const useWalletInfoViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { setWalletDetails, walletDetails } = useWallet();
@@ -78,7 +89,7 @@ const useWalletInfoViewModel = () => {
         ) ?? []),
     ].sort(
         (a, b) =>
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+            getTransactionTimestamp(b) - getTransactionTimestamp(a),
     );
 
     /**

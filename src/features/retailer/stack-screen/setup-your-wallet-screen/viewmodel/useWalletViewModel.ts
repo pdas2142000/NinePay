@@ -6,10 +6,10 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
+import { navigate, replace } from '@navigation/navigationService';
+import { useSetUpWalletDocuments } from '../api/setupYourWallet.query';
 import { WalletDocumentSchema } from '../schema/wallet-document.schema';
 import { WalletDocumentBuilder } from '../builder/wallet-document.builder';
-import { replace } from '@navigation/navigationService';
-import { useSetUpWalletDocuments } from '../api/setupYourWallet.query';
 import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 
 /**Context */
@@ -19,6 +19,7 @@ import { useAuth } from '@store/auth-session/authSession.selector';
 /**Hooks */
 import { useInvalidateQueries } from '@hooks';
 
+/** Main Export */
 const useWalletViewModel = (
     gstin?: string | null | undefined,
     WalletSubmissionId?: string,
@@ -37,7 +38,7 @@ const useWalletViewModel = (
     /**hooks */
     const { invalidate } = useInvalidateQueries();
 
-    const { mutate: UploadWalletDocument } = useSetUpWalletDocuments();
+    const { mutateAsync: uploadWalletDocument } = useSetUpWalletDocuments();
 
     /**
      * Form Handler
@@ -80,7 +81,7 @@ const useWalletViewModel = (
              * API CALL
              */
 
-            await UploadWalletDocument(
+            await uploadWalletDocument(
                 {
                     data: formData,
                     userId: userId || '',
@@ -95,19 +96,18 @@ const useWalletViewModel = (
                         showToast('success', 'Document uploaded successfully');
                     },
                     onError: (err) => {
-                        showToast(
-                            'error',
-                            err?.message ??
-                                'Something went wrong. Please try again',
-                        );
+                        showToast('error', err?.message ?? 'Something went wrong. Please try again',);
                     },
                 },
             );
 
-            await new Promise<void>((resolve) => setTimeout(resolve, 2000));
+            setUploadedDocuments((prev) => ({
+                ...prev,
+                [fieldName]: true,
+            }));
+            showToast('success', 'Document uploaded successfully');
         } catch (error) {
             console.log(error);
-
             showToast('error', 'Something went wrong');
         } finally {
             setUploadingDocument(null);
@@ -153,6 +153,8 @@ const useWalletViewModel = (
             title: 'Your Wallet Setup Request Has Been Submitted',
             subtext:
                 'Your documents are under review. Your wallet will be activated after verification',
+            onNavigate: () =>
+                navigate('HomeScreen'),
         });
     };
 

@@ -2,16 +2,18 @@
 import React from 'react';
 import { View } from 'react-native';
 
-/** Components */
-import { Skeleton } from '@comp/skeleton';
-
 /** Local Imports */
 import { AddBankAccountScreenStyles as styles } from '../styles';
+
+/** Components */
+import { Skeleton } from '@comp/skeleton';
 
 /** Styles */
 import { ms } from '@theme';
 
+/** Main Export */
 const BankSkeleton: React.FC = () => {
+
     return (
         <View style={{ gap: ms(14) }}>
             {[1, 2].map((item) => (

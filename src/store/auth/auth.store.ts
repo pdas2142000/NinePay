@@ -9,6 +9,7 @@ const initialFormData = {
     aadhaar_number: null,
     pan_number: null,
     bank_account: null,
+    gst: null,
 };
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -45,6 +46,14 @@ export const useAuthStore = create<AuthState>((set) => ({
             formData: {
                 ...state.formData,
                 bank_account: bankAccount,
+            },
+        })),
+
+    setGst: (gst) =>
+        set((state) => ({
+            formData: {
+                ...state.formData,
+                gst,
             },
         })),
 
