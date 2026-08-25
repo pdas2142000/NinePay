@@ -3,11 +3,11 @@ export const bbpsServiceHistory = [
     {
         id: '1',
         transactionId: 'NPBBPS260824001245',
-        referenceId: 'BBPS8472915630',
+        referenceId: 'CC016237BAAG00075250',
 
         serviceType: 'ELECTRICITY',
         serviceName: 'Electricity',
-        billerName: 'CESC Limited',
+        billerName: 'CESC Limited', //CC016237BAAG00075250
 
         customerParams: [
             {
@@ -28,7 +28,7 @@ export const bbpsServiceHistory = [
     {
         id: '2',
         transactionId: 'NPBBPS260824002156',
-        referenceId: 'BBPS6384950271',
+        referenceId: 'CC016237BAAG00075250',
 
         serviceType: 'DTH',
         serviceName: 'DTH Recharge',
@@ -53,7 +53,7 @@ export const bbpsServiceHistory = [
     {
         id: '3',
         transactionId: 'NPBBPS260824003427',
-        referenceId: 'BBPS9274613058',
+        referenceId: 'CC016237BAAG00075250',
 
         serviceType: 'MOBILE_POSTPAID',
         serviceName: 'Mobile Postpaid',
@@ -79,7 +79,7 @@ export const bbpsServiceHistory = [
     {
         id: '4',
         transactionId: 'NPBBPS260824004731',
-        referenceId: 'BBPS4018362759',
+        referenceId: 'CC016237BAAG00075250',
 
         serviceType: 'LPG_GAS',
         serviceName: 'LPG Gas',
@@ -109,7 +109,7 @@ export const bbpsServiceHistory = [
     {
         id: '5',
         transactionId: 'NPBBPS260824005942',
-        referenceId: 'BBPS7651029483',
+        referenceId: 'CC016237BAAG00075250',
 
         serviceType: 'FASTAG',
         serviceName: 'FASTag Recharge',
@@ -134,7 +134,7 @@ export const bbpsServiceHistory = [
     {
         id: '6',
         transactionId: 'NPBBPS260824006153',
-        referenceId: 'BBPS5847102936',
+        referenceId: 'CC016237BAAG00075250',
 
         serviceType: 'BROADBAND',
         serviceName: 'Broadband',
@@ -159,7 +159,7 @@ export const bbpsServiceHistory = [
     {
         id: '7',
         transactionId: 'NPBBPS260824007264',
-        referenceId: 'BBPS3197460825',
+        referenceId: 'CC016237BAAG00075250',
 
         serviceType: 'WATER',
         serviceName: 'Water Bill',
@@ -184,7 +184,7 @@ export const bbpsServiceHistory = [
     {
         id: '8',
         transactionId: 'NPBBPS260824008375',
-        referenceId: 'BBPS7602841935',
+        referenceId: 'CC016237BAAG00075250',
 
         serviceType: 'PIPED_GAS',
         serviceName: 'Piped Gas',
@@ -209,7 +209,7 @@ export const bbpsServiceHistory = [
     {
         id: '9',
         transactionId: 'NPBBPS260824009486',
-        referenceId: 'BBPS8426173059',
+        referenceId: 'CC016237BAAG00075250',
 
         serviceType: 'LOAN_REPAYMENT',
         serviceName: 'Loan Repayment',
@@ -240,7 +240,7 @@ export const bbpsServiceHistory = [
     {
         id: '10',
         transactionId: 'NPBBPS260824010597',
-        referenceId: 'BBPS1958374062',
+        referenceId: 'CC016237BAAG00075250',
 
         serviceType: 'INSURANCE',
         serviceName: 'Insurance Premium',

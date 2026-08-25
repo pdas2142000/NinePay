@@ -13,6 +13,26 @@ export interface RaiseComplaintOption {
     value: string;
 }
 
+export interface RegisterComplaintPayload {
+    complaintType: string;
+    txnRefId: string;
+    complaintDesc: string;
+    complaintDisposition: string;
+}
+
+export interface RegisterComplaintResponse {
+    requestId: string;
+    complaintAssigned: string;
+    complaintId: string;
+    responseCode: string;
+    responseReason: string;
+}
+
+export interface RegisterComplaintMutationParams {
+    userId: string;
+    payload: RegisterComplaintPayload;
+}
+
 export interface RaiseComplaintBuilderItem {
     name: keyof RaiseComplaintFormValues;
     parent: 'Raise_Complaint';

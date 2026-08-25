@@ -16,11 +16,11 @@ import useRaiseComplaintViewModel from '../viewmodel/useRaiseComplaintViewModel'
 import { RaiseComplaintScreenStyles as styles } from './styles';
 
 const RaiseComplaintScreen: React.FC = () => {
-    const { scrollY, onScroll, scrollRef, control, onSubmit } =
+    const { scrollY, onScroll, scrollRef, control, onSubmit, isPending } =
         useRaiseComplaintViewModel();
 
     return (
-        <ContentLayout
+        <ContentLayout 
             screenName="Raise Complaint"
             isScreenBack 
             scrollY={scrollY}
@@ -56,6 +56,8 @@ const RaiseComplaintScreen: React.FC = () => {
                     title="Submit Complaint"
                     onPress={onSubmit}
                     topMargin={0}
+                    loading={isPending}
+                    disabled={isPending}
                 />
             </View>
         </ContentLayout>

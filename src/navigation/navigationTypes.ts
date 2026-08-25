@@ -80,7 +80,7 @@ export type ContentStackParamList = {
     };
     WalletHistoryScreen: undefined;
     DetailsHistoryScreen: DetailsHistoryScreenParams;
-    RaiseComplaintScreen: undefined;
+    RaiseComplaintScreen: { referenceId?: string } | undefined;
     TopupListScreen: undefined;
     SingleServiceScreen: {
         serviceId: number | string;
