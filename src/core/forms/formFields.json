@@ -654,6 +654,48 @@
             }
         }
     },
+    "Raise_Complaint": {
+        "complaint_type": {
+            "label": "Type of Complaint",
+            "placeholder": "Select complaint type",
+            "errors": {
+                "required": "Please select a complaint type"
+            }
+        },
+        "transaction_ref_id": {
+            "label": "Transaction Reference ID",
+            "placeholder": "Enter transaction reference ID",
+            "validation": {
+                "min": 2,
+                "max": 100
+            },
+            "errors": {
+                "required": "Please enter the transaction reference ID",
+                "min": "Transaction reference ID must be at least 2 characters long",
+                "max": "Transaction reference ID cannot exceed 100 characters"
+            }
+        },
+        "complaint_disposition": {
+            "label": "Complaint Disposition",
+            "placeholder": "Select complaint disposition",
+            "errors": {
+                "required": "Please select a complaint disposition"
+            }
+        },
+        "complaint_description": {
+            "label": "Complaint Description",
+            "placeholder": "Enter complaint description",
+            "validation": {
+                "min": 10,
+                "max": 1000
+            },
+            "errors": {
+                "required": "Please enter a complaint description",
+                "min": "Complaint description must be at least 10 characters long",
+                "max": "Complaint description cannot exceed 1000 characters"
+            }
+        }
+    },
     "history_filter": {
         "txn_id": {
             "label": "Transaction ID",

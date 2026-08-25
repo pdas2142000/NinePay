@@ -7,7 +7,7 @@ import CheckCircleIcon from '@svgs/check-circle.svg';
 
 /**Styles */
 import { DropdownContentStyles as styles } from './DropdownContent.styles';
-import { colors, IconProps, ms } from '@theme';
+import { colors, IconProps } from '@theme';
 
 interface DropdownItem {
     id: string;
@@ -66,22 +66,16 @@ const DropdownContent: React.FC<DropdownContentProps> = ({
                         </Text>
 
                         {isActive && (
-                            <CheckCircleIcon
-                                {...IconProps(17)}
-                                fill={colors.np_orange}
-                            />
+                            <View style={styles.np_action}>
+                                <CheckCircleIcon
+                                    {...IconProps(17)}
+                                    fill={colors.np_orange}
+                                />
+                            </View>
                         )}
 
                         {idDistributorDesable && (
-                            <Text
-                                style={[
-                                    styles.np_text,
-                                    {
-                                        fontSize: ms(12),
-                                        color: colors.np_orange,
-                                    },
-                                ]}
-                            >
+                            <Text style={styles.np_status_text}>
                                 Coming Soon...
                             </Text>
                         )}

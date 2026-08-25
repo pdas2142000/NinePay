@@ -7,8 +7,8 @@ import {
     AmountBuilder,
     DepositSlipBuilder,
     RechargeWalletBuilder,
-} from '../builder/deposit-wallet.builder';
-import useDepositCashAddToWalletViewModel from '../viewmodel/useDepositCashAddToWalletViewModel';
+} from '../builder/addMoneyOffline.builder';
+import useAddMoneyOfflineViewModel from '../viewmodel/useAddMoneyOfflineViewModel';
 
 /**Components */
 import WalletBanner from '@comp/wallet-banner';
@@ -29,10 +29,10 @@ import {
 import ShieldCheckIcon from '@svgs/shield-check-outline.svg';
 
 /**Styles */
-import { DepositCashAddToWalletScreenStyles as styles } from './styles';
+import { AddMoneyOfflineScreenStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
 
-const DepositCashAddToWalletScreen: React.FC = () => {
+const AddMoneyOfflineScreen: React.FC = () => {
     const {
         onScroll,
         scrollRef,
@@ -47,7 +47,7 @@ const DepositCashAddToWalletScreen: React.FC = () => {
         DepositRecieptPending,
         depositMode,
         AllOwnerBank,
-    } = useDepositCashAddToWalletViewModel();
+    } = useAddMoneyOfflineViewModel();
 
     return (
         <>
@@ -79,43 +79,38 @@ const DepositCashAddToWalletScreen: React.FC = () => {
                         style={styles.np_section_heading}
                     />
                     <View style={styles.np_deposit_form}>
-                        <View style={styles.np_form_content}>
-                            {RechargeWalletBuilder(control, depositMode).map(
-                                (item, index) => {
-                                    if (item.type === 'dropdown') {
-                                        return (
-                                            <DropdownForm
-                                                key={index}
-                                                {...{
-                                                    ...item,
-                                                    flagedData: AllOwnerBank,
-                                                }}
-                                            />
-                                        );
-                                    }
-                                    if (item.type === 'date') {
-                                        return (
-                                            <DateInputForm
-                                                key={index}
-                                                {...item}
-                                            />
-                                        );
-                                    }
-                                    if (
-                                        item.type === 'text' ||
-                                        item.type === 'textarea'
-                                    ) {
-                                        return (
-                                            <InputForm
-                                                key={index}
-                                                {...item}
-                                                mode={depositMode}
-                                            />
-                                        );
-                                    }
-                                },
-                            )}
-                        </View>
+                        {RechargeWalletBuilder(control, depositMode).map(
+                            (item, index) => {
+                                if (item.type === 'dropdown') {
+                                    return (
+                                        <DropdownForm
+                                            key={index}
+                                            {...{
+                                                ...item,
+                                                flagedData: AllOwnerBank,
+                                            }}
+                                        />
+                                    );
+                                }
+                                if (item.type === 'date') {
+                                    return (
+                                        <DateInputForm key={index} {...item} />
+                                    );
+                                }
+                                if (
+                                    item.type === 'text' ||
+                                    item.type === 'textarea'
+                                ) {
+                                    return (
+                                        <InputForm
+                                            key={index}
+                                            {...item}
+                                            mode={depositMode}
+                                        />
+                                    );
+                                }
+                            },
+                        )}
                     </View>
                     <NoticeCard
                         title="Keep your deposit slip ready"
@@ -177,4 +172,4 @@ const DepositCashAddToWalletScreen: React.FC = () => {
     );
 };
 
-export default DepositCashAddToWalletScreen;
+export default AddMoneyOfflineScreen;
