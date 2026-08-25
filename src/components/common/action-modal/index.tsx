@@ -5,6 +5,9 @@ import React from 'react';
 /**Icons */
 import CrossIcon from '@svgs/cross.svg';
 
+/**Components */
+import AppToast from '@comp/app-toast';
+
 /**Styles */
 import { ActionModalStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
@@ -81,6 +84,7 @@ const ActionModal: React.FC<ActionModalProps> = ({
                         {children}
                     </ScrollView>
                 </View>
+                <AppToast />
             </View>
         </Modal>
     );

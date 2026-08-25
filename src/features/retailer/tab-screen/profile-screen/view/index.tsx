@@ -32,10 +32,11 @@ import UserIdIcon from '@svgs/id-badge.svg';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
+import Button from '@comp/button';
+import { useToast } from '@store/toast/toast.selector';
 
 /**Main Export */
 const ProfileScreen: React.FC = () => {
-
     const {
         isModalVisible,
         setIsModalVisible,
@@ -54,6 +55,7 @@ const ProfileScreen: React.FC = () => {
         isProfileImageLoading,
         appVersion,
     } = useProfileViewModel();
+    const { showToast } = useToast();
 
     return (
         <>
@@ -182,8 +184,7 @@ const ProfileScreen: React.FC = () => {
                                                 {userData.userDisplayId || ''}
                                             </Text>
                                         </View>
-                                        {
-                                            userProfileData?.businessName &&
+                                        {userProfileData?.businessName && (
                                             <View
                                                 style={
                                                     styles.np_shop_info_container
@@ -201,7 +202,7 @@ const ProfileScreen: React.FC = () => {
                                                         '--'}
                                                 </Text>
                                             </View>
-                                        }
+                                        )}
                                     </View>
                                 </View>
                             </LinearGradient>
@@ -235,6 +236,14 @@ const ProfileScreen: React.FC = () => {
                                 Color: colors.np_error + '12',
                                 textColor: colors.np_error,
                                 text: 'Log Out',
+                            }}
+                        />
+                        <Button
+                            {...{
+                                title: 'Test Toast',
+                                onPress: () => {
+                                    showToast('success', 'Test Toast');
+                                },
                             }}
                         />
                     </View>

@@ -120,7 +120,7 @@ const AppToast = () => {
         }
     };
 
-   const getToastBorderColor = () => {
+    const getToastBorderColor = () => {
         switch (toast.type) {
             case 'success':
                 return '#0d9a41' + '26';
@@ -137,17 +137,16 @@ const AppToast = () => {
     };
 
     return (
-        // <Modal
-        //     transparent
-        //     visible={toast.visible}
-        //     animationType="fade"
-        //     statusBarTranslucent
-        // >
-        // </Modal>
         <View pointerEvents="box-none" style={styles.np_toast_container}>
-            <Animated.View style={[styles.np_toast_box, animatedStyle, { backgroundColor: getToastBackgroundColor() },
-                {borderColor: getToastBorderColor() },{borderWidth: 1}
-            ]}>
+            <Animated.View
+                style={[
+                    styles.np_toast_box,
+                    animatedStyle,
+                    { backgroundColor: getToastBackgroundColor() },
+                    { borderColor: getToastBorderColor() },
+                    { borderWidth: 1 },
+                ]}
+            >
                 <View style={styles.np_toast_content}>
                     {getToastIcon()}
                     <Text
