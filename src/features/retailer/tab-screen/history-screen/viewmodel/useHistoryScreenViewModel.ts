@@ -34,7 +34,7 @@ const useHistoryScreenViewModel = () => {
                 subText: 'View your AEPS transaction history.',
                 Icon: AepsIcon,
                 action: () =>
-                    navigate('DetailsHistoryScreen', {
+                    navigate('HistoryDetailsScreen', {
                         historyType: 'AEPS',
                     }),
                 size: 20,
@@ -45,7 +45,7 @@ const useHistoryScreenViewModel = () => {
                 subText: 'View your DMT transaction history.',
                 Icon: DmtIcon,
                 action: () =>
-                    navigate('DetailsHistoryScreen', {
+                    navigate('HistoryDetailsScreen', {
                         historyType: 'DMT',
                     }),
                 size: 20,
@@ -56,7 +56,7 @@ const useHistoryScreenViewModel = () => {
                 subText: 'View your bill payment history.',
                 imageSource: require('@images/bharat-connect/BC_small.png'),
                 action: () =>
-                    navigate('DetailsHistoryScreen', {
+                    navigate('HistoryDetailsScreen', {
                         historyType: 'BBPS',
                         historyData: bbpsServiceHistory,
                     }),

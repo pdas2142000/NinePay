@@ -61,7 +61,7 @@ import TrackRequestScreen from '@features/retailer/stack-screen/track-request-sc
 import TrackRequestSingleScreen from '@features/retailer/stack-screen/track-request-single-screen/view';
 import TrackDetailsScreen from '@features/retailer/stack-screen/track-details-screen/view';
 import WalletHistoryScreen from '@features/retailer/stack-screen/wallet-history-screen/view';
-import DetailsHistoryScreen from '@features/retailer/stack-screen/details-history-screen/view';
+import HistoryDetailsScreen from '@features/retailer/stack-screen/history-details-screen/view';
 import TopupListScreen from '@features/retailer/stack-screen/topup-list-screen/view';
 import SingleServiceScreen from '@features/retailer/stack-screen/single-service-screen/view';
 import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/view';
@@ -121,7 +121,7 @@ const MainStackScreens = [
     ['GatewayWebview', GatewayWebview],
     ['TransactionHistoryScreen', TransactionHistoryScreen],
     ['WalletHistoryScreen', WalletHistoryScreen],
-    ['DetailsHistoryScreen', DetailsHistoryScreen],
+    ['HistoryDetailsScreen', HistoryDetailsScreen],
     ['RaiseComplaintScreen', RaiseComplaintScreen],
     ['TopupListScreen', TopupListScreen],
     ['SingleServiceScreen', SingleServiceScreen],

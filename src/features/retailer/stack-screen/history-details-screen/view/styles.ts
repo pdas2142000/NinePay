@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 /**Styles */
 import { colors, fonts, ms } from '@theme';
 
-export const DetailsHistoryScreenStyles = StyleSheet.create({
+export const HistoryDetailsScreenStyles = StyleSheet.create({
     np_content_container: {
         paddingHorizontal: ms(16),
         paddingTop: ms(10),
@@ -53,5 +53,16 @@ export const DetailsHistoryScreenStyles = StyleSheet.create({
         color: colors.np_primary_dark,
         fontFamily: fonts.Font_600,
         fontSize: ms(12),
+    },
+    np_type_placeholder: {
+        minHeight: ms(180),
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_type_placeholder_text: {
+        color: colors.np_text + '80',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(13),
+        textAlign: 'center',
     },
 });
