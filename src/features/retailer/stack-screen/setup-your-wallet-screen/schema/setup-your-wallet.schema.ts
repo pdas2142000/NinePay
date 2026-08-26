@@ -3,6 +3,7 @@ import * as yup from 'yup';
 
 /**Local Import */
 import Formfields from '@core/forms/formFields.json';
+import { BankDetailsSchemaFields } from '@comp/bank-verification-form/bankVerification.schema';
 import { SetupYourWalletFormValue } from '../model/setupYourWallet.model';
 
 export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
@@ -117,28 +118,6 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
                 Formfields.Setup_Wallet.city.errors.max,
             ),
 
-        bank_account_name: yup
-            .string()
-            .trim()
-            .required(Formfields.Setup_Wallet.bank_account_name.errors.required)
-            .matches(
-                new RegExp(/^[a-zA-Z.\s]+$/),
-                Formfields.Setup_Wallet.bank_account_name.errors.valid,
-            )
-            .min(
-                Formfields.Setup_Wallet.bank_account_name.validation.min,
-                Formfields.Setup_Wallet.bank_account_name.errors.min,
-            )
-            .max(
-                Formfields.Setup_Wallet.bank_account_name.validation.max,
-                Formfields.Setup_Wallet.bank_account_name.errors.max,
-            ),
-        bank_account_number: yup
-            .string()
-            .required(
-                Formfields.Setup_Wallet.bank_account_number.errors.required,
-            ),
-
         trade_license_number: yup
             .string()
             .required(
@@ -150,60 +129,5 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
             )
             .min(6, Formfields.Setup_Wallet.trade_license_number.errors.min)
             .max(20, Formfields.Setup_Wallet.trade_license_number.errors.max),
-        bank_name: yup
-            .string()
-            .required(Formfields.Setup_Wallet.bank_name.errors.required),
-        ifsc_code: yup
-            .string()
-            .required(Formfields.Setup_Wallet.ifsc_code.errors.required),
-        bank_branch_name: yup
-            .string()
-            .trim()
-            .required(Formfields.Setup_Wallet.bank_branch_name.errors.required)
-            .matches(
-                new RegExp(/^[a-zA-Z0-9&.,()/-\s]+$/),
-                Formfields.Setup_Wallet.bank_branch_name.errors.valid,
-            )
-            .min(
-                Formfields.Setup_Wallet.bank_branch_name.validation.min,
-                Formfields.Setup_Wallet.bank_branch_name.errors.min,
-            )
-            .max(
-                Formfields.Setup_Wallet.bank_branch_name.validation.max,
-                Formfields.Setup_Wallet.bank_branch_name.errors.max,
-            ),
-        bank_branch_city: yup
-            .string()
-            .trim()
-            .required(Formfields.Setup_Wallet.bank_branch_city.errors.required)
-            .matches(
-                new RegExp(/^[a-zA-Z\s]+$/),
-                Formfields.Setup_Wallet.bank_branch_city.errors.valid,
-            )
-            .min(
-                Formfields.Setup_Wallet.bank_branch_city.validation.min,
-                Formfields.Setup_Wallet.bank_branch_city.errors.min,
-            )
-            .max(
-                Formfields.Setup_Wallet.bank_branch_city.validation.max,
-                Formfields.Setup_Wallet.bank_branch_city.errors.max,
-            ),
-        bank_branch_address: yup
-            .string()
-            .trim()
-            .required(
-                Formfields.Setup_Wallet.bank_branch_address.errors.required,
-            )
-            .matches(
-                new RegExp(/^[a-zA-Z0-9&.,'()/\s-]+$/),
-                Formfields.Setup_Wallet.bank_branch_address.errors.valid,
-            )
-            .min(
-                Formfields.Setup_Wallet.bank_branch_address.validation.min,
-                Formfields.Setup_Wallet.bank_branch_address.errors.min,
-            )
-            .max(
-                Formfields.Setup_Wallet.bank_branch_address.validation.max,
-                Formfields.Setup_Wallet.bank_branch_address.errors.max,
-            ),
+        ...BankDetailsSchemaFields,
     });

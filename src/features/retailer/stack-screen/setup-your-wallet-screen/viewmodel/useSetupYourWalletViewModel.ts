@@ -11,6 +11,7 @@ import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/compo
 import { SetupYourWalletSchema } from '../schema/setup-your-wallet.schema';
 import {
     ReviewWalletItem,
+    SetupWalletModalType,
     SetupYourWalletFormValue,
     WalletSetupRequestPayload,
 } from '../model/setupYourWallet.model';
@@ -22,6 +23,10 @@ import {
     useSetUpWalletMutation,
     useVerifyGstMutation,
 } from '../api/setupYourWallet.query';
+import {
+    useVerifyBanks,
+    useVerifyIfsc,
+} from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
 
 /**Context */
 import { useAuthStore } from '@store/auth/auth.store';
@@ -34,9 +39,23 @@ import { useBiometric } from '@store/biometric/biometric.selector';
 /**Hooks */
 import { useScrollHandler } from '@hooks';
 
+const getApiErrorMessage = (error: unknown): string | undefined => {
+    if (
+        typeof error === 'object' &&
+        error !== null &&
+        'message' in error &&
+        typeof error.message === 'string'
+    ) {
+        return error.message;
+    }
+
+    return undefined;
+};
+
 const useSetupYourWalletViewModel = () => {
 
-    const [showWalletModal, setShowWalletModal] = useState<boolean>(false);
+    const [activeModal, setActiveModal] =
+        useState<SetupWalletModalType>(null);
     const [walletData, setWalletData] = useState<ReviewWalletItem[]>();
     const [isWalletFormFill, setIsWalletFormFill] = useState<boolean>(false);
     const [GetLocation, setGetLocation] = useState<{
@@ -46,16 +65,16 @@ const useSetupYourWalletViewModel = () => {
     const [currentAddress, setCurrentAddress] = useState<string>('');
     const [isAddressLoading, setIsAddressLoading] = useState<boolean>(false);
     const [isActive, setIsActive] = useState<boolean>(false);
-    const [isGstModal, setIsGstModal] = useState<boolean>(false);
-    const [modalType, setModalType] = useState<string | null>(null);
+    const [verifiedBankCredentials, setVerifiedBankCredentials] = useState<{
+        accountNumber: string;
+        ifscCode: string;
+    } | null>(null);
     const { userId } = useAuth();
     const { showToast } = useToast();
     const { walletDetails } = useWallet();
     const { setSkipAppLock } = useBiometric();
     const { setGst } = useAuthActions();
-    const bankAccount = useAuthStore((state) => state.formData.bank_account);
     const verifiedGst = useAuthStore((state) => state.formData.gst);
-    const isBankVerified = bankAccount?.status.toUpperCase() === 'SUCCESS';
     const [WalletSubmissionId, setWalletSubmissionId] = useState<string>(
         walletDetails?.walletSubmissionId ?? '',
     );
@@ -75,6 +94,10 @@ const useSetupYourWalletViewModel = () => {
      */
     const { mutate: setUpWalletMutate, isPending } = useSetUpWalletMutation();
     const { mutate: verifyGstMutate, isPending: isGstVerificationPending, } = useVerifyGstMutation();
+    const { mutateAsync: verifyIfsc, isPending: isIfscVerifying } =
+        useVerifyIfsc();
+    const { mutateAsync: verifyBank, isPending: isBankAccountVerifying } =
+        useVerifyBanks();
 
     /**
      * This function is used to get the scroll position of the screen.
@@ -103,11 +126,137 @@ const useSetupYourWalletViewModel = () => {
      * This function is used to get the value of the gstin field from the form.
      */
     const gstin = watch('gstin');
+    const bankAccountNumber = watch('bank_account_number');
+    const ifscCode = watch('ifsc_code');
+    const isBankVerified = Boolean(verifiedBankCredentials);
+    const isBankVerifying = isIfscVerifying || isBankAccountVerifying;
     const normalizedGstin = gstin?.trim().toUpperCase() ?? '';
     const isGstVerified =
         verifiedGst?.status.toUpperCase() === 'SUCCESS' &&
         verifiedGst?.gstinStatus.toUpperCase() === 'ACTIVE' &&
         verifiedGst?.gstin.toUpperCase() === normalizedGstin;
+
+    useEffect(() => {
+        if (
+            verifiedBankCredentials &&
+            (verifiedBankCredentials.accountNumber !== bankAccountNumber ||
+                verifiedBankCredentials.ifscCode !== ifscCode)
+        ) {
+            setVerifiedBankCredentials(null);
+            setValue('bank_account_name', '');
+            setValue('bank_name', '');
+            setValue('bank_branch_name', '');
+            setValue('bank_branch_city', '');
+            setValue('bank_branch_address', '');
+        }
+    }, [
+        bankAccountNumber,
+        ifscCode,
+        setValue,
+        verifiedBankCredentials,
+    ]);
+
+    const handleBankVerify = async () => {
+        if (isBankVerifying) {
+            return;
+        }
+
+        const areCredentialsValid = await trigger([
+            'bank_account_number',
+            'ifsc_code',
+        ]);
+
+        if (!areCredentialsValid) {
+            return;
+        }
+
+        if (!userId) {
+            showToast('error', 'User information is unavailable');
+            return;
+        }
+
+        const accountNumber = getValues('bank_account_number');
+        const normalizedIfsc = getValues('ifsc_code')?.trim().toUpperCase();
+
+        try {
+            const ifscResponse = await verifyIfsc({
+                userId,
+                payload: { ifscCode: normalizedIfsc },
+            });
+
+            if (!ifscResponse.status || !ifscResponse.data) {
+                showToast(
+                    'error',
+                    ifscResponse.message || 'IFSC verification failed',
+                );
+                return;
+            }
+
+            let bankResponse;
+            try {
+                bankResponse = await verifyBank({
+                    userId,
+                    payload: {
+                        accountNumber,
+                        ifscCode: normalizedIfsc,
+                    },
+                });
+            } catch (error) {
+                showToast(
+                    'error',
+                    getApiErrorMessage(error) ||
+                        'Bank account verification failed',
+                );
+                return;
+            }
+
+            if (bankResponse.status?.toUpperCase() !== 'SUCCESS') {
+                showToast(
+                    'error',
+                    bankResponse.message || 'Bank account verification failed',
+                );
+                return;
+            }
+
+            if (!bankResponse.accountHolderName?.trim()) {
+                showToast(
+                    'error',
+                    'Account holder name was not received from verification',
+                );
+                return;
+            }
+
+            setValue('bank_account_number', accountNumber, {
+                shouldValidate: true,
+            });
+            setValue('ifsc_code', normalizedIfsc, { shouldValidate: true });
+            setValue('bank_account_name', bankResponse.accountHolderName, {
+                shouldValidate: true,
+            });
+            setValue('bank_name', ifscResponse.data.bankName, {
+                shouldValidate: true,
+            });
+            setValue('bank_branch_name', ifscResponse.data.branchName, {
+                shouldValidate: true,
+            });
+            setValue('bank_branch_city', ifscResponse.data.branchCity, {
+                shouldValidate: true,
+            });
+            setValue('bank_branch_address', ifscResponse.data.branchAddress, {
+                shouldValidate: true,
+            });
+            setVerifiedBankCredentials({
+                accountNumber,
+                ifscCode: normalizedIfsc,
+            });
+            showToast('success', 'Bank account verified successfully');
+        } catch (error) {
+            showToast(
+                'error',
+                getApiErrorMessage(error) || 'IFSC verification failed',
+            );
+        }
+    };
 
     const handleGstVerify = async () => {
         if (isGstVerificationPending) {
@@ -181,7 +330,7 @@ const useSetupYourWalletViewModel = () => {
         ]);
 
         if (areDetailsValid) {
-            setIsGstModal(true);
+            setActiveModal('GST');
         }
     };
 
@@ -274,34 +423,25 @@ const useSetupYourWalletViewModel = () => {
     /**
      * This function is used to close the wallet review modal.
      */
-    const onWalletModalClose = () => {
-        setShowWalletModal(false);
+    const closeModal = () => {
+        setActiveModal(null);
+    };
+
+    const setIsModalVisible = (visible: boolean) => {
+        if (!visible) {
+            closeModal();
+        }
     };
 
     /**
      * This function is used to open the wallet review modal with the formatted data.
      * @param data
      */
-    const openModal = (
-        data?: SetupYourWalletFormValue | null,
-        type?: string,
-    ) => {
-        const nextModalType = type ?? 'WALLET_PREVIEW';
-
-        // BANK_VERIFY is opened directly from the banner, so form data is not
-        // available in that flow. Only the preview modal needs form data.
+    const openModal = (data?: SetupYourWalletFormValue | null) => {
         if (data) {
             setWalletData(ReviewWalletData(data));
         }
-        setIsGstModal(false);
-        setModalType(nextModalType);
-
-        /**
-         * This timeout is used to wait for the modal to open before scrolling to the top of the screen.
-         */
-        setTimeout(() => {
-            setShowWalletModal(true);
-        }, 200);
+        setActiveModal('WALLET_PREVIEW');
     };
 
     /**
@@ -384,23 +524,6 @@ const useSetupYourWalletViewModel = () => {
         setValue('pincode', '700038');
         setValue('business_address', '12 Park Street, Kolkata, West Bengal');
     }, [setValue]);
-
-    useEffect(() => {
-        if (!isBankVerified || !bankAccount) {
-            return;
-        }
-
-        setValue('bank_name', bankAccount.bank_name, { shouldValidate: true });
-        setValue('bank_account_name', bankAccount.accountHolderName, {
-            shouldValidate: true,
-        });
-        setValue('bank_account_number', bankAccount.beneficiaryAccountNumber, {
-            shouldValidate: true,
-        });
-        setValue('ifsc_code', bankAccount.beneficiaryIfscCode, {
-            shouldValidate: true,
-        });
-    }, [bankAccount, isBankVerified, setValue]);
 
     /**
      * This is the header content for the wallet setup screen. It changes based on whether the wallet form is filled or not.
@@ -524,9 +647,9 @@ const useSetupYourWalletViewModel = () => {
         control,
         handleSubmit,
         onSubmit,
-        showWalletModal,
-        setShowWalletModal,
-        onWalletModalClose,
+        activeModal,
+        closeModal,
+        setIsModalVisible,
         walletData,
         isWalletFormFill,
         headerContent,
@@ -541,14 +664,13 @@ const useSetupYourWalletViewModel = () => {
         handleGstVerify,
         isGstVerified,
         isGstVerificationPending,
-        isGstModal,
-        setIsGstModal,
         scrollY,
         onScroll,
         isPending,
         WalletSubmissionId,
-        modalType,
         isBankVerified,
+        isBankVerifying,
+        handleBankVerify,
     };
 };
 export default useSetupYourWalletViewModel;

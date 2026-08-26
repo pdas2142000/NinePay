@@ -107,3 +107,5 @@ export interface GstVerificationResponse {
     message: string;
     status: string;
 }
+
+export type SetupWalletModalType = 'GST' | 'WALLET_PREVIEW' | null;
