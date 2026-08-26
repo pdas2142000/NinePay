@@ -180,7 +180,7 @@ const PaymentStatusScreen: React.FC = () => {
                                             title:
                                                 status === 'SUCCESS'
                                                     ? 'Your payment is safe and secure'
-                                                    : 'Any deducted amount will be refunded within 3â€“7 business days.',
+                                                    : 'Any deducted amount will be refunded within 3 business days.',
                                             bannerColor:
                                                 status === 'SUCCESS'
                                                     ? colors.np_green

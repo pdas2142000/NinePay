@@ -35,7 +35,6 @@ import { colors, IconProps } from '@theme';
 
 /**Main Export */
 const ProfileScreen: React.FC = () => {
-
     const {
         isModalVisible,
         setIsModalVisible,
@@ -182,8 +181,7 @@ const ProfileScreen: React.FC = () => {
                                                 {userData.userDisplayId || ''}
                                             </Text>
                                         </View>
-                                        {
-                                            userProfileData?.businessName &&
+                                        {userProfileData?.businessName && (
                                             <View
                                                 style={
                                                     styles.np_shop_info_container
@@ -201,7 +199,7 @@ const ProfileScreen: React.FC = () => {
                                                         '--'}
                                                 </Text>
                                             </View>
-                                        }
+                                        )}
                                     </View>
                                 </View>
                             </LinearGradient>

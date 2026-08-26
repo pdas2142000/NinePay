@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 /**Styles */
 import { colors, ms } from '@theme';
 
-export const DepositCashAddToWalletScreenStyles = StyleSheet.create({
+export const AddMoneyOfflineScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
         paddingBottom: ms(28),

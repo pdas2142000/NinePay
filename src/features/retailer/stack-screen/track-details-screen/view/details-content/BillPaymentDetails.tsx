@@ -50,7 +50,11 @@ const BillPaymentDetails: React.FC<BillPaymentDetailsProps> = ({
             leading={
                 <ComplaintIcon {...IconProps(20)} fill={colors.np_primary} />
             }
-            onPress={() => navigate('RaiseComplaintScreen')}
+            onPress={() =>
+                navigate('RaiseComplaintScreen', {
+                    referenceId: billPaymentData.referenceId,
+                })
+            }
             accessibilityLabel="Raise complaint for this bill payment"
             showChevron
         />
@@ -84,16 +88,11 @@ const BillPaymentDetails: React.FC<BillPaymentDetailsProps> = ({
                 subtitle="Payment identifiers and mode"
                 style={styles.np_header_box}
             />
-            <View style={styles.np_wrapper_info_box}>
-                <InfoBox
-                    title="Payment Mode"
-                    value={formatText(billPaymentData.paymentMode)}
-                />
-                <InfoBox
-                    title="Reference ID"
-                    value={billPaymentData.referenceId}
-                />
-            </View>
+            <InfoBox
+                title="Payment Mode"
+                value={formatText(billPaymentData.paymentMode)}
+            />
+            <InfoBox title="Reference ID" value={billPaymentData.referenceId} />
             <InfoBox
                 title="Transaction ID"
                 value={billPaymentData.transactionId}

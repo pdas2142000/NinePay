@@ -1,24 +1,28 @@
 /**React Imports */
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 /**Components */
+import Button from '@comp/button';
 import ImageBox from '@comp/image-box';
 import { ContentLayout } from '@layout';
+import { DropdownForm, InputForm } from '@formFields';
 
-/**Hooks */
-import { useScrollHandler } from '@hooks';
+/**Local Imports */
+import { RaiseComplaintBuilder } from '../builder/raiseComplaint.builder';
+import useRaiseComplaintViewModel from '../viewmodel/useRaiseComplaintViewModel';
 
 /**Styles */
 import { RaiseComplaintScreenStyles as styles } from './styles';
 
 const RaiseComplaintScreen: React.FC = () => {
-    const { scrollY, onScroll, scrollRef } = useScrollHandler();
+    const { scrollY, onScroll, scrollRef, control, onSubmit, isPending } =
+        useRaiseComplaintViewModel();
 
     return (
-        <ContentLayout
+        <ContentLayout 
             screenName="Raise Complaint"
-            isScreenBack
+            isScreenBack 
             scrollY={scrollY}
             onScroll={onScroll}
             scrollRef={scrollRef}
@@ -32,7 +36,30 @@ const RaiseComplaintScreen: React.FC = () => {
                 </View>
             }
         >
-            <Text>Hello</Text>
+            <View style={styles.np_form_card}>
+                <View style={styles.np_form_container}>
+                    {RaiseComplaintBuilder(control).map((item) => {
+                        if (item.type === 'dropdown') {
+                            return (
+                                <DropdownForm
+                                    key={item.name}
+                                    {...item}
+                                    options={item.options ?? []}
+                                />
+                            );
+                        }
+
+                        return <InputForm key={item.name} {...item} />;
+                    })}
+                </View>
+                <Button
+                    title="Submit Complaint"
+                    onPress={onSubmit}
+                    topMargin={0}
+                    loading={isPending}
+                    disabled={isPending}
+                />
+            </View>
         </ContentLayout>
     );
 };

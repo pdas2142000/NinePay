@@ -84,7 +84,6 @@ const BbpsBillerScreen: React.FC = () => {
                                 : `No ${displayName} billers available`
                         }
                         containerStyle={styles.np_state_container}
-                        isShowAnim
                     />
                 }
             >

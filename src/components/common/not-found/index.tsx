@@ -11,23 +11,23 @@ import { NotFoundStyles as styles } from './styles';
 interface NotFoundProps {
     title?: string;
     containerStyle?: StyleProp<ViewStyle>;
-    isShowAnim?: boolean;
+    isHideAnim?: boolean;
 }
 
 const NotFound: React.FC<NotFoundProps> = ({
     title,
     containerStyle,
-    isShowAnim,
+    isHideAnim = false,
 }) => {
     return (
         <View
             style={[
                 styles.np_container,
                 containerStyle,
-                { flex: isShowAnim ? 1 : 0 },
+                { flex: isHideAnim ? 0 : 1 },
             ]}
         >
-            {isShowAnim && (
+            {!isHideAnim && (
                 <View style={styles.np_anim_box}>
                     <AnimatedLottie
                         {...{

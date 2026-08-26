@@ -63,7 +63,7 @@ export const AccountMenuData = [
         navIcon: true,
         type: 'document',
         onClickButton: () => {
-            navigate('DocumentScreen');
+            navigate('MyCertificatesScreen');
         },
     },
     {

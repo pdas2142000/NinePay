@@ -141,7 +141,6 @@ const TrackRequestSingleScreen: React.FC = () => {
                                 : 'No requests yet. Create a new request whenever you need assistance.'
                         }
                         containerStyle={styles.np_empty_container}
-                        isShowAnim={true}
                     />
                 }
             >

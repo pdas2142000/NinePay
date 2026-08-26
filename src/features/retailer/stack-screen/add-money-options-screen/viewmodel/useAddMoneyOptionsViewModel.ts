@@ -98,7 +98,7 @@ const useAddMoneyOptionsViewModel = () => {
             Icon: DepositIcon,
             onPress: () => openModal('MANUAL', 'Deposit Cash & Add to Wallet'),
             optionClick: () => {
-                navigate('DepositCashAddToWalletScreen');
+                navigate('AddMoneyOfflineScreen');
             },
         },
     ];

@@ -181,7 +181,7 @@ const WalletHistoryScreen: React.FC = () => {
                                                 item?.createdAt,
                                                 'Do MMM YYYY',
                                             )}{' '}
-                                            â€¢ {timeFormatter(item?.createdAt)}
+                                            {timeFormatter(item?.createdAt)}
                                         </Text>
                                     </View>
                                 }

@@ -108,11 +108,17 @@ const DropdownForm = <T extends FieldValues>({
                                     <View style={styles.np_text_box}>
                                         {flag === 'show_info' ? (
                                             selectedBank ? (
-                                                <Text style={styles.np_text}>
+                                                <Text
+                                                    style={styles.np_text}
+                                                    numberOfLines={1}
+                                                    ellipsizeMode="tail"
+                                                >
                                                     {selectedBank.bankName}
                                                 </Text>
                                             ) : (
                                                 <Text
+                                                    numberOfLines={1}
+                                                    ellipsizeMode="tail"
                                                     style={[
                                                         styles.np_text,
                                                         {
@@ -127,11 +133,17 @@ const DropdownForm = <T extends FieldValues>({
                                                 </Text>
                                             )
                                         ) : selectedValue ? (
-                                            <Text style={styles.np_text}>
+                                            <Text
+                                                style={styles.np_text}
+                                                numberOfLines={1}
+                                                ellipsizeMode="tail"
+                                            >
                                                 {selectedValue.value}
                                             </Text>
                                         ) : (
                                             <Text
+                                                numberOfLines={1}
+                                                ellipsizeMode="tail"
                                                 style={[
                                                     styles.np_text,
                                                     {
@@ -202,13 +214,13 @@ const DropdownForm = <T extends FieldValues>({
                                                                     onChange(
                                                                         item.companyBankAccountId,
                                                                     );
-                                                                    setTimeout(
-                                                                        () =>
-                                                                            setShowRoleModal(
-                                                                                false,
-                                                                            ),
-                                                                        300,
-                                                                    );
+                                                                setTimeout(
+                                                                    () =>
+                                                                        setShowRoleModal(
+                                                                            false,
+                                                                        ),
+                                                                    300,
+                                                                );
                                                                 },
                                                             }}
                                                         />

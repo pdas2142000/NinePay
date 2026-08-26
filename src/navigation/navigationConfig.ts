@@ -11,7 +11,7 @@ import SetupYourWalletScreen from '@features/retailer/stack-screen/setup-your-wa
 import HistoryScreen from '@features/retailer/tab-screen/history-screen/view';
 import HelpCenterScreen from '@features/retailer/stack-screen/help-center-screen/view';
 import AddMoneyOptionsScreen from '@features/retailer/stack-screen/add-money-options-screen/view';
-import DepositCashAddToWalletScreen from '@features/retailer/stack-screen/deposit-cash-add-wallet-screen/view';
+import AddMoneyOfflineScreen from '@features/retailer/stack-screen/add-money-offline-screen/view';
 import ContactUsScreen from '@features/retailer/stack-screen/contact-us-screen/view';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import NotificationScreen from '@features/retailer/stack-screen/notification-screen/view';
@@ -61,14 +61,14 @@ import TrackRequestScreen from '@features/retailer/stack-screen/track-request-sc
 import TrackRequestSingleScreen from '@features/retailer/stack-screen/track-request-single-screen/view';
 import TrackDetailsScreen from '@features/retailer/stack-screen/track-details-screen/view';
 import WalletHistoryScreen from '@features/retailer/stack-screen/wallet-history-screen/view';
-import DetailsHistoryScreen from '@features/retailer/stack-screen/details-history-screen/view';
+import HistoryDetailsScreen from '@features/retailer/stack-screen/history-details-screen/view';
 import TopupListScreen from '@features/retailer/stack-screen/topup-list-screen/view';
 import SingleServiceScreen from '@features/retailer/stack-screen/single-service-screen/view';
 import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/view';
 import BbpsFinalFormScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/view';
 import BbpsBillDetailsScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-bill-details-screen/view';
 import DetailsScreen from '@features/retailer/stack-screen/account-details-screen/view';
-import DocumentScreen from '@features/retailer/stack-screen/my-certificates-screen/view';
+import MyCertificatesScreen from '@features/retailer/stack-screen/my-certificates-screen/view';
 import RaiseComplaintScreen from '@features/retailer/stack-screen/raise-complaint-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
@@ -108,7 +108,7 @@ const MainStackScreens = [
     ['ThankYouScreen', ThankYouScreen],
     ['HelpCenterScreen', HelpCenterScreen],
     ['AddMoneyOptionsScreen', AddMoneyOptionsScreen],
-    ['DepositCashAddToWalletScreen', DepositCashAddToWalletScreen],
+    ['AddMoneyOfflineScreen', AddMoneyOfflineScreen],
     ['AddMoneyOnline', AddMoneyOnline],
     ['TrackRequestScreen', TrackRequestScreen],
     ['TrackRequestSingleScreen', TrackRequestSingleScreen],
@@ -116,12 +116,12 @@ const MainStackScreens = [
     ['ContactUsScreen', ContactUsScreen],
     ['NotificationScreen', NotificationScreen],
     ['DetailsScreen', DetailsScreen],
-    ['DocumentScreen', DocumentScreen],
+    ['MyCertificatesScreen', MyCertificatesScreen],
     ['PaymentStatusScreen', PaymentStatusScreen],
     ['GatewayWebview', GatewayWebview],
     ['TransactionHistoryScreen', TransactionHistoryScreen],
     ['WalletHistoryScreen', WalletHistoryScreen],
-    ['DetailsHistoryScreen', DetailsHistoryScreen],
+    ['HistoryDetailsScreen', HistoryDetailsScreen],
     ['RaiseComplaintScreen', RaiseComplaintScreen],
     ['TopupListScreen', TopupListScreen],
     ['SingleServiceScreen', SingleServiceScreen],

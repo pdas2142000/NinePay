@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
-import { DepositSlipSchema } from '../schema/deposit-slip.schema';
+import { DepositSlipSchema } from '../schema/addMoneyOffline.schema';
 import {
     useDepositMoneyDetailsMutation,
     useDepositRecipt,
@@ -28,7 +28,7 @@ import { useToast } from '@store/toast/toast.selector';
 /**Hooks */
 import { useInvalidateQueries, useScrollHandler } from '@hooks';
 
-const useDepositCashAddToWalletViewModel = () => {
+const useAddMoneyOfflineViewModel = () => {
     const [showModal, setShowModal] = useState<boolean>(false);
     const [walletRechargeId, setWalletRechargeId] = useState<string | null>('');
 
@@ -173,4 +173,4 @@ const useDepositCashAddToWalletViewModel = () => {
     };
 };
 
-export default useDepositCashAddToWalletViewModel;
+export default useAddMoneyOfflineViewModel;
