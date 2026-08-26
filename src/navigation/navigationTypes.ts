@@ -43,7 +43,7 @@ export type ContentStackParamList = {
     BottomNavigation: NavigatorScreenParams<BottomTabParamList> | undefined;
     WorkInProgress: undefined;
     SetupYourWalletScreen: undefined;
-    AddBankAccountScreen: undefined;
+    BankDetailsScreen: undefined;
     AddNewBankAccountScreen: undefined;
     TransactionHistoryScreen: undefined;
     ThankYouScreen: {

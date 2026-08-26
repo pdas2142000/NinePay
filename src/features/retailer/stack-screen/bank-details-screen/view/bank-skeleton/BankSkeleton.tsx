@@ -3,7 +3,7 @@ import React from 'react';
 import { View } from 'react-native';
 
 /** Local Imports */
-import { AddBankAccountScreenStyles as styles } from '../styles';
+import { BankDetailsScreenStyles as styles } from '../styles';
 
 /** Components */
 import { Skeleton } from '@comp/skeleton';

@@ -17,11 +17,10 @@ import BankSkeleton from './bank-skeleton/BankSkeleton';
 import AddBankHeaderCard from './add-bank-button/AddBankHeaderCard';
 
 /** Styles */
-import { AddBankAccountScreenStyles as styles } from './styles';
+import { BankDetailsScreenStyles as styles } from './styles';
 
 /** Main Export */
-const AddBankAccountScreen: React.FC = () => {
-
+const BankDetailsScreen: React.FC = () => {
     const {
         onScroll,
         scrollRef,
@@ -50,7 +49,7 @@ const AddBankAccountScreen: React.FC = () => {
         <>
             <ContentLayout
                 {...{
-                    screenName: 'Bank Accounts',
+                    screenName: 'Bank Accounts Details',
                     isScreenBack: true,
                     onScroll: onScroll,
                     scrollY: scrollY,
@@ -86,7 +85,11 @@ const AddBankAccountScreen: React.FC = () => {
                 >
                     <View style={styles.np_bank_list}>
                         {[...bankList]
-                            .sort((a, b) => Number(Boolean(b.primary)) - Number(Boolean(a.primary)))
+                            .sort(
+                                (a, b) =>
+                                    Number(Boolean(b.primary)) -
+                                    Number(Boolean(a.primary)),
+                            )
                             .map((bank) => (
                                 <BankCard
                                     key={bank.bankDetailsId}
@@ -100,9 +103,14 @@ const AddBankAccountScreen: React.FC = () => {
                                     }
                                     onTogglePrimary={(value) =>
                                         !isSettingPrimary &&
-                                        onTogglePrimary(bank.bankDetailsId, value)
+                                        onTogglePrimary(
+                                            bank.bankDetailsId,
+                                            value,
+                                        )
                                     }
-                                    onRemovePress={() => onRemoveBankPress(bank)}
+                                    onRemovePress={() =>
+                                        onRemoveBankPress(bank)
+                                    }
                                 />
                             ))}
                     </View>
@@ -120,8 +128,9 @@ const AddBankAccountScreen: React.FC = () => {
                     onClick={onRemoveBankConfirm}
                     btnText="Remove"
                     title="Remove this bank account?"
-                    description={`Are you sure you want to remove ${selectedBank?.bankName || 'this bank account'
-                        }? You will no longer be able to use it for payouts and settlements.`}
+                    description={`Are you sure you want to remove ${
+                        selectedBank?.bankName || 'this bank account'
+                    }? You will no longer be able to use it for payouts and settlements.`}
                     isLoading={isRemovingBank}
                 />
             </ActionModal>
@@ -129,4 +138,4 @@ const AddBankAccountScreen: React.FC = () => {
     );
 };
 
-export default AddBankAccountScreen;
+export default BankDetailsScreen;

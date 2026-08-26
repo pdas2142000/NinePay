@@ -44,14 +44,14 @@ export const AccountMenuData = [
     },
     {
         id: 2,
-        menu: 'Notifications',
+        menu: 'Bank Accounts Details',
         size: ms(14),
-        icon: BellIcon,
+        icon: BankIcon,
         isLine: true,
         navIcon: true,
-        type: 'notification',
+        type: 'document',
         onClickButton: () => {
-            navigate('NotificationScreen');
+            navigate('BankDetailsScreen');
         },
     },
     {
@@ -68,14 +68,14 @@ export const AccountMenuData = [
     },
     {
         id: 4,
-        menu: 'Add Bank Accounts',
+        menu: 'Notifications',
         size: ms(14),
-        icon: BankIcon,
+        icon: BellIcon,
         isLine: true,
         navIcon: true,
-        type: 'document',
+        type: 'notification',
         onClickButton: () => {
-            navigate('AddBankAccountScreen');
+            navigate('NotificationScreen');
         },
     },
     {

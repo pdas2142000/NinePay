@@ -4,8 +4,7 @@ import { StyleSheet } from 'react-native';
 /** Styles */
 import { colors, fonts, ms } from '@theme';
 
-export const AddBankAccountScreenStyles = StyleSheet.create({
-
+export const BankDetailsScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
         paddingTop: ms(16),
@@ -14,7 +13,7 @@ export const AddBankAccountScreenStyles = StyleSheet.create({
     },
 
     np_bank_list: {
-        gap: ms(20),
+        gap: ms(16),
         marginTop: ms(10),
     },
 
@@ -112,6 +111,7 @@ export const AddBankAccountScreenStyles = StyleSheet.create({
         fontFamily: fonts.Font_500,
         fontSize: ms(11.5),
         color: colors.np_text + '80',
+        textTransform: 'uppercase',
     },
     np_bank_header_actions: {
         flexDirection: 'row',

@@ -3,7 +3,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 
 /** Styles */
-import { AddBankAccountScreenStyles as styles } from '../styles';
+import { BankDetailsScreenStyles as styles } from '../styles';
 
 /** Main Export */
 export const BankInfoBox: React.FC<{

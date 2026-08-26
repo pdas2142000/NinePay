@@ -6,7 +6,7 @@ import { Text, View } from 'react-native';
 import BankIcon from '@svgs/dmt.svg';
 
 /** Local Imports */
-import { AddBankAccountScreenStyles as styles } from '../styles';
+import { BankDetailsScreenStyles as styles } from '../styles';
 
 /** Components */
 import Button from '@comp/button';

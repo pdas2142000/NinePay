@@ -18,7 +18,7 @@ import { BankInfoBox } from '../bank-info-card/BankInfoCard';
 
 /** Styles */
 import { colors, IconProps } from '@theme';
-import { AddBankAccountScreenStyles as styles } from '../styles';
+import { BankDetailsScreenStyles as styles } from '../styles';
 
 /** Types */
 interface BankCardProps {

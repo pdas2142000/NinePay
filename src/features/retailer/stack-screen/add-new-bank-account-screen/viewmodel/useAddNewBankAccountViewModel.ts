@@ -16,8 +16,8 @@ import { AddNewBankAccountFormValue } from '../model/addNewBankAccount.model';
 import {
     BANK_ACCOUNTS_QUERY_KEY,
     useAddUserBankAccountMutation,
-} from '../../add-bank-account-screen/api/addBankAccount.query';
-import { AddBankAccountPayload } from '../../add-bank-account-screen/model/addBankAccount.model';
+} from '../../bank-details-screen/api/addBankAccount.query';
+import { AddBankAccountPayload } from '../../bank-details-screen/model/addBankAccount.model';
 import {
     useVerifyBanks,
     useVerifyIfsc,
