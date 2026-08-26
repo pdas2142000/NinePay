@@ -272,7 +272,9 @@ const SetupYourWalletForm: React.FC<any> = ({
                             title: 'Review Details',
                             onPress: handleSubmit(openModal),
                             loading: false,
-                            disabled: isGstVerificationPending || (isActive && !isGstVerified),
+                            disabled:
+                                isGstVerificationPending ||
+                                (isActive && !isGstVerified),
                         }}
                     />
                 </View>

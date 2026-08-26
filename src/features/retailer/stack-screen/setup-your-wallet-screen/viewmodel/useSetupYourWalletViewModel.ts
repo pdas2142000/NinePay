@@ -35,7 +35,6 @@ import { useBiometric } from '@store/biometric/biometric.selector';
 import { useScrollHandler } from '@hooks';
 
 const useSetupYourWalletViewModel = () => {
-
     const [showWalletModal, setShowWalletModal] = useState<boolean>(false);
     const [walletData, setWalletData] = useState<ReviewWalletItem[]>();
     const [isWalletFormFill, setIsWalletFormFill] = useState<boolean>(false);
@@ -74,7 +73,8 @@ const useSetupYourWalletViewModel = () => {
      * This function is used to set up the wallet.
      */
     const { mutate: setUpWalletMutate, isPending } = useSetUpWalletMutation();
-    const { mutate: verifyGstMutate, isPending: isGstVerificationPending, } = useVerifyGstMutation();
+    const { mutate: verifyGstMutate, isPending: isGstVerificationPending } =
+        useVerifyGstMutation();
 
     /**
      * This function is used to get the scroll position of the screen.
@@ -147,7 +147,10 @@ const useSetupYourWalletViewModel = () => {
                 },
                 onError: (error) => {
                     setGst(null);
-                    showToast('error', error.message || 'GST verification failed');
+                    showToast(
+                        'error',
+                        error.message || 'GST verification failed',
+                    );
                 },
             },
         );
@@ -215,11 +218,11 @@ const useSetupYourWalletViewModel = () => {
         },
         ...(data?.gstin
             ? [
-                {
-                    label: 'GSTIN',
-                    value: data.gstin,
-                },
-            ]
+                  {
+                      label: 'GSTIN',
+                      value: data.gstin,
+                  },
+              ]
             : []),
         {
             label: 'Pincode',
@@ -332,8 +335,8 @@ const useSetupYourWalletViewModel = () => {
                     ...(isActive &&
                         isGstVerified &&
                         verifiedGst?.gstin && {
-                        gstNumber: verifiedGst.gstin,
-                    }),
+                            gstNumber: verifiedGst.gstin,
+                        }),
                     district: data?.district || '',
                     pincode: data?.pincode || '',
                     state: data?.state || '',
@@ -362,7 +365,7 @@ const useSetupYourWalletViewModel = () => {
                         showToast(
                             'error',
                             error?.message ??
-                            'Something went wrong. Please try again',
+                                'Something went wrong. Please try again',
                         );
                     },
                 },
@@ -372,18 +375,18 @@ const useSetupYourWalletViewModel = () => {
         }
     };
 
-    useEffect(() => {
-        setValue('business_name', 'Pratik Enterprise Pvt. Ltd.');
-        setValue('bank_branch_address', 'Park Street Branch');
-        setValue('bank_branch_city', 'Kolkata');
-        setValue('bank_branch_name', 'Park Street');
-        setValue('city', 'Kolkata');
-        setValue('district', 'Kolkata');
-        setValue('state', 'West Bengal');
-        setValue('trade_license_number', 'TL7026KOL4456');
-        setValue('pincode', '700038');
-        setValue('business_address', '12 Park Street, Kolkata, West Bengal');
-    }, [setValue]);
+    // useEffect(() => {
+    //     setValue('business_name', 'Pratik Enterprise Pvt. Ltd.');
+    //     setValue('bank_branch_address', 'Park Street Branch');
+    //     setValue('bank_branch_city', 'Kolkata');
+    //     setValue('bank_branch_name', 'Park Street');
+    //     setValue('city', 'Kolkata');
+    //     setValue('district', 'Kolkata');
+    //     setValue('state', 'West Bengal');
+    //     setValue('trade_license_number', 'TL7026KOL4456');
+    //     setValue('pincode', '700038');
+    //     setValue('business_address', '12 Park Street, Kolkata, West Bengal');
+    // }, [setValue]);
 
     useEffect(() => {
         if (!isBankVerified || !bankAccount) {
@@ -409,13 +412,13 @@ const useSetupYourWalletViewModel = () => {
         () =>
             isWalletFormFill
                 ? {
-                    title: 'Upload Wallet Documents',
-                    type: 'UPLOAD_WALLET_DOCUMENTS',
-                }
+                      title: 'Upload Wallet Documents',
+                      type: 'UPLOAD_WALLET_DOCUMENTS',
+                  }
                 : {
-                    title: 'Setup Your Wallet',
-                    type: 'SETUP_YOUR_WALLET',
-                },
+                      title: 'Setup Your Wallet',
+                      type: 'SETUP_YOUR_WALLET',
+                  },
         [isWalletFormFill],
     );
 
@@ -509,12 +512,7 @@ const useSetupYourWalletViewModel = () => {
             if (shouldFetchLocation) {
                 fetchLocation();
             }
-        }, [
-            fetchLocation,
-            WalletSubmissionId,
-            currentAddress,
-            isBankVerified,
-        ]),
+        }, [fetchLocation, WalletSubmissionId, currentAddress, isBankVerified]),
     );
 
     /**
