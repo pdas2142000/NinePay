@@ -48,6 +48,8 @@ interface CustomInputProps {
     isVeifyBtnShow?: boolean;
     isVerified?: boolean;
     isEditableWhenVerified?: boolean;
+    disabledBackgroundColor?: string;
+    textAreaHeight?: number;
     openVerifyModal?: () => void;
 }
 
@@ -71,6 +73,8 @@ export const InputForm: React.FC<CustomInputProps> = ({
     isVeifyBtnShow,
     isVerified = false,
     isEditableWhenVerified = false,
+    disabledBackgroundColor,
+    textAreaHeight,
     openVerifyModal,
 }) => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(isPasswordShow);
@@ -112,6 +116,9 @@ export const InputForm: React.FC<CustomInputProps> = ({
                             style={[
                                 styles.np_wrapper,
                                 type === 'textarea' ? styles.np_textarea : null,
+                                type === 'textarea' && textAreaHeight
+                                    ? { height: ms(textAreaHeight) }
+                                    : null,
                                 {
                                     borderColor: error
                                         ? colors.np_error
@@ -122,7 +129,8 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                         : isDisabled ||
                                           (isVerified &&
                                               !isEditableWhenVerified)
-                                        ? colors.np_black + '12'
+                                        ? disabledBackgroundColor ??
+                                          colors.np_black + '12'
                                         : colors.np_primary + '08',
                                 },
                             ]}
@@ -153,6 +161,9 @@ export const InputForm: React.FC<CustomInputProps> = ({
                                     styles.np_input_field,
                                     type === 'textarea'
                                         ? styles.np_textarea
+                                        : null,
+                                    type === 'textarea' && textAreaHeight
+                                        ? { height: ms(textAreaHeight) }
                                         : null,
                                 ]}
                                 placeholder={FieldName?.placeholder || ''}
