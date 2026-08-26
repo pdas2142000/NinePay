@@ -7,14 +7,10 @@ import { Control } from 'react-hook-form';
 
 /** Local Imports */
 import { AddNewBankAccountFormValue } from '../model/addNewBankAccount.model';
-import {
-    AddNewBankDetailsBuilder,
-    AddNewBankVerificationBuilder,
-} from '../builder/addNewBankAccount.builder';
 
 /** Components */
 import Button from '@comp/button';
-import { InputForm } from '@formFields';
+import BankVerificationForm from '@comp/bank-verification-form';
 
 /** Styles */
 import { AddNewBankAccountStyles as styles } from './styles';
@@ -40,27 +36,12 @@ const AddNewBankAccountForm: React.FC<AddNewBankAccountFormProps> = ({
     return (
         <>
             <View style={styles.np_form_container}>
-                {AddNewBankVerificationBuilder(
-                    control,
-                    isBankDetailsVerified,
-                ).map((item) => (
-                    <InputForm
-                        {...item}
-                        key={item.name}
-                        openVerifyModal={
-                            item.name === 'ifsc_code' ? onVerify : undefined
-                        }
-                        isLoading={
-                            item.name === 'ifsc_code'
-                                ? isVerifying
-                                : false
-                        }
-                    />
-                ))}
-                {isBankDetailsVerified &&
-                    AddNewBankDetailsBuilder(control).map((item) => (
-                        <InputForm {...item} key={item.name} />
-                    ))}
+                <BankVerificationForm
+                    control={control}
+                    onVerify={onVerify}
+                    isVerified={isBankDetailsVerified}
+                    isVerifying={isVerifying}
+                />
             </View>
             {isBankDetailsVerified && (
                 <Button

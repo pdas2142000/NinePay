@@ -4,8 +4,7 @@ export type VerificationField =
     | 'phone'
     | 'email'
     | 'aadhaar_number'
-    | 'pan_number'
-    | 'bank_account';
+    | 'pan_number';
 
 // Define the shape of your form data
 export interface RegistrationFormData {
@@ -14,19 +13,7 @@ export interface RegistrationFormData {
     email: emailResponse | null;
     aadhaar_number: AadhaarVerificationResponse | null;
     pan_number: PanVerificationResponse | null;
-    bank_account: VerifiedBankAccount | null;
     gst: VerifiedGst | null;
-}
-
-export interface VerifiedBankAccount {
-    accountHolderName: string;
-    beneficiaryAccountNumber: string;
-    beneficiaryIfscCode: string;
-    transactionId: string;
-    referenceId: string;
-    status: string;
-    message: string;
-    bank_name: string;
 }
 
 export interface VerifiedGst {
@@ -44,7 +31,6 @@ export interface AuthState {
 
     setRegistrationStep: () => void;
     setVerificationStep: (key: VerificationField, value: any) => void;
-    setBankAccount: (bankAccount: VerifiedBankAccount) => void;
     setGst: (gst: VerifiedGst | null) => void;
     clearFormData: () => void;
 }
