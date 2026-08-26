@@ -53,9 +53,10 @@ const getApiErrorMessage = (error: unknown): string | undefined => {
 };
 
 const useSetupYourWalletViewModel = () => {
-    const [showWalletModal, setShowWalletModal] = useState<boolean>(false);
     const [walletData, setWalletData] = useState<ReviewWalletItem[]>();
     const [isWalletFormFill, setIsWalletFormFill] = useState<boolean>(false);
+    const [activeModal, setActiveModal] =
+        useState<SetupWalletModalType>(null);
     const [GetLocation, setGetLocation] = useState<{
         latitude: number;
         longitude: number;
@@ -93,6 +94,10 @@ const useSetupYourWalletViewModel = () => {
     const { mutate: setUpWalletMutate, isPending } = useSetUpWalletMutation();
     const { mutate: verifyGstMutate, isPending: isGstVerificationPending } =
         useVerifyGstMutation();
+    const { mutateAsync: verifyIfsc, isPending: isIfscVerifying } =
+        useVerifyIfsc();
+    const { mutateAsync: verifyBank, isPending: isBankAccountVerifying } =
+        useVerifyBanks();
 
     /**
      * This function is used to get the scroll position of the screen.

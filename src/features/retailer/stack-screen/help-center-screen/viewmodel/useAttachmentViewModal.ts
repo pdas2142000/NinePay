@@ -214,12 +214,12 @@ const useAttachmentViewModal = (
     const NotAttachmentAdded = () => {
         completeSupportTicket(
             { ticketId },
-            {
+            { 
                 onSuccess: (res) => {
                     setShowModal(false);
-                    navigate('ThankYouScreen', {
+                    navigate('ThankYouScreen', { 
                         title: 'Request Submitted',
-                        subtext: `Your request ID is ${ticketRef}. Weâ€™ll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
+                        subtext: `Your request ID is ${ticketRef}. we'll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
                         buttonName: 'Track Status',
                         onNavigate: () =>
                             replace('TrackDetailsScreen', {

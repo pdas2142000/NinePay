@@ -129,7 +129,7 @@ const HomeBanner: React.FC = () => {
                             style={[
                                 styles.np_indicator,
                                 currentIndex === index &&
-                                styles.np_active_indicator,
+                                    styles.np_active_indicator,
                             ]}
                         />
                     ))}

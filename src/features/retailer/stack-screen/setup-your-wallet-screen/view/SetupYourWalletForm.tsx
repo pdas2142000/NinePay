@@ -75,43 +75,11 @@ const SetupYourWalletForm: React.FC<any> = ({
                         isVerified={isGstVerified}
                         isVerifying={isGstVerificationPending}
                     />
-                    <View style={styles.np_toggle_container}>
-                        <Text style={styles.np_toggle_text}>
-                            Do you have a GST registration?
-                        </Text>
-                        <ToggleSwitch
-                            {...{
-                                isActive: isActive,
-                                onToggle: handleGstToggle,
-                                nagativeText: 'No',
-                                positiveText: 'Yes',
-                                toggleColor: colors.np_primary,
-                            }}
-                        />
-                    </View>
-                    {isActive &&
-                        BusinessGstBuilder(control).map((item, index) => {
-                            if (item.type === 'text') {
-                                return (
-                                    <InputForm
-                                        {...item}
-                                        key={index}
-                                        openVerifyModal={handleGstVerify}
-                                        isLoading={isGstVerificationPending}
-                                        isVerified={isGstVerified}
-                                    />
-                                );
-                            }
-                        })}
-                    <Button
-                        {...{
-                            title: 'Review Details',
-                            onPress: handleSubmit(openModal),
-                            loading: false,
-                            disabled:
-                                isGstVerificationPending ||
-                                (isActive && !isGstVerified),
-                        }}
+                ) : (
+                    <WalletPreviewContent
+                        walletData={walletData}
+                        onSubmit={handleSubmit(onSubmit)}
+                        isPending={isPending}
                     />
                 )}
             </ActionModal>

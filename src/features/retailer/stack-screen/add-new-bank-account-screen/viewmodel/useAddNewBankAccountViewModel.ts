@@ -14,7 +14,8 @@ import { goBack } from '@navigation/navigationService';
 import { AddNewBankAccountSchema } from '../schema/addNewBankAccount.schema';
 import { AddNewBankAccountFormValue } from '../model/addNewBankAccount.model';
 import {
-    BANK_ACCOUNTS_QUERY_KEY, useAddUserBankAccountMutation,
+    BANK_ACCOUNTS_QUERY_KEY,
+    useAddUserBankAccountMutation,
 } from '../../add-bank-account-screen/api/addBankAccount.query';
 import { AddBankAccountPayload } from '../../add-bank-account-screen/model/addBankAccount.model';
 import {
@@ -41,7 +42,6 @@ const getApiErrorMessage = (error: unknown): string | undefined => {
 };
 
 const useAddNewBankAccountViewModel = () => {
-
     const { scrollY, onScroll } = useAnimatedHeader();
     const scrollRef = useRef<Animated.ScrollView>(null);
     const [isReviewModalVisible, setIsReviewModalVisible] = useState(false);
@@ -98,11 +98,7 @@ const useAddNewBankAccountViewModel = () => {
     }, [accountNumber, ifscCode, setValue, verifiedCredentials]);
 
     const onVerifyBankDetails = async () => {
-
-        const isValid = await trigger([
-            'bank_account_number',
-            'ifsc_code',
-        ]);
+        const isValid = await trigger(['bank_account_number', 'ifsc_code']);
 
         if (!isValid) {
             return;
@@ -141,7 +137,8 @@ const useAddNewBankAccountViewModel = () => {
             } catch (error) {
                 showToast(
                     'error',
-                    getApiErrorMessage(error) || 'Bank account verification failed',
+                    getApiErrorMessage(error) ||
+                        'Bank account verification failed',
                 );
                 return;
             }
@@ -175,13 +172,17 @@ const useAddNewBankAccountViewModel = () => {
             });
             showToast('success', 'Bank account verified successfully');
         } catch (error) {
-            showToast('error', getApiErrorMessage(error) || 'IFSC verification failed');
+            showToast(
+                'error',
+                getApiErrorMessage(error) || 'IFSC verification failed',
+            );
         }
     };
 
     const onProceed = handleSubmit((data) => {
-        setBankDetails(data);
         setIsReviewModalVisible(true);
+        setBankDetails(data);
+        console.log('object', data);
     });
 
     const onReviewModalClose = () => {
@@ -213,7 +214,10 @@ const useAddNewBankAccountViewModel = () => {
                     goBack();
                 },
                 onError: (error) => {
-                    showToast('error', error?.message ?? 'Something went wrong');
+                    showToast(
+                        'error',
+                        error?.message ?? 'Something went wrong',
+                    );
                 },
             },
         );
@@ -226,27 +230,27 @@ const useAddNewBankAccountViewModel = () => {
         },
         {
             label: 'IFSC Code',
-            value: bankDetails?.ifsc_code
+            value: bankDetails?.ifsc_code,
         },
         {
             label: 'Account Holder Name',
-            value: bankDetails?.bank_account_name
+            value: bankDetails?.bank_account_name,
         },
         {
             label: 'Bank Name',
-            value: bankDetails?.bank_name
+            value: bankDetails?.bank_name,
         },
         {
             label: 'Branch Name',
-            value: bankDetails?.bank_branch_name
+            value: bankDetails?.bank_branch_name,
         },
         {
             label: 'Branch City',
-            value: bankDetails?.bank_branch_city
+            value: bankDetails?.bank_branch_city,
         },
         {
             label: 'Branch Address',
-            value: bankDetails?.bank_branch_address
+            value: bankDetails?.bank_branch_address,
         },
     ];
 

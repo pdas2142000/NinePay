@@ -96,7 +96,11 @@ const useWalletViewModel = (
                         showToast('success', 'Document uploaded successfully');
                     },
                     onError: (err) => {
-                        showToast('error', err?.message ?? 'Something went wrong. Please try again',);
+                        showToast(
+                            'error',
+                            err?.message ??
+                                'Something went wrong. Please try again',
+                        );
                     },
                 },
             );
@@ -149,12 +153,15 @@ const useWalletViewModel = (
      */
     const onNavigation = async () => {
         await invalidate(homeKeys.walletStatus(userId ?? ''));
-        replace('ThankYouScreen', {
+
+        navigate('ThankYouScreen', {
             title: 'Your Wallet Setup Request Has Been Submitted',
-            subtext:
-                'Your documents are under review. Your wallet will be activated after verification',
+            subtext: `Your documents are under review. Your wallet will be activated after verification`,
+            buttonName: 'Go To Home',
             onNavigate: () =>
-                navigate('HomeScreen'),
+                replace('BottomNavigation', {
+                    screen: 'HomeScreen',
+                }),
         });
     };
 
