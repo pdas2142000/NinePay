@@ -26,7 +26,6 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
     const {
         control, // react hook form control
         timer, // otp resend timer
-        maskedNumber, // masked mobile number
         isResendDisabled, // resend button state
         handleSubmit, // form submit handler
         onSubmit, // otp submit function
@@ -41,14 +40,19 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
         <View style={styles.np_container}>
             {isOtpLoading ? (
                 <View style={styles.np_loader_box}>
-                    <View style={styles.np_anim_box}>
-                        <AnimatedLottie
-                            {...{
-                                source: require('../../../../assets/animations/verify.json'),
-                            }}
-                        />
+                    <View style={styles.np_corner_accent_top} />
+                    <View style={styles.np_corner_accent_bottom} />
+                    <View style={styles.np_anim_stage}>
+                        <View style={styles.np_anim_box}>
+                            <AnimatedLottie
+                                source={require('../../../../assets/animations/verify.json')}
+                            />
+                        </View>
                     </View>
-                    <Text style={[styles.np_text, styles.np_loader_text]}>
+                    <Text style={styles.np_loader_title}>
+                        OTP is on the way
+                    </Text>
+                    <Text style={styles.np_loader_text}>
                         Your OTP is on its way. It usually arrives within 30
                         seconds.
                     </Text>
@@ -57,8 +61,7 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
                 <>
                     <Text style={styles.np_text}>
                         We’ve sent a verification code to your registered mobile
-                        number ending in {maskedNumber}. Please enter the OTP
-                        below to continue.
+                        number. Please enter the OTP below to continue.
                     </Text>
                     {OtpBuilder(control, 'phone').map((item, index) => {
                         if (item.type === 'text') {

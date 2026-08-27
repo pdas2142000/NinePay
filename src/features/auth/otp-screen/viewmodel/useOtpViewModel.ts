@@ -1,8 +1,8 @@
 /**React Imports */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 /**Local Imports */
-import { combineLoading, maskPhoneNumber } from '@utils';
+import { combineLoading } from '@utils';
 import { OtpSchema } from '../../shared/schema/otp.schema';
 import {
     OtpFormValues,
@@ -191,13 +191,6 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
         });
     };
 
-    /**
-     * Masked Phone Number
-     */
-    const maskedNumber = useMemo(() => {
-        return maskPhoneNumber(authData?.phoneNumber);
-    }, [authData?.phoneNumber]);
-
     /** Automatically fills the OTP when the user consents to reading the SMS. */
     useOtpAutoFill(setValue);
 
@@ -207,8 +200,6 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
         control,
         /** Remaining seconds before the user can request another OTP. */
         timer,
-        /** Safely masked mobile number for display in the OTP message. */
-        maskedNumber,
         /** Prevents resend until the countdown has completed. */
         isResendDisabled,
         /** Wraps onSubmit with OTP schema validation. */
