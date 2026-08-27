@@ -64,31 +64,6 @@ export const TrackDetailsScreenStyles = StyleSheet.create({
         marginTop: ms(2),
     },
 
-    /**List data style */
-    np_list_box: {
-        flex: 1,
-        justifyContent: 'space-between',
-        flexDirection: 'row',
-        alignItems: 'center',
-        flexShrink: 1,
-    },
-    np_file_name_box: {
-        flex: 1,
-        minWidth: 0,
-        flexShrink: 1,
-    },
-    np_file_name_text: {
-        fontFamily: fonts.Font_600,
-        fontSize: ms(12),
-        color: colors.np_text,
-    },
-    np_file_size_text: {
-        fontFamily: fonts.Font_500,
-        marginTop: ms(3),
-        fontSize: ms(9),
-        color: colors.np_text + '80',
-    },
-
     /**Recharge details */
     np_status_container: {
         minHeight: ms(68),
@@ -140,16 +115,6 @@ export const TrackDetailsScreenStyles = StyleSheet.create({
         width: ms(40),
         height: ms(40),
         borderRadius: ms(11),
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: colors.np_white,
-        borderWidth: 1,
-        borderColor: colors.np_primary + '0D',
-    },
-    np_direction_box: {
-        width: ms(27),
-        height: ms(27),
-        borderRadius: ms(9),
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: colors.np_white,

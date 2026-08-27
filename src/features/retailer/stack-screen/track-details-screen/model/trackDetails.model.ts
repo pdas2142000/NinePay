@@ -31,12 +31,6 @@ export interface attachmentDataType {
     fileSize: string;
 }
 
-export interface listItemDataProps {
-    data: attachmentDataType;
-    isFetching: boolean;
-    loadingAttachmentId: string | null;
-}
-
 export interface RechargeDetailsProps {
     getStatusColor: (status: string) => string;
     rechargeDetailsData: any;

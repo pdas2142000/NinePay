@@ -1,11 +1,10 @@
 /**React Imports */
-import { Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
 import useTrackDetailsViewModel from '../viewmodel/useTrackDetailsViewModel';
 import TrackDetailsSkeleton from './track-details-skeleton/TrackDetailsSkeleton';
-import { listItemDataProps } from '../model/trackDetails.model';
 import RechargeDetails from './details-content/RechargeDetails';
 import SupportDetails from './details-content/SupportDetails';
 import BillPaymentDetails from './details-content/BillPaymentDetails';
@@ -21,9 +20,7 @@ import AnimatedLottie from '@comp/animated-lottie';
 import Spinner from '@comp/spinner';
 import SectionHeader from '@comp/section-header';
 import ImageBox from '@comp/image-box';
-
-/**Icons */
-import RightIcon from '@svgs/angle-right.svg';
+import ActionListCard from '@comp/action-list-card';
 
 /**Styles */
 import { TrackDetailsScreenStyles as styles } from './styles';
@@ -157,16 +154,19 @@ const TrackDetailsScreen: React.FC = () => {
                                                 const AttachmentIcon =
                                                     item.Icon;
                                                 return (
-                                                    <TouchableOpacity
+                                                    <ActionListCard
                                                         key={
                                                             item.attachmentId ??
                                                             index
                                                         }
-                                                        activeOpacity={0.75}
+                                                        title={item.fileName}
+                                                        subtitle={item.fileSize}
                                                         style={
                                                             styles.np_attachment_card
                                                         }
-                                                        accessibilityRole="button"
+                                                        leadingStyle={
+                                                            styles.np_attachment_icon
+                                                        }
                                                         accessibilityLabel={`Preview ${item.fileName}`}
                                                         onPress={() =>
                                                             openModel(
@@ -174,13 +174,8 @@ const TrackDetailsScreen: React.FC = () => {
                                                                 item,
                                                             )
                                                         }
-                                                    >
-                                                        <View
-                                                            style={
-                                                                styles.np_attachment_icon
-                                                            }
-                                                        >
-                                                            {AttachmentIcon && (
+                                                        leading={
+                                                            AttachmentIcon ? (
                                                                 <AttachmentIcon
                                                                     {...IconProps(
                                                                         item.size ??
@@ -190,16 +185,26 @@ const TrackDetailsScreen: React.FC = () => {
                                                                         colors.np_primary
                                                                     }
                                                                 />
-                                                            )}
-                                                        </View>
-                                                        <ListData
-                                                            {...{
-                                                                data: item,
-                                                                isFetching,
-                                                                loadingAttachmentId,
-                                                            }}
-                                                        />
-                                                    </TouchableOpacity>
+                                                            ) : undefined
+                                                        }
+                                                        state={
+                                                            isFetching &&
+                                                            loadingAttachmentId ===
+                                                                item.attachmentId ? (
+                                                                <Spinner
+                                                                    size={20}
+                                                                    strokeWidth={
+                                                                        3
+                                                                    }
+                                                                />
+                                                            ) : undefined
+                                                        }
+                                                        showChevron={
+                                                            !isFetching ||
+                                                            loadingAttachmentId !==
+                                                                item.attachmentId
+                                                        }
+                                                    />
                                                 );
                                             },
                                         )
@@ -248,31 +253,3 @@ const TrackDetailsScreen: React.FC = () => {
 };
 
 export default TrackDetailsScreen;
-
-const ListData: React.FC<listItemDataProps> = ({
-    data,
-    isFetching,
-    loadingAttachmentId,
-}) => {
-    const showLoader = isFetching && loadingAttachmentId === data?.attachmentId;
-    return (
-        <View style={styles.np_list_box}>
-            <View style={styles.np_file_name_box}>
-                <Text style={styles.np_file_name_text}>{data?.fileName}</Text>
-                <Text style={styles.np_file_size_text}>{data?.fileSize}</Text>
-            </View>
-            {showLoader ? (
-                <Spinner
-                    {...{
-                        size: 20,
-                        strokeWidth: 3,
-                    }}
-                />
-            ) : (
-                <View style={styles.np_direction_box}>
-                    <RightIcon {...IconProps(14)} fill={colors.np_primary} />
-                </View>
-            )}
-        </View>
-    );
-};

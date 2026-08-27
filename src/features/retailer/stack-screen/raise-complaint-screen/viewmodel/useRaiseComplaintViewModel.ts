@@ -82,7 +82,7 @@ const useRaiseComplaintViewModel = () => {
                     });
                 },
                 onError: (error: any) => {
-                    showToast(
+                    showToast( 
                         'error',
                         error?.message || 'Unable to register complaint.',
                     );
@@ -91,7 +91,7 @@ const useRaiseComplaintViewModel = () => {
                         subtext: `Your complaint has been registered successfully. Your request ID is "${
                             error?.requestId ?? ''
                         }". Please keep it for future reference.`,
-                        buttonName: 'Done',
+                        buttonName: 'Track Status',
                         onNavigate: () => navigate('HomeScreen'),
                     });
                 },
