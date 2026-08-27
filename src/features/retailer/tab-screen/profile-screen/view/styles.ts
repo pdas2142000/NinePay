@@ -5,6 +5,9 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '@theme';
 
 export const ProfileScreenStyles = StyleSheet.create({
+    np_business_skeleton: {
+        backgroundColor: colors.np_white + '26',
+    },
     np_content: {
         flex: 1,
         paddingHorizontal: ms(16),

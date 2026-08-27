@@ -104,7 +104,7 @@ const useProfileViewModel = () => {
         handleLogout,
         userData,
         userProfileData,
-        isLoading: userProfileLoading,
+        isUserProfileLoading: userProfileLoading,
         refreshing,
         onRefresh,
         isLogoutLoading,
