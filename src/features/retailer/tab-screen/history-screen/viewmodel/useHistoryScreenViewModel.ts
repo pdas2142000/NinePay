@@ -6,19 +6,16 @@ import { ServiceRequestType } from '@features/retailer/stack-screen/track-reques
 import { navigate } from '@navigation/navigationService';
 import { bbpsServiceHistory } from '../helper';
 
-/**Types */
-import type { ImageSourcePropType } from 'react-native';
-
 /**Hooks */
 import { useScrollHandler } from '@hooks';
 
 /**Icons */
 import AepsIcon from '@svgs/aeps.svg';
 import DmtIcon from '@svgs/dmt.svg';
+import BCIcon from '@images/bharat-connect/bc_small.svg';
 
 export type HistoryServiceItem = Omit<ServiceRequestType, 'Icon'> & {
     Icon?: ServiceRequestType['Icon'];
-    imageSource?: ImageSourcePropType;
 };
 
 const useHistoryScreenViewModel = () => {
@@ -54,13 +51,13 @@ const useHistoryScreenViewModel = () => {
                 id: 3,
                 title: 'Bill Payments History',
                 subText: 'View your bill payment history.',
-                imageSource: require('@images/bharat-connect/BC_small.png'),
+                Icon: BCIcon,
                 action: () =>
                     navigate('HistoryDetailsScreen', {
                         historyType: 'BBPS',
                         historyData: bbpsServiceHistory,
                     }),
-                size: 24,
+                size: 30,
             },
         ],
         [],

@@ -4,12 +4,14 @@ import { View } from 'react-native';
 
 /**Components */
 import { ContentLayout } from '@layout';
-import ImageBox from '@comp/image-box';
 import SearchBar from '@comp/search-bar';
 import DataStateWrapper from '@comp/view-state';
 import NotFound from '@comp/not-found';
 import BbpsHistoryFilter from './history-filter';
 import HistoryDetailsSkeleton from './history-skeleton/HistoryDetailsSkeleton';
+
+/**Images */
+import BharatConnectLogo from '@images/bharat-connect/bc_promary.svg';
 
 /**Details Content */
 import AepsHistoryDetails from './details-content/AepsHistoryDetails';
@@ -110,10 +112,7 @@ const HistoryDetailsScreen: React.FC = () => {
             headerChildren={
                 historyType === 'BBPS' ? (
                     <View style={styles.np_image_box}>
-                        <ImageBox
-                            source={require('@images/bharat-connect/BC_primary.png')}
-                            resizeMode="contain"
-                        />
+                        <BharatConnectLogo width="100%" height="100%" />
                     </View>
                 ) : undefined
             }

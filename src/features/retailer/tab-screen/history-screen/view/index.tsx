@@ -8,7 +8,6 @@ import { HistoryScreenStyles as styles } from './styles';
 
 /**Components */
 import ActionListCard from '@comp/action-list-card';
-import ImageBox from '@comp/image-box';
 import NotFound from '@comp/not-found';
 import SearchBar from '@comp/search-bar';
 import { ContentLayout } from '@layout';
@@ -68,14 +67,7 @@ const HistoryScreen: React.FC = () => {
                                 onPress={item.action}
                                 accessibilityLabel={`Open ${item.title}`}
                                 leading={
-                                    item.imageSource ? (
-                                        <View style={styles.np_service_image}>
-                                            <ImageBox
-                                                source={item.imageSource}
-                                                resizeMode="contain"
-                                            />
-                                        </View>
-                                    ) : Icon ? (
+                                    Icon ? (
                                         <Icon
                                             {...IconProps(item.size)}
                                             fill={colors.np_primary}

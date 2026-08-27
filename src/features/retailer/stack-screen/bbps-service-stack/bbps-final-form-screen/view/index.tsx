@@ -15,6 +15,7 @@ import LoaderBox from '@comp/loader-box';
 import NotFound from '@comp/not-found';
 import BbpsDynamicForm from './dynamic-biller-form';
 import BillImage from '@images/bill.svg';
+import BharatConnectLogo from '@images/bharat-connect/bc_promary.svg';
 
 const BbpsFinalFormScreen: React.FC = () => {
     const {
@@ -43,10 +44,7 @@ const BbpsFinalFormScreen: React.FC = () => {
             isScrollWhenLoading={isLoading}
             headerChildren={
                 <View style={styles.np_bharat_connect_logo}>
-                    <ImageBox
-                        source={require('@images/bharat-connect/BC_primary.png')}
-                        resizeMode="contain"
-                    />
+                    <BharatConnectLogo width="100%" height="100%" />
                 </View>
             }
         >

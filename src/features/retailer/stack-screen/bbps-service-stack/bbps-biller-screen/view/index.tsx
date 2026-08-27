@@ -14,8 +14,8 @@ import NotFound from '@comp/not-found';
 import AppFooter from '@comp/app-footer';
 import SearchBar from '@comp/search-bar';
 import LoaderBox from '@comp/loader-box';
-import ImageBox from '@comp/image-box';
 import BillImage from '@images/bill.svg';
+import BharatConnectLogo from '@images/bharat-connect/bc_promary.svg';
 
 const BbpsBillerScreen: React.FC = () => {
     const {
@@ -54,10 +54,7 @@ const BbpsBillerScreen: React.FC = () => {
             loadingMore={isFetchingNextPage}
             headerChildren={
                 <View style={styles.np_bharat_connect_logo}>
-                    <ImageBox
-                        source={require('@images/bharat-connect/BC_primary.png')}
-                        resizeMode="contain"
-                    />
+                    <BharatConnectLogo width="100%" height="100%" />
                 </View>
             }
         >

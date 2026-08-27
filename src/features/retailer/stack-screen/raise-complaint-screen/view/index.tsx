@@ -4,9 +4,11 @@ import { View } from 'react-native';
 
 /**Components */
 import Button from '@comp/button';
-import ImageBox from '@comp/image-box';
 import { ContentLayout } from '@layout';
 import { DropdownForm, InputForm } from '@formFields';
+
+/**Images */
+import BharatConnectLogo from '@images/bharat-connect/bc_promary.svg';
 
 /**Local Imports */
 import { RaiseComplaintBuilder } from '../builder/raiseComplaint.builder';
@@ -29,10 +31,7 @@ const RaiseComplaintScreen: React.FC = () => {
             contentStyle={styles.np_container}
             headerChildren={
                 <View style={styles.np_bharat_connect_logo}>
-                    <ImageBox
-                        source={require('@images/bharat-connect/BC_primary.png')}
-                        resizeMode="contain"
-                    />
+                    <BharatConnectLogo width="100%" height="100%" />
                 </View>
             }
         >

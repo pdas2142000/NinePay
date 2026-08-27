@@ -11,6 +11,7 @@ import useServiceSectionViewModel from '../../viewmodel/useServiceSectionViewMod
 import CategoryGrid from '@comp/category-grid';
 import NotFound from '@comp/not-found';
 import SectionHeader from '@comp/section-header';
+import BharatConnectIcon from '@images/bharat-connect/bc_small.svg';
 
 export interface ServiceSectionProps {
     service: ServiceWithSubServices;
@@ -31,9 +32,7 @@ const ServiceSection: React.FC<ServiceSectionProps> = ({ service }) => {
             <SectionHeader
                 title={title}
                 leadingImage={
-                    serviceCode === 'BBPS'
-                        ? require('@images/bharat-connect/BC_small.png')
-                        : undefined
+                    serviceCode === 'BBPS' ? BharatConnectIcon : undefined
                 }
                 showAction={showViewAll}
                 onActionPress={handleViewAll}

@@ -22,6 +22,7 @@ import CheckCircleIcon from '@svgs/check-circle.svg';
 import InfoIcon from '@svgs/info.svg';
 import ShieldCheckIcon from '@svgs/shield-check-outline.svg';
 import BillImage from '@images/bill.svg';
+import BharatConnectLogo from '@images/bharat-connect/bc_promary.svg';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
@@ -116,10 +117,7 @@ const BbpsBillDetailsScreen: React.FC = () => {
                 contentStyle={styles.np_container}
                 headerChildren={
                     <View style={styles.np_bharat_connect_logo}>
-                        <ImageBox
-                            source={require('@images/bharat-connect/BC_primary.png')}
-                            resizeMode="contain"
-                        />
+                        <BharatConnectLogo width="100%" height="100%" />
                     </View>
                 }
             >
