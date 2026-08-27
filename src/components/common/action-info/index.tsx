@@ -60,6 +60,7 @@ const ActionInfo: React.FC<ActionInfoProps> = ({
                         >
                             <TouchableOpacity
                                 style={styles.cancelButton}
+                                disabled={isLoading}
                                 onPress={() => setIsCloseModal(false)}
                             >
                                 <Text style={styles.cancelButtonText}>
@@ -80,6 +81,7 @@ const ActionInfo: React.FC<ActionInfoProps> = ({
                                         backgroundColor: colors.np_primary,
                                     },
                                 ]}
+                                disabled={isLoading}
                                 onPress={onClick}
                             >
                                 {isLoading ? (

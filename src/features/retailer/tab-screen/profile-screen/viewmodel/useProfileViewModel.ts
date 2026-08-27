@@ -26,13 +26,13 @@ import { useGetSingleDocument } from '@features/retailer/stack-screen/account-de
 const useProfileViewModel = () => {
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [modalType, setModalType] = useState<string>('');
+    const [isLogoutLoading, setIsLogoutLoading] = useState<boolean>(false);
 
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { logout, extractUserData, userId, Role } = useAuth();
     const { showToast } = useToast();
 
-    const { mutate: userLogout, isPending: isLogoutLoading } =
-        useLogoutMutation();
+    const { mutateAsync: userLogout } = useLogoutMutation();
     const {
         data: userProfileData,
         isLoading: userProfileLoading,
@@ -68,6 +68,10 @@ const useProfileViewModel = () => {
     };
 
     const handleLogout = async () => {
+        if (isLogoutLoading) return;
+
+        setIsLogoutLoading(true);
+
         try {
             const fcmToken = await messaging().getToken();
             const payload: LogoutPayload = {
@@ -75,19 +79,15 @@ const useProfileViewModel = () => {
                 userType: Role ?? '',
                 fcmToken,
             };
-            userLogout(payload, {
-                onSuccess: async () => {
-                    await messaging().deleteToken();
-                    showToast('success', 'Logout successful');
-                    logout();
-                },
-                onError: () => {
-                    logout();
-                },
-            });
+
+            await userLogout(payload);
+            await messaging().deleteToken();
+            showToast('success', 'Logout successful');
         } catch (error) {
-            logout();
             console.error('Logout API failed:', error);
+        } finally {
+            // Keep the spinner visible until persisted session cleanup finishes.
+            await logout();
         }
     };
 
