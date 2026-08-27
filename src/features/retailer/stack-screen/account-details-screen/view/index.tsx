@@ -23,7 +23,7 @@ import { AccountDetailsScreenStyles as styles } from './styles';
 
 /** Main Export */
 const AccountDetailsScreen: React.FC = () => {
-    const {
+    const { 
         TabData,
         scrollY,
         onScroll,

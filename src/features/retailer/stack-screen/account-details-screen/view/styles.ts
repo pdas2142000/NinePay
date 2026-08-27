@@ -7,7 +7,7 @@ import { colors, fonts, ms } from '@theme';
 export const AccountDetailsScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
-        paddingTop: ms(16),
+        paddingTop: ms(5),
         paddingBottom: ms(28),
     },
     np_modal_content: {

@@ -114,6 +114,19 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
             )}
         </>
     ) : null;
+    const hasHeaderBottomActions =
+        filterConfig?.placement === 'headerBottom' && Boolean(filterActions);
+    const bottomContent =
+        headerBottomContent || hasHeaderBottomActions ? (
+            <View style={styles.np_header_bottom_row}>
+                {headerBottomContent ? (
+                    <View style={styles.np_header_bottom_content}>
+                        {headerBottomContent}
+                    </View>
+                ) : null}
+                {hasHeaderBottomActions ? filterActions : null}
+            </View>
+        ) : undefined;
 
     return (
         <View style={[styles.np_container, containerStyle]}>
@@ -133,20 +146,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                         title={screenName}
                         isScreenBack={isScreenBack}
                         screenHeaderScrollValue={scrollY ?? defaultScrollY}
-                        bottomContent={
-                            filterConfig?.placement === 'headerBottom' ? (
-                                <View style={styles.np_header_bottom_row}>
-                                    <View
-                                        style={styles.np_header_bottom_content}
-                                    >
-                                        {headerBottomContent}
-                                    </View>
-                                    {filterActions}
-                                </View>
-                            ) : (
-                                headerBottomContent
-                            )
-                        }
+                        bottomContent={bottomContent}
                         navBackType={navBackType}
                         isNestedBack={isNestedBack}
                         nestedBackHandler={nestedBackHandler}
