@@ -17,12 +17,17 @@ import {
 } from '../api/trackDetails.query';
 import { formatFileSize, getStatusColor } from '@utils';
 import { navigate } from '@navigation/navigationService';
+import { trackRequestSingleKeys } from '@features/retailer/shared/api/retailerShared.key';
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
 
 /**Hooks */
-import { usePullToRefresh, useScrollHandler } from '@hooks';
+import {
+    useInvalidateQueries,
+    usePullToRefresh,
+    useScrollHandler,
+} from '@hooks';
 
 /**Icons */
 import PhotoIcon from '@svgs/help-center/photo.svg';
@@ -55,6 +60,29 @@ const useTrackDetailsViewModel = () => {
 
     /**Hook */
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+    const { invalidate } = useInvalidateQueries();
+
+    /**
+     * Keep the originating track-request list fresh. Only the list matching
+     * the detail API opened on this screen is invalidated.
+     */
+    useEffect(() => {
+        if (!userId) return;
+
+        if (type === 'SUPPORT') {
+            invalidate(trackRequestSingleKeys.support(userId));
+            return;
+        }
+
+        if (type === 'RECHARGE') {
+            const queryKey =
+                headerType === 'online'
+                    ? trackRequestSingleKeys.paymentHistory(userId)
+                    : trackRequestSingleKeys.recharge(userId);
+
+            invalidate(queryKey);
+        }
+    }, [headerType, invalidate, type, userId]);
 
     /**
      * Services

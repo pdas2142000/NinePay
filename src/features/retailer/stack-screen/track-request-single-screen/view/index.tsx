@@ -175,8 +175,6 @@ const TrackRequestSingleScreen: React.FC = () => {
                     />
                 )}
             </DataStateWrapper>
-            {/* <Text style={{ color: 'red' }}>
-                Read Allhi this is track request single screen</Text> */}
         </ContentLayout>
     );
 };
