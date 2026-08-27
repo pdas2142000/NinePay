@@ -21,7 +21,6 @@ import type {
 
 /**Styles */
 import { BbpsDynamicFormStyles as styles } from './styles';
-import { ms } from '@core/theme';
 
 interface BbpsDynamicFormProps {
     inputParams: BbpsInputParam[];
@@ -130,7 +129,7 @@ const BbpsDynamicForm: React.FC<BbpsDynamicFormProps> = ({
                 />
             );
         })}
-        <View style={{ gap: ms(20) }}>
+        <View style={styles.np_actions}>
             <View style={styles.np_consent_note}>
                 <Text style={styles.np_consent_text}>
                     {isDirectPay

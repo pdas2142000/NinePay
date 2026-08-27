@@ -16,7 +16,7 @@ import AnimateView from '@comp/animate-view';
 
 /**Icons */
 import LanguageIcon from '@svgs/language.svg';
-import NotificationIcon from '@svgs/bell.svg';
+import NotificationIcon from '@svgs/bell-notification.svg';
 import WalletIcon from '@svgs/wallet.svg';
 import UploadDocumentIcon from '@svgs/document-fill.svg';
 import PendingIcon from '@svgs/pending.svg';

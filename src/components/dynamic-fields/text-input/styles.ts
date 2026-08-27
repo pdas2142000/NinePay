@@ -7,6 +7,7 @@ import { colors, fonts, ms } from '@theme';
 export const DynamicTextInputStyles = StyleSheet.create({
     np_container: {
         gap: ms(7),
+        marginBottom: ms(15),
     },
     np_label: {
         color: colors.np_text,

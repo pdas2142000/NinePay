@@ -6,7 +6,9 @@ import { colors, ms } from '@theme';
 
 export const BbpsFinalFormScreenStyles = StyleSheet.create({
     np_container: {
-        padding: ms(16),
+        paddingHorizontal: ms(16),
+        paddingTop: ms(16),
+        paddingBottom: ms(28),
         backgroundColor: colors.np_background,
     },
     np_biller_icon: {

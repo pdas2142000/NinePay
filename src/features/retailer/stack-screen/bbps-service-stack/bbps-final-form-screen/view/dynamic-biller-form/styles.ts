@@ -6,11 +6,21 @@ import { colors, fonts, ms } from '@theme';
 
 export const BbpsDynamicFormStyles = StyleSheet.create({
     np_form: {
-        marginTop: ms(18),
-        gap: ms(15),
+        marginTop: ms(12),
+        paddingHorizontal: ms(14),
+        paddingTop: ms(14),
+        paddingBottom: ms(12),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        borderRadius: ms(16),
+        backgroundColor: colors.np_white,
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
+    },
+    np_actions: {
+        gap: ms(12),
+        marginTop: ms(5),
     },
     np_consent_note: {
-        marginTop: ms(6),
         padding: ms(12),
         borderWidth: 1,
         borderColor: colors.np_primary + '0D',
