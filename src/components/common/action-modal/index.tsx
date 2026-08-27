@@ -2,6 +2,9 @@
 import { View, Text, Modal, ScrollView, TouchableOpacity } from 'react-native';
 import React from 'react';
 
+/** Library */
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 /**Icons */
 import CrossIcon from '@svgs/cross.svg';
 
@@ -33,17 +36,21 @@ const ActionModal: React.FC<ActionModalProps> = ({
     isModalCenter = false,
     isShowCloseButton = true,
 }) => {
+    const insets = useSafeAreaInsets();
+
     return (
         <Modal
             visible={isModalVisible}
             transparent
             statusBarTranslucent
+            navigationBarTranslucent={false}
             animationType="fade"
             onRequestClose={() => setIsModalVisible(false)}
         >
             <View
                 style={[
                     styles.np_modal_overlay,
+                    { paddingBottom: insets.bottom },
                     isModalCenter && styles.np_is_modal_center,
                 ]}
             >

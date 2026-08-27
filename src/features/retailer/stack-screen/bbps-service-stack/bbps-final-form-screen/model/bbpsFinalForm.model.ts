@@ -85,7 +85,9 @@ export interface BbpsFetchBillInputParam {
 }
 
 export interface BbpsFetchBillPayload {
+    userId: string;
     billerId: string;
+    subServiceId: number | string;
     customerMobile: string;
     device: {
         initChannel: string;

@@ -39,7 +39,6 @@ const BankCard: React.FC<BankCardProps> = ({
     onTogglePrimary,
     onRemovePress,
 }) => {
-
     return (
         <View style={styles.np_bank_card}>
             {bank.primary && (
@@ -56,10 +55,7 @@ const BankCard: React.FC<BankCardProps> = ({
             <View style={styles.np_bank_card_top}>
                 <View style={styles.np_bank_identity_box}>
                     <View style={styles.np_bank_logo_box}>
-                        <BankIcon
-                            {...IconProps(20)}
-                            fill={colors.np_primary}
-                        />
+                        <BankIcon {...IconProps(20)} fill={colors.np_primary} />
                     </View>
                     <View style={styles.np_bank_title_wrapper}>
                         <Text
@@ -111,10 +107,7 @@ const BankCard: React.FC<BankCardProps> = ({
                         accessibilityRole="button"
                         accessibilityLabel={`Remove ${bank.bankName} bank account`}
                     >
-                        <TrashIcon
-                            {...IconProps(13)}
-                            fill={colors.np_error}
-                        />
+                        <TrashIcon {...IconProps(13)} fill={colors.np_error} />
                     </TouchableOpacity>
                 </View>
             </View>

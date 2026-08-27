@@ -112,7 +112,9 @@ const useBbpsFinalFormViewModel = () => {
         const customerEmail = extractUserData()?.email ?? '';
 
         const payload: BbpsFetchBillPayload = {
+            userId: userId ?? '',
             billerId: biller.providerBillerId,
+            subServiceId: biller.subServiceId,
             customerMobile,
             device: {
                 initChannel: 'AGT',

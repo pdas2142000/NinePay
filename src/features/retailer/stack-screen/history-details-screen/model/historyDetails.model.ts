@@ -18,7 +18,7 @@ export interface BbpsTransactionHistoryItem {
     userId: string;
     ninepayTransctionCustomId: string;
     billerId: string;
-    billerCategory: string;
+    billerCategory: string | null;
     customerMobile: string;
     customerEmail: string;
     remitterName: string;
@@ -30,13 +30,16 @@ export interface BbpsTransactionHistoryItem {
     totalAmount: number;
     paymentMode: string;
     transactionStatus: string;
-    providerStatus: string;
-    failureMessage: string;
+    providerStatus: string | null;
+    failureMessage: string | null;
     initiatedAt: string;
     completedAt: string;
     createdAt: string;
     updatedAt: string;
 }
+
+export type BbpsTransactionDetails = BbpsServiceHistoryItem &
+    BbpsTransactionHistoryItem;
 
 export interface BbpsTransactionHistoryResponse {
     data: BbpsTransactionHistoryItem[];
