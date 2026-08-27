@@ -67,7 +67,7 @@ import SingleServiceScreen from '@features/retailer/stack-screen/single-service-
 import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/view';
 import BbpsFinalFormScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/view';
 import BbpsBillDetailsScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-bill-details-screen/view';
-import DetailsScreen from '@features/retailer/stack-screen/account-details-screen/view';
+import AccountDetailsScreen from '@features/retailer/stack-screen/account-details-screen/view';
 import MyCertificatesScreen from '@features/retailer/stack-screen/my-certificates-screen/view';
 import RaiseComplaintScreen from '@features/retailer/stack-screen/raise-complaint-screen/view';
 
@@ -115,7 +115,7 @@ const MainStackScreens = [
     ['TrackDetailsScreen', TrackDetailsScreen],
     ['ContactUsScreen', ContactUsScreen],
     ['NotificationScreen', NotificationScreen],
-    ['DetailsScreen', DetailsScreen],
+    ['AccountDetailsScreen', AccountDetailsScreen],
     ['MyCertificatesScreen', MyCertificatesScreen],
     ['PaymentStatusScreen', PaymentStatusScreen],
     ['GatewayWebview', GatewayWebview],

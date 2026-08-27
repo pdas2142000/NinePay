@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 /**Styles */
 import { colors, fonts, ms } from '@theme';
 
-export const DetailsScreenStyles = StyleSheet.create({
+export const AccountDetailsScreenStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
         paddingTop: ms(16),
@@ -29,11 +29,7 @@ export const DetailsScreenStyles = StyleSheet.create({
         borderWidth: 1,
         borderColor: colors.np_primary + '12',
         gap: ms(12),
-        shadowColor: colors.np_primary_dark,
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.07,
-        shadowRadius: 8,
-        elevation: 2,
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.05)',
     },
     np_document_view: {
         flex: 1,
@@ -101,11 +97,6 @@ export const DetailsScreenStyles = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'center',
         backgroundColor: colors.np_primary + '05',
-    },
-    np_document_info_box: {
-        flexDirection: 'row',
-        gap: ms(10),
-        flex: 1,
     },
     np_logo_box: {
         width: ms(40),

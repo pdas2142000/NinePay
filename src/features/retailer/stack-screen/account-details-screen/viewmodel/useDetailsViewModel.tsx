@@ -5,10 +5,7 @@ import { useCallback, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 
 /**Local Import */
-import {
-    DetailsToggleOption,
-    DetailsType,
-} from '../model/details.model';
+import { DetailsToggleOption, DetailsType } from '../model/details.model';
 import {
     useGetSingleDocument,
     useGetUserInformation,
@@ -24,7 +21,6 @@ import { useScrollHandler } from '@hooks';
 import { DocumentDataType } from '../model/documentReview.model';
 
 const useDetailsViewModel = () => {
-
     const { onScroll, scrollRef, scrollY } = useScrollHandler();
     const [selectedType, setSelectedType] = useState<DetailsType>('MY_DETAILS');
     const [documentId, setDocumentId] = useState<string | null>(null);
@@ -59,9 +55,17 @@ const useDetailsViewModel = () => {
     } = useWalletInfo(walletDetails?.walletSubmissionId ?? '');
 
     const isDetailsLoading =
-        selectedType === 'MY_DETAILS' ? isUserLoading : walletInfoLoading;
+        selectedType === 'MY_DETAILS'
+            ? isUserLoading
+            : isWalletApprove
+            ? walletInfoLoading
+            : false;
     const isError =
-        selectedType === 'MY_DETAILS' ? isUserError : walletInfoError;
+        selectedType === 'MY_DETAILS'
+            ? isUserError
+            : isWalletApprove
+            ? walletInfoError
+            : false;
 
     /**
      * Tab Data

@@ -16,13 +16,13 @@ import ActionModal from '@comp/action-modal';
 import ToggleButton from '@comp/toggle-button';
 import { PreviewImageBox } from '@mediaPreview';
 import DataStateWrapper from '@comp/view-state';
+import WalletActiveRequest from '@features/retailer/tab-screen/wallet-screen/view/wallet-active-request/WalletActiveRequest';
 
 /**Styles */
-import { DetailsScreenStyles as styles } from './styles';
+import { AccountDetailsScreenStyles as styles } from './styles';
 
 /** Main Export */
-const DetailsScreen: React.FC = () => {
-
+const AccountDetailsScreen: React.FC = () => {
     const {
         TabData,
         scrollY,
@@ -40,6 +40,7 @@ const DetailsScreen: React.FC = () => {
         isDetailsLoading,
         isDocumentReviewModal,
         setIsDocumentReviewModal,
+        isWalletApprove,
     } = useDetailsViewModel();
 
     return (
@@ -83,7 +84,7 @@ const DetailsScreen: React.FC = () => {
                                     userResponseData,
                                 }}
                             />
-                        ) : (
+                        ) : isWalletApprove ? (
                             <ShopDetails
                                 {...{
                                     WalletInfo,
@@ -92,6 +93,10 @@ const DetailsScreen: React.FC = () => {
                                     documentId,
                                 }}
                             />
+                        ) : (
+                            // Show one consistent PENDING UI whenever the
+                            // wallet has not been approved yet.
+                            <WalletActiveRequest status="PENDING" />
                         )}
                     </DataStateWrapper>
                 }
@@ -118,4 +123,4 @@ const DetailsScreen: React.FC = () => {
     );
 };
 
-export default DetailsScreen;
+export default AccountDetailsScreen;

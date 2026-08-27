@@ -13,7 +13,7 @@ import SectionHeader from '@comp/section-header';
 
 /**Styles */
 import { IconProps, colors, ms } from '@theme';
-import { DetailsScreenStyles as styles } from '../styles';
+import { AccountDetailsScreenStyles as styles } from '../styles';
 
 /** Main Export */
 const PersonalDetails: React.FC<PersonalDetailsProps> = ({

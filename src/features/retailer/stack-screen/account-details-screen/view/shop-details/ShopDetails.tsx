@@ -1,6 +1,6 @@
 /**React Imports */
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, Text } from 'react-native';
 
 /**Icons */
 import EyeIcon from '@svgs/eye.svg';
@@ -14,10 +14,11 @@ import { ShopDetailsProps } from '../../model/details.model';
 /**Components */
 import Spinner from '@comp/spinner';
 import SectionHeader from '@comp/section-header';
+import ActionListCard from '@comp/action-list-card';
 
 /**Styles */
 import { colors, IconProps, ms } from '@theme';
-import { DetailsScreenStyles as styles } from '../styles';
+import { AccountDetailsScreenStyles as styles } from '../styles';
 
 /** Main Export */
 const ShopDetails: React.FC<ShopDetailsProps> = ({
@@ -110,59 +111,44 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                 />
                 <View style={[styles.np_document_review]}>
                     {WalletInfo?.documents?.map((item, index) => {
+                        const documentTitle = formatText(item?.documentType);
+                        const showLoader =
+                            isPending && documentId === item?.documentId;
+
                         return (
-                            <TouchableOpacity
-                                key={index}
+                            <ActionListCard
+                                key={item?.documentId ?? index}
+                                title={documentTitle}
+                                subtitle="Uploaded Document"
                                 style={styles.np_document_image_container}
-                                activeOpacity={0.8}
-                                accessibilityRole="button"
-                                accessibilityLabel={`Preview ${formatText(
-                                    item?.documentType,
-                                )}`}
+                                leadingStyle={styles.np_logo_box}
+                                accessibilityLabel={`Preview ${documentTitle}`}
                                 onPress={() =>
                                     item?.documentId &&
                                     openModal(item, item.documentId, 'shop')
                                 }
-                            >
-                                <View style={styles.np_document_info_box}>
-                                    <View style={styles.np_logo_box}>
-                                        <PhotoIcon
-                                            {...IconProps(25)}
-                                            fill={colors.np_primary}
-                                        />
+                                leading={
+                                    <PhotoIcon
+                                        {...IconProps(20)}
+                                        fill={colors.np_primary}
+                                    />
+                                }
+                                trailing={
+                                    <View style={styles.np_preview_box}>
+                                        {showLoader ? (
+                                            <Spinner size={20} />
+                                        ) : (
+                                            <EyeIcon
+                                                {...IconProps(18)}
+                                                fill={
+                                                    colors.np_secondary + 'B3'
+                                                }
+                                            />
+                                        )}
                                     </View>
-                                    <View>
-                                        <Text style={[styles.np_info_text]}>
-                                            {formatText(item?.documentType)}
-                                        </Text>
-                                        <Text style={styles.np_info_label}>
-                                            Uploaded Document
-                                        </Text>
-                                    </View>
-                                </View>
-                                <TouchableOpacity
-                                    activeOpacity={0.8}
-                                    style={styles.np_preview_box}
-                                    onPress={() =>
-                                        item?.documentId &&
-                                        openModal(item, item.documentId, 'shop')
-                                    }
-                                >
-                                    {isPending &&
-                                        documentId === item?.documentId ? (
-                                        <Spinner
-                                            {...{
-                                                size: 20,
-                                            }}
-                                        />
-                                    ) : (
-                                        <EyeIcon
-                                            {...IconProps(18)}
-                                            fill={colors.np_secondary + 'B3'}
-                                        />
-                                    )}
-                                </TouchableOpacity>
-                            </TouchableOpacity>
+                                }
+                                disabled={showLoader}
+                            />
                         );
                     })}
                 </View>

@@ -39,7 +39,7 @@ export const AccountMenuData = [
         navIcon: true,
         type: 'profile',
         onClickButton: () => {
-            navigate('DetailsScreen');
+            navigate('AccountDetailsScreen');
         },
     },
     {
