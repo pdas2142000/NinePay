@@ -12,19 +12,23 @@ const HistoryDetailsSkeleton: React.FC = () => (
     <View style={styles.np_list}>
         {[1, 2, 3, 4, 5].map((item) => (
             <View key={item} style={styles.np_card}>
-                <Skeleton width={42} height={42} borderRadius={13} />
-
-                <View style={styles.np_content}>
-                    <View style={styles.np_title_row}>
-                        <Skeleton width="48%" height={12} borderRadius={4} />
-                        <Skeleton width={50} height={18} borderRadius={8} />
+                <View style={styles.np_top_row}>
+                    <View style={styles.np_category_row}>
+                        <Skeleton width={42} height={16} borderRadius={8} />
+                        <Skeleton width={76} height={13} borderRadius={5} />
                     </View>
-                    <Skeleton width="58%" height={9} borderRadius={4} />
+                    <Skeleton width={62} height={9} borderRadius={4} />
                 </View>
 
-                <View style={styles.np_trailing}>
-                    <Skeleton width={62} height={13} borderRadius={5} />
-                    <Skeleton width={28} height={28} borderRadius={10} />
+                <View style={styles.np_body}>
+                    <View style={styles.np_content}>
+                        <Skeleton width="62%" height={12} borderRadius={4} />
+                        <Skeleton width="78%" height={9} borderRadius={4} />
+                    </View>
+                    <View style={styles.np_trailing}>
+                        <Skeleton width={72} height={24} borderRadius={12} />
+                        <Skeleton width={25} height={25} borderRadius={9} />
+                    </View>
                 </View>
             </View>
         ))}

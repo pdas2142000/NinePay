@@ -1,10 +1,8 @@
-/**React Imports */
 import { StyleSheet } from 'react-native';
 
-/**Styles */
 import { colors, fonts, ms } from '@theme';
 
-export const RequestListDataStyles = StyleSheet.create({
+export const RequestListCardStyles = StyleSheet.create({
     np_request_card: {
         minHeight: ms(94),
         padding: ms(12),
@@ -21,8 +19,15 @@ export const RequestListDataStyles = StyleSheet.create({
         justifyContent: 'space-between',
         gap: ms(8),
     },
+    np_category_row: {
+        flex: 1,
+        minWidth: 0,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(9),
+    },
     np_type_badge: {
-        maxWidth: '68%',
+        maxWidth: '48%',
         paddingHorizontal: ms(8),
         paddingVertical: ms(4),
         borderRadius: ms(20),
@@ -35,6 +40,7 @@ export const RequestListDataStyles = StyleSheet.create({
         letterSpacing: ms(0.25),
     },
     np_date_text: {
+        flexShrink: 0,
         color: colors.np_text + '66',
         fontFamily: fonts.Font_500,
         fontSize: ms(9),
@@ -44,10 +50,7 @@ export const RequestListDataStyles = StyleSheet.create({
         alignItems: 'center',
         gap: ms(10),
     },
-    np_request_copy: {
-        flex: 1,
-        minWidth: 0,
-    },
+    np_request_copy: { flex: 1, minWidth: 0 },
     np_request_reference: {
         color: colors.np_text,
         fontFamily: fonts.Font_600,
@@ -60,6 +63,7 @@ export const RequestListDataStyles = StyleSheet.create({
         fontSize: ms(9),
     },
     np_card_action: {
+        flexShrink: 0,
         alignItems: 'flex-end',
         gap: ms(7),
     },

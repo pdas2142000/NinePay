@@ -1,24 +1,12 @@
-/**React Imports */
 import React from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
 
-/**Icons */
-import RightIcon from '@svgs/angle-right.svg';
-
-/**Local Import */
-import { formatDate, formatText } from '@utils';
-import { navigate } from '@navigation/navigationService';
-import { RequestListDataProps } from '../../model/trackRequestSingle.model';
-
-/**Components */
-import PulseButton from '@comp/pulse-button';
 import { AnimatedFlatList } from '@comp/animated-list';
+import RequestListCard from '@comp/request-list-card';
+import { navigate } from '@navigation/navigationService';
+import { formatDate, formatText } from '@utils';
 
-/**Styles */
-import { colors, IconProps } from '@theme';
-import { RequestListDataStyles as styles } from './styles';
+import type { RequestListDataProps } from '../../model/trackRequestSingle.model';
 
-/** Main Export */
 const RequestListData: React.FC<RequestListDataProps> = ({
     type,
     ListData,
@@ -26,7 +14,6 @@ const RequestListData: React.FC<RequestListDataProps> = ({
     getStatusText,
     getStatusColor,
 }) => (
-
     <AnimatedFlatList
         data={ListData || []}
         keyExtractor={(item, index) =>
@@ -38,72 +25,39 @@ const RequestListData: React.FC<RequestListDataProps> = ({
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => {
             const status = item?.status ?? item?.transactionPaymentStatus;
-            const title = formatText(
+            const category = formatText(
                 item?.category ?? item?.paymentMode ?? item?.pgType ?? '--',
             ).toUpperCase();
-            const description = formatText(
+            const title = formatText(
                 item?.subCategory ??
-                item?.customeRechargeRequestId ??
-                item?.orderId ??
-                '--',
+                    item?.customeRechargeRequestId ??
+                    item?.orderId ??
+                    '--',
             ).toUpperCase();
 
             return (
-                <TouchableOpacity
-                    activeOpacity={0.75}
-                    style={styles.np_request_card}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Open ${title} request`}
+                <RequestListCard
+                    category={category}
+                    date={formatDate(item?.createdAt, 'Do MMM YYYY')}
+                    title={title}
+                    subtitle="Tap to view request details and updates"
+                    status={getStatusText(status)}
+                    statusColor={getStatusColor(status)}
+                    accessibilityLabel={`Open ${category} request`}
                     onPress={() =>
                         navigate('TrackDetailsScreen', {
                             id:
                                 type === 'RECHARGE'
                                     ? item?.rechargeRequestId ?? item?.orderId
                                     : type === 'SUPPORT'
-                                        ? item?.ticketId
-                                        : null,
+                                    ? item?.ticketId
+                                    : null,
                             ref: item?.ticketRef,
                             type,
                             headerType,
                         })
                     }
-                >
-                    <View style={styles.np_card_top_row}>
-                        <View style={styles.np_type_badge}>
-                            <Text style={styles.np_type_text}>{title}</Text>
-                        </View>
-                        <Text style={styles.np_date_text}>
-                            {formatDate(item?.createdAt, 'Do MMM YYYY')}
-                        </Text>
-                    </View>
-                    <View style={styles.np_card_body}>
-                        <View style={styles.np_request_copy}>
-                            <Text
-                                style={styles.np_request_reference}
-                                numberOfLines={1}
-                                ellipsizeMode="middle"
-                            >
-                                {description}
-                            </Text>
-                            <Text style={styles.np_request_hint}>
-                                Tap to view request details and updates
-                            </Text>
-                        </View>
-                        <View style={styles.np_card_action}>
-                            <PulseButton
-                                color={getStatusColor(status)}
-                                value={getStatusText(status)}
-                                size={5}
-                            />
-                            <View style={styles.np_direction_box}>
-                                <RightIcon
-                                    {...IconProps(14)}
-                                    fill={colors.np_primary}
-                                />
-                            </View>
-                        </View>
-                    </View>
-                </TouchableOpacity>
+                />
             );
         }}
         scrollEnabled={false}
