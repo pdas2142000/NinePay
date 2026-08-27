@@ -5,6 +5,9 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '@theme';
 
 export const HistoryDetailsScreenStyles = StyleSheet.create({
+    np_filter_container: {
+        padding: ms(16),
+    },
     np_content_container: {
         paddingHorizontal: ms(16),
         paddingTop: ms(10),
@@ -13,13 +16,6 @@ export const HistoryDetailsScreenStyles = StyleSheet.create({
     np_search_bar: {
         height: ms(43),
         borderRadius: ms(13),
-    },
-    np_filter_coming_soon: {
-        paddingVertical: ms(24),
-        color: colors.np_text + '99',
-        fontFamily: fonts.Font_500,
-        fontSize: ms(13),
-        textAlign: 'center',
     },
     np_history_list: {
         gap: ms(12),

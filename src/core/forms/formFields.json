@@ -733,6 +733,24 @@
             }
         }
     },
+    "bbps_history_filter": {
+        "select_date": {
+            "label": "Choose Dates",
+            "placeholder": "Select start and end dates"
+        },
+        "transaction_status": {
+            "label": "Transaction Status",
+            "placeholder": "Select transaction status"
+        },
+        "biller_category": {
+            "label": "Biller Category",
+            "placeholder": "Select biller category"
+        },
+        "payment_mode": {
+            "label": "Payment Mode",
+            "placeholder": "Select payment mode"
+        }
+    },
     "topup_filter": {
         "rqt_id": {
             "label": "Request ID",

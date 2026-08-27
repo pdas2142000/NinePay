@@ -1,6 +1,6 @@
 /**React Imports */
 import React, { useMemo } from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 /**Components */
 import { ContentLayout } from '@layout';
@@ -8,7 +8,8 @@ import ImageBox from '@comp/image-box';
 import SearchBar from '@comp/search-bar';
 import DataStateWrapper from '@comp/view-state';
 import NotFound from '@comp/not-found';
-import LoaderBox from '@comp/loader-box';
+import BbpsHistoryFilter from './history-filter';
+import HistoryDetailsSkeleton from './history-skeleton/HistoryDetailsSkeleton';
 
 /**Details Content */
 import AepsHistoryDetails from './details-content/AepsHistoryDetails';
@@ -30,6 +31,10 @@ const HistoryDetailsScreen: React.FC = () => {
         clearSearch,
         filterModal,
         setFilterModal,
+        filterData,
+        setFilterData,
+        clearFilter,
+        hasActiveFilter,
         scrollY,
         onScroll,
         scrollRef,
@@ -48,13 +53,24 @@ const HistoryDetailsScreen: React.FC = () => {
             setVisible: setFilterModal,
             title: 'Filter',
             placement: 'headerBottom' as const,
+            hasActiveFilter,
+            onClearFilter: clearFilter,
             content: (
-                <Text style={styles.np_filter_coming_soon}>
-                    Filter is coming soon
-                </Text>
+                <BbpsHistoryFilter
+                    filterData={filterData}
+                    setFilterData={setFilterData}
+                    setFilterModal={setFilterModal}
+                />
             ),
         }),
-        [filterModal, setFilterModal],
+        [
+            clearFilter,
+            filterData,
+            filterModal,
+            hasActiveFilter,
+            setFilterData,
+            setFilterModal,
+        ],
     );
 
     return (
@@ -78,14 +94,19 @@ const HistoryDetailsScreen: React.FC = () => {
                         value={searchText}
                         onChangeText={setSearchText}
                         onClear={clearSearch}
-                        placeholder="Search by transaction ID"
-                        accessibilityLabel="Search by transaction ID"
-                        clearAccessibilityLabel="Clear search by transaction ID"
+                        placeholder="Search by transaction reference ID"
+                        accessibilityLabel="Search by transaction reference ID"
+                        clearAccessibilityLabel="Clear search by transaction reference ID"
                         style={styles.np_search_bar}
                     />
                 ) : undefined
             }
-            filterConfig={historyType === 'BBPS' ? filterConfig : undefined}
+            filterConfig={
+                historyType === 'BBPS' &&
+                (bbpsHistoryData.length > 0 || hasActiveFilter)
+                    ? filterConfig
+                    : undefined
+            }
             headerChildren={
                 historyType === 'BBPS' ? (
                     <View style={styles.np_image_box}>
@@ -104,7 +125,7 @@ const HistoryDetailsScreen: React.FC = () => {
                     isEmpty={
                         !isLoading && !isError && bbpsHistoryData.length === 0
                     }
-                    loadingComponent={<LoaderBox />}
+                    loadingComponent={<HistoryDetailsSkeleton />}
                     emptyComponent={
                         <NotFound
                             title="No bill payment history available."

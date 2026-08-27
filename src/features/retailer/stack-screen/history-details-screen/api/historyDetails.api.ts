@@ -2,7 +2,11 @@
 import { makeRequest } from '@core/network/makeRequest';
 
 /**Types */
-import type { BbpsTransactionHistoryResponse } from '../model/historyDetails.model';
+import type {
+    BbpsHistoryFilterData,
+    BbpsTransactionHistoryResponse,
+} from '../model/historyDetails.model';
+import { formatDate } from '@utils';
 
 const BBPS_HISTORY_PAGE_SIZE = 10;
 
@@ -10,6 +14,7 @@ export const getBbpsTransactionHistory = (
     userId: string,
     page: number,
     search: string,
+    filterData: BbpsHistoryFilterData,
 ): Promise<BbpsTransactionHistoryResponse> =>
     makeRequest<BbpsTransactionHistoryResponse>({
         service: 'bbps',
@@ -18,6 +23,22 @@ export const getBbpsTransactionHistory = (
         params: {
             page,
             size: BBPS_HISTORY_PAGE_SIZE,
-            search,
+            // Add optional search/filter params only when the user selected them.
+            ...(search && { search }),
+            ...(filterData.startDate && {
+                startDate: formatDate(filterData.startDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData.endDate && {
+                endDate: formatDate(filterData.endDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData.transactionStatus && {
+                transactionStatus: filterData.transactionStatus,
+            }),
+            ...(filterData.billerCategory && {
+                billerCategory: filterData.billerCategory,
+            }),
+            ...(filterData.paymentMode && {
+                paymentMode: filterData.paymentMode,
+            }),
         },
     });

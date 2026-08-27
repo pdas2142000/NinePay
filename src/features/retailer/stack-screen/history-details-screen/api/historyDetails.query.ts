@@ -6,17 +6,31 @@ import { getBbpsTransactionHistory } from './historyDetails.api';
 import { historyDetailsKeys } from './historyDetails.key';
 
 /**Types */
-import type { BbpsTransactionHistoryResponse } from '../model/historyDetails.model';
+import type {
+    BbpsHistoryFilterData,
+    BbpsTransactionHistoryResponse,
+} from '../model/historyDetails.model';
 
 export const useBbpsTransactionHistory = (
     userId: string,
     search: string,
+    filterData: BbpsHistoryFilterData,
     enabled: boolean,
 ) =>
     useInfiniteQuery<BbpsTransactionHistoryResponse>({
-        queryKey: historyDetailsKeys.bbpsTransactions(userId, search),
+        // Filter data in the key starts a fresh paginated query after Submit/Clear.
+        queryKey: historyDetailsKeys.bbpsTransactions(
+            userId,
+            search,
+            filterData,
+        ),
         queryFn: ({ pageParam }) =>
-            getBbpsTransactionHistory(userId, pageParam as number, search),
+            getBbpsTransactionHistory(
+                userId,
+                pageParam as number,
+                search,
+                filterData,
+            ),
         initialPageParam: 0,
         getNextPageParam: (lastPage) =>
             lastPage.last || lastPage.isLast

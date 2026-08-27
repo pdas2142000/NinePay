@@ -13,6 +13,21 @@ export interface BbpsHistoryDetailsProps {
     historyData: BbpsTransactionHistoryItem[];
 }
 
+/** Applied BBPS history filters. Null values are omitted from the API request. */
+export interface BbpsHistoryFilterData {
+    startDate: string | null;
+    endDate: string | null;
+    transactionStatus: string | null;
+    billerCategory: string | null;
+    paymentMode: string | null;
+}
+
+export interface BbpsHistoryFilterContentProps {
+    filterData: BbpsHistoryFilterData;
+    setFilterData: React.Dispatch<React.SetStateAction<BbpsHistoryFilterData>>;
+    setFilterModal: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
 export interface BbpsTransactionHistoryItem {
     transactionId: string;
     userId: string;
