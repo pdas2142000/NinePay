@@ -52,6 +52,6 @@ export interface QuickAmount {
 export interface MethordDataType {
     id: string;
     title: string;
-    url: string;
+    Icon: React.ComponentType<any>;
     subtitle: string;
 }

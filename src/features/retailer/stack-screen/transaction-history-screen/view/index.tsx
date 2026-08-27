@@ -13,7 +13,6 @@ import useTransactionHistoryViewModel from '../viewmodel/useTransactionHistoryVi
 /**Components */
 import ActionListCard from '@comp/action-list-card';
 import AnimatedLottie from '@comp/animated-lottie';
-import ImageBox from '@comp/image-box';
 import ReceiptActions from '@comp/receipt-actions';
 import SectionHeader from '@comp/section-header';
 import { ContentLayout } from '@layout';
@@ -22,6 +21,7 @@ import { ContentLayout } from '@layout';
 import RupeeIcon from '@svgs/rupee.svg';
 import EmailIcon from '@svgs/register/email.svg';
 import CallIcon from '@svgs/register/phone-call.svg';
+import SuccessImage from '@images/success.svg';
 
 /**Styles */
 import { TransactionHistoryScreenStyles as styles } from './styles';
@@ -64,10 +64,7 @@ const TransactionHistoryScreen: React.FC = () => {
                 >
                     <View style={styles.np_status_card}>
                         <View style={styles.np_image_box}>
-                            <ImageBox
-                                source={require('@images/success.png')}
-                                resizeMode="cover"
-                            />
+                            <SuccessImage width="100%" height="100%" />
                         </View>
 
                         <View

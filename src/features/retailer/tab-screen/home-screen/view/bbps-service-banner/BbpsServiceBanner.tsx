@@ -1,6 +1,6 @@
 /**React Imports */
 import React from 'react';
-import { Image, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 
 /**Libraries */
 import LinearGradient from 'react-native-linear-gradient';
@@ -8,6 +8,7 @@ import LinearGradient from 'react-native-linear-gradient';
 /**Local Import */
 import { navigate } from '@navigation/navigationService';
 import { BbpsServiceBannerStyles as styles } from './styles';
+import BbpsBannerImage from '@images/bbps-banner.svg';
 
 /**Main Export */
 const BbpsServiceBanner: React.FC = () => {
@@ -36,11 +37,9 @@ const BbpsServiceBanner: React.FC = () => {
                         </Text>
                     </View>
                 </View>
-                <Image
-                    resizeMode="contain"
-                    source={require('@images/bbps-banner.png')}
-                    style={styles.np_image}
-                />
+                <View style={styles.np_image}>
+                    <BbpsBannerImage width="100%" height="100%" />
+                </View>
             </LinearGradient>
         </TouchableOpacity>
     );

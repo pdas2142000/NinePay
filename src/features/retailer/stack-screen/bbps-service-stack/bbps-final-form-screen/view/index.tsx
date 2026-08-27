@@ -14,6 +14,7 @@ import DataStateWrapper from '@comp/view-state';
 import LoaderBox from '@comp/loader-box';
 import NotFound from '@comp/not-found';
 import BbpsDynamicForm from './dynamic-biller-form';
+import BillImage from '@images/bill.svg';
 
 const BbpsFinalFormScreen: React.FC = () => {
     const {
@@ -55,12 +56,15 @@ const BbpsFinalFormScreen: React.FC = () => {
                 titleProps={{ numberOfLines: 2 }}
                 leading={
                     <View style={styles.np_biller_icon}>
-                        <ImageBox
-                            source={biller.billerIcon ?? undefined}
-                            fallbackSource={require('@images/bill.png')}
-                            resizeMode="contain"
-                            imageStyle={styles.np_biller_icon}
-                        />
+                        {biller.billerIcon ? (
+                            <ImageBox
+                                source={biller.billerIcon}
+                                resizeMode="contain"
+                                imageStyle={styles.np_biller_icon}
+                            />
+                        ) : (
+                            <BillImage width="100%" height="100%" />
+                        )}
                     </View>
                 }
             />

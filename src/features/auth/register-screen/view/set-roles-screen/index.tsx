@@ -8,12 +8,12 @@ import useSetRoleViewModel from '../../viewmodel/useSetRolesViewModel';
 
 /**Components */
 import Button from '@comp/button';
-import ImageBox from '@comp/image-box';
 import { ContentLayout } from '@layout';
 import { DropdownForm } from '@formFields';
 import IntroBanner from '@comp/intro-banner';
 import { colors, IconProps } from '@theme';
 import WalletIcon from '@svgs/wallet.svg';
+import RoleImage from '@images/role.svg';
 
 /**Styles */
 import { SetRolesStyles as styles } from './styles';
@@ -55,12 +55,7 @@ const SetRolesScreen: React.FC = () => {
                             },
                         )}
                         <View style={styles.np_image_box}>
-                            <ImageBox
-                                {...{
-                                    source: require('@images/role.png'),
-                                    resizeMode: 'contain',
-                                }}
-                            />
+                            <RoleImage width="100%" height="100%" />
                         </View>
                         <View style={styles.np_text_box}>
                             <Text

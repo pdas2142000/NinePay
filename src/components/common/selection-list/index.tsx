@@ -15,7 +15,8 @@ import { colors, IconProps } from '@theme';
 
 /**Types */
 interface SelectionListProps {
-    imageUrl: string;
+    imageUrl?: string;
+    ImageIcon?: React.ComponentType<any>;
     title: string;
     subTitle: string;
     isSelected: boolean;
@@ -25,6 +26,7 @@ interface SelectionListProps {
 
 const SelectionList: React.FC<SelectionListProps> = ({
     imageUrl,
+    ImageIcon,
     title,
     subTitle,
     isSelected,
@@ -47,13 +49,15 @@ const SelectionList: React.FC<SelectionListProps> = ({
                         isSelected && styles.np_active_image_box,
                     ]}
                 >
-                    <ImageBox
-                        {...{
-                            source: imageUrl,
-                            resizeMode: 'contain',
-                            imageStyle,
-                        }}
-                    />
+                    {ImageIcon ? (
+                        <ImageIcon width="100%" height="100%" />
+                    ) : (
+                        <ImageBox
+                            source={imageUrl}
+                            resizeMode="contain"
+                            imageStyle={imageStyle}
+                        />
+                    )}
                 </View>
                 <View style={styles.np_text_box}>
                     <Text

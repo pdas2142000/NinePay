@@ -21,6 +21,7 @@ import DepositAmountForm from '@comp/deposit-amount-form';
 import CheckCircleIcon from '@svgs/check-circle.svg';
 import InfoIcon from '@svgs/info.svg';
 import ShieldCheckIcon from '@svgs/shield-check-outline.svg';
+import BillImage from '@images/bill.svg';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
@@ -141,11 +142,14 @@ const BbpsBillDetailsScreen: React.FC = () => {
                         }
                         leading={
                             <View style={styles.np_biller_icon}>
-                                <ImageBox
-                                    source={billerIcon ?? undefined}
-                                    fallbackSource={require('@images/bill.png')}
-                                    resizeMode="contain"
-                                />
+                                {billerIcon ? (
+                                    <ImageBox
+                                        source={billerIcon}
+                                        resizeMode="contain"
+                                    />
+                                ) : (
+                                    <BillImage width="100%" height="100%" />
+                                )}
                             </View>
                         }
                         style={styles.np_biller_card}

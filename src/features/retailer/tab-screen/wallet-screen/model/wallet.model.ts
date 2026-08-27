@@ -49,8 +49,8 @@ export type DocumentResponse = {
 };
 
 export interface WalletBannerProps {
-    imageUri?: string;
     isShowInfo?: boolean;
+    ImageComponent?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
 }
 
 interface DropdownItem {

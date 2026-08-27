@@ -27,6 +27,7 @@ import {
 
 /**Icons */
 import ShieldCheckIcon from '@svgs/shield-check-outline.svg';
+import AddMoneyImage from '@images/add-money.svg';
 
 /**Styles */
 import { AddMoneyOfflineScreenStyles as styles } from './styles';
@@ -62,7 +63,7 @@ const AddMoneyOfflineScreen: React.FC = () => {
                 }}
             >
                 <View style={styles.np_wrapper}>
-                    <WalletBanner imageUri={require('@images/add-money.png')} />
+                    <WalletBanner ImageComponent={AddMoneyImage} />
                     <SectionHeader
                         title="Deposit Amount"
                         subtitle="Enter the amount deposited to our bank account"

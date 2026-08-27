@@ -16,6 +16,7 @@ import WithdrawIcon from '@svgs/wallet/withdraw.svg';
 import InfoIcon from '@svgs/info.svg';
 import WalletBalance from '@svgs/wallet/payout-balance.svg';
 import LockIcon from '@svgs/lock.svg';
+import AddMoneyImage from '@images/add-money.svg';
 
 /**Components */
 import WalletBanner from '@comp/wallet-banner';
@@ -35,6 +36,7 @@ const WalletInfoCard: React.FC = () => {
             <WalletBanner
                 {...{
                     isShowInfo: true,
+                    ImageComponent: AddMoneyImage,
                 }}
             />
 

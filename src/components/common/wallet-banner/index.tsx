@@ -12,7 +12,6 @@ import { WalletBannerProps } from '@features/retailer/tab-screen/wallet-screen/m
 import { useWallet } from '@store/wallet/wallet.selector';
 
 /**Components */
-import ImageBox from '@comp/image-box';
 import Pulse from '@comp/pulse';
 
 /**Icons */
@@ -20,17 +19,17 @@ import RupeeIcon from '@svgs/rupee.svg';
 import ViewIcon from '@svgs/view.svg';
 import ViewSlashIcon from '@svgs/view-slash.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
+import DefaultWalletBannerImage from '@images/add-money.svg';
 
 /**Styles */
 import { WalletBannerStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
 
 const WalletBanner: React.FC<WalletBannerProps> = ({
-    imageUri,
     isShowInfo,
+    ImageComponent,
 }) => {
-    const defaultImage = require('@images/add-money.png');
-
+    const BannerImage = ImageComponent ?? DefaultWalletBannerImage;
     const [isBalanceVisible, setIsBalanceVisible] = useState<boolean>(true);
     const handleToggleBalance = useCallback(() => {
         setIsBalanceVisible((prev) => !prev);
@@ -123,10 +122,7 @@ const WalletBanner: React.FC<WalletBannerProps> = ({
                     </View>
                 </View>
                 <View style={styles.np_banner_right}>
-                    <ImageBox
-                        source={imageUri || defaultImage}
-                        resizeMode="contain"
-                    />
+                    <BannerImage width="95%" height="95%" />
                 </View>
             </View>
         </LinearGradient>

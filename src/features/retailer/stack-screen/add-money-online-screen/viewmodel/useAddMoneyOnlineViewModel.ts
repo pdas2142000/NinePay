@@ -21,6 +21,7 @@ import { navigate } from '@navigation/navigationService';
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
+import UseImage from '@images/use.svg';
 
 /**Hooks */
 import { useScrollHandler } from '@hooks';
@@ -47,13 +48,13 @@ export const QUICK_AMOUNTS: QuickAmount[] = [
 const MethordData: MethordDataType[] = [
     {
         id: 'URBANRUPEE',
-        url: require('@assets/images/use.png'),
+        Icon: UseImage,
         title: 'Urbanrupee',
         subtitle: 'Add with Urbanrupee',
     },
     {
         id: 'AIRPAY',
-        url: require('@assets/images/use.png'),
+        Icon: UseImage,
         title: 'Airpay',
         subtitle: 'Add with Airpay',
     },

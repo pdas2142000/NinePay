@@ -21,6 +21,7 @@ import Spinner from '@comp/spinner';
 
 /**Icons */
 import InfoIcon from '@svgs/info.svg';
+import AddMoneyImage from '@images/add-money.svg';
 
 /**Styles */
 import { AddMoneyOptionsStyles as styles } from './styles';
@@ -57,7 +58,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                     isScreenBack: true,
                 }}
             >
-                <WalletBanner />
+                <WalletBanner ImageComponent={AddMoneyImage} />
 
                 <View style={styles.np_wallet_options_box}>
                     <SectionHeader

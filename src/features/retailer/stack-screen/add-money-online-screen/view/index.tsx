@@ -15,7 +15,6 @@ import NoticeCard from '@comp/notice-card';
 import SectionHeader from '@comp/section-header';
 import { ContentLayout } from '@layout';
 import { AmountInputForm } from '@formFields';
-import ImageBox from '@comp/image-box';
 import ActionModal from '@comp/action-modal';
 import SelectionList from '@comp/selection-list';
 
@@ -23,6 +22,8 @@ import SelectionList from '@comp/selection-list';
 import RupeeIcon from '@svgs/rupee.svg';
 import LockOutline from '@svgs/lock-out.svg';
 import ShildCheck from '@svgs/shield-check-outline.svg';
+import CreditCardImage from '@images/credit-card.svg';
+import AddMoneyImage from '@images/add-money.svg';
 
 /**Styles */
 import { AddMoneyOnlineStyles as styles } from './styles';
@@ -61,7 +62,7 @@ const AddMoneyOnline: React.FC = () => {
             }}
         >
             <View style={styles.np_form_content_box}>
-                <WalletBanner imageUri={require('@images/add-money.png')} />
+                <WalletBanner ImageComponent={AddMoneyImage} />
                 <SectionHeader
                     title="Enter Amount"
                     subtitle="Choose a quick amount or enter a custom value"
@@ -91,10 +92,7 @@ const AddMoneyOnline: React.FC = () => {
                     accessibilityLabel="Change payment method"
                     leading={
                         <View style={styles.np_gateway_logo}>
-                            <ImageBox
-                                source={require('@images/credit-card.png')}
-                                resizeMode="contain"
-                            />
+                            <CreditCardImage width="100%" height="100%" />
                         </View>
                     }
                     trailing={
@@ -154,7 +152,7 @@ const AddMoneyOnline: React.FC = () => {
                                 <SelectionList
                                     key={index}
                                     {...{
-                                        imageUrl: item.url,
+                                        ImageIcon: item.Icon,
                                         title: item.title,
                                         subTitle: item.subtitle,
                                         isSelected: selectItem?.id === item.id,

@@ -15,6 +15,7 @@ import AppFooter from '@comp/app-footer';
 import SearchBar from '@comp/search-bar';
 import LoaderBox from '@comp/loader-box';
 import ImageBox from '@comp/image-box';
+import BillImage from '@images/bill.svg';
 
 const BbpsBillerScreen: React.FC = () => {
     const {
@@ -99,10 +100,7 @@ const BbpsBillerScreen: React.FC = () => {
                                 showChevron
                                 leading={
                                     <View style={styles.np_biller_icon}>
-                                        <ImageBox
-                                            source={require('@images/bill.png')}
-                                            resizeMode="contain"
-                                        />
+                                        <BillImage width="100%" height="100%" />
                                     </View>
                                 }
                             />

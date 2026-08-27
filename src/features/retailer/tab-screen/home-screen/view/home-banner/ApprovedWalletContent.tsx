@@ -26,6 +26,7 @@ import NotificationIcon from '@svgs/bell-notification.svg';
 import ReservedIcon from '@svgs/reserved-balance.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
 import PlusIcon from '@svgs/plus-small.svg';
+import AddMoneyImage from '@images/add-money.svg';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
@@ -166,10 +167,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                     </View>
                 </View>
                 <View style={styles.np_wallet_artwork} pointerEvents="none">
-                    <ImageBox
-                        source={require('@images/add-money.png')}
-                        resizeMode="contain"
-                    />
+                    <AddMoneyImage width="100%" height="100%" />
                 </View>
             </AnimateView>
 
