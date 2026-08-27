@@ -16,6 +16,7 @@ import type { PaymentStatusParams } from '@features/retailer/stack-screen/paymen
 import type { HistoryDetailsScreenParams } from '@features/retailer/stack-screen/history-details-screen/model/historyDetails.model';
 import type { BbpsServiceHistoryItem } from '@features/retailer/tab-screen/history-screen/helper';
 import type { BbpsTransactionDetails } from '@features/retailer/stack-screen/history-details-screen/model/historyDetails.model';
+import type { ComplaintDetailsData } from '@features/retailer/stack-screen/track-details-screen/model/trackDetails.model';
 
 // -----------------------------
 // Stack Param List & Navigation
@@ -68,6 +69,7 @@ export type ContentStackParamList = {
         backToProfile?: boolean;
         headerType?: string;
         billPaymentData?: BbpsServiceHistoryItem | BbpsTransactionDetails;
+        complaintData?: ComplaintDetailsData;
     };
     ContactUsScreen: undefined;
     NotificationScreen: undefined;

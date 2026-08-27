@@ -8,6 +8,7 @@ import TrackDetailsSkeleton from './track-details-skeleton/TrackDetailsSkeleton'
 import RechargeDetails from './details-content/RechargeDetails';
 import SupportDetails from './details-content/SupportDetails';
 import BillPaymentDetails from './details-content/BillPaymentDetails';
+import ComplaintDetails from './details-content/ComplaintDetails';
 
 /**Components */
 import { ContentLayout } from '@layout';
@@ -56,6 +57,8 @@ const TrackDetailsScreen: React.FC = () => {
         headerType,
         billPaymentData,
         isHistoryDetails,
+        complaintData,
+        isComplaintDetails,
     } = useTrackDetailsViewModel();
 
     const displayedAttachments = rechargeAttachmentData ?? attachmentData;
@@ -72,8 +75,9 @@ const TrackDetailsScreen: React.FC = () => {
                     contentStyle: styles.np_container,
                     onRefresh: onRefresh,
                     refreshing: refreshing,
-                    enableRefresh: !isHistoryDetails,
-                    isScrollWhenLoading: !isHistoryDetails && isLoading,
+                    enableRefresh: !isHistoryDetails && !isComplaintDetails,
+                    isScrollWhenLoading:
+                        !isHistoryDetails && !isComplaintDetails && isLoading,
                     isNestedBack: backToProfile,
                     nestedBackHandler: onBackNavigate,
                     headerChildren: isHistoryDetails ? (
@@ -86,7 +90,14 @@ const TrackDetailsScreen: React.FC = () => {
                     ) : undefined,
                 }}
             >
-                {isHistoryDetails && billPaymentData ? (
+                {isComplaintDetails && complaintData ? (
+                    <View style={styles.np_content_wrapper}>
+                        <ComplaintDetails
+                            complaintData={complaintData}
+                            getStatusColor={getStatusColor}
+                        />
+                    </View>
+                ) : isHistoryDetails && billPaymentData ? (
                     <View style={styles.np_content_wrapper}>
                         <BillPaymentDetails
                             billPaymentData={billPaymentData}
@@ -214,7 +225,7 @@ const TrackDetailsScreen: React.FC = () => {
                         </View>
                     </DataStateWrapper>
                 )}
-                {!isHistoryDetails && isDraftStatus && (
+                {!isHistoryDetails && !isComplaintDetails && isDraftStatus && (
                     <View style={styles.np_draft_wrapper}>
                         <InfoBanner
                             {...{

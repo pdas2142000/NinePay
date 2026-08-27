@@ -18,6 +18,7 @@ import { useRegisterComplaintMutation } from '../api/raiseComplaint.query';
 /**Navigation */
 import { navigate } from '@navigation/navigationService';
 import type { ContentStackParamList } from '@navigation/navigationTypes';
+import type { ComplaintDetailsData } from '@features/retailer/stack-screen/track-details-screen/model/trackDetails.model';
 
 type RaiseComplaintRoute = RouteProp<
     ContentStackParamList,
@@ -68,6 +69,20 @@ const useRaiseComplaintViewModel = () => {
             },
             {
                 onSuccess: (response) => {
+                    const complaintData: ComplaintDetailsData = {
+                        complaintId: response.complaintId,
+                        requestId: response.requestId,
+                        transactionReferenceId: data.transaction_ref_id.trim(),
+                        complaintType: data.complaint_type,
+                        disposition: data.complaint_disposition,
+                        description: data.complaint_description.trim(),
+                        assignedTo: response.complaintAssigned || '--',
+                        responseCode: response.responseCode || '--',
+                        responseReason: response.responseReason || '--',
+                        status: 'REGISTERED',
+                        createdAt: new Date().toISOString(),
+                    };
+
                     navigate('ThankYouScreen', {
                         title: 'Complaint Registered',
                         subtext: `Your complaint has been registered successfully. Your request ID is "${response.requestId}". Please keep it for future reference.`,
@@ -78,21 +93,45 @@ const useRaiseComplaintViewModel = () => {
                                 ref: response.requestId,
                                 type: 'COMPLAINT',
                                 backToProfile: true,
+                                complaintData,
                             }),
                     });
                 },
                 onError: (error: any) => {
-                    showToast( 
+                    const requestId = error?.requestId ?? 'DUMMY-REQ-001';
+                    const complaintId =
+                        error?.complaintId ?? 'DUMMY-COMPLAINT-001';
+                    const complaintData: ComplaintDetailsData = {
+                        complaintId,
+                        requestId,
+                        transactionReferenceId: data.transaction_ref_id.trim(),
+                        complaintType: data.complaint_type,
+                        disposition: data.complaint_disposition,
+                        description: data.complaint_description.trim(),
+                        assignedTo: '--',
+                        responseCode: error?.responseCode ?? 'ERROR',
+                        responseReason:
+                            error?.message ?? 'Unable to register complaint.',
+                        status: 'FAILED',
+                        createdAt: new Date().toISOString(),
+                    };
+
+                    showToast(
                         'error',
                         error?.message || 'Unable to register complaint.',
                     );
                     navigate('ThankYouScreen', {
                         title: 'Complaint Registered',
-                        subtext: `Your complaint has been registered successfully. Your request ID is "${
-                            error?.requestId ?? ''
-                        }". Please keep it for future reference.`,
+                        subtext: `Complaint request could not be completed. Request ID is "${requestId}".`,
                         buttonName: 'Track Status',
-                        onNavigate: () => navigate('HomeScreen'),
+                        onNavigate: () =>
+                            navigate('TrackDetailsScreen', {
+                                id: complaintId,
+                                ref: requestId,
+                                type: 'COMPLAINT',
+                                backToProfile: true,
+                                complaintData,
+                            }),
                     });
                 },
             },

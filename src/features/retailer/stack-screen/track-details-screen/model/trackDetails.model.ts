@@ -12,10 +12,11 @@ export type TrackDetailsRouteProp = RouteProp<
         TrackDetailsScreen: {
             id: string;
             ref?: string;
-            type: RequestTabType | 'BBPS_HISTORY';
+            type: RequestTabType | 'BBPS_HISTORY' | 'COMPLAINT';
             backToProfile?: boolean;
             headerType?: string;
             billPaymentData?: BbpsServiceHistoryItem | BbpsTransactionDetails;
+            complaintData?: ComplaintDetailsData;
         };
     },
     'TrackDetailsScreen'
@@ -44,6 +45,25 @@ export interface SupportDetailsProps {
 
 export interface BillPaymentDetailsProps {
     billPaymentData: BbpsServiceHistoryItem | BbpsTransactionDetails;
+    getStatusColor: (status: string) => string;
+}
+
+export interface ComplaintDetailsData {
+    complaintId: string;
+    requestId: string;
+    transactionReferenceId: string;
+    complaintType: string;
+    disposition: string;
+    description: string;
+    assignedTo: string;
+    responseCode: string;
+    responseReason: string;
+    status: string;
+    createdAt: string;
+}
+
+export interface ComplaintDetailsProps {
+    complaintData: ComplaintDetailsData;
     getStatusColor: (status: string) => string;
 }
 

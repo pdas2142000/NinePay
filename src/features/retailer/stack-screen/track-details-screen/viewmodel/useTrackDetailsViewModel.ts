@@ -38,8 +38,10 @@ const useTrackDetailsViewModel = () => {
         backToProfile,
         headerType,
         billPaymentData,
+        complaintData,
     } = route.params;
     const isHistoryDetails = type === 'BBPS_HISTORY' && !!billPaymentData;
+    const isComplaintDetails = type === 'COMPLAINT' && !!complaintData;
     const navigation = useNavigation<any>();
     const { userId } = useAuth();
 
@@ -212,14 +214,15 @@ const useTrackDetailsViewModel = () => {
         scrollY,
         onScroll,
         scrollRef,
-        headerText:
-            isHistoryDetails
-                ? 'Bill Payment Details'
-                : type === 'SUPPORT'
-                ? ref
-                : type === 'WITHDRAW'
-                ? 'Withdraw Details'
-                : 'Recharge Details',
+        headerText: isHistoryDetails
+            ? 'Bill Payment Details'
+            : isComplaintDetails
+            ? 'Complaint Details'
+            : type === 'SUPPORT'
+            ? ref
+            : type === 'WITHDRAW'
+            ? 'Withdraw Details'
+            : 'Recharge Details',
         attachmentData,
         ClickFinalSubmit,
         isDraftStatus,
@@ -245,6 +248,8 @@ const useTrackDetailsViewModel = () => {
         headerType,
         billPaymentData,
         isHistoryDetails,
+        complaintData,
+        isComplaintDetails,
     };
 };
 
