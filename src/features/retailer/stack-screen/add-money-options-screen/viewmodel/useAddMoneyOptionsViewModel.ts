@@ -1,13 +1,9 @@
 /**React Imports */
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 /**Library */
-import Clipboard from '@react-native-clipboard/clipboard';
-
 /**Local Import */
 import { navigate } from '@navigation/navigationService';
-import { useGetAllOwnerBank } from '@features/retailer/tab-screen/wallet-screen/api/wallet.query';
-import { BankAccountResponseType } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
 
 /**Hooks */
 import { useScrollHandler } from '@hooks';
@@ -25,12 +21,7 @@ type WalletOption = {
     optionClick: () => void;
 };
 
-type modalType =
-    | 'ONLINE'
-    | 'MANUAL'
-    | 'SELECT_BANK'
-    | 'SHOW_QR'
-    | 'NINEPAY_BANK';
+type modalType = 'ONLINE' | 'MANUAL';
 
 const useAddMoneyOptionsViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -38,25 +29,6 @@ const useAddMoneyOptionsViewModel = () => {
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [modalType, setModalType] = useState<modalType | null>(null);
     const [modalHeader, setModalHeader] = useState<string>('');
-    const [selectAccountDetails, setSelectAccountDetails] =
-        useState<BankAccountResponseType | null>(null);
-
-    /**
-     * Server api call
-     */
-    const { data: AllOwnerBank, isLoading: isAllOwnerBankLoading } =
-        useGetAllOwnerBank();
-
-    /**
-     * check primary bank and store in state
-     */
-    useEffect(() => {
-        if (AllOwnerBank?.length) {
-            const primaryBank = AllOwnerBank.find((bank) => bank.isPrimary);
-
-            setSelectAccountDetails(primaryBank ?? AllOwnerBank[0]);
-        }
-    }, [AllOwnerBank]);
 
     /**
      * open modal
@@ -103,14 +75,6 @@ const useAddMoneyOptionsViewModel = () => {
         },
     ];
 
-    /**
-     * copy text
-     */
-
-    const handleCopy = (text: string) => {
-        Clipboard.setString(text);
-    };
-
     return {
         onScroll,
         scrollY,
@@ -121,12 +85,6 @@ const useAddMoneyOptionsViewModel = () => {
         setIsModalVisible,
         walletOptions,
         modalHeader,
-        AllOwnerBank,
-        isAllOwnerBankLoading,
-        openModal,
-        setSelectAccountDetails,
-        selectAccountDetails,
-        handleCopy,
     };
 };
 

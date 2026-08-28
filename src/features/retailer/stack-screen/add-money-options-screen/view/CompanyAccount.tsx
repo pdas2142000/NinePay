@@ -17,7 +17,7 @@ import QRCode from '@svgs/qr-code.svg';
 import { AddMoneyOptionsStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
 
-type modalType = 'ONLINE' | 'MANUAL' | 'SELECT_BANK' | 'SHOW_QR';
+type modalType = 'SELECT_BANK' | 'SHOW_QR';
 
 interface CompanyAccountProps {
     openModal: (type: modalType | null, header: string) => void;

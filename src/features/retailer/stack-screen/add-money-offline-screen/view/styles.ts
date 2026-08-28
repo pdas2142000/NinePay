@@ -12,6 +12,22 @@ export const AddMoneyOfflineScreenStyles = StyleSheet.create({
     np_wrapper: {
         flexGrow: 1,
     },
+    np_bank_section: {
+        marginTop: ms(22),
+        gap: ms(12),
+    },
+    np_bank_loader: {
+        minHeight: ms(120),
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        borderRadius: ms(16),
+        backgroundColor: colors.np_white,
+    },
+    np_bank_list: {
+        gap: ms(10),
+    },
     np_section_heading: {
         marginTop: ms(24),
         marginBottom: ms(12),

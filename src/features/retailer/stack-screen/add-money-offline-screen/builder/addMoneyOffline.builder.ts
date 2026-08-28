@@ -21,18 +21,6 @@ export const RechargeWalletBuilder = (
 ): RechargeWalletBuilderItem[] => {
     return [
         {
-            name: 'select_bank',
-            parent: 'menual_add_money',
-            type: 'dropdown',
-            flag: 'show_info',
-            label: true,
-            placeholder: true,
-            control: control,
-            Icon: ModeIcon,
-            size: 18,
-            options: [],
-        },
-        {
             name: 'deposit_mode',
             parent: 'menual_add_money',
             type: 'dropdown',

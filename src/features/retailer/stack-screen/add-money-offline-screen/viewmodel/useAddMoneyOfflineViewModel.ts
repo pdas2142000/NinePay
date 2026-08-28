@@ -1,9 +1,10 @@
 /**React Imports */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 /**Library */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import Clipboard from '@react-native-clipboard/clipboard';
 
 /**Local Import */
 import { DepositSlipSchema } from '../schema/addMoneyOffline.schema';
@@ -18,6 +19,7 @@ import {
     DepositSlipformValue,
     PaymentMode,
     RechargeWalletformValue,
+    BankAccountResponseType,
 } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
 import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 
@@ -31,6 +33,11 @@ import { useInvalidateQueries, useScrollHandler } from '@hooks';
 const useAddMoneyOfflineViewModel = () => {
     const [showModal, setShowModal] = useState<boolean>(false);
     const [walletRechargeId, setWalletRechargeId] = useState<string | null>('');
+    const [bankModalType, setBankModalType] = useState<
+        'SELECT_BANK' | 'SHOW_QR' | 'NINEPAY_BANK' | null
+    >(null);
+    const [selectedAccount, setSelectedAccount] =
+        useState<BankAccountResponseType | null>(null);
 
     const { userId } = useAuth();
     const { showToast } = useToast();
@@ -42,7 +49,8 @@ const useAddMoneyOfflineViewModel = () => {
     const { mutate, isPending, reset } = useDepositMoneyDetailsMutation();
     const { mutate: DepositRecieptMutate, isPending: DepositRecieptPending } =
         useDepositRecipt();
-    const { data: AllOwnerBank } = useGetAllOwnerBank();
+    const { data: AllOwnerBank, isLoading: isAllOwnerBankLoading } =
+        useGetAllOwnerBank();
     const { invalidate } = useInvalidateQueries();
 
     /**
@@ -54,6 +62,19 @@ const useAddMoneyOfflineViewModel = () => {
     });
 
     const depositMode = watch('deposit_mode');
+
+    useEffect(() => {
+        if (AllOwnerBank?.length) {
+            const primaryBank = AllOwnerBank.find((bank) => bank.isPrimary);
+            setSelectedAccount(primaryBank ?? AllOwnerBank[0]);
+        }
+    }, [AllOwnerBank]);
+
+    const openBankModal = (
+        type: 'SELECT_BANK' | 'SHOW_QR' | 'NINEPAY_BANK' | null,
+    ) => setBankModalType(type);
+
+    const handleCopy = (text: string) => Clipboard.setString(text);
 
     /**
      * form control and validation using react-hook-form and yup
@@ -72,7 +93,10 @@ const useAddMoneyOfflineViewModel = () => {
      * Handle form submit for details form
      */
     const onSubmit = handleSubmit((data) => {
-        if (!userId) {
+        if (!userId || !selectedAccount) {
+            if (!selectedAccount) {
+                showToast('error', 'Please select a NinePay bank account');
+            }
             return;
         }
         slipReset();
@@ -83,7 +107,7 @@ const useAddMoneyOfflineViewModel = () => {
             transactionId: data.transaction_id,
             remarks: data.note,
             paymentDate: data?.transaction_date?.date ?? '',
-            companyBankAccountId: data?.select_bank,
+            companyBankAccountId: selectedAccount.companyBankAccountId,
         };
 
         mutate(
@@ -170,6 +194,12 @@ const useAddMoneyOfflineViewModel = () => {
         DepositRecieptPending,
         depositMode,
         AllOwnerBank,
+        isAllOwnerBankLoading,
+        selectedAccount,
+        setSelectedAccount,
+        bankModalType,
+        openBankModal,
+        handleCopy,
     };
 };
 

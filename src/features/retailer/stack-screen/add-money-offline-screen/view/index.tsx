@@ -1,5 +1,5 @@
 /**React Imports */
-import { View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
@@ -16,6 +16,8 @@ import Button from '@comp/button';
 import ActionModal from '@comp/action-modal';
 import NoticeCard from '@comp/notice-card';
 import SectionHeader from '@comp/section-header';
+import SelectionList from '@comp/selection-list';
+import Spinner from '@comp/spinner';
 import { ContentLayout } from '@layout';
 import {
     AmountInputForm,
@@ -28,6 +30,12 @@ import {
 /**Icons */
 import ShieldCheckIcon from '@svgs/shield-check-outline.svg';
 import AddMoneyImage from '@images/add-money.svg';
+import InfoIcon from '@svgs/info.svg';
+
+import CompanyAccount from '../../add-money-options-screen/view/CompanyAccount';
+import AccountQRDetailsContent from '../../add-money-options-screen/view/account-qr-details';
+import UseOfBankAccount from '../../add-money-options-screen/view/UseOfBankAccount';
+import { AddMoneyOptionsStyles as accountStyles } from '../../add-money-options-screen/view/styles';
 
 /**Styles */
 import { AddMoneyOfflineScreenStyles as styles } from './styles';
@@ -48,6 +56,12 @@ const AddMoneyOfflineScreen: React.FC = () => {
         DepositRecieptPending,
         depositMode,
         AllOwnerBank,
+        isAllOwnerBankLoading,
+        selectedAccount,
+        setSelectedAccount,
+        bankModalType,
+        openBankModal,
+        handleCopy,
     } = useAddMoneyOfflineViewModel();
 
     return (
@@ -64,6 +78,37 @@ const AddMoneyOfflineScreen: React.FC = () => {
             >
                 <View style={styles.np_wrapper}>
                     <WalletBanner ImageComponent={AddMoneyImage} />
+                    <View style={styles.np_bank_section}>
+                        <SectionHeader
+                            title="NinePay Bank Account"
+                            subtitle="Transfer to this verified account"
+                        >
+                            <TouchableOpacity
+                                activeOpacity={0.8}
+                                style={accountStyles.np_list_info_box}
+                                onPress={() => openBankModal('NINEPAY_BANK')}
+                            >
+                                <InfoIcon
+                                    {...IconProps(10)}
+                                    fill={colors.np_primary}
+                                />
+                                <Text style={accountStyles.np_list_description}>
+                                    How to use
+                                </Text>
+                            </TouchableOpacity>
+                        </SectionHeader>
+                        {isAllOwnerBankLoading ? (
+                            <View style={styles.np_bank_loader}>
+                                <Spinner size={20} />
+                            </View>
+                        ) : (
+                            <CompanyAccount
+                                openModal={(type) => openBankModal(type)}
+                                selectAccountDetails={selectedAccount}
+                                handleCopy={handleCopy}
+                            />
+                        )}
+                    </View>
                     <SectionHeader
                         title="Deposit Amount"
                         subtitle="Enter the amount deposited to our bank account"
@@ -167,6 +212,51 @@ const AddMoneyOfflineScreen: React.FC = () => {
                             disabled: DepositRecieptPending,
                         }}
                     />
+                </View>
+            </ActionModal>
+            <ActionModal
+                isModalVisible={bankModalType !== null}
+                setIsModalVisible={(visible) => {
+                    if (!visible) openBankModal(null);
+                }}
+                header={
+                    bankModalType === 'SELECT_BANK'
+                        ? 'Select Bank'
+                        : bankModalType === 'SHOW_QR'
+                          ? 'Account QR Code'
+                          : 'Use of NinePay Bank Account'
+                }
+                isModalCenter={bankModalType !== 'SELECT_BANK'}
+                onCloseModal={() => openBankModal(null)}
+            >
+                <View style={accountStyles.np_action_modal}>
+                    {bankModalType === 'SELECT_BANK' ? (
+                        <View style={styles.np_bank_list}>
+                            {AllOwnerBank?.map((item) => (
+                                <SelectionList
+                                    key={item.companyBankAccountId}
+                                    imageUrl={item.bankLogoUrl}
+                                    title={item.bankName}
+                                    subTitle={item.accountNumber}
+                                    isSelected={
+                                        selectedAccount?.companyBankAccountId ===
+                                        item.companyBankAccountId
+                                    }
+                                    onPress={() => {
+                                        setSelectedAccount(item);
+                                        openBankModal(null);
+                                    }}
+                                />
+                            ))}
+                        </View>
+                    ) : bankModalType === 'SHOW_QR' ? (
+                        <AccountQRDetailsContent
+                            selectAccountDetails={selectedAccount}
+                            handleCopy={handleCopy}
+                        />
+                    ) : bankModalType === 'NINEPAY_BANK' ? (
+                        <UseOfBankAccount />
+                    ) : null}
                 </View>
             </ActionModal>
         </>
