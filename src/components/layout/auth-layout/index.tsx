@@ -3,7 +3,6 @@ import {
     View,
     Text,
     ScrollView,
-    Image,
     TouchableOpacity,
     KeyboardAvoidingView,
     Platform,
@@ -21,6 +20,7 @@ import {
 
 /** Icons */
 import LeftIcon from '@svgs/left.svg';
+import LogoImage from '@images/logo.svg';
 import { colors, IconProps } from '@theme';
 
 /*Types*/
@@ -60,10 +60,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                     <View style={styles.np_content}>
                         <View style={styles.np_main_content}>
                             <View style={styles.np_image_box}>
-                                <Image
-                                    source={require('@images/logo.png')}
-                                    style={styles.np_image}
-                                />
+                                <LogoImage {...IconProps(76)} />
                             </View>
 
                             <View style={styles.np_title_container}>

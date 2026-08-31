@@ -29,6 +29,7 @@ import { Skeleton } from '@comp/skeleton';
 /**Icons */
 import UserShopIcon from '@svgs/user-shop.svg';
 import UserIdIcon from '@svgs/id-badge.svg';
+import UserImage from '@images/user.svg';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
@@ -111,11 +112,10 @@ const ProfileScreen: React.FC = () => {
                                             <Spinner size={24} />
                                         ) : (
                                             <ImageBox
-                                                source={
-                                                    profileImage ||
-                                                    require('@images/user.png')
-                                                }
+                                                source={profileImage}
                                                 resizeMode="cover"
+                                                FallbackIcon={UserImage}
+                                                fallbackIconSize={64}
                                             />
                                         )}
                                     </View>

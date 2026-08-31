@@ -4,6 +4,7 @@ import React from 'react';
 
 /**Components */
 import ImageBox from '@comp/image-box';
+import LogoImage from '@images/logo.svg';
 
 /**Styles */
 import { ListItemStyles as styles } from './styles';
@@ -71,12 +72,7 @@ const ListItem: React.FC<ListItemProps> = ({
                     {SourceType === 'ADMIN' && (
                         <View style={styles.np_cover_box}>
                             <View style={styles.np_badge}>
-                                <ImageBox
-                                    {...{
-                                        source: require('@images/logo.png'),
-                                        resizeMode: 'contain',
-                                    }}
-                                />
+                                <LogoImage {...IconProps(14)} />
                             </View>
                         </View>
                     )}

@@ -7,11 +7,11 @@ import LinearGradient from 'react-native-linear-gradient';
 
 /** Components */
 import AnimateView from '@comp/animate-view';
-import ImageBox from '@comp/image-box';
 import Pulse from '@comp/pulse';
+import LogoImage from '@images/logo.svg';
 
 /** Theme */
-import { colors } from '@theme';
+import { colors, IconProps } from '@theme';
 
 /** Local Imports */
 import useSplashViewModel from '../viewmodel/useSplashViewModel';
@@ -83,14 +83,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({
                     <View style={styles.np_logo_glow} />
                     <View style={styles.np_logo_card}>
                         <View style={styles.np_logo_box}>
-                            <ImageBox
-                                source={require('@images/logo.png')}
-                                // fallbackSource={require('@images/logo.png')}
-                                resizeMode="contain"
-                                onLoad={() => {
-                                    if (!isPending) onContentReady?.();
-                                }}
-                            />
+                            <LogoImage {...IconProps(92)} />
                         </View>
                     </View>
                 </AnimateView>

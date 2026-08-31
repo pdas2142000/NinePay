@@ -159,13 +159,30 @@ export const AddMoneyOptionsStyles = StyleSheet.create({
     np_select_action: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: ms(4),
         paddingHorizontal: ms(8),
         paddingVertical: ms(5),
         borderRadius: ms(20),
         backgroundColor: colors.np_white,
         borderWidth: 1,
         borderColor: colors.np_primary + '12',
+    },
+    np_account_actions: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(6),
+    },
+    np_expand_action: {
+        width: ms(30),
+        height: ms(30),
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: ms(15),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        backgroundColor: colors.np_primary + '05',
+    },
+    np_chevron_expanded: {
+        transform: [{ rotate: '180deg' }],
     },
     np_select_text: {
         color: colors.np_primary,

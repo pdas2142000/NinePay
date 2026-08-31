@@ -7,6 +7,7 @@ import FastImage from 'react-native-fast-image';
 
 /**Components */
 import Spinner from '@comp/spinner';
+import { IconProps } from '@theme';
 
 /**Styles */
 import { ImageBoxStyles as styles } from './styles';
@@ -18,6 +19,8 @@ interface ImageBoxProps {
     resizeMode?: keyof typeof FastImage.resizeMode;
     imageStyle?: any;
     onLoad?: () => void;
+    FallbackIcon?: React.ComponentType<any>;
+    fallbackIconSize?: number;
 }
 
 /*Main export*/
@@ -27,6 +30,8 @@ const ImageBox: React.FC<ImageBoxProps> = ({
     resizeMode = 'cover',
     imageStyle,
     onLoad,
+    FallbackIcon,
+    fallbackIconSize = 32,
 }) => {
     const [loading, setLoading] = useState<boolean>(false);
     const [showLoader, setShowLoader] = useState<boolean>(false);
@@ -74,6 +79,14 @@ const ImageBox: React.FC<ImageBoxProps> = ({
     const handleLoadEnd = () => {
         setLoading(false);
     };
+
+    if ((!source || error) && FallbackIcon) {
+        return (
+            <View style={styles.np_container}>
+                <FallbackIcon {...IconProps(fallbackIconSize)} />
+            </View>
+        );
+    }
 
     return (
         <View style={styles.np_container}>

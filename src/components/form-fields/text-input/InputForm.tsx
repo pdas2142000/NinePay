@@ -23,6 +23,7 @@ import Spinner from '@comp/spinner';
 import EyeIcon from '@svgs/eye.svg';
 import EyeSlashIcon from '@svgs/eye-slash.svg';
 import VerifyCheckIcon from '@svgs/verify-check.svg';
+import PanImage from '@images/pan.svg';
 
 /**Styles */
 import { InputFormStyles as styles } from './styles';
@@ -137,14 +138,14 @@ export const InputForm: React.FC<CustomInputProps> = ({
                         >
                             {isImage && (
                                 <View style={styles.np_image_box}>
-                                    <Image
-                                        source={
-                                            name === 'pan_number'
-                                                ? require('@images/pan.png')
-                                                : require('@images/aadhaar.png')
-                                        }
-                                        style={styles.np_image}
-                                    />
+                                    {name === 'pan_number' ? (
+                                        <PanImage {...IconProps(25)} />
+                                    ) : (
+                                        <Image
+                                            source={require('@images/aadhaar.png')}
+                                            style={styles.np_image}
+                                        />
+                                    )}
                                 </View>
                             )}
                             {Icon && (

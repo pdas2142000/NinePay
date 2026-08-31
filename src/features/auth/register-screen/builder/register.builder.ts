@@ -13,6 +13,7 @@ import {
 import RoleIcon from '@svgs/register/role.svg';
 import EmailIcon from '@svgs/register/email.svg';
 import PhoneCallIcon from '@svgs/register/phone-call.svg';
+import PanImage from '@images/pan.svg';
 
 /** Register Role Builder */
 export const RegisterRoleBuilder = (
@@ -88,7 +89,7 @@ export const VerificationFieldsBuilder = (
             required: true,
             control: control,
             isImage: true,
-            photo: require('@images/pan.png'),
+            photo: PanImage,
             length: 10,
             isVeifyBtnShow: true,
         },

@@ -21,6 +21,7 @@ import AddMoneyImage from '@images/add-money.svg';
 /**Styles */
 import { AddMoneyOptionsStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
+import AppFooter from '@comp/app-footer';
 
 const AddMoneyOptionsScreen: React.FC = () => {
     const {
@@ -94,6 +95,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
                         })}
                     </View>
                 </View>
+                <AppFooter />
                 <ActionModal
                     {...{
                         isModalVisible,

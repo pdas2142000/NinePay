@@ -27,6 +27,7 @@ import ReservedIcon from '@svgs/reserved-balance.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
 import PlusIcon from '@svgs/plus-small.svg';
 import AddMoneyImage from '@images/add-money.svg';
+import UserImage from '@images/user.svg';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
@@ -85,7 +86,8 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                                 <ImageBox
                                     source={profileImage}
                                     resizeMode="cover"
-                                    fallbackSource={require('@images/user.png')}
+                                    FallbackIcon={UserImage}
+                                    fallbackIconSize={36}
                                 />
                             )}
                         </View>

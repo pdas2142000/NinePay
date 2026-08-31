@@ -17,7 +17,6 @@ import ActionModal from '@comp/action-modal';
 import NoticeCard from '@comp/notice-card';
 import SectionHeader from '@comp/section-header';
 import SelectionList from '@comp/selection-list';
-import Spinner from '@comp/spinner';
 import { ContentLayout } from '@layout';
 import {
     AmountInputForm,
@@ -40,6 +39,7 @@ import { AddMoneyOptionsStyles as accountStyles } from '../../add-money-options-
 /**Styles */
 import { AddMoneyOfflineScreenStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
+import LoaderBox from '@comp/loader-box';
 
 const AddMoneyOfflineScreen: React.FC = () => {
     const {
@@ -99,7 +99,7 @@ const AddMoneyOfflineScreen: React.FC = () => {
                         </SectionHeader>
                         {isAllOwnerBankLoading ? (
                             <View style={styles.np_bank_loader}>
-                                <Spinner size={20} />
+                                <LoaderBox />
                             </View>
                         ) : (
                             <CompanyAccount
@@ -223,8 +223,8 @@ const AddMoneyOfflineScreen: React.FC = () => {
                     bankModalType === 'SELECT_BANK'
                         ? 'Select Bank'
                         : bankModalType === 'SHOW_QR'
-                          ? 'Account QR Code'
-                          : 'Use of NinePay Bank Account'
+                        ? 'Account QR Code'
+                        : 'Use of NinePay Bank Account'
                 }
                 isModalCenter={bankModalType !== 'SELECT_BANK'}
                 onCloseModal={() => openBankModal(null)}

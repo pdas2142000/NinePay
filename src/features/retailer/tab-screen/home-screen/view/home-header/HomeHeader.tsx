@@ -19,6 +19,7 @@ import Spinner from '@comp/spinner';
 /**Icons */
 import SupportIcon from '@svgs/support.svg';
 import BellIcon from '@svgs/bell.svg';
+import UserImage from '@images/user.svg';
 
 /**Styles */
 import { colors, IconProps, ms } from '@theme';
@@ -66,7 +67,8 @@ const HomeHeader: React.FC = () => {
                             <ImageBox
                                 source={profileImage}
                                 resizeMode="cover"
-                                fallbackSource={require('@images/user.png')}
+                                FallbackIcon={UserImage}
+                                fallbackIconSize={36}
                             />
                         )}
                     </View>
