@@ -22,6 +22,8 @@ import {
     BankAccountResponseType,
 } from '@features/retailer/tab-screen/wallet-screen/model/wallet.model';
 import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
+import { QUICK_AMOUNTS } from '../helper/addMoneyOffline.helper';
+import type { DepositQuickAmount } from '@comp/deposit-amount-form';
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
@@ -57,11 +59,19 @@ const useAddMoneyOfflineViewModel = () => {
      * form control and validation using react-hook-form and yup
      * Recharge Wallet details
      */
-    const { control, handleSubmit, watch } = useForm<RechargeWalletformValue>({
-        mode: 'onChange',
-    });
+    const { control, handleSubmit, watch, setValue } =
+        useForm<RechargeWalletformValue>({
+            mode: 'onChange',
+        });
 
     const depositMode = watch('deposit_mode');
+
+    const handleAmountSelect = (item: DepositQuickAmount) => {
+        setValue('amount', String(item.amount), {
+            shouldValidate: true,
+            shouldDirty: true,
+        });
+    };
 
     useEffect(() => {
         if (AllOwnerBank?.length) {
@@ -200,6 +210,8 @@ const useAddMoneyOfflineViewModel = () => {
         bankModalType,
         openBankModal,
         handleCopy,
+        QUICK_AMOUNTS,
+        handleAmountSelect,
     };
 };
 

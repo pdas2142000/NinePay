@@ -62,6 +62,8 @@ const AddMoneyOfflineScreen: React.FC = () => {
         bankModalType,
         openBankModal,
         handleCopy,
+        QUICK_AMOUNTS,
+        handleAmountSelect,
     } = useAddMoneyOfflineViewModel();
 
     return (
@@ -116,7 +118,14 @@ const AddMoneyOfflineScreen: React.FC = () => {
                     />
                     {AmountBuilder(control).map((item, index) => {
                         if (item.type === 'amount') {
-                            return <AmountInputForm key={index} {...item} />;
+                            return (
+                                <AmountInputForm
+                                    key={index}
+                                    {...item}
+                                    quickAmounts={QUICK_AMOUNTS}
+                                    onQuickAmountSelect={handleAmountSelect}
+                                />
+                            );
                         }
                     })}
                     <SectionHeader
