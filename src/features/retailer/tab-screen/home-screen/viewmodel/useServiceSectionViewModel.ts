@@ -67,8 +67,8 @@ const useServiceSectionViewModel = (service: ServiceWithSubServices) => {
     );
 
     const handleViewAll = useCallback(() => {
-        navigate('ServicesScreen');
-    }, []);
+        navigate('AllSubServicesScreen', { service });
+    }, [service]);
 
     return {
         title,
