@@ -19,7 +19,10 @@ const getServiceCode = (service: ServiceWithSubServices) =>
         .toUpperCase()
         .replace(/[\s_-]/g, '');
 
-const useServiceSectionViewModel = (service: ServiceWithSubServices) => {
+const useServiceSectionViewModel = (
+    service: ServiceWithSubServices,
+    subServiceLimit = HOME_SUB_SERVICE_LIMIT,
+) => {
     const serviceCode = getServiceCode(service);
     const title =
         serviceCode === 'BBPS'
@@ -28,13 +31,13 @@ const useServiceSectionViewModel = (service: ServiceWithSubServices) => {
     const items = useMemo<CategoryGridItem[]>(
         () =>
             service.subServices
-                .slice(0, HOME_SUB_SERVICE_LIMIT)
+                .slice(0, subServiceLimit)
                 .map((subService) => ({
                     id: subService.id,
                     title: subService.displayName || subService.subServiceName,
                     ...getSubServiceIcon(subService),
                 })),
-        [service.subServices],
+        [service.subServices, subServiceLimit],
     );
 
     const handleSubServicePress = useCallback(
@@ -74,7 +77,7 @@ const useServiceSectionViewModel = (service: ServiceWithSubServices) => {
         title,
         serviceCode,
         items,
-        showViewAll: service.subServices.length > HOME_SUB_SERVICE_LIMIT,
+        showViewAll: service.subServices.length > subServiceLimit,
         handleSubServicePress,
         handleViewAll,
     };

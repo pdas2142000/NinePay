@@ -8,24 +8,66 @@ import useServicesViewModel from '../viewmodel/useServicesViewModel';
 
 /**Components */
 import { ContentLayout } from '@layout';
-import WorkInProgress from '@comp/work-in-progress';
+import ServiceSection from '@features/retailer/tab-screen/home-screen/view/services/ServiceSection';
+import DataStateWrapper from '@comp/view-state';
+import InternalError from '@comp/internal-error';
+import NotFound from '@comp/not-found';
+import Spinner from '@comp/spinner';
 
 /**Main Export */
 const ServicesScreen: React.FC = () => {
-    const { scrollY, onScroll, scrollRef } = useServicesViewModel();
+    const {
+        scrollY,
+        onScroll,
+        scrollRef,
+        services,
+        isLoading,
+        isError,
+        refreshing,
+        onRefresh,
+    } = useServicesViewModel();
 
     return (
         <ContentLayout
             {...{
-                screenName: 'Services',
+                screenName: 'All Services',
                 onScroll: onScroll,
                 scrollY: scrollY,
                 scrollRef: scrollRef,
+                refreshing,
+                onRefresh,
+                enableRefresh: true,
+                isScrollWhenLoading: isLoading,
+                contentStyle: styles.np_container,
             }}
         >
-            <View style={styles.np_container}>
-                <WorkInProgress />
-            </View>
+            <DataStateWrapper
+                isLoading={isLoading}
+                isError={isError}
+                isEmpty={!services.length}
+                loadingComponent={
+                    <View style={styles.np_state}>
+                        <Spinner />
+                    </View>
+                }
+                errorComponent={
+                    <InternalError containerStyle={styles.np_state} />
+                }
+                emptyComponent={
+                    <NotFound
+                        title="No services available"
+                        containerStyle={styles.np_state}
+                    />
+                }
+            >
+                {services.map((service) => (
+                    <ServiceSection
+                        key={service.id}
+                        service={service}
+                        subServiceLimit={8}
+                    />
+                ))}
+            </DataStateWrapper>
         </ContentLayout>
     );
 };

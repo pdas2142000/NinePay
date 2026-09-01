@@ -1,5 +1,11 @@
 /**Hooks */
-import { useScrollHandler } from '@hooks';
+import { usePullToRefresh, useScrollHandler } from '@hooks';
+
+/**Context */
+import { useAuth } from '@store/auth-session/authSession.selector';
+
+/**Queries */
+import { useServiceCatalog } from '@features/retailer/shared/api/retailerShared.query';
 
 /**
  * Owns the scroll state for the Services tab. Keeping it in a viewmodel makes
@@ -7,6 +13,14 @@ import { useScrollHandler } from '@hooks';
  */
 const useServicesViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+    const { userId } = useAuth();
+    const {
+        data: services = [],
+        isLoading,
+        isError,
+        refetch,
+    } = useServiceCatalog(userId);
+    const { refreshing, onRefresh } = usePullToRefresh([refetch]);
 
     /** Values consumed by the Services screen's ContentLayout. */
     return {
@@ -16,6 +30,11 @@ const useServicesViewModel = () => {
         onScroll,
         /** Ref attached to the screen's scroll container. */
         scrollRef,
+        services,
+        isLoading,
+        isError,
+        refreshing,
+        onRefresh,
     };
 };
 

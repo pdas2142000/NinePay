@@ -15,9 +15,13 @@ import BharatConnectIcon from '@images/bharat-connect/bc_small.svg';
 
 export interface ServiceSectionProps {
     service: ServiceWithSubServices;
+    subServiceLimit?: number;
 }
 
-const ServiceSection: React.FC<ServiceSectionProps> = ({ service }) => {
+const ServiceSection: React.FC<ServiceSectionProps> = ({
+    service,
+    subServiceLimit,
+}) => {
     const {
         title,
         serviceCode,
@@ -25,7 +29,7 @@ const ServiceSection: React.FC<ServiceSectionProps> = ({ service }) => {
         showViewAll,
         handleSubServicePress,
         handleViewAll,
-    } = useServiceSectionViewModel(service);
+    } = useServiceSectionViewModel(service, subServiceLimit);
 
     return (
         <View style={styles.np_section}>
