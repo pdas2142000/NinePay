@@ -35,6 +35,7 @@ const WithdrawMoneyOfflineScreen: React.FC = () => {
         bankOptions,
         isBankListLoading,
         onSubmit,
+        isWithdrawPending,
     } = useWithdrawMoneyOfflineViewModel();
 
     return (
@@ -91,7 +92,8 @@ const WithdrawMoneyOfflineScreen: React.FC = () => {
                 <Button
                     title="Submit"
                     onPress={onSubmit}
-                    disabled={isBankListLoading}
+                    loading={isWithdrawPending}
+                    disabled={isBankListLoading || isWithdrawPending}
                     topMargin={0}
                 />
             </View>
