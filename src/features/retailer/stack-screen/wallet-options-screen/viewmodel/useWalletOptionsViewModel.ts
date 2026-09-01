@@ -105,7 +105,9 @@ const useWalletOptionsViewModel = () => {
             description: 'How to use',
             Icon: DepositIcon,
             onPress: showWipToast,
-            optionClick: showWipToast,
+            optionClick: () => {
+                navigate('WithdrawMoneyOfflineScreen');
+            },
         },
     ];
 

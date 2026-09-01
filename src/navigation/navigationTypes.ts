@@ -61,6 +61,7 @@ export type ContentStackParamList = {
         type: 'ADD_MONEY' | 'WITHDRAW';
     };
     AddMoneyOfflineScreen: undefined;
+    WithdrawMoneyOfflineScreen: undefined;
     AddMoneyOnline: undefined;
     TrackRequestScreen: undefined;
     TrackRequestSingleScreen: undefined;
