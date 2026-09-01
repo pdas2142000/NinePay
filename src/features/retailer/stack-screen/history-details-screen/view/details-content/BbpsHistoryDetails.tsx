@@ -15,7 +15,9 @@ const BbpsHistoryDetails: React.FC<BbpsHistoryDetailsProps> = ({
     historyData,
 }) => (
     <AnimatedFlatList
-        data={historyData}
+        data={historyData.filter(
+            (item) => item.transactionStatus !== 'BILL_FETCHED',
+        )}
         keyExtractor={(item) => item.transactionId}
         showsVerticalScrollIndicator={false}
         scrollEnabled={false}
@@ -26,6 +28,8 @@ const BbpsHistoryDetails: React.FC<BbpsHistoryDetailsProps> = ({
                 item.completedAt || item.initiatedAt || item.createdAt;
             const referenceId =
                 item.ninepayTransctionCustomId || item.paymentRequestId;
+            const amountInRupees = Number(item.amount || 0) / 100;
+            const totalAmountInRupees = Number(item.totalAmount || 0) / 100;
             const statusColor =
                 item.transactionStatus === 'SUCCESS'
                     ? colors.np_green
@@ -48,7 +52,7 @@ const BbpsHistoryDetails: React.FC<BbpsHistoryDetailsProps> = ({
                                 fill={colors.np_primary_dark}
                             />
                             <Text style={styles.np_amount_text}>
-                                {formatWithCommas(item.totalAmount)}
+                                {formatWithCommas(totalAmountInRupees)}
                             </Text>
                         </View>
                     }
@@ -85,9 +89,9 @@ const BbpsHistoryDetails: React.FC<BbpsHistoryDetailsProps> = ({
                                         : []),
                                 ],
                                 customerName: item.remitterName,
-                                amount: item.amount,
+                                amount: amountInRupees,
                                 convenienceFee: item.convenienceFee,
-                                totalAmount: item.totalAmount,
+                                totalAmount: totalAmountInRupees,
                                 paymentMode: item.paymentMode,
                                 status: item.transactionStatus,
                                 transactionDate,

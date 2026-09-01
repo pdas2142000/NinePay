@@ -179,7 +179,7 @@ const BillPaymentDetails: React.FC<BillPaymentDetailsProps> = ({
                         title="Initiated At"
                         value={formatDate(
                             detailedData.initiatedAt,
-                            'Do MMM YYYY hh:mm A',
+                            'Do MMM YYYY hh:mm:ss A',
                         )}
                     />
                     {detailedData.completedAt ? (
@@ -187,7 +187,7 @@ const BillPaymentDetails: React.FC<BillPaymentDetailsProps> = ({
                             title="Completed At"
                             value={formatDate(
                                 detailedData.completedAt,
-                                'Do MMM YYYY hh:mm A',
+                                'Do MMM YYYY hh:mm:ss A',
                             )}
                         />
                     ) : null}
