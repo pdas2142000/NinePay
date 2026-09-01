@@ -67,6 +67,7 @@ export interface BbpsBillPaymentErrorInfoDto {
 
 export interface BbpsBillPaymentResponseDto {
     requestId: string;
+    transactionRef: string;
     status: string;
     responseCode: string;
     responseReason: string;

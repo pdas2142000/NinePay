@@ -1,5 +1,5 @@
 /**Hooks */
-import { useScrollHandler } from '@hooks';
+import { useInvalidateQueries, useScrollHandler } from '@hooks';
 
 /**Libraries */
 import { RouteProp, useRoute } from '@react-navigation/native';
@@ -19,6 +19,7 @@ import { useAuth } from '@store/auth-session/authSession.selector';
 /**Local Imports */
 import { usePayBbpsBill } from '../api/bbpsBillDetails.query';
 import type { BbpsBillPaymentRequestDto } from '../model/bbpsBillDetails.dto';
+import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 
 type BbpsBillDetailsRoute = RouteProp<
     ContentStackParamList,
@@ -51,6 +52,7 @@ const DUMMY_IMEI = '490154203237518';
 
 const useBbpsBillDetailsViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+    const { invalidate } = useInvalidateQueries();
     const { showToast } = useToast();
     const { walletDetails } = useWallet();
     const { extractUserData, userId } = useAuth();
@@ -100,7 +102,7 @@ const useBbpsBillDetailsViewModel = () => {
     };
 
     const tagStatus = getAdditionalValue('Tag Status');
-    const isTagActive = !tagStatus || tagStatus.toUpperCase() === 'ACTIVE';
+    // const isTagActive = !tagStatus || tagStatus.toUpperCase() === 'ACTIVE';
     const agentPaymentChannel =
         billerMetadata.billerPaymentChannels?.paymentChannelList?.find(
             ({ paymentChannelName }) =>
@@ -211,9 +213,6 @@ const useBbpsBillDetailsViewModel = () => {
         if (!supportsPaymentChannel) {
             return 'This biller does not support the mobile payment channel.';
         }
-        if (!isTagActive) {
-            return `Payment is unavailable because the tag status is ${tagStatus}.`;
-        }
         if (!selectedPaymentMode) {
             return 'No supported payment mode is available for this biller.';
         }
@@ -233,10 +232,8 @@ const useBbpsBillDetailsViewModel = () => {
         fetchedAmountInPaise,
         hasEnoughBalance,
         isBillerActive,
-        isTagActive,
         selectedPaymentMode,
         supportsPaymentChannel,
-        tagStatus,
         customerMobile,
         userId,
     ]);
@@ -339,6 +336,8 @@ const useBbpsBillDetailsViewModel = () => {
             console.error(error);
             showToast('error', 'Something went wrong. Please try again');
         } finally {
+            // Refresh wallet balance and BBPS history after every payment attempt.
+            await Promise.all([invalidate(homeKeys.walletStatus(userId))]);
             paymentGuardRef.current = false;
         }
     };

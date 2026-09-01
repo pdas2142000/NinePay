@@ -3,7 +3,10 @@ import type { BbpsHistoryFilterData } from '../model/historyDetails.model';
 export const historyDetailsKeys = {
     bbpsTransactions: (
         userId: string,
-        search: string,
-        filterData: BbpsHistoryFilterData,
-    ) => ['bbps_transaction_history', userId, search, filterData] as const,
+        search?: string,
+        filterData?: BbpsHistoryFilterData,
+    ) =>
+        search !== undefined && filterData !== undefined
+            ? (['bbps_transaction_history', userId, search, filterData] as const)
+            : (['bbps_transaction_history', userId] as const),
 };

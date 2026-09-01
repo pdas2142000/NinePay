@@ -160,7 +160,7 @@ const usePaymentStatusViewModel = () => {
               },
               {
                   label: 'Transaction ID',
-                  value: bbpsPaymentResponse.transactionRef || '--',
+                  value: bbpsPaymentResponse?.transactionRef ??  '--',
                   isCopy: true,
                   handleCopy: copyValue,
               },
