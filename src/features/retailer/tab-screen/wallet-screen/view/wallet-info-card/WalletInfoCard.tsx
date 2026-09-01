@@ -6,7 +6,6 @@ import { WalletInfoCardStyle as styles } from './styles';
 import { navigate } from '@navigation/navigationService';
 
 /**Context */
-import { useToast } from '@store/toast/toast.selector';
 import { useWallet } from '@store/wallet/wallet.selector';
 
 /**Icons */
@@ -28,7 +27,6 @@ import { colors, IconProps } from '@theme';
 /**Main Export */
 const WalletInfoCard: React.FC = () => {
     const { walletDetails } = useWallet();
-    const { showToast } = useToast();
 
     return (
         <View style={[styles.np_wallet_card_container]}>
@@ -47,7 +45,9 @@ const WalletInfoCard: React.FC = () => {
                     activeOpacity={0.9}
                     style={styles.np_action_wrapper}
                     onPress={() => {
-                        navigate('AddMoneyOptionsScreen');
+                        navigate('WalletOptionsScreen', {
+                            type: 'ADD_MONEY',
+                        });
                     }}
                 >
                     <View style={styles.np_action_card}>
@@ -76,7 +76,9 @@ const WalletInfoCard: React.FC = () => {
                     activeOpacity={0.9}
                     style={styles.np_action_wrapper}
                     onPress={() => {
-                        showToast('info', 'Work in progress');
+                        navigate('WalletOptionsScreen', {
+                            type: 'WITHDRAW',
+                        });
                     }}
                 >
                     <View style={styles.np_action_card}>

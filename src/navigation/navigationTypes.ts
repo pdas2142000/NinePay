@@ -57,7 +57,9 @@ export type ContentStackParamList = {
         type?: string;
     };
     HelpCenterScreen: undefined;
-    AddMoneyOptionsScreen: undefined;
+    WalletOptionsScreen: {
+        type: 'ADD_MONEY' | 'WITHDRAW';
+    };
     AddMoneyOfflineScreen: undefined;
     AddMoneyOnline: undefined;
     TrackRequestScreen: undefined;

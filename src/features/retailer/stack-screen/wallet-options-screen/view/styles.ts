@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 /**Styles */
 import { colors, fonts, ms } from '@theme';
 
-export const AddMoneyOptionsStyles = StyleSheet.create({
+export const WalletOptionsStyles = StyleSheet.create({
     np_container: {
         paddingHorizontal: ms(16),
         paddingBottom: ms(28),

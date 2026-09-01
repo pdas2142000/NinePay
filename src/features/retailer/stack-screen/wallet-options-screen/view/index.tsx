@@ -3,7 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import useAddMoneyOptionsViewModel from '../viewmodel/useAddMoneyOptionsViewModel';
+import useWalletOptionsViewModel from '../viewmodel/useWalletOptionsViewModel';
 import OnlineInfo from './OnlineInfo';
 import DepositBankInfo from './DepositBankInfo';
 
@@ -19,11 +19,11 @@ import InfoIcon from '@svgs/info.svg';
 import AddMoneyImage from '@images/add-money.svg';
 
 /**Styles */
-import { AddMoneyOptionsStyles as styles } from './styles';
+import { WalletOptionsStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
 import AppFooter from '@comp/app-footer';
 
-const AddMoneyOptionsScreen: React.FC = () => {
+const WalletOptionsScreen: React.FC = () => {
     const {
         onScroll,
         scrollRef,
@@ -34,12 +34,14 @@ const AddMoneyOptionsScreen: React.FC = () => {
         setIsModalVisible,
         walletOptions,
         modalHeader,
-    } = useAddMoneyOptionsViewModel();
+        screenTitle,
+        sectionTitle,
+    } = useWalletOptionsViewModel();
     return (
         <>
             <ContentLayout
                 {...{
-                    screenName: 'Add Money',
+                    screenName: screenTitle,
                     onScroll: onScroll,
                     scrollY: scrollY,
                     scrollRef: scrollRef,
@@ -52,7 +54,7 @@ const AddMoneyOptionsScreen: React.FC = () => {
 
                 <View style={styles.np_wallet_options_box}>
                     <SectionHeader
-                        title="Add Money Via"
+                        title={sectionTitle}
                         subtitle="Choose your preferred payment method"
                     />
                     <View style={styles.np_options_list}>
@@ -118,4 +120,4 @@ const AddMoneyOptionsScreen: React.FC = () => {
     );
 };
 
-export default AddMoneyOptionsScreen;
+export default WalletOptionsScreen;

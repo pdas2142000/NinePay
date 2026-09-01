@@ -31,10 +31,10 @@ import ShieldCheckIcon from '@svgs/shield-check-outline.svg';
 import AddMoneyImage from '@images/add-money.svg';
 import InfoIcon from '@svgs/info.svg';
 
-import CompanyAccount from '../../add-money-options-screen/view/CompanyAccount';
-import AccountQRDetailsContent from '../../add-money-options-screen/view/account-qr-details';
-import UseOfBankAccount from '../../add-money-options-screen/view/UseOfBankAccount';
-import { AddMoneyOptionsStyles as accountStyles } from '../../add-money-options-screen/view/styles';
+import CompanyAccount from '../../wallet-options-screen/view/CompanyAccount';
+import AccountQRDetailsContent from '../../wallet-options-screen/view/account-qr-details';
+import UseOfBankAccount from '../../wallet-options-screen/view/UseOfBankAccount';
+import { WalletOptionsStyles as accountStyles } from '../../wallet-options-screen/view/styles';
 
 /**Styles */
 import { AddMoneyOfflineScreenStyles as styles } from './styles';

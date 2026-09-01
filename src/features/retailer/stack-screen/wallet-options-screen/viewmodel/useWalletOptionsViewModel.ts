@@ -2,14 +2,21 @@
 import { useState } from 'react';
 
 /**Library */
+import { RouteProp, useRoute } from '@react-navigation/native';
+
 /**Local Import */
 import { navigate } from '@navigation/navigationService';
+import { ContentStackParamList } from '@navigation/navigationTypes';
+
+/**Context */
+import { useToast } from '@store/toast/toast.selector';
 
 /**Hooks */
 import { useScrollHandler } from '@hooks';
 
 /**Icons */
 import AddMoneyOnlineIcon from '@svgs/wallet/add-money.svg';
+import WithdrawIcon from '@svgs/wallet/withdraw.svg';
 import DepositIcon from '@svgs/dmt.svg';
 
 type WalletOption = {
@@ -22,9 +29,13 @@ type WalletOption = {
 };
 
 type modalType = 'ONLINE' | 'MANUAL';
+type WalletOptionsRoute = RouteProp<ContentStackParamList, 'WalletOptionsScreen'>;
 
-const useAddMoneyOptionsViewModel = () => {
+const useWalletOptionsViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+    const { type: transactionType } = useRoute<WalletOptionsRoute>().params;
+    const { showToast } = useToast();
+    const isWithdraw = transactionType === 'WITHDRAW';
 
     const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
     const [modalType, setModalType] = useState<modalType | null>(null);
@@ -52,7 +63,11 @@ const useAddMoneyOptionsViewModel = () => {
     /**
      * wallet options list
      */
-    const walletOptions: WalletOption[] = [
+    const showWipToast = () => {
+        showToast('info', 'Work in progress');
+    };
+
+    const addMoneyOptions: WalletOption[] = [
         {
             id: 'online',
             title: 'Add Money Online',
@@ -75,6 +90,29 @@ const useAddMoneyOptionsViewModel = () => {
         },
     ];
 
+    const withdrawOptions: WalletOption[] = [
+        {
+            id: 'online',
+            title: 'Withdraw Money Online',
+            description: 'How to use',
+            Icon: WithdrawIcon,
+            onPress: showWipToast,
+            optionClick: showWipToast,
+        },
+        {
+            id: 'cash',
+            title: 'Withdraw Money Offline',
+            description: 'How to use',
+            Icon: DepositIcon,
+            onPress: showWipToast,
+            optionClick: showWipToast,
+        },
+    ];
+
+    const walletOptions = isWithdraw ? withdrawOptions : addMoneyOptions;
+    const screenTitle = isWithdraw ? 'Withdraw Money' : 'Add Money';
+    const sectionTitle = isWithdraw ? 'Withdraw Money Via' : 'Add Money Via';
+
     return {
         onScroll,
         scrollY,
@@ -85,7 +123,9 @@ const useAddMoneyOptionsViewModel = () => {
         setIsModalVisible,
         walletOptions,
         modalHeader,
+        screenTitle,
+        sectionTitle,
     };
 };
 
-export default useAddMoneyOptionsViewModel;
+export default useWalletOptionsViewModel;

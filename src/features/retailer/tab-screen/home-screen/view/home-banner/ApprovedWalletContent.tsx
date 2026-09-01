@@ -185,7 +185,11 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                     <TouchableOpacity
                         activeOpacity={0.8}
                         style={styles.np_primary_action}
-                        onPress={() => navigate('AddMoneyOptionsScreen')}
+                        onPress={() =>
+                            navigate('WalletOptionsScreen', {
+                                type: 'ADD_MONEY',
+                            })
+                        }
                         accessibilityRole="button"
                         accessibilityLabel="Add money"
                     >

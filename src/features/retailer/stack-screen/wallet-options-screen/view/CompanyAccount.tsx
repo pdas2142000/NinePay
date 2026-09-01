@@ -14,7 +14,7 @@ import CopyIcon from '@svgs/copy-outline.svg';
 import QRCode from '@svgs/qr-code.svg';
 
 /**Styles */
-import { AddMoneyOptionsStyles as styles } from './styles';
+import { WalletOptionsStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
 
 type modalType = 'SELECT_BANK' | 'SHOW_QR';

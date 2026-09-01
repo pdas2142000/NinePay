@@ -10,7 +10,7 @@ import WalletScreen from '@features/retailer/tab-screen/wallet-screen/view';
 import SetupYourWalletScreen from '@features/retailer/stack-screen/setup-your-wallet-screen/view';
 import HistoryScreen from '@features/retailer/tab-screen/history-screen/view';
 import HelpCenterScreen from '@features/retailer/stack-screen/help-center-screen/view';
-import AddMoneyOptionsScreen from '@features/retailer/stack-screen/add-money-options-screen/view';
+import WalletOptionsScreen from '@features/retailer/stack-screen/wallet-options-screen/view';
 import AddMoneyOfflineScreen from '@features/retailer/stack-screen/add-money-offline-screen/view';
 import ContactUsScreen from '@features/retailer/stack-screen/contact-us-screen/view';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
@@ -107,7 +107,7 @@ const MainStackScreens = [
     ['AddNewBankAccountScreen', AddNewBankAccountScreen],
     ['ThankYouScreen', ThankYouScreen],
     ['HelpCenterScreen', HelpCenterScreen],
-    ['AddMoneyOptionsScreen', AddMoneyOptionsScreen],
+    ['WalletOptionsScreen', WalletOptionsScreen],
     ['AddMoneyOfflineScreen', AddMoneyOfflineScreen],
     ['AddMoneyOnline', AddMoneyOnline],
     ['TrackRequestScreen', TrackRequestScreen],
