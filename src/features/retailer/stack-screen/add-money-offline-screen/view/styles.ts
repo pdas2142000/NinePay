@@ -51,4 +51,12 @@ export const AddMoneyOfflineScreenStyles = StyleSheet.create({
         padding: ms(16),
         gap: ms(16),
     },
+    np_footer: {
+        paddingTop: ms(10),
+        paddingHorizontal: ms(16),
+        backgroundColor: colors.np_white,
+        borderTopWidth: 1,
+        borderTopColor: colors.np_primary + '12',
+        boxShadow: '0px 4px 12px rgba(7, 13, 91, 0.25)',
+    },
 });

@@ -22,7 +22,6 @@ import SendMoneyBank from '@images/send-money.svg';
 
 /**Styles */
 import { WithdrawMoneyOfflineStyles as styles } from './styles';
-import { ms } from '@core/theme';
 
 const WithdrawMoneyOfflineScreen: React.FC = () => {
     const {
@@ -65,7 +64,12 @@ const WithdrawMoneyOfflineScreen: React.FC = () => {
                             onQuickAmountSelect={handleAmountSelect}
                         />
                     ))}
-                    <View style={{ marginTop: ms(16) }}>
+                    <SectionHeader
+                        title="Withdrawal Details"
+                        subtitle="Select your bank and add withdrawal remarks"
+                        style={styles.np_section_heading}
+                    />
+                    <View style={styles.np_details_form}>
                         {WithdrawDetailsBuilder(control, bankOptions).map(
                             (item) => {
                                 if (item.type === 'dropdown') {

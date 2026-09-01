@@ -2,6 +2,9 @@
 import { Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 
+/**Library */
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 /**Local Import */
 import {
     AmountBuilder,
@@ -42,6 +45,7 @@ import { colors, IconProps } from '@theme';
 import LoaderBox from '@comp/loader-box';
 
 const AddMoneyOfflineScreen: React.FC = () => {
+    const insets = useSafeAreaInsets();
     const {
         onScroll,
         scrollRef,
@@ -178,16 +182,22 @@ const AddMoneyOfflineScreen: React.FC = () => {
                         }
                         style={styles.np_notice_card}
                     />
-                    <Button
-                        {...{
-                            title: 'Upload Deposit Slip',
-                            onPress: onSubmit,
-                            loading: isPending,
-                            disabled: isPending,
-                        }}
-                    />
                 </View>
             </ContentLayout>
+            <View
+                style={[
+                    styles.np_footer,
+                    { paddingBottom: Math.max(insets.bottom, 15) },
+                ]}
+            >
+                <Button
+                    title="Upload Deposit Slip"
+                    onPress={onSubmit}
+                    loading={isPending}
+                    disabled={isPending}
+                    topMargin={0}
+                />
+            </View>
             <ActionModal
                 {...{
                     isModalVisible: showModal,

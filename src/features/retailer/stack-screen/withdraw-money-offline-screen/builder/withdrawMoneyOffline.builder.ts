@@ -19,6 +19,7 @@ export interface WithdrawDetailsBuilderItem {
     fieldLabel?: string;
     placeholderText?: string;
     parent?: string;
+    textAreaHeight?: number;
 }
 
 export const WithdrawAmountBuilder = (
@@ -51,5 +52,6 @@ export const WithdrawDetailsBuilder = (
         label: true,
         options: [],
         parent: 'menual_add_money',
+        textAreaHeight: 120,
     },
 ];
