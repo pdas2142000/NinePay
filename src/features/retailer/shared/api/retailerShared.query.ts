@@ -9,6 +9,7 @@ import {
     fetchSupportTicket,
     fetchUserKyc,
     fetchServiceCatalog,
+    getUserBankAccounts,
 } from './retailerShared.api';
 import type { ServiceWithSubServices } from '../model/retailerShared.model';
 import {
@@ -16,6 +17,15 @@ import {
     serviceCatalogKeys,
 } from './retailerShared.key';
 type Params = Record<string, unknown>;
+
+export const BANK_ACCOUNTS_QUERY_KEY = 'userBankAccounts';
+
+export const useUserBankAccountsQuery = (userId: string) =>
+    useQuery({
+        queryKey: [BANK_ACCOUNTS_QUERY_KEY, userId],
+        queryFn: () => getUserBankAccounts(userId),
+        enabled: Boolean(userId),
+    });
 
 export const useInfinitePgTransactionsQuery = (
     userId: string | null,

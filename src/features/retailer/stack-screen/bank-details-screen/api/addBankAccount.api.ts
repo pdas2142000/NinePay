@@ -7,20 +7,7 @@ import {
     DeleteBankAccountResponse,
     SetPrimaryBankAccountMutationParams,
     SetPrimaryBankAccountResponse,
-    UserBankAccountsResponse,
 } from '../model/addBankAccount.model';
-
-
-/** Get user bank accounts */
-export const getUserBankAccounts = async (
-    userId: string,
-): Promise<UserBankAccountsResponse> => {
-    return makeRequest<UserBankAccountsResponse>({
-        service: 'wallet',
-        method: 'get',
-        url: `/api/v1/users/wallet-profile/${userId}/banks`,
-    });
-};
 
 /** Add user bank account */
 export const addUserBankAccount = async ({

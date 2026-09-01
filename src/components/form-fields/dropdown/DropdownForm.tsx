@@ -37,6 +37,8 @@ interface DropdownFormProps<T extends FieldValues> {
     flag?: string;
     flagedData?: any;
     required?: boolean;
+    fieldLabel?: string;
+    placeholderText?: string;
     setSearch?: (text: string) => void;
 }
 
@@ -51,6 +53,8 @@ const DropdownForm = <T extends FieldValues>({
     flag,
     flagedData,
     required = false,
+    fieldLabel,
+    placeholderText,
 }: DropdownFormProps<T>) => {
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
@@ -73,7 +77,7 @@ const DropdownForm = <T extends FieldValues>({
                         <View style={styles.np_dropdown_form}>
                             {label ? (
                                 <Text style={styles.np_form_label}>
-                                    {FieldName?.label}
+                                    {fieldLabel ?? FieldName?.label}
                                     {required && (
                                         <Text style={styles.np_required_star}>
                                             *
@@ -128,7 +132,8 @@ const DropdownForm = <T extends FieldValues>({
                                                         },
                                                     ]}
                                                 >
-                                                    {FieldName?.placeholder ||
+                                                    {placeholderText ||
+                                                        FieldName?.placeholder ||
                                                         'Select Bank'}
                                                 </Text>
                                             )
@@ -153,7 +158,8 @@ const DropdownForm = <T extends FieldValues>({
                                                     },
                                                 ]}
                                             >
-                                                {FieldName?.placeholder ||
+                                                {placeholderText ||
+                                                    FieldName?.placeholder ||
                                                     'Select'}
                                             </Text>
                                         )}
@@ -177,7 +183,7 @@ const DropdownForm = <T extends FieldValues>({
                             {...{
                                 isModalVisible: ShowRoleModal,
                                 setIsModalVisible: setShowRoleModal,
-                                header: FieldName?.label,
+                                header: fieldLabel ?? FieldName?.label,
                                 onCloseModal: onModalClose,
                                 isModalCenter:
                                     flag === 'show_info' ? false : true,

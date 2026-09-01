@@ -39,6 +39,7 @@ const AmountInputForm: React.FC<AmountInputFormProps> = ({
                         quickAmounts={quickAmounts}
                         onQuickAmountSelect={onQuickAmountSelect}
                         hasError={Boolean(error)}
+                        errorText={error?.message}
                     />
                 );
             }}

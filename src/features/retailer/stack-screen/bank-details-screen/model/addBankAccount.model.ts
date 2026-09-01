@@ -1,22 +1,5 @@
-/** Bank Account Item */
-export interface BankAccountItem {
-    bankDetailsId: string;
-    accountHolderName: string;
-    bankName: string;
-    accountNumber: string;
-    ifscCode: string;
-    branchName: string;
-    branchCity: string;
-    branchAddress: string;
-    createdAt: string;
-    primary: boolean;
-}
-
-/** User Bank Accounts Response */
-export interface UserBankAccountsResponse {
-    userId: string;
-    banks: BankAccountItem[];
-}
+export type { BankAccountItem } from '@features/retailer/shared/model/retailerShared.model';
+import type { BankAccountItem } from '@features/retailer/shared/model/retailerShared.model';
 
 /** Add Bank Account Payload */
 export interface AddBankAccountPayload {

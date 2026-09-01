@@ -11,9 +11,19 @@ import {
     ServiceResponse,
     ServiceWithSubServices,
     SubServiceResponse,
+    UserBankAccountsResponse,
 } from '../model/retailerShared.model';
 
 type RequestParams = Record<string, unknown>;
+
+export const getUserBankAccounts = (
+    userId: string,
+): Promise<UserBankAccountsResponse> =>
+    makeRequest<UserBankAccountsResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: `/api/v1/users/wallet-profile/${userId}/banks`,
+    });
 
 export const fetchPgTransactions = (
     userId: string | null,

@@ -19,11 +19,13 @@ import { useAuth } from '@store/auth-session/authSession.selector';
 import { navigate } from '@navigation/navigationService';
 import { BankAccountItem } from '../model/addBankAccount.model';
 import {
-    BANK_ACCOUNTS_QUERY_KEY,
     useDeleteUserBankAccountMutation,
     useSetPrimaryBankAccountMutation,
-    useUserBankAccountsQuery,
 } from '../api/addBankAccount.query';
+import {
+    BANK_ACCOUNTS_QUERY_KEY,
+    useUserBankAccountsQuery,
+} from '@features/retailer/shared/api/retailerShared.query';
 
 /** Main Export */
 const useAddBankAccountViewModel = () => {
