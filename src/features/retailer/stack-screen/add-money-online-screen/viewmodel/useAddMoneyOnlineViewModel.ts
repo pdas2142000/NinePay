@@ -1,74 +1,39 @@
 /**React Imports */
-import { useState } from 'react';
-
 /**Library */
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 
 /**Local Import */
 import {
-    MethordDataType,
     QuickAmount,
     RechargeWalletOnlineformValue,
 } from '../model/addMoneyOnline.model';
 import { OnlineAddMoneySchema } from '../schema/add-money-online.schema';
+import { useUrbanrupeeInitial } from '../api/addMoneyOnline.query';
 import {
-    useAirpayInitial,
-    useUrbanrupeeInitial,
-} from '../api/addMoneyOnline.query';
+    MethordData,
+    QUICK_AMOUNTS,
+} from '../helper/addMoneyOnline.helper';
 import { navigate } from '@navigation/navigationService';
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
-import UseImage from '@images/use.svg';
 
 /**Hooks */
 import { useScrollHandler } from '@hooks';
-
-export const QUICK_AMOUNTS: QuickAmount[] = [
-    {
-        id: '100',
-        amount: 100,
-    },
-    {
-        id: '500',
-        amount: 500,
-    },
-    {
-        id: '1000',
-        amount: 1000,
-    },
-    {
-        id: '2000',
-        amount: 2000,
-    },
-];
-
-const MethordData: MethordDataType[] = [
-    {
-        id: 'URBANRUPEE',
-        Icon: UseImage,
-        title: 'Urbanrupee',
-        subtitle: 'Add with Urbanrupee',
-    },
-    {
-        id: 'AIRPAY',
-        Icon: UseImage,
-        title: 'Airpay',
-        subtitle: 'Add with Airpay',
-    },
-];
 
 const useAddMoneyOnlineViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { userId } = useAuth();
     const { showToast } = useToast();
 
+    /* Payment Method selection is temporarily disabled.
     const [methordModel, setMethordModel] = useState<boolean>(false);
     const [selectItem, setSelectItem] = useState<MethordDataType>(
         MethordData[0],
     );
+    */
 
     const { control, handleSubmit, watch, setValue } =
         useForm<RechargeWalletOnlineformValue>({
@@ -81,8 +46,10 @@ const useAddMoneyOnlineViewModel = () => {
 
     const amount = watch('amount');
 
+    /* Airpay is temporarily disabled.
     const { isFetching: isAirpayPending, refetch: fetchAirpayInitial } =
         useAirpayInitial(userId ?? '', Number(amount));
+    */
     const { isPending: isUrbanrupeePending, mutate: initiateUrbanrupee } =
         useUrbanrupeeInitial(userId ?? '');
 
@@ -93,6 +60,7 @@ const useAddMoneyOnlineViewModel = () => {
         });
     };
 
+    /* Airpay is temporarily disabled.
     const onPayAirpay = handleSubmit(async () => {
         const { data } = await fetchAirpayInitial();
 
@@ -102,6 +70,7 @@ const useAddMoneyOnlineViewModel = () => {
             });
         }
     });
+    */
 
     const onPayUrbanrupee = handleSubmit(() => {
         if (!userId) return;
@@ -128,28 +97,34 @@ const useAddMoneyOnlineViewModel = () => {
         );
     });
 
+    /* Payment Method modal is temporarily disabled.
     const openModel = () => {
         setMethordModel(true);
     };
+    */
 
     return {
         control,
-        onPayment: selectItem?.id === 'AIRPAY' ? onPayAirpay : onPayUrbanrupee,
+        onPayUrbanrupee,
+        // onPayment: selectItem?.id === 'AIRPAY' ? onPayAirpay : onPayUrbanrupee,
         scrollY,
         onScroll,
         scrollRef,
         QUICK_AMOUNTS,
+        MethordData,
         handleAmountSelect,
         amount,
-        isPaymentInitialPending: isAirpayPending || isUrbanrupeePending,
+        isPaymentInitialPending: isUrbanrupeePending,
+        // isPaymentInitialPending: isAirpayPending || isUrbanrupeePending,
 
-        //model
+        /* Payment Method model values are temporarily disabled.
         MethordData,
         openModel,
         methordModel,
         setMethordModel,
         selectItem,
         setSelectItem,
+        */
     };
 };
 

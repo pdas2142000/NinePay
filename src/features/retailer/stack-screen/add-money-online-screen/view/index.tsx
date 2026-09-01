@@ -5,24 +5,19 @@ import { Text, View } from 'react-native';
 /**Local Import */
 import { OnlineAmountBuilder } from '../builder/add-money-online.builder';
 import useAddMoneyOnlineViewModel from '../viewmodel/useAddMoneyOnlineViewModel';
-import { MethordDataType } from '../model/addMoneyOnline.model';
 
 /**Components */
 import Button from '@comp/button';
 import WalletBanner from '@comp/wallet-banner';
-import ActionListCard from '@comp/action-list-card';
 import NoticeCard from '@comp/notice-card';
 import SectionHeader from '@comp/section-header';
 import { ContentLayout } from '@layout';
 import { AmountInputForm } from '@formFields';
-import ActionModal from '@comp/action-modal';
-import SelectionList from '@comp/selection-list';
 
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
 import LockOutline from '@svgs/lock-out.svg';
 import ShildCheck from '@svgs/shield-check-outline.svg';
-import CreditCardImage from '@images/credit-card.svg';
 import AddMoneyImage from '@images/add-money.svg';
 
 /**Styles */
@@ -38,16 +33,8 @@ const AddMoneyOnline: React.FC = () => {
         QUICK_AMOUNTS,
         handleAmountSelect,
         amount,
-        onPayment,
+        onPayUrbanrupee,
         isPaymentInitialPending,
-
-        //model
-        MethordData,
-        methordModel,
-        openModel,
-        selectItem,
-        setSelectItem,
-        setMethordModel,
     } = useAddMoneyOnlineViewModel();
 
     return (
@@ -80,6 +67,7 @@ const AddMoneyOnline: React.FC = () => {
                         );
                     }
                 })}
+                {/* Payment Method selection is temporarily disabled.
                 <SectionHeader
                     title="Payment Method"
                     subtitle="Choose how you want to add money"
@@ -101,6 +89,7 @@ const AddMoneyOnline: React.FC = () => {
                     showChevron
                     highlighted
                 />
+                */}
                 <NoticeCard
                     title="Secure Payment Gateway"
                     description="Your payment is encrypted and PCI DSS compliant."
@@ -115,7 +104,7 @@ const AddMoneyOnline: React.FC = () => {
             </View>
             <Button
                 {...{
-                    onPress: onPayment,
+                    onPress: onPayUrbanrupee,
                     isCustom: true,
                     loading: isPaymentInitialPending,
                     disabled: isPaymentInitialPending,
@@ -137,6 +126,7 @@ const AddMoneyOnline: React.FC = () => {
                     </View>
                 </View>
             </Button>
+            {/* Payment Method modal is temporarily disabled.
             <ActionModal
                 {...{
                     isModalVisible: methordModel,
@@ -170,6 +160,7 @@ const AddMoneyOnline: React.FC = () => {
                     )}
                 </View>
             </ActionModal>
+            */}
         </ContentLayout>
     );
 };
