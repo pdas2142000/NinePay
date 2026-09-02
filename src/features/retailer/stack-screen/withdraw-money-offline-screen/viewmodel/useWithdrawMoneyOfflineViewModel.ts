@@ -16,7 +16,7 @@ import { useToast } from '@store/toast/toast.selector';
 import { useUserBankAccountsQuery } from '@features/retailer/shared/api/retailerShared.query';
 import { WithdrawMoneyOfflineSchema } from '../schema/withdrawMoneyOffline.schema';
 import { useWithdrawMoneyOfflineMutation } from '../api/withdrawMoneyOffline.query';
-import { navigate } from '@navigation/navigationService';
+import { navigate, replace } from '@navigation/navigationService';
 import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 
 const useWithdrawMoneyOfflineViewModel = () => {
@@ -78,8 +78,8 @@ const useWithdrawMoneyOfflineViewModel = () => {
                         subtext: `Withdrawal request received. Reference ID: ${response.withdPublicRequestId}`,
                         buttonName: 'Track Status',
                         onNavigate: () =>
-                            navigate('TrackRequestSingleScreen', {
-                                header: 'Withdrawal Request',
+                            replace('TrackDetailsScreen', {
+                                id: response.withdInnerRequestId,
                                 type: 'WITHDRAWAL',
                             }),
                     });
