@@ -127,13 +127,12 @@ export const useWithdrawRequest = (
             activeToggle,
         ),
         queryFn: ({ pageParam }: { pageParam: number }) =>
-            getWithdrawRequest(userId!, filterData, pageParam),
+            getWithdrawRequest(userId!, pageParam),
         enabled: !!userId && activeToggle === 'WITHDRAW',
         initialPageParam: 0,
         getNextPageParam: (lastPage) => {
-            const currentPage = lastPage?.pageNumber ?? 0;
-            const totalPages = lastPage.pageSize;
-            return currentPage + 1 < totalPages ? currentPage + 1 : undefined;
+            const nextPage = lastPage.number + 1;
+            return nextPage < lastPage.totalPages ? nextPage : undefined;
         },
     });
 };

@@ -138,6 +138,8 @@ const TrackRequestSingleScreen: React.FC = () => {
                         title={
                             type === 'RECHARGE'
                                 ? 'No recharge transactions found.'
+                                : type === 'WITHDRAWAL'
+                                ? 'No withdrawal requests found.'
                                 : 'No requests yet. Create a new request whenever you need assistance.'
                         }
                         containerStyle={styles.np_empty_container}

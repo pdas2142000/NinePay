@@ -1,13 +1,9 @@
 /**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
-import {
-    TrackRequestFilterData,
-    WithdrawRequestResponse,
-} from '../model/trackRequestFilter.model';
+import { WithdrawRequestResponse } from '../model/trackRequestFilter.model';
 
 export const getWithdrawRequest = async (
     userId: string,
-    _filterData: TrackRequestFilterData,
     pageParam: number,
 ): Promise<WithdrawRequestResponse> => {
     return makeRequest<WithdrawRequestResponse>({

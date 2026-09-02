@@ -1,5 +1,5 @@
 /**Hooks */
-import { useScrollHandler } from '@hooks';
+import { useInvalidateQueries, useScrollHandler } from '@hooks';
 
 /**Library */
 import { useForm } from 'react-hook-form';
@@ -16,18 +16,21 @@ import { useToast } from '@store/toast/toast.selector';
 import { useUserBankAccountsQuery } from '@features/retailer/shared/api/retailerShared.query';
 import { WithdrawMoneyOfflineSchema } from '../schema/withdrawMoneyOffline.schema';
 import { useWithdrawMoneyOfflineMutation } from '../api/withdrawMoneyOffline.query';
+import { navigate } from '@navigation/navigationService';
+import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
 
 const useWithdrawMoneyOfflineViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { userId } = useAuth();
     const { showToast } = useToast();
+    const { invalidate } = useInvalidateQueries();
     const { mutate: withdrawMoney, isPending: isWithdrawPending } =
         useWithdrawMoneyOfflineMutation();
 
     const { data: bankResponse, isLoading: isBankListLoading } =
         useUserBankAccountsQuery(userId);
 
-    const { control, setValue, handleSubmit } =
+    const { control, setValue, handleSubmit, reset } =
         useForm<WithdrawMoneyOfflineFormValue>({
             mode: 'onChange',
             resolver: yupResolver(WithdrawMoneyOfflineSchema),
@@ -67,11 +70,19 @@ const useWithdrawMoneyOfflineViewModel = () => {
                 },
             },
             {
-                onSuccess: () => {
-                    showToast(
-                        'success',
-                        'Withdrawal request submitted successfully',
-                    );
+                onSuccess: async (response) => {
+                    reset();
+                    await invalidate(trackRequestKeys.withdrawBase(userId));
+                    navigate('ThankYouScreen', {
+                        title: 'Request Submitted',
+                        subtext: `Withdrawal request received. Reference ID: ${response.withdPublicRequestId}`,
+                        buttonName: 'Track Status',
+                        onNavigate: () =>
+                            navigate('TrackRequestSingleScreen', {
+                                header: 'Withdrawal Request',
+                                type: 'WITHDRAWAL',
+                            }),
+                    });
                 },
                 onError: (error) => {
                     showToast(

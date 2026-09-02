@@ -14,6 +14,7 @@ import {
     useGetSupportRequest,
     usePGTransactionRequestHistory,
     useRechargeRequest,
+    useWithdrawalRequest,
 } from '../api/trackRequestSingle.query';
 import { useAuth } from '@store/auth-session/authSession.selector';
 
@@ -41,7 +42,7 @@ const useTrackRequestSingleScreenViewModel = () => {
     } = useGetSupportRequest(userId, type as RequestTabType); // Support request data
 
     const supportList =
-        getSupportData?.pages.flatMap((page) => page.data) ?? [];
+        getSupportData?.pages.flatMap((page: any) => page.data) ?? [];
 
     const {
         data: getRechargeData,
@@ -56,6 +57,19 @@ const useTrackRequestSingleScreenViewModel = () => {
         isError: PGTransactionHistoryError,
         refetch: refetchPGTransactionHistory,
     } = usePGTransactionRequestHistory(userId ?? null);
+
+    const {
+        data: withdrawalData,
+        isLoading: isWithdrawalLoading,
+        isError: isWithdrawalError,
+        fetchNextPage: fetchNextWithdrawalPage,
+        hasNextPage: hasNextWithdrawalPage,
+        isFetchingNextPage: isFetchingNextWithdrawalPage,
+        refetch: refetchWithdrawalData,
+    } = useWithdrawalRequest(userId, type as RequestTabType);
+
+    const withdrawalList =
+        withdrawalData?.pages.flatMap((page) => page.content) ?? [];
 
     const filteredRechargeData =
         getRechargeData?.content?.filter((item) => item?.status !== 'DRAFT') ??
@@ -89,18 +103,24 @@ const useTrackRequestSingleScreenViewModel = () => {
             ? supportList
             : type === 'RECHARGE'
             ? filteredRechargeData
+            : type === 'WITHDRAWAL'
+            ? withdrawalList
             : [];
     const isError =
         type === 'SUPPORT'
             ? isSupportError
             : type === 'RECHARGE'
             ? isCombinedRechargeError
+            : type === 'WITHDRAWAL'
+            ? isWithdrawalError
             : false;
     const isLoading =
         type === 'SUPPORT'
             ? isSupportLoading
             : type === 'RECHARGE'
             ? isCombinedRechargeLoading
+            : type === 'WITHDRAWAL'
+            ? isWithdrawalLoading
             : false;
 
     const isDataLength =
@@ -111,7 +131,22 @@ const useTrackRequestSingleScreenViewModel = () => {
             ? [refetchSupportData]
             : type === 'RECHARGE'
             ? [refetchRechargeData, refetchPGTransactionHistory]
+            : type === 'WITHDRAWAL'
+            ? [refetchWithdrawalData]
             : [];
+
+    const fetchNextPage =
+        type === 'WITHDRAWAL'
+            ? fetchNextWithdrawalPage
+            : fetchNextSupportPage;
+    const hasNextPage =
+        type === 'WITHDRAWAL'
+            ? hasNextWithdrawalPage
+            : hasNextSupportPage;
+    const isFetchingNextPage =
+        type === 'WITHDRAWAL'
+            ? isFetchingNextWithdrawalPage
+            : isFetchingNextSupportPage;
 
     const { refreshing, onRefresh } = usePullToRefresh(refetchFunctions);
 
@@ -141,9 +176,9 @@ const useTrackRequestSingleScreenViewModel = () => {
         onlineError: PGTransactionHistoryError,
 
         //Support
-        fetchNextPage: fetchNextSupportPage,
-        hasNextPage: hasNextSupportPage,
-        isFetchingNextPage: isFetchingNextSupportPage,
+        fetchNextPage,
+        hasNextPage,
+        isFetchingNextPage,
 
         //Refetch
         refreshing,

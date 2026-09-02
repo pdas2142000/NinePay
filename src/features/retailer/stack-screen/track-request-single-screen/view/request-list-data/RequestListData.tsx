@@ -19,6 +19,7 @@ const RequestListData: React.FC<RequestListDataProps> = ({
         keyExtractor={(item, index) =>
             item?.ticketId ??
             item?.rechargeRequestId ??
+            item?.withdrawRequestId ??
             item?.orderId ??
             index.toString()
         }
@@ -26,21 +27,31 @@ const RequestListData: React.FC<RequestListDataProps> = ({
         renderItem={({ item }) => {
             const status = item?.status ?? item?.transactionPaymentStatus;
             const category = formatText(
-                item?.category ?? item?.paymentMode ?? item?.pgType ?? '--',
+                type === 'WITHDRAWAL'
+                    ? item?.bankName ?? 'Withdrawal'
+                    : item?.category ??
+                          item?.paymentMode ??
+                          item?.pgType ??
+                          '--',
             ).toUpperCase();
             const title = formatText(
-                item?.subCategory ??
+                item?.customeWithdrawRequestId ??
+                    item?.subCategory ??
                     item?.customeRechargeRequestId ??
                     item?.orderId ??
                     '--',
             ).toUpperCase();
+            const subtitle =
+                type === 'WITHDRAWAL'
+                    ? `₹${item?.amount ?? 0} • ${item?.bankName ?? '--'}`
+                    : 'Tap to view request details and updates';
 
             return (
                 <RequestListCard
                     category={category}
                     date={formatDate(item?.createdAt, 'Do MMM YYYY')}
                     title={title}
-                    subtitle="Tap to view request details and updates"
+                    subtitle={subtitle}
                     status={getStatusText(status)}
                     statusColor={getStatusColor(status)}
                     accessibilityLabel={`Open ${category} request`}
@@ -51,7 +62,7 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                                     ? item?.rechargeRequestId ?? item?.orderId
                                     : type === 'SUPPORT'
                                     ? item?.ticketId
-                                    : null,
+                                    : item?.withdrawRequestId ?? null,
                             ref: item?.ticketRef,
                             type,
                             headerType,

@@ -40,16 +40,38 @@ export interface WithdrawRequestItem {
     withdrawRequestId: string;
     isReceiptUploaded: boolean;
     createdAt: string;
+    updatedAt: string;
     beneficiaryName: string;
     accountNumber: string;
     ifscCode: string;
     bankName: string;
 }
 
+export interface WithdrawRequestSort {
+    unsorted: boolean;
+    sorted: boolean;
+    empty: boolean;
+}
+
+export interface WithdrawRequestPageable {
+    unpaged: boolean;
+    pageNumber: number;
+    paged: boolean;
+    pageSize: number;
+    offset: number;
+    sort: WithdrawRequestSort;
+}
+
 export interface WithdrawRequestResponse {
+    totalPages: number;
+    totalElements: number;
+    pageable: WithdrawRequestPageable;
     content: WithdrawRequestItem[];
     numberOfElements: number;
-    paged: boolean;
-    pageNumber: number;
-    pageSize: number;
+    first: boolean;
+    last: boolean;
+    size: number;
+    number: number;
+    sort: WithdrawRequestSort;
+    empty: boolean;
 }

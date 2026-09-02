@@ -65,7 +65,10 @@ export type ContentStackParamList = {
     WithdrawMoneyOfflineScreen: undefined;
     AddMoneyOnline: undefined;
     TrackRequestScreen: undefined;
-    TrackRequestSingleScreen: undefined;
+    TrackRequestSingleScreen: {
+        header: string;
+        type: 'SUPPORT' | 'RECHARGE' | 'WITHDRAWAL';
+    };
     TrackDetailsScreen: {
         id: string | null;
         ref?: string | null;
