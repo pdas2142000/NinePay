@@ -10,10 +10,11 @@ import {
 } from 'react-native';
 import React, { RefObject } from 'react';
 import { AnimatedScrollView } from 'react-native-reanimated/lib/typescript/component/ScrollView';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /*Local Import*/
 import { ContentLayoutStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
+import { colors, IconProps, ms } from '@theme';
 
 /**Library*/
 import Animated, { SharedValue, useSharedValue } from 'react-native-reanimated';
@@ -44,6 +45,7 @@ interface ContentLayoutProps {
     refreshing?: boolean;
     onRefresh?: () => void;
     enableRefresh?: boolean;
+    refreshControlOffset?: number;
     headerBottomContent?: React.ReactNode;
     isScrollWhenLoading?: boolean;
     hideHeader?: boolean;
@@ -83,6 +85,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     refreshing = false,
     onRefresh,
     enableRefresh = false,
+    refreshControlOffset,
     headerBottomContent,
     isScrollWhenLoading = false,
     hideHeader,
@@ -94,7 +97,10 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     nestedBackHandler,
     filterConfig,
 }) => {
+    const insets = useSafeAreaInsets();
     const defaultScrollY = useSharedValue(0);
+    const refreshOffset =
+        refreshControlOffset ?? (isHomeHeader ? insets.top + ms(20) : 0);
     const filterActions = filterConfig ? (
         <>
             <IconButton onPress={() => filterConfig.setVisible(true)}>
@@ -184,6 +190,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                                 colors.np_black,
                             ]}
                             tintColor={colors.np_primary}
+                            progressViewOffset={refreshOffset}
                         />
                     ) : undefined
                 }

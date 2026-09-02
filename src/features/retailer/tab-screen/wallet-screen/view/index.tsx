@@ -55,6 +55,7 @@ const WalletScreen: React.FC = () => {
                     enableRefresh: true,
                     onRefresh: onRefresh,
                     refreshing: refreshing,
+                    refreshControlOffset: 10,
                 }}
             >
                 <View style={styles.np_container}>

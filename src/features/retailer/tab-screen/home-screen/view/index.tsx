@@ -80,6 +80,7 @@ const HomeScreen: React.FC = () => {
                 onRefresh: onRefresh,
                 enableRefresh: true,
                 isScrollWhenLoading: isHomeLoading,
+                refreshControlOffset: 10,
             }}
         >
             {isHomeLoading ? (

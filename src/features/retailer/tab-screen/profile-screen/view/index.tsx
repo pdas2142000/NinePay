@@ -66,6 +66,7 @@ const ProfileScreen: React.FC = () => {
                     refreshing: refreshing,
                     onRefresh: onRefresh,
                     enableRefresh: true,
+                    refreshControlOffset: 10,
                     headerChildren: (
                         <Text style={styles.np_app_version_text}>
                             App Version: {appVersion}
