@@ -85,7 +85,7 @@ export const fetchRequestAttachment = (
         service: 'wallet',
         method: 'get',
         url:
-            type.toUpperCase() === 'RECHARGE'
+            ['RECHARGE', 'WITHDRAWAL'].includes(type.toUpperCase())
                 ? `/api/v1/users/wallet/document/${id}/presigned-url`
                 : `/api/v1/users/support/${id}/presigned-url`,
     });

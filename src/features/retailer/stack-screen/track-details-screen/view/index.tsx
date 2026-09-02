@@ -9,6 +9,7 @@ import RechargeDetails from './details-content/RechargeDetails';
 import SupportDetails from './details-content/SupportDetails';
 import BillPaymentDetails from './details-content/BillPaymentDetails';
 import ComplaintDetails from './details-content/ComplaintDetails';
+import WithdrawalDetails from './details-content/WithdrawalDetails';
 
 /**Components */
 import { ContentLayout } from '@layout';
@@ -43,8 +44,10 @@ const TrackDetailsScreen: React.FC = () => {
         loadingAttachmentId,
         supportDetailsData,
         rechargeDetailsData,
+        withdrawalDetailsData,
         attachmentData,
         rechargeAttachmentData,
+        withdrawalAttachmentData,
         openModel,
         isDraftStatus,
         ClickFinalSubmit,
@@ -63,7 +66,8 @@ const TrackDetailsScreen: React.FC = () => {
         isComplaintDetails,
     } = useTrackDetailsViewModel();
 
-    const displayedAttachments = rechargeAttachmentData ?? attachmentData;
+    const displayedAttachments =
+        withdrawalAttachmentData ?? rechargeAttachmentData ?? attachmentData;
 
     return (
         <>
@@ -126,6 +130,14 @@ const TrackDetailsScreen: React.FC = () => {
                                         getStatusColor,
                                         headerType,
                                     }}
+                                />
+                            )}
+                            {withdrawalDetailsData && (
+                                <WithdrawalDetails
+                                    withdrawalDetailsData={
+                                        withdrawalDetailsData
+                                    }
+                                    getStatusColor={getStatusColor}
                                 />
                             )}
 

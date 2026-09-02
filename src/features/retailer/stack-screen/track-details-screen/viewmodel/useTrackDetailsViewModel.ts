@@ -14,10 +14,12 @@ import {
     useAttachment,
     useRechargeDetails,
     useSupportTicketDetails,
+    useWithdrawalDetails,
 } from '../api/trackDetails.query';
 import { formatFileSize, getStatusColor } from '@utils';
 import { navigate } from '@navigation/navigationService';
 import { trackRequestSingleKeys } from '@features/retailer/shared/api/retailerShared.key';
+import { trackRequestKeys } from '../../track-request-screen/api/trackRequest.key';
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
@@ -81,6 +83,11 @@ const useTrackDetailsViewModel = () => {
                     : trackRequestSingleKeys.recharge(userId);
 
             invalidate(queryKey);
+            return;
+        }
+
+        if (type === 'WITHDRAWAL') {
+            invalidate(trackRequestKeys.withdrawBase(userId));
         }
     }, [headerType, invalidate, type, userId]);
 
@@ -102,6 +109,13 @@ const useTrackDetailsViewModel = () => {
         isLoading: rechargeLoading,
         isError: rechargeError,
     } = useRechargeDetails(id, type, headerType);
+
+    const {
+        data: withdrawalDetailsData,
+        refetch: withdrawalRefetch,
+        isLoading: withdrawalLoading,
+        isError: withdrawalError,
+    } = useWithdrawalDetails(id, type);
 
     const {
         data: airpayDetailsData,
@@ -179,6 +193,31 @@ const useTrackDetailsViewModel = () => {
         },
     );
 
+    const withdrawalAttachmentData = withdrawalDetailsData?.documents?.map(
+        (item) => {
+            const attachmentType = item.mimeType.startsWith('image/')
+                ? 'IMAGE'
+                : item.mimeType.startsWith('video/')
+                ? 'VIDEO'
+                : 'AUDIO';
+
+            return {
+                attachmentId: item.documentId,
+                fileType: item.mimeType,
+                label: attachmentType,
+                Icon:
+                    attachmentType === 'IMAGE'
+                        ? PhotoIcon
+                        : attachmentType === 'VIDEO'
+                        ? VideoIcon
+                        : MicIcon,
+                size: attachmentType === 'VIDEO' ? 23 : 18,
+                fileName: item.fileName,
+                fileSize: formatFileSize(item.fileSize),
+            };
+        },
+    );
+
     const openModel = (
         attachmentType: string,
         attachment: attachmentDataType,
@@ -191,21 +230,27 @@ const useTrackDetailsViewModel = () => {
 
     /** Type data menupulation*/
     const refetch =
-        type === 'RECHARGE'
+        type === 'WITHDRAWAL'
+            ? withdrawalRefetch
+            : type === 'RECHARGE'
             ? headerType === 'online'
                 ? airpayRefetch
                 : rechargeRefetch
             : supportRefetch;
 
     const isLoading =
-        type === 'RECHARGE'
+        type === 'WITHDRAWAL'
+            ? withdrawalLoading
+            : type === 'RECHARGE'
             ? headerType === 'online'
                 ? airpayLoading
                 : rechargeLoading
             : supportLoading;
 
     const isError =
-        type === 'RECHARGE'
+        type === 'WITHDRAWAL'
+            ? withdrawalError
+            : type === 'RECHARGE'
             ? headerType === 'online'
                 ? airpayError
                 : rechargeError
@@ -248,8 +293,8 @@ const useTrackDetailsViewModel = () => {
             ? 'Complaint Details'
             : type === 'SUPPORT'
             ? ref
-            : type === 'WITHDRAW'
-            ? 'Withdraw Details'
+            : type === 'WITHDRAWAL'
+            ? 'Withdrawal Details'
             : 'Recharge Details',
         attachmentData,
         ClickFinalSubmit,
@@ -262,6 +307,7 @@ const useTrackDetailsViewModel = () => {
         getStatusColor,
         openModel,
         rechargeAttachmentData,
+        withdrawalAttachmentData,
         attachmentLink,
         loadingAttachmentId,
         modalType,
@@ -270,6 +316,7 @@ const useTrackDetailsViewModel = () => {
         supportDetailsData,
         rechargeDetailsData:
             headerType === 'online' ? airpayDetailsData : rechargeDetailsData,
+        withdrawalDetailsData,
         selectedAttachment,
         backToProfile,
         onBackNavigate,

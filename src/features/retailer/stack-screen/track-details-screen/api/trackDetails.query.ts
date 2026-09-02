@@ -7,6 +7,8 @@ import {
 } from '@features/retailer/shared/api/retailerShared.query';
 import { trackDetailsKeys } from '@features/retailer/shared/api/retailerShared.key';
 import { AirpaySingleTransactionProps } from '../model/trackDetails.model';
+import { useQuery } from '@tanstack/react-query';
+import { fetchWithdrawalDetails } from './trackDetails.api';
 
 export const useSupportTicketDetails = (ticketId: string, type?: string) => {
     return useSupportTicketQuery(
@@ -33,6 +35,13 @@ export const useRechargeDetails = (
     );
 };
 
+export const useWithdrawalDetails = (requestId: string, type: string) =>
+    useQuery({
+        queryKey: trackDetailsKeys.withdrawal(requestId),
+        queryFn: () => fetchWithdrawalDetails(requestId),
+        enabled: !!requestId && type === 'WITHDRAWAL',
+    });
+
 /**
  * Fetch attachments for a single support ticket.
  * @param ticketId
@@ -43,7 +52,7 @@ export const useAttachment = (ticketId: string, type: string) => {
         ticketId,
         type,
         trackDetailsKeys.attachment(ticketId),
-        !!ticketId && ['SUPPORT', 'RECHARGE'].includes(type),
+        !!ticketId && ['SUPPORT', 'RECHARGE', 'WITHDRAWAL'].includes(type),
     );
 };
 

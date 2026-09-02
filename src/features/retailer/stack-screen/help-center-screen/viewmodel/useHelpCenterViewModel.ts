@@ -5,10 +5,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
 
 /**Local Import */
-import {
-    HelpCenterRouteProp,
-    TicketIdState,
-} from '../model/helpCenter.model';
+import { HelpCenterRouteProp, TicketIdState } from '../model/helpCenter.model';
 import { useSingleTicketDetails } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.query';
 
 /**Hooks */

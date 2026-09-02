@@ -2,7 +2,7 @@
 import { RouteProp } from '@react-navigation/native';
 
 /**Local Import */
-import { RequestTabType } from '@features/retailer/stack-screen/track-request-screen/model/trackRequestFilter.model';
+import { RequestTabType } from '@features/retailer/stack-screen/track-request-single-screen/model/trackRequestSingle.model';
 import type { SupportTicketDetailsResponse } from '@features/retailer/shared/model/retailerShared.model';
 import type { BbpsServiceHistoryItem } from '@features/retailer/tab-screen/history-screen/helper';
 import type { BbpsTransactionDetails } from '@features/retailer/stack-screen/history-details-screen/model/historyDetails.model';
@@ -71,4 +71,49 @@ export interface AirpaySingleTransactionProps {
     userId: string | null;
     orderId: string;
     headerType?: string;
+}
+
+export interface WithdrawalDocument {
+    documentId: string;
+    userId: string;
+    rechargeRequestId: string;
+    withdrawRequestId: string;
+    customeRequestId: string;
+    transactionType: string;
+    bannerType: string;
+    documentType: string;
+    s3Bucket: string;
+    s3Key: string;
+    fileName: string;
+    mimeType: string;
+    fileSize: number;
+    amount: number;
+    createdAt: string;
+    receipt: boolean;
+}
+
+export interface WithdrawalDetailsResponse {
+    amount: number;
+    withdrawRequestId: string;
+    status: string;
+    beneficiaryName: string;
+    accountNumber: string;
+    ifscCode: string;
+    bankName: string;
+    adminId: string;
+    action: string;
+    walletId: string;
+    isReceiptUploaded: boolean;
+    role: string;
+    phone: string;
+    email: string;
+    customeWithdrawRequestId: string;
+    createdAt: string;
+    updatedAt: string;
+    documents: WithdrawalDocument[];
+}
+
+export interface WithdrawalDetailsProps {
+    withdrawalDetailsData: WithdrawalDetailsResponse;
+    getStatusColor: (status: string) => string;
 }

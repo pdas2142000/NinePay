@@ -196,7 +196,7 @@ const useAttachmentViewModal = (
                                     id: res?.ticketId,
                                     ref: res?.ticketRef,
                                     type: 'SUPPORT',
-                                    backToProfile: true,
+                                    backToProfile: true, 
                                 }),
                             type: 'help-center',
                         });
