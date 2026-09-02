@@ -202,7 +202,7 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
     item,
     showDivider,
 }) => {
-    const isRemarks = item.label === 'Remarks:';
+    const isRemarks = ['Remarks:', 'Charge Details'].includes(item.label);
 
     return (
         <View>

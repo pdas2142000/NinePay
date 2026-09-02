@@ -6,7 +6,49 @@ import {
     accountDetailsType,
     TransactionHistoryRouteProp,
 } from '../model/transactionHistory.model';
-import { formatDate, formatText } from '@utils';
+import { formatDate, formatText, formatWithCommas } from '@utils';
+
+const PG_SURCHARGE_SOURCE = 'PG_SURCHARGE';
+const GST_RATE = 0.18;
+
+const getChargeAmount = (remarks: string, key: string): number | null => {
+    const match = remarks.match(
+        new RegExp(`${key}\\s*=\\s*([\\d,]+(?:\\.\\d+)?)`, 'i'),
+    );
+
+    if (!match?.[1]) return null;
+
+    const amount = Number(match[1].replace(/,/g, ''));
+    return Number.isFinite(amount) ? amount : null;
+};
+
+const getDisplayRemarks = (
+    sourceType?: string,
+    remarks?: string,
+): string | undefined => {
+    if (!remarks) return undefined;
+
+    if (sourceType?.trim().toUpperCase() !== PG_SURCHARGE_SOURCE) {
+        return formatText(remarks);
+    }
+
+    const pgSurcharge = getChargeAmount(remarks, 'pgSurcharge');
+    const ninePaySurcharge = getChargeAmount(remarks, 'ninePaySurcharge');
+
+    if (pgSurcharge === null || ninePaySurcharge === null) {
+        return 'Payment gateway processing charge including 18% GST.';
+    }
+
+    const surcharge = pgSurcharge + ninePaySurcharge;
+    const gst = surcharge * GST_RATE;
+    const totalCharge = surcharge + gst;
+
+    return `Surcharge ₹${formatWithCommas(
+        surcharge,
+    )} + GST (18%) ₹${formatWithCommas(gst)} = Total charge ₹${formatWithCommas(
+        totalCharge,
+    )}`;
+};
 
 /**Hooks */
 import { useReceiptActions, useScrollHandler } from '@hooks';
@@ -15,6 +57,15 @@ const useTransactionHistoryViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const route = useRoute<TransactionHistoryRouteProp>();
     const { transactionInfo } = route.params || {};
+    const displayRemarks = getDisplayRemarks(
+        transactionInfo?.sourceType,
+        transactionInfo?.remarks,
+    );
+
+    console.log('transactionInfo', transactionInfo);
+    const isPgSurcharge =
+        transactionInfo?.sourceType?.trim().toUpperCase() ===
+        PG_SURCHARGE_SOURCE;
 
     const { viewShotRef, isCapturing, handleShare, handleDownload } =
         useReceiptActions({
@@ -45,11 +96,11 @@ const useTransactionHistoryViewModel = () => {
                 formatDate(transactionInfo?.date, 'Do MMM YYYY, HH:mm A') ??
                 '--',
         },
-        ...(transactionInfo?.remarks
+        ...(displayRemarks
             ? [
                   {
-                      label: 'Remarks:',
-                      value: formatText(transactionInfo.remarks),
+                      label: isPgSurcharge ? 'Charge Details' : 'Remarks:',
+                      value: displayRemarks,
                   },
               ]
             : []),

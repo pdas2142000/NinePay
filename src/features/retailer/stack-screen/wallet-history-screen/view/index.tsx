@@ -127,6 +127,7 @@ const WalletHistoryScreen: React.FC = () => {
                             date: item?.createdAt,
                             updatedBalance: item?.updatedBalance,
                             remarks: item?.remarks,
+                            sourceType: item?.sourceType,
                         };
                         return (
                             <ActionListCard
