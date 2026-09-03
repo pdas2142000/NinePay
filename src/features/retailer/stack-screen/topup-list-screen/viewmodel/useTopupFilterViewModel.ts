@@ -15,7 +15,6 @@ const useTopupFilterViewModel = ({
     const { control, handleSubmit, setValue } = useForm();
 
     useEffect(() => {
-        setValue('rqt_id', filterData?.rqtId || '');
         setValue(
             'select_date',
             filterData?.startDate && filterData?.endDate
@@ -26,17 +25,16 @@ const useTopupFilterViewModel = ({
                 : null,
         );
         setValue('status', filterData?.status || '');
-        setValue('payment_mode', filterData?.mode || '');
+        setValue('payment_mode', filterData?.paymentMode || '');
     }, [filterData, setValue]);
 
     const onSubmit = handleSubmit((data) => {
         setFilterData((prev: any) => ({
             ...prev,
-            rqtId: data.rqt_id || null,
             startDate: data.select_date?.startDate || null,
             endDate: data.select_date?.endDate || null,
             status: data.status || null,
-            mode: data.payment_mode || null,
+            paymentMode: data.payment_mode || null,
         }));
 
         // Close filter modal after applying filters

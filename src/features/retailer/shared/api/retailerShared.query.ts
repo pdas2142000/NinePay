@@ -32,11 +32,12 @@ export const useInfinitePgTransactionsQuery = (
     queryKey: QueryKey,
     enabled: boolean,
     size: number | string = 10,
+    search?: string,
 ) =>
     useInfiniteQuery({
         queryKey,
         queryFn: ({ pageParam }) =>
-            fetchPgTransactions(userId, pageParam, size),
+            fetchPgTransactions(userId, pageParam, size, search),
         initialPageParam: 0,
         enabled,
         getNextPageParam: (lastPage) => {

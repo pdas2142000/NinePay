@@ -27,4 +27,6 @@ export const trackRequestKeys = {
         activeToggle?: RequestTabType,
     ) => ['track_withdraw_request', userId, filterData, activeToggle === 'WITHDRAW'] as const,
     withdrawBase: (userId: string) => ['track_withdraw_request', userId] as const,
+    withdrawFiltered: (userId: string, search: string, filters: unknown) =>
+        [...trackRequestKeys.withdrawBase(userId), search, filters] as const,
 };

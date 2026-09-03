@@ -20,8 +20,7 @@ export interface TopupFilterData {
     startDate: string | null;
     endDate: string | null;
     status: string | null;
-    rqtId: string | null;
-    mode: string | null;
+    paymentMode: string | null;
 }
 
 export interface TopupFilterContentProps {

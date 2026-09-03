@@ -36,6 +36,19 @@ export interface SupportRequestFilterProps {
     setFilterModal: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
+export interface WithdrawalRequestFilterData {
+    startDate: string | null;
+    endDate: string | null;
+}
+
+export interface WithdrawalRequestFilterProps {
+    filterData: WithdrawalRequestFilterData;
+    setFilterData: React.Dispatch<
+        React.SetStateAction<WithdrawalRequestFilterData>
+    >;
+    setFilterModal: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
 export interface Sort {
     unsorted: boolean;
     sorted: boolean;

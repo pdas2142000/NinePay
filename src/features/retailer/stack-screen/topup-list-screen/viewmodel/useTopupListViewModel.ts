@@ -1,5 +1,5 @@
 /**React Imports */
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 /**Library */
 import { useRoute } from '@react-navigation/native';
@@ -22,11 +22,11 @@ const defaultFilterData: TopupFilterData = {
     startDate: null,
     endDate: null,
     status: null,
-    rqtId: null,
-    mode: null,
+    paymentMode: null,
 };
 
 const useTopupListViewModel = () => {
+    const [searchText, setSearchText] = useState('');
     const [filterModal, setFilterModal] = useState(false);
     const [filterData, setFilterData] =
         useState<TopupFilterData>(defaultFilterData);
@@ -47,7 +47,7 @@ const useTopupListViewModel = () => {
         hasNextPage: isOnlineTopupHistoryHasNextPage,
         fetchNextPage: fetchOnlineTopupHistoryNextPage,
         refetch: refetchOnlineTopupHistory,
-    } = useOnlineTopupHistory(userId, type);
+    } = useOnlineTopupHistory(userId, type, searchText.trim());
 
     const {
         data: manualTopupHistoryData,
@@ -57,7 +57,12 @@ const useTopupListViewModel = () => {
         hasNextPage: isManualTopupHistoryHasNextPage,
         fetchNextPage: fetchManualTopupHistoryNextPage,
         refetch: refetchManualTopupHistory,
-    } = useManualTopupHistory(userId, type, filterData);
+    } = useManualTopupHistory(
+        userId,
+        type,
+        searchText.trim(),
+        filterData,
+    );
 
     /**Data filter and  */
     const OnlineTopupData =
@@ -116,6 +121,7 @@ const useTopupListViewModel = () => {
     const clearFilter = () => {
         setFilterData(defaultFilterData);
     };
+    const clearSearch = useCallback(() => setSearchText(''), []);
 
     return {
         scrollY,
@@ -147,6 +153,9 @@ const useTopupListViewModel = () => {
         setFilterData,
         hasActiveFilter,
         clearFilter,
+        searchText,
+        setSearchText,
+        clearSearch,
     };
 };
 

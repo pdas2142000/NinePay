@@ -9,6 +9,7 @@ import { RequestTabType } from '../model/trackRequestSingle.model';
 import useTrackRequestSingleScreenViewModel from '../viewmodel/useTrackRequestSingleScreenViewModel';
 import TicketListSkeleton from '../../track-request-screen/view/ticket-request-skeleton/TicketRequestSkeleton';
 import SupportRequestFilter from './support-request-filter';
+import WithdrawalRequestFilter from './withdrawal-request-filter';
 
 /**Components */
 import NotFound from '@comp/not-found';
@@ -16,6 +17,7 @@ import { ContentLayout } from '@layout';
 import DataStateWrapper from '@comp/view-state';
 import InternalError from '@comp/internal-error';
 import SectionHeader from '@comp/section-header';
+import SearchBar from '@comp/search-bar';
 
 /**Styles */
 import { TrackRequestSingleScreenStyles as styles } from './styles';
@@ -40,6 +42,13 @@ const TrackRequestSingleScreen: React.FC = () => {
         setFilterData,
         clearFilter,
         hasActiveFilter,
+        withdrawalSearchText,
+        setWithdrawalSearchText,
+        clearWithdrawalSearch,
+        withdrawalFilterData,
+        setWithdrawalFilterData,
+        clearWithdrawalFilter,
+        hasActiveWithdrawalFilter,
 
         /**menual data */
         manualData,
@@ -78,15 +87,34 @@ const TrackRequestSingleScreen: React.FC = () => {
                           />
                       ),
                   }
+                : type === 'WITHDRAWAL'
+                ? {
+                      visible: filterModal,
+                      setVisible: setFilterModal,
+                      title: 'Filter Withdrawal Requests',
+                      hasActiveFilter: hasActiveWithdrawalFilter,
+                      onClearFilter: clearWithdrawalFilter,
+                      content: (
+                          <WithdrawalRequestFilter
+                              filterData={withdrawalFilterData}
+                              setFilterData={setWithdrawalFilterData}
+                              setFilterModal={setFilterModal}
+                          />
+                      ),
+                  }
                 : undefined,
         [
             clearFilter,
+            clearWithdrawalFilter,
             filterData,
             filterModal,
             hasActiveFilter,
+            hasActiveWithdrawalFilter,
             setFilterData,
             setFilterModal,
+            setWithdrawalFilterData,
             type,
+            withdrawalFilterData,
         ],
     );
 
@@ -162,6 +190,18 @@ const TrackRequestSingleScreen: React.FC = () => {
                 enableRefresh: true,
                 refreshing,
                 onRefresh,
+                headerBottomContent:
+                    type === 'WITHDRAWAL' ? (
+                        <SearchBar
+                            value={withdrawalSearchText}
+                            onChangeText={setWithdrawalSearchText}
+                            onClear={clearWithdrawalSearch}
+                            placeholder="Search by Withdraw Request ID"
+                            accessibilityLabel="Search by Withdraw Request ID"
+                            clearAccessibilityLabel="Clear Withdraw Request ID search"
+                            style={styles.np_search_bar}
+                        />
+                    ) : undefined,
                 filterConfig,
             }}
         >

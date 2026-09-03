@@ -23,15 +23,6 @@ export const TopupFilterBuilder = (
 ): TopupFilterBuilderItem[] => {
     return [
         {
-            name: 'rqt_id',
-            parent: 'topup_filter',
-            type: 'text',
-            label: true,
-            placeholder: true,
-            control: control,
-            options: [],
-        },
-        {
             name: 'status',
             parent: 'topup_filter',
             type: 'dropdown',
@@ -39,6 +30,15 @@ export const TopupFilterBuilder = (
             placeholder: true,
             control: control,
             options: statusData,
+        },
+        {
+            name: 'payment_mode',
+            parent: 'topup_filter',
+            type: 'dropdown',
+            label: true,
+            placeholder: true,
+            control: control,
+            options: paymentModeData,
         },
         {
             name: 'select_date',
@@ -50,15 +50,6 @@ export const TopupFilterBuilder = (
             dateType: 'range',
             options: [],
         },
-        {
-            name: 'payment_mode',
-            parent: 'topup_filter',
-            type: 'dropdown',
-            label: true,
-            placeholder: true,
-            control: control,
-            options: paymentModeData,
-        },
     ];
 };
 
@@ -66,6 +57,7 @@ const statusData = [
     { id: 'PENDING', value: 'Pending' },
     { id: 'PROCESSING', value: 'Processing' },
     { id: 'APPROVED', value: 'Approved' },
+    { id: 'COMPLETED', value: 'Completed' },
     { id: 'REJECTED', value: 'Rejected' },
     { id: 'FAILED', value: 'Failed' },
 ];

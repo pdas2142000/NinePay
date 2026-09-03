@@ -11,6 +11,7 @@ import {
     RequestTabType,
     TrackRequestFilterData,
     TrackRequestRouteProp,
+    WithdrawalRequestFilterData,
 } from '../model/trackRequestSingle.model';
 import {
     useGetSupportRequest,
@@ -31,12 +32,20 @@ const defaultSupportFilterData: TrackRequestFilterData = {
     status: null,
 };
 
+const defaultWithdrawalFilterData: WithdrawalRequestFilterData = {
+    startDate: null,
+    endDate: null,
+};
+
 /**Mian Export */
 const useTrackRequestSingleScreenViewModel = () => {
     const [filterModal, setFilterModal] = useState(false);
     const [filterData, setFilterData] = useState<TrackRequestFilterData>(
         defaultSupportFilterData,
     );
+    const [withdrawalSearchText, setWithdrawalSearchText] = useState('');
+    const [withdrawalFilterData, setWithdrawalFilterData] =
+        useState<WithdrawalRequestFilterData>(defaultWithdrawalFilterData);
     const { userId } = useAuth();
 
     const route = useRoute<TrackRequestRouteProp>();
@@ -83,7 +92,12 @@ const useTrackRequestSingleScreenViewModel = () => {
         hasNextPage: hasNextWithdrawalPage,
         isFetchingNextPage: isFetchingNextWithdrawalPage,
         refetch: refetchWithdrawalData,
-    } = useWithdrawalRequest(userId, type as RequestTabType);
+    } = useWithdrawalRequest(
+        userId,
+        type as RequestTabType,
+        withdrawalSearchText.trim(),
+        withdrawalFilterData,
+    );
 
     const withdrawalList =
         withdrawalData?.pages.flatMap((page) => page.content) ?? [];
@@ -171,6 +185,17 @@ const useTrackRequestSingleScreenViewModel = () => {
         [],
     );
     const hasActiveFilter = Object.values(filterData).some(Boolean);
+    const clearWithdrawalSearch = useCallback(
+        () => setWithdrawalSearchText(''),
+        [],
+    );
+    const clearWithdrawalFilter = useCallback(() => {
+        setFilterModal(false);
+        setWithdrawalFilterData({ ...defaultWithdrawalFilterData });
+    }, []);
+    const hasActiveWithdrawalFilter = Object.values(
+        withdrawalFilterData,
+    ).some(Boolean);
 
     return {
         scrollY,
@@ -186,6 +211,13 @@ const useTrackRequestSingleScreenViewModel = () => {
         setFilterData,
         clearFilter,
         hasActiveFilter,
+        withdrawalSearchText,
+        setWithdrawalSearchText,
+        clearWithdrawalSearch,
+        withdrawalFilterData,
+        setWithdrawalFilterData,
+        clearWithdrawalFilter,
+        hasActiveWithdrawalFilter,
 
         /**Service */
         ListData,

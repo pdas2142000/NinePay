@@ -29,12 +29,18 @@ export const fetchPgTransactions = (
     userId: string | null,
     page: number = 0,
     size: number | string = 10,
+    search?: string,
 ): Promise<PgTransactionListResponse> =>
     makeRequest<PgTransactionListResponse>({
         service: 'wallet',
         method: 'get',
         url: '/api/v1/users/wallet/pg-transactions/all',
-        params: { userId, page, size },
+        params: {
+            userId,
+            page,
+            size,
+            ...(search && { search }),
+        },
     });
 
 export const fetchRechargeRequests = (

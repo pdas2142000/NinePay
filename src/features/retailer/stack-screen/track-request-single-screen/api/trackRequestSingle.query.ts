@@ -10,6 +10,7 @@ import {
 import {
     RequestTabType,
     TrackRequestFilterData,
+    WithdrawalRequestFilterData,
 } from '../model/trackRequestSingle.model';
 import { trackRequestSingleKeys } from '@features/retailer/shared/api/retailerShared.key';
 import { getWithdrawRequest } from '../../track-request-screen/api/trackRequest.api';
@@ -61,11 +62,20 @@ export const useRechargeRequest = (
 export const useWithdrawalRequest = (
     userId: string | null,
     activeToggle: RequestTabType,
+    search: string,
+    filterData: WithdrawalRequestFilterData,
 ) =>
     useInfiniteQuery({
-        queryKey: trackRequestKeys.withdrawBase(userId ?? ''),
+        queryKey: trackRequestKeys.withdrawFiltered(
+            userId ?? '',
+            search,
+            filterData,
+        ),
         queryFn: ({ pageParam }) =>
-            getWithdrawRequest(userId!, pageParam),
+            getWithdrawRequest(userId!, pageParam, {
+                customeWithdrawRequestId: search,
+                ...filterData,
+            }),
         initialPageParam: 0,
         enabled: !!userId && activeToggle === 'WITHDRAWAL',
         getNextPageParam: (lastPage) => {

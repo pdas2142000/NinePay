@@ -15,6 +15,7 @@ import InternalError from '@comp/internal-error';
 import NotFound from '@comp/not-found';
 import { AnimatedFlatList } from '@comp/animated-list';
 import RequestListCard from '@comp/request-list-card';
+import SearchBar from '@comp/search-bar';
 
 /**Styles */
 import { TopupListScreenStyles as styles } from './styles';
@@ -53,6 +54,9 @@ const TopupListScreen: React.FC = () => {
         setFilterData,
         clearFilter,
         hasActiveFilter,
+        searchText,
+        setSearchText,
+        clearSearch,
     } = useTopupListViewModel();
 
     const filterConfig = useMemo(() => {
@@ -103,6 +107,17 @@ const TopupListScreen: React.FC = () => {
                 hasNextPage: hasNextPage,
                 loadingMore: isFetchingNextPage,
                 isScrollWhenLoading: loading,
+                headerBottomContent: (
+                    <SearchBar
+                        value={searchText}
+                        onChangeText={setSearchText}
+                        onClear={clearSearch}
+                        placeholder="Search by transaction ID"
+                        accessibilityLabel="Search by transaction ID"
+                        clearAccessibilityLabel="Clear transaction ID search"
+                        style={styles.np_search_bar}
+                    />
+                ),
                 filterConfig,
             }}
         >

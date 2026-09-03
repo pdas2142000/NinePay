@@ -3,10 +3,14 @@ export const transactionHistoryKeys = {
 };
 
 export const topupListKeys = {
-    online: (userId: string | null, type: string) =>
-        ['online_topup_history', userId, type] as const,
-    manual: (userId: string | null, type: string, filters: unknown) =>
-        ['recharge_request', userId, type, filters] as const,
+    online: (userId: string | null, type: string, search: string) =>
+        ['online_topup_history', userId, type, search] as const,
+    manual: (
+        userId: string | null,
+        type: string,
+        search: string,
+        filters: unknown,
+    ) => ['recharge_request', userId, type, search, filters] as const,
 };
 
 export const trackRequestSingleKeys = {

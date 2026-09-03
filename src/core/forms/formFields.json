@@ -765,6 +765,12 @@
             "placeholder": "Select ticket category"
         }
     },
+    "withdrawal_request_filter": {
+        "select_date": {
+            "label": "Choose Dates",
+            "placeholder": "Select start and end dates"
+        }
+    },
     "topup_filter": {
         "rqt_id": {
             "label": "Request ID",

@@ -8,7 +8,7 @@ import useTopupFilterViewModel from '../viewmodel/useTopupFilterViewModel';
 import { TopupFilterBuilder } from '../builder/topup-filter.builder';
 
 /**Components */
-import { DateInputForm, DropdownForm, InputForm } from '@formFields';
+import { DateInputForm, DropdownForm } from '@formFields';
 import Button from '@comp/button';
 
 /**Styles */
@@ -32,9 +32,6 @@ const TopupFilter: React.FC<TopupFilterContentProps> = ({
                 }
                 if (item.type === 'date') {
                     return <DateInputForm key={index} {...item} />;
-                }
-                if (item.type === 'text' || item.type === 'textarea') {
-                    return <InputForm key={index} {...item} />;
                 }
             })}
             <Button

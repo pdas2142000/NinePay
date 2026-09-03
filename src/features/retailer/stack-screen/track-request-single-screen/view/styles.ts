@@ -5,6 +5,10 @@ import { StyleSheet } from 'react-native';
 import { ms } from '@theme';
 
 export const TrackRequestSingleScreenStyles = StyleSheet.create({
+    np_search_bar: {
+        height: ms(43),
+        borderRadius: ms(13),
+    },
     np_filter_container: {
         padding: ms(16),
     },
