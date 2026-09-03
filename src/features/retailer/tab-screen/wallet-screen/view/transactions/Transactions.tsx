@@ -31,7 +31,6 @@ const MAX_RECENT_TRANSACTIONS = 10;
 const Transactions: React.FC<TransactionsProps> = ({
     transactionHistoryLoading,
     transactionHistoryData,
-    TotalListItemCount: totalListItemCount,
 }) => {
     const transactions = transactionHistoryData ?? [];
 
@@ -40,11 +39,7 @@ const Transactions: React.FC<TransactionsProps> = ({
             <View style={styles.np_transactions_box}>
                 <SectionHeader
                     title="Recent Activities"
-                    subtitle={`${totalListItemCount} ${
-                        totalListItemCount === 1
-                            ? 'transaction'
-                            : 'transactions'
-                    }`}
+                    subtitle="Your latest online and offline recharge activity"
                     showAction={transactions.length > 5}
                     onActionPress={() =>
                         navigate('TrackRequestSingleScreen', {
