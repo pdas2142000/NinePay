@@ -5,7 +5,7 @@ import React, { useMemo } from 'react';
 import useTopupListViewModel from '../viewmodel/useTopupListViewModel';
 import TicketListSkeleton from '../../track-request-screen/view/ticket-request-skeleton/TicketRequestSkeleton';
 import { navigate } from '@navigation/navigationService';
-import { formatDate, formatText } from '@utils';
+import { formatDate, formatText, formatWithCommas } from '@utils';
 import TopupFilter from './TopupFilter';
 
 /**Components */
@@ -14,9 +14,7 @@ import DataStateWrapper from '@comp/view-state';
 import InternalError from '@comp/internal-error';
 import NotFound from '@comp/not-found';
 import { AnimatedFlatList } from '@comp/animated-list';
-import ListItem from '@comp/list-item';
-import ListItemData from '@comp/list-item-data';
-import PulseButton from '@comp/pulse-button';
+import RequestListCard from '@comp/request-list-card';
 
 /**Styles */
 import { TopupListScreenStyles as styles } from './styles';
@@ -123,54 +121,50 @@ const TopupListScreen: React.FC = () => {
             >
                 <AnimatedFlatList<any>
                     data={data || []}
-                    keyExtractor={(_, index) => index.toString()}
+                    keyExtractor={(item, index) =>
+                        item?.orderId ??
+                        item?.rechargeRequestId ??
+                        item?.transactionId ??
+                        index.toString()
+                    }
                     showsVerticalScrollIndicator={false}
                     renderItem={({ item }) => {
+                        const status =
+                            item?.status ?? item?.transactionPaymentStatus;
+                        const category = `₹${formatWithCommas(
+                            item?.amount ?? 0,
+                        )}`;
+                        const title = formatText(
+                            item?.orderId ??
+                                item?.customeRechargeRequestId ??
+                                'N/A',
+                        ).toUpperCase();
+                        const subtitle = formatText(
+                            item?.paymentMode ?? 'GATEWAY',
+                        ).toUpperCase();
+
                         return (
-                            <ListItem
-                                {...{
-                                    onPress: () => {
-                                        navigate('TrackDetailsScreen', {
-                                            id:
-                                                item?.orderId ??
-                                                item?.rechargeRequestId,
-                                            type: 'RECHARGE',
-                                            headerType: type,
-                                        });
-                                    },
-                                }}
-                            >
-                                <ListItemData
-                                    {...{
-                                        title: formatText(
-                                            item?.pgType ?? item?.paymentMode,
-                                        ).toUpperCase(),
-
-                                        description: formatText(
+                            <RequestListCard
+                                category={category}
+                                date={formatDate(
+                                    item?.createdAt,
+                                    'Do MMM YYYY',
+                                )}
+                                title={title}
+                                subtitle={subtitle}
+                                status={getStatusText(status)}
+                                statusColor={getStatusColor(status)}
+                                accessibilityLabel={`Open ${title} recharge request`}
+                                onPress={() =>
+                                    navigate('TrackDetailsScreen', {
+                                        id:
                                             item?.orderId ??
-                                                item?.customeRechargeRequestId,
-                                        ).toUpperCase(),
-
-                                        other: formatDate(
-                                            item?.createdAt,
-                                            'Do MMMM YYYY',
-                                        ),
-                                    }}
-                                >
-                                    <PulseButton
-                                        {...{
-                                            color: getStatusColor(
-                                                item?.status ??
-                                                    item?.transactionPaymentStatus,
-                                            ),
-                                            value: getStatusText(
-                                                item?.status ??
-                                                    item?.transactionPaymentStatus,
-                                            ),
-                                        }}
-                                    />
-                                </ListItemData>
-                            </ListItem>
+                                            item?.rechargeRequestId,
+                                        type: 'RECHARGE',
+                                        headerType: type,
+                                    })
+                                }
+                            />
                         );
                     }}
                     scrollEnabled={false}

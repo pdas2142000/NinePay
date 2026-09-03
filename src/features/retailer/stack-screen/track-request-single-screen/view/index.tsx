@@ -21,7 +21,6 @@ import { TrackRequestSingleScreenStyles as styles } from './styles';
 
 /** Main Export */
 const TrackRequestSingleScreen: React.FC = () => {
-
     const {
         onScroll,
         scrollRef,
@@ -63,7 +62,6 @@ const TrackRequestSingleScreen: React.FC = () => {
         marginTop = 0,
         headerType: string,
     ) => {
-
         if (data.length === 0) {
             return null;
         }
@@ -73,8 +71,11 @@ const TrackRequestSingleScreen: React.FC = () => {
                 <View style={styles.np_recharge_header_box}>
                     <SectionHeader
                         title={title}
-                        subtitle={`${data.length} ${data.length === 1 ? 'transaction' : 'transactions'
-                            }`}
+                        subtitle={
+                            headerType === 'online'
+                                ? 'Payments made through the online gateway'
+                                : 'Bank transfer and deposit requests'
+                        }
                         showAction={data.length > 5}
                         onActionPress={() =>
                             navigate('TopupListScreen', { type: headerType })

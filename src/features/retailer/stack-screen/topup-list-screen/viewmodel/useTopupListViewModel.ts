@@ -60,14 +60,18 @@ const useTopupListViewModel = () => {
     } = useManualTopupHistory(userId, type, filterData);
 
     /**Data filter and  */
-    const OnlineTopupData = (
-        onlineTopupHistoryData?.pages.flatMap((page) => page.data) ?? []
-    ).filter(
-        (item) =>
-            !['INITIATED', 'PAYMENT_FORM_CREATED'].includes(
-                item.transactionPaymentStatus,
-            ),
-    );
+    const OnlineTopupData =
+        onlineTopupHistoryData?.pages
+            .flatMap((page) => page.data)
+            .map((item) => ({
+                ...item,
+                transactionPaymentStatus: [
+                    'INITIATED',
+                    'PAYMENT_FORM_CREATED',
+                ].includes(item.transactionPaymentStatus)
+                    ? 'CANCELLED'
+                    : item.transactionPaymentStatus,
+            })) ?? [];
 
     const ManualTopupData = (
         manualTopupHistoryData?.pages.flatMap((page) => page.content) ?? []
