@@ -24,6 +24,7 @@ const WithdrawalDetails: React.FC<WithdrawalDetailsProps> = ({
     getStatusColor,
 }) => {
     const status = withdrawalDetailsData.status ?? '--';
+    const remarks = withdrawalDetailsData.remarks?.trim();
 
     return (
         <>
@@ -69,6 +70,7 @@ const WithdrawalDetails: React.FC<WithdrawalDetailsProps> = ({
                         )}
                     />
                 </View>
+                {remarks && <InfoBox title="Remarks" value={remarks} />}
             </View>
 
             <View style={styles.np_info_container}>

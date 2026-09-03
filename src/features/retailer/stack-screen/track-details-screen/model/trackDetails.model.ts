@@ -101,7 +101,7 @@ export interface WithdrawalDetailsResponse {
     ifscCode: string;
     bankName: string;
     adminId: string;
-    action: string;
+    action: string | null;
     walletId: string;
     isReceiptUploaded: boolean;
     role: string;
@@ -110,6 +110,7 @@ export interface WithdrawalDetailsResponse {
     customeWithdrawRequestId: string;
     createdAt: string;
     updatedAt: string;
+    remarks?: string | null;
     documents: WithdrawalDocument[];
 }
 
