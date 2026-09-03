@@ -1,11 +1,16 @@
 /**React Imports */
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 import React from 'react';
 
 /*Local Import*/
 import { WalletScreenStyles as styles } from '../styles';
-import { colors, IconProps } from '@theme';
-import { formatDate } from '@utils';
+import {
+    formatDate,
+    formatText,
+    formatWithCommas,
+    getStatusColor,
+    getStatusText,
+} from '@utils';
 import { navigate } from '@navigation/navigationService';
 import {
     MergedTransactionType,
@@ -18,48 +23,9 @@ import NotFound from '@comp/not-found';
 import DataStateWrapper from '@comp/view-state';
 import { AnimatedFlatList } from '@comp/animated-list';
 import SectionHeader from '@comp/section-header';
-import ActionListCard from '@comp/action-list-card';
-
-/**Icons */
-import RupeeIcon from '@svgs/rupee.svg';
-import PendingIcon from '@svgs/pending.svg';
-import FailedIcon from '@svgs/circle-cross.svg';
-import SuccessIcon from '@svgs/verify-check.svg';
+import RequestListCard from '@comp/request-list-card';
 
 const MAX_RECENT_TRANSACTIONS = 10;
-const SUCCESS_STATUSES = new Set(['SUCCESS', 'APPROVED']);
-
-const getTransactionAppearance = (status?: string | null) => {
-    if (status && SUCCESS_STATUSES.has(status)) {
-        return {
-            Icon: SuccessIcon,
-            color: colors.np_green,
-            iconSize: 20,
-        };
-    }
-
-    if (status === 'PENDING') {
-        return {
-            Icon: PendingIcon,
-            color: colors.np_orange,
-            iconSize: 20,
-        };
-    }
-
-    if (status === 'CANCELLED') {
-        return {
-            Icon: FailedIcon,
-            color: colors.np_gray,
-            iconSize: 23,
-        };
-    }
-
-    return {
-        Icon: FailedIcon,
-        color: colors.np_error,
-        iconSize: 23,
-    };
-};
 
 /**Main Export */
 const Transactions: React.FC<TransactionsProps> = ({
@@ -112,20 +78,25 @@ const Transactions: React.FC<TransactionsProps> = ({
                     renderItem={({ item }) => {
                         const status =
                             item.transactionPaymentStatus ?? item.status;
-                        const { Icon, color, iconSize } =
-                            getTransactionAppearance(status);
+                        const category = `₹${formatWithCommas(
+                            item.amount ?? 0,
+                        )}`;
+                        const title =
+                            item.orderId ??
+                            item.customeRechargeRequestId ??
+                            'N/A';
+                        const subtitle = formatText(
+                            item.paymentMode ?? 'GATEWAY',
+                        ).toUpperCase();
 
                         return (
-                            <ActionListCard
-                                title={
-                                    item.orderId ??
-                                    item.customeRechargeRequestId ??
-                                    'N/A'
-                                }
-                                subtitle={formatDate(
-                                    item.createdAt,
-                                    'Do MMM YYYY, h:mm A',
-                                )}
+                            <RequestListCard
+                                category={category}
+                                date={formatDate(item.createdAt, 'Do MMM YYYY')}
+                                title={title}
+                                subtitle={subtitle}
+                                status={getStatusText(status)}
+                                statusColor={getStatusColor(status)}
                                 onPress={() =>
                                     navigate('TrackDetailsScreen', {
                                         id:
@@ -137,33 +108,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                                             : 'manual',
                                     })
                                 }
-                                accessibilityLabel="Open transaction details"
-                                leadingStyle={{ backgroundColor: color + '0A' }}
-                                leading={
-                                    <Icon
-                                        {...IconProps(iconSize)}
-                                        fill={color}
-                                    />
-                                }
-                                titleProps={{ ellipsizeMode: 'middle' }}
-                                trailing={
-                                    <View style={styles.np_list_right_box}>
-                                        <RupeeIcon
-                                            {...IconProps(10.5)}
-                                            fill={color}
-                                        />
-                                        <Text
-                                            style={[
-                                                styles.np_amount,
-                                                { color },
-                                            ]}
-                                        >
-                                            {item.amount ?? 0}
-                                        </Text>
-                                    </View>
-                                }
-                                stackTrailing
-                                showChevron
+                                accessibilityLabel={`Open ${title} transaction`}
                             />
                         );
                     }}

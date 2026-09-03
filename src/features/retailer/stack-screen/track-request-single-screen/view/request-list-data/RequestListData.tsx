@@ -32,7 +32,7 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                 item?.bankName ?? 'Withdrawal',
             ).toUpperCase();
             const requestCategory = formatText(
-                item?.category ?? item?.paymentMode ?? 'GITWAY',
+                item?.category ?? item?.paymentMode ?? 'GATEWAY',
             ).toUpperCase();
             const category = isWithdrawal
                 ? `₹${item?.amount ?? 0}`

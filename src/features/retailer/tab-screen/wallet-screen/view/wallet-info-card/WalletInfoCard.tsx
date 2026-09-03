@@ -87,8 +87,8 @@ const WalletInfoCard: React.FC = () => {
 
                         <View style={styles.np_action_icon}>
                             <WithdrawIcon
-                                {...IconProps(20)}
-                                fill={colors.np_orange}
+                                {...IconProps(18)}
+                                fill={colors.np_primary}
                             />
                         </View>
 
