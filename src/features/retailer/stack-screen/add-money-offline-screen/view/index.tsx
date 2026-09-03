@@ -84,37 +84,45 @@ const AddMoneyOfflineScreen: React.FC = () => {
             >
                 <View style={styles.np_wrapper}>
                     <WalletBanner ImageComponent={AddMoneyImage} />
-                    <View style={styles.np_bank_section}>
-                        <SectionHeader
-                            title="NinePay Bank Account"
-                            subtitle="Transfer to this verified account"
-                        >
-                            <TouchableOpacity
-                                activeOpacity={0.8}
-                                style={accountStyles.np_list_info_box}
-                                onPress={() => openBankModal('NINEPAY_BANK')}
+                    {(AllOwnerBank?.length ?? 0) > 0 && (
+                        <View style={styles.np_bank_section}>
+                            <SectionHeader
+                                title="NinePay Bank Account"
+                                subtitle="Transfer to this verified account"
                             >
-                                <InfoIcon
-                                    {...IconProps(10)}
-                                    fill={colors.np_primary}
+                                <TouchableOpacity
+                                    activeOpacity={0.8}
+                                    style={accountStyles.np_list_info_box}
+                                    onPress={() =>
+                                        openBankModal('NINEPAY_BANK')
+                                    }
+                                >
+                                    <InfoIcon
+                                        {...IconProps(10)}
+                                        fill={colors.np_primary}
+                                    />
+                                    <Text
+                                        style={
+                                            accountStyles.np_list_description
+                                        }
+                                    >
+                                        How to use
+                                    </Text>
+                                </TouchableOpacity>
+                            </SectionHeader>
+                            {isAllOwnerBankLoading ? (
+                                <View style={styles.np_bank_loader}>
+                                    <LoaderBox />
+                                </View>
+                            ) : (
+                                <CompanyAccount
+                                    openModal={(type) => openBankModal(type)}
+                                    selectAccountDetails={selectedAccount}
+                                    handleCopy={handleCopy}
                                 />
-                                <Text style={accountStyles.np_list_description}>
-                                    How to use
-                                </Text>
-                            </TouchableOpacity>
-                        </SectionHeader>
-                        {isAllOwnerBankLoading ? (
-                            <View style={styles.np_bank_loader}>
-                                <LoaderBox />
-                            </View>
-                        ) : (
-                            <CompanyAccount
-                                openModal={(type) => openBankModal(type)}
-                                selectAccountDetails={selectedAccount}
-                                handleCopy={handleCopy}
-                            />
-                        )}
-                    </View>
+                            )}
+                        </View>
+                    )}
                     <SectionHeader
                         title="Deposit Amount"
                         subtitle="Enter the amount deposited to our bank account"

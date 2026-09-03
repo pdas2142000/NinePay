@@ -1,5 +1,6 @@
 /**Library */
 import { useRoute } from '@react-navigation/native';
+import { useCallback, useState } from 'react';
 
 // import PhotoIcon from '@svgs/help-center/photo.svg';
 // import VideoIcon from '@svgs/help-center/video.svg';
@@ -8,6 +9,7 @@ import { useRoute } from '@react-navigation/native';
 /**Local Imports */
 import {
     RequestTabType,
+    TrackRequestFilterData,
     TrackRequestRouteProp,
 } from '../model/trackRequestSingle.model';
 import {
@@ -22,8 +24,19 @@ import { useAuth } from '@store/auth-session/authSession.selector';
 import { usePullToRefresh, useScrollHandler } from '@hooks';
 import { getStatusColor, getStatusText } from '@utils';
 
+const defaultSupportFilterData: TrackRequestFilterData = {
+    category: null,
+    startDate: null,
+    endDate: null,
+    status: null,
+};
+
 /**Mian Export */
 const useTrackRequestSingleScreenViewModel = () => {
+    const [filterModal, setFilterModal] = useState(false);
+    const [filterData, setFilterData] = useState<TrackRequestFilterData>(
+        defaultSupportFilterData,
+    );
     const { userId } = useAuth();
 
     const route = useRoute<TrackRequestRouteProp>();
@@ -39,7 +52,11 @@ const useTrackRequestSingleScreenViewModel = () => {
         hasNextPage: hasNextSupportPage,
         isFetchingNextPage: isFetchingNextSupportPage,
         refetch: refetchSupportData,
-    } = useGetSupportRequest(userId, type as RequestTabType); // Support request data
+    } = useGetSupportRequest(
+        userId,
+        type as RequestTabType,
+        filterData,
+    ); // Support request data
 
     const supportList =
         getSupportData?.pages.flatMap((page: any) => page.data) ?? [];
@@ -149,6 +166,11 @@ const useTrackRequestSingleScreenViewModel = () => {
             : isFetchingNextSupportPage;
 
     const { refreshing, onRefresh } = usePullToRefresh(refetchFunctions);
+    const clearFilter = useCallback(
+        () => setFilterData(defaultSupportFilterData),
+        [],
+    );
+    const hasActiveFilter = Object.values(filterData).some(Boolean);
 
     return {
         scrollY,
@@ -158,6 +180,12 @@ const useTrackRequestSingleScreenViewModel = () => {
         getStatusColor,
         getStatusText,
         type,
+        filterModal,
+        setFilterModal,
+        filterData,
+        setFilterData,
+        clearFilter,
+        hasActiveFilter,
 
         /**Service */
         ListData,

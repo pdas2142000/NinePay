@@ -751,6 +751,20 @@
             "placeholder": "Select payment mode"
         }
     },
+    "support_request_filter": {
+        "select_date": {
+            "label": "Choose Dates",
+            "placeholder": "Select start and end dates"
+        },
+        "status": {
+            "label": "Ticket Status",
+            "placeholder": "Select ticket status"
+        },
+        "category": {
+            "label": "Ticket Category",
+            "placeholder": "Select ticket category"
+        }
+    },
     "topup_filter": {
         "rqt_id": {
             "label": "Request ID",

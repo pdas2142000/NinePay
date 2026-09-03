@@ -28,6 +28,14 @@ export interface TrackRequestFilterData {
     status: string | null;
 }
 
+export interface SupportRequestFilterProps {
+    filterData: TrackRequestFilterData;
+    setFilterData: React.Dispatch<
+        React.SetStateAction<TrackRequestFilterData>
+    >;
+    setFilterModal: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
 export interface Sort {
     unsorted: boolean;
     sorted: boolean;

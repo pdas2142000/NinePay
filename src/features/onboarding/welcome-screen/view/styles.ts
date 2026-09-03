@@ -30,6 +30,11 @@ export const WelcomeScreenStyles = StyleSheet.create({
         borderRadius: ms(26),
         overflow: 'hidden',
     },
+    np_hero_image: {
+        borderRadius: ms(26),
+        width: '100%',
+        height: '100%',
+    },
     np_hero_halo: {
         position: 'absolute',
         width: ms(270),

@@ -5,6 +5,9 @@ import { StyleSheet } from 'react-native';
 import { ms } from '@theme';
 
 export const TrackRequestSingleScreenStyles = StyleSheet.create({
+    np_filter_container: {
+        padding: ms(16),
+    },
     np_container: {
         paddingHorizontal: ms(16),
         paddingTop: ms(16),

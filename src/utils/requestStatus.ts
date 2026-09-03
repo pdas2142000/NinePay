@@ -10,9 +10,9 @@ const STATUS_DETAILS: Record<string, StatusDetails> = {
     APPROVED: { color: colors.np_green, text: 'Success' },
     SUCCESS: { color: colors.np_green, text: 'Success' },
     PENDING: { color: colors.np_orange, text: 'Pending' },
-    INITIATED: { color: colors.np_gray, text: 'Cancelled' },
+    INITIATED: { color: colors.np_error, text: 'Cancelled' },
     PAYMENT_FORM_CREATED: {
-        color: colors.np_gray,
+        color: colors.np_error,
         text: 'Cancelled',
     },
     CANCELLED: { color: colors.np_gray, text: 'Cancelled' },

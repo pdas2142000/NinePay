@@ -60,7 +60,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({
                     <View style={styles.np_content}>
                         <View style={styles.np_main_content}>
                             <View style={styles.np_image_box}>
-                                <LogoImage {...IconProps(76)} />
+                                <LogoImage {...IconProps(135)} />
                             </View>
 
                             <View style={styles.np_title_container}>

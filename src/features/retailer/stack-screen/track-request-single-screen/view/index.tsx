@@ -1,5 +1,5 @@
 /**React Imports */
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View } from 'react-native';
 
 /**Local Import */
@@ -8,6 +8,7 @@ import RequestListData from './request-list-data/RequestListData';
 import { RequestTabType } from '../model/trackRequestSingle.model';
 import useTrackRequestSingleScreenViewModel from '../viewmodel/useTrackRequestSingleScreenViewModel';
 import TicketListSkeleton from '../../track-request-screen/view/ticket-request-skeleton/TicketRequestSkeleton';
+import SupportRequestFilter from './support-request-filter';
 
 /**Components */
 import NotFound from '@comp/not-found';
@@ -33,6 +34,12 @@ const TrackRequestSingleScreen: React.FC = () => {
         isLoading,
         isDataLength,
         type,
+        filterModal,
+        setFilterModal,
+        filterData,
+        setFilterData,
+        clearFilter,
+        hasActiveFilter,
 
         /**menual data */
         manualData,
@@ -53,6 +60,35 @@ const TrackRequestSingleScreen: React.FC = () => {
         refreshing,
         onRefresh,
     } = useTrackRequestSingleScreenViewModel();
+
+    const filterConfig = useMemo(
+        () =>
+            type === 'SUPPORT'
+                ? {
+                      visible: filterModal,
+                      setVisible: setFilterModal,
+                      title: 'Filter Support Requests',
+                      hasActiveFilter,
+                      onClearFilter: clearFilter,
+                      content: (
+                          <SupportRequestFilter
+                              filterData={filterData}
+                              setFilterData={setFilterData}
+                              setFilterModal={setFilterModal}
+                          />
+                      ),
+                  }
+                : undefined,
+        [
+            clearFilter,
+            filterData,
+            filterModal,
+            hasActiveFilter,
+            setFilterData,
+            setFilterModal,
+            type,
+        ],
+    );
 
     const renderRechargeSection = (
         title: string,
@@ -126,6 +162,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                 enableRefresh: true,
                 refreshing,
                 onRefresh,
+                filterConfig,
             }}
         >
             <DataStateWrapper

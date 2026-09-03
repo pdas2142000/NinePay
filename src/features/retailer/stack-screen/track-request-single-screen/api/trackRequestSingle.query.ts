@@ -7,20 +7,36 @@ import {
     usePgTransactionsQuery,
     useRechargeRequestsQuery,
 } from '@features/retailer/shared/api/retailerShared.query';
-import { RequestTabType } from '../model/trackRequestSingle.model';
+import {
+    RequestTabType,
+    TrackRequestFilterData,
+} from '../model/trackRequestSingle.model';
 import { trackRequestSingleKeys } from '@features/retailer/shared/api/retailerShared.key';
 import { getWithdrawRequest } from '../../track-request-screen/api/trackRequest.api';
 import { trackRequestKeys } from '../../track-request-screen/api/trackRequest.key';
+import { formatDate } from '@utils';
 
 export const useGetSupportRequest = (
     userId: string | null,
     activeToggle: RequestTabType | undefined,
+    filterData: TrackRequestFilterData,
 ) => {
     return useInfiniteSupportRequestsQuery(
         userId,
-        trackRequestSingleKeys.support(userId),
+        trackRequestSingleKeys.support(userId, filterData),
         !!userId && activeToggle === 'SUPPORT',
-        (page) => ({ size: '10', page }),
+        (page) => ({
+            size: '10',
+            page,
+            ...(filterData.status && { status: filterData.status }),
+            ...(filterData.category && { category: filterData.category }),
+            ...(filterData.startDate && {
+                startDate: formatDate(filterData.startDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData.endDate && {
+                endDate: formatDate(filterData.endDate, 'YYYY-MM-DD'),
+            }),
+        }),
     );
 };
 
