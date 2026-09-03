@@ -15,6 +15,7 @@ import DataStateWrapper from '@comp/view-state';
 import NotFound from '@comp/not-found';
 import { AnimatedFlatList } from '@comp/animated-list';
 import ActionListCard from '@comp/action-list-card';
+import SearchBar from '@comp/search-bar';
 
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
@@ -43,6 +44,9 @@ const WalletHistoryScreen: React.FC = () => {
         setFilterModal,
         filterData,
         setFilterData,
+        searchText,
+        setSearchText,
+        clearSearch,
     } = useWalletHistoryViewModel();
 
     const filterConfig = useMemo(() => {
@@ -53,6 +57,7 @@ const WalletHistoryScreen: React.FC = () => {
             visible: filterModal,
             setVisible: setFilterModal,
             title: 'Filter',
+            placement: 'header' as const,
             hasActiveFilter,
             onClearFilter: clearFilter,
             content: (
@@ -92,6 +97,17 @@ const WalletHistoryScreen: React.FC = () => {
                 onLoadMore: fetchNextPage,
                 hasNextPage,
                 loadingMore: isFetchingNextPage,
+                headerBottomContent: (
+                    <SearchBar
+                        value={searchText}
+                        onChangeText={setSearchText}
+                        onClear={clearSearch}
+                        placeholder="Search by transaction ID"
+                        accessibilityLabel="Search by transaction ID"
+                        clearAccessibilityLabel="Clear transaction ID search"
+                        style={styles.np_search_bar}
+                    />
+                ),
                 filterConfig,
             }}
         >

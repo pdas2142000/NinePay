@@ -11,7 +11,8 @@ export const HistoryScreenStyles = StyleSheet.create({
         paddingBottom: ms(28),
     },
     np_search_bar: {
-        marginBottom: ms(16),
+        height: ms(43),
+        borderRadius: ms(13),
     },
     np_section_heading: {
         marginTop: ms(24),

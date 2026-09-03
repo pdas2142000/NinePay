@@ -34,17 +34,18 @@ const HistoryScreen: React.FC = () => {
             scrollY={scrollY}
             scrollRef={scrollRef}
             contentStyle={styles.np_content_container}
-            
+            headerBottomContent={
+                <SearchBar
+                    value={searchText}
+                    onChangeText={setSearchText}
+                    onClear={clearSearch}
+                    placeholder="Search history"
+                    accessibilityLabel="Search history"
+                    clearAccessibilityLabel="Clear history search"
+                    style={styles.np_search_bar}
+                />
+            }
         >
-            <SearchBar
-                value={searchText}
-                onChangeText={setSearchText}
-                onClear={clearSearch}
-                placeholder="Search history"
-                accessibilityLabel="Search history"
-                clearAccessibilityLabel="Clear history search"
-                style={styles.np_search_bar}
-            />
             {serviceHistory.length === 0 ? (
                 <NotFound
                     title={

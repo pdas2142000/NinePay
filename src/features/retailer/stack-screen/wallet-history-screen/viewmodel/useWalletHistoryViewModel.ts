@@ -1,5 +1,5 @@
 /**React Imports */
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 
 /**Local Import */
 import { useWalletHistory } from '../api/walletHistory.query';
@@ -25,10 +25,10 @@ const defaultFilterData: FilterData = {
     endDate: null,
     txnStatus: null,
     txnType: null,
-    txnId: null,
 };
 
 const useWalletHistoryViewModel = () => {
+    const [searchText, setSearchText] = useState('');
     const [filterModal, setFilterModal] = useState<boolean>(false);
     const [filterData, setFilterData] = useState<FilterData>(defaultFilterData);
 
@@ -42,7 +42,7 @@ const useWalletHistoryViewModel = () => {
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
-    } = useWalletHistory(userId ?? '', filterData);
+    } = useWalletHistory(userId ?? '', searchText.trim(), filterData);
 
     /**
      * Pull to Refresh
@@ -75,6 +75,7 @@ const useWalletHistoryViewModel = () => {
     const clearFilter = () => {
         setFilterData(defaultFilterData);
     };
+    const clearSearch = useCallback(() => setSearchText(''), []);
 
     return {
         scrollY,
@@ -96,6 +97,9 @@ const useWalletHistoryViewModel = () => {
         setFilterModal,
         filterData,
         setFilterData,
+        searchText,
+        setSearchText,
+        clearSearch,
     };
 };
 

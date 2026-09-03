@@ -5,7 +5,6 @@ import { Control } from 'react-hook-form';
 import { PickerType } from '@comp/custom-date-picker';
 
 /**Icons */
-import IDIcon from '@svgs/user-id.svg';
 import RupeeIcon from '@svgs/rupee.svg';
 import DateIcon from '@svgs/date.svg';
 import TransactionIcon from '@svgs/transfer.svg';
@@ -27,17 +26,6 @@ export const HistoryFilterBuilder = (
     control: Control<any>,
 ): HistoryFilterBuilderItem[] => {
     return [
-        {
-            name: 'txn_id',
-            parent: 'history_filter',
-            type: 'text',
-            label: true,
-            placeholder: true,
-            control: control,
-            options: [],
-            Icon: IDIcon,
-            size: 16,
-        },
         {
             name: 'select_amount',
             parent: 'history_filter',

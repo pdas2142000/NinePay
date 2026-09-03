@@ -36,7 +36,6 @@ export interface FilterData {
     endDate: string | null;
     txnStatus: string | null;
     txnType: string | null;
-    txnId: string | null;
 }
 
 export type TransactionHistoryProps = {

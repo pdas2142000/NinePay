@@ -5,6 +5,10 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '@theme';
 
 export const WalletHistoryScreenStyles = StyleSheet.create({
+    np_search_bar: {
+        height: ms(43),
+        borderRadius: ms(13),
+    },
     np_container: {
         paddingHorizontal: ms(16),
         paddingTop: ms(16),

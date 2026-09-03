@@ -7,6 +7,7 @@ import { formatDate } from '@utils';
 export const walletHistoryApi = async (
     userId: string,
     page: number,
+    search: string,
     filterData: FilterData,
 ): Promise<TransactionHistoryResponse> => {
     return makeRequest<TransactionHistoryResponse>({
@@ -17,7 +18,7 @@ export const walletHistoryApi = async (
             page,
             size: 10,
             // Add only filter values that exist
-            ...(filterData?.txnId && { txnCustomeId: filterData.txnId }),
+            ...(search && { txnCustomeId: search }),
             ...(filterData?.minAmount !== null && {
                 minAmount: filterData?.minAmount,
             }),

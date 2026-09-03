@@ -15,7 +15,6 @@ const useHistoryFilterContentViewModel = ({
     const { control, handleSubmit, setValue } = useForm();
 
     useEffect(() => {
-        setValue('txn_id', filterData?.txnId || '');
         setValue(
             'select_amount',
             filterData?.minAmount && filterData?.maxAmount
@@ -45,9 +44,6 @@ const useHistoryFilterContentViewModel = ({
         setFilterData((prev: any) => ({
             // Keep existing filter values
             ...prev,
-
-            // Update transaction ID
-            txnId: data.txn_id || null,
 
             // Store amount range
             minAmount,
