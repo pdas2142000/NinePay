@@ -36,14 +36,14 @@ export const RequestListCardStyles = StyleSheet.create({
     np_type_text: {
         color: colors.np_primary,
         fontFamily: fonts.Font_600,
-        fontSize: ms(8),
+        fontSize: ms(10),
         letterSpacing: ms(0.25),
     },
     np_date_text: {
         flexShrink: 0,
         color: colors.np_text + '66',
         fontFamily: fonts.Font_500,
-        fontSize: ms(9),
+        fontSize: ms(10),
     },
     np_card_body: {
         flexDirection: 'row',

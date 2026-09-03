@@ -3,7 +3,7 @@ import React from 'react';
 import { AnimatedFlatList } from '@comp/animated-list';
 import RequestListCard from '@comp/request-list-card';
 import { navigate } from '@navigation/navigationService';
-import { formatDate, formatText } from '@utils';
+import { formatDate, formatText, formatWithCommas } from '@utils';
 
 import type { RequestListDataProps } from '../../model/trackRequestSingle.model';
 
@@ -26,14 +26,19 @@ const RequestListData: React.FC<RequestListDataProps> = ({
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => {
             const status = item?.status ?? item?.transactionPaymentStatus;
-            const category = formatText(
-                type === 'WITHDRAWAL'
-                    ? item?.bankName ?? 'Withdrawal'
-                    : item?.category ??
-                          item?.paymentMode ??
-                          item?.pgType ??
-                          '--',
+            const isWithdrawal = type === 'WITHDRAWAL';
+            const isRecharge = type === 'RECHARGE';
+            const bankName = formatText(
+                item?.bankName ?? 'Withdrawal',
             ).toUpperCase();
+            const requestCategory = formatText(
+                item?.category ?? item?.paymentMode ?? 'GITWAY',
+            ).toUpperCase();
+            const category = isWithdrawal
+                ? `₹${item?.amount ?? 0}`
+                : isRecharge
+                ? `₹${formatWithCommas(item?.amount ?? 0)}`
+                : requestCategory;
             const title = formatText(
                 item?.customeWithdrawRequestId ??
                     item?.subCategory ??
@@ -41,10 +46,11 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                     item?.orderId ??
                     '--',
             ).toUpperCase();
-            const subtitle =
-                type === 'WITHDRAWAL'
-                    ? `₹${item?.amount ?? 0} • ${item?.bankName ?? '--'}`
-                    : 'Tap to view request details and updates';
+            const subtitle = isWithdrawal
+                ? `${bankName} • ${item?.beneficiaryName ?? '--'}`
+                : isRecharge
+                ? requestCategory
+                : 'Tap to view request details and updates';
 
             return (
                 <RequestListCard
