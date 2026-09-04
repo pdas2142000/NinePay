@@ -55,15 +55,6 @@ const OfferCarousel: React.FC<OfferCarouselProps> = ({ offers }) => {
 
     return (
         <View style={styles.np_section}>
-            {/* <View style={styles.np_heading_container}>
-                <View style={styles.np_heading_accent} />
-                <View>
-                    <Text style={styles.np_heading}>Offers for you</Text>
-                    <Text style={styles.np_heading_caption}>
-                        Exclusive deals picked for you
-                    </Text>
-                </View>
-            </View> */}
             <View style={styles.np_offer_card} {...panResponder.panHandlers}>
                 <ImageBox
                     source={visibleOffers[currentIndex].presignedUrl}
