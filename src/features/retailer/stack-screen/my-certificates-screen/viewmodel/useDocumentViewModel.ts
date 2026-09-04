@@ -15,6 +15,7 @@ import { useToast } from '@store/toast/toast.selector';
 
 /**Hooks */
 import { useScrollHandler } from '@hooks';
+import { requestNotificationPermission } from '@core/media/permission.service';
 
 /**Icons */
 import DocumentIcon from '@svgs/document-fill.svg';
@@ -168,6 +169,10 @@ const useDocumentViewModel = () => {
                 }
             }
 
+            if (Platform.OS === 'android') {
+                await requestNotificationPermission();
+            }
+
             const { extension, mimeType, fileName } =
                 getDownloadFileDetails(document);
             const rootDirectory =
@@ -190,8 +195,8 @@ const useDocumentViewModel = () => {
                               useDownloadManager: true,
                               notification: true,
                               mediaScannable: true,
-                              title: fileName,
-                              description: 'NinePay document',
+                              title: document.name,
+                              description: 'Downloading NinePay document',
                               mime: mimeType,
                               path: destinationPath,
                           },
@@ -222,7 +227,7 @@ const useDocumentViewModel = () => {
                 [document.id]: { path: destinationPath, mimeType },
             }));
 
-            showToast('success', 'Document saved in Downloads/NinePay');
+            showToast('success', 'Document downloaded successfully');
         } catch (error) {
             console.log('Document Download Error:', error);
             const reason =
