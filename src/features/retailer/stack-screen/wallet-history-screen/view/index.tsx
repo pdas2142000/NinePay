@@ -91,7 +91,7 @@ const WalletHistoryScreen: React.FC = () => {
                 isScreenBack: true,
                 contentStyle: styles.np_container,
                 enableRefresh: true,
-                onRefresh: onRefresh,
+                onRefresh: onRefresh, 
                 refreshing: refreshing,
                 isScrollWhenLoading: transactionHistoryLoading,
                 onLoadMore: fetchNextPage,

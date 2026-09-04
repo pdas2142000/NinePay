@@ -12,7 +12,6 @@ import { useWallet } from '@store/wallet/wallet.selector';
 import RupeeIcon from '@svgs/rupee.svg';
 import AddIcon from '@svgs/wallet/add.svg';
 import WithdrawIcon from '@svgs/wallet/withdraw.svg';
-import InfoIcon from '@svgs/info.svg';
 import WalletBalance from '@svgs/wallet/payout-balance.svg';
 import LockIcon from '@svgs/lock.svg';
 import AddMoneyImage from '@images/add-money.svg';
@@ -163,12 +162,6 @@ const WalletInfoCard: React.FC = () => {
                                 </Text>
                             </View>
                         </View>
-                    </View>
-                    <View style={styles.np_summary_note}>
-                        <InfoIcon {...IconProps(15)} fill={colors.np_primary} />
-                        <Text style={styles.np_summary_note_text}>
-                            Locked balance is currently invested.
-                        </Text>
                     </View>
                 </View>
             </View>

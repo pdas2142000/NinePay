@@ -62,6 +62,8 @@ const useTransactionHistoryViewModel = () => {
         transactionInfo?.remarks,
     );
 
+    console.log('transactionInfo', transactionInfo);
+
     const isPgSurcharge =
         transactionInfo?.sourceType?.trim().toUpperCase() ===
         PG_SURCHARGE_SOURCE;
@@ -95,14 +97,10 @@ const useTransactionHistoryViewModel = () => {
                 formatDate(transactionInfo?.date, 'Do MMM YYYY, HH:mm A') ??
                 '--',
         },
-        ...(displayRemarks
-            ? [
-                  {
-                      label: isPgSurcharge ? 'Charge Details' : 'Remarks:',
-                      value: displayRemarks,
-                  },
-              ]
-            : []),
+        {
+            label: isPgSurcharge ? 'Charge Details' : 'Remarks:',
+            value: displayRemarks ?? '--',
+        },
     ];
 
     const isPatmentCredit = transactionInfo?.status === 'CREDIT';

@@ -161,25 +161,4 @@ export const WalletInfoCardStyle = StyleSheet.create({
         fontFamily: fonts.Font_600,
         fontSize: ms(10),
     },
-
-    np_summary_note: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        paddingHorizontal: ms(8),
-        paddingVertical: ms(6),
-        borderRadius: ms(12),
-        backgroundColor: colors.np_primary + '08',
-        borderWidth: 1,
-        borderColor: colors.np_primary + '0D',
-        gap: ms(10),
-        marginBottom: ms(7),
-    },
-
-    np_summary_note_text: {
-        color: colors.np_text + '80',
-        fontSize: ms(12),
-        fontFamily: fonts.Font_600,
-        lineHeight: ms(17),
-        flexShrink: 1,
-    },
 });
