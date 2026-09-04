@@ -68,7 +68,7 @@ const WelcomeScreen: React.FC = () => {
                                     companyImage?.url ??
                                     require('@images/starter-screen.webp')
                                 }
-                                resizeMode="cover"
+                                resizeMode="stretch"
                                 imageStyle={styles.np_hero_image}
                             />
                         </View>

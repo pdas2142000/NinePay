@@ -11,7 +11,10 @@ import useServiceSectionViewModel from '../../viewmodel/useServiceSectionViewMod
 import CategoryGrid from '@comp/category-grid';
 import NotFound from '@comp/not-found';
 import SectionHeader from '@comp/section-header';
+
+/**Icons */
 import BharatConnectIcon from '@images/bharat-connect/bc_small.svg';
+
 
 export interface ServiceSectionProps {
     service: ServiceWithSubServices;
@@ -45,7 +48,9 @@ const ServiceSection: React.FC<ServiceSectionProps> = ({
             {items.length ? (
                 <CategoryGrid
                     data={items}
-                    onItemPress={handleSubServicePress}
+                    onItemPress={
+                        handleSubServicePress
+                    }
                 />
             ) : (
                 <NotFound

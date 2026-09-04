@@ -10,6 +10,7 @@ import { navigate } from '@navigation/navigationService';
 
 /**Local Imports */
 import { getSubServiceIcon } from '../helper/subServiceIcons';
+import { useToast } from '@store/toast/toast.selector';
 
 const HOME_SUB_SERVICE_LIMIT = 8;
 
@@ -24,50 +25,52 @@ const useServiceSectionViewModel = (
     subServiceLimit = HOME_SUB_SERVICE_LIMIT,
 ) => {
     const serviceCode = getServiceCode(service);
+    const { showToast } = useToast();
     const title =
         serviceCode === 'BBPS'
             ? 'Pay Your Bills'
             : service.displayName || service.serviceName;
     const items = useMemo<CategoryGridItem[]>(
         () =>
-            service.subServices
-                .slice(0, subServiceLimit)
-                .map((subService) => ({
-                    id: subService.id,
-                    title: subService.displayName || subService.subServiceName,
-                    ...getSubServiceIcon(subService),
-                })),
+            service.subServices.slice(0, subServiceLimit).map((subService) => ({
+                id: subService.id,
+                title: subService.displayName || subService.subServiceName,
+                ...getSubServiceIcon(subService),
+            })),
         [service.subServices, subServiceLimit],
     );
 
-    const handleSubServicePress = useCallback(
-        (item: CategoryGridItem) => {
-            const subService = service.subServices.find(
-                (entry) => entry.id === item.id,
-            );
+    // const handleSubServicePress = useCallback(
+    //     (item: CategoryGridItem) => {
+    //         const subService = service.subServices.find(
+    //             (entry) => entry.id === item.id,
+    //         );
 
-            if (!subService) return;
+    //         if (!subService) return;
 
-            const displayName =
-                subService.displayName || subService.subServiceName;
+    //         const displayName =
+    //             subService.displayName || subService.subServiceName;
 
-            if (serviceCode === 'BBPS') {
-                navigate('BbpsBillerScreen', {
-                    subServiceId: subService.id,
-                    displayName,
-                });
-                return;
-            }
+    //         if (serviceCode === 'BBPS') {
+    //             navigate('BbpsBillerScreen', {
+    //                 subServiceId: subService.id,
+    //                 displayName,
+    //             });
+    //             return;
+    //         }
 
-            if (['AEPSS', 'AEPS'].includes(serviceCode)) {
-                navigate('SingleServiceScreen', {
-                    serviceId: service.id,
-                    displayName,
-                });
-            }
-        },
-        [service, serviceCode],
-    );
+    //         if (['AEPSS', 'AEPS'].includes(serviceCode)) {
+    //             navigate('SingleServiceScreen', {
+    //                 serviceId: service.id,
+    //                 displayName,
+    //             });
+    //         }
+    //     },
+    //     [service, serviceCode],
+    // );
+    const handleSubServicePress = () => {
+        showToast('info', 'Work in progress');
+    };
 
     const handleViewAll = useCallback(() => {
         navigate('AllSubServicesScreen', { service });
@@ -80,6 +83,7 @@ const useServiceSectionViewModel = (
         showViewAll: service.subServices.length > subServiceLimit,
         handleSubServicePress,
         handleViewAll,
+        showToast,
     };
 };
 
