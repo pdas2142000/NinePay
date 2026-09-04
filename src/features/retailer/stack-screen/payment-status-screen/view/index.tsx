@@ -26,6 +26,7 @@ import CopyIcon from '@svgs/copy-outline.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
 import EmailIcon from '@svgs/register/email.svg';
 import CallIcon from '@svgs/register/phone-call.svg';
+import LogoImage from '@images/logo.svg';
 
 /**Styles */
 import { PaymentStatusScreenStyles as styles } from './styles';
@@ -88,6 +89,12 @@ const PaymentStatusScreen: React.FC = () => {
                                 snapshotContentContainer: true,
                             }}
                         >
+                            <View style={styles.np_brand_header}>
+                                <View style={styles.np_brand_logo}>
+                                    <LogoImage width="100%" height="100%" />
+                                </View>
+                            </View>
+
                             <View style={styles.np_text_box}>
                                 <Text
                                     style={styles.np_header_text}

@@ -21,6 +21,7 @@ import { ContentLayout } from '@layout';
 import RupeeIcon from '@svgs/rupee.svg';
 import EmailIcon from '@svgs/register/email.svg';
 import CallIcon from '@svgs/register/phone-call.svg';
+import LogoImage from '@images/logo.svg';
 import SuccessImage from '@images/success.svg';
 
 /**Styles */
@@ -62,6 +63,12 @@ const TransactionHistoryScreen: React.FC = () => {
                         snapshotContentContainer: true,
                     }}
                 >
+                    <View style={styles.np_brand_header}>
+                        <View style={styles.np_brand_logo}>
+                            <LogoImage width="100%" height="100%" />
+                        </View>
+                    </View>
+
                     <View style={styles.np_status_card}>
                         <View style={styles.np_image_box}>
                             <SuccessImage width="100%" height="100%" />

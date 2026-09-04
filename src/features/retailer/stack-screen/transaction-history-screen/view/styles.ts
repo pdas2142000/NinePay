@@ -18,6 +18,15 @@ export const TransactionHistoryScreenStyles = StyleSheet.create({
         gap: ms(14),
         backgroundColor: colors.np_background,
     },
+    np_brand_header: {
+        height: ms(48),
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    np_brand_logo: {
+        width: ms(82),
+        height: ms(38),
+    },
     np_status_card: {
         height: ms(330),
         position: 'relative',

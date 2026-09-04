@@ -62,8 +62,6 @@ const useTransactionHistoryViewModel = () => {
         transactionInfo?.remarks,
     );
 
-    console.log('transactionInfo', transactionInfo);
-
     const isPgSurcharge =
         transactionInfo?.sourceType?.trim().toUpperCase() ===
         PG_SURCHARGE_SOURCE;
