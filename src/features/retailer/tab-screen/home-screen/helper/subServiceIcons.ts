@@ -9,6 +9,22 @@ import BroadbandIcon from '@svgs/sub-services/broadband.svg';
 import InsuranceIcon from '@svgs/sub-services/insurance.svg';
 import LoanIcon from '@svgs/sub-services/loan.svg';
 import CardIcon from '@svgs/sub-services/card.svg';
+import CableIcon from '@svgs/sub-services/cable-tv.svg';
+import ClubsAndAssociationsIcon from '@svgs/sub-services/clubs-and-associations.svg';
+import CreditCardIcon from '@svgs/sub-services/credit-card.svg';
+import EChallanIcon from '@svgs/sub-services/e-challan.svg';
+import DonationIcon from '@svgs/sub-services/donation.svg';
+import EducationIcon from '@svgs/sub-services/education.svg';
+import HospitalIcon from '@svgs/sub-services/hospital.svg';
+import HospitalPathIcon from '@svgs/sub-services/hospital-path.svg';
+import HousingSocietyIcon from '@svgs/sub-services/housing-society.svg';
+import LandlineIcon from '@svgs/sub-services/landline.svg';
+import MunicipalityIcon from '@svgs/sub-services/municipality.svg';
+import TaxesIcon from '@svgs/sub-services/taxes.svg';
+import NPSIcon from '@svgs/sub-services/nps.svg';
+import RDIcon from '@svgs/sub-services/rd.svg';
+import RentIcon from '@svgs/sub-services/rent.svg';
+import SubscriptionIcon from '@svgs/sub-services/subscription.svg';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
@@ -33,7 +49,7 @@ const iconRegistry: Record<string, SubServiceIcon> = {
         iconSize: 22,
         iconColor: colors.np_primary,
     },
-    MOBILE: {
+    MOBILE_POSTPAID: {
         icon: PhoneIcon,
         iconSize: 20,
         iconColor: colors.np_primary,
@@ -45,7 +61,7 @@ const iconRegistry: Record<string, SubServiceIcon> = {
     },
     ELECTRICITY: {
         icon: ElectricityIcon,
-        iconSize: 30,
+        iconSize: 28,
         iconColor: colors.np_primary,
     },
     FASTAG: {
@@ -70,6 +86,86 @@ const iconRegistry: Record<string, SubServiceIcon> = {
     NCMC_RECHARGE: {
         icon: CardIcon,
         iconSize: 19,
+        iconColor: colors.np_primary,
+    },
+    CABLE_TV: {
+        icon: CableIcon,
+        iconSize: 23,
+        iconColor: colors.np_primary,
+    },
+    CLUBS_AND_ASSOCIATIONS: {
+        icon: ClubsAndAssociationsIcon,
+        iconSize: 25,
+        iconColor: colors.np_primary,
+    },
+    CREDIT_CARD: {
+        icon: CreditCardIcon,
+        iconSize: 22,
+        iconColor: colors.np_primary,
+    },
+    E_CHALLAN: {
+        icon: EChallanIcon,
+        iconSize: 22,
+        iconColor: colors.np_primary,
+    },
+    DONATION: {
+        icon: DonationIcon,
+        iconSize: 17,
+        iconColor: colors.np_primary,
+    },
+    EDUCATION_FEES: {
+        icon: EducationIcon,
+        iconSize: 18,
+        iconColor: colors.np_primary,
+    },
+    HOSPITAL: {
+        icon: HospitalIcon,
+        iconSize: 18,
+        iconColor: colors.np_primary,
+    },
+    HOSPITAL_AND_PATHOLOGY: {
+        icon: HospitalPathIcon,
+        iconSize: 18,
+        iconColor: colors.np_primary,
+    },
+    HOUSING_SOCIETY: {
+        icon: HousingSocietyIcon,
+        iconSize: 18,
+        iconColor: colors.np_primary,
+    },
+    LANDLINE_POSTPAID: {
+        icon: LandlineIcon,
+        iconSize: 23,
+        iconColor: colors.np_primary,
+    },
+    MUNICIPAL_SERVICES: {
+        icon: MunicipalityIcon,
+        iconSize: 24,
+        iconColor: colors.np_primary,
+    },
+    MUNICIPAL_TAXES: {
+        icon: TaxesIcon,
+        iconSize: 20,
+        iconColor: colors.np_primary,
+    },
+    NPS: {
+        icon: NPSIcon,
+        iconSize: 20,
+        iconColor: colors.np_primary,
+    },
+    RECURRING_DEPOSIT: {
+        icon: RDIcon,
+        iconSize: 23,
+        iconColor: colors.np_primary,
+    },
+    RENTAL: {
+        icon: RentIcon,
+        iconSize: 23,
+        iconColor: colors.np_primary,
+    },
+    SUBSCRIPTION: {
+        icon: SubscriptionIcon,
+        iconSize: 21,
         iconColor: colors.np_primary,
     },
 };

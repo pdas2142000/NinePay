@@ -9,6 +9,7 @@ import useAllSubServicesViewModel from '../viewmodel/useAllSubServicesViewModel'
 import { ContentLayout } from '@layout';
 import CategoryGrid from '@comp/category-grid';
 import NotFound from '@comp/not-found';
+import SectionHeader from '@comp/section-header';
 
 /**Images */
 import BharatConnectIcon from '@images/bharat-connect/bc_promary.svg';
@@ -24,6 +25,7 @@ const AllSubServicesScreen: React.FC = () => {
         title,
         serviceCode,
         items,
+        bbpsSections,
         handleSubServicePress,
     } = useAllSubServicesViewModel();
 
@@ -44,10 +46,31 @@ const AllSubServicesScreen: React.FC = () => {
             }
         >
             {items.length ? (
-                <CategoryGrid
-                    data={items}
-                    onItemPress={handleSubServicePress}
-                />
+                serviceCode === 'BBPS' ? (
+                    <View style={styles.np_sections}>
+                        {bbpsSections.map((section) => (
+                            <View
+                                key={section.title}
+                                style={styles.np_section}
+                            >
+                                <SectionHeader
+                                    title={section.title}
+                                    subtitle={section.subtitle}
+                                    style={styles.np_section_header}
+                                />
+                                <CategoryGrid
+                                    data={section.data}
+                                    onItemPress={handleSubServicePress}
+                                />
+                            </View>
+                        ))}
+                    </View>
+                ) : (
+                    <CategoryGrid
+                        data={items}
+                        onItemPress={handleSubServicePress}
+                    />
+                )
             ) : (
                 <NotFound
                     title={`No ${title} services available`}
