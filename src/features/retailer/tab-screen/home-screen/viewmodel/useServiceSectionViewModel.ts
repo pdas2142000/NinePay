@@ -14,6 +14,22 @@ import { useToast } from '@store/toast/toast.selector';
 
 const HOME_SUB_SERVICE_LIMIT = 8;
 
+/** BBPS services that should appear first on the home screen. */
+const BBPS_HOME_SUB_SERVICE_PRIORITY = [
+    'ELECTRICITY',
+    'LPG',
+    'MOBILE_POSTPAID',
+    'FASTAG',
+    'BROADBAND_POSTPAID',
+    'CREDIT_CARD',
+    'WATER',
+    'CABLE_TV',
+] as const;
+
+/** Keep API codes consistent even if they contain spaces or hyphens. */
+const normalizeSubServiceCode = (subServiceCode: string) =>
+    subServiceCode.trim().toUpperCase().replace(/[\s-]+/g, '_');
+
 const getServiceCode = (service: ServiceWithSubServices) =>
     service.serviceCode
         .trim()
@@ -31,13 +47,53 @@ const useServiceSectionViewModel = (
             ? 'Pay Your Bills'
             : service.displayName || service.serviceName;
     const items = useMemo<CategoryGridItem[]>(
-        () =>
-            service.subServices.slice(0, subServiceLimit).map((subService) => ({
+        () => {
+            /**
+             * The API controls the default order for every service.
+             * Only BBPS gets the home-specific priority order defined above.
+             */
+            const orderedSubServices =
+                serviceCode === 'BBPS'
+                    ? [...service.subServices].sort((first, second) => {
+                          const firstPriority =
+                              BBPS_HOME_SUB_SERVICE_PRIORITY.indexOf(
+                                  normalizeSubServiceCode(
+                                      first.subServiceCode,
+                                  ) as (typeof BBPS_HOME_SUB_SERVICE_PRIORITY)[number],
+                              );
+                          const secondPriority =
+                              BBPS_HOME_SUB_SERVICE_PRIORITY.indexOf(
+                                  normalizeSubServiceCode(
+                                      second.subServiceCode,
+                                  ) as (typeof BBPS_HOME_SUB_SERVICE_PRIORITY)[number],
+                              );
+
+                          /**
+                           * A code missing from the priority list is moved
+                           * after preferred services, so it can still fill an
+                           * empty home slot when a preferred service is absent.
+                           */
+                          return (
+                              (firstPriority === -1
+                                  ? Number.MAX_SAFE_INTEGER
+                                  : firstPriority) -
+                              (secondPriority === -1
+                                  ? Number.MAX_SAFE_INTEGER
+                                  : secondPriority)
+                          );
+                      })
+                    : service.subServices;
+
+            /** Show only the configured number of services on the home grid. */
+            return orderedSubServices
+                .slice(0, subServiceLimit)
+                .map((subService) => ({
                 id: subService.id,
                 title: subService.displayName || subService.subServiceName,
                 ...getSubServiceIcon(subService),
-            })),
-        [service.subServices, subServiceLimit],
+                }));
+        },
+        [service.subServices, serviceCode, subServiceLimit],
     );
 
     // const handleSubServicePress = useCallback(
