@@ -25,6 +25,8 @@ import NPSIcon from '@svgs/sub-services/nps.svg';
 import RDIcon from '@svgs/sub-services/rd.svg';
 import RentIcon from '@svgs/sub-services/rent.svg';
 import SubscriptionIcon from '@svgs/sub-services/subscription.svg';
+import DishTVIcon from '@svgs/sub-services/dish-tv.svg';
+import AirtelIcon from '@svgs/sub-services/airtel.svg';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
@@ -167,6 +169,16 @@ const iconRegistry: Record<string, SubServiceIcon> = {
         icon: SubscriptionIcon,
         iconSize: 21,
         iconColor: colors.np_primary,
+    },
+    DTV: {
+        icon: DishTVIcon,
+        iconSize: 35,
+        iconColor: colors.np_primary,
+    },
+    A: {
+        icon: AirtelIcon,
+        iconSize: 19,
+        // iconColor: colors.np_primary,
     },
 };
 

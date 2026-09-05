@@ -22,7 +22,7 @@ const HomeServices: React.FC<HomeServicesProps> = ({
     isError,
     children,
 }) => {
-    const { aepsService, bbpsService, hasServices } =
+    const { bbpsService, hasServices, RechargeService } =
         useHomeServicesViewModel(services);
 
     if (isError) {
@@ -46,10 +46,15 @@ const HomeServices: React.FC<HomeServicesProps> = ({
         );
     }
 
+    console.log('RechargeService', RechargeService);
+
     return (
         <>
-            {aepsService ? <ServiceSection service={aepsService} /> : null}
+            {/* {aepsService ? <ServiceSection service={aepsService} /> : null} */}
             {bbpsService ? <ServiceSection service={bbpsService} /> : null}
+            {RechargeService ? (
+                <ServiceSection service={RechargeService} />
+            ) : null}
             {children}
         </>
     );

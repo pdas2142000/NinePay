@@ -4,25 +4,23 @@ import { useMemo } from 'react';
 /**Types */
 import type { ServiceWithSubServices } from '@features/retailer/shared/model/retailerShared.model';
 
-const getServiceCode = (service: ServiceWithSubServices) =>
-    service.serviceCode
-        .trim()
-        .toUpperCase()
-        .replace(/[\s_-]/g, '');
-
 const useHomeServicesViewModel = (services: ServiceWithSubServices[]) =>
     useMemo(() => {
         const aepsService = services.find((service) =>
-            ['AEPSS', 'AEPS'].includes(getServiceCode(service)),
+            ['AEPSS', 'AEPS'].includes(service.serviceCode),
         );
         const bbpsService = services.find(
-            (service) => getServiceCode(service) === 'BBPS',
+            (service) => service.serviceCode === 'BBPS',
+        );
+        const RechargeService = services.find(
+            (service) => service.serviceCode === 'RC_RECHARGE',
         );
 
         return {
             aepsService,
             bbpsService,
-            hasServices: Boolean(aepsService || bbpsService),
+            RechargeService,
+            hasServices: Boolean(aepsService || bbpsService || RechargeService),
         };
     }, [services]);
 

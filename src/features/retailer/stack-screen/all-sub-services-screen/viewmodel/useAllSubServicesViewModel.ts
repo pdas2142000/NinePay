@@ -1,5 +1,5 @@
 /**React Imports */
-import { useCallback, useMemo } from 'react';
+import { useMemo } from 'react';
 
 /**Library */
 import { RouteProp, useRoute } from '@react-navigation/native';
@@ -8,7 +8,6 @@ import { RouteProp, useRoute } from '@react-navigation/native';
 import { useScrollHandler } from '@hooks';
 
 /**Navigation */
-import { navigate } from '@navigation/navigationService';
 import type { ContentStackParamList } from '@navigation/navigationTypes';
 
 /**Types */
@@ -16,6 +15,7 @@ import type { CategoryGridItem } from '@comp/category-grid';
 
 /**Local Imports */
 import { getSubServiceIcon } from '@features/retailer/tab-screen/home-screen/helper/subServiceIcons';
+import { useToast } from '@store/toast/toast.selector';
 
 type AllSubServicesRoute = RouteProp<
     ContentStackParamList,
@@ -64,14 +64,13 @@ const BBPS_CATEGORY_GROUPS = [
     },
     {
         title: 'Financial Services',
-        subtitle: 'Credit card, loan, insurance and savings',
-        codes: [
-            'CREDIT_CARD',
-            'LOAN_REPAYMENT',
-            'INSURANCE',
-            'NPS',
-            'RECURRING_DEPOSIT',
-        ],
+        subtitle: 'Credit card, loan and savings',
+        codes: ['CREDIT_CARD', 'LOAN_REPAYMENT', 'NPS', 'RECURRING_DEPOSIT'],
+    },
+    {
+        title: 'Insurance Services',
+        subtitle: 'Life, health, general and others insurance ',
+        codes: ['INSURANCE'],
     },
     {
         title: 'Others',
@@ -87,13 +86,11 @@ const BBPS_CATEGORY_GROUPS = [
     },
 ] as const;
 
-const normalizeServiceCode = (serviceCode: string) =>
-    serviceCode.trim().toUpperCase().replace(/[\s_-]/g, '');
-
 const useAllSubServicesViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { service } = useRoute<AllSubServicesRoute>().params;
-    const serviceCode = normalizeServiceCode(service.serviceCode);
+    const serviceCode = service.serviceCode;
+    const { showToast } = useToast();
     const title =
         serviceCode === 'BBPS'
             ? 'Pay Your Bills'
@@ -140,32 +137,36 @@ const useAllSubServicesViewModel = () => {
         })).filter((section) => section.data.length > 0);
     }, [service.subServices, serviceCode]);
 
-    const handleSubServicePress = useCallback(
-        (item: CategoryGridItem) => {
-            const subService = service.subServices.find(
-                (entry) => entry.id === item.id,
-            );
+    // const handleSubServicePress = useCallback(
+    //     (item: CategoryGridItem) => {
+    //         const subService = service.subServices.find(
+    //             (entry) => entry.id === item.id,
+    //         );
 
-            if (!subService) return;
+    //         if (!subService) return;
 
-            const displayName =
-                subService.displayName || subService.subServiceName;
+    //         const displayName =
+    //             subService.displayName || subService.subServiceName;
 
-            if (serviceCode === 'BBPS') {
-                navigate('BbpsBillerScreen', {
-                    subServiceId: subService.id,
-                    displayName,
-                });
-                return;
-            }
+    //         if (serviceCode === 'BBPS') {
+    //             navigate('BbpsBillerScreen', {
+    //                 subServiceId: subService.id,
+    //                 displayName,
+    //             });
+    //             return;
+    //         }
 
-            navigate('SingleServiceScreen', {
-                serviceId: service.id,
-                displayName,
-            });
-        },
-        [service, serviceCode],
-    );
+    //         navigate('SingleServiceScreen', {
+    //             serviceId: service.id,
+    //             displayName,
+    //         });
+    //     },
+    //     [service, serviceCode],
+    // );
+
+    const handleSubServicePress = () => {
+        showToast('info', 'work in progress');
+    };
 
     return {
         scrollY,
