@@ -97,11 +97,17 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                         }
                     />
                 </View>
-                <UserInfoBox
-                    label={'Business Address'}
-                    value={formatText(Data?.businessAddress) ?? 'N/A'}
-                    multiline
-                />
+                <View style={styles.np_document_review_body_info}>
+                    <UserInfoBox
+                        label={'GST Number'}
+                        value={Data?.gstNumber ?? 'N/A'}
+                    />
+                    <UserInfoBox
+                        label={'Business Address'}
+                        value={formatText(Data?.businessAddress) ?? 'N/A'}
+                        multiline
+                    />
+                </View>
             </View>
             <View style={styles.np_documents_section}>
                 <SectionHeader

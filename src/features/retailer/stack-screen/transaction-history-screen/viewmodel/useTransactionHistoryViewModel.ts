@@ -92,7 +92,7 @@ const useTransactionHistoryViewModel = () => {
         {
             label: 'Date & Time',
             value:
-                formatDate(transactionInfo?.date, 'Do MMM YYYY, HH:mm A') ??
+                formatDate(transactionInfo?.date, 'Do MMM YYYY, hh:mm A') ??
                 '--',
         },
         {
