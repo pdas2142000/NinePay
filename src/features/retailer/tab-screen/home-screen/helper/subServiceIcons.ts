@@ -27,6 +27,12 @@ import RentIcon from '@svgs/sub-services/rent.svg';
 import SubscriptionIcon from '@svgs/sub-services/subscription.svg';
 import DishTVIcon from '@svgs/sub-services/dish-tv.svg';
 import AirtelIcon from '@svgs/sub-services/airtel.svg';
+import VideoconIcon from '@svgs/sub-services/videocon.svg';
+import SunDirectIcon from '@svgs/sub-services/sun-direct.svg';
+import TataSkyIcon from '@svgs/sub-services/tata-sky.svg';
+import BsnlIcon from '@svgs/sub-services/bsnl.svg';
+import ViIcon from '@svgs/sub-services/vi.svg';
+import JioIcon from '@svgs/sub-services/jio.svg';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
@@ -178,11 +184,43 @@ const iconRegistry: Record<string, SubServiceIcon> = {
     A: {
         icon: AirtelIcon,
         iconSize: 19,
-        // iconColor: colors.np_primary,
+    },
+    ADT: {
+        icon: AirtelIcon,
+        iconSize: 19,
+    },
+    VDTV: {
+        icon: VideoconIcon,
+        iconSize: 25,
+        iconColor: colors.np_primary,
+    },
+    SUND: {
+        icon: SunDirectIcon,
+        iconSize: 35,
+    },
+    TSKY: {
+        icon: TataSkyIcon,
+        iconSize: 35,
+    },
+    BSNL: {
+        icon: BsnlIcon,
+        iconSize: 35,
+    },
+    BSNLT: {
+        icon: BsnlIcon,
+        iconSize: 35,
+    },
+    VI: {
+        icon: ViIcon,
+        iconSize: 20,
+    },
+    JIO: {
+        icon: JioIcon,
+        iconSize: 25,
     },
 };
 
 export const getSubServiceIcon = (
-    subService: SubServiceResponse,
+    subService: Pick<SubServiceResponse, 'subServiceCode'>,
 ): SubServiceIcon =>
     iconRegistry[subService.subServiceCode] ?? { iconText: 'I' };

@@ -3,6 +3,7 @@ import React from 'react';
 
 /**Library */
 import { Controller } from 'react-hook-form';
+import type { RegisterOptions } from 'react-hook-form';
 
 /**Components */
 import DepositAmountForm, {
@@ -13,6 +14,7 @@ import DepositAmountForm, {
 interface AmountInputFormProps {
     name: string;
     control: any;
+    rules?: RegisterOptions;
     quickAmounts?: DepositQuickAmount[];
     onQuickAmountSelect?: (item: DepositQuickAmount) => void;
 }
@@ -20,6 +22,7 @@ interface AmountInputFormProps {
 const AmountInputForm: React.FC<AmountInputFormProps> = ({
     name,
     control,
+    rules,
     quickAmounts,
     onQuickAmountSelect,
 }) => {
@@ -27,6 +30,7 @@ const AmountInputForm: React.FC<AmountInputFormProps> = ({
         <Controller
             control={control}
             name={name}
+            rules={rules}
             render={({
                 field: { onChange, onBlur, value },
                 fieldState: { error },

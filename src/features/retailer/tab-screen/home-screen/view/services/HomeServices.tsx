@@ -46,8 +46,6 @@ const HomeServices: React.FC<HomeServicesProps> = ({
         );
     }
 
-    console.log('RechargeService', RechargeService);
-
     return (
         <>
             {/* {aepsService ? <ServiceSection service={aepsService} /> : null} */}

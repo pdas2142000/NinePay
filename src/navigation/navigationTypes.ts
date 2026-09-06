@@ -99,6 +99,10 @@ export type ContentStackParamList = {
     AllSubServicesScreen: {
         service: ServiceWithSubServices;
     };
+    RechargeFinalFormScreen: {
+        subServiceCode: string;
+        displayName: string;
+    };
     BbpsBillerScreen: {
         subServiceId: number | string;
         displayName: string;

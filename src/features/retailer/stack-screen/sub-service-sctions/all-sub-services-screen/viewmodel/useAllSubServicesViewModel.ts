@@ -9,6 +9,7 @@ import { useScrollHandler } from '@hooks';
 
 /**Navigation */
 import type { ContentStackParamList } from '@navigation/navigationTypes';
+import { navigate } from '@navigation/navigationService';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
@@ -164,7 +165,16 @@ const useAllSubServicesViewModel = () => {
     //     [service, serviceCode],
     // );
 
-    const handleSubServicePress = () => {
+    const handleSubServicePress = (item: CategoryGridItem) => {
+        if (serviceCode === 'RC_RECHARGE') {
+            const subService = service.subServices.find(entry => entry.id === item.id);
+            if (!subService) return;
+            navigate('RechargeFinalFormScreen', {
+                subServiceCode: subService.subServiceCode,
+                displayName: subService.displayName || subService.subServiceName,
+            });
+            return;
+        }
         showToast('info', 'work in progress');
     };
 

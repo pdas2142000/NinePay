@@ -109,7 +109,10 @@ const useServiceSectionViewModel = (
                 return;
             }
             if (serviceCode === 'RC_RECHARGE') {
-                // recharge final service screen
+                navigate('RechargeFinalFormScreen', {
+                    subServiceCode: subService.subServiceCode,
+                    displayName,
+                });
                 return;
             }
 
