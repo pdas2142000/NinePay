@@ -12,6 +12,7 @@ export const ContentLayoutStyles = StyleSheet.create({
         left: 0,
         right: 0,
         zIndex: 1000,
+        elevation: 8,
     },
     np_scroll_content: {
         paddingBottom: ms(30),

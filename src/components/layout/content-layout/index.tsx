@@ -136,32 +136,21 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
 
     return (
         <View style={[styles.np_container, containerStyle]}>
-            {!hideHeader &&
-                (isHomeHeader ? (
-                    <Animated.View
-                        pointerEvents="box-none"
-                        style={[
-                            styles.np_header_container,
-                            homeHeaderAnimStyle,
-                        ]}
-                    >
-                        <HomeHeader />
-                    </Animated.View>
-                ) : (
-                    <Header
-                        title={screenName}
-                        isScreenBack={isScreenBack}
-                        screenHeaderScrollValue={scrollY ?? defaultScrollY}
-                        bottomContent={bottomContent}
-                        navBackType={navBackType}
-                        isNestedBack={isNestedBack}
-                        nestedBackHandler={nestedBackHandler}
-                    >
-                        {headerChildren}
-                        {filterConfig?.placement !== 'headerBottom' &&
-                            filterActions}
-                    </Header>
-                ))}
+            {!hideHeader && !isHomeHeader && (
+                <Header
+                    title={screenName}
+                    isScreenBack={isScreenBack}
+                    screenHeaderScrollValue={scrollY ?? defaultScrollY}
+                    bottomContent={bottomContent}
+                    navBackType={navBackType}
+                    isNestedBack={isNestedBack}
+                    nestedBackHandler={nestedBackHandler}
+                >
+                    {headerChildren}
+                    {filterConfig?.placement !== 'headerBottom' &&
+                        filterActions}
+                </Header>
+            )}
             <Animated.ScrollView
                 ref={scrollRef}
                 showsVerticalScrollIndicator={false}
@@ -203,6 +192,15 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                     </View>
                 )}
             </Animated.ScrollView>
+            {!hideHeader && isHomeHeader && (
+                <Animated.View
+                    collapsable={false}
+                    pointerEvents="box-none"
+                    style={[styles.np_header_container, homeHeaderAnimStyle]}
+                >
+                    <HomeHeader />
+                </Animated.View>
+            )}
             {filterConfig && (
                 <ActionModal
                     isModalVisible={filterConfig.visible}

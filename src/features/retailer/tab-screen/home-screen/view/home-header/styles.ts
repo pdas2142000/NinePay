@@ -23,6 +23,8 @@ export const HomeHeaderStyles = StyleSheet.create({
     },
     np_profile_button: {
         flex: 1,
+        minWidth: 0,
+        overflow: 'hidden',
         flexDirection: 'row',
         alignItems: 'center',
         gap: ms(9),
@@ -76,6 +78,8 @@ export const HomeHeaderStyles = StyleSheet.create({
         textTransform: 'capitalize',
     },
     np_header_actions: {
+        flexShrink: 0,
+        zIndex: 1,
         flexDirection: 'row',
         alignItems: 'center',
         paddingHorizontal: ms(4),

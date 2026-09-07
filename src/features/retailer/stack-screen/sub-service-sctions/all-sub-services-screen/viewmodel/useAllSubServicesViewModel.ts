@@ -139,6 +139,33 @@ const useAllSubServicesViewModel = () => {
         })).filter((section) => section.data.length > 0);
     }, [service.subServices, serviceCode]);
 
+    const rechargeSections = useMemo(() => {
+        if (serviceCode !== 'RC_RECHARGE') return [];
+
+        const mobileItems: CategoryGridItem[] = [];
+        const tvItems: CategoryGridItem[] = [];
+        const tvCodes = ['DTV', 'ADT', 'VDTV', 'SUND', 'TSKY'];
+
+        service.subServices.forEach((subService, index) => {
+            const code = subService.subServiceCode.trim().toUpperCase();
+            const group = tvCodes.includes(code) ? tvItems : mobileItems;
+            group.push(items[index]);
+        });
+
+        return [
+            {
+                title: 'Mobile Recharge',
+                subtitle: 'Recharge your mobile plans and top up your balance',
+                data: mobileItems,
+            },
+            {
+                title: 'TV Recharge',
+                subtitle: 'Recharge your DTH connection',
+                data: tvItems,
+            },
+        ].filter((section) => section.data.length > 0);
+    }, [service.subServices, serviceCode, items]);
+
     // const handleSubServicePress = useCallback(
     //     (item: CategoryGridItem) => {
     //         const subService = service.subServices.find(
@@ -168,15 +195,21 @@ const useAllSubServicesViewModel = () => {
 
     const handleSubServicePress = (item: CategoryGridItem) => {
         if (isFallbackServiceId(item.id)) {
-            showToast('info', 'This service is temporarily unavailable. Please try again later.');
+            showToast(
+                'info',
+                'This service is temporarily unavailable. Please try again later.',
+            );
             return;
         }
         if (serviceCode === 'RC_RECHARGE') {
-            const subService = service.subServices.find(entry => entry.id === item.id);
+            const subService = service.subServices.find(
+                (entry) => entry.id === item.id,
+            );
             if (!subService) return;
             navigate('RechargeFinalFormScreen', {
                 subServiceCode: subService.subServiceCode,
-                displayName: subService.displayName || subService.subServiceName,
+                displayName:
+                    subService.displayName || subService.subServiceName,
             });
             return;
         }
@@ -191,6 +224,7 @@ const useAllSubServicesViewModel = () => {
         serviceCode,
         items,
         bbpsSections,
+        rechargeSections,
         handleSubServicePress,
     };
 };

@@ -26,6 +26,7 @@ const AllSubServicesScreen: React.FC = () => {
         serviceCode,
         items,
         bbpsSections,
+        rechargeSections,
         handleSubServicePress,
     } = useAllSubServicesViewModel();
 
@@ -57,6 +58,22 @@ const AllSubServicesScreen: React.FC = () => {
                                     title={section.title}
                                     subtitle={section.subtitle}
                                     style={styles.np_section_header}
+                                />
+                                <CategoryGrid
+                                    data={section.data}
+                                    onItemPress={handleSubServicePress}
+                                />
+                            </View>
+                        ))}
+                    </View>
+                ) : serviceCode === 'RC_RECHARGE' ? (
+                    <View style={styles.np_sections}>
+                        {rechargeSections.map((section) => (
+                            <View key={section.title} style={styles.np_section}>
+                                <SectionHeader
+                                    title={section.title}
+                                    style={styles.np_section_header}
+                                    subtitle={section.subtitle}
                                 />
                                 <CategoryGrid
                                     data={section.data}

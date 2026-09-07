@@ -1,6 +1,7 @@
 /**React Imports */
 import React from 'react';
 import { Pressable, Text, TouchableOpacity, View } from 'react-native';
+import { Pressable as GesturePressable } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /**Local Import */
@@ -83,15 +84,22 @@ const HomeHeader: React.FC = () => {
             </Pressable>
 
             <View style={styles.np_header_actions}>
-                <TouchableOpacity
-                    activeOpacity={0.75}
+                <GesturePressable
                     onPress={() => navigate('ContactUsScreen')}
-                    style={styles.np_action_button}
+                    style={({ pressed }) => [
+                        styles.np_action_button,
+                        { opacity: pressed ? 0.75 : 1 },
+                    ]}
                     accessibilityRole="button"
                     accessibilityLabel="Contact support"
                 >
-                    <SupportIcon {...IconProps(17)} fill={colors.np_primary} />
-                </TouchableOpacity>
+                    <View pointerEvents="none">
+                        <SupportIcon
+                            {...IconProps(17)}
+                            fill={colors.np_primary}
+                        />
+                    </View>
+                </GesturePressable>
                 <View style={styles.np_action_divider} />
                 <TouchableOpacity
                     activeOpacity={0.75}
