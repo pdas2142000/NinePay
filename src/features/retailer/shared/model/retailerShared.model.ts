@@ -236,3 +236,14 @@ export interface SubServiceResponse extends CatalogItemBase {
 export interface ServiceWithSubServices extends ServiceResponse {
     subServices: SubServiceResponse[];
 }
+
+/** Fields consumed by service grids and their navigation. */
+export type ServiceDisplay = Pick<
+    ServiceResponse,
+    'id' | 'serviceCode' | 'serviceName' | 'displayName'
+> & {
+    subServices: Pick<
+        SubServiceResponse,
+        'id' | 'subServiceCode' | 'subServiceName' | 'displayName'
+    >[];
+};

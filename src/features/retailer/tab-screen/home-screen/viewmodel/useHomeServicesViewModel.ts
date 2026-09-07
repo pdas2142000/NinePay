@@ -2,10 +2,12 @@
 import { useMemo } from 'react';
 
 /**Types */
-import type { ServiceWithSubServices } from '@features/retailer/shared/model/retailerShared.model';
+import type { ServiceDisplay } from '@features/retailer/shared/model/retailerShared.model';
+import { resolveHomeServices } from '../helper/serviceFallback';
 
-const useHomeServicesViewModel = (services: ServiceWithSubServices[]) =>
+const useHomeServicesViewModel = (catalog: ServiceDisplay[], isError = false) =>
     useMemo(() => {
+        const services = resolveHomeServices(catalog, isError);
         const aepsService = services.find((service) =>
             ['AEPSS', 'AEPS'].includes(service.serviceCode),
         );
@@ -22,6 +24,6 @@ const useHomeServicesViewModel = (services: ServiceWithSubServices[]) =>
             RechargeService,
             hasServices: Boolean(aepsService || bbpsService || RechargeService),
         };
-    }, [services]);
+    }, [catalog, isError]);
 
 export default useHomeServicesViewModel;

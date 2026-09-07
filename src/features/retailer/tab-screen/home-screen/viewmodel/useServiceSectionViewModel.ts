@@ -3,13 +3,14 @@ import { useCallback, useMemo } from 'react';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
-import type { ServiceWithSubServices } from '@features/retailer/shared/model/retailerShared.model';
+import type { ServiceDisplay } from '@features/retailer/shared/model/retailerShared.model';
 
 /**Navigation */
 import { navigate } from '@navigation/navigationService';
 
 /**Local Imports */
 import { getSubServiceIcon } from '../helper/subServiceIcons';
+import { isFallbackServiceId } from '../helper/serviceFallback';
 import { useToast } from '@store/toast/toast.selector';
 
 const HOME_SUB_SERVICE_LIMIT = 8;
@@ -34,7 +35,7 @@ const normalizeSubServiceCode = (subServiceCode: string) =>
         .replace(/[\s-]+/g, '_');
 
 const useServiceSectionViewModel = (
-    service: ServiceWithSubServices,
+    service: ServiceDisplay,
     subServiceLimit = HOME_SUB_SERVICE_LIMIT,
 ) => {
     const serviceCode = service.serviceCode;
@@ -98,6 +99,11 @@ const useServiceSectionViewModel = (
 
             if (!subService) return;
 
+            if (isFallbackServiceId(subService.id)) {
+                showToast('info', 'This service is temporarily unavailable. Please try again later.');
+                return;
+            }
+
             const displayName =
                 subService.displayName || subService.subServiceName;
 
@@ -123,7 +129,7 @@ const useServiceSectionViewModel = (
                 });
             }
         },
-        [service, serviceCode],
+        [service, serviceCode, showToast],
     );
     // const handleSubServicePress = () => {
     //     showToast('info', 'Work in progress');

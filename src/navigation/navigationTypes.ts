@@ -17,7 +17,7 @@ import type { HistoryDetailsScreenParams } from '@features/retailer/stack-screen
 import type { BbpsServiceHistoryItem } from '@features/retailer/tab-screen/history-screen/helper';
 import type { BbpsTransactionDetails } from '@features/retailer/stack-screen/history-details-screen/model/historyDetails.model';
 import type { ComplaintDetailsData } from '@features/retailer/stack-screen/track-details-screen/model/trackDetails.model';
-import type { ServiceWithSubServices } from '@features/retailer/shared/model/retailerShared.model';
+import type { ServiceDisplay } from '@features/retailer/shared/model/retailerShared.model';
 
 // -----------------------------
 // Stack Param List & Navigation
@@ -97,7 +97,7 @@ export type ContentStackParamList = {
         displayName: string;
     };
     AllSubServicesScreen: {
-        service: ServiceWithSubServices;
+        service: ServiceDisplay;
     };
     RechargeFinalFormScreen: {
         subServiceCode: string;

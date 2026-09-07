@@ -16,6 +16,7 @@ import type { CategoryGridItem } from '@comp/category-grid';
 
 /**Local Imports */
 import { getSubServiceIcon } from '@features/retailer/tab-screen/home-screen/helper/subServiceIcons';
+import { isFallbackServiceId } from '@features/retailer/tab-screen/home-screen/helper/serviceFallback';
 import { useToast } from '@store/toast/toast.selector';
 
 type AllSubServicesRoute = RouteProp<
@@ -166,6 +167,10 @@ const useAllSubServicesViewModel = () => {
     // );
 
     const handleSubServicePress = (item: CategoryGridItem) => {
+        if (isFallbackServiceId(item.id)) {
+            showToast('info', 'This service is temporarily unavailable. Please try again later.');
+            return;
+        }
         if (serviceCode === 'RC_RECHARGE') {
             const subService = service.subServices.find(entry => entry.id === item.id);
             if (!subService) return;

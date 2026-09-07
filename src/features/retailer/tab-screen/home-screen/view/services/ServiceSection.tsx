@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 /**Local Imports */
 import { ServiceSectionStyles as styles } from './styles';
-import type { ServiceWithSubServices } from '@features/retailer/shared/model/retailerShared.model';
+import type { ServiceDisplay } from '@features/retailer/shared/model/retailerShared.model';
 import useServiceSectionViewModel from '../../viewmodel/useServiceSectionViewModel';
 
 /**Components */
@@ -17,7 +17,7 @@ import BharatConnectIcon from '@images/bharat-connect/bc_small.svg';
 
 
 export interface ServiceSectionProps {
-    service: ServiceWithSubServices;
+    service: ServiceDisplay;
     subServiceLimit?: number;
 }
 
