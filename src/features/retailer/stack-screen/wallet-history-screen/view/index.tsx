@@ -147,7 +147,8 @@ const WalletHistoryScreen: React.FC = () => {
                         };
                         return (
                             <ActionListCard
-                                title={item?.walletType || 'Wallet transaction'}
+                                title={isCredit ? 'Credited' : 'Debited'}
+                                titleProps={{ style: { color: transactionColor } }}
                                 onPress={() =>
                                     navigate('TransactionHistoryScreen', {
                                         transactionInfo: TransactionInfo,
@@ -163,26 +164,6 @@ const WalletHistoryScreen: React.FC = () => {
                                         {...IconProps(item?.size ?? 22)}
                                         fill={transactionColor}
                                     />
-                                }
-                                titleAccessory={
-                                    <View
-                                        style={[
-                                            styles.np_type_badge,
-                                            {
-                                                backgroundColor:
-                                                    transactionColor + '0D',
-                                            },
-                                        ]}
-                                    >
-                                        <Text
-                                            style={[
-                                                styles.np_type_text,
-                                                { color: transactionColor },
-                                            ]}
-                                        >
-                                            {isCredit ? 'Credited' : 'Debited'}
-                                        </Text>
-                                    </View>
                                 }
                                 subtitleContent={
                                     <View style={styles.np_subtitle_box}>

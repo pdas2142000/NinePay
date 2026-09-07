@@ -29,15 +29,6 @@ export const WalletHistoryScreenStyles = StyleSheet.create({
         fontSize: ms(13.5),
         fontFamily: fonts.Font_600,
     },
-    np_type_badge: {
-        paddingHorizontal: ms(7),
-        paddingVertical: ms(3),
-        borderRadius: ms(20),
-    },
-    np_type_text: {
-        fontFamily: fonts.Font_600,
-        fontSize: ms(9),
-    },
     np_subtitle_box: {
         marginTop: ms(4),
         gap: ms(2),
