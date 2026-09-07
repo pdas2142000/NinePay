@@ -14,6 +14,7 @@ import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
+import { useToast } from '@store/toast/toast.selector';
 
 /**Hooks */
 import { useInvalidateQueries } from '@hooks';
@@ -35,6 +36,7 @@ const useAttachmentViewModal = (
     >({});
 
     const { userId } = useAuth();
+    const { showToast } = useToast();
 
     /**
      * APIs
@@ -64,7 +66,14 @@ const useAttachmentViewModal = (
     const onSubmit = (type: string) =>
         handleSubmit((data: any) => {
             const selectedFile = data?.[type];
-            if (!selectedFile || !ticketId) return;
+            if (!selectedFile) return;
+            if (!ticketId) {
+                showToast(
+                    'info',
+                    'Please wait for the draft to load or save your issue details before uploading.',
+                );
+                return;
+            }
 
             const formData = new FormData();
 

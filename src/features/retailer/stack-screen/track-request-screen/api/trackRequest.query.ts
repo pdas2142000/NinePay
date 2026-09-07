@@ -52,7 +52,7 @@ export const useTrackRequest = (
  * @param ticketId
  * @returns
  */
-export const useSingleTicketDetails = (ticketId: string, type?: string) => {
+export const useSingleTicketDetails = (ticketId: string, type: string) => {
     return useSupportTicketQuery(
         ticketId,
         trackRequestKeys.single(ticketId),

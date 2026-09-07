@@ -125,7 +125,7 @@ const TrackDetailsScreen: React.FC = () => {
                             )}
                             {rechargeDetailsData && (
                                 <RechargeDetails
-                                    {...{
+                                    {...{ 
                                         rechargeDetailsData,
                                         getStatusColor,
                                         headerType,

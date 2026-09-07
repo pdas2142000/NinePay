@@ -18,7 +18,6 @@ export const makeRequest = async <TResponse = unknown, TRequest = unknown>({
     const baseURL = getBaseUrl(service);
 
     try {
-        // console.log('FULL URL →', `${baseURL}${url}`);
         const response = await API.request<TResponse>({
             ...config,
             baseURL,

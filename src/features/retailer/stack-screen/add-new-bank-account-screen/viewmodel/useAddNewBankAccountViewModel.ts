@@ -13,9 +13,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { goBack } from '@navigation/navigationService';
 import { AddNewBankAccountSchema } from '../schema/addNewBankAccount.schema';
 import { AddNewBankAccountFormValue } from '../model/addNewBankAccount.model';
-import {
-    useAddUserBankAccountMutation,
-} from '../../bank-details-screen/api/addBankAccount.query';
+import { useAddUserBankAccountMutation } from '../../bank-details-screen/api/addBankAccount.query';
 import { BANK_ACCOUNTS_QUERY_KEY } from '@features/retailer/shared/api/retailerShared.query';
 import { AddBankAccountPayload } from '../../bank-details-screen/model/addBankAccount.model';
 import {
@@ -182,7 +180,6 @@ const useAddNewBankAccountViewModel = () => {
     const onProceed = handleSubmit((data) => {
         setIsReviewModalVisible(true);
         setBankDetails(data);
-        console.log('object', data);
     });
 
     const onReviewModalClose = () => {

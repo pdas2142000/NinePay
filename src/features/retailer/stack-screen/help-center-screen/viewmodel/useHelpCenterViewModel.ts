@@ -1,5 +1,5 @@
 /**React Imports */
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 /**Library */
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -39,10 +39,27 @@ const useHelpCenterViewModel = () => {
 
     const { data: singleTicketData } = useSingleTicketDetails(
         DraftTicketId ?? '',
+        'support',
     );
 
+    useEffect(() => {
+        if (
+            !DraftTicketId ||
+            singleTicketData?.ticketId !== DraftTicketId ||
+            singleTicketData.status !== 'DRAFT'
+        ) {
+            return;
+        }
+
+        setTicketId({
+            id: singleTicketData.ticketId,
+            ref: singleTicketData.ticketRef,
+        });
+        setIsAttachmentDisabled(false);
+    }, [DraftTicketId, singleTicketData]);
+
     const scrollToTop = useCallback(() => {
-        scrollRef.current?.scrollTo({
+        scrollRef.current?.scrollTo({ 
             y: 0,
             animated: true,
         });

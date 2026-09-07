@@ -87,7 +87,6 @@ const BbpsBillerScreen: React.FC = () => {
             >
                 <View style={styles.np_list}>
                     {(billers ?? []).map((biller) => {
-                        // console.log('biller info', biller);
                         return (
                             <ActionListCard
                                 key={biller?.id}
