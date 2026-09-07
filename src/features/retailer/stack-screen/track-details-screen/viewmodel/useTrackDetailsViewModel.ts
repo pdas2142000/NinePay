@@ -65,33 +65,6 @@ const useTrackDetailsViewModel = () => {
     const { invalidate } = useInvalidateQueries();
 
     /**
-     * Keep the originating track-request list fresh. Only the list matching
-     * the detail API opened on this screen is invalidated.
-     */
-    useEffect(() => {
-        if (!userId) return;
-
-        if (type === 'SUPPORT') {
-            invalidate(trackRequestSingleKeys.support(userId));
-            return;
-        }
-
-        if (type === 'RECHARGE') {
-            const queryKey =
-                headerType === 'online'
-                    ? trackRequestSingleKeys.paymentHistory(userId)
-                    : trackRequestSingleKeys.recharge(userId);
-
-            invalidate(queryKey);
-            return;
-        }
-
-        if (type === 'WITHDRAWAL') {
-            invalidate(trackRequestKeys.withdrawBase(userId));
-        }
-    }, [headerType, invalidate, type, userId]);
-
-    /**
      * Services
      */
     // Support ticket
@@ -100,6 +73,9 @@ const useTrackDetailsViewModel = () => {
         refetch: supportRefetch,
         isLoading: supportLoading,
         isError: supportError,
+        isSuccess: supportSuccess,
+        isFetchedAfterMount: supportFetched,
+        dataUpdatedAt: supportUpdatedAt,
     } = useSupportTicketDetails(id, type);
 
     // Recharge ticket
@@ -108,6 +84,9 @@ const useTrackDetailsViewModel = () => {
         refetch: rechargeRefetch,
         isLoading: rechargeLoading,
         isError: rechargeError,
+        isSuccess: rechargeSuccess,
+        isFetchedAfterMount: rechargeFetched,
+        dataUpdatedAt: rechargeUpdatedAt,
     } = useRechargeDetails(id, type, headerType);
 
     const {
@@ -115,6 +94,9 @@ const useTrackDetailsViewModel = () => {
         refetch: withdrawalRefetch,
         isLoading: withdrawalLoading,
         isError: withdrawalError,
+        isSuccess: withdrawalSuccess,
+        isFetchedAfterMount: withdrawalFetched,
+        dataUpdatedAt: withdrawalUpdatedAt,
     } = useWithdrawalDetails(id, type);
 
     const {
@@ -122,7 +104,39 @@ const useTrackDetailsViewModel = () => {
         refetch: airpayRefetch,
         isLoading: airpayLoading,
         isError: airpayError,
+        isSuccess: airpaySuccess,
+        isFetchedAfterMount: airpayFetched,
+        dataUpdatedAt: airpayUpdatedAt,
     } = useAirpaySingleStatus({ userId, orderId: id, headerType });
+
+    const detailsResult =
+        type === 'SUPPORT'
+            ? [supportSuccess, supportFetched, supportUpdatedAt] as const
+            : type === 'WITHDRAWAL'
+            ? [withdrawalSuccess, withdrawalFetched, withdrawalUpdatedAt] as const
+            : type === 'RECHARGE'
+            ? headerType === 'online'
+                ? [airpaySuccess, airpayFetched, airpayUpdatedAt] as const
+                : [rechargeSuccess, rechargeFetched, rechargeUpdatedAt] as const
+            : [false, false, 0] as const;
+    const [detailsSuccess, detailsFetched, detailsUpdatedAt] = detailsResult;
+
+    /** Refresh the matching list only after a successful details fetch. */
+    useEffect(() => {
+        if (!userId || !detailsSuccess || !detailsFetched || !detailsUpdatedAt) return;
+
+        if (type === 'SUPPORT') {
+            invalidate(trackRequestSingleKeys.supportBase(userId));
+        } else if (type === 'RECHARGE') {
+            invalidate(
+                headerType === 'online'
+                    ? trackRequestSingleKeys.paymentHistory(userId)
+                    : trackRequestSingleKeys.recharge(userId),
+            );
+        } else if (type === 'WITHDRAWAL') {
+            invalidate(trackRequestKeys.withdrawBase(userId));
+        }
+    }, [detailsSuccess, detailsFetched, detailsUpdatedAt, headerType, invalidate, type, userId]);
 
     /**
      * Attachments

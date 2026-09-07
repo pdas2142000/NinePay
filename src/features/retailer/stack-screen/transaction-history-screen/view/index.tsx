@@ -63,12 +63,6 @@ const TransactionHistoryScreen: React.FC = () => {
                         snapshotContentContainer: true,
                     }}
                 >
-                    <View style={styles.np_brand_header}>
-                        <View style={styles.np_brand_logo}>
-                            <LogoImage width="100%" height="100%" />
-                        </View>
-                    </View>
-
                     <View style={styles.np_status_card}>
                         <View style={styles.np_image_box}>
                             <SuccessImage width="100%" height="100%" />
@@ -141,12 +135,14 @@ const TransactionHistoryScreen: React.FC = () => {
                     </View>
 
                     <View style={styles.np_details_card}>
-                        <View style={styles.np_details_heading}>
-                            <View style={styles.np_heading_accent} />
-                            <Text style={styles.np_details_title}>
-                                Transaction Summary
-                            </Text>
-                        </View>
+                        <SectionHeader
+                            title="Transaction Summary"
+                            style={styles.np_details_heading}
+                        >
+                            <View style={styles.np_summary_logo}>
+                                <LogoImage width="100%" height="100%" />
+                            </View>
+                        </SectionHeader>
                         {accountDetails.map((item, index) => (
                             <AccountInfoRow
                                 key={item.label}

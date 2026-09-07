@@ -89,12 +89,6 @@ const PaymentStatusScreen: React.FC = () => {
                                 snapshotContentContainer: true,
                             }}
                         >
-                            <View style={styles.np_brand_header}>
-                                <View style={styles.np_brand_logo}>
-                                    <LogoImage width="100%" height="100%" />
-                                </View>
-                            </View>
-
                             <View style={styles.np_text_box}>
                                 <Text
                                     style={styles.np_header_text}
@@ -127,6 +121,14 @@ const PaymentStatusScreen: React.FC = () => {
                                 </View>
                             ) : null}
                             <View style={styles.np_transaction_box}>
+                                <SectionHeader
+                                    title="Transaction Summary"
+                                    style={styles.np_details_heading}
+                                >
+                                    <View style={styles.np_summary_logo}>
+                                        <LogoImage width="100%" height="100%" />
+                                    </View>
+                                </SectionHeader>
                                 {accountDetails.map((item, index) => (
                                     <AccountInfoRow
                                         key={item.label}

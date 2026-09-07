@@ -13,14 +13,20 @@ export const PaymentStatusScreenStyles = StyleSheet.create({
     np_container_wrapper: {
         flexGrow: 1,
     },
-    np_brand_header: {
-        height: ms(48),
+    np_details_heading: {
+        minHeight: ms(48),
+        paddingHorizontal: ms(13),
+        flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'center',
+        gap: ms(9),
+        backgroundColor: colors.np_primary + '05',
+        borderBottomWidth: 1,
+        borderBottomColor: colors.np_primary + '0D',
     },
-    np_brand_logo: {
-        width: ms(82),
-        height: ms(38),
+    np_summary_logo: {
+        width: ms(60),
+        height: ms(28),
+        flexShrink: 0,
     },
     np_header_text: {
         color: colors.np_text,

@@ -14,6 +14,8 @@ export const topupListKeys = {
 };
 
 export const trackRequestSingleKeys = {
+    supportBase: (userId: string) =>
+        ['track_support_request', userId, 'SUPPORT'] as const,
     support: (userId: string | null, filters?: unknown) =>
         ['track_support_request', userId, 'SUPPORT', filters] as const,
     recharge: (userId: string | null) =>
