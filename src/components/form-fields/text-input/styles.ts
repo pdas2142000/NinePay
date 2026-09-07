@@ -37,6 +37,7 @@ export const InputFormStyles = StyleSheet.create({
     np_image_box: {
         width: ms(35),
         height: '100%',
+        justifyContent: 'center',
         paddingLeft: ms(10),
     },
     np_image: {

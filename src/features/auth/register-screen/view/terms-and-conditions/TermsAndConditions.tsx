@@ -26,7 +26,7 @@ interface TermsAndConditionsProps {
 
 /* Main Export */
 const TermsAndConditions: React.FC<TermsAndConditionsProps> = ({
-    isChecked,
+    isChecked, 
     setIsChecked,
     onAgreementSubmit,
     isLoading,
