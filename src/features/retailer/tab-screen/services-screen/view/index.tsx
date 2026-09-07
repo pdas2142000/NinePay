@@ -10,7 +10,6 @@ import useServicesViewModel from '../viewmodel/useServicesViewModel';
 import { ContentLayout } from '@layout';
 import ServiceSection from '@features/retailer/tab-screen/home-screen/view/services/ServiceSection';
 import DataStateWrapper from '@comp/view-state';
-import InternalError from '@comp/internal-error';
 import NotFound from '@comp/not-found';
 import Spinner from '@comp/spinner';
 
@@ -22,7 +21,6 @@ const ServicesScreen: React.FC = () => {
         scrollRef,
         services,
         isLoading,
-        isError,
         refreshing,
         onRefresh,
     } = useServicesViewModel();
@@ -43,15 +41,11 @@ const ServicesScreen: React.FC = () => {
         >
             <DataStateWrapper
                 isLoading={isLoading}
-                isError={isError}
                 isEmpty={!services.length}
                 loadingComponent={
                     <View style={styles.np_state}>
                         <Spinner />
                     </View>
-                }
-                errorComponent={
-                    <InternalError containerStyle={styles.np_state} />
                 }
                 emptyComponent={
                     <NotFound

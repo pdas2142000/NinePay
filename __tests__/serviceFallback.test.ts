@@ -2,6 +2,7 @@ import {
     fallbackServices,
     isFallbackServiceId,
     resolveHomeServices,
+    resolveAllServices,
 } from '../src/features/retailer/tab-screen/home-screen/helper/serviceFallback';
 
 const liveServices = fallbackServices.map((service, index) => ({
@@ -16,6 +17,36 @@ const liveServices = fallbackServices.map((service, index) => ({
         },
     ],
 }));
+
+describe('All Services fallback', () => {
+    it.each([undefined, null, []])('fills an empty catalog: %s', (catalog) => {
+        expect(resolveAllServices(catalog)).toBe(fallbackServices);
+    });
+
+    it('falls back on failure and preserves all API sections and order on recovery', () => {
+        const extraService = {
+            ...liveServices[0],
+            id: 99,
+            serviceCode: 'AEPS',
+        };
+        const catalog = [liveServices[1], extraService, liveServices[0]];
+        expect(resolveAllServices(catalog, true)).toBe(fallbackServices);
+        const recovered = resolveAllServices(catalog);
+        expect(recovered).toEqual(catalog);
+        expect(recovered[1]).toBe(extraService);
+    });
+
+    it('fills missing sections and empty subservices without changing API metadata', () => {
+        const service = { ...liveServices[0], subServices: [] };
+        const resolved = resolveAllServices([service]);
+        expect(resolved[0]).toEqual({
+            ...service,
+            subServices: fallbackServices[0].subServices,
+        });
+        expect(resolved[1]).toBe(fallbackServices[1]);
+        expect(service.subServices).toEqual([]);
+    });
+});
 
 describe('home service fallback', () => {
     it.each([undefined, null, []])('fills an empty catalog: %s', (catalog) => {

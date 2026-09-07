@@ -135,7 +135,7 @@ const useServiceSectionViewModel = (
     //     showToast('info', 'Work in progress');
     // };
 
-    const handleViewAll = useCallback(() => {
+    const handleViewAll = useCallback(() => { 
         navigate('AllSubServicesScreen', { service });
     }, [service]);
 

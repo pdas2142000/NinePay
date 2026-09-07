@@ -5,7 +5,6 @@ import React from 'react';
 /**Local Import */
 import { HomeScreenStyles as styles } from './styles';
 import HomeServices from './services/HomeServices';
-import BbpsServiceBanner from './bbps-service-banner/BbpsServiceBanner';
 import useHomeViewModel from '../viewmodel/useHomeViewModel';
 import HomeBanner from './home-banner/HomeBanner';
 import { HomeSkeleton } from './HomeSkeleton';
@@ -96,9 +95,7 @@ const HomeScreen: React.FC = () => {
                         <HomeServices
                             services={serviceCatalogData ?? []}
                             isError={serviceCatalogError}
-                        >
-                            <BbpsServiceBanner />
-                        </HomeServices>
+                        />
                         <OfferCarousel offers={homeBannerData ?? []} />
                         <AppFooter />
                     </View>

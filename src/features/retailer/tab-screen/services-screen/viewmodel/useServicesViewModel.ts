@@ -1,3 +1,6 @@
+import { useMemo } from 'react';
+import { resolveAllServices } from '../../home-screen/helper/serviceFallback';
+
 /**Hooks */
 import { usePullToRefresh, useScrollHandler } from '@hooks';
 
@@ -15,11 +18,15 @@ const useServicesViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { userId } = useAuth();
     const {
-        data: services = [],
+        data: catalog,
         isLoading,
         isError,
         refetch,
     } = useServiceCatalog(userId);
+    const services = useMemo(
+        () => resolveAllServices(catalog, isError),
+        [catalog, isError],
+    );
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
 
     /** Values consumed by the Services screen's ContentLayout. */
@@ -32,7 +39,6 @@ const useServicesViewModel = () => {
         scrollRef,
         services,
         isLoading,
-        isError,
         refreshing,
         onRefresh,
     };

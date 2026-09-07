@@ -3,6 +3,7 @@ import React from 'react';
 
 /**Local Imports */
 import ServiceSection from './ServiceSection';
+import BbpsServiceBanner from '../bbps-service-banner/BbpsServiceBanner';
 import { ServiceSectionStyles as styles } from './styles';
 import type { ServiceDisplay } from '@features/retailer/shared/model/retailerShared.model';
 import useHomeServicesViewModel from '../../viewmodel/useHomeServicesViewModel';
@@ -13,7 +14,7 @@ import NotFound from '@comp/not-found';
 interface HomeServicesProps {
     services: ServiceDisplay[];
     isError: boolean;
-    children: React.ReactNode;
+    children?: React.ReactNode;
 }
 
 const HomeServices: React.FC<HomeServicesProps> = ({
@@ -43,6 +44,7 @@ const HomeServices: React.FC<HomeServicesProps> = ({
             {RechargeService ? (
                 <ServiceSection service={RechargeService} />
             ) : null}
+            {bbpsService ? <BbpsServiceBanner service={bbpsService} /> : null}
             {children}
         </>
     );

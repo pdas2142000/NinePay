@@ -9,16 +9,17 @@ import LinearGradient from 'react-native-linear-gradient';
 import { navigate } from '@navigation/navigationService';
 import { BbpsServiceBannerStyles as styles } from './styles';
 import BbpsBannerImage from '@images/bbps-banner.svg';
+import type { ServiceDisplay } from '@features/retailer/shared/model/retailerShared.model';
 
 /**Main Export */
-const BbpsServiceBanner: React.FC = () => {
+const BbpsServiceBanner: React.FC<{ service: ServiceDisplay }> = ({ service }) => {
     return (
         <TouchableOpacity
             accessibilityRole="button"
             accessibilityLabel="View Bharat Connect bill payment services"
             activeOpacity={0.75}
             style={styles.np_container}
-            onPress={() => navigate('ServicesScreen')}
+            onPress={() => navigate('AllSubServicesScreen', { service })}
         >
             <LinearGradient
                 colors={['#F7F8FF', '#E8ECFF', '#DEE5FF']}

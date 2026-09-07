@@ -85,3 +85,30 @@ export const resolveHomeServices = (
         return service;
     });
 };
+
+/** Preserve every API service and its order on the All Services screen. */
+export const resolveAllServices = (
+    services: ServiceDisplay[] | null | undefined,
+    isError = false,
+): ServiceDisplay[] => {
+    if (isError || !services?.length) return fallbackServices;
+
+    const resolved = services.map((service) => {
+        const fallback = fallbackServices.find(
+            (entry) => entry.serviceCode === service.serviceCode,
+        );
+        return fallback && !service.subServices?.length
+            ? { ...service, subServices: fallback.subServices }
+            : service;
+    });
+
+    return [
+        ...resolved,
+        ...fallbackServices.filter(
+            (fallback) =>
+                !services.some(
+                    (service) => service.serviceCode === fallback.serviceCode,
+                ),
+        ),
+    ];
+};
