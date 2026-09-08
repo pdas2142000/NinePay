@@ -207,6 +207,8 @@ const useAllSubServicesViewModel = () => {
             );
             if (!subService) return;
             navigate('RechargeFinalFormScreen', {
+                serviceId: service.id,
+                subServiceId: subService.id,
                 subServiceCode: subService.subServiceCode,
                 displayName:
                     subService.displayName || subService.subServiceName,

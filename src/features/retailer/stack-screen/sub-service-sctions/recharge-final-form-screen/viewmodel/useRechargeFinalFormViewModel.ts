@@ -14,7 +14,7 @@ interface RechargeFormValues {
 }
 
 const useRechargeFinalFormViewModel = () => {
-    const { subServiceCode, displayName } =
+    const { serviceId, subServiceId, subServiceCode, displayName } =
         useRoute<RouteProp<ContentStackParamList, 'RechargeFinalFormScreen'>>()
             .params;
 
@@ -53,6 +53,8 @@ const useRechargeFinalFormViewModel = () => {
                 accountNumber: customerNumber.trim(),
                 amount: rechargeAmount,
                 operatorCode: subServiceCode,
+                serviceId,
+                subServiceId,
             },
             {
                 onSuccess: (res) => {

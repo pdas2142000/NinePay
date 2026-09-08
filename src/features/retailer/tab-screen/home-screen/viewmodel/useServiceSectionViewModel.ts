@@ -10,7 +10,7 @@ import { navigate } from '@navigation/navigationService';
 
 /**Local Imports */
 import { getSubServiceIcon } from '../helper/subServiceIcons';
-import { isFallbackServiceId } from '../helper/serviceFallback';
+// import { isFallbackServiceId } from '../helper/serviceFallback';
 import { useToast } from '@store/toast/toast.selector';
 
 const HOME_SUB_SERVICE_LIMIT = 8;
@@ -91,51 +91,54 @@ const useServiceSectionViewModel = (
             }));
     }, [service.subServices, serviceCode, subServiceLimit]);
 
-    const handleSubServicePress = useCallback(
-        (item: CategoryGridItem) => {
-            const subService = service.subServices.find(
-                (entry) => entry.id === item.id,
-            );
+    // const handleSubServicePress = useCallback(
+    //     (item: CategoryGridItem) => {
+    //         const subService = service.subServices.find(
+    //             (entry) => entry.id === item.id,
+    //         );
 
-            if (!subService) return;
+    //         if (!subService) return;
 
-            if (isFallbackServiceId(subService.id)) {
-                showToast('info', 'This service is temporarily unavailable. Please try again later.');
-                return;
-            }
+    //         if (isFallbackServiceId(subService.id)) {
+    //             showToast('info', 'This service is temporarily unavailable. Please try again later.');
+    //             return;
+    //         }
 
-            const displayName =
-                subService.displayName || subService.subServiceName;
+    //         const displayName =
+    //             subService.displayName || subService.subServiceName;
 
-            if (serviceCode === 'BBPS') {
-                navigate('BbpsBillerScreen', {
-                    subServiceId: subService.id,
-                    displayName,
-                });
-                return;
-            }
-            if (serviceCode === 'RC_RECHARGE') {
-                navigate('RechargeFinalFormScreen', {
-                    subServiceCode: subService.subServiceCode,
-                    displayName,
-                });
-                return;
-            }
+    //         if (serviceCode === 'BBPS') {
+    //             navigate('BbpsBillerScreen', {
+    //                 subServiceId: subService.id,
+    //                 displayName,
+    //             });
+    //             return;
+    //         }
+    //         if (serviceCode === 'RC_RECHARGE') {
+    //             navigate('RechargeFinalFormScreen', {
+    //                 serviceId: service.id,
+    //                 subServiceId: subService.id,
+    //                 subServiceCode: subService.subServiceCode,
+    //                 displayName,
+    //             });
+    //             return;
+    //         }
 
-            if (['AEPSS', 'AEPS'].includes(serviceCode)) {
-                navigate('SingleServiceScreen', {
-                    serviceId: service.id,
-                    displayName,
-                });
-            }
-        },
-        [service, serviceCode, showToast],
-    );
-    // const handleSubServicePress = () => {
-    //     showToast('info', 'Work in progress');
-    // };
+    //         if (['AEPSS', 'AEPS'].includes(serviceCode)) {
+    //             navigate('SingleServiceScreen', {
+    //                 serviceId: service.id,
+    //                 displayName,
+    //             });
+    //         }
+    //     },
+    //     [service, serviceCode, showToast],
+    // );
 
-    const handleViewAll = useCallback(() => { 
+    const handleSubServicePress = () => {
+        showToast('info', 'Work in progress');
+    };
+
+    const handleViewAll = useCallback(() => {
         navigate('AllSubServicesScreen', { service });
     }, [service]);
 

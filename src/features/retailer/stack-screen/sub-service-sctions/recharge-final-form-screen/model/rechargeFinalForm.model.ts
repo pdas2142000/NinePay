@@ -1,4 +1,6 @@
 export interface RechargeCreatePayload {
+    serviceId: number | string;
+    subServiceId: number | string;
     accountNumber: string;
     amount: number;
     operatorCode: string;

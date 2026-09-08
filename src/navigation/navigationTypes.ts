@@ -100,6 +100,8 @@ export type ContentStackParamList = {
         service: ServiceDisplay;
     };
     RechargeFinalFormScreen: {
+        serviceId: number | string;
+        subServiceId: number | string;
         subServiceCode: string;
         displayName: string;
     };
