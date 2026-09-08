@@ -18,6 +18,7 @@ import type { CategoryGridItem } from '@comp/category-grid';
 import { getSubServiceIcon } from '@features/retailer/tab-screen/home-screen/helper/subServiceIcons';
 import { isFallbackServiceId } from '@features/retailer/tab-screen/home-screen/helper/serviceFallback';
 import { useToast } from '@store/toast/toast.selector';
+import { isDthRecharge } from '../../helper/rechargeType';
 
 type AllSubServicesRoute = RouteProp<
     ContentStackParamList,
@@ -144,11 +145,11 @@ const useAllSubServicesViewModel = () => {
 
         const mobileItems: CategoryGridItem[] = [];
         const tvItems: CategoryGridItem[] = [];
-        const tvCodes = ['DTV', 'ADT', 'VDTV', 'SUND', 'TSKY'];
 
         service.subServices.forEach((subService, index) => {
-            const code = subService.subServiceCode.trim().toUpperCase();
-            const group = tvCodes.includes(code) ? tvItems : mobileItems;
+            const group = isDthRecharge(subService.subServiceCode)
+                ? tvItems
+                : mobileItems;
             group.push(items[index]);
         });
 

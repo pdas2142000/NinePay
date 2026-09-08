@@ -66,8 +66,8 @@ import WalletHistoryScreen from '@features/retailer/stack-screen/wallet-history-
 import HistoryDetailsScreen from '@features/retailer/stack-screen/history-details-screen/view';
 import TopupListScreen from '@features/retailer/stack-screen/topup-list-screen/view';
 import SingleServiceScreen from '@features/retailer/stack-screen/single-service-screen/view';
-import AllSubServicesScreen from '@features/retailer/stack-screen/sub-service-sctions/all-sub-services-screen/view';
-import RechargeFinalFormScreen from '@features/retailer/stack-screen/sub-service-sctions/recharge-final-form-screen/view';
+import AllSubServicesScreen from '@features/retailer/stack-screen/sub-service-sections/all-sub-services-screen/view';
+import RechargeFinalFormScreen from '@features/retailer/stack-screen/sub-service-sections/recharge-final-form-screen/view';
 import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/view';
 import BbpsFinalFormScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/view';
 import BbpsBillDetailsScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-bill-details-screen/view';

@@ -6,7 +6,9 @@ import { RouteProp, useRoute } from '@react-navigation/native';
 import { useForm } from 'react-hook-form';
 import { useScrollHandler } from '@hooks';
 import type { ContentStackParamList } from '@navigation/navigationTypes';
+import { navigate, replace } from '@navigation/navigationService';
 import { getSubServiceIcon } from '@features/retailer/tab-screen/home-screen/helper/subServiceIcons';
+import { isDthRecharge } from '../../helper/rechargeType';
 
 interface RechargeFormValues {
     customerNumber: string;
@@ -29,13 +31,9 @@ const useRechargeFinalFormViewModel = () => {
     const queryClient = useQueryClient();
     const { mutate, isPending } = useCreateRecharge(userId);
 
-    const isDth = subServiceCode === 'DTV';
-    const isMobile = subServiceCode === 'A';
-    const customerLabel = isDth
-        ? 'Customer ID'
-        : isMobile
-        ? 'Phone number'
-        : 'Customer number / Subscriber ID';
+    const isDth = isDthRecharge(subServiceCode);
+    const isMobile = !isDth;
+    const customerLabel = isDth ? 'Customer ID' : 'Phone number';
 
     const onRecharge = handleSubmit(({ customerNumber, amount }) => {
         if (isPending) return;
@@ -76,14 +74,18 @@ const useRechargeFinalFormViewModel = () => {
                         });
                         return;
                     }
-                    showToast(
-                        'success',
-                        `${res.message || 'Recharge successful.'}${
-                            res.live_id ? ` Transaction ID: ${res.live_id}` : ''
-                        }`,
-                    );
                     queryClient.invalidateQueries({
                         queryKey: ['wallet_info'],
+                    });
+                    navigate('ThankYouScreen', {
+                        title: 'Recharge Successful!',
+                        subtext:
+                            'Your recharge has been completed successfully. Thank you for choosing NinePay!',
+                        buttonName: 'Done',
+                        onNavigate: () =>
+                            replace('BottomNavigation', {
+                                screen: 'HomeScreen',
+                            }),
                     });
                 },
                 onError: (error) => {
