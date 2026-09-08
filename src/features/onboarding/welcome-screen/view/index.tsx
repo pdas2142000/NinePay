@@ -5,6 +5,7 @@ import { View, Text, ScrollView, Pressable } from 'react-native';
 /** Libraries */
 import Animated from 'react-native-reanimated';
 import LinearGradient from 'react-native-linear-gradient';
+import DeviceInfo from 'react-native-device-info';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /** Components */
@@ -125,6 +126,9 @@ const WelcomeScreen: React.FC = () => {
                                 </View>
                             </LinearGradient>
                         </Pressable>
+                        <Text style={styles.np_footer_text}>
+                            App Version: {DeviceInfo.getVersion().split('-')[0]}
+                        </Text>
                         <Text style={styles.np_footer_text}>
                             {companyBrandingDetails?.copyrightText ||
                                 '© 2026 Ninetech Digital Services Pvt. Ltd.'}
