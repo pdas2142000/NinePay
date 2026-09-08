@@ -23,6 +23,7 @@ import TermsCheckIcon from '@svgs/terms-check.svg';
 import SettlementPolicyIcon from '@svgs/settlement-policy.svg';
 import DocumentIcon from '@svgs/document-fill.svg';
 import BankIcon from '@svgs/dmt.svg';
+import SocialLinksIcon from '@svgs/share.svg';
 
 /**
  * Styles
@@ -116,15 +117,27 @@ export const SupportData = [
         },
     },
     {
-        id: 2,
+        id: 3,
         menu: 'Contact Us',
         size: ms(13),
         icon: ContactUsIcon,
-        isLine: false,
+        isLine: true,
         navIcon: true,
         type: 'contact',
         onClickButton: () => {
             navigate('ContactUsScreen');
+        },
+    },
+    {
+        id: 4,
+        menu: 'Social Links',
+        size: ms(15),
+        icon: SocialLinksIcon,
+        isLine: false,
+        navIcon: true,
+        type: 'social_links',
+        onClickButton: () => {
+            navigate('SocialLinksScreen');
         },
     },
 ];

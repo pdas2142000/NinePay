@@ -14,6 +14,7 @@ import WalletOptionsScreen from '@features/retailer/stack-screen/wallet-options-
 import AddMoneyOfflineScreen from '@features/retailer/stack-screen/add-money-offline-screen/view';
 import WithdrawMoneyOfflineScreen from '@features/retailer/stack-screen/withdraw-money-offline-screen/view';
 import ContactUsScreen from '@features/retailer/stack-screen/contact-us-screen/view';
+import SocialLinksScreen from '@features/retailer/stack-screen/social-links-screen/view';
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import NotificationScreen from '@features/retailer/stack-screen/notification-screen/view';
 import BankDetailsScreen from '@features/retailer/stack-screen/bank-details-screen/view';
@@ -119,6 +120,7 @@ const MainStackScreens = [
     ['TrackDetailsScreen', TrackDetailsScreen],
     ['ContactUsScreen', ContactUsScreen],
     ['NotificationScreen', NotificationScreen],
+    ['SocialLinksScreen', SocialLinksScreen],
     ['AccountDetailsScreen', AccountDetailsScreen],
     ['MyCertificatesScreen', MyCertificatesScreen],
     ['PaymentStatusScreen', PaymentStatusScreen],

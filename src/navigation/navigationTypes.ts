@@ -80,6 +80,7 @@ export type ContentStackParamList = {
     };
     ContactUsScreen: undefined;
     NotificationScreen: undefined;
+    SocialLinksScreen: undefined;
     AccountDetailsScreen: undefined;
     MyCertificatesScreen: undefined;
     PaymentStatusScreen: PaymentStatusParams;
