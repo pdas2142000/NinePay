@@ -57,7 +57,28 @@ export const SetRolesStyles = StyleSheet.create({
         width: '100%',
         alignSelf: 'center',
         paddingHorizontal: ms(8),
-        paddingBottom: ms(4),
+        paddingBottom: ms(8),
+    },
+    np_social_heading: {
+        marginBottom: ms(14),
+    },
+    np_social_links: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        gap: ms(10),
+    },
+    np_social_icon: {
+        width: ms(44),
+        height: ms(44),
+        borderRadius: ms(12),
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: colors.np_primary + '08',
+    },
+    np_social_icon_pressed: {
+        opacity: 0.6,
     },
     np_text: {
         textAlign: 'center',

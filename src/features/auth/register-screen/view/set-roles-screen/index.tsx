@@ -1,16 +1,19 @@
 /** React Imports */
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View, Pressable } from 'react-native';
 
 /**Local Import */
 import { RegisterRoleBuilder } from '../../builder/register.builder';
 import useSetRoleViewModel from '../../viewmodel/useSetRolesViewModel';
+import useSocialLinksViewModel from '@features/retailer/stack-screen/social-links-screen/viewmodel/useSocialLinksViewModel';
 
 /**Components */
 import Button from '@comp/button';
+import Spinner from '@comp/spinner';
 import { ContentLayout } from '@layout';
 import { DropdownForm } from '@formFields';
 import IntroBanner from '@comp/intro-banner';
+import SectionHeader from '@comp/section-header';
 import { colors, IconProps } from '@theme';
 import WalletIcon from '@svgs/wallet.svg';
 import RoleImage from '@images/role.svg';
@@ -22,6 +25,7 @@ import { SetRolesStyles as styles } from './styles';
 const SetRolesScreen: React.FC = () => {
     const { onScroll, scrollRef, scrollY, roleControl, onSubmit } =
         useSetRoleViewModel();
+    const { links, openLink, isPending } = useSocialLinksViewModel();
 
     return (
         <ContentLayout
@@ -58,26 +62,37 @@ const SetRolesScreen: React.FC = () => {
                             <RoleImage width="100%" height="100%" />
                         </View>
                         <View style={styles.np_text_box}>
-                            <Text
-                                style={[
-                                    styles.np_role_header_text,
-                                    styles.np_text,
-                                ]}
-                                numberOfLines={1}
-                                adjustsFontSizeToFit
-                                minimumFontScale={0.75}
-                            >
-                                Select Your Role to Get Started
-                            </Text>
-                            <Text
-                                style={[
-                                    styles.np_sub_header_text,
-                                    styles.np_text,
-                                ]}
-                            >
-                                This helps us personalize your experience
-                                {'\n'} and show you the right options.
-                            </Text>
+                            <SectionHeader
+                                title="Connect with us"
+                                subtitle="Follow us for the latest news and updates"
+                                style={styles.np_social_heading}
+                            />
+                            <View style={styles.np_social_links}>
+                                {isPending ? (
+                                    <Spinner size={24} />
+                                ) : (
+                                    links.map((item) => {
+                                        const Icon = item.Icon;
+                                        return (
+                                            <Pressable
+                                                key={item.key}
+                                                accessibilityRole="link"
+                                                accessibilityLabel={`Open ${item.title}`}
+                                                onPress={() =>
+                                                    openLink(item.url)
+                                                }
+                                                style={({ pressed }) => [
+                                                    styles.np_social_icon,
+                                                    pressed &&
+                                                        styles.np_social_icon_pressed,
+                                                ]}
+                                            >
+                                                <Icon {...IconProps(24)} />
+                                            </Pressable>
+                                        );
+                                    })
+                                )}
+                            </View>
                         </View>
                     </>
                 </View>
