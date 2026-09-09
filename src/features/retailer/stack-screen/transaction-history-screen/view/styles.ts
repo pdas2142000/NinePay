@@ -5,6 +5,31 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, headingFonts, ms } from '@theme';
 
 export const TransactionHistoryScreenStyles = StyleSheet.create({
+    np_balance_row: {
+        alignSelf: 'stretch',
+        marginTop: ms(16),
+        paddingHorizontal: ms(14),
+        paddingVertical: ms(12),
+        borderRadius: ms(12),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: ms(8),
+        backgroundColor: colors.np_primary + '0A',
+    },
+    np_balance_label: {
+        fontSize: ms(11),
+        color: colors.np_primary,
+        fontFamily: fonts.Font_600,
+    },
+    np_balance_value: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_700,
+        fontSize: ms(16),
+    },
     np_content: {
         paddingHorizontal: ms(16),
         paddingTop: ms(16),
@@ -19,7 +44,7 @@ export const TransactionHistoryScreenStyles = StyleSheet.create({
         backgroundColor: colors.np_background,
     },
     np_status_card: {
-        height: ms(330),
+        minHeight: ms(330),
         position: 'relative',
         overflow: 'hidden',
         alignItems: 'center',

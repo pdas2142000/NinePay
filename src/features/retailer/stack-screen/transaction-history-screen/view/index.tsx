@@ -123,6 +123,19 @@ const TransactionHistoryScreen: React.FC = () => {
                         </View>
 
                         {!isCapturing && (
+                            <View style={styles.np_balance_row}>
+                                <Text style={styles.np_balance_label}>
+                                    Updated Balance
+                                </Text>
+                                <Text style={styles.np_balance_value}>
+                                    {`₹${formatWithCommas(
+                                        transactionInfo.updatedBalance,
+                                    )}`}
+                                </Text>
+                            </View>
+                        )}
+
+                        {!isCapturing && (
                             <View
                                 pointerEvents="none"
                                 style={styles.np_overlay}
@@ -215,7 +228,7 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                     isRemarks && styles.np_remarks_container,
                 ]}
             >
-                <Text style={styles.np_status_label}>{item.label}</Text>
+                <Text style={[styles.np_status_label]}>{item.label}</Text>
                 <Text
                     style={[
                         styles.np_status_value,
