@@ -1,6 +1,13 @@
 /**React Imports */
 import React from 'react';
-import { KeyboardTypeOptions, Text, TextInput, View } from 'react-native';
+import {
+    KeyboardTypeOptions,
+    Text,
+    TextInput,
+    View,
+    type StyleProp,
+    type ViewStyle,
+} from 'react-native';
 
 /**Libraries */
 import {
@@ -24,6 +31,7 @@ interface DynamicTextInputProps<T extends FieldValues> {
     keyboardType?: KeyboardTypeOptions;
     maxLength?: number;
     numericOnly?: boolean;
+    containerStyle?: StyleProp<ViewStyle>;
     rules?: RegisterOptions<T, Path<T>>;
 }
 
@@ -36,6 +44,7 @@ const DynamicTextInput = <T extends FieldValues>({
     keyboardType = 'default',
     maxLength,
     numericOnly = false,
+    containerStyle,
     rules,
 }: DynamicTextInputProps<T>) => (
     <Controller
@@ -43,7 +52,7 @@ const DynamicTextInput = <T extends FieldValues>({
         control={control}
         rules={rules}
         render={({ field: { onBlur, onChange, value }, fieldState }) => (
-            <View style={styles.np_container}>
+            <View style={[styles.np_container, containerStyle]}>
                 <Text style={styles.np_label}>
                     {label}
                     {required ? (

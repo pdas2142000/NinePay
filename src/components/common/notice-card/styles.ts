@@ -6,23 +6,25 @@ import { colors, fonts, ms } from '@theme';
 
 export const NoticeCardStyles = StyleSheet.create({
     container: {
-        padding: ms(12),
+        padding: ms(8),
         flexDirection: 'row',
         alignItems: 'center',
         gap: ms(10),
+        borderWidth: ms(1),
         borderRadius: ms(15),
-        backgroundColor: colors.np_primary + '05',
-        borderWidth: 1,
         borderColor: colors.np_primary + '0D',
+        backgroundColor: colors.np_primary + '08',
     },
     icon: {
-        width: ms(34),
-        height: ms(34),
+        width: ms(40),
+        height: ms(40),
         flexShrink: 0,
         borderRadius: ms(11),
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: colors.np_white,
+        borderWidth: ms(1),
+        borderColor: colors.np_text + '0D',
     },
     copy: {
         flex: 1,
@@ -30,7 +32,8 @@ export const NoticeCardStyles = StyleSheet.create({
     title: {
         color: colors.np_primary_dark,
         fontFamily: fonts.Font_600,
-        fontSize: ms(11),
+        fontSize: ms(12),
+        textTransform: 'uppercase',
     },
     description: {
         marginTop: ms(3),

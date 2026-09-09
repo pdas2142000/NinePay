@@ -93,11 +93,10 @@ export type ContentStackParamList = {
     HistoryDetailsScreen: HistoryDetailsScreenParams;
     RaiseComplaintScreen: { referenceId?: string } | undefined;
     TopupListScreen: undefined;
-    SingleServiceScreen: {
-        serviceId: number | string;
+    NinepayPaymentServiceScreen: {
         displayName: string;
+        subServiceCode: string;
     };
-    NinepayPaymentServiceScreen: undefined;
     AllSubServicesScreen: {
         service: ServiceDisplay;
     };

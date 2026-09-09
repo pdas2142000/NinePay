@@ -186,10 +186,6 @@ const useAllSubServicesViewModel = () => {
     //             return;
     //         }
 
-    //         navigate('SingleServiceScreen', {
-    //             serviceId: service.id,
-    //             displayName,
-    //         });
     //     },
     //     [service, serviceCode],
     // );

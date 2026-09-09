@@ -27,8 +27,8 @@ export const DepositAmountFormStyles = StyleSheet.create({
         paddingHorizontal: ms(10),
         overflow: 'hidden',
         borderWidth: ms(1),
-        borderColor: colors.np_primary + '0D',
         borderRadius: ms(15),
+        borderColor: colors.np_primary + '0D',
         backgroundColor: colors.np_primary + '08',
     },
     np_input: {

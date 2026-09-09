@@ -65,8 +65,7 @@ import TrackDetailsScreen from '@features/retailer/stack-screen/track-details-sc
 import WalletHistoryScreen from '@features/retailer/stack-screen/wallet-history-screen/view';
 import HistoryDetailsScreen from '@features/retailer/stack-screen/history-details-screen/view';
 import TopupListScreen from '@features/retailer/stack-screen/topup-list-screen/view';
-import SingleServiceScreen from '@features/retailer/stack-screen/single-service-screen/view';
-import NinepayPaymentServiceScreen from '@features/retailer/stack-screen/ninepay-payment-service-screen/view';
+import NinepayPaymentServiceScreen from '@features/retailer/stack-screen/sub-service-sections/ninepay-payment-service-screen/view';
 import AllSubServicesScreen from '@features/retailer/stack-screen/sub-service-sections/all-sub-services-screen/view';
 import RechargeFinalFormScreen from '@features/retailer/stack-screen/sub-service-sections/recharge-final-form-screen/view';
 import BbpsBillerScreen from '@features/retailer/stack-screen/bbps-service-stack/bbps-biller-screen/view';
@@ -131,7 +130,6 @@ const MainStackScreens = [
     ['HistoryDetailsScreen', HistoryDetailsScreen],
     ['RaiseComplaintScreen', RaiseComplaintScreen],
     ['TopupListScreen', TopupListScreen],
-    ['SingleServiceScreen', SingleServiceScreen],
     ['NinepayPaymentServiceScreen', NinepayPaymentServiceScreen],
     ['AllSubServicesScreen', AllSubServicesScreen],
     ['RechargeFinalFormScreen', RechargeFinalFormScreen],
