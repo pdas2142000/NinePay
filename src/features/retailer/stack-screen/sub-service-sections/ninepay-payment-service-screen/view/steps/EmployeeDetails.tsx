@@ -18,7 +18,8 @@ const employeeDetails = [
 ];
 
 const EmployeeDetails: React.FC = () => {
-    const { control, onGetEmployeeDetails } = useEmployeeDetailsViewModel();
+    const { control, onGetEmployeeDetails, employeeData, onContinue } =
+        useEmployeeDetailsViewModel();
     return (
         <>
             <View style={styles.np_fields}>
@@ -41,53 +42,65 @@ const EmployeeDetails: React.FC = () => {
                 topMargin={10}
             />
 
-            <View style={styles.np_employee_section}>
-                <SectionHeader
-                    title="Employee Details"
-                    subtitle="Review employee information"
-                >
-                    <View
-                        style={styles.np_verified}
-                        accessibilityLabel="Verified"
+            {employeeData && (
+                <View style={styles.np_employee_section}>
+                    <SectionHeader
+                        title="Employee Details"
+                        subtitle="Review employee information"
                     >
-                        <Pulse size={6} color={colors.np_green} />
-                        <Text style={styles.np_verified_text}>Verified</Text>
-                    </View>
-                </SectionHeader>
-                <View style={styles.np_employee_card}>
-                    <View style={styles.np_employee_identity}>
-                        <View style={styles.np_employee_avatar}>
-                            <UserIcon
-                                {...IconProps(30)}
-                                fill={colors.np_primary}
-                            />
-                        </View>
-                        <View style={styles.np_employee_copy}>
-                            <Text style={styles.np_employee_name}>
-                                Rohit Kumar
-                            </Text>
-                            <Text style={styles.np_employee_role}>
-                                Cash Collection Executive
+                        <View
+                            style={styles.np_verified}
+                            accessibilityLabel="Verified"
+                        >
+                            <Pulse size={6} color={colors.np_green} />
+                            <Text style={styles.np_verified_text}>
+                                Verified
                             </Text>
                         </View>
-                    </View>
-                    <View style={styles.np_employee_grid}>
-                        {employeeDetails.map(({ label, value }) => (
-                            <View key={label} style={styles.np_employee_field}>
-                                <View style={styles.np_employee_label_row}>
-                                    <View style={styles.np_employee_dot} />
-                                    <Text style={styles.np_employee_label}>
-                                        {label}
-                                    </Text>
-                                </View>
-                                <Text style={styles.np_employee_value}>
-                                    {value}
+                    </SectionHeader>
+                    <View style={styles.np_employee_card}>
+                        <View style={styles.np_employee_identity}>
+                            <View style={styles.np_employee_avatar}>
+                                <UserIcon
+                                    {...IconProps(30)}
+                                    fill={colors.np_primary}
+                                />
+                            </View>
+                            <View style={styles.np_employee_copy}>
+                                <Text style={styles.np_employee_name}>
+                                    Rohit Kumar
+                                </Text>
+                                <Text style={styles.np_employee_role}>
+                                    Cash Collection Executive
                                 </Text>
                             </View>
-                        ))}
+                        </View>
+                        <View style={styles.np_employee_grid}>
+                            {employeeDetails.map(({ label, value }) => (
+                                <View
+                                    key={label}
+                                    style={styles.np_employee_field}
+                                >
+                                    <View style={styles.np_employee_label_row}>
+                                        <View style={styles.np_employee_dot} />
+                                        <Text style={styles.np_employee_label}>
+                                            {label}
+                                        </Text>
+                                    </View>
+                                    <Text style={styles.np_employee_value}>
+                                        {value}
+                                    </Text>
+                                </View>
+                            ))}
+                        </View>
                     </View>
+                    <Button
+                        title="Continue"
+                        onPress={onContinue}
+                        topMargin={20}
+                    />
                 </View>
-            </View>
+            )}
         </>
     );
 };

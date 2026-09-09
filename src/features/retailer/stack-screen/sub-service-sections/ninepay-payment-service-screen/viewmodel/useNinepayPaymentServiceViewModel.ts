@@ -6,7 +6,6 @@ import { useRoute, type RouteProp } from '@react-navigation/native';
 
 /**Hooks */
 import { useScrollHandler } from '@hooks';
-import { useToast } from '@store/toast/toast.selector';
 
 /**Types */
 import type { ContentStackParamList } from '@navigation/navigationTypes';
@@ -24,7 +23,6 @@ const useNinepayPaymentServiceViewModel = () => {
 
     /**Hooks */
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
-    const { showToast } = useToast();
     const step = usePaymentServiceStore((state) => state.step);
     const [showExitModal, setShowExitModal] = useState(false);
     const onBack = useCallback(() => setShowExitModal(true), []);
@@ -43,22 +41,6 @@ const useNinepayPaymentServiceViewModel = () => {
     }[step];
     const serviceIcon = getSubServiceIcon({ subServiceCode });
 
-    /**Handlers */
-    const onContinue = () => {
-        const store = usePaymentServiceStore.getState();
-        store.nextStep();
-        if (usePaymentServiceStore.getState().step === store.step) {
-            showToast(
-                'info',
-                store.step === 1
-                    ? 'Get employee details before continuing.'
-                    : 'Enter a valid denomination total before continuing.',
-            );
-        } else {
-            scrollRef.current?.scrollTo({ y: 0, animated: false });
-        }
-    };
-
     return {
         screenName,
         step,
@@ -71,7 +53,6 @@ const useNinepayPaymentServiceViewModel = () => {
         scrollY,
         onScroll,
         scrollRef,
-        onContinue,
     };
 };
 

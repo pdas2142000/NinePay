@@ -14,6 +14,8 @@ import DepositAmountForm, {
 interface AmountInputFormProps {
     name: string;
     control: any;
+    label?: string | boolean | null;
+    quickChoiceLabel?: string | boolean | null;
     rules?: RegisterOptions;
     quickAmounts?: DepositQuickAmount[];
     onQuickAmountSelect?: (item: DepositQuickAmount) => void;
@@ -23,6 +25,8 @@ const AmountInputForm: React.FC<AmountInputFormProps> = ({
     name,
     control,
     rules,
+    label,
+    quickChoiceLabel,
     quickAmounts,
     onQuickAmountSelect,
 }) => {
@@ -37,6 +41,8 @@ const AmountInputForm: React.FC<AmountInputFormProps> = ({
             }) => {
                 return (
                     <DepositAmountForm
+                        label={label}
+                        quickChoiceLabel={quickChoiceLabel}
                         value={String(value ?? '')}
                         onChangeText={onChange}
                         onBlur={onBlur}

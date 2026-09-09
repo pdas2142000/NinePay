@@ -22,6 +22,8 @@ export interface DepositQuickAmount {
 }
 
 interface DepositAmountFormProps {
+    label?: string | boolean | null;
+    quickChoiceLabel?: string | boolean | null;
     value: string;
     onChangeText: (value: string) => void;
     onBlur?: () => void;
@@ -57,6 +59,8 @@ const formatAmount = (value: string) => {
 };
 
 const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
+    // label = 'Enter Amount',
+    // quickChoiceLabel = 'Quick Choice',
     value,
     onChangeText,
     onBlur,
@@ -69,62 +73,90 @@ const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
     errorText,
     embedded = false,
     style,
-}) => (
-    <View
-        style={[
-            styles.np_deposit_form,
-            embedded && styles.np_deposit_form_embedded,
-            style,
-        ]}
-    >
-        <View style={[styles.np_amount_wrapper, hasError && styles.np_error]}>
-            <RupeeIcon
-                {...IconProps(17)}
-                fill={value ? colors.np_text : colors.np_text + '80'}
-            />
-            <TextInput
-                keyboardType={allowDecimal ? 'decimal-pad' : 'number-pad'}
-                value={formatAmount(value)}
-                placeholder="0"
-                placeholderTextColor={colors.np_text + '80'}
-                selectionColor={colors.np_primary}
-                scrollEnabled={false}
-                multiline={false}
-                maxLength={10}
-                editable={editable}
-                style={styles.np_input}
-                onBlur={onBlur}
-                onChangeText={(text) =>
-                    onChangeText(sanitizeAmount(text, allowDecimal))
-                }
-            />
-        </View>
-        {errorText || helperText ? (
-            <Text
-                style={[
-                    styles.np_helper_text,
-                    errorText && styles.np_helper_error,
-                ]}
+}) => {
+    // const resolvedLabel =
+    //     typeof label === 'string'
+    //         ? label
+    //         : label === true
+    //         ? 'Enter Amount'
+    //         : null;
+
+    // const resolvedQuickChoiceLabel =
+    //     typeof quickChoiceLabel === 'string'
+    //         ? quickChoiceLabel
+    //         : quickChoiceLabel === true
+    //         ? 'Quick Choice'
+    //         : null;
+
+    return (
+        <View
+            style={[
+                styles.np_deposit_form,
+                embedded && styles.np_deposit_form_embedded,
+                style,
+            ]}
+        >
+            {/* {resolvedLabel ? (
+                <Text style={styles.np_label}>{resolvedLabel}</Text>
+            ) : null} */}
+            <View
+                style={[styles.np_amount_wrapper, hasError && styles.np_error]}
             >
-                {errorText ?? helperText}
-            </Text>
-        ) : null}
-        {quickAmounts.length > 0 && onQuickAmountSelect ? (
-            <View style={styles.np_quick_amounts}>
-                {quickAmounts.map((item) => (
-                    <Pressable
-                        key={item.id}
-                        style={styles.np_quick_amount_card}
-                        onPress={() => onQuickAmountSelect(item)}
-                    >
-                        <Text style={styles.np_quick_amount_text}>
-                            {item.amount}
-                        </Text>
-                    </Pressable>
-                ))}
+                <RupeeIcon
+                    {...IconProps(17)}
+                    fill={value ? colors.np_text : colors.np_text + '80'}
+                />
+                <TextInput
+                    keyboardType={allowDecimal ? 'decimal-pad' : 'number-pad'}
+                    value={formatAmount(value)}
+                    placeholder="0"
+                    placeholderTextColor={colors.np_text + '80'}
+                    selectionColor={colors.np_primary}
+                    scrollEnabled={false}
+                    multiline={false}
+                    maxLength={10}
+                    editable={editable}
+                    style={styles.np_input}
+                    onBlur={onBlur}
+                    onChangeText={(text) =>
+                        onChangeText(sanitizeAmount(text, allowDecimal))
+                    }
+                />
             </View>
-        ) : null}
-    </View>
-);
+            {errorText || helperText ? (
+                <Text
+                    style={[
+                        styles.np_helper_text,
+                        errorText && styles.np_helper_error,
+                    ]}
+                >
+                    {errorText ?? helperText}
+                </Text>
+            ) : null}
+            {quickAmounts.length > 0 && onQuickAmountSelect ? (
+                <View style={styles.np_quick_choice_section}>
+                    {/* {resolvedQuickChoiceLabel ? (
+                        <Text style={styles.np_quick_choice_label}>
+                            {resolvedQuickChoiceLabel}
+                        </Text>
+                    ) : null} */}
+                    <View style={styles.np_quick_amounts}>
+                        {quickAmounts.map((item) => (
+                            <Pressable
+                                key={item.id}
+                                style={styles.np_quick_amount_card}
+                                onPress={() => onQuickAmountSelect(item)}
+                            >
+                                <Text style={styles.np_quick_amount_text}>
+                                    {item.amount}
+                                </Text>
+                            </Pressable>
+                        ))}
+                    </View>
+                </View>
+            ) : null}
+        </View>
+    );
+};
 
 export default DepositAmountForm;

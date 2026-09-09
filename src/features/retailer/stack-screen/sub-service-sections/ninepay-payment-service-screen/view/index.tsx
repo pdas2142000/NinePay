@@ -1,6 +1,5 @@
 import React from 'react';
 import ActionModal from '@comp/action-modal';
-import PaymentSteps from './steps/PaymentSteps';
 import EmployeeDetails from './steps/EmployeeDetails';
 import { Text, View } from 'react-native';
 import Button from '@comp/button';
@@ -9,6 +8,7 @@ import NoticeCard from '@comp/notice-card';
 import { IconProps } from '@theme';
 import useNinepayPaymentServiceViewModel from '../viewmodel/useNinepayPaymentServiceViewModel';
 import { NinepayPaymentServiceScreenStyles as styles } from './styles';
+import SetDenomination from './steps/SetDenomination';
 
 const NinepayPaymentServiceScreen: React.FC = () => {
     const {
@@ -17,7 +17,6 @@ const NinepayPaymentServiceScreen: React.FC = () => {
         scrollRef,
         displayName,
         serviceIcon,
-        onContinue,
         step,
         screenName,
         showExitModal,
@@ -86,16 +85,9 @@ const NinepayPaymentServiceScreen: React.FC = () => {
                         </View>
                     }
                 />
-                {step === 1 ? <EmployeeDetails /> : <PaymentSteps />}
+                {step === 1 ? <EmployeeDetails /> : <SetDenomination />}
             </ContentLayout>
-            <View style={styles.np_footer}>
-                <Button
-                    title={step === 4 ? 'Verification Pending' : 'Continue'}
-                    onPress={onContinue}
-                    disabled={step === 4}
-                    topMargin={0}
-                />
-            </View>
+
             <ActionModal
                 isModalVisible={showExitModal}
                 setIsModalVisible={setShowExitModal}

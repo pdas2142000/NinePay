@@ -13,6 +13,8 @@ const useEmployeeDetailsViewModel = () => {
         defaultValues: { employeeIdentifier: '' },
     });
 
+    const employeeData = usePaymentServiceStore((state) => state.employee);
+
     /**Handlers */
     const onGetEmployeeDetails = handleSubmit(({ employeeIdentifier }) => {
         usePaymentServiceStore.getState().setEmployee({
@@ -23,7 +25,15 @@ const useEmployeeDetailsViewModel = () => {
         showToast('info', 'Sample employee details loaded.');
     });
 
-    return { control, onGetEmployeeDetails };
+    const onContinue = () => {
+        if (!employeeData) {
+            showToast('info', 'Get employee details before continuing.');
+            return;
+        }
+        usePaymentServiceStore.getState().nextStep();
+    };
+
+    return { control, onGetEmployeeDetails, employeeData, onContinue };
 };
 
 export default useEmployeeDetailsViewModel;

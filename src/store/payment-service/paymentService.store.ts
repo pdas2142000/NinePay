@@ -10,18 +10,22 @@ type Review = {
 };
 type PaymentServiceState = {
     step: PaymentStep;
+    depositAmount: string;
+    setDepositAmount: (depositAmount: string) => void;
     employee: Employee | null;
     denominations: Denomination[];
     review: Review | null;
     verification: { status: 'pending' } | null;
     setEmployee: (employee: Employee) => void;
     setDenomination: (value: number, count: number) => void;
+    clearDenominations: () => void;
     nextStep: () => void;
     reset: () => void;
 };
 
 const initialState = () => ({
     step: 1 as PaymentStep,
+    depositAmount: '',
     employee: null,
     denominations: [],
     review: null,
@@ -31,6 +35,8 @@ const initialState = () => ({
 /** In-memory payment draft, cleared when the user confirms leaving. */
 export const usePaymentServiceStore = create<PaymentServiceState>((set) => ({
     ...initialState(),
+    setDepositAmount: (depositAmount) =>
+        set({ depositAmount, review: null, verification: null }),
     setEmployee: (employee) => set({ ...initialState(), employee }),
     setDenomination: (value, count) =>
         set((state) => {
@@ -46,6 +52,12 @@ export const usePaymentServiceStore = create<PaymentServiceState>((set) => ({
                 review: null,
                 verification: null,
             };
+        }),
+    clearDenominations: () =>
+        set({
+            denominations: [],
+            review: null,
+            verification: null,
         }),
     nextStep: () =>
         set((state) => {

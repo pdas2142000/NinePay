@@ -21,6 +21,11 @@ export const DepositAmountFormStyles = StyleSheet.create({
         backgroundColor: 'transparent',
         boxShadow: 'none',
     },
+    np_label: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_500,
+        fontSize: ms(13),
+    },
     np_amount_wrapper: {
         flexDirection: 'row',
         alignItems: 'center',
@@ -51,6 +56,14 @@ export const DepositAmountFormStyles = StyleSheet.create({
     },
     np_helper_error: {
         color: colors.np_error,
+    },
+    np_quick_choice_section: {
+        gap: ms(8),
+    },
+    np_quick_choice_label: {
+        color: colors.np_text,
+        fontFamily: fonts.Font_500,
+        fontSize: ms(12),
     },
     np_quick_amounts: {
         flexDirection: 'row',
