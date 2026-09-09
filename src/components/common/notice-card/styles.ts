@@ -5,6 +5,17 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '@theme';
 
 export const NoticeCardStyles = StyleSheet.create({
+    withFooter: {
+        flexDirection: 'column',
+        alignItems: 'stretch',
+        padding: ms(12),
+        gap: ms(12),
+    },
+    headerRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(10),
+    },
     container: {
         padding: ms(8),
         flexDirection: 'row',

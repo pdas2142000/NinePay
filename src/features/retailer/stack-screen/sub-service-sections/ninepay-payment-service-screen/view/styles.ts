@@ -5,6 +5,53 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '@theme';
 
 export const NinepayPaymentServiceScreenStyles = StyleSheet.create({
+    np_step_label: {
+        fontFamily: fonts.Font_600,
+        color: colors.np_primary,
+        fontSize: ms(10),
+    },
+    np_step_content: {
+        gap: ms(10),
+        paddingTop: ms(10),
+        borderTopWidth: 1,
+        borderTopColor: colors.np_primary + '0D',
+    },
+    np_step_badge: {
+        alignSelf: 'flex-start',
+        paddingHorizontal: ms(9),
+        paddingVertical: ms(4),
+        borderRadius: ms(20),
+        backgroundColor: colors.np_primary + '0D',
+    },
+    np_step_progress: { flexDirection: 'row', gap: ms(5) },
+    np_step_segment: {
+        flex: 1,
+        height: ms(4),
+        borderRadius: ms(4),
+        backgroundColor: colors.np_primary + '14',
+    },
+    np_step_segment_active: { backgroundColor: colors.np_primary },
+    np_denomination_row: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    np_quantity: {
+        width: ms(90),
+        borderWidth: 1,
+        borderColor: colors.np_primary + '20',
+        borderRadius: ms(10),
+        padding: ms(10),
+        color: colors.np_text,
+    },
+    np_exit_content: { padding: ms(16), gap: ms(14) },
+    np_exit_message: {
+        textAlign: 'center',
+        color: colors.np_text,
+        fontFamily: fonts.Font_500,
+        fontSize: ms(13),
+        lineHeight: ms(20),
+    },
     np_employee_input: {
         marginBottom: 0,
     },

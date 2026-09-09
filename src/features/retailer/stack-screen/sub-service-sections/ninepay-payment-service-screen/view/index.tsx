@@ -1,5 +1,7 @@
 import React from 'react';
-import EmployeeDetails from './EmployeeDetails';
+import ActionModal from '@comp/action-modal';
+import PaymentSteps from './steps/PaymentSteps';
+import EmployeeDetails from './steps/EmployeeDetails';
 import { Text, View } from 'react-native';
 import Button from '@comp/button';
 import { ContentLayout } from '@layout';
@@ -16,14 +18,22 @@ const NinepayPaymentServiceScreen: React.FC = () => {
         displayName,
         serviceIcon,
         onContinue,
+        step,
+        screenName,
+        showExitModal,
+        setShowExitModal,
+        onBack,
+        onConfirmExit,
     } = useNinepayPaymentServiceViewModel();
     const ServiceIcon = serviceIcon.icon;
 
     return (
         <>
             <ContentLayout
-                screenName="Payment Service"
+                screenName={screenName}
                 isScreenBack
+                isNestedBack
+                nestedBackHandler={onBack}
                 scrollY={scrollY}
                 onScroll={onScroll}
                 scrollRef={scrollRef}
@@ -44,12 +54,72 @@ const NinepayPaymentServiceScreen: React.FC = () => {
                             <Text>{serviceIcon.iconText}</Text>
                         )
                     }
+                    footer={
+                        <View style={styles.np_step_content}>
+                            <View style={styles.np_step_badge}>
+                                <Text style={styles.np_step_label}>
+                                    Step {step} of 4
+                                </Text>
+                            </View>
+                            <View
+                                style={styles.np_step_progress}
+                                accessible
+                                accessibilityRole="progressbar"
+                                accessibilityValue={{
+                                    min: 1,
+                                    max: 4,
+                                    now: step,
+                                }}
+                                accessibilityLabel="Payment progress"
+                            >
+                                {[1, 2, 3, 4].map((item) => (
+                                    <View
+                                        key={item}
+                                        style={[
+                                            styles.np_step_segment,
+                                            item <= step &&
+                                                styles.np_step_segment_active,
+                                        ]}
+                                    />
+                                ))}
+                            </View>
+                        </View>
+                    }
                 />
-                <EmployeeDetails />
+                {step === 1 ? <EmployeeDetails /> : <PaymentSteps />}
             </ContentLayout>
             <View style={styles.np_footer}>
-                <Button title="Continue" onPress={onContinue} topMargin={0} />
+                <Button
+                    title={step === 4 ? 'Verification Pending' : 'Continue'}
+                    onPress={onContinue}
+                    disabled={step === 4}
+                    topMargin={0}
+                />
             </View>
+            <ActionModal
+                isModalVisible={showExitModal}
+                setIsModalVisible={setShowExitModal}
+                header="Leave Payment Service?"
+                isModalCenter
+                onCloseModal={() => setShowExitModal(false)}
+            >
+                <View style={styles.np_exit_content}>
+                    <Text style={styles.np_exit_message}>
+                        Going back will clear all employee and payment details
+                        entered in this flow. Do you want to leave?
+                    </Text>
+                    <Button
+                        title="Yes, Clear and Go Back"
+                        onPress={onConfirmExit}
+                        topMargin={0}
+                    />
+                    <Button
+                        title="No, Stay Here"
+                        onPress={() => setShowExitModal(false)}
+                        topMargin={0}
+                    />
+                </View>
+            </ActionModal>
         </>
     );
 };

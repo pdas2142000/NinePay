@@ -1,13 +1,13 @@
-import useEmployeeDetailsViewModel from '../viewmodel/useEmployeeDetailsViewModel';
+import useEmployeeDetailsViewModel from '../../viewmodel/useEmployeeDetailsViewModel';
 import Button from '@comp/button';
-import DynamicTextInput from '../../../../../../components/dynamic-fields/text-input';
+import DynamicTextInput from '../../../../../../../components/dynamic-fields/text-input';
 import React from 'react';
 import { Text, View } from 'react-native';
 import SectionHeader from '@comp/section-header';
 import Pulse from '@comp/pulse';
 import UserIcon from '@svgs/user.svg';
 import { colors, IconProps } from '@theme';
-import { NinepayPaymentServiceScreenStyles as styles } from './styles';
+import { NinepayPaymentServiceScreenStyles as styles } from '../styles';
 
 /** Sample employee details until the lookup API is connected. */
 const employeeDetails = [
@@ -36,7 +36,7 @@ const EmployeeDetails: React.FC = () => {
                 />
             </View>
             <Button
-                title="Get Employee Details"
+                title="Get Details"
                 onPress={onGetEmployeeDetails}
                 topMargin={10}
             />

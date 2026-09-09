@@ -10,6 +10,8 @@ interface NoticeCardProps {
     description: string;
     icon: React.ReactNode;
     style?: StyleProp<ViewStyle>;
+    children?: React.ReactNode;
+    footer?: React.ReactNode;
 }
 
 const NoticeCard: React.FC<NoticeCardProps> = ({
@@ -17,13 +19,36 @@ const NoticeCard: React.FC<NoticeCardProps> = ({
     description,
     icon,
     style,
+    children,
+    footer,
 }) => (
-    <View style={[styles.container, style]}>
-        <View style={styles.icon}>{icon}</View>
-        <View style={styles.copy}>
-            <Text style={styles.title}>{title}</Text>
-            <Text style={styles.description}>{description}</Text>
-        </View>
+    <View
+        style={[
+            styles.container,
+            footer ? styles.withFooter : undefined,
+            style,
+        ]}
+    >
+        {footer ? (
+            <View style={styles.headerRow}>
+                <View style={styles.icon}>{icon}</View>
+                <View style={styles.copy}>
+                    <Text style={styles.title}>{title}</Text>
+                    <Text style={styles.description}>{description}</Text>
+                    {children}
+                </View>
+            </View>
+        ) : (
+            <>
+                <View style={styles.icon}>{icon}</View>
+                <View style={styles.copy}>
+                    <Text style={styles.title}>{title}</Text>
+                    <Text style={styles.description}>{description}</Text>
+                    {children}
+                </View>
+            </>
+        )}
+        {footer}
     </View>
 );
 
