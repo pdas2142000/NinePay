@@ -22,7 +22,7 @@ const HomeServices: React.FC<HomeServicesProps> = ({
     isError,
     children,
 }) => {
-    const { bbpsService, hasServices, RechargeService } =
+    const { bbpsService, hasServices, RechargeService, PSService } =
         useHomeServicesViewModel(services, isError);
 
     if (!hasServices) {
@@ -39,11 +39,18 @@ const HomeServices: React.FC<HomeServicesProps> = ({
 
     return (
         <>
-            {/* {aepsService ? <ServiceSection service={aepsService} /> : null} */}
-            {bbpsService ? <ServiceSection service={bbpsService} /> : null}
+            {/* Recharge Service */}
             {RechargeService ? (
                 <ServiceSection service={RechargeService} />
             ) : null}
+
+            {/* Ninepay Payment Service */}
+            {PSService ? <ServiceSection service={PSService} /> : null}
+
+            {/* Bharat Connect Payment Service */}
+            {bbpsService ? <ServiceSection service={bbpsService} /> : null}
+
+            {/* Bharat Connect banner */}
             {bbpsService ? <BbpsServiceBanner service={bbpsService} /> : null}
             {children}
         </>
@@ -51,3 +58,7 @@ const HomeServices: React.FC<HomeServicesProps> = ({
 };
 
 export default HomeServices;
+
+{
+    /* {aepsService ? <ServiceSection service={aepsService} /> : null} */
+}

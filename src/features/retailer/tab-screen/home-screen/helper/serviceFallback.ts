@@ -74,7 +74,7 @@ export const resolveHomeServices = (
 ): ServiceDisplay[] => {
     if (isError || !services?.length) return fallbackServices;
 
-    return fallbackServices.map((fallback) => {
+    const resolved = fallbackServices.map((fallback) => {
         const service = services.find(
             (entry) => entry.serviceCode === fallback.serviceCode,
         );
@@ -84,6 +84,16 @@ export const resolveHomeServices = (
         }
         return service;
     });
+
+    return [
+        ...resolved,
+        ...services.filter(
+            (service) =>
+                !fallbackServices.some(
+                    (fallback) => fallback.serviceCode === service.serviceCode,
+                ),
+        ),
+    ];
 };
 
 /** Preserve every API service and its order on the All Services screen. */

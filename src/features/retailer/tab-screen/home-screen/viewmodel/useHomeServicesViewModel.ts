@@ -17,12 +17,18 @@ const useHomeServicesViewModel = (catalog: ServiceDisplay[], isError = false) =>
         const RechargeService = services.find(
             (service) => service.serviceCode === 'RC_RECHARGE',
         );
+        const PSService = services.find(
+            (service) => service.serviceCode === 'PS',
+        );
 
         return {
             aepsService,
             bbpsService,
             RechargeService,
-            hasServices: Boolean(aepsService || bbpsService || RechargeService),
+            hasServices: Boolean(
+                aepsService || bbpsService || RechargeService || PSService,
+            ),
+            PSService,
         };
     }, [catalog, isError]);
 

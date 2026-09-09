@@ -83,7 +83,7 @@ export const WalletDocumentBuilder = (
             control: control,
             isDataUpload: false,
             isPeviewImage: true,
-            docType: 'OTHER_DOCUMENT',
+            docType: 'BANK_CERTIFICATE',
             isOptional: true,
             isPreviewImage: false,
         },
