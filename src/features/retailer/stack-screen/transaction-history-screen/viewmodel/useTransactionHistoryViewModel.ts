@@ -78,7 +78,7 @@ const useTransactionHistoryViewModel = () => {
             value: formatText(transactionInfo?.status) ?? '--',
         },
         {
-            label: 'Refrance ID',
+            label: 'Reference ID',
             value: transactionInfo?.referenceId ?? '--',
         },
         {
