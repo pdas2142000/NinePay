@@ -97,6 +97,7 @@ export type ContentStackParamList = {
         serviceId: number | string;
         displayName: string;
     };
+    NinepayPaymentServiceScreen: undefined;
     AllSubServicesScreen: {
         service: ServiceDisplay;
     };

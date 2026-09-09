@@ -127,6 +127,11 @@ const useServiceSectionViewModel = (
                 return;
             }
 
+            if (serviceCode === 'PS') {
+                navigate('NinepayPaymentServiceScreen');
+                return;
+            }
+
             if (['AEPSS', 'AEPS'].includes(serviceCode)) {
                 navigate('SingleServiceScreen', {
                     serviceId: service.id,
