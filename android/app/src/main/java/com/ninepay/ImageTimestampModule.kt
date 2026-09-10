@@ -23,6 +23,21 @@ class ImageTimestampModule(
         imagePath: String,
         promise: Promise
     ) {
+        stampImage(imagePath, null, promise)
+    }
+
+    @ReactMethod
+    fun addTimestampWithLocation(imagePath: String, latitude: Double, longitude: Double, promise: Promise) {
+        if (!latitude.isFinite() || !longitude.isFinite() ||
+            latitude !in -90.0..90.0 || longitude !in -180.0..180.0) {
+            promise.reject("LOCATION_ERROR", "Invalid image location")
+            return
+        }
+        val location = String.format(Locale.US, "Lat: %.6f  Lng: %.6f", latitude, longitude)
+        stampImage(imagePath, location, promise)
+    }
+
+    private fun stampImage(imagePath: String, location: String?, promise: Promise) {
         try {
             // 1. CLEAN THE PATH: Remove "file://" prefix if it exists
             val cleanPath = imagePath.replace("file://", "")
@@ -65,12 +80,18 @@ class ImageTimestampModule(
                     Locale.getDefault()
                 ).format(Date())
 
-            canvas.drawText(
-                timestamp,
-                30f,
-                bitmap.height - 50f,
-                paint
-            )
+            val lines = if (location == null) listOf(timestamp) else listOf(timestamp, location)
+            val padding = bitmap.width * 0.025f
+            val availableWidth = bitmap.width - padding * 2
+            val maxWidth = lines.maxOf { paint.measureText(it) }
+            if (maxWidth > availableWidth) paint.textSize *= availableWidth / maxWidth
+            val maxTextHeight = (bitmap.height - padding * 2) / (lines.size * 1.5f)
+            paint.textSize = minOf(paint.textSize, maxTextHeight)
+            val lineHeight = paint.fontSpacing
+            val bottomBaseline = bitmap.height - padding - paint.fontMetrics.descent
+            lines.forEachIndexed { index, line ->
+                canvas.drawText(line, padding, bottomBaseline - (lines.lastIndex - index) * lineHeight, paint)
+            }
 
             val outputFile = File(
                 reactApplicationContext.cacheDir,

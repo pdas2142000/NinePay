@@ -15,8 +15,10 @@ import SectionHeader from '@comp/section-header';
 /**Styles */
 import { SetupYourWalletStyles as styles } from './styles';
 import { colors } from '@theme';
+import type { LocationData } from '@core/media/location.service';
 
 interface WalletDocumentProps {
+    shopPhotoLocation?: LocationData | null;
     gstin?: string | null | undefined;
     WalletSubmissionId?: any;
 }
@@ -25,6 +27,7 @@ interface WalletDocumentProps {
 const WalletDocument: React.FC<WalletDocumentProps> = ({
     gstin,
     WalletSubmissionId,
+    shopPhotoLocation,
 }) => {
     const {
         uploadSingleDocument,
@@ -51,6 +54,7 @@ const WalletDocument: React.FC<WalletDocumentProps> = ({
                             <FileUploadForm
                                 key={index}
                                 {...item}
+                                timestampLocation={item.name === 'shop_photo' ? shopPhotoLocation : undefined}
                                 disabled={!isPreviousUploaded(index)}
                                 isUploaded={uploadedDocuments?.[item.name]}
                                 onResetUpload={() =>

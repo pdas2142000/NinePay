@@ -8,7 +8,7 @@ import {
  * open camera and ask for permission and return image
  * @returns
  */
-export const openCamera = async (isBackCamera?: boolean) => {
+export const openCamera = async () => {
     const hasPermission = await requestCameraPermission();
 
     if (!hasPermission) {
@@ -18,7 +18,7 @@ export const openCamera = async (isBackCamera?: boolean) => {
     return await ImagePicker.openCamera({
         mediaType: 'photo',
         compressImageQuality: 0.6,
-        useFrontCamera: !isBackCamera,
+        useFrontCamera: false,
         forceJpg: true,
 
         cropping: true,

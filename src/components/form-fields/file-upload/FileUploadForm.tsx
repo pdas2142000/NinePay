@@ -35,11 +35,15 @@ import {
 } from '@core/media/image.service';
 import { formatFileSize } from '@utils';
 import { useBiometric } from '@store/biometric/biometric.selector';
+import type { LocationData } from '@core/media/location.service';
+import { useToast } from '@store/toast/toast.selector';
+import ReactNativeBlobUtil from 'react-native-blob-util';
 
 const { ImageTimestamp } = NativeModules;
 
 /*Types*/
 interface FileUploadFormProps {
+    timestampLocation?: LocationData | null;
     name: string;
     parent?: string;
     control: any;
@@ -66,11 +70,25 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     isOptional,
     isUploaded,
     onResetUpload,
+    timestampLocation,
 }) => {
     const [ShowPreviewModal, setShowPreviewModal] = useState<boolean>(false);
     const [ModalType, setModalType] = useState<string>('');
 
     const { setSkipAppLock } = useBiometric();
+    const { showToast } = useToast();
+
+    const prepareImage = async (image: Awaited<ReturnType<typeof openCamera>>) => {
+        if (name !== 'shop_photo') return image;
+        if (!timestampLocation) {
+            throw new Error('Shop location is unavailable. Please complete the business location details first.');
+        }
+        const path: string = await ImageTimestamp.addTimestampWithLocation(
+            image.path, timestampLocation.latitude, timestampLocation.longitude,
+        );
+        const file = await ReactNativeBlobUtil.fs.stat(path.replace(/^file:\/\//, ''));
+        return { ...image, path, mime: 'image/jpeg', filename: path.split('/').pop(), size: Number(file.size) };
+    };
 
     const Fields: Record<string, any> = Formfields;
     const FieldName = parent ? Fields[parent][name] : Fields[name];
@@ -93,37 +111,17 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
 
     const handleCamera = async (
         onChange: (value: any) => void,
-        shopPhotoFiledName?: string,
     ) => {
         try {
             setSkipAppLock(true);
-            const image = await openCamera(shopPhotoFiledName === 'shop_photo');
+            const image = await openCamera();
 
             // user cancelled
             if (!image) {
                 return;
             }
-            let finalImage = { ...image };
+            const finalImage = await prepareImage(image);
 
-            // Check if this component instance is processing 'shop_photo'
-            if (name === 'shop_photo') {
-                try {
-                    // Apply native timestamp onto the image path
-                    const stampedPath = await ImageTimestamp.addTimestamp(
-                        image.path,
-                    );
-
-                    // Update the path variables inside the image object
-                    finalImage.path = stampedPath;
-                } catch (timestampError) {
-                    console.log(
-                        'Failed to apply timestamp, fallback to raw image:',
-                        timestampError,
-                    );
-                    // Fallback to original image if native module throws an unexpected error
-                    finalImage = image;
-                }
-            }
             // replace previous image
             onChange(finalImage);
 
@@ -132,7 +130,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
 
             setShowPreviewModal(false);
         } catch (error) {
-            console.log(error);
+            showToast('error', error instanceof Error ? error.message : 'Unable to prepare the image. Please try again.');
         } finally {
             setSkipAppLock(false);
         }
@@ -156,7 +154,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
 
             setShowPreviewModal(false);
         } catch (error) {
-            console.log(error);
+            showToast('error', error instanceof Error ? error.message : 'Unable to prepare the image. Please try again.');
         } finally {
             setSkipAppLock(false);
         }
@@ -210,7 +208,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                                 return;
                                             }
                                             if (name === 'shop_photo') {
-                                                handleCamera(onChange, name);
+                                                handleCamera(onChange);
                                             } else {
                                                 onModalOpen('upload');
                                             }
