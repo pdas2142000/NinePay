@@ -10,10 +10,7 @@ import {
 } from '../model/addMoneyOnline.model';
 import { OnlineAddMoneySchema } from '../schema/add-money-online.schema';
 import { useUrbanrupeeInitial } from '../api/addMoneyOnline.query';
-import {
-    MethordData,
-    QUICK_AMOUNTS,
-} from '../helper/addMoneyOnline.helper';
+import { MethordData, QUICK_AMOUNTS } from '../helper/addMoneyOnline.helper';
 import { navigate } from '@navigation/navigationService';
 
 /**Context */
@@ -86,10 +83,12 @@ const useAddMoneyOnlineViewModel = () => {
                         });
                     }
                 },
-                onError: (error) => {
+                onError: (error: any) => {
                     showToast(
                         'error',
-                        error?.message ??
+                        error?.fields?.amount ??
+                            error?.message ??
+                            error?.error ??
                             'Something went wrong. Please try again',
                     );
                 },

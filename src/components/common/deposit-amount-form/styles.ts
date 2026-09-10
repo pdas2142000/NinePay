@@ -41,7 +41,11 @@ export const DepositAmountFormStyles = StyleSheet.create({
         color: colors.np_text,
         fontFamily: fonts.Font_600,
         fontSize: ms(27),
+        minWidth: 0,
+        paddingVertical: ms(12),
+        fontVariant: ['tabular-nums'],
     },
+    np_input_large_amount: { fontSize: ms(22) },
     np_error: {
         borderColor: colors.np_error + '80',
         borderStyle: 'dashed',

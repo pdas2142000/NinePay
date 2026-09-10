@@ -15,11 +15,6 @@ export const WithdrawMoneyOfflineSchema = yup.object().shape({
             'min-amount',
             fields.amount.errors.min,
             (value) => !value || Number(value) >= fields.amount.validation.min,
-        )
-        .test(
-            'max-amount',
-            fields.amount.errors.max,
-            (value) => !value || Number(value) <= fields.amount.validation.max,
         ),
     bankDetailsId: yup.string().required(fields.select_bank.errors.required),
     note: yup

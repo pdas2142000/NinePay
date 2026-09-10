@@ -48,14 +48,17 @@ const sanitizeAmount = (value: string, allowDecimal: boolean) => {
     return sanitized.includes('.') ? `${integer}.${decimal}` : integer;
 };
 
-const formatAmount = (value: string) => {
+/** Format the display only; keep the form value free of commas. */
+export const formatDepositAmount = (value: string) => {
     if (!value) return '';
-
-    const [integer, decimal] = value.split('.');
-    const formattedInteger = Number(integer || 0).toLocaleString('en-IN');
-    return decimal === undefined
-        ? formattedInteger
-        : `${formattedInteger}.${decimal}`;
+    const [integer, decimal] = value.replace(/,/g, '').split('.');
+    const digits = (integer || '0').replace(/^0+(?=\d)/, '');
+    const lastThree = digits.slice(-3);
+    const prefix = digits.slice(0, -3);
+    const grouped = prefix
+        ? `${prefix.replace(/\B(?=(\d{2})+(?!\d))/g, ',')},${lastThree}`
+        : lastThree;
+    return decimal === undefined ? grouped : `${grouped}.${decimal}`;
 };
 
 const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
@@ -74,20 +77,7 @@ const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
     embedded = false,
     style,
 }) => {
-    // const resolvedLabel =
-    //     typeof label === 'string'
-    //         ? label
-    //         : label === true
-    //         ? 'Enter Amount'
-    //         : null;
-
-    // const resolvedQuickChoiceLabel =
-    //     typeof quickChoiceLabel === 'string'
-    //         ? quickChoiceLabel
-    //         : quickChoiceLabel === true
-    //         ? 'Quick Choice'
-    //         : null;
-
+    const displayValue = formatDepositAmount(value);
     return (
         <View
             style={[
@@ -96,9 +86,7 @@ const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
                 style,
             ]}
         >
-            {/* {resolvedLabel ? (
-                <Text style={styles.np_label}>{resolvedLabel}</Text>
-            ) : null} */}
+          
             <View
                 style={[styles.np_amount_wrapper, hasError && styles.np_error]}
             >
@@ -108,15 +96,14 @@ const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
                 />
                 <TextInput
                     keyboardType={allowDecimal ? 'decimal-pad' : 'number-pad'}
-                    value={formatAmount(value)}
+                    value={displayValue}
                     placeholder="0"
                     placeholderTextColor={colors.np_text + '80'}
                     selectionColor={colors.np_primary}
-                    scrollEnabled={false}
+                    scrollEnabled
                     multiline={false}
-                    maxLength={10}
                     editable={editable}
-                    style={styles.np_input}
+                    style={[styles.np_input, displayValue.length > 12 && styles.np_input_large_amount]}
                     onBlur={onBlur}
                     onChangeText={(text) =>
                         onChangeText(sanitizeAmount(text, allowDecimal))
@@ -148,7 +135,7 @@ const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
                                 onPress={() => onQuickAmountSelect(item)}
                             >
                                 <Text style={styles.np_quick_amount_text}>
-                                    {item.amount}
+                                                {formatDepositAmount(String(item.amount))}
                                 </Text>
                             </Pressable>
                         ))}

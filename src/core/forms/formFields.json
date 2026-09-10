@@ -526,13 +526,11 @@
             "label": "Amount",
             "placeholder": "Enter amount",
             "validation": {
-                "min": 10,
-                "max": 100000
+                "min": 1
             },
             "errors": {
                 "required": "Please enter the amount",
-                "min": "Amount must be at least ₹10",
-                "max": "Amount cannot exceed ₹1,00,000",
+                "min": "Amount must be at least ₹1",
                 "valid": "Amount must contain only numbers"
             }
         },
@@ -600,13 +598,11 @@
             "label": "Amount",
             "placeholder": "Enter amount",
             "validation": {
-                "min": 10,
-                "max": 100000
+                "min": 1
             },
             "errors": {
                 "required": "Please enter the amount",
-                "min": "Amount must be at least ₹10",
-                "max": "Amount cannot exceed ₹1,00,000",
+                "min": "Amount must be at least ₹1",
                 "valid": "Amount must contain only numbers"
             }
         },
