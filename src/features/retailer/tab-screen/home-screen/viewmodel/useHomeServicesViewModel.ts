@@ -8,6 +8,7 @@ import { resolveHomeServices } from '../helper/serviceFallback';
 const useHomeServicesViewModel = (catalog: ServiceDisplay[], isError = false) =>
     useMemo(() => {
         const services = resolveHomeServices(catalog, isError);
+        console.log('services', services);
         const aepsService = services.find((service) =>
             ['AEPSS', 'AEPS'].includes(service.serviceCode),
         );

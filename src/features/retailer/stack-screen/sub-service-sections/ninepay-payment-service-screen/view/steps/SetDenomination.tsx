@@ -1,6 +1,9 @@
 import React from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 import SectionHeader from '@comp/section-header';
+import { SectionHeaderStyles as headerStyles } from '@comp/section-header/styles';
+import TrashIcon from '@svgs/trash.svg';
+import { colors, IconProps } from '@theme';
 import Button from '@comp/button';
 import DepositAmountForm from '@comp/deposit-amount-form';
 import useSetDenominationViewModel from '../../viewmodel/useSetDenominationViewModel';
@@ -11,7 +14,12 @@ const SetDenomination: React.FC = () => {
         items,
         depositAmount,
         setDepositAmount,
-        totalDenominationAmount,
+        formattedDepositAmount,
+        hasValidDeposit,
+        canContinue,
+        isOverAmount,
+        validationTitle,
+        validationMessage,
         totalNotesCount,
         formattedTotalAmount,
         handleIncrement,
@@ -30,14 +38,37 @@ const SetDenomination: React.FC = () => {
             <DepositAmountForm
                 value={depositAmount}
                 onChangeText={setDepositAmount}
+                hasError={depositAmount.length > 0 && !hasValidDeposit}
+                errorText={depositAmount.length > 0 && !hasValidDeposit
+                    ? 'Enter a valid amount greater than zero.' : undefined}
             />
 
             <SectionHeader
                 title="Add Denomination"
-                subtitle="Enter the number of notes and coins"
-            />
+                subtitle={hasValidDeposit
+                    ? 'Enter the number of notes and coins'
+                    : 'Enter a deposit amount first to add denominations'}
+            >
+                {hasValidDeposit && totalNotesCount > 0 ? (
+                    <Pressable
+                        onPress={handleClearAll}
+                        style={headerStyles.action}
+                        accessibilityRole="button"
+                        accessibilityLabel="Clear all denominations"
+                        hitSlop={8}
+                    >
+                        <TrashIcon {...IconProps(13)} fill={colors.np_primary} />
+                        <Text style={[headerStyles.actionText, styles.np_clear_deno_text]}>
+                            Clear Deno
+                        </Text>
+                    </Pressable>
+                ) : null}
+            </SectionHeader>
 
-            <View style={styles.np_denomination_card}>
+            <View style={[
+                styles.np_denomination_card,
+                !hasValidDeposit && styles.np_denomination_inactive,
+            ]}>
                 {/* 3 Columns Header */}
                 <View style={styles.np_denomination_header_row}>
                     <View style={styles.np_col_denomination}>
@@ -97,7 +128,8 @@ const SetDenomination: React.FC = () => {
                             >
                                 <Pressable
                                     onPress={() => handleDecrement(item.value)}
-                                    disabled={item.count === 0}
+                                    disabled={!hasValidDeposit || item.count === 0}
+                                    accessibilityState={{ disabled: !hasValidDeposit || item.count === 0 }}
                                     style={[
                                         styles.np_counter_btn,
                                         item.count === 0 &&
@@ -117,6 +149,8 @@ const SetDenomination: React.FC = () => {
                                 </Pressable>
 
                                 <TextInput
+                                    editable={hasValidDeposit}
+                                    accessibilityState={{ disabled: !hasValidDeposit }}
                                     style={styles.np_counter_input}
                                     keyboardType="number-pad"
                                     placeholder="0"
@@ -130,6 +164,8 @@ const SetDenomination: React.FC = () => {
 
                                 <Pressable
                                     onPress={() => handleIncrement(item.value)}
+                                    disabled={!hasValidDeposit}
+                                    accessibilityState={{ disabled: !hasValidDeposit }}
                                     style={styles.np_counter_btn}
                                     hitSlop={{
                                         top: 6,
@@ -173,17 +209,40 @@ const SetDenomination: React.FC = () => {
                 </View>
             </View>
 
-            <Button
-                title="Clear All"
-                onPress={handleClearAll}
-                disabled={totalNotesCount === 0}
-                topMargin={12}
-            />
+            {depositAmount.trim().length > 0 ? (
+                <View
+                    style={[
+                        styles.np_match_card,
+                        canContinue && styles.np_match_success,
+                        isOverAmount && styles.np_match_error,
+                    ]}
+                    accessibilityLiveRegion="polite"
+                >
+                    <View style={styles.np_match_row}>
+                        <View style={styles.np_match_column}>
+                            <Text style={styles.np_match_label}>Deposit amount</Text>
+                            <Text style={styles.np_match_value}>{formattedDepositAmount}</Text>
+                        </View>
+                        <View style={styles.np_match_column}>
+                            <Text style={styles.np_match_label}>Denomination total</Text>
+                            <Text style={styles.np_match_value}>{formattedTotalAmount}</Text>
+                        </View>
+                    </View>
+                    <Text style={[
+                        styles.np_match_title,
+                        canContinue && styles.np_match_success_text,
+                        isOverAmount && styles.np_match_error_text,
+                    ]}>
+                        {canContinue ? '✓ ' : isOverAmount ? '! ' : ''}{validationTitle}
+                    </Text>
+                    <Text style={styles.np_match_message}>{validationMessage}</Text>
+                </View>
+            ) : null}
 
             <Button
                 title="Continue"
                 onPress={onContinue}
-                disabled={totalDenominationAmount <= 0}
+                disabled={!canContinue}
                 topMargin={12}
             />
         </View>

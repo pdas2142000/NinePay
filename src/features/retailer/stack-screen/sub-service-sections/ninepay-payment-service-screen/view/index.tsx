@@ -9,6 +9,8 @@ import { IconProps } from '@theme';
 import useNinepayPaymentServiceViewModel from '../viewmodel/useNinepayPaymentServiceViewModel';
 import { NinepayPaymentServiceScreenStyles as styles } from './styles';
 import SetDenomination from './steps/SetDenomination';
+import Review from './steps/Review';
+import Verification from './steps/Verification';
 
 const NinepayPaymentServiceScreen: React.FC = () => {
     const {
@@ -85,7 +87,10 @@ const NinepayPaymentServiceScreen: React.FC = () => {
                         </View>
                     }
                 />
-                {step === 1 ? <EmployeeDetails /> : <SetDenomination />}
+                {step === 1 && <EmployeeDetails />}
+                {step === 2 && <SetDenomination />}
+                {step === 3 && <Review />}
+                {step === 4 && <Verification />}
             </ContentLayout>
 
             <ActionModal

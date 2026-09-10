@@ -45,7 +45,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ route }) => {
     useFocusEffect(
         useCallback(() => {
             if (
-                (type !== 'register' && type !== 'help-center') ||
+                (type !== 'register' && type !== 'help-center' && type !== 'payment-service') ||
                 !onNavigate
             ) {
                 return;

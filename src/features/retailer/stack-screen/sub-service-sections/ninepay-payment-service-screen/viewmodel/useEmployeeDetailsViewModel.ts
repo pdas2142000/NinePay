@@ -21,6 +21,10 @@ const useEmployeeDetailsViewModel = () => {
             identifier: employeeIdentifier.trim(),
             name: 'Rohit Kumar',
             employeeId: 'EMP1023',
+            phoneNumber: '+91 98765 43210',
+            role: 'Cash Collection Executive',
+            department: 'Operations',
+            branch: 'Kolkata - Main Branch',
         });
         showToast('info', 'Sample employee details loaded.');
     });

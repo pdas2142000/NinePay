@@ -156,11 +156,11 @@ const usePaymentStatusViewModel = () => {
               },
               {
                   label: 'Status',
-                  value: bbpsPaymentResponse.responseReason || 'Successful',
+                  value: bbpsPaymentResponse.status || '--',
               },
               {
                   label: 'Transaction ID',
-                  value: bbpsPaymentResponse?.transactionRef ??  '--',
+                  value: bbpsPaymentResponse?.transactionRef ?? '--',
                   isCopy: true,
                   handleCopy: copyValue,
               },
