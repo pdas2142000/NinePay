@@ -8,6 +8,10 @@ export interface LoginFormValues {
     userId: string;
     password: string;
 }
+export interface LoginRequest {
+    username: string;
+    password: string;
+}
 export interface ResendFormValues {
     username: string;
     session: string;

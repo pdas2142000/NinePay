@@ -10,8 +10,9 @@ import { OtpFormValues } from '../otp-screen/model/otp.model';
  * Listens for a consented SMS and writes its six-digit code into the OTP form.
  * The listener is removed automatically when the screen using this hook closes.
  */
-const useOtpAutoFill = (setValue: UseFormSetValue<OtpFormValues>) => {
+const useOtpAutoFill = (setValue: UseFormSetValue<OtpFormValues>, enabled = true) => {
     useEffect(() => {
+        if (!enabled) return;
         const stopListening = startSmsHandling((event) => {
             const sms = event?.sms ?? '';
             const otp = retrieveVerificationCode(sms.replace(/\s/g, ''), 6);
@@ -22,7 +23,7 @@ const useOtpAutoFill = (setValue: UseFormSetValue<OtpFormValues>) => {
         });
 
         return stopListening;
-    }, [setValue]);
+    }, [setValue, enabled]);
 };
 
 export default useOtpAutoFill;

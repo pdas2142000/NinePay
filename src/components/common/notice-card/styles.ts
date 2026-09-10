@@ -44,7 +44,7 @@ export const NoticeCardStyles = StyleSheet.create({
         color: colors.np_primary_dark,
         fontFamily: fonts.Font_600,
         fontSize: ms(12),
-        textTransform: 'uppercase',
+        // textTransform: 'uppercase',
     },
     description: {
         marginTop: ms(3),

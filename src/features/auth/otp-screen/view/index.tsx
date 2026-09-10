@@ -21,6 +21,8 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
     isFourcedPassword,
     isForgotPassword,
     isOtpLoading,
+    receivedOtp,
+    externalSmsConsent,
 }) => {
     /**OTP ViewModel*/
     const {
@@ -33,6 +35,8 @@ const OtpScreen: React.FC<OtpScreenProps> = ({
         isPending,
         isResendPending,
     } = useOtpViewModel({
+        receivedOtp,
+        externalSmsConsent,
         isForgotPassword,
     });
 

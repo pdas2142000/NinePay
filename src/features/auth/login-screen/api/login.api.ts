@@ -1,9 +1,9 @@
 import { makeRequest } from '@core/network/makeRequest';
-import { LoginFormValues, LoginResponseType } from '../model/login.model';
+import { LoginRequest, LoginResponseType } from '../model/login.model';
 
 /** Authenticates a user with their login credentials. */
 export const loginUser = async (
-    data: LoginFormValues,
+    data: LoginRequest,
 ): Promise<LoginResponseType> => {
     return makeRequest<LoginResponseType>({
         service: 'onboard',

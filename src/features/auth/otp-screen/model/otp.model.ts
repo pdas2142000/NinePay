@@ -1,5 +1,7 @@
 /**-----------------------------------Type----------------------------------- */
 export interface OtpScreenProps {
+    receivedOtp?: string;
+    externalSmsConsent?: boolean;
     isFourcedPassword?: boolean;
     isForgotPassword?: boolean;
     isOtpLoading?: boolean;

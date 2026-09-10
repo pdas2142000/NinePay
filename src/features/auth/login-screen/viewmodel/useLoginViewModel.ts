@@ -1,5 +1,5 @@
 /**React Imports */
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 
 /** Library*/
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -10,9 +10,11 @@ import { LoginSchema } from '../schema/login.schema';
 import { navigate } from '@navigation/navigationService';
 import { LoginFormValues } from '../model/login.model';
 import { useLoginUserQuery } from '../api/login.query';
+import useLoginOtpConsent from './useLoginOtpConsent';
 
 /**Context */
 import { useAuthOtp } from '@store/auth-otp/authOtp.selector';
+import { useAuth } from '@store/auth-session/authSession.selector';
 import { useToast } from '@store/toast/toast.selector';
 
 /**
@@ -23,7 +25,10 @@ const useLoginViewModel = () => {
     const [otpModal, setOtpModal] = useState<boolean>(false); // otp modal state
     const [isFourcedPassword, setIsFourcedPassword] = useState<boolean>(false);
     const { showToast } = useToast();
-    const { setAuthData } = useAuthOtp();
+    const { setAuthData, clearAuthData } = useAuthOtp();
+    const { login } = useAuth();
+    const submitting = useRef(false);
+    const { receivedOtp, startConsent, stopConsent } = useLoginOtpConsent();
 
     /**
      * Form hook
@@ -44,45 +49,64 @@ const useLoginViewModel = () => {
      * Handle form submit
      */
     const onSubmit = async (data: LoginFormValues) => {
-        const payload: any = {
-            username: data.userId.toUpperCase(),
+        if (submitting.current || otpModal) return;
+        submitting.current = true;
+        setOtpModal(false);
+        setIsFourcedPassword(false);
+        clearAuthData();
+        startConsent();
+        const payload = {
+            username: data.userId.trim().toUpperCase(),
             password: data.password,
         };
-        if (!data.password.startsWith('Nine@')) {
-            setTimeout(() => setOtpModal(true), 500);
-        }
         mutate(payload, {
             onSuccess: async (res) => {
-                setAuthData({
-                    username: res?.username,
-                    sessionId: res?.session,
-                    phoneNumber: res?.username,
-                    password: data?.password,
-                    resendTime: res?.resendCooldownSeconds,
-                });
-                /** Directs users to password change only when the server requires it. */
-                const forcedPassword = res?.status === 'FORCE_PASSWORD_CHANGE';
-
-                setIsFourcedPassword(forcedPassword);
-                showToast(
-                    'success',
-                    forcedPassword
-                        ? 'Password change required. Please change your password.'
-                        : 'Login successful. Please proceed to OTP verification.',
-                );
-                if (forcedPassword) {
-                    navigate('ChangePasswordScreen', {
-                        isFourcedPassword: forcedPassword,
-                    });
+                try {
+                    const forcedPassword = res?.status === 'FORCE_PASSWORD_CHANGE';
+                    if (forcedPassword || res?.session) {
+                        if (!res?.session || !res?.username) {
+                            stopConsent();
+                            showToast('error', 'Login session was not received. Please try again.');
+                            return;
+                        }
+                        setAuthData({
+                            username: res.username,
+                            sessionId: res.session,
+                            phoneNumber: res.username,
+                            password: data.password,
+                            resendTime: res.resendCooldownSeconds ?? 60,
+                        });
+                        setIsFourcedPassword(forcedPassword);
+                        if (forcedPassword) {
+                            stopConsent();
+                            navigate('ChangePasswordScreen', { isFourcedPassword: true });
+                        } else {
+                            setOtpModal(true);
+                            showToast('success', 'Enter the OTP sent to your registered mobile number.');
+                        }
+                        return;
+                    }
+                    if (res?.accessToken) {
+                        stopConsent();
+                        await login({ token: res.accessToken, user: res });
+                        clearAuthData();
+                        return;
+                    }
+                    stopConsent();
+                    showToast('error', 'Login response did not include an OTP session or login token. Please try again.');
+                } catch {
+                    stopConsent();
+                    showToast('error', 'Unable to complete login. Please try again.');
+                } finally {
+                    submitting.current = false;
                 }
             },
             onError: (error) => {
-                setTimeout(() => setOtpModal(false), 1000);
-                showToast(
-                    'error',
-                    error?.message ??
-                        'Login failed. Please check your credentials.',
-                );
+                stopConsent();
+                submitting.current = false;
+                setOtpModal(false);
+                clearAuthData();
+                showToast('error', error?.message ?? 'Login failed. Please check your credentials.');
             },
         });
     };
@@ -98,11 +122,13 @@ const useLoginViewModel = () => {
      * Close otp modal
      */
     const onModalClose = () => {
+        stopConsent();
         setOtpModal(false); // set otp modal state
     };
 
     /** Values consumed by LoginForm to render and operate the login flow. */
     return {
+        receivedOtp,
         /** React Hook Form control used by the login fields. */
         control,
         /** Whether the post-login OTP modal is currently visible. */

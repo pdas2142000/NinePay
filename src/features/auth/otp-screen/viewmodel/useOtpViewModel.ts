@@ -36,7 +36,7 @@ import { ResendFormValues } from '../../login-screen/model/login.model';
  * Handles login OTP verification, resend timing, automatic SMS entry, and
  * device-token registration before completing the authenticated login.
  */
-const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
+const useOtpViewModel = ({ isForgotPassword, receivedOtp, externalSmsConsent }: OtpScreenProps) => {
     const [fcmToken, SetFcmToken] = useState<string>('');
 
     /**
@@ -192,7 +192,10 @@ const useOtpViewModel = ({ isForgotPassword }: OtpScreenProps) => {
     };
 
     /** Automatically fills the OTP when the user consents to reading the SMS. */
-    useOtpAutoFill(setValue);
+    useOtpAutoFill(setValue, !externalSmsConsent);
+    useEffect(() => {
+        if (receivedOtp) setValue('otp', receivedOtp, { shouldValidate: true });
+    }, [receivedOtp, setValue]);
 
     /** Values consumed by OtpScreen for verification, resend, and loading UI. */
     return {

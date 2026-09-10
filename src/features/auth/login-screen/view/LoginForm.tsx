@@ -20,6 +20,7 @@ const LoginForm: React.FC = () => {
     /**Screen business logic from LoginViewModel*/
     const {
         control, // react-hook-form control
+        receivedOtp,
         otpModal, // OTP modal visibility state
         isFourcedPassword, // forced password change flag
         setOtpModal, // update OTP modal state
@@ -76,19 +77,21 @@ const LoginForm: React.FC = () => {
             <ActionModal
                 {...{
                     isModalVisible: otpModal,
-                    setIsModalVisible: setOtpModal,
+                    setIsModalVisible: (visible: boolean) => visible ? setOtpModal(true) : onModalClose(),
                     header: 'Verify OTP',
                     onCloseModal: onModalClose,
                     isModalCenter: false,
                     isShowCloseButton: false,
                 }}
             >
-                <OtpScreen
+                {otpModal && <OtpScreen
                     {...{
                         isFourcedPassword,
+                        receivedOtp,
+                        externalSmsConsent: true,
                         isOtpLoading: isPending,
                     }}
-                />
+                />}
             </ActionModal>
         </View>
     );
