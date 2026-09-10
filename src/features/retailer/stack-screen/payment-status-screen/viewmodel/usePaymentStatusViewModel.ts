@@ -20,7 +20,7 @@ import {
 import { usePaymentStatus } from '../api/paymentStatus.query';
 import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 import { transactionHistoryKeys } from '@features/retailer/shared/api/retailerShared.key';
-import { formatDate, formatWithCommas } from '@utils';
+import { formatDate, formatText, formatWithCommas } from '@utils';
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
@@ -156,7 +156,7 @@ const usePaymentStatusViewModel = () => {
               },
               {
                   label: 'Status',
-                  value: bbpsPaymentResponse.status || '--',
+                  value: bbpsPaymentResponse.status ?? '--',
               },
               {
                   label: 'Transaction ID',
@@ -208,7 +208,10 @@ const usePaymentStatusViewModel = () => {
               },
               {
                   label: 'Status',
-                  value: statusData?.statusMessage ?? '--',
+                  value:
+                      statusData?.pgType === 'URBANRUPEE'
+                          ? formatText(statusData?.transactionPaymentStatus)
+                          : '--',
               },
               {
                   label: 'Payment Mode',

@@ -324,6 +324,8 @@ const AccountInfoRow: React.FC<AccountInfoRowProps> = ({
                                     fontSize:
                                         item.label === 'Amount'
                                             ? ms(15)
+                                            : item.label === 'Transaction ID'
+                                            ? ms(12)
                                             : ms(13),
                                     marginTop:
                                         item.label === 'Amount'

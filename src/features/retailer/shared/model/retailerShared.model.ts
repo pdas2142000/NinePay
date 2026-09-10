@@ -168,6 +168,7 @@ export interface PgTransactionStatusResponse {
     verifiedAt: string;
     createdAt: string;
     updatedAt: string;
+    pgType: string;
 }
 
 export interface KycDocument {
