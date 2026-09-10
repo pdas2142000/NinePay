@@ -5,10 +5,22 @@ import { makeRequest } from '@core/network/makeRequest';
 import type {
     BbpsHistoryFilterData,
     BbpsTransactionHistoryResponse,
+    RechargeHistoryResponse,
 } from '../model/historyDetails.model';
 import { formatDate } from '@utils';
 
 const BBPS_HISTORY_PAGE_SIZE = 10;
+
+export const getRechargeHistory = (
+    userId: string,
+    page: number,
+): Promise<RechargeHistoryResponse> =>
+    makeRequest<RechargeHistoryResponse>({
+        service: 'bbps',
+        method: 'get',
+        url: `/api/v1/users/${encodeURIComponent(userId)}/recharge/history`,
+        params: { page, size: 10 },
+    });
 
 export const getBbpsTransactionHistory = (
     userId: string,

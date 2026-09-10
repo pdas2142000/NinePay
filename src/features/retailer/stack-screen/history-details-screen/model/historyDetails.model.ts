@@ -1,7 +1,34 @@
 import type { BbpsServiceHistoryItem } from '@features/retailer/tab-screen/history-screen/helper';
 
 /** Supported service categories for the shared history details screen. */
-export type HistoryDetailsType = 'AEPS' | 'DMT' | 'BBPS';
+export type HistoryDetailsType = 'AEPS' | 'DMT' | 'BBPS' | 'RECHARGE';
+
+export interface RechargeHistoryItem {
+    transactionId: string;
+    requestId: string;
+    accountNumber: string;
+    amount: number;
+    operatorCode: string;
+    status: string;
+    providerStatus: string | null;
+    providerMessage: string | null;
+    liveId: string | null;
+    responseId: string | null;
+    createdAt: string;
+    updatedAt: string;
+}
+
+export interface RechargeHistoryResponse {
+    content: RechargeHistoryItem[];
+    number: number;
+    size: number;
+    totalElements: number;
+    totalPages: number;
+    numberOfElements: number;
+    first: boolean;
+    last: boolean;
+    empty: boolean;
+}
 
 /** Route data required to render service-specific history details. */
 export interface HistoryDetailsScreenParams {

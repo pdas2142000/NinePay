@@ -1,6 +1,7 @@
 import type { BbpsHistoryFilterData } from '../model/historyDetails.model';
 
 export const historyDetailsKeys = {
+    recharge: (userId: string) => ['recharge_history', userId] as const,
     bbpsTransactions: (
         userId: string,
         search?: string,

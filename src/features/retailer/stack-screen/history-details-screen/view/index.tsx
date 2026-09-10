@@ -17,6 +17,7 @@ import BharatConnectLogo from '@images/bharat-connect/bc_promary.svg';
 import AepsHistoryDetails from './details-content/AepsHistoryDetails';
 import BbpsHistoryDetails from './details-content/BbpsHistoryDetails';
 import DmtHistoryDetails from './details-content/DmtHistoryDetails';
+import RechargeHistoryDetails from './details-content/RechargeHistoryDetails';
 
 /**ViewModel */
 import useHistoryDetailsViewModel from '../viewmodel/useHistoryDetailsViewModel';
@@ -28,6 +29,7 @@ const HistoryDetailsScreen: React.FC = () => {
     const {
         historyType,
         bbpsHistoryData,
+        rechargeHistoryData,
         searchText,
         setSearchText,
         clearSearch,
@@ -48,6 +50,7 @@ const HistoryDetailsScreen: React.FC = () => {
         hasNextPage,
         isFetchingNextPage,
     } = useHistoryDetailsViewModel();
+    const isPaginatedHistory = historyType === 'BBPS' || historyType === 'RECHARGE';
 
     const filterConfig = useMemo(
         () => ({
@@ -83,13 +86,13 @@ const HistoryDetailsScreen: React.FC = () => {
             scrollY={scrollY}
             scrollRef={scrollRef}
             contentStyle={styles.np_content_container}
-            enableRefresh={historyType === 'BBPS'}
+            enableRefresh={isPaginatedHistory}
             refreshing={refreshing}
             onRefresh={onRefresh}
-            onLoadMore={historyType === 'BBPS' ? fetchNextPage : undefined}
-            hasNextPage={historyType === 'BBPS' && hasNextPage}
-            loadingMore={historyType === 'BBPS' && isFetchingNextPage}
-            isScrollWhenLoading={historyType === 'BBPS' && isLoading}
+            onLoadMore={isPaginatedHistory ? fetchNextPage : undefined}
+            hasNextPage={isPaginatedHistory && hasNextPage}
+            loadingMore={isPaginatedHistory && isFetchingNextPage}
+            isScrollWhenLoading={isPaginatedHistory && isLoading}
             headerBottomContent={
                 historyType === 'BBPS' ? (
                     <SearchBar
@@ -117,7 +120,22 @@ const HistoryDetailsScreen: React.FC = () => {
                 ) : undefined
             }
         >
-            {historyType === 'BBPS' ? (
+            {historyType === 'RECHARGE' ? (
+                <DataStateWrapper
+                    isLoading={isLoading}
+                    isError={isError}
+                    isEmpty={!isLoading && !isError && rechargeHistoryData.length === 0}
+                    loadingComponent={<HistoryDetailsSkeleton />}
+                    emptyComponent={
+                        <NotFound
+                            title="No recharge history available."
+                            containerStyle={styles.np_type_placeholder}
+                        />
+                    }
+                >
+                    <RechargeHistoryDetails historyData={rechargeHistoryData} />
+                </DataStateWrapper>
+            ) : historyType === 'BBPS' ? (
                 <DataStateWrapper
                     isLoading={isLoading}
                     isError={isError}

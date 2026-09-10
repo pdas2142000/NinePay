@@ -12,6 +12,7 @@ import { useScrollHandler } from '@hooks';
 /**Icons */
 import AepsIcon from '@svgs/aeps.svg';
 import DmtIcon from '@svgs/dmt.svg';
+import ServiceIcon from '@svgs/service.svg';
 import BCIcon from '@images/bharat-connect/bc_small.svg';
 
 export type HistoryServiceItem = Omit<ServiceRequestType, 'Icon'> & {
@@ -58,6 +59,17 @@ const useHistoryScreenViewModel = () => {
                         historyData: bbpsServiceHistory,
                     }),
                 size: 30,
+            },
+            {
+                id: 4,
+                title: 'Service History',
+                Icon: ServiceIcon,
+                subText: 'View your recharge transaction history.',
+                size: 20,
+                action: () =>
+                    navigate('HistoryDetailsScreen', {
+                        historyType: 'RECHARGE',
+                    }),
             },
         ],
         [],

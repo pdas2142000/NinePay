@@ -6,6 +6,7 @@ import React from 'react';
 import useTrackDetailsViewModel from '../viewmodel/useTrackDetailsViewModel';
 import TrackDetailsSkeleton from './track-details-skeleton/TrackDetailsSkeleton';
 import RechargeDetails from './details-content/RechargeDetails';
+import ServiceRechargeDetails from './details-content/ServiceRechargeDetails';
 import SupportDetails from './details-content/SupportDetails';
 import BillPaymentDetails from './details-content/BillPaymentDetails';
 import ComplaintDetails from './details-content/ComplaintDetails';
@@ -44,6 +45,8 @@ const TrackDetailsScreen: React.FC = () => {
         loadingAttachmentId,
         supportDetailsData,
         rechargeDetailsData,
+        serviceRechargeDetailsData,
+        isServiceRechargeDetails,
         withdrawalDetailsData,
         attachmentData,
         rechargeAttachmentData,
@@ -114,7 +117,13 @@ const TrackDetailsScreen: React.FC = () => {
                         loadingComponent={<TrackDetailsSkeleton />}
                     >
                         <View style={styles.np_content_wrapper}>
-                            {supportDetailsData && (
+                            {isServiceRechargeDetails && serviceRechargeDetailsData && (
+                                <ServiceRechargeDetails
+                                    data={serviceRechargeDetailsData}
+                                    getStatusColor={getStatusColor}
+                                />
+                            )}
+                            {!isServiceRechargeDetails && supportDetailsData && (
                                 <SupportDetails
                                     {...{
                                         supportDetailsData: supportDetailsData,
@@ -123,7 +132,7 @@ const TrackDetailsScreen: React.FC = () => {
                                     }}
                                 />
                             )}
-                            {rechargeDetailsData && (
+                            {!isServiceRechargeDetails && rechargeDetailsData && (
                                 <RechargeDetails
                                     {...{ 
                                         rechargeDetailsData,
@@ -132,7 +141,7 @@ const TrackDetailsScreen: React.FC = () => {
                                     }}
                                 />
                             )}
-                            {withdrawalDetailsData && (
+                            {!isServiceRechargeDetails && withdrawalDetailsData && (
                                 <WithdrawalDetails
                                     withdrawalDetailsData={
                                         withdrawalDetailsData
@@ -141,7 +150,7 @@ const TrackDetailsScreen: React.FC = () => {
                                 />
                             )}
 
-                            {headerType !== 'online' && (
+                            {!isServiceRechargeDetails && headerType !== 'online' && (
                                 <View style={styles.np_info_container}>
                                     <SectionHeader
                                         title="Attachments"

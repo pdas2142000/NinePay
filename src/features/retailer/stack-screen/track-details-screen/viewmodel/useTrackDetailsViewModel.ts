@@ -13,6 +13,7 @@ import {
     useAirpaySingleStatus,
     useAttachment,
     useRechargeDetails,
+    useServiceRechargeDetails,
     useSupportTicketDetails,
     useWithdrawalDetails,
 } from '../api/trackDetails.query';
@@ -20,6 +21,7 @@ import { formatFileSize, getStatusColor } from '@utils';
 import { navigate } from '@navigation/navigationService';
 import { trackRequestSingleKeys } from '@features/retailer/shared/api/retailerShared.key';
 import { trackRequestKeys } from '../../track-request-screen/api/trackRequest.key';
+import { historyDetailsKeys } from '../../history-details-screen/api/historyDetails.key';
 
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
@@ -51,6 +53,8 @@ const useTrackDetailsViewModel = () => {
     const isComplaintDetails = type === 'COMPLAINT' && !!complaintData;
     const navigation = useNavigation<any>();
     const { userId } = useAuth();
+    const isServiceRechargeDetails = type === 'RECHARGE_HISTORY';
+    const serviceRechargeQuery = useServiceRechargeDetails(userId, id, type);
 
     const [showModal, setShowModal] = useState<boolean>(false);
     const [selectedAttachment, setSelectedAttachment] =
@@ -110,7 +114,9 @@ const useTrackDetailsViewModel = () => {
     } = useAirpaySingleStatus({ userId, orderId: id, headerType });
 
     const detailsResult =
-        type === 'SUPPORT'
+        isServiceRechargeDetails
+            ? [serviceRechargeQuery.isSuccess, serviceRechargeQuery.isFetchedAfterMount, serviceRechargeQuery.dataUpdatedAt] as const
+            : type === 'SUPPORT'
             ? [supportSuccess, supportFetched, supportUpdatedAt] as const
             : type === 'WITHDRAWAL'
             ? [withdrawalSuccess, withdrawalFetched, withdrawalUpdatedAt] as const
@@ -125,7 +131,9 @@ const useTrackDetailsViewModel = () => {
     useEffect(() => {
         if (!userId || !detailsSuccess || !detailsFetched || !detailsUpdatedAt) return;
 
-        if (type === 'SUPPORT') {
+        if (type === 'RECHARGE_HISTORY') {
+            invalidate(historyDetailsKeys.recharge(userId));
+        } else if (type === 'SUPPORT') {
             invalidate(trackRequestSingleKeys.supportBase(userId));
         } else if (type === 'RECHARGE') {
             invalidate(
@@ -244,7 +252,9 @@ const useTrackDetailsViewModel = () => {
 
     /** Type data menupulation*/
     const refetch =
-        type === 'WITHDRAWAL'
+        isServiceRechargeDetails
+            ? serviceRechargeQuery.refetch
+            : type === 'WITHDRAWAL'
             ? withdrawalRefetch
             : type === 'RECHARGE'
             ? headerType === 'online'
@@ -253,7 +263,9 @@ const useTrackDetailsViewModel = () => {
             : supportRefetch;
 
     const isLoading =
-        type === 'WITHDRAWAL'
+        isServiceRechargeDetails
+            ? serviceRechargeQuery.isLoading
+            : type === 'WITHDRAWAL'
             ? withdrawalLoading
             : type === 'RECHARGE'
             ? headerType === 'online'
@@ -262,7 +274,9 @@ const useTrackDetailsViewModel = () => {
             : supportLoading;
 
     const isError =
-        type === 'WITHDRAWAL'
+        isServiceRechargeDetails
+            ? serviceRechargeQuery.isError
+            : type === 'WITHDRAWAL'
             ? withdrawalError
             : type === 'RECHARGE'
             ? headerType === 'online'
@@ -298,6 +312,8 @@ const useTrackDetailsViewModel = () => {
     };
 
     return {
+        isServiceRechargeDetails,
+        serviceRechargeDetailsData: serviceRechargeQuery.data,
         scrollY,
         onScroll,
         scrollRef,

@@ -12,7 +12,7 @@ export type TrackDetailsRouteProp = RouteProp<
         TrackDetailsScreen: {
             id: string;
             ref?: string;
-            type: RequestTabType | 'BBPS_HISTORY' | 'COMPLAINT';
+            type: RequestTabType | 'BBPS_HISTORY' | 'RECHARGE_HISTORY' | 'COMPLAINT';
             backToProfile?: boolean;
             headerType?: string;
             billPaymentData?: BbpsServiceHistoryItem | BbpsTransactionDetails;
