@@ -34,6 +34,7 @@ const useHistoryScreenViewModel = () => {
                 action: () =>
                     navigate('HistoryDetailsScreen', {
                         historyType: 'AEPS',
+                        screenName: 'AEPS History',
                     }),
                 size: 20,
             },
@@ -45,6 +46,7 @@ const useHistoryScreenViewModel = () => {
                 action: () =>
                     navigate('HistoryDetailsScreen', {
                         historyType: 'DMT',
+                        screenName: 'DMT History',
                     }),
                 size: 20,
             },
@@ -57,6 +59,7 @@ const useHistoryScreenViewModel = () => {
                     navigate('HistoryDetailsScreen', {
                         historyType: 'BBPS',
                         historyData: bbpsServiceHistory,
+                        screenName: 'Bill Payments History',
                     }),
                 size: 30,
             },
@@ -69,6 +72,7 @@ const useHistoryScreenViewModel = () => {
                 action: () =>
                     navigate('HistoryDetailsScreen', {
                         historyType: 'RECHARGE',
+                        screenName: 'Service History',
                     }),
             },
         ],

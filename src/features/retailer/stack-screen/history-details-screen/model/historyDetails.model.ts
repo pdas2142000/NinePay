@@ -34,6 +34,7 @@ export interface RechargeHistoryResponse {
 export interface HistoryDetailsScreenParams {
     historyType: HistoryDetailsType;
     historyData?: BbpsServiceHistoryItem[];
+    screenName: string;
 }
 
 export interface BbpsHistoryDetailsProps {

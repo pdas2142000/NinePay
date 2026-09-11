@@ -49,8 +49,10 @@ const HistoryDetailsScreen: React.FC = () => {
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
+        screenName,
     } = useHistoryDetailsViewModel();
-    const isPaginatedHistory = historyType === 'BBPS' || historyType === 'RECHARGE';
+    const isPaginatedHistory =
+        historyType === 'BBPS' || historyType === 'RECHARGE';
 
     const filterConfig = useMemo(
         () => ({
@@ -80,7 +82,7 @@ const HistoryDetailsScreen: React.FC = () => {
 
     return (
         <ContentLayout
-            screenName="History Details"
+            screenName={screenName}
             isScreenBack
             onScroll={onScroll}
             scrollY={scrollY}
@@ -124,7 +126,11 @@ const HistoryDetailsScreen: React.FC = () => {
                 <DataStateWrapper
                     isLoading={isLoading}
                     isError={isError}
-                    isEmpty={!isLoading && !isError && rechargeHistoryData.length === 0}
+                    isEmpty={
+                        !isLoading &&
+                        !isError &&
+                        rechargeHistoryData.length === 0
+                    }
                     loadingComponent={<HistoryDetailsSkeleton />}
                     emptyComponent={
                         <NotFound

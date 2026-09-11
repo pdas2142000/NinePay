@@ -30,7 +30,7 @@ import { useGetSingleDocument } from '@features/retailer/stack-screen/account-de
 const HomeHeader: React.FC = () => {
     const insets = useSafeAreaInsets();
     const { extractUserData, userId } = useAuth();
-    const firstName = extractUserData()?.name?.trim().split(/\s+/)[0] || '';
+    const Name = extractUserData()?.name;
 
     const { data: userKycDetails, isLoading: kycLoading } =
         useUserKycDetails(userId);
@@ -78,7 +78,7 @@ const HomeHeader: React.FC = () => {
                 <View style={styles.np_greeting_box}>
                     <Text style={styles.np_greeting_label}>WELCOME BACK</Text>
                     <Text style={styles.np_header_name} numberOfLines={1}>
-                        {firstName || 'NinePay User'}
+                        {Name || 'NinePay User'}
                     </Text>
                 </View>
             </Pressable>

@@ -31,7 +31,7 @@ const useHistoryDetailsViewModel = () => {
     // does not trigger a request until the user presses Submit.
     const [filterData, setFilterData] =
         useState<BbpsHistoryFilterData>(defaultFilterData);
-    const { historyType } = useRoute<HistoryDetailsRoute>().params;
+    const { historyType,screenName } = useRoute<HistoryDetailsRoute>().params;
     const { userId } = useAuth();
 
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -91,6 +91,7 @@ const useHistoryDetailsViewModel = () => {
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
+        screenName,
     };
 };
 
