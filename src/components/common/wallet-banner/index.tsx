@@ -95,7 +95,7 @@ const WalletBanner: React.FC<WalletBannerProps> = ({
                             adjustsFontSizeToFit
                             minimumFontScale={0.65}
                         >
-                            {isBalanceVisible
+                            {!isBalanceVisible
                                 ? Number(
                                       walletDetails?.payInTotalBalance ?? 0,
                                   ).toLocaleString('en-IN')
@@ -126,7 +126,12 @@ const WalletBanner: React.FC<WalletBannerProps> = ({
                                         color={colors.np_green_light}
                                     />
                                 )}
-                                <Text style={styles.np_available_text}>
+                                <Text
+                                    style={[
+                                        styles.np_available_text,
+                                        isWalletBlocked && styles.np_blocked_text,
+                                    ]}
+                                >
                                     {isWalletBlocked
                                         ? 'Wallet blocked'
                                         : 'Active'}

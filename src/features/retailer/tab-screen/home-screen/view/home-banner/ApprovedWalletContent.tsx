@@ -132,7 +132,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                             adjustsFontSizeToFit
                             minimumFontScale={0.65}
                         >
-                            {showAmount
+                            {!showAmount
                                 ? Number(
                                       walletDetails?.payInTotalBalance ?? 0,
                                   ).toLocaleString('en-IN')
@@ -144,10 +144,10 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                             onPress={toggleAmount}
                             accessibilityRole="button"
                             accessibilityLabel={
-                                showAmount ? 'Hide balance' : 'Show balance'
+                                !showAmount ? 'Hide balance' : 'Show balance'
                             }
                         >
-                            {showAmount ? (
+                            {!showAmount ? (
                                 <ViewSlashIcon
                                     {...IconProps(16)}
                                     fill={colors.np_white}
@@ -181,7 +181,10 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                 translateY={shouldAnimate ? 12 : 0}
                 opacityValue={1}
                 initialScale={shouldAnimate ? 0.97 : 1}
-                style={styles.np_footer_action}
+                style={[
+                    styles.np_footer_action,
+                    isWalletBlocked && styles.np_blocked_footer,
+                ]}
             >
                 {isWalletBlocked ? (
                     <WalletBlockedNotice />

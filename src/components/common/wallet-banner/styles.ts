@@ -144,6 +144,9 @@ export const WalletBannerStyles = StyleSheet.create({
         color: '#A7F3D0',
         fontSize: ms(12),
     },
+    np_blocked_text: {
+        color: '#FECDD3',
+    },
     np_info_text: {
         marginLeft: ms(6),
         fontFamily: fonts.Font_500,

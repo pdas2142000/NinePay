@@ -206,6 +206,9 @@ export const HomeBannerStyles = StyleSheet.create({
     np_footer_action: {
         marginBottom: ms(13),
     },
+    np_blocked_footer: {
+        marginTop: ms(16),
+    },
     np_footer_row: {
         flexDirection: 'row',
         alignItems: 'center',

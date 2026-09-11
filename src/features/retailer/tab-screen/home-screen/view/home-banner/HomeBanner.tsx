@@ -32,6 +32,9 @@ const HomeBanner: React.FC = () => {
     } = useHomeBannerViewModel([]);
 
     const isWalletBanner = BannerImage[currentIndex].id === 1;
+    const isWalletBlocked =
+        walletDetails?.walletUserStatus === 'APPROVED' &&
+        walletDetails?.payInWalletStatus === 'INACTIVE';
 
     const bannerPanResponder = useMemo(
         () =>
@@ -55,7 +58,10 @@ const HomeBanner: React.FC = () => {
 
     return (
         <View
-            style={[styles.np_container, { height: ms(238) + insets.top }]}
+            style={[
+                styles.np_container,
+                { height: ms(isWalletBlocked ? 254 : 238) + insets.top },
+            ]}
             {...bannerPanResponder.panHandlers}
         >
             <Animated.View style={[StyleSheet.absoluteFill, fadeAnimatedStyle]}>
