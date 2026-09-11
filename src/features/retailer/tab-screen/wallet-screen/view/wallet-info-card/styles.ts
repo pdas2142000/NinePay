@@ -8,6 +8,12 @@ export const WalletInfoCardStyle = StyleSheet.create({
     np_wallet_card_container: {
         marginTop: 0,
     },
+    np_blocked_notice: {
+        marginTop: ms(16),
+    },
+    np_action_disabled: {
+        opacity: 0.45,
+    },
     np_wallet_title_box: {
         gap: ms(5),
         marginBottom: ms(2),

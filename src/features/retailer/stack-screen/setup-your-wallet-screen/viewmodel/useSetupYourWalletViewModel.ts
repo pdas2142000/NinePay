@@ -55,8 +55,7 @@ const getApiErrorMessage = (error: unknown): string | undefined => {
 const useSetupYourWalletViewModel = () => {
     const [walletData, setWalletData] = useState<ReviewWalletItem[]>();
     const [isWalletFormFill, setIsWalletFormFill] = useState<boolean>(false);
-    const [activeModal, setActiveModal] =
-        useState<SetupWalletModalType>(null);
+    const [activeModal, setActiveModal] = useState<SetupWalletModalType>(null);
     const [GetLocation, setGetLocation] = useState<{
         latitude: number;
         longitude: number;
@@ -149,12 +148,7 @@ const useSetupYourWalletViewModel = () => {
             setValue('bank_branch_city', '');
             setValue('bank_branch_address', '');
         }
-    }, [
-        bankAccountNumber,
-        ifscCode,
-        setValue,
-        verifiedBankCredentials,
-    ]);
+    }, [bankAccountNumber, ifscCode, setValue, verifiedBankCredentials]);
 
     const handleBankVerify = async () => {
         if (isBankVerifying) {
@@ -469,7 +463,7 @@ const useSetupYourWalletViewModel = () => {
                     userId: userId ?? '',
                     businessName: data?.business_name || '',
                     businessAddress: data?.business_address || '',
-                    businessType: 'BUSINESS_TYPE',
+                    businessType: 'Proprietorship',
                     businessRegistrationNumber:
                         data?.trade_license_number || '',
                     ...(isActive &&

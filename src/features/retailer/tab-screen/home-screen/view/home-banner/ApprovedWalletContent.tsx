@@ -17,6 +17,7 @@ import AnimateView from '@comp/animate-view';
 import ImageBox from '@comp/image-box';
 import Pulse from '@comp/pulse';
 import Spinner from '@comp/spinner';
+import WalletBlockedNotice from '@comp/wallet-blocked-notice';
 
 /**Icons */
 import RupeeIcon from '@svgs/rupee.svg';
@@ -41,6 +42,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
     shouldAnimate,
 }) => {
     const { walletDetails } = useWallet();
+    const isWalletBlocked = walletDetails?.payInWalletStatus === 'INACTIVE';
     const { Role, userId } = useAuth();
     const [showAmount, setShowAmount] = useState(true);
 
@@ -181,39 +183,43 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                 initialScale={shouldAnimate ? 0.97 : 1}
                 style={styles.np_footer_action}
             >
-                <View style={styles.np_footer_row}>
-                    <TouchableOpacity
-                        activeOpacity={0.8}
-                        style={styles.np_primary_action}
-                        onPress={() =>
-                            navigate('WalletOptionsScreen', {
-                                type: 'ADD_MONEY',
-                            })
-                        }
-                        accessibilityRole="button"
-                        accessibilityLabel="Add money"
-                    >
-                        <Text style={styles.np_primary_action_text}>
-                            Add Money
-                        </Text>
-                        <View style={styles.np_primary_action_icon}>
-                            <PlusIcon
-                                {...IconProps(22)}
-                                fill={colors.np_white}
+                {isWalletBlocked ? (
+                    <WalletBlockedNotice />
+                ) : (
+                    <View style={styles.np_footer_row}>
+                        <TouchableOpacity
+                            activeOpacity={0.8}
+                            style={styles.np_primary_action}
+                            onPress={() =>
+                                navigate('WalletOptionsScreen', {
+                                    type: 'ADD_MONEY',
+                                })
+                            }
+                            accessibilityRole="button"
+                            accessibilityLabel="Add money"
+                        >
+                            <Text style={styles.np_primary_action_text}>
+                                Add Money
+                            </Text>
+                            <View style={styles.np_primary_action_icon}>
+                                <PlusIcon
+                                    {...IconProps(22)}
+                                    fill={colors.np_white}
+                                />
+                            </View>
+                        </TouchableOpacity>
+                        <View style={styles.np_role_badge}>
+                            <Pulse
+                                size={5}
+                                color={colors.np_green_light}
+                                duration={1500}
                             />
+                            <Text style={styles.np_role_text}>
+                                {Role?.toLocaleLowerCase()}
+                            </Text>
                         </View>
-                    </TouchableOpacity>
-                    <View style={styles.np_role_badge}>
-                        <Pulse
-                            size={5}
-                            color={colors.np_green_light}
-                            duration={1500}
-                        />
-                        <Text style={styles.np_role_text}>
-                            {Role?.toLocaleLowerCase()}
-                        </Text>
                     </View>
-                </View>
+                )}
             </AnimateView>
         </View>
     );

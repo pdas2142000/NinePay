@@ -1,3 +1,5 @@
+import type { WalletActivationStatus } from '@store/wallet/wallet.type';
+
 export type WalletStatusType =
     | 'PENDING'
     | 'DETAILS_SUBMITTED'
@@ -7,11 +9,11 @@ export type WalletStatusType =
 export interface WalletDetailsResponse {
     userId: string;
     walletUserStatus: WalletStatusType;
-    payInWalletStatus: WalletStatusType;
+    payInWalletStatus: WalletActivationStatus;
     payInAvailableBalance: number;
     payInLockedBalance: number;
     payInTotalBalance: number;
-    payOutWalletStatus: WalletStatusType;
+    payOutWalletStatus: WalletActivationStatus;
     payOutAvailableBalance: number;
     payOutLockedBalance: number;
     payOutTotalBalance: number;

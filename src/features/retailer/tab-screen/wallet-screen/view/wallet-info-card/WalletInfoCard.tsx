@@ -19,6 +19,7 @@ import AddMoneyImage from '@images/add-money.svg';
 /**Components */
 import WalletBanner from '@comp/wallet-banner';
 import SectionHeader from '@comp/section-header';
+import WalletBlockedNotice from '@comp/wallet-blocked-notice';
 
 /**Styles */
 import { colors, IconProps } from '@theme';
@@ -26,6 +27,7 @@ import { colors, IconProps } from '@theme';
 /**Main Export */
 const WalletInfoCard: React.FC = () => {
     const { walletDetails } = useWallet();
+    const isWalletBlocked = walletDetails?.payInWalletStatus === 'INACTIVE';
 
     return (
         <View style={[styles.np_wallet_card_container]}>
@@ -37,12 +39,24 @@ const WalletInfoCard: React.FC = () => {
                 }}
             />
 
+            {isWalletBlocked && (
+                <View style={styles.np_blocked_notice}>
+                    <WalletBlockedNotice />
+                </View>
+            )}
+
             {/* Action button */}
             <View style={styles.np_action_container}>
                 {/* Add Money */}
                 <TouchableOpacity
                     activeOpacity={0.9}
-                    style={styles.np_action_wrapper}
+                    style={[
+                        styles.np_action_wrapper,
+                        isWalletBlocked && styles.np_action_disabled,
+                    ]}
+                    disabled={isWalletBlocked}
+                    accessibilityRole="button"
+                    accessibilityState={{ disabled: isWalletBlocked }}
                     onPress={() => {
                         navigate('WalletOptionsScreen', {
                             type: 'ADD_MONEY',
@@ -73,7 +87,13 @@ const WalletInfoCard: React.FC = () => {
                 {/* Withdraw Money */}
                 <TouchableOpacity
                     activeOpacity={0.9}
-                    style={styles.np_action_wrapper}
+                    style={[
+                        styles.np_action_wrapper,
+                        isWalletBlocked && styles.np_action_disabled,
+                    ]}
+                    disabled={isWalletBlocked}
+                    accessibilityRole="button"
+                    accessibilityState={{ disabled: isWalletBlocked }}
                     onPress={() => {
                         navigate('WalletOptionsScreen', {
                             type: 'WITHDRAW',

@@ -19,6 +19,7 @@ import RupeeIcon from '@svgs/rupee.svg';
 import ViewIcon from '@svgs/view.svg';
 import ViewSlashIcon from '@svgs/view-slash.svg';
 import ShieldCheckIcon from '@svgs/shield-check.svg';
+import LockIcon from '@svgs/lock.svg';
 import DefaultWalletBannerImage from '@images/add-money.svg';
 
 /**Styles */
@@ -36,6 +37,7 @@ const WalletBanner: React.FC<WalletBannerProps> = ({
     }, []);
 
     const { walletDetails } = useWallet();
+    const isWalletBlocked = walletDetails?.payInWalletStatus === 'INACTIVE';
 
     return (
         <LinearGradient
@@ -113,9 +115,21 @@ const WalletBanner: React.FC<WalletBannerProps> = ({
                             </>
                         ) : (
                             <>
-                                <Pulse size={5} color={colors.np_green_light} />
+                                {isWalletBlocked ? (
+                                    <LockIcon
+                                        {...IconProps(13)}
+                                        fill="#FECDD3"
+                                    />
+                                ) : (
+                                    <Pulse
+                                        size={5}
+                                        color={colors.np_green_light}
+                                    />
+                                )}
                                 <Text style={styles.np_available_text}>
-                                    Active
+                                    {isWalletBlocked
+                                        ? 'Wallet blocked'
+                                        : 'Active'}
                                 </Text>
                             </>
                         )}

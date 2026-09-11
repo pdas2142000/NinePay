@@ -4,15 +4,17 @@ export type WalletStatusType =
     | 'UNDER_REVIEW'
     | 'APPROVED';
 
+export type WalletActivationStatus = 'ACTIVE' | 'INACTIVE';
+
 /** Wallet balances and activation statuses returned by the wallet API. */
 export interface WalletDetailsResponse {
     userId: string;
     walletUserStatus: WalletStatusType;
-    payInWalletStatus: WalletStatusType;
+    payInWalletStatus: WalletActivationStatus;
     payInAvailableBalance: number;
     payInLockedBalance: number;
     payInTotalBalance: number;
-    payOutWalletStatus: WalletStatusType;
+    payOutWalletStatus: WalletActivationStatus;
     payOutAvailableBalance: number;
     payOutLockedBalance: number;
     payOutTotalBalance: number;
