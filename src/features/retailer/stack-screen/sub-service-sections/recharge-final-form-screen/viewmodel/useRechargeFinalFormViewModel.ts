@@ -58,7 +58,7 @@ const useRechargeFinalFormViewModel = () => {
                 onSuccess: (res) => {
                     const status = res.status?.trim().toUpperCase();
                     if (status === 'FAILED' || status === 'FAILURE') {
-                        showToast('error', res.message || 'Recharge failed.');
+                        showToast('error', 'Recharge failed.');
                         return;
                     }
                     if (status !== 'SUCCESS' && status !== 'SUCCESSFUL') {
