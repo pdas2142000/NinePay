@@ -22,6 +22,7 @@ import { initializeCrashlytics } from '@utils/crashlytics';
 import { useAuthSessionStore } from '@store/auth-session/authSession.store';
 import { useBiometricStore } from '@store/biometric/biometric.store';
 import NetworkQualityModal from '@comp/network-quality-modal';
+import WalletAccessModal from '@comp/wallet-access-modal';
 
 /**
  * App Entry Point
@@ -83,6 +84,7 @@ const SupportedApp = () => {
                                     <AppNavigation />
                                 </NavigationContainer>
                                 <AppToast />
+                                <WalletAccessModal />
                                 <NetworkQualityModal
                                     visible={isNetworkModalVisible}
                                     connectionLabel={connectionLabel}

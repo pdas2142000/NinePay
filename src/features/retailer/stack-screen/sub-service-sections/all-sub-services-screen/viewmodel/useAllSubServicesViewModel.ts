@@ -18,6 +18,7 @@ import type { CategoryGridItem } from '@comp/category-grid';
 import { getSubServiceIcon } from '@features/retailer/tab-screen/home-screen/helper/subServiceIcons';
 import { isFallbackServiceId } from '@features/retailer/tab-screen/home-screen/helper/serviceFallback';
 import { useToast } from '@store/toast/toast.selector';
+import { useWalletAccessStore } from '@store/wallet/walletAccess.store';
 import { isDthRecharge } from '../../helper/rechargeType';
 
 type AllSubServicesRoute = RouteProp<
@@ -94,6 +95,9 @@ const useAllSubServicesViewModel = () => {
     const { service } = useRoute<AllSubServicesRoute>().params;
     const serviceCode = service.serviceCode;
     const { showToast } = useToast();
+    const checkWalletAccess = useWalletAccessStore(
+        (state) => state.checkWalletAccess,
+    );
     const title =
         serviceCode === 'BBPS'
             ? 'Pay Your Bills'
@@ -191,6 +195,7 @@ const useAllSubServicesViewModel = () => {
     // );
 
     const handleSubServicePress = (item: CategoryGridItem) => {
+        if (!checkWalletAccess()) return;
         if (isFallbackServiceId(item.id)) {
             showToast(
                 'info',

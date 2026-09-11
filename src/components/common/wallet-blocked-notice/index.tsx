@@ -8,7 +8,7 @@ const WalletBlockedNotice: React.FC = () => (
     <TouchableOpacity
         style={styles.card}
         activeOpacity={0.8}
-        onPress={() => navigate('HelpCenterScreen')}
+        onPress={() => navigate('ContactUsScreen')}
         accessibilityRole="button"
         accessibilityLabel="Wallet blocked. Contact support for help."
     >

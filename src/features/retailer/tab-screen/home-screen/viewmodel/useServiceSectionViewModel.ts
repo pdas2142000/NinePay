@@ -12,6 +12,7 @@ import { navigate } from '@navigation/navigationService';
 import { getSubServiceIcon } from '../helper/subServiceIcons';
 import { isFallbackServiceId } from '../helper/serviceFallback';
 import { useToast } from '@store/toast/toast.selector';
+import { useWalletAccessStore } from '@store/wallet/walletAccess.store';
 
 const HOME_SUB_SERVICE_LIMIT = 8;
 
@@ -40,6 +41,9 @@ const useServiceSectionViewModel = (
 ) => {
     const serviceCode = service.serviceCode;
     const { showToast } = useToast();
+    const checkWalletAccess = useWalletAccessStore(
+        (state) => state.checkWalletAccess,
+    );
     const title =
         serviceCode === 'BBPS'
             ? 'Pay Your Bills'
@@ -93,6 +97,7 @@ const useServiceSectionViewModel = (
 
     const handleSubServicePress = useCallback(
         (item: CategoryGridItem) => {
+            if (!checkWalletAccess()) return;
             const subService = service.subServices.find(
                 (entry) => entry.id === item.id,
             );
@@ -135,7 +140,7 @@ const useServiceSectionViewModel = (
                 return;
             }
         },
-        [service, serviceCode, showToast],
+        [service, serviceCode, showToast, checkWalletAccess],
     );
 
     // const handleSubServicePress = () => {
