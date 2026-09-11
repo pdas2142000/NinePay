@@ -1,5 +1,10 @@
 import { create } from 'zustand';
 import { useWalletStore } from './wallet.store';
+import type { WalletDetailsResponse } from './wallet.type';
+
+/** Zero and negative available balances both require a top-up. */
+export const needsWalletTopUp = (wallet: WalletDetailsResponse | null) =>
+    wallet?.payInWalletStatus === 'ACTIVE' && wallet.payInAvailableBalance <= 0;
 
 type WalletAccessState = {
     isBlockedModalVisible: boolean;
@@ -11,9 +16,9 @@ type WalletAccessState = {
 export const useWalletAccessStore = create<WalletAccessState>((set) => ({
     isBlockedModalVisible: false,
     checkWalletAccess: () => {
+        const wallet = useWalletStore.getState().walletDetails;
         const isBlocked =
-            useWalletStore.getState().walletDetails?.payInWalletStatus !==
-            'ACTIVE';
+            wallet?.payInWalletStatus !== 'ACTIVE' || needsWalletTopUp(wallet);
         set({ isBlockedModalVisible: isBlocked });
         return !isBlocked;
     },
