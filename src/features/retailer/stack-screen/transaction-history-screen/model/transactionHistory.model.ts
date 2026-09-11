@@ -18,6 +18,7 @@ type TransactionInfo = {
     amount: number;
     date: string;
     updatedBalance: number;
+    previousBalance?: number;
     remarks?: string;
     sourceType?: string;
 };

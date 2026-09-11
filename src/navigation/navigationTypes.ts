@@ -14,7 +14,6 @@ import type {
 } from '@features/retailer/stack-screen/bbps-service-stack/bbps-final-form-screen/model/bbpsFinalForm.model';
 import type { PaymentStatusParams } from '@features/retailer/stack-screen/payment-status-screen/model/paymentStatus.model';
 import type { HistoryDetailsScreenParams } from '@features/retailer/stack-screen/history-details-screen/model/historyDetails.model';
-import type { BbpsServiceHistoryItem } from '@features/retailer/tab-screen/history-screen/helper';
 import type { BbpsTransactionDetails } from '@features/retailer/stack-screen/history-details-screen/model/historyDetails.model';
 import type { ComplaintDetailsData } from '@features/retailer/stack-screen/track-details-screen/model/trackDetails.model';
 import type { ServiceDisplay } from '@features/retailer/shared/model/retailerShared.model';
@@ -75,7 +74,7 @@ export type ContentStackParamList = {
         type: string;
         backToProfile?: boolean;
         headerType?: string;
-        billPaymentData?: BbpsServiceHistoryItem | BbpsTransactionDetails;
+        billPaymentData?: BbpsTransactionDetails;
         complaintData?: ComplaintDetailsData;
     };
     ContactUsScreen: undefined;

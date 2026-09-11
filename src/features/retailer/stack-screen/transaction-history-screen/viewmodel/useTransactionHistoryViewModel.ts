@@ -95,6 +95,17 @@ const useTransactionHistoryViewModel = () => {
                 formatDate(transactionInfo?.date, 'Do MMM YYYY, hh:mm A') ??
                 '--',
         },
+        ...(!isCapturing
+            ? [
+                  {
+                      label: 'Opening Balance',
+                      value:
+                          transactionInfo?.previousBalance != null
+                              ? `₹${formatWithCommas(transactionInfo.previousBalance)}`
+                              : '--',
+                  },
+              ]
+            : []),
         {
             label: isPgSurcharge ? 'Charge Details' : 'Remarks:',
             value: displayRemarks ?? '--',

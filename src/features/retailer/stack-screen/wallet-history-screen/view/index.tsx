@@ -78,7 +78,7 @@ const WalletHistoryScreen: React.FC = () => {
         filterData,
         clearFilter,
         setFilterData,
-        setFilterModal,
+        setFilterModal, 
     ]);
 
     return (
@@ -142,6 +142,7 @@ const WalletHistoryScreen: React.FC = () => {
                             amount: item?.amount,
                             date: item?.createdAt,
                             updatedBalance: item?.updatedBalance,
+                            previousBalance: item?.previousBalance,
                             remarks: item?.remarks,
                             sourceType: item?.sourceType,
                         };

@@ -108,7 +108,6 @@ const HomeBanner: React.FC = () => {
                     </>
                 )}
             </Animated.View>
-
             <View
                 style={[
                     styles.np_content_overlay,

@@ -1,5 +1,3 @@
-import type { BbpsServiceHistoryItem } from '@features/retailer/tab-screen/history-screen/helper';
-
 /** Supported service categories for the shared history details screen. */
 export type HistoryDetailsType = 'AEPS' | 'DMT' | 'BBPS' | 'RECHARGE';
 
@@ -33,7 +31,6 @@ export interface RechargeHistoryResponse {
 /** Route data required to render service-specific history details. */
 export interface HistoryDetailsScreenParams {
     historyType: HistoryDetailsType;
-    historyData?: BbpsServiceHistoryItem[];
     screenName: string;
 }
 
@@ -81,8 +78,19 @@ export interface BbpsTransactionHistoryItem {
     updatedAt: string;
 }
 
-export type BbpsTransactionDetails = BbpsServiceHistoryItem &
-    BbpsTransactionHistoryItem;
+/** API transaction mapped to the bill-payment details display fields. */
+export interface BbpsTransactionDetails extends BbpsTransactionHistoryItem {
+    id: string;
+    referenceId: string;
+    serviceType: string | null;
+    serviceName: string | null;
+    billerName: string;
+    customerParams: { label: string; key: string; value: string }[];
+    customerName: string;
+    status: string;
+    transactionDate: string;
+    failureReason?: string;
+}
 
 export interface BbpsTransactionHistoryResponse {
     data: BbpsTransactionHistoryItem[];

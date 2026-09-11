@@ -58,11 +58,13 @@ const ServiceRechargeDetails: React.FC<ServiceRechargeDetailsProps> = ({
             <InfoBox
                 title="Operator"
                 value={
-                    operatorNames.get(data.operatorCode?.trim().toUpperCase()) ??
+                    operatorNames.get(
+                        data.operatorCode?.trim().toUpperCase(),
+                    ) ??
                     (data.operatorCode?.trim() || '--')
                 }
             />
-            <InfoBox 
+            <InfoBox
                 title="Updated At"
                 value={
                     data.updatedAt
@@ -70,7 +72,6 @@ const ServiceRechargeDetails: React.FC<ServiceRechargeDetailsProps> = ({
                         : '--'
                 }
             />
-            <InfoBox title="Message" value={data.providerMessage || '--'} />
         </View>
     </>
 );

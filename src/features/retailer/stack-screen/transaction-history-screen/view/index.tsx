@@ -125,7 +125,7 @@ const TransactionHistoryScreen: React.FC = () => {
                         {!isCapturing && (
                             <View style={styles.np_balance_row}>
                                 <Text style={styles.np_balance_label}>
-                                    Updated Balance
+                                    Closing Balance
                                 </Text>
                                 <Text style={styles.np_balance_value}>
                                     {`₹${formatWithCommas(

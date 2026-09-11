@@ -4,7 +4,6 @@ import { useCallback, useMemo, useState } from 'react';
 /** Local Imports */
 import { ServiceRequestType } from '@features/retailer/stack-screen/track-request-screen/model/trackRequest.model';
 import { navigate } from '@navigation/navigationService';
-import { bbpsServiceHistory } from '../helper';
 
 /**Hooks */
 import { useScrollHandler } from '@hooks';
@@ -58,21 +57,20 @@ const useHistoryScreenViewModel = () => {
                 action: () =>
                     navigate('HistoryDetailsScreen', {
                         historyType: 'BBPS',
-                        historyData: bbpsServiceHistory,
                         screenName: 'Bill Payments History',
                     }),
                 size: 30,
             },
             {
                 id: 4,
-                title: 'Service History',
+                title: 'Recharge History',
                 Icon: ServiceIcon,
                 subText: 'View your recharge transaction history.',
                 size: 20,
                 action: () =>
                     navigate('HistoryDetailsScreen', {
                         historyType: 'RECHARGE',
-                        screenName: 'Service History',
+                        screenName: 'Recharge History',
                     }),
             },
         ],

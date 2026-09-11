@@ -4,7 +4,6 @@ import { RouteProp } from '@react-navigation/native';
 /**Local Import */
 import { RequestTabType } from '@features/retailer/stack-screen/track-request-single-screen/model/trackRequestSingle.model';
 import type { SupportTicketDetailsResponse } from '@features/retailer/shared/model/retailerShared.model';
-import type { BbpsServiceHistoryItem } from '@features/retailer/tab-screen/history-screen/helper';
 import type { BbpsTransactionDetails } from '@features/retailer/stack-screen/history-details-screen/model/historyDetails.model';
 
 export type TrackDetailsRouteProp = RouteProp<
@@ -15,7 +14,7 @@ export type TrackDetailsRouteProp = RouteProp<
             type: RequestTabType | 'BBPS_HISTORY' | 'RECHARGE_HISTORY' | 'COMPLAINT';
             backToProfile?: boolean;
             headerType?: string;
-            billPaymentData?: BbpsServiceHistoryItem | BbpsTransactionDetails;
+            billPaymentData?: BbpsTransactionDetails;
             complaintData?: ComplaintDetailsData;
         };
     },
@@ -44,7 +43,7 @@ export interface SupportDetailsProps {
 }
 
 export interface BillPaymentDetailsProps {
-    billPaymentData: BbpsServiceHistoryItem | BbpsTransactionDetails;
+    billPaymentData: BbpsTransactionDetails;
     getStatusColor: (status: string) => string;
 }
 
