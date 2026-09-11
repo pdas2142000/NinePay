@@ -29,13 +29,14 @@ import TrashIcon from '@svgs/register/trash.svg';
 /*Components*/
 import ActionModal from '@comp/action-modal';
 import { PreviewImageBox } from '@mediaPreview';
-import {
-    openCamera,
-    openGallery,
-} from '@core/media/image.service';
+import { openCamera, openGallery } from '@core/media/image.service';
 import { formatFileSize } from '@utils';
 import { useBiometric } from '@store/biometric/biometric.selector';
 import type { LocationData } from '@core/media/location.service';
+import {
+    getCurrentLocation,
+    requestLocationPermission,
+} from '@core/media/location.service';
 import { useToast } from '@store/toast/toast.selector';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
@@ -43,7 +44,6 @@ const { ImageTimestamp } = NativeModules;
 
 /*Types*/
 interface FileUploadFormProps {
-    timestampLocation?: LocationData | null;
     name: string;
     parent?: string;
     control: any;
@@ -70,24 +70,39 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
     isOptional,
     isUploaded,
     onResetUpload,
-    timestampLocation,
 }) => {
     const [ShowPreviewModal, setShowPreviewModal] = useState<boolean>(false);
     const [ModalType, setModalType] = useState<string>('');
 
     const { setSkipAppLock } = useBiometric();
     const { showToast } = useToast();
+    const captureInProgress = React.useRef(false);
 
-    const prepareImage = async (image: Awaited<ReturnType<typeof openCamera>>) => {
+    const prepareImage = async (
+        image: Awaited<ReturnType<typeof openCamera>>,
+        location?: LocationData | null,
+    ) => {
         if (name !== 'shop_photo') return image;
-        if (!timestampLocation) {
-            throw new Error('Shop location is unavailable. Please complete the business location details first.');
+        if (!location) {
+            throw new Error(
+                'Unable to get your location. Enable location services and try again.',
+            );
         }
         const path: string = await ImageTimestamp.addTimestampWithLocation(
-            image.path, timestampLocation.latitude, timestampLocation.longitude,
+            image.path,
+            location.latitude,
+            location.longitude,
         );
-        const file = await ReactNativeBlobUtil.fs.stat(path.replace(/^file:\/\//, ''));
-        return { ...image, path, mime: 'image/jpeg', filename: path.split('/').pop(), size: Number(file.size) };
+        const file = await ReactNativeBlobUtil.fs.stat(
+            path.replace(/^file:\/\//, ''),
+        );
+        return {
+            ...image,
+            path,
+            mime: 'image/jpeg',
+            filename: path.split('/').pop(),
+            size: Number(file.size),
+        };
     };
 
     const Fields: Record<string, any> = Formfields;
@@ -109,18 +124,42 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
             ? 'Choose Upload Option '
             : 'Edit Document';
 
-    const handleCamera = async (
-        onChange: (value: any) => void,
-    ) => {
+    const handleCamera = async (onChange: (value: any) => void) => {
+        if (captureInProgress.current) return;
+        captureInProgress.current = true;
         try {
             setSkipAppLock(true);
+            let location: LocationData | null = null;
+            if (name === 'shop_photo') {
+                if (!(await requestLocationPermission())) {
+                    throw new Error(
+                        'Allow location access to capture your shop photo.',
+                    );
+                }
+                try {
+                    location = await getCurrentLocation();
+                } catch {
+                    throw new Error(
+                        'Unable to get your location. Enable location services and try again.',
+                    );
+                }
+                if (
+                    !location ||
+                    !Number.isFinite(location.latitude) ||
+                    !Number.isFinite(location.longitude)
+                ) {
+                    throw new Error(
+                        'Unable to get your location. Please try again.',
+                    );
+                }
+            }
             const image = await openCamera();
 
             // user cancelled
             if (!image) {
                 return;
             }
-            const finalImage = await prepareImage(image);
+            const finalImage = await prepareImage(image, location);
 
             // replace previous image
             onChange(finalImage);
@@ -130,13 +169,26 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
 
             setShowPreviewModal(false);
         } catch (error) {
-            showToast('error', error instanceof Error ? error.message : 'Unable to prepare the image. Please try again.');
+            console.log('object', error);
+            const captureError = error as { code?: string; message?: string };
+            if (captureError?.code !== 'E_PICKER_CANCELLED') {
+                showToast(
+                    'error',
+                    captureError?.message ||
+                        'Unable to prepare the photo. Please try again.',
+                );
+            }
         } finally {
+            captureInProgress.current = false;
             setSkipAppLock(false);
         }
     };
 
     const handleGallery = async (onChange: (value: any) => void) => {
+        if (name === 'shop_photo') {
+            await handleCamera(onChange);
+            return;
+        }
         try {
             setSkipAppLock(true);
             const image = await openGallery();
@@ -154,7 +206,7 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
 
             setShowPreviewModal(false);
         } catch (error) {
-            showToast('error', error instanceof Error ? error.message : 'Unable to prepare the image. Please try again.');
+            console.log('object', error);
         } finally {
             setSkipAppLock(false);
         }
@@ -319,22 +371,36 @@ export const FileUploadForm: React.FC<FileUploadFormProps> = ({
                                             styles.np_action_btn_wrapper,
                                         ]}
                                     >
-                                        <TouchableOpacity
-                                            activeOpacity={0.8}
-                                            style={styles.np_preview_box}
-                                            onPress={() => {
-                                                if (!disabled) {
-                                                    onModalOpen('upload');
-                                                }
-                                            }}
-                                        >
-                                            <EditIcon
-                                                {...IconProps(15)}
-                                                fill={
-                                                    colors.np_secondary + 'B3'
-                                                }
-                                            />
-                                        </TouchableOpacity>
+                                        {
+                                            <TouchableOpacity
+                                                activeOpacity={0.8}
+                                                style={styles.np_preview_box}
+                                                onPress={() => {
+                                                    if (!disabled) {
+                                                        if (
+                                                            name ===
+                                                            'shop_photo'
+                                                        ) {
+                                                            handleCamera(
+                                                                onChange,
+                                                            );
+                                                        } else {
+                                                            onModalOpen(
+                                                                'upload',
+                                                            );
+                                                        }
+                                                    }
+                                                }}
+                                            >
+                                                <EditIcon
+                                                    {...IconProps(15)}
+                                                    fill={
+                                                        colors.np_secondary +
+                                                        'B3'
+                                                    }
+                                                />
+                                            </TouchableOpacity>
+                                        }
                                         {!isUploaded && (
                                             <TouchableOpacity
                                                 activeOpacity={0.8}

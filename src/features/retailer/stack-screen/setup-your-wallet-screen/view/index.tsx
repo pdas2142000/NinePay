@@ -73,7 +73,6 @@ const SetupYourWalletScreen: React.FC = () => {
                             {...{
                                 WalletSubmissionId,
                                 gstin,
-                                shopPhotoLocation: walletHook.shopPhotoLocation,
                             }}
                         />
                     ) : (

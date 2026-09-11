@@ -26,10 +26,10 @@ import {
     BANK_ACCOUNTS_QUERY_KEY,
     useUserBankAccountsQuery,
 } from '@features/retailer/shared/api/retailerShared.query';
+import { useWalletAccessStore } from '@store/wallet/walletAccess.store';
 
 /** Main Export */
 const useAddBankAccountViewModel = () => {
-
     const { userId } = useAuth();
     const { showToast } = useToast();
     const { invalidate } = useInvalidateQueries();
@@ -44,6 +44,10 @@ const useAddBankAccountViewModel = () => {
         useDeleteUserBankAccountMutation();
     const { mutate: setPrimaryBankAccount, isPending: isSettingPrimary } =
         useSetPrimaryBankAccountMutation();
+
+    const checkWalletAccess = useWalletAccessStore(
+        (state) => state.checkWalletAccess,
+    );
 
     /** Query to fetch bank accounts */
     const {
@@ -61,8 +65,9 @@ const useAddBankAccountViewModel = () => {
 
     /** Add bank press handler */
     const onAddBankPress = useCallback(() => {
+        if (!checkWalletAccess()) return;
         navigate('AddNewBankAccountScreen');
-    }, []);
+    }, [checkWalletAccess]);
 
     const onToggleBankDetails = useCallback((bankDetailsId: string) => {
         setExpandedBankId((current) =>
@@ -127,12 +132,14 @@ const useAddBankAccountViewModel = () => {
             {
                 onSuccess: async () => {
                     await invalidate([BANK_ACCOUNTS_QUERY_KEY, userId]);
-                    showToast('success', 'Bank account removed successfully',
-                    );
+                    showToast('success', 'Bank account removed successfully');
                     onRemoveModalClose();
                 },
                 onError: (error) => {
-                    showToast('error', error?.message ?? 'Something went wrong');
+                    showToast(
+                        'error',
+                        error?.message ?? 'Something went wrong',
+                    );
                 },
             },
         );

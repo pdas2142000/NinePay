@@ -636,7 +636,6 @@ const useSetupYourWalletViewModel = () => {
      * This is the return statement of the hook. It returns all the necessary data and functions to be used in the wallet setup screen.
      */
     return {
-        shopPhotoLocation: GetLocation,
         control,
         handleSubmit,
         onSubmit,

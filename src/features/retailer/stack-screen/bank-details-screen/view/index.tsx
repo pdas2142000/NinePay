@@ -23,7 +23,7 @@ import { BankDetailsScreenStyles as styles } from './styles';
 const BankDetailsScreen: React.FC = () => {
     const {
         onScroll,
-        scrollRef,
+        scrollRef, 
         scrollY,
         bankList,
         isLoading,

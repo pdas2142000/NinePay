@@ -12,8 +12,8 @@ export const useWalletAccessStore = create<WalletAccessState>((set) => ({
     isBlockedModalVisible: false,
     checkWalletAccess: () => {
         const isBlocked =
-            useWalletStore.getState().walletDetails?.payInWalletStatus ===
-            'INACTIVE';
+            useWalletStore.getState().walletDetails?.payInWalletStatus !==
+            'ACTIVE';
         set({ isBlockedModalVisible: isBlocked });
         return !isBlocked;
     },

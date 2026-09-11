@@ -58,7 +58,3 @@ const HomeServices: React.FC<HomeServicesProps> = ({
 };
 
 export default HomeServices;
-
-{
-    /* {aepsService ? <ServiceSection service={aepsService} /> : null} */
-}

@@ -117,7 +117,12 @@ const ShopDetails: React.FC<ShopDetailsProps> = ({
                 />
                 <View style={[styles.np_document_review]}>
                     {WalletInfo?.documents?.map((item, index) => {
-                        const documentTitle = formatText(item?.documentType);
+                        const documentTitle =
+                            formatText(
+                                item?.documentType === 'BANK_CERTIFICATE'
+                                    ? 'OTHER DOCUMENT'
+                                    : item?.documentType,
+                            ) ?? 'N/A';
                         const showLoader =
                             isPending && documentId === item?.documentId;
 

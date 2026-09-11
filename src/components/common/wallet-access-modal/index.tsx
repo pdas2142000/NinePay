@@ -14,36 +14,58 @@ const WalletAccessModal: React.FC = () => {
         (state) => state.isBlockedModalVisible,
     );
     const closeModal = useWalletAccessStore((state) => state.closeModal);
-    const isBlocked = useWalletStore(
-        (state) => state.walletDetails?.payInWalletStatus === 'INACTIVE',
-    );
+    const wallet = useWalletStore((state) => state.walletDetails);
+    const isBlocked = wallet?.payInWalletStatus === 'INACTIVE';
+    const needsActivation = wallet?.payInWalletStatus !== 'ACTIVE';
+    const isUnderReview = wallet?.walletUserStatus === 'UNDER_REVIEW';
+    const needsDocuments = wallet?.walletUserStatus === 'DETAILS_SUBMITTED';
+    const header = isBlocked
+        ? 'Wallet blocked'
+        : !wallet
+        ? 'Wallet unavailable'
+        : isUnderReview
+        ? 'Wallet under review'
+        : 'Wallet not active';
+    const description = isBlocked
+        ? 'Your wallet is blocked, so you cannot use services right now. Please contact us for help with your wallet.'
+        : !wallet
+        ? 'We could not load your wallet status. Please open your wallet and try again.'
+        : isUnderReview
+        ? 'Your wallet verification is under review. You can use services once your wallet is activated.'
+        : needsDocuments
+        ? 'Upload your verification documents to complete wallet activation before using services.'
+        : 'Your wallet is not active yet. Complete wallet activation to start using services.';
 
     useEffect(() => {
-        if (!isBlocked) closeModal();
-    }, [isBlocked, closeModal]);
+        if (!needsActivation || !wallet) closeModal();
+    }, [needsActivation, wallet, closeModal]);
 
     return (
         <ActionModal
-            isModalVisible={visible && isBlocked}
+            isModalVisible={visible && needsActivation}
             setIsModalVisible={closeModal}
             onCloseModal={closeModal}
-            header="Wallet blocked"
+            header={header}
             isModalCenter
         >
             <View style={styles.content}>
-                <View style={styles.icon}>
-                    <LockIcon {...IconProps(30)} fill={colors.np_error} />
+                <View style={[styles.icon, !isBlocked && styles.pendingIcon]}>
+                    <LockIcon
+                        {...IconProps(30)}
+                        fill={isBlocked ? colors.np_error : colors.np_orange}
+                    />
                 </View>
                 <Text style={styles.title}>Services are unavailable</Text>
-                <Text style={styles.description}>
-                    Your wallet is blocked, so you cannot use services right
-                    now. Please contact us for help with your wallet.
-                </Text>
+                <Text style={styles.description}>{description}</Text>
                 <Button
-                    title="Contact Us"
+                    title={isBlocked ? 'Contact Us' : 'Go to Wallet'}
                     onPress={() => {
                         closeModal();
-                        navigate('ContactUsScreen');
+                        if (isBlocked) {
+                            navigate('ContactUsScreen');
+                        } else {
+                            navigate('WalletScreen');
+                        }
                     }}
                 />
             </View>
@@ -52,6 +74,10 @@ const WalletAccessModal: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+    pendingIcon: {
+        backgroundColor: colors.np_orange + '12',
+        borderColor: colors.np_orange + '30',
+    },
     content: { padding: ms(20) },
     icon: {
         alignSelf: 'center',

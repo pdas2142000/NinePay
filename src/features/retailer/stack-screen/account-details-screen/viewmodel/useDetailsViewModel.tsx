@@ -35,7 +35,9 @@ const useDetailsViewModel = () => {
     const { userId } = useAuth();
     const { walletDetails } = useWallet();
 
-    const isWalletApprove = walletDetails?.walletUserStatus === 'APPROVED';
+    const canViewShopDetails =
+        walletDetails?.walletUserStatus === 'APPROVED' ||
+        walletDetails?.walletUserStatus === 'UNDER_REVIEW';
 
     /**Services */
     const {
@@ -57,13 +59,13 @@ const useDetailsViewModel = () => {
     const isDetailsLoading =
         selectedType === 'MY_DETAILS'
             ? isUserLoading
-            : isWalletApprove
+            : canViewShopDetails
             ? walletInfoLoading
             : false;
     const isError =
         selectedType === 'MY_DETAILS'
             ? isUserError
-            : isWalletApprove
+            : canViewShopDetails
             ? walletInfoError
             : false;
 
@@ -108,7 +110,7 @@ const useDetailsViewModel = () => {
         selectedItem,
         walletDetails,
         setSelectedType,
-        isWalletApprove,
+        canViewShopDetails,
         userResponseData,
         isDetailsLoading,
         singleDocumentData,

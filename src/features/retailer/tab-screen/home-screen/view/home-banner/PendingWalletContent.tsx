@@ -9,13 +9,13 @@ import { PendingWalletContentProps } from '../../model/home.model';
 
 /**Context */
 import { useWallet } from '@store/wallet/wallet.selector';
-import { useToast } from '@store/toast/toast.selector';
+// import { useToast } from '@store/toast/toast.selector';
 
 /**Components */
 import AnimateView from '@comp/animate-view';
 
 /**Icons */
-import LanguageIcon from '@svgs/language.svg';
+// import LanguageIcon from '@svgs/language.svg';
 import NotificationIcon from '@svgs/bell-notification.svg';
 import WalletIcon from '@svgs/wallet.svg';
 import UploadDocumentIcon from '@svgs/document-fill.svg';
@@ -30,7 +30,7 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
     WalletStatus,
 }) => {
     const { walletDetails } = useWallet();
-    const { showToast } = useToast();
+    // const { showToast } = useToast();
     const status = walletDetails?.walletUserStatus ?? WalletStatus;
 
     const isDetailsSubmitted = status === 'DETAILS_SUBMITTED';
@@ -72,7 +72,7 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
     return (
         <>
             <View style={styles.np_wallet_not_active}>
-                <TouchableOpacity
+                {/* <TouchableOpacity
                     activeOpacity={0.8}
                     style={styles.np_btn_box}
                     onPress={() =>
@@ -82,7 +82,7 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                     accessibilityLabel="Change language"
                 >
                     <LanguageIcon {...IconProps(18)} fill={colors.np_white} />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
                 <TouchableOpacity
                     onPress={() => navigate('NotificationScreen')}
                     activeOpacity={0.8}

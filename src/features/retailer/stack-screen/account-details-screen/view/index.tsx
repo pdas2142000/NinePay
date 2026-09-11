@@ -23,7 +23,7 @@ import { AccountDetailsScreenStyles as styles } from './styles';
 
 /** Main Export */
 const AccountDetailsScreen: React.FC = () => {
-    const { 
+    const {
         TabData,
         scrollY,
         onScroll,
@@ -40,7 +40,9 @@ const AccountDetailsScreen: React.FC = () => {
         isDetailsLoading,
         isDocumentReviewModal,
         setIsDocumentReviewModal,
-        isWalletApprove,
+        canViewShopDetails,
+        isError,
+        walletDetails,
     } = useDetailsViewModel();
 
     return (
@@ -66,13 +68,19 @@ const AccountDetailsScreen: React.FC = () => {
                 {
                     <DataStateWrapper
                         isLoading={isDetailsLoading}
+                        isError={isError}
+                        isEmpty={
+                            selectedType === 'SHOP_DETAILS' &&
+                            canViewShopDetails &&
+                            !WalletInfo?.businessDetails
+                        }
                         loadingComponent={
                             <DetailsSkeleton type={selectedType} />
                         }
                         emptyComponent={
                             <NotFound
                                 {...{
-                                    title: "Your wallet isn't active yet. Please complete the verification process to activate it",
+                                    title: 'Shop details are currently unavailable. Please try again later.',
                                     containerStyle: styles.np_empty_container,
                                 }}
                             />
@@ -84,7 +92,7 @@ const AccountDetailsScreen: React.FC = () => {
                                     userResponseData,
                                 }}
                             />
-                        ) : isWalletApprove ? (
+                        ) : canViewShopDetails ? (
                             <ShopDetails
                                 {...{
                                     WalletInfo,
@@ -94,9 +102,9 @@ const AccountDetailsScreen: React.FC = () => {
                                 }}
                             />
                         ) : (
-                            // Show one consistent PENDING UI whenever the
-                            // wallet has not been approved yet.
-                            <WalletActiveRequest status="PENDING" />
+                            <WalletActiveRequest
+                                status={walletDetails?.walletUserStatus}
+                            />
                         )}
                     </DataStateWrapper>
                 }
@@ -105,7 +113,11 @@ const AccountDetailsScreen: React.FC = () => {
                 {...{
                     isModalVisible: isDocumentReviewModal,
                     setIsModalVisible: setIsDocumentReviewModal,
-                    header: formatText(selectedItem?.documentType),
+                    header: formatText(
+                        selectedItem?.documentType === 'BANK_CERTIFICATE'
+                            ? 'OTHER DOCUMENT'
+                            : selectedItem?.documentType,
+                    ),
                     onCloseModal: () => setIsDocumentReviewModal(false),
                     isModalCenter: true,
                 }}

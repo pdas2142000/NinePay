@@ -16,6 +16,17 @@ const wallet: WalletDetailsResponse = {
     walletSubmissionId: 'submission',
 };
 
+it('requires activation for a new user whose pay-in wallet status is null', () => {
+    useWalletStore.getState().setWalletDetails({
+        ...wallet,
+        walletUserStatus: 'UNDER_REVIEW',
+        payInWalletStatus: null,
+        payOutWalletStatus: null,
+    });
+    expect(useWalletAccessStore.getState().checkWalletAccess()).toBe(false);
+    expect(useWalletAccessStore.getState().isBlockedModalVisible).toBe(true);
+});
+
 afterEach(() => {
     useWalletStore.getState().clearWalletDetails();
     useWalletAccessStore.getState().closeModal();
