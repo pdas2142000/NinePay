@@ -11,6 +11,7 @@ const useBbpsHistoryFilterViewModel = ({
     filterData,
     setFilterData,
     setFilterModal,
+    isRecharge,
 }: BbpsHistoryFilterContentProps) => {
     const { control, handleSubmit, setValue } = useForm();
 
@@ -37,8 +38,8 @@ const useBbpsHistoryFilterViewModel = ({
             startDate: data.select_date?.startDate || null,
             endDate: data.select_date?.endDate || null,
             transactionStatus: data.transaction_status || null,
-            billerCategory: data.biller_category || null,
-            paymentMode: data.payment_mode || null,
+            billerCategory: isRecharge ? null : data.biller_category || null,
+            paymentMode: isRecharge ? null : data.payment_mode || null,
         });
         setFilterModal(false);
     });

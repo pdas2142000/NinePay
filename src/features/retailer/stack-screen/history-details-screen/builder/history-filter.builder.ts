@@ -17,6 +17,7 @@ interface BbpsHistoryFilterBuilderItem {
 
 export const BbpsHistoryFilterBuilder = (
     control: Control<any>,
+    isRecharge = false,
 ): BbpsHistoryFilterBuilderItem[] => [
     {
         name: 'select_date',
@@ -35,7 +36,13 @@ export const BbpsHistoryFilterBuilder = (
         label: true,
         placeholder: true,
         control,
-        options: transactionStatusOptions,
+        options: isRecharge
+            ? transactionStatusOptions.map((option) =>
+                  option.id === 'PENDING'
+                      ? { id: 'INITIATED', value: 'Initiated' }
+                      : option,
+              )
+            : transactionStatusOptions,
     },
     {
         name: 'biller_category',

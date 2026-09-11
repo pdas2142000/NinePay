@@ -48,6 +48,7 @@ export interface BbpsHistoryFilterData {
 }
 
 export interface BbpsHistoryFilterContentProps {
+    isRecharge?: boolean;
     filterData: BbpsHistoryFilterData;
     setFilterData: React.Dispatch<React.SetStateAction<BbpsHistoryFilterData>>;
     setFilterModal: React.Dispatch<React.SetStateAction<boolean>>;

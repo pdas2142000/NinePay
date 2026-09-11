@@ -2,7 +2,10 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 
 /**Local Imports */
-import { getBbpsTransactionHistory, getRechargeHistory } from './historyDetails.api';
+import {
+    getBbpsTransactionHistory,
+    getRechargeHistory,
+} from './historyDetails.api';
 import { historyDetailsKeys } from './historyDetails.key';
 
 /**Types */
@@ -11,13 +14,25 @@ import type {
     BbpsTransactionHistoryResponse,
 } from '../model/historyDetails.model';
 
-export const useRechargeHistory = (userId: string, enabled: boolean) =>
+export const useRechargeHistory = (
+    userId: string,
+    enabled: boolean,
+    accountNumber: string,
+    filterData: BbpsHistoryFilterData,
+) =>
     useInfiniteQuery({
-        queryKey: historyDetailsKeys.recharge(userId),
-        queryFn: ({ pageParam }) => getRechargeHistory(userId, pageParam),
+        // Search and applied filters isolate pages and restart pagination at page zero.
+        queryKey: historyDetailsKeys.recharge(
+            userId,
+            accountNumber,
+            filterData,
+        ),
+        queryFn: ({ pageParam }) =>
+            getRechargeHistory(userId, pageParam, accountNumber, filterData),
         initialPageParam: 0,
         getNextPageParam: (lastPage) =>
-            lastPage.last || lastPage.empty ||
+            lastPage.last ||
+            lastPage.empty ||
             lastPage.number + 1 >= lastPage.totalPages
                 ? undefined
                 : lastPage.number + 1,

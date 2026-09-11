@@ -14,12 +14,30 @@ const BBPS_HISTORY_PAGE_SIZE = 10;
 export const getRechargeHistory = (
     userId: string,
     page: number,
+    accountNumber: string,
+    filterData: BbpsHistoryFilterData,
 ): Promise<RechargeHistoryResponse> =>
     makeRequest<RechargeHistoryResponse>({
         service: 'bbps',
         method: 'get',
         url: `/api/v1/users/${encodeURIComponent(userId)}/recharge/history`,
-        params: { page, size: 10 },
+        params: {
+            page,
+            size: 10,
+            // Recharge accepts accountNumber/status/fromDate/toDate as query params.
+            ...(accountNumber.trim() && {
+                accountNumber: accountNumber.trim(),
+            }),
+            ...(filterData.transactionStatus && {
+                status: filterData.transactionStatus.trim().toUpperCase(),
+            }),
+            ...(filterData.startDate && {
+                fromDate: formatDate(filterData.startDate, 'YYYY-MM-DD'),
+            }),
+            ...(filterData.endDate && {
+                toDate: formatDate(filterData.endDate, 'YYYY-MM-DD'),
+            }),
+        },
     });
 
 export const getBbpsTransactionHistory = (

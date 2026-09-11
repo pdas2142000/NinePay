@@ -64,6 +64,7 @@ const HistoryDetailsScreen: React.FC = () => {
             onClearFilter: clearFilter,
             content: (
                 <BbpsHistoryFilter
+                    isRecharge={historyType === 'RECHARGE'}
                     filterData={filterData}
                     setFilterData={setFilterData}
                     setFilterModal={setFilterModal}
@@ -71,6 +72,7 @@ const HistoryDetailsScreen: React.FC = () => {
             ),
         }),
         [
+            historyType,
             clearFilter,
             filterData,
             filterModal,
@@ -96,24 +98,27 @@ const HistoryDetailsScreen: React.FC = () => {
             loadingMore={isPaginatedHistory && isFetchingNextPage}
             isScrollWhenLoading={isPaginatedHistory && isLoading}
             headerBottomContent={
-                historyType === 'BBPS' ? (
+                isPaginatedHistory ? (
                     <SearchBar
                         value={searchText}
                         onChangeText={setSearchText}
                         onClear={clearSearch}
-                        placeholder="Search by transaction reference ID"
-                        accessibilityLabel="Search by transaction reference ID"
-                        clearAccessibilityLabel="Clear search by transaction reference ID"
+                        placeholder={
+                            historyType === 'RECHARGE'
+                                ? 'Mobile number or customer ID'
+                                : 'Search by transaction reference ID'
+                        }
+                        accessibilityLabel={
+                            historyType === 'RECHARGE'
+                                ? 'Mobile number or customer ID'
+                                : 'Search by transaction reference ID'
+                        }
+                        clearAccessibilityLabel="Clear search"
                         style={styles.np_search_bar}
                     />
                 ) : undefined
             }
-            filterConfig={
-                historyType === 'BBPS' &&
-                (bbpsHistoryData.length > 0 || hasActiveFilter)
-                    ? filterConfig
-                    : undefined
-            }
+            filterConfig={isPaginatedHistory ? filterConfig : undefined}
             headerChildren={
                 historyType === 'BBPS' ? (
                     <View style={styles.np_image_box}>

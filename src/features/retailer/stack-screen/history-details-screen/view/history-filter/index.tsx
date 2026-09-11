@@ -19,13 +19,20 @@ const BbpsHistoryFilter: React.FC<BbpsHistoryFilterContentProps> = (props) => {
 
     return (
         <View style={styles.np_filter_container}>
-            {BbpsHistoryFilterBuilder(control).map((item) =>
-                item.type === 'date' ? (
-                    <DateInputForm key={item.name} {...item} />
-                ) : (
-                    <DropdownForm key={item.name} {...item} />
-                ),
-            )}
+            {BbpsHistoryFilterBuilder(control, props.isRecharge)
+                .filter(
+                    (item) =>
+                        !props.isRecharge ||
+                        item.name === 'select_date' ||
+                        item.name === 'transaction_status',
+                )
+                .map((item) =>
+                    item.type === 'date' ? (
+                        <DateInputForm key={item.name} {...item} />
+                    ) : (
+                        <DropdownForm key={item.name} {...item} />
+                    ),
+                )}
             <Button title="Submit" onPress={onSubmit} />
         </View>
     );
