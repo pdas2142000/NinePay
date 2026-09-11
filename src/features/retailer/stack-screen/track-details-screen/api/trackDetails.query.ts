@@ -8,7 +8,14 @@ import {
 import { trackDetailsKeys } from '@features/retailer/shared/api/retailerShared.key';
 import { AirpaySingleTransactionProps } from '../model/trackDetails.model';
 import { useQuery } from '@tanstack/react-query';
-import { fetchWithdrawalDetails } from './trackDetails.api';
+import { fetchServiceRechargeDetails, fetchWithdrawalDetails } from './trackDetails.api';
+
+export const useServiceRechargeDetails = (userId: string, requestId: string, type: string) =>
+    useQuery({
+        queryKey: ['service_recharge_details', userId, requestId],
+        queryFn: () => fetchServiceRechargeDetails(userId, requestId),
+        enabled: !!userId && !!requestId && type === 'RECHARGE_HISTORY',
+    });
 
 export const useSupportTicketDetails = (ticketId: string, type?: string) => {
     return useSupportTicketQuery(

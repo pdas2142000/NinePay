@@ -9,7 +9,7 @@ import type {
 } from '../model/historyDetails.model';
 import { usePullToRefresh, useScrollHandler } from '@hooks';
 import { useAuth } from '@store/auth-session/authSession.selector';
-import { useBbpsTransactionHistory } from '../api/historyDetails.query';
+import { useBbpsTransactionHistory, useRechargeHistory } from '../api/historyDetails.query';
 
 type HistoryDetailsRoute = RouteProp<
     { HistoryDetailsScreen: HistoryDetailsScreenParams },
@@ -36,19 +36,25 @@ const useHistoryDetailsViewModel = () => {
 
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const isBbpsHistory = historyType === 'BBPS';
+    const bbpsQuery = useBbpsTransactionHistory(
+        userId,
+        searchText.trim(),
+        filterData,
+        isBbpsHistory,
+    );
+    const rechargeQuery = useRechargeHistory(userId, historyType === 'RECHARGE');
     const {
-        data: bbpsHistoryResponse,
         isLoading,
         isError,
         refetch,
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
-    } = useBbpsTransactionHistory(
-        userId,
-        searchText.trim(),
-        filterData,
-        isBbpsHistory,
+    } = historyType === 'RECHARGE' ? rechargeQuery : bbpsQuery;
+    const bbpsHistoryResponse = bbpsQuery.data;
+    const rechargeHistoryData = useMemo(
+        () => rechargeQuery.data?.pages.flatMap((page) => page.content) ?? [],
+        [rechargeQuery.data],
     );
 
     const bbpsHistoryData = useMemo(
@@ -64,6 +70,7 @@ const useHistoryDetailsViewModel = () => {
 
     return {
         historyType,
+        rechargeHistoryData,
         bbpsHistoryData,
         searchText,
         setSearchText,
