@@ -32,22 +32,27 @@ const SetDenomination: React.FC = () => {
     return (
         <View style={styles.np_employee_section}>
             <SectionHeader
-                title="Deposit Amount"
-                subtitle="Enter the amount you want to deposit"
+                title="Collected Amount"
+                subtitle="Enter the amount you want to collected from the customer"
             />
             <DepositAmountForm
                 value={depositAmount}
                 onChangeText={setDepositAmount}
                 hasError={depositAmount.length > 0 && !hasValidDeposit}
-                errorText={depositAmount.length > 0 && !hasValidDeposit
-                    ? 'Enter a valid amount greater than zero.' : undefined}
+                errorText={
+                    depositAmount.length > 0 && !hasValidDeposit
+                        ? 'Enter a valid amount greater than zero.'
+                        : undefined
+                }
             />
 
             <SectionHeader
                 title="Add Denomination"
-                subtitle={hasValidDeposit
-                    ? 'Enter the number of notes and coins'
-                    : 'Enter a deposit amount first to add denominations'}
+                subtitle={
+                    hasValidDeposit
+                        ? 'Enter the number of notes and coins'
+                        : 'Enter a collected amount first to add denominations'
+                }
             >
                 {hasValidDeposit && totalNotesCount > 0 ? (
                     <Pressable
@@ -57,18 +62,28 @@ const SetDenomination: React.FC = () => {
                         accessibilityLabel="Clear all denominations"
                         hitSlop={8}
                     >
-                        <TrashIcon {...IconProps(13)} fill={colors.np_primary} />
-                        <Text style={[headerStyles.actionText, styles.np_clear_deno_text]}>
+                        <TrashIcon
+                            {...IconProps(13)}
+                            fill={colors.np_primary}
+                        />
+                        <Text
+                            style={[
+                                headerStyles.actionText,
+                                styles.np_clear_deno_text,
+                            ]}
+                        >
                             Clear Deno
                         </Text>
                     </Pressable>
                 ) : null}
             </SectionHeader>
 
-            <View style={[
-                styles.np_denomination_card,
-                !hasValidDeposit && styles.np_denomination_inactive,
-            ]}>
+            <View
+                style={[
+                    styles.np_denomination_card,
+                    !hasValidDeposit && styles.np_denomination_inactive,
+                ]}
+            >
                 {/* 3 Columns Header */}
                 <View style={styles.np_denomination_header_row}>
                     <View style={styles.np_col_denomination}>
@@ -128,8 +143,14 @@ const SetDenomination: React.FC = () => {
                             >
                                 <Pressable
                                     onPress={() => handleDecrement(item.value)}
-                                    disabled={!hasValidDeposit || item.count === 0}
-                                    accessibilityState={{ disabled: !hasValidDeposit || item.count === 0 }}
+                                    disabled={
+                                        !hasValidDeposit || item.count === 0
+                                    }
+                                    accessibilityState={{
+                                        disabled:
+                                            !hasValidDeposit ||
+                                            item.count === 0,
+                                    }}
                                     style={[
                                         styles.np_counter_btn,
                                         item.count === 0 &&
@@ -150,7 +171,9 @@ const SetDenomination: React.FC = () => {
 
                                 <TextInput
                                     editable={hasValidDeposit}
-                                    accessibilityState={{ disabled: !hasValidDeposit }}
+                                    accessibilityState={{
+                                        disabled: !hasValidDeposit,
+                                    }}
                                     style={styles.np_counter_input}
                                     keyboardType="number-pad"
                                     placeholder="0"
@@ -165,7 +188,9 @@ const SetDenomination: React.FC = () => {
                                 <Pressable
                                     onPress={() => handleIncrement(item.value)}
                                     disabled={!hasValidDeposit}
-                                    accessibilityState={{ disabled: !hasValidDeposit }}
+                                    accessibilityState={{
+                                        disabled: !hasValidDeposit,
+                                    }}
                                     style={styles.np_counter_btn}
                                     hitSlop={{
                                         top: 6,
@@ -220,22 +245,35 @@ const SetDenomination: React.FC = () => {
                 >
                     <View style={styles.np_match_row}>
                         <View style={styles.np_match_column}>
-                            <Text style={styles.np_match_label}>Deposit amount</Text>
-                            <Text style={styles.np_match_value}>{formattedDepositAmount}</Text>
+                            <Text style={styles.np_match_label}>
+                                Collected amount
+                            </Text>
+                            <Text style={styles.np_match_value}>
+                                {formattedDepositAmount}
+                            </Text>
                         </View>
                         <View style={styles.np_match_column}>
-                            <Text style={styles.np_match_label}>Denomination total</Text>
-                            <Text style={styles.np_match_value}>{formattedTotalAmount}</Text>
+                            <Text style={styles.np_match_label}>
+                                Denomination total
+                            </Text>
+                            <Text style={styles.np_match_value}>
+                                {formattedTotalAmount}
+                            </Text>
                         </View>
                     </View>
-                    <Text style={[
-                        styles.np_match_title,
-                        canContinue && styles.np_match_success_text,
-                        isOverAmount && styles.np_match_error_text,
-                    ]}>
-                        {canContinue ? '✓ ' : isOverAmount ? '! ' : ''}{validationTitle}
+                    <Text
+                        style={[
+                            styles.np_match_title,
+                            canContinue && styles.np_match_success_text,
+                            isOverAmount && styles.np_match_error_text,
+                        ]}
+                    >
+                        {canContinue ? '✓ ' : isOverAmount ? '! ' : ''}
+                        {validationTitle}
                     </Text>
-                    <Text style={styles.np_match_message}>{validationMessage}</Text>
+                    <Text style={styles.np_match_message}>
+                        {validationMessage}
+                    </Text>
                 </View>
             ) : null}
 

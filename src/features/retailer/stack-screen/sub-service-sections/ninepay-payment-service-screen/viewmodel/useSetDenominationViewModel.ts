@@ -5,7 +5,10 @@ import { useMemo, useCallback } from 'react';
 import { useToast } from '@store/toast/toast.selector';
 import { usePaymentServiceStore } from '@store/payment-service/paymentService.store';
 
-import { DENOMINATION_CONFIGS, type DenominationConfig } from '../model/denomination.config';
+import {
+    DENOMINATION_CONFIGS,
+    type DenominationConfig,
+} from '../model/denomination.config';
 
 export interface DenominationRowItem extends DenominationConfig {
     count: number;
@@ -25,8 +28,10 @@ const useSetDenominationViewModel = () => {
     } = usePaymentServiceStore();
 
     const numericDepositAmount = Number(depositAmount);
-    const hasValidDeposit = /^\d+$/.test(depositAmount) &&
-        Number.isSafeInteger(numericDepositAmount) && numericDepositAmount > 0;
+    const hasValidDeposit =
+        /^\d+$/.test(depositAmount) &&
+        Number.isSafeInteger(numericDepositAmount) &&
+        numericDepositAmount > 0;
 
     const getCount = useCallback(
         (value: number): number => {
@@ -99,21 +104,32 @@ const useSetDenominationViewModel = () => {
         return `₹${totalDenominationAmount.toLocaleString('en-IN')}`;
     }, [totalDenominationAmount]);
 
-    const difference = hasValidDeposit ? numericDepositAmount - totalDenominationAmount : 0;
-    const canContinue = hasValidDeposit && difference === 0 && totalDenominationAmount > 0;
+    const difference = hasValidDeposit
+        ? numericDepositAmount - totalDenominationAmount
+        : 0;
+    const canContinue =
+        hasValidDeposit && difference === 0 && totalDenominationAmount > 0;
     const isOverAmount = hasValidDeposit && difference < 0;
     const formattedDepositAmount = hasValidDeposit
-        ? `₹${numericDepositAmount.toLocaleString('en-IN')}` : '—';
-    const formattedDifference = `₹${Math.abs(difference).toLocaleString('en-IN')}`;
-    const validationTitle = !hasValidDeposit ? 'Enter deposit amount'
-        : canContinue ? 'Amounts matched'
-        : isOverAmount ? `${formattedDifference} extra added`
+        ? `₹${numericDepositAmount.toLocaleString('en-IN')}`
+        : '—';
+    const formattedDifference = `₹${Math.abs(difference).toLocaleString(
+        'en-IN',
+    )}`;
+    const validationTitle = !hasValidDeposit
+        ? 'Enter collected amount'
+        : canContinue
+        ? 'Amounts matched'
+        : isOverAmount
+        ? `${formattedDifference} extra added`
         : `${formattedDifference} remaining`;
     const validationMessage = !hasValidDeposit
         ? 'Enter a positive whole-rupee amount to match your denominations.'
-        : canContinue ? 'Your denomination total matches the deposit. You can continue.'
-        : isOverAmount ? `Remove ${formattedDifference} from denominations to match your deposit.`
-        : `Add ${formattedDifference} in notes or coins to match your deposit.`;
+        : canContinue
+        ? 'Your denomination total matches the collected amount. You can continue.'
+        : isOverAmount
+        ? `Remove ${formattedDifference} from denominations to match your collected amount.`
+        : `Add ${formattedDifference} in notes or coins to match your collected amount.`;
 
     const onContinue = useCallback(() => {
         if (!canContinue) {

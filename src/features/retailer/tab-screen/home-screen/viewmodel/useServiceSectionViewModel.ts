@@ -10,9 +10,9 @@ import { navigate } from '@navigation/navigationService';
 
 /**Local Imports */
 import { getSubServiceIcon } from '../helper/subServiceIcons';
-import { isFallbackServiceId } from '../helper/serviceFallback';
+// import { isFallbackServiceId } from '../helper/serviceFallback';
+// import { useWalletAccessStore } from '@store/wallet/walletAccess.store';
 import { useToast } from '@store/toast/toast.selector';
-import { useWalletAccessStore } from '@store/wallet/walletAccess.store';
 
 const HOME_SUB_SERVICE_LIMIT = 8;
 
@@ -41,9 +41,9 @@ const useServiceSectionViewModel = (
 ) => {
     const serviceCode = service.serviceCode;
     const { showToast } = useToast();
-    const checkWalletAccess = useWalletAccessStore(
-        (state) => state.checkWalletAccess,
-    );
+    // const checkWalletAccess = useWalletAccessStore(
+    //     (state) => state.checkWalletAccess,
+    // );
     const title =
         serviceCode === 'BBPS'
             ? 'Pay Your Bills'
@@ -95,57 +95,57 @@ const useServiceSectionViewModel = (
             }));
     }, [service.subServices, serviceCode, subServiceLimit]);
 
-    const handleSubServicePress = useCallback(
-        (item: CategoryGridItem) => {
-            if (!checkWalletAccess()) return;
-            const subService = service.subServices.find(
-                (entry) => entry.id === item.id,
-            );
+    // const handleSubServicePress = useCallback(
+    //     (item: CategoryGridItem) => {
+    //         if (!checkWalletAccess()) return;
+    //         const subService = service.subServices.find(
+    //             (entry) => entry.id === item.id,
+    //         );
 
-            if (!subService) return;
+    //         if (!subService) return;
 
-            if (isFallbackServiceId(subService.id)) {
-                showToast(
-                    'info',
-                    'This service is temporarily unavailable. Please try again later.',
-                );
-                return;
-            }
+    //         if (isFallbackServiceId(subService.id)) {
+    //             showToast(
+    //                 'info',
+    //                 'This service is temporarily unavailable. Please try again later.',
+    //             );
+    //             return;
+    //         }
 
-            const displayName =
-                subService.displayName || subService.subServiceName;
+    //         const displayName =
+    //             subService.displayName || subService.subServiceName;
 
-            if (serviceCode === 'BBPS') {
-                navigate('BbpsBillerScreen', {
-                    subServiceId: subService.id,
-                    displayName,
-                });
-                return; 
-            }
-            if (serviceCode === 'RC_RECHARGE') {
-                navigate('RechargeFinalFormScreen', {
-                    serviceId: service.id,
-                    subServiceId: subService.id,
-                    subServiceCode: subService.subServiceCode,
-                    displayName,
-                });
-                return;
-            }
+    //         if (serviceCode === 'BBPS') {
+    //             navigate('BbpsBillerScreen', {
+    //                 subServiceId: subService.id,
+    //                 displayName,
+    //             });
+    //             return;
+    //         }
+    //         if (serviceCode === 'RC_RECHARGE') {
+    //             navigate('RechargeFinalFormScreen', {
+    //                 serviceId: service.id,
+    //                 subServiceId: subService.id,
+    //                 subServiceCode: subService.subServiceCode,
+    //                 displayName,
+    //             });
+    //             return;
+    //         }
 
-            if (serviceCode === 'PS') {
-                navigate('NinepayPaymentServiceScreen', {
-                    displayName,
-                    subServiceCode: subService.subServiceCode,
-                });
-                return;
-            }
-        },
-        [service, serviceCode, showToast, checkWalletAccess],
-    );
+    //         if (serviceCode === 'PS') {
+    //             navigate('NinepayPaymentServiceScreen', {
+    //                 displayName,
+    //                 subServiceCode: subService.subServiceCode,
+    //             });
+    //             return;
+    //         }
+    //     },
+    //     [service, serviceCode, showToast, checkWalletAccess],
+    // );
 
-    // const handleSubServicePress = () => {
-    //     showToast('info', 'Work in progress');
-    // };
+    const handleSubServicePress = () => {
+        showToast('info', 'Work in progress');
+    };
 
     const handleViewAll = useCallback(() => {
         navigate('AllSubServicesScreen', { service });

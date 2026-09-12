@@ -9,16 +9,16 @@ import { useScrollHandler } from '@hooks';
 
 /**Navigation */
 import type { ContentStackParamList } from '@navigation/navigationTypes';
-import { navigate } from '@navigation/navigationService';
+// import { navigate } from '@navigation/navigationService';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
 
 /**Local Imports */
 import { getSubServiceIcon } from '@features/retailer/tab-screen/home-screen/helper/subServiceIcons';
-import { isFallbackServiceId } from '@features/retailer/tab-screen/home-screen/helper/serviceFallback';
+// import { isFallbackServiceId } from '@features/retailer/tab-screen/home-screen/helper/serviceFallback';
 import { useToast } from '@store/toast/toast.selector';
-import { useWalletAccessStore } from '@store/wallet/walletAccess.store';
+// import { useWalletAccessStore } from '@store/wallet/walletAccess.store';
 import { isDthRecharge } from '../../helper/rechargeType';
 
 type AllSubServicesRoute = RouteProp<
@@ -95,9 +95,9 @@ const useAllSubServicesViewModel = () => {
     const { service } = useRoute<AllSubServicesRoute>().params;
     const serviceCode = service.serviceCode;
     const { showToast } = useToast();
-    const checkWalletAccess = useWalletAccessStore(
-        (state) => state.checkWalletAccess,
-    );
+    // const checkWalletAccess = useWalletAccessStore(
+    //     (state) => state.checkWalletAccess,
+    // );
     const title =
         serviceCode === 'BBPS'
             ? 'Pay Your Bills'
@@ -194,30 +194,34 @@ const useAllSubServicesViewModel = () => {
     //     [service, serviceCode],
     // );
 
-    const handleSubServicePress = (item: CategoryGridItem) => {
-        if (!checkWalletAccess()) return;
-        if (isFallbackServiceId(item.id)) {
-            showToast(
-                'info',
-                'This service is temporarily unavailable. Please try again later.',
-            );
-            return;
-        }
-        if (serviceCode === 'RC_RECHARGE') {
-            const subService = service.subServices.find(
-                (entry) => entry.id === item.id,
-            );
-            if (!subService) return;
-            navigate('RechargeFinalFormScreen', {
-                serviceId: service.id,
-                subServiceId: subService.id,
-                subServiceCode: subService.subServiceCode,
-                displayName:
-                    subService.displayName || subService.subServiceName,
-            });
-            return;
-        }
-        showToast('info', 'work in progress');
+    // const handleSubServicePress = (item: CategoryGridItem) => {
+    //     // if (!checkWalletAccess()) return;
+    //     // if (isFallbackServiceId(item.id)) {
+    //     //     showToast(
+    //     //         'info',
+    //     //         'This service is temporarily unavailable. Please try again later.',
+    //     //     );
+    //     //     return;
+    //     // }
+    //     // if (serviceCode === 'RC_RECHARGE') {
+    //     //     const subService = service.subServices.find(
+    //     //         (entry) => entry.id === item.id,
+    //     //     );
+    //     //     if (!subService) return;
+    //     //     navigate('RechargeFinalFormScreen', {
+    //     //         serviceId: service.id,
+    //     //         subServiceId: subService.id,
+    //     //         subServiceCode: subService.subServiceCode,
+    //     //         displayName:
+    //     //             subService.displayName || subService.subServiceName,
+    //     //     });
+    //     //     return;
+    //     // }
+    //     showToast('info', 'work in progress');
+    // };
+
+    const handleSubServicePress = () => {
+        showToast('info', 'Work in progress');
     };
 
     return {
