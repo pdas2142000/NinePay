@@ -97,7 +97,7 @@ const WalletBanner: React.FC<WalletBannerProps> = ({
                         >
                             {!isBalanceVisible
                                 ? Number(
-                                      walletDetails?.payInTotalBalance ?? 0,
+                                      walletDetails?.payInAvailableBalance ?? 0,
                                   ).toLocaleString('en-IN')
                                 : '*****'}
                         </Text>
@@ -129,7 +129,8 @@ const WalletBanner: React.FC<WalletBannerProps> = ({
                                 <Text
                                     style={[
                                         styles.np_available_text,
-                                        isWalletBlocked && styles.np_blocked_text,
+                                        isWalletBlocked &&
+                                            styles.np_blocked_text,
                                     ]}
                                 >
                                     {isWalletBlocked
