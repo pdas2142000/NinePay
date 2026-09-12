@@ -436,7 +436,7 @@
     },
     "Wallet_Document": {
         "cancelled_cheque": {
-            "label": "Cancelled Cheque",
+            "label": "Cancelled Cheque or Bank Statement",
             "placeholder": "PDF, JPG, JPEG, PNG, WEBP less than 10MB",
             "errors": {
                 "required": "Cancelled cheque image is required",
