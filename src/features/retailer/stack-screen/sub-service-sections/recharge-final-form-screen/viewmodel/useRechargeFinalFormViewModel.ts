@@ -8,6 +8,7 @@ import { useScrollHandler } from '@hooks';
 import type { ContentStackParamList } from '@navigation/navigationTypes';
 import { navigate, replace } from '@navigation/navigationService';
 import { getSubServiceIcon } from '@features/retailer/tab-screen/home-screen/helper/subServiceIcons';
+import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
 import { isDthRecharge } from '../../helper/rechargeType';
 
 interface RechargeFormValues {
@@ -70,12 +71,12 @@ const useRechargeFinalFormViewModel = () => {
                                 }. Check transaction history for updates.`,
                         );
                         queryClient.invalidateQueries({
-                            queryKey: ['wallet_info'],
+                            queryKey: homeKeys.walletStatus(userId),
                         });
                         return;
                     }
                     queryClient.invalidateQueries({
-                        queryKey: ['wallet_info'],
+                        queryKey: homeKeys.walletStatus(userId),
                     });
                     navigate('ThankYouScreen', {
                         title: 'Recharge Successful!',

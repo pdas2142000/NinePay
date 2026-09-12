@@ -20,6 +20,9 @@ export const SetupYourWalletStyles = StyleSheet.create({
     np_info_header: {
         marginTop: ms(16),
     },
+    np_divider: {
+        marginVertical: ms(3),
+    },
     np_page_info_text: {
         color: colors.np_text + '80',
         fontFamily: fonts.Font_500,

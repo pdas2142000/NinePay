@@ -18,6 +18,7 @@ import WalletIcon from '@svgs/wallet.svg';
 /**Styles */
 import { colors, IconProps } from '@theme';
 import { SetupYourWalletStyles as styles } from './styles';
+import InfoBanner from '@comp/info-banner';
 
 const SetupYourWalletScreen: React.FC = () => {
     const walletHook = useSetupYourWalletViewModel();
@@ -68,6 +69,14 @@ const SetupYourWalletScreen: React.FC = () => {
                         }
                         style={styles.np_info_header}
                     />
+                    <View style={styles.np_divider} />
+                    {headerContent.type !== 'UPLOAD_WALLET_DOCUMENTS' && (
+                        <InfoBanner
+                            info={
+                                'Please review your documents before uploading, and contact NinePay Support if you need help with any corrections.'
+                            }
+                        />
+                    )}
                     {isWalletFormFill ? (
                         <WalletDocument
                             {...{
