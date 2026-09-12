@@ -130,7 +130,7 @@ export const SupportData = [
     },
     {
         id: 4,
-        menu: 'Social Links',
+        menu: 'Social Media Links',
         size: ms(15),
         icon: SocialLinksIcon,
         isLine: false,

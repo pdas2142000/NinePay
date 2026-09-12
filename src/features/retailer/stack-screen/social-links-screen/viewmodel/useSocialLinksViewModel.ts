@@ -3,7 +3,7 @@ import { useScrollHandler } from '@hooks';
 import { useToast } from '@store/toast/toast.selector';
 import FacebookIcon from '@svgs/social/facebook.svg';
 import YoutubeIcon from '@svgs/social/youtube.svg';
-import XIcon from '@svgs/social/x.svg';
+import InstagramIcon from '@svgs/social/instagram.svg';
 import LinkedinIcon from '@svgs/social/linkedin.svg';
 import PlaystoreIcon from '@svgs/social/google-play.svg';
 import { useSocialLinks } from '../api/socialLinks.query';
@@ -22,7 +22,12 @@ const socialChannels = [
         Icon: YoutubeIcon,
         hint: 'Watch our latest videos',
     },
-    { key: 'companyX', title: 'X', Icon: XIcon, hint: 'Join the conversation' },
+    {
+        key: 'companyX',
+        title: 'X',
+        Icon: InstagramIcon,
+        hint: 'Join the conversation',
+    },
     {
         key: 'companyLinkedin',
         title: 'LinkedIn',

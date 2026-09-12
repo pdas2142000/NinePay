@@ -63,7 +63,7 @@ const SetRolesScreen: React.FC = () => {
                         </View>
                         <View style={styles.np_text_box}>
                             <SectionHeader
-                                title="Connect with us"
+                                title="Social Media Links"
                                 subtitle="Follow us for the latest news and updates"
                                 style={styles.np_social_heading}
                             />
