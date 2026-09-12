@@ -78,7 +78,7 @@ const WalletHistoryScreen: React.FC = () => {
         filterData,
         clearFilter,
         setFilterData,
-        setFilterModal, 
+        setFilterModal,
     ]);
 
     return (
@@ -91,7 +91,7 @@ const WalletHistoryScreen: React.FC = () => {
                 isScreenBack: true,
                 contentStyle: styles.np_container,
                 enableRefresh: true,
-                onRefresh: onRefresh, 
+                onRefresh: onRefresh,
                 refreshing: refreshing,
                 isScrollWhenLoading: transactionHistoryLoading,
                 onLoadMore: fetchNextPage,
@@ -149,7 +149,9 @@ const WalletHistoryScreen: React.FC = () => {
                         return (
                             <ActionListCard
                                 title={isCredit ? 'Credited' : 'Debited'}
-                                titleProps={{ style: { color: transactionColor } }}
+                                titleProps={{
+                                    style: { color: transactionColor },
+                                }}
                                 onPress={() =>
                                     navigate('TransactionHistoryScreen', {
                                         transactionInfo: TransactionInfo,
@@ -185,6 +187,45 @@ const WalletHistoryScreen: React.FC = () => {
                                     </View>
                                 }
                                 stackTrailing
+                                footerContent={
+                                    <View style={styles.np_balance_row}>
+                                        <View style={styles.np_balance_column}>
+                                            <Text
+                                                style={styles.np_balance_label}
+                                            >
+                                                Opening balance
+                                            </Text>
+                                            <Text
+                                                style={styles.np_balance_value}
+                                            >
+                                                {item?.previousBalance != null
+                                                    ? `₹${formatWithCommas(
+                                                          item.previousBalance,
+                                                      )}`
+                                                    : '--'}
+                                            </Text>
+                                        </View>
+                                        <View
+                                            style={styles.np_balance_divider}
+                                        />
+                                        <View style={styles.np_balance_column}>
+                                            <Text
+                                                style={styles.np_balance_label}
+                                            >
+                                                Closing balance
+                                            </Text>
+                                            <Text
+                                                style={styles.np_balance_value}
+                                            >
+                                                {item?.updatedBalance != null
+                                                    ? `₹${formatWithCommas(
+                                                          item.updatedBalance,
+                                                      )}`
+                                                    : '--'}
+                                            </Text>
+                                        </View>
+                                    </View>
+                                }
                                 showChevron
                                 trailing={
                                     <View style={styles.np_amount_box}>

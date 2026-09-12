@@ -5,6 +5,37 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '@theme';
 
 export const WalletHistoryScreenStyles = StyleSheet.create({
+    np_balance_row: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        marginTop: ms(10),
+        padding: ms(10),
+        gap: ms(10),
+        borderRadius: ms(10),
+        backgroundColor: colors.np_primary + '08',
+        borderWidth: 1,
+        borderColor: colors.np_primary + '12',
+    },
+    np_balance_column: {
+        width: '49%',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: ms(4),
+    },
+    np_balance_divider: {
+        width: 1,
+        backgroundColor: colors.np_primary + '17',
+    },
+    np_balance_label: {
+        color: colors.np_text + '99',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(10),
+    },
+    np_balance_value: {
+        color: colors.np_primary,
+        fontFamily: fonts.Font_600,
+        fontSize: ms(12),
+    },
     np_search_bar: {
         height: ms(43),
         borderRadius: ms(13),
