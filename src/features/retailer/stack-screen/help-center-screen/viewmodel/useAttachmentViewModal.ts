@@ -151,10 +151,13 @@ const useAttachmentViewModal = (
      */
     const validateAttachments = () => {
         const fields = ['image', 'video', 'audio'];
+
         let hasAtLeastOne = false;
         let isValid = true;
+
         fields.forEach((field) => {
             const value = watch(field);
+
             if (value) {
                 hasAtLeastOne = true;
 
@@ -172,49 +175,64 @@ const useAttachmentViewModal = (
                 clearErrors(field as any);
             }
         });
-        return hasAtLeastOne && isValid;
+
+        return {
+            hasAttachment: hasAtLeastOne,
+            isValid,
+        };
     };
 
     /**
      * On Next Handler
      */
     const onNext = async () => {
-        // validate Issue Details form first
         const isIssueValid = await validateIssueForm?.();
+
         if (!isIssueValid) {
             scrollToIssueForm();
             return;
         }
-        const valid = validateAttachments();
-        if (valid) {
-            completeSupportTicket(
-                { ticketId },
-                {
-                    onSuccess: async (res) => {
-                        await invalidate(
-                            trackRequestKeys.single(draftId ?? ''),
-                        );
-                        await invalidate(trackRequestKeys.list(userId ?? ''));
-                        setShowModal(false);
-                        navigate('ThankYouScreen', {
-                            title: 'Request Submitted',
-                            subtext: `Your request ID is ${ticketRef}. we'll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
-                            buttonName: 'Track Status',
-                            onNavigate: () =>
-                                replace('TrackDetailsScreen', {
-                                    id: res?.ticketId,
-                                    ref: res?.ticketRef,
-                                    type: 'SUPPORT',
-                                    backToProfile: true, 
-                                }),
-                            type: 'help-center',
-                        });
-                    },
-                },
-            );
-        } else {
-            setShowModal(true);
+
+        const { hasAttachment, isValid } = validateAttachments();
+
+        // Attachment selected but not uploaded
+        if (hasAttachment && !isValid) {
+            setShowModal(false);
+            return;
         }
+
+        // No attachment selected
+        if (!hasAttachment) {
+            setShowModal(true);
+            return;
+        }
+
+        completeSupportTicket(
+            { ticketId },
+            {
+                onSuccess: async (res) => {
+                    await invalidate(trackRequestKeys.single(draftId ?? ''));
+
+                    await invalidate(trackRequestKeys.list(userId ?? ''));
+
+                    setShowModal(false);
+
+                    navigate('ThankYouScreen', {
+                        title: 'Request Submitted',
+                        subtext: `Your request ID is ${ticketRef}. we'll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
+                        buttonName: 'Track Status',
+                        onNavigate: () =>
+                            replace('TrackDetailsScreen', {
+                                id: res?.ticketId,
+                                ref: res?.ticketRef,
+                                type: 'SUPPORT',
+                                backToProfile: true,
+                            }),
+                        type: 'help-center',
+                    });
+                },
+            },
+        );
     };
 
     /**
@@ -223,10 +241,10 @@ const useAttachmentViewModal = (
     const NotAttachmentAdded = () => {
         completeSupportTicket(
             { ticketId },
-            { 
+            {
                 onSuccess: (res) => {
                     setShowModal(false);
-                    navigate('ThankYouScreen', { 
+                    navigate('ThankYouScreen', {
                         title: 'Request Submitted',
                         subtext: `Your request ID is ${ticketRef}. we'll review it shortly. Need help? Visit the Help Center to raise a support ticket.`,
                         buttonName: 'Track Status',
