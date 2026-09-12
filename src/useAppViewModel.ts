@@ -6,13 +6,19 @@ import NetInfo, {
 import { askNotificationPermission } from '@core/media/notification.service';
 import messaging from '@react-native-firebase/messaging';
 import { showNotification } from '@utils/notification';
+import { useInvalidateQueries } from '@hooks';
+import { homeKeys } from '@features/retailer/tab-screen/home-screen/api/home.key';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 export const useAppViewModel = () => {
     const [isConnected, setIsConnected] = useState<boolean | null>(true);
     const [isNetworkModalVisible, setIsNetworkModalVisible] = useState(false);
     const [connectionLabel, setConnectionLabel] = useState('Weak connection');
     const [isCheckingNetwork, setIsCheckingNetwork] = useState(false);
+
     const wasPoorConnection = useRef(false);
+    const { invalidate } = useInvalidateQueries();
+    const { userId } = useAuth();
 
     const updateNetworkState = useCallback((state: NetInfoState) => {
         setIsConnected(state.isConnected);
@@ -82,9 +88,10 @@ export const useAppViewModel = () => {
                 remoteMessage.notification?.title,
                 remoteMessage.notification?.body,
             );
+            invalidate(homeKeys.walletStatus(userId));
         });
         return unsubscribe;
-    }, []);
+    }, [invalidate, userId]);
 
     // Expose only what the View needs to know
     return {
