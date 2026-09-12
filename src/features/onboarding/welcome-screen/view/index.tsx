@@ -67,7 +67,7 @@ const WelcomeScreen: React.FC = () => {
                             <ImageBox
                                 source={
                                     companyImage?.url ??
-                                    require('@images/starter-screen.webp')
+                                    require('@images/welcome_image.png')
                                 }
                                 resizeMode="stretch"
                                 imageStyle={styles.np_hero_image}
