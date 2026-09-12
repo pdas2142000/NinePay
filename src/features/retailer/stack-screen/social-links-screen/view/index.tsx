@@ -85,7 +85,11 @@ const SocialLinksScreen: React.FC = () => {
                         return (
                             <ActionListCard
                                 key={item.key}
-                                title={item.title}
+                                title={
+                                    item.title === 'X'
+                                        ? 'Instagram'
+                                        : item.title
+                                }
                                 onPress={() => {
                                     openLink(item.url);
                                 }}
@@ -93,12 +97,6 @@ const SocialLinksScreen: React.FC = () => {
                                 leading={<Icon {...IconProps(22)} />}
                                 subtitleContent={
                                     <View>
-                                        <Text
-                                            style={styles.np_link_value}
-                                            numberOfLines={1}
-                                        >
-                                            {item.url}
-                                        </Text>
                                         <Text style={styles.np_link_hint}>
                                             {item.hint}
                                         </Text>
