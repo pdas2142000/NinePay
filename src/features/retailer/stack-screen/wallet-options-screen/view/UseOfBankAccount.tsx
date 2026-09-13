@@ -21,14 +21,14 @@ const sections: InstructionSection[] = [
     {
         title: 'Required details',
         items: [
-            'Deposit Mode â€” Select the payment method used.',
-            'Transaction Date â€” Select the transfer date.',
-            'Amount â€” Enter the exact amount transferred.',
-            "Depositor Name â€” Enter the account holder's name used for the transfer.",
-            'Branch Location â€” Enter the branch location if applicable.',
-            'IFSC Code â€” Enter the branch IFSC code if applicable.',
-            'Receipt â€” Upload a clear image or transaction screenshot.',
-            'Remarks â€” Add extra information if required (optional).',
+            'Deposit Mode — Select the payment method used.',
+            'Transaction Date — Select the transfer date.',
+            'Amount — Enter the exact amount transferred.',
+            "Depositor Name — Enter the account holder's name used for the transfer.",
+            'Branch Location — Enter the branch location if applicable.',
+            'IFSC Code — Enter the branch IFSC code if applicable.',
+            'Receipt — Upload a clear image or transaction screenshot.',
+            'Remarks — Add extra information if required (optional).',
         ],
     },
     {
