@@ -13,6 +13,7 @@ import { getSubServiceIcon } from '../helper/subServiceIcons';
 import { isFallbackServiceId } from '../helper/serviceFallback';
 import { useWalletAccessStore } from '@store/wallet/walletAccess.store';
 import { useToast } from '@store/toast/toast.selector';
+import { isUat } from '@core/theme';
 
 const HOME_SUB_SERVICE_LIMIT = 8;
 
@@ -95,7 +96,7 @@ const useServiceSectionViewModel = (
             }));
     }, [service.subServices, serviceCode, subServiceLimit]);
 
-    const handleSubServicePress = useCallback(
+    const handleSubServiceAction = useCallback(
         (item: CategoryGridItem) => {
             if (!checkWalletAccess()) return;
             const subService = service.subServices.find(
@@ -143,9 +144,9 @@ const useServiceSectionViewModel = (
         [service, serviceCode, showToast, checkWalletAccess],
     );
 
-    // const handleSubServicePress = () => {
-    //     showToast('info', 'Work in progress');
-    // };
+    const handleSubServicePressProd = () => {
+        showToast('info', 'Work in progress');
+    };
 
     const handleViewAll = useCallback(() => {
         navigate('AllSubServicesScreen', { service });
@@ -156,7 +157,9 @@ const useServiceSectionViewModel = (
         serviceCode,
         items,
         showViewAll: service.subServices.length > subServiceLimit,
-        handleSubServicePress,
+        handleSubServicePress: isUat
+            ? handleSubServiceAction
+            : handleSubServicePressProd,
         handleViewAll,
         showToast,
     };

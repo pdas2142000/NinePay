@@ -18,8 +18,12 @@ export const RechargeWalletSchema = yup.object().shape({
         ),
     deposit_mode: yup.string().required(fields.deposit_mode.errors.required),
     transaction_date: yup
-        .string()
-        .required(fields.transaction_date.errors.required),
+        .object<{ date?: string }>()
+        .test(
+            'date-required',
+            fields.transaction_date.errors.required,
+            (value) => Boolean((value as { date?: string } | undefined)?.date),
+        ),
     transaction_id: yup
         .string()
         .trim()

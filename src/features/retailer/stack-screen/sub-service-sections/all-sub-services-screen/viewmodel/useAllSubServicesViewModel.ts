@@ -1,5 +1,5 @@
 /**React Imports */
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 
 /**Library */
 import { RouteProp, useRoute } from '@react-navigation/native';
@@ -20,6 +20,7 @@ import { isFallbackServiceId } from '@features/retailer/tab-screen/home-screen/h
 import { useToast } from '@store/toast/toast.selector';
 import { useWalletAccessStore } from '@store/wallet/walletAccess.store';
 import { isDthRecharge } from '../../helper/rechargeType';
+import { isUat } from '@core/theme/responsive';
 
 type AllSubServicesRoute = RouteProp<
     ContentStackParamList,
@@ -171,58 +172,59 @@ const useAllSubServicesViewModel = () => {
         ].filter((section) => section.data.length > 0);
     }, [service.subServices, serviceCode, items]);
 
-    // const handleSubServicePress = useCallback(
-    //     (item: CategoryGridItem) => {
-    //         const subService = service.subServices.find(
-    //             (entry) => entry.id === item.id,
-    //         );
+    const handleSubServiceAction = useCallback(
+        (item: CategoryGridItem) => {
+            if (!checkWalletAccess()) return;
 
-    //         if (!subService) return;
-
-    //         const displayName =
-    //             subService.displayName || subService.subServiceName;
-
-    //         if (serviceCode === 'BBPS') {
-    //             navigate('BbpsBillerScreen', {
-    //                 subServiceId: subService.id,
-    //                 displayName,
-    //             });
-    //             return;
-    //         }
-
-    //     },
-    //     [service, serviceCode],
-    // );
-
-    const handleSubServicePress = (item: CategoryGridItem) => {
-        if (!checkWalletAccess()) return;
-        if (isFallbackServiceId(item.id)) {
-            showToast(
-                'info',
-                'This service is temporarily unavailable. Please try again later.',
-            );
-            return;
-        }
-        if (serviceCode === 'RC_RECHARGE') {
             const subService = service.subServices.find(
                 (entry) => entry.id === item.id,
             );
-            if (!subService) return;
-            navigate('RechargeFinalFormScreen', {
-                serviceId: service.id,
-                subServiceId: subService.id,
-                subServiceCode: subService.subServiceCode,
-                displayName:
-                    subService.displayName || subService.subServiceName,
-            });
-            return;
-        }
-        showToast('info', 'work in progress');
-    };
 
-    // const handleSubServicePress = () => {
-    //     showToast('info', 'Work in progress');
-    // }
+            if (!subService) return;
+
+            if (isFallbackServiceId(subService.id)) {
+                showToast(
+                    'info',
+                    'This service is temporarily unavailable. Please try again later.',
+                );
+                return;
+            }
+
+            const displayName =
+                subService.displayName || subService.subServiceName;
+
+            if (serviceCode === 'BBPS') {
+                navigate('BbpsBillerScreen', {
+                    subServiceId: subService.id,
+                    displayName,
+                });
+                return;
+            }
+
+            if (serviceCode === 'RC_RECHARGE') {
+                navigate('RechargeFinalFormScreen', {
+                    serviceId: service.id,
+                    subServiceId: subService.id,
+                    subServiceCode: subService.subServiceCode,
+                    displayName,
+                });
+                return;
+            }
+
+            if (serviceCode === 'PS') {
+                navigate('NinepayPaymentServiceScreen', {
+                    displayName,
+                    subServiceCode: subService.subServiceCode,
+                });
+                return;
+            }
+        },
+        [checkWalletAccess, service, serviceCode, showToast],
+    );
+
+    const handleSubServicePressProd = () => {
+        showToast('info', 'Work in progress');
+    };
 
     return {
         scrollY,
@@ -233,7 +235,9 @@ const useAllSubServicesViewModel = () => {
         items,
         bbpsSections,
         rechargeSections,
-        handleSubServicePress,
+        handleSubServicePress: isUat
+            ? handleSubServiceAction
+            : handleSubServicePressProd,
     };
 };
 

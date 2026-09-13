@@ -36,7 +36,7 @@ export const useToastStore = create<ToastState>((set) => ({
             set((state) => ({
                 toast: { ...state.toast, visible: false },
             }));
-        }, 1700);
+        }, 4000);
     },
 
     /** Hides the visible toast immediately without altering its last message. */
