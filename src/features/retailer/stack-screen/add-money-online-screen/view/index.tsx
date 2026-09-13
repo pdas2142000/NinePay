@@ -33,7 +33,7 @@ const AddMoneyOnline: React.FC = () => {
         QUICK_AMOUNTS,
         handleAmountSelect,
         amount,
-        onPayUrbanrupee,
+        onPayment,
         isPaymentInitialPending,
     } = useAddMoneyOnlineViewModel();
 
@@ -104,7 +104,7 @@ const AddMoneyOnline: React.FC = () => {
             </View>
             <Button
                 {...{
-                    onPress: onPayUrbanrupee,
+                    onPress: onPayment,
                     isCustom: true,
                     loading: isPaymentInitialPending,
                     disabled: isPaymentInitialPending,

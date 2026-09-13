@@ -155,7 +155,7 @@ const TopupListScreen: React.FC = () => {
                                 'N/A',
                         ).toUpperCase();
                         const subtitle = formatText(
-                            item?.paymentMode ?? 'GATEWAY',
+                            item?.paymentMode ?? 'Online Recharge',
                         ).toUpperCase();
 
                         return (

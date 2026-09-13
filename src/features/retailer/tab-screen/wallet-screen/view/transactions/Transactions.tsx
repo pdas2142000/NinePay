@@ -81,7 +81,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                             item.customeRechargeRequestId ??
                             'N/A';
                         const subtitle = formatText(
-                            item.paymentMode ?? 'GATEWAY',
+                            item.paymentMode ?? 'Online Recharge',
                         ).toUpperCase();
 
                         return (

@@ -9,7 +9,10 @@ import {
     RechargeWalletOnlineformValue,
 } from '../model/addMoneyOnline.model';
 import { OnlineAddMoneySchema } from '../schema/add-money-online.schema';
-import { useUrbanrupeeInitial } from '../api/addMoneyOnline.query';
+import {
+    useAirpayInitial,
+    useUrbanrupeeInitial,
+} from '../api/addMoneyOnline.query';
 import { MethordData, QUICK_AMOUNTS } from '../helper/addMoneyOnline.helper';
 import { navigate } from '@navigation/navigationService';
 
@@ -19,6 +22,7 @@ import { useToast } from '@store/toast/toast.selector';
 
 /**Hooks */
 import { useScrollHandler } from '@hooks';
+import { isUat } from '@core/theme';
 
 const useAddMoneyOnlineViewModel = () => {
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -43,10 +47,8 @@ const useAddMoneyOnlineViewModel = () => {
 
     const amount = watch('amount');
 
-    /* Airpay is temporarily disabled.
     const { isFetching: isAirpayPending, refetch: fetchAirpayInitial } =
         useAirpayInitial(userId ?? '', Number(amount));
-    */
     const { isPending: isUrbanrupeePending, mutate: initiateUrbanrupee } =
         useUrbanrupeeInitial(userId ?? '');
 
@@ -57,17 +59,21 @@ const useAddMoneyOnlineViewModel = () => {
         });
     };
 
-    /* Airpay is temporarily disabled.
     const onPayAirpay = handleSubmit(async () => {
-        const { data } = await fetchAirpayInitial();
+        const { data, error } = await fetchAirpayInitial();
 
         if (data) {
             navigate('GatewayWebview', {
                 paymentHtml: data,
             });
+            return;
         }
+
+        showToast(
+            'error',
+            error?.message ?? 'Something went wrong. Please try again',
+        );
     });
-    */
 
     const onPayUrbanrupee = handleSubmit(() => {
         if (!userId) return;
@@ -104,8 +110,7 @@ const useAddMoneyOnlineViewModel = () => {
 
     return {
         control,
-        onPayUrbanrupee,
-        // onPayment: selectItem?.id === 'AIRPAY' ? onPayAirpay : onPayUrbanrupee,
+        onPayment: isUat ? onPayAirpay : onPayUrbanrupee,
         scrollY,
         onScroll,
         scrollRef,
@@ -113,8 +118,7 @@ const useAddMoneyOnlineViewModel = () => {
         MethordData,
         handleAmountSelect,
         amount,
-        isPaymentInitialPending: isUrbanrupeePending,
-        // isPaymentInitialPending: isAirpayPending || isUrbanrupeePending,
+        isPaymentInitialPending: isAirpayPending || isUrbanrupeePending,
 
         /* Payment Method model values are temporarily disabled.
         MethordData,
