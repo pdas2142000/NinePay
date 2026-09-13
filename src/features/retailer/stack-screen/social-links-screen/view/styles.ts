@@ -12,12 +12,6 @@ export const SocialLinksScreenStyles = StyleSheet.create({
         marginBottom: ms(12),
     },
     np_list_box: { gap: ms(12) },
-    np_link_value: {
-        marginTop: ms(3),
-        color: colors.np_primary_dark,
-        fontFamily: fonts.Font_600,
-        fontSize: ms(11),
-    },
     np_link_hint: {
         marginTop: ms(2),
         color: colors.np_text + '73',

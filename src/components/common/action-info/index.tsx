@@ -8,7 +8,6 @@ import Spinner from '@comp/spinner';
 
 /**Styles */
 import { ActionInfoStyles as styles } from './styles';
-import { colors } from '@theme';
 
 interface ActionInfoProps {
     setIsCloseModal: React.Dispatch<React.SetStateAction<boolean>>;
@@ -17,6 +16,7 @@ interface ActionInfoProps {
     title: string;
     description: string;
     isLoading?: boolean;
+    type?: string;
 }
 
 const ActionInfo: React.FC<ActionInfoProps> = ({
@@ -26,6 +26,7 @@ const ActionInfo: React.FC<ActionInfoProps> = ({
     title,
     description,
     isLoading,
+    type,
 }) => {
     return (
         <AnimateView
@@ -77,9 +78,7 @@ const ActionInfo: React.FC<ActionInfoProps> = ({
                             <TouchableOpacity
                                 style={[
                                     styles.actionButton,
-                                    {
-                                        backgroundColor: colors.np_primary,
-                                    },
+                                    type === 'logout' && styles.np_logout_btn,
                                 ]}
                                 disabled={isLoading}
                                 onPress={onClick}
@@ -91,7 +90,13 @@ const ActionInfo: React.FC<ActionInfoProps> = ({
                                         }}
                                     />
                                 ) : (
-                                    <Text style={styles.actionButtonText}>
+                                    <Text
+                                        style={[
+                                            styles.actionButtonText,
+                                            type === 'logout' &&
+                                                styles.np_logout_btn_text,
+                                        ]}
+                                    >
                                         {btnText || 'Logout'}
                                     </Text>
                                 )}

@@ -134,7 +134,7 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                         >
                             {!showAmount
                                 ? Number(
-                                      walletDetails?.payInTotalBalance ?? 0,
+                                      walletDetails?.payInAvailableBalance ?? 0,
                                   ).toLocaleString('en-IN')
                                 : '*****'}
                         </Text>

@@ -257,6 +257,7 @@ const ProfileScreen: React.FC = () => {
                             description:
                                 'You will be signed out of your account and can sign in again anytime to continue using the app.',
                             isLoading: isLogoutLoading,
+                            type: 'logout',
                         }}
                     />
                 </AnimateView>

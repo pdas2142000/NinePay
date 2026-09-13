@@ -36,14 +36,6 @@ export const isUnsupportedPlatform = (
 ): boolean => os === 'android' && Number(version) < MINIMUM_ANDROID_API_LEVEL;
 
 const SupportedApp = () => {
-    const {
-        isConnected,
-        isNetworkModalVisible,
-        setIsNetworkModalVisible,
-        connectionLabel,
-        isCheckingNetwork,
-        checkConnectionAgain,
-    } = useAppViewModel();
     const [queryClient] = React.useState(() => new QueryClient());
 
     useEffect(() => {
@@ -52,55 +44,69 @@ const SupportedApp = () => {
 
     /** Initializes persisted session and biometric state once without providers. */
     useEffect(() => {
-        /** Prevent startup storage failures from blocking the initial app render. */
         useAuthSessionStore
             .getState()
             .restoreSession()
             .catch(() => undefined);
+
         useBiometricStore
             .getState()
             .initialize()
             .catch(() => undefined);
+
         useBiometricStore.getState().startAppStateListener();
 
-        return () => useBiometricStore.getState().stopAppStateListener();
+        return () => {
+            useBiometricStore.getState().stopAppStateListener();
+        };
     }, []);
 
     LogBox.ignoreAllLogs();
 
     return (
+        <GestureHandlerRootView style={{ flex: 1 }}>
+            <SafeAreaProvider>
+                <QueryClientProvider client={queryClient}>
+                    <AppContent />
+                </QueryClientProvider>
+            </SafeAreaProvider>
+        </GestureHandlerRootView>
+    );
+};
+
+const AppContent = () => {
+    const {
+        isConnected,
+        isNetworkModalVisible,
+        setIsNetworkModalVisible,
+        connectionLabel,
+        isCheckingNetwork,
+        checkConnectionAgain,
+    } = useAppViewModel();
+
+    return (
         <>
-            <GestureHandlerRootView style={{ flex: 1 }}>
-                <SafeAreaProvider>
-                    <QueryClientProvider client={queryClient}>
-                        {isConnected ? (
-                            <>
-                                <NavigationContainer
-                                    {...{
-                                        ref: navigationRef,
-                                        linking: linking,
-                                    }}
-                                >
-                                    <AppNavigation />
-                                </NavigationContainer>
-                                <AppToast />
-                                <WalletAccessModal />
-                                <NetworkQualityModal
-                                    visible={isNetworkModalVisible}
-                                    connectionLabel={connectionLabel}
-                                    isChecking={isCheckingNetwork}
-                                    onCheckConnection={checkConnectionAgain}
-                                    onClose={() =>
-                                        setIsNetworkModalVisible(false)
-                                    }
-                                />
-                            </>
-                        ) : (
-                            <NetworkErrorScreen />
-                        )}
-                    </QueryClientProvider>
-                </SafeAreaProvider>
-            </GestureHandlerRootView>
+            {isConnected ? (
+                <>
+                    <NavigationContainer ref={navigationRef} linking={linking}>
+                        <AppNavigation />
+                    </NavigationContainer>
+
+                    <AppToast />
+
+                    <WalletAccessModal />
+
+                    <NetworkQualityModal
+                        visible={isNetworkModalVisible}
+                        connectionLabel={connectionLabel}
+                        isChecking={isCheckingNetwork}
+                        onCheckConnection={checkConnectionAgain}
+                        onClose={() => setIsNetworkModalVisible(false)}
+                    />
+                </>
+            ) : (
+                <NetworkErrorScreen />
+            )}
         </>
     );
 };

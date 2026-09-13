@@ -55,6 +55,17 @@ export const ActionInfoStyles = StyleSheet.create({
         borderRadius: ms(100),
         justifyContent: 'center',
         alignItems: 'center',
+        backgroundColor: colors.np_primary,
+        borderWidth: ms(1),
+        borderColor: colors.np_primary,
+    },
+
+    np_logout_btn: {
+        borderColor: colors.np_error + '0D',
+        backgroundColor: colors.np_error + '0D',
+    },
+    np_logout_btn_text: {
+        color: colors.np_error,
     },
 
     actionButtonText: {
