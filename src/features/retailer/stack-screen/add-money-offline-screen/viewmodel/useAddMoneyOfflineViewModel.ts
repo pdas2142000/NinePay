@@ -7,7 +7,10 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import Clipboard from '@react-native-clipboard/clipboard';
 
 /**Local Import */
-import { DepositSlipSchema } from '../schema/addMoneyOffline.schema';
+import {
+    DepositSlipSchema,
+    RechargeWalletSchema,
+} from '../schema/addMoneyOffline.schema';
 import {
     useDepositMoneyDetailsMutation,
     useDepositRecipt,
@@ -61,8 +64,8 @@ const useAddMoneyOfflineViewModel = () => {
      */
     const { control, handleSubmit, watch, setValue } =
         useForm<RechargeWalletformValue>({
-            
             mode: 'onChange',
+            resolver: yupResolver(RechargeWalletSchema) as any,
         });
 
     const depositMode = watch('deposit_mode');
