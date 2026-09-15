@@ -23,6 +23,10 @@ import { useAuthSessionStore } from '@store/auth-session/authSession.store';
 import { useBiometricStore } from '@store/biometric/biometric.store';
 import NetworkQualityModal from '@comp/network-quality-modal';
 import WalletAccessModal from '@comp/wallet-access-modal';
+import {
+    useOnboardMaintenanceSettings,
+    useWalletMaintenanceSettings,
+} from '@features/maintenance-mode/api/maintenance.query';
 
 /**
  * App Entry Point
@@ -75,6 +79,10 @@ const SupportedApp = () => {
 };
 
 const AppContent = () => {
+    const isAuthenticated = useAuthSessionStore((state) => !!state.token);
+    const { data: onboardMaintenance } = useOnboardMaintenanceSettings();
+    const { data: walletMaintenance } =
+        useWalletMaintenanceSettings(isAuthenticated);
     const {
         isConnected,
         isNetworkModalVisible,
@@ -84,12 +92,25 @@ const AppContent = () => {
         checkConnectionAgain,
     } = useAppViewModel();
 
+    const isOnboardMaintenanceEnabled =
+        onboardMaintenance?.isOnboardMaintenanceEnabled === true;
+    const isWalletMaintenanceEnabled =
+        isAuthenticated &&
+        walletMaintenance?.isWalletMaintenanceEnabled === true;
+    const maintenanceSettings = isOnboardMaintenanceEnabled
+        ? onboardMaintenance
+        : isWalletMaintenanceEnabled
+        ? walletMaintenance
+        : null;
+
     return (
         <>
             {isConnected ? (
                 <>
                     <NavigationContainer ref={navigationRef} linking={linking}>
-                        <AppNavigation />
+                        <AppNavigation
+                            maintenanceSettings={maintenanceSettings}
+                        />
                     </NavigationContainer>
 
                     <AppToast />

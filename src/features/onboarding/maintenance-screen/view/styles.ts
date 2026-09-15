@@ -1,0 +1,132 @@
+/** React Native */
+import { StyleSheet } from 'react-native';
+
+/** Theme */
+import { colors, fonts, ms, spacing } from '@theme';
+
+export const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        backgroundColor: colors.np_primary_dark,
+    },
+    content: {
+        flex: 1,
+        overflow: 'hidden',
+        paddingHorizontal: spacing.md,
+        paddingVertical: spacing.lg,
+    },
+    topGlow: {
+        position: 'absolute',
+        top: ms(-120),
+        right: ms(-100),
+        width: ms(300),
+        height: ms(300),
+        borderRadius: ms(150),
+        backgroundColor: '#7B83F51A',
+    },
+    sideGlow: {
+        position: 'absolute',
+        bottom: ms(80),
+        left: ms(-130),
+        width: ms(250),
+        height: ms(250),
+        borderRadius: ms(125),
+        backgroundColor: '#24CBEF10',
+    },
+    brandBadge: {
+        alignSelf: 'center',
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(7),
+        paddingHorizontal: ms(12),
+        height: ms(30),
+        borderRadius: ms(20),
+        backgroundColor: '#FFFFFF14',
+        borderWidth: ms(1),
+        borderColor: '#FFFFFF20',
+    },
+    brandDot: {
+        width: ms(7),
+        height: ms(7),
+        borderRadius: ms(7),
+        backgroundColor: '#5EDCF3',
+    },
+    brandText: {
+        color: colors.np_white,
+        fontFamily: fonts.Font_700,
+        fontSize: ms(11),
+        letterSpacing: ms(1.3),
+    },
+    mainContent: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    animationContainer: {
+        width: ms(265),
+        height: ms(265),
+        marginBottom: ms(-8),
+    },
+    infoCard: {
+        width: '100%',
+        alignItems: 'center',
+        paddingHorizontal: spacing.lg,
+        paddingVertical: spacing.lg,
+        borderRadius: ms(26),
+        backgroundColor: '#FFFFFF14',
+        borderWidth: ms(1),
+        borderColor: '#FFFFFF2B',
+    },
+    statusBadge: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(6),
+        paddingHorizontal: ms(10),
+        height: ms(27),
+        borderRadius: ms(20),
+        backgroundColor: '#FFFFFF14',
+        borderWidth: ms(1),
+        borderColor: '#FFFFFF1F',
+    },
+    statusDot: {
+        width: ms(6),
+        height: ms(6),
+        borderRadius: ms(6),
+        backgroundColor: colors.np_orange,
+    },
+    statusText: {
+        color: '#C8CEFF',
+        fontFamily: fonts.Font_700,
+        fontSize: ms(9.5),
+        letterSpacing: ms(0.6),
+    },
+    title: {
+        marginTop: spacing.md,
+        color: colors.np_white,
+        fontFamily: fonts.Font_700,
+        fontSize: ms(25),
+        lineHeight: ms(32),
+        textAlign: 'center',
+    },
+    titleAccent: {
+        width: ms(42),
+        height: ms(4),
+        marginTop: ms(9),
+        borderRadius: ms(4),
+        backgroundColor: '#5EDCF3',
+    },
+    message: {
+        marginTop: spacing.md,
+        color: colors.np_white + 'C7',
+        fontFamily: fonts.Font_400,
+        fontSize: ms(14),
+        lineHeight: ms(21),
+        textAlign: 'center',
+    },
+    footerText: {
+        color: colors.np_white + '70',
+        fontFamily: fonts.Font_500,
+        fontSize: ms(11),
+        textAlign: 'center',
+    },
+});
