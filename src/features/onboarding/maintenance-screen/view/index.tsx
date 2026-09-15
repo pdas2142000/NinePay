@@ -47,7 +47,6 @@ const MaintenanceScreen: React.FC<MaintenanceScreenProps> = ({
                         source={require('../../../../assets/animations/maintenance.json')}
                     />
                 </View>
-
                 <View style={styles.infoCard}>
                     <View style={styles.statusBadge}>
                         <View style={styles.statusDot} />

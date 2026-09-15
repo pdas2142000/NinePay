@@ -123,10 +123,6 @@ export const SetupYourWalletSchema: yup.ObjectSchema<SetupYourWalletFormValue> =
             .required(
                 Formfields.Setup_Wallet.trade_license_number.errors.required,
             )
-            .matches(
-                /^[A-Z0-9/-]{6,20}$/,
-                Formfields.Setup_Wallet.trade_license_number.errors.valid,
-            )
             .min(6, Formfields.Setup_Wallet.trade_license_number.errors.min)
             .max(20, Formfields.Setup_Wallet.trade_license_number.errors.max),
         ...BankDetailsSchemaFields,

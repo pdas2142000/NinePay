@@ -88,7 +88,11 @@ export const useAppViewModel = () => {
                 remoteMessage.notification?.title,
                 remoteMessage.notification?.body,
             );
-            invalidate(homeKeys.walletStatus(userId));
+            await Promise.all([
+                invalidate(homeKeys.walletStatus(userId)),
+                invalidate(['maintenance-settings', 'onboard']),
+                invalidate(['maintenance-settings', 'wallet']),
+            ]);
         });
         return unsubscribe;
     }, [invalidate, userId]);
