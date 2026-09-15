@@ -12,6 +12,13 @@ import Button from '@comp/button';
 /**Components */
 
 const STATUS_CONFIG = {
+    REJECTED: {
+        title: 'Wallet Verification Rejected',
+        description:
+            'Your wallet verification request was rejected. Please contact support for assistance.',
+        animation: require('@assets/animations/error.json'),
+    },
+
     PENDING: {
         title: 'Activate Your Wallet',
         description:
@@ -52,7 +59,9 @@ const WalletActiveRequest: React.FC<WalletActiveRequestProps> = ({
                 <Text style={styles.np_title}>{title}</Text>
                 <Text style={styles.description}>{description}</Text>
             </View>
-            {(status === 'PENDING' || status === 'DETAILS_SUBMITTED') && (
+            {(status === 'PENDING' ||
+                status === 'DETAILS_SUBMITTED' ||
+                status === 'REJECTED') && (
                 <Button
                     title={
                         status === 'DETAILS_SUBMITTED'

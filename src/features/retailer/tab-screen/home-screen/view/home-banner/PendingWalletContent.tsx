@@ -35,7 +35,8 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
 
     const isDetailsSubmitted = status === 'DETAILS_SUBMITTED';
     const isUnderReview = status === 'UNDER_REVIEW';
-    const isError = !status;
+    const isRejected = status === 'REJECTED';
+    const isError = !status || isRejected;
 
     const content = isDetailsSubmitted
         ? {
@@ -52,6 +53,14 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
               description:
                   'We are verifying your details. You will be notified once your wallet is ready.',
               action: undefined,
+          }
+        : isRejected
+        ? {
+              label: 'VERIFICATION REJECTED',
+              title: 'Your wallet verification was rejected',
+              description:
+                  'Please contact support for help with your wallet verification.',
+              action: 'Activate wallet',
           }
         : isError
         ? {

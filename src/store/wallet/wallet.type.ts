@@ -2,6 +2,7 @@ export type WalletStatusType =
     | 'PENDING'
     | 'DETAILS_SUBMITTED'
     | 'UNDER_REVIEW'
+    | 'REJECTED'
     | 'APPROVED';
 
 export type WalletActivationStatus = 'ACTIVE' | 'INACTIVE' | null;
