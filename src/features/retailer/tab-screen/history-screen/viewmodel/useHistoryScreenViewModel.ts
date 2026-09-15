@@ -9,9 +9,9 @@ import { navigate } from '@navigation/navigationService';
 import { useScrollHandler } from '@hooks';
 
 /**Icons */
-import AepsIcon from '@svgs/aeps.svg';
-import DmtIcon from '@svgs/dmt.svg';
-import ServiceIcon from '@svgs/service.svg';
+// import AepsIcon from '@svgs/aeps.svg';
+// import DmtIcon from '@svgs/dmt.svg';
+import ServiceIcon from '@svgs/sub-services/recharge.svg';
 import BCIcon from '@images/bharat-connect/bc_small.svg';
 
 export type HistoryServiceItem = Omit<ServiceRequestType, 'Icon'> & {
@@ -25,30 +25,30 @@ const useHistoryScreenViewModel = () => {
     /**List data */
     const serviceHistory: HistoryServiceItem[] = useMemo(
         () => [
-            {
-                id: 1,
-                title: 'AEPS History',
-                subText: 'View your AEPS transaction history.',
-                Icon: AepsIcon,
-                action: () =>
-                    navigate('HistoryDetailsScreen', {
-                        historyType: 'AEPS',
-                        screenName: 'AEPS History',
-                    }),
-                size: 20,
-            },
-            {
-                id: 2,
-                title: 'DMT History',
-                subText: 'View your DMT transaction history.',
-                Icon: DmtIcon,
-                action: () =>
-                    navigate('HistoryDetailsScreen', {
-                        historyType: 'DMT',
-                        screenName: 'DMT History',
-                    }),
-                size: 20,
-            },
+            // {
+            //     id: 1,
+            //     title: 'AEPS History',
+            //     subText: 'View your AEPS transaction history.',
+            //     Icon: AepsIcon,
+            //     action: () =>
+            //         navigate('HistoryDetailsScreen', {
+            //             historyType: 'AEPS',
+            //             screenName: 'AEPS History',
+            //         }),
+            //     size: 20,
+            // },
+            // {
+            //     id: 2,
+            //     title: 'DMT History',
+            //     subText: 'View your DMT transaction history.',
+            //     Icon: DmtIcon,
+            //     action: () =>
+            //         navigate('HistoryDetailsScreen', {
+            //             historyType: 'DMT',
+            //             screenName: 'DMT History',
+            //         }),
+            //     size: 20,
+            // },
             {
                 id: 3,
                 title: 'Bill Payments History',
@@ -66,7 +66,7 @@ const useHistoryScreenViewModel = () => {
                 title: 'Recharge History',
                 Icon: ServiceIcon,
                 subText: 'View your recharge transaction history.',
-                size: 20,
+                size: 25,
                 action: () =>
                     navigate('HistoryDetailsScreen', {
                         historyType: 'RECHARGE',
