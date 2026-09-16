@@ -1,8 +1,8 @@
 import React from 'react';
 import ActionModal from '@comp/action-modal';
+import ActionInfo from '@comp/action-info';
 import EmployeeDetails from './steps/EmployeeDetails';
 import { Text, View } from 'react-native';
-import Button from '@comp/button';
 import { ContentLayout } from '@layout';
 import NoticeCard from '@comp/notice-card';
 import { IconProps } from '@theme';
@@ -92,30 +92,20 @@ const NinepayPaymentServiceScreen: React.FC = () => {
                 {step === 3 && <Review />}
                 {step === 4 && <Verification />}
             </ContentLayout>
-
             <ActionModal
                 isModalVisible={showExitModal}
                 setIsModalVisible={setShowExitModal}
-                header="Leave Payment Service?"
+                header="Leave this process?"
                 isModalCenter
                 onCloseModal={() => setShowExitModal(false)}
             >
-                <View style={styles.np_exit_content}>
-                    <Text style={styles.np_exit_message}>
-                        Going back will clear all employee and payment details
-                        entered in this flow. Do you want to leave?
-                    </Text>
-                    <Button
-                        title="Yes, Clear and Go Back"
-                        onPress={onConfirmExit}
-                        topMargin={0}
-                    />
-                    <Button
-                        title="No, Stay Here"
-                        onPress={() => setShowExitModal(false)}
-                        topMargin={0}
-                    />
-                </View>
+                <ActionInfo
+                    setIsCloseModal={setShowExitModal}
+                    onClick={onConfirmExit}
+                    btnText="Yes, Exit"
+                    description="Your entered employee and payment details will be cleared if you exit now."
+                    type="logout"
+                />
             </ActionModal>
         </>
     );

@@ -13,7 +13,7 @@ interface ActionInfoProps {
     setIsCloseModal: React.Dispatch<React.SetStateAction<boolean>>;
     onClick: () => void;
     btnText?: string;
-    title: string;
+    title?: string;
     description: string;
     isLoading?: boolean;
     type?: string;
@@ -37,12 +37,14 @@ const ActionInfo: React.FC<ActionInfoProps> = ({
             scale={1}
         >
             <View style={styles.modalContent}>
-                <AnimateView delay={100} duration={350} translateY={15}>
-                    <Text style={styles.modalTitle}>
-                        {/* Are you sure you want to logout? */}
-                        {title}
-                    </Text>
-                </AnimateView>
+                {title && (
+                    <AnimateView delay={100} duration={350} translateY={15}>
+                        <Text style={styles.modalTitle}>
+                            {/* Are you sure you want to logout? */}
+                            {title}
+                        </Text>
+                    </AnimateView>
+                )}
 
                 <AnimateView delay={200} duration={400} translateY={15}>
                     <Text style={styles.modalDescription}>
