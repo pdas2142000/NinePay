@@ -18,6 +18,7 @@ const EmployeeDetails: React.FC = () => {
     const {
         control,
         onGetEmployeeDetails,
+        isLoading,
         employeeData,
         onContinue,
         selectedIdentifierType,
@@ -78,6 +79,7 @@ const EmployeeDetails: React.FC = () => {
             <Button
                 title="Get Details"
                 onPress={onGetEmployeeDetails}
+                loading={isLoading}
                 topMargin={10}
             />
 

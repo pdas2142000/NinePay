@@ -1,9 +1,11 @@
 /**Libraries */
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 /**Hooks */
 import { useToast } from '@store/toast/toast.selector';
 import { usePaymentServiceStore } from '@store/payment-service/paymentService.store';
+import { getEmployeeDetails } from '../api/paymentService.api';
 
 const IDENTIFIER_TYPE = {
     MOBILE_NUMBER: 'mobile_number',
@@ -12,6 +14,7 @@ const IDENTIFIER_TYPE = {
 
 const useEmployeeDetailsViewModel = () => {
     const { showToast } = useToast();
+    const [isLoading, setIsLoading] = useState(false);
 
     /**Form */
     const { control, handleSubmit, watch } = useForm({
@@ -26,10 +29,8 @@ const useEmployeeDetailsViewModel = () => {
 
     /**Handlers */
     const onGetEmployeeDetails = handleSubmit(
-        ({ employeeIdentifier, identifierType }) => {
+        async ({ employeeIdentifier, identifierType }) => {
             const normalizedValue = String(employeeIdentifier ?? '').trim();
-
-            console.log('object', { employeeIdentifier, identifierType });
 
             if (identifierType === IDENTIFIER_TYPE.MOBILE_NUMBER) {
                 if (!/^\d{10}$/.test(normalizedValue)) {
@@ -41,16 +42,26 @@ const useEmployeeDetailsViewModel = () => {
                 return;
             }
 
-            usePaymentServiceStore.getState().setEmployee({
-                identifier: normalizedValue,
-                name: 'Rohit Kumar',
-                employeeId: 'EMP1023',
-                phoneNumber: '+91 98765 43210',
-                role: 'Cash Collection Executive',
-                department: 'Operations',
-                branch: 'Kolkata - Main Branch',
-            });
-            showToast('info', 'Sample employee details loaded.');
+            setIsLoading(true);
+            try {
+                const employee = await getEmployeeDetails(
+                    identifierType === IDENTIFIER_TYPE.MOBILE_NUMBER
+                        ? { mobileNumber: normalizedValue }
+                        : { clientCode: normalizedValue },
+                );
+                usePaymentServiceStore.getState().setEmployee({
+                    ...employee,
+                    identifier: normalizedValue,
+                });
+            } catch (error: unknown) {
+                const message =
+                    error && typeof error === 'object' && 'message' in error
+                        ? String(error.message)
+                        : 'Unable to get CMS client details.';
+                showToast('error', message);
+            } finally {
+                setIsLoading(false);
+            }
         },
     );
 
@@ -65,6 +76,7 @@ const useEmployeeDetailsViewModel = () => {
     return {
         control,
         onGetEmployeeDetails,
+        isLoading,
         employeeData,
         onContinue,
         selectedIdentifierType,

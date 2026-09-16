@@ -1,36 +1,12 @@
 import { create } from 'zustand';
+import type { PaymentServiceState, PaymentStep } from './paymentService.types';
 
-export type PaymentStep = 1 | 2 | 3 | 4;
-export type Employee = {
-    identifier: string;
-    name: string;
-    employeeId: string;
-    phoneNumber?: string;
-    role?: string;
-    department?: string;
-    branch?: string;
-};
-export type Denomination = { value: number; count: number };
-type Review = {
-    employee: Employee;
-    denominations: Denomination[];
-    total: number;
-    depositAmount: number;
-};
-type PaymentServiceState = {
-    step: PaymentStep;
-    depositAmount: string;
-    setDepositAmount: (depositAmount: string) => void;
-    employee: Employee | null;
-    denominations: Denomination[];
-    review: Review | null;
-    verification: { status: 'pending' } | null;
-    setEmployee: (employee: Employee) => void;
-    setDenomination: (value: number, count: number) => void;
-    clearDenominations: () => void;
-    nextStep: () => void;
-    reset: () => void;
-};
+export type {
+    Denomination,
+    Employee,
+    PaymentStep,
+    Review,
+} from './paymentService.types';
 
 const initialState = () => ({
     step: 1 as PaymentStep,
@@ -78,8 +54,12 @@ export const usePaymentServiceStore = create<PaymentServiceState>((set) => ({
                 );
                 if (!Number.isSafeInteger(total) || total <= 0) return state;
                 const depositAmount = Number(state.depositAmount);
-                if (!/^\d+$/.test(state.depositAmount) ||
-                    !Number.isSafeInteger(depositAmount) || depositAmount !== total) return state;
+                if (
+                    !/^\d+$/.test(state.depositAmount) ||
+                    !Number.isSafeInteger(depositAmount) ||
+                    depositAmount !== total
+                )
+                    return state;
                 return {
                     step: 3,
                     review: {
