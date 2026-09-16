@@ -72,8 +72,9 @@ const useVerificationViewModel = () => {
             });
 
             replace('ThankYouScreen', {
-                title: 'Thank you!',
-                subtext: 'Your deposit has been verified successfully.',
+                title: 'Payment is Pending',
+                subtext:
+                    'Your payment is being processed. We’ll update you once the transaction is completed.',
                 buttonName: 'Done',
                 type: 'payment-service',
                 onNavigate: onDone,

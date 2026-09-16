@@ -4,6 +4,7 @@ import { useMemo, useCallback } from 'react';
 /**Store */
 import { useToast } from '@store/toast/toast.selector';
 import { usePaymentServiceStore } from '@store/payment-service/paymentService.store';
+import { useWalletAccessStore } from '@store/wallet/walletAccess.store';
 
 import {
     DENOMINATION_CONFIGS,
@@ -19,6 +20,9 @@ export interface DenominationRowItem extends DenominationConfig {
 
 const useSetDenominationViewModel = () => {
     const { showToast } = useToast();
+    const checkWalletAccess = useWalletAccessStore(
+        (state) => state.checkWalletAccess,
+    );
     const {
         denominations,
         setDenomination,
@@ -136,8 +140,15 @@ const useSetDenominationViewModel = () => {
             showToast('info', validationMessage);
             return;
         }
+        if (!checkWalletAccess(numericDepositAmount)) return;
         usePaymentServiceStore.getState().nextStep();
-    }, [canContinue, validationMessage, showToast]);
+    }, [
+        canContinue,
+        checkWalletAccess,
+        numericDepositAmount,
+        showToast,
+        validationMessage,
+    ]);
 
     return {
         items,

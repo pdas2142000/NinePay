@@ -18,10 +18,13 @@ const WalletAccessModal: React.FC = () => {
         (state) => state.isBlockedModalVisible,
     );
     const closeModal = useWalletAccessStore((state) => state.closeModal);
+    const requiredAmount = useWalletAccessStore(
+        (state) => state.requiredAmount,
+    );
     const wallet = useWalletStore((state) => state.walletDetails);
     const isBlocked = wallet?.payInWalletStatus === 'INACTIVE';
     const needsActivation = wallet?.payInWalletStatus !== 'ACTIVE';
-    const needsTopUp = needsWalletTopUp(wallet);
+    const needsTopUp = needsWalletTopUp(wallet, requiredAmount ?? 0);
     const cannotAccessWallet = needsActivation || needsTopUp;
     const isUnderReview = wallet?.walletUserStatus === 'UNDER_REVIEW';
     const needsDocuments = wallet?.walletUserStatus === 'DETAILS_SUBMITTED';
@@ -39,7 +42,11 @@ const WalletAccessModal: React.FC = () => {
         : !wallet
         ? 'We could not load your wallet status. Please open your wallet and try again.'
         : needsTopUp
-        ? 'Your available wallet balance is zero or negative. Add enough money to bring your available balance above zero before using services.'
+        ? requiredAmount
+            ? `Your available wallet balance is insufficient. Add money to maintain at least ₹${requiredAmount.toLocaleString(
+                  'en-IN',
+              )} before continuing.`
+            : 'Your available wallet balance is zero or negative. Add enough money to bring your available balance above zero before using services.'
         : isUnderReview
         ? 'Your wallet verification is under review. You can use services once your wallet is activated.'
         : needsDocuments
