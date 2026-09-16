@@ -4,12 +4,8 @@ import { Text, View } from 'react-native';
 
 /** Local Imports */
 import type { WithdrawalDetailsProps } from '../../model/trackDetails.model';
-import {
-    formatDate,
-    formatText,
-    formatWithCommas,
-    getStatusText,
-} from '@utils';
+import useWithdrawalDetailsContentViewModel from '../../viewmodel/useWithdrawalDetailsContentViewModel';
+import { formatWithCommas } from '@utils';
 
 /** Components */
 import InfoBox from '@comp/info-box';
@@ -23,25 +19,21 @@ const WithdrawalDetails: React.FC<WithdrawalDetailsProps> = ({
     withdrawalDetailsData,
     getStatusColor,
 }) => {
-    const status = withdrawalDetailsData.status ?? '--';
-    const remarks = withdrawalDetailsData.remarks?.trim();
+    const viewModel = useWithdrawalDetailsContentViewModel(
+        withdrawalDetailsData,
+        getStatusColor,
+    );
 
     return (
         <>
             <View style={styles.np_status_container}>
                 <View style={styles.np_status_badge_box}>
                     <PulseButton
-                        value={getStatusText(status)}
-                        color={getStatusColor(status)}
+                        value={viewModel.statusText}
+                        color={viewModel.statusColor}
                     />
                 </View>
-                <Text style={styles.np_status_date}>
-                    {formatDate(
-                        withdrawalDetailsData.updatedAt ??
-                            withdrawalDetailsData.createdAt,
-                        'Do MMM YYYY hh:mm A',
-                    )}
-                </Text>
+                <Text style={styles.np_status_date}>{viewModel.updatedAt}</Text>
             </View>
 
             <View style={styles.np_info_container}>
@@ -63,14 +55,11 @@ const WithdrawalDetails: React.FC<WithdrawalDetailsProps> = ({
                             withdrawalDetailsData.amount,
                         )}`}
                     />
-                    <InfoBox
-                        title="Action"
-                        value={formatText(
-                            withdrawalDetailsData.action ?? status,
-                        )}
-                    />
+                    <InfoBox title="Action" value={viewModel.action} />
                 </View>
-                {remarks && <InfoBox title="Remarks" value={remarks} />}
+                {viewModel.remarks && (
+                    <InfoBox title="Remarks" value={viewModel.remarks} />
+                )}
             </View>
 
             <View style={styles.np_info_container}>
@@ -99,7 +88,7 @@ const WithdrawalDetails: React.FC<WithdrawalDetailsProps> = ({
                 </View>
             </View>
 
-            {(withdrawalDetailsData.phone || withdrawalDetailsData.email) && (
+            {viewModel.hasContactDetails && (
                 <View style={styles.np_info_container}>
                     <SectionHeader
                         title="Contact Information"

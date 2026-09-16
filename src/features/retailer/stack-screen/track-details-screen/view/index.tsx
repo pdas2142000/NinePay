@@ -4,6 +4,7 @@ import React from 'react';
 
 /**Local Import */
 import useTrackDetailsViewModel from '../viewmodel/useTrackDetailsViewModel';
+import useAttachmentPreviewViewModel from '../viewmodel/useAttachmentPreviewViewModel';
 import TrackDetailsSkeleton from './track-details-skeleton/TrackDetailsSkeleton';
 import RechargeDetails from './details-content/RechargeDetails';
 import ServiceRechargeDetails from './details-content/ServiceRechargeDetails';
@@ -23,6 +24,7 @@ import AnimatedLottie from '@comp/animated-lottie';
 import Spinner from '@comp/spinner';
 import SectionHeader from '@comp/section-header';
 import ActionListCard from '@comp/action-list-card';
+import DetailsCommercials from '@comp/details-commercials';
 
 /**Images */
 import BharatConnectLogo from '@images/bharat-connect/bc_promary.svg';
@@ -30,6 +32,7 @@ import BharatConnectLogo from '@images/bharat-connect/bc_promary.svg';
 /**Styles */
 import { TrackDetailsScreenStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
+import type { RechargeRequestDetailsResponse } from '@features/retailer/shared/model/retailerShared.model';
 
 const TrackDetailsScreen: React.FC = () => {
     const {
@@ -41,25 +44,13 @@ const TrackDetailsScreen: React.FC = () => {
         refreshing,
         isLoading,
         isError,
-        isFetching,
-        loadingAttachmentId,
         supportDetailsData,
         rechargeDetailsData,
         serviceRechargeDetailsData,
-        isServiceRechargeDetails,
         withdrawalDetailsData,
-        attachmentData,
-        rechargeAttachmentData,
-        withdrawalAttachmentData,
-        openModel,
         isDraftStatus,
         ClickFinalSubmit,
-        selectedAttachment,
-        modalType,
-        attachmentLink,
         getStatusColor,
-        showModal,
-        setShowModal,
         backToProfile,
         onBackNavigate,
         headerType,
@@ -67,10 +58,86 @@ const TrackDetailsScreen: React.FC = () => {
         isHistoryDetails,
         complaintData,
         isComplaintDetails,
+        type,
     } = useTrackDetailsViewModel();
 
-    const displayedAttachments =
-        withdrawalAttachmentData ?? rechargeAttachmentData ?? attachmentData;
+    const attachmentPreview = useAttachmentPreviewViewModel({
+        type,
+        supportDetails: supportDetailsData,
+        rechargeDetails:
+            type === 'RECHARGE' && headerType !== 'online'
+                ? (rechargeDetailsData as
+                      | RechargeRequestDetailsResponse
+                      | undefined)
+                : undefined,
+        withdrawalDetails: withdrawalDetailsData,
+    });
+    const isStaticDetailsScreen = isHistoryDetails || isComplaintDetails;
+    const showAttachments =
+        !isStaticDetailsScreen &&
+        type !== 'RECHARGE_HISTORY' &&
+        headerType !== 'online';
+
+    const demoCommercialDetails = {
+        items: [
+            { label: 'GST', value: '₹84.00' },
+            { label: 'Surcharge', value: '₹120.00' },
+            { label: 'Commission', value: '₹25.00' },
+            { label: 'Convenience Fee', value: '₹40.00' },
+        ],
+        total: '₹269.00',
+        totalLabel: 'Total charges',
+    };
+
+    const detailsContent = (() => {
+        switch (type) {
+            case 'COMPLAINT':
+                return complaintData ? (
+                    <ComplaintDetails
+                        complaintData={complaintData}
+                        getStatusColor={getStatusColor}
+                    />
+                ) : null;
+            case 'BBPS_HISTORY':
+                return billPaymentData ? (
+                    <BillPaymentDetails
+                        billPaymentData={billPaymentData}
+                        getStatusColor={getStatusColor}
+                    />
+                ) : null;
+            case 'RECHARGE_HISTORY':
+                return serviceRechargeDetailsData ? (
+                    <ServiceRechargeDetails
+                        data={serviceRechargeDetailsData}
+                        getStatusColor={getStatusColor}
+                    />
+                ) : null;
+            case 'SUPPORT':
+                return supportDetailsData ? (
+                    <SupportDetails
+                        supportDetailsData={supportDetailsData}
+                        getStatusColor={getStatusColor}
+                    />
+                ) : null;
+            case 'WITHDRAWAL':
+                return withdrawalDetailsData ? (
+                    <WithdrawalDetails
+                        withdrawalDetailsData={withdrawalDetailsData}
+                        getStatusColor={getStatusColor}
+                    />
+                ) : null;
+            case 'RECHARGE':
+                return rechargeDetailsData ? (
+                    <RechargeDetails
+                        rechargeDetailsData={rechargeDetailsData}
+                        getStatusColor={getStatusColor}
+                        headerType={headerType}
+                    />
+                ) : null;
+            default:
+                return null;
+        }
+    })();
 
     return (
         <>
@@ -84,9 +151,8 @@ const TrackDetailsScreen: React.FC = () => {
                     contentStyle: styles.np_container,
                     onRefresh: onRefresh,
                     refreshing: refreshing,
-                    enableRefresh: !isHistoryDetails && !isComplaintDetails,
-                    isScrollWhenLoading:
-                        !isHistoryDetails && !isComplaintDetails && isLoading,
+                    enableRefresh: !isStaticDetailsScreen,
+                    isScrollWhenLoading: !isStaticDetailsScreen && isLoading,
                     isNestedBack: backToProfile,
                     nestedBackHandler: onBackNavigate,
                     headerChildren: isHistoryDetails ? (
@@ -96,19 +162,9 @@ const TrackDetailsScreen: React.FC = () => {
                     ) : undefined,
                 }}
             >
-                {isComplaintDetails && complaintData ? (
+                {isStaticDetailsScreen ? (
                     <View style={styles.np_content_wrapper}>
-                        <ComplaintDetails
-                            complaintData={complaintData}
-                            getStatusColor={getStatusColor}
-                        />
-                    </View>
-                ) : isHistoryDetails && billPaymentData ? (
-                    <View style={styles.np_content_wrapper}>
-                        <BillPaymentDetails
-                            billPaymentData={billPaymentData}
-                            getStatusColor={getStatusColor}
-                        />
+                        {detailsContent}
                     </View>
                 ) : (
                     <DataStateWrapper
@@ -117,47 +173,24 @@ const TrackDetailsScreen: React.FC = () => {
                         loadingComponent={<TrackDetailsSkeleton />}
                     >
                         <View style={styles.np_content_wrapper}>
-                            {isServiceRechargeDetails && serviceRechargeDetailsData && (
-                                <ServiceRechargeDetails
-                                    data={serviceRechargeDetailsData}
-                                    getStatusColor={getStatusColor}
-                                />
-                            )}
-                            {!isServiceRechargeDetails && supportDetailsData && (
-                                <SupportDetails
-                                    {...{
-                                        supportDetailsData: supportDetailsData,
-                                        getStatusColor,
-                                        ClickFinalSubmit,
-                                    }}
-                                />
-                            )}
-                            {!isServiceRechargeDetails && rechargeDetailsData && (
-                                <RechargeDetails
-                                    {...{ 
-                                        rechargeDetailsData,
-                                        getStatusColor,
-                                        headerType,
-                                    }}
-                                />
-                            )}
-                            {!isServiceRechargeDetails && withdrawalDetailsData && (
-                                <WithdrawalDetails
-                                    withdrawalDetailsData={
-                                        withdrawalDetailsData
-                                    }
-                                    getStatusColor={getStatusColor}
+                            {detailsContent}
+
+                            {type !== 'SUPPORT' && (
+                                <DetailsCommercials
+                                    details={demoCommercialDetails}
+                                    onViewDetails={async () => undefined}
                                 />
                             )}
 
-                            {!isServiceRechargeDetails && headerType !== 'online' && (
+                            {showAttachments && (
                                 <View style={styles.np_info_container}>
                                     <SectionHeader
                                         title="Attachments"
                                         subtitle="Tap a file to preview"
                                         style={styles.np_header_box}
                                     />
-                                    {displayedAttachments.length === 0 ? (
+                                    {attachmentPreview.attachments.length ===
+                                    0 ? (
                                         <View style={styles.np_no_attachment}>
                                             <View
                                                 style={
@@ -180,7 +213,7 @@ const TrackDetailsScreen: React.FC = () => {
                                             </Text>
                                         </View>
                                     ) : (
-                                        displayedAttachments.map(
+                                        attachmentPreview.attachments.map(
                                             (item, index) => {
                                                 const AttachmentIcon =
                                                     item.Icon;
@@ -200,8 +233,7 @@ const TrackDetailsScreen: React.FC = () => {
                                                         }
                                                         accessibilityLabel={`Preview ${item.fileName}`}
                                                         onPress={() =>
-                                                            openModel(
-                                                                item.label,
+                                                            attachmentPreview.openPreview(
                                                                 item,
                                                             )
                                                         }
@@ -219,8 +251,8 @@ const TrackDetailsScreen: React.FC = () => {
                                                             ) : undefined
                                                         }
                                                         state={
-                                                            isFetching &&
-                                                            loadingAttachmentId ===
+                                                            attachmentPreview.isFetching &&
+                                                            attachmentPreview.loadingAttachmentId ===
                                                                 item.attachmentId ? (
                                                                 <Spinner
                                                                     size={20}
@@ -231,8 +263,8 @@ const TrackDetailsScreen: React.FC = () => {
                                                             ) : undefined
                                                         }
                                                         showChevron={
-                                                            !isFetching ||
-                                                            loadingAttachmentId !==
+                                                            !attachmentPreview.isFetching ||
+                                                            attachmentPreview.loadingAttachmentId !==
                                                                 item.attachmentId
                                                         }
                                                     />
@@ -245,7 +277,7 @@ const TrackDetailsScreen: React.FC = () => {
                         </View>
                     </DataStateWrapper>
                 )}
-                {!isHistoryDetails && !isComplaintDetails && isDraftStatus && (
+                {!isStaticDetailsScreen && isDraftStatus && (
                     <View style={styles.np_draft_wrapper}>
                         <InfoBanner
                             {...{
@@ -265,17 +297,18 @@ const TrackDetailsScreen: React.FC = () => {
             </ContentLayout>
             <ActionModal
                 {...{
-                    isModalVisible: showModal,
-                    setIsModalVisible: setShowModal,
-                    onCloseModal: () => setShowModal(false),
-                    header: selectedAttachment?.fileName,
+                    isModalVisible: attachmentPreview.showModal,
+                    setIsModalVisible: attachmentPreview.setShowModal,
+                    onCloseModal: () => attachmentPreview.setShowModal(false),
+                    header: attachmentPreview.selectedAttachment?.fileName,
                     isModalCenter: true,
                 }}
             >
                 <AttachmentPreview
                     {...{
-                        type: modalType,
-                        url: attachmentLink ?? '',
+                        type:
+                            attachmentPreview.selectedAttachment?.label ?? null,
+                        url: attachmentPreview.attachmentLink ?? '',
                     }}
                 />
             </ActionModal>

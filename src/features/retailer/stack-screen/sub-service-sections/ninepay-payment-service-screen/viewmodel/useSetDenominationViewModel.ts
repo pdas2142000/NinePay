@@ -33,6 +33,9 @@ const useSetDenominationViewModel = () => {
         Number.isSafeInteger(numericDepositAmount) &&
         numericDepositAmount > 0;
 
+    const getDeno = usePaymentServiceStore((state) => state.denominations);
+    console.log('object', getDeno);
+
     const getCount = useCallback(
         (value: number): number => {
             return (

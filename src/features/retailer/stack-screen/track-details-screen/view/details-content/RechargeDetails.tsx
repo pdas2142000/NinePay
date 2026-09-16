@@ -3,8 +3,8 @@ import { View, Text } from 'react-native';
 import React from 'react';
 
 /**Local Import */
-import { formatDate, formatWithCommas, getStatusText } from '@utils';
 import { RechargeDetailsProps } from '../../model/trackDetails.model';
+import useRechargeDetailsContentViewModel from '../../viewmodel/useRechargeDetailsContentViewModel';
 
 /**Components */
 import PulseButton from '@comp/pulse-button';
@@ -19,7 +19,11 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
     rechargeDetailsData,
     headerType,
 }) => {
-    const type = headerType === 'manual';
+    const viewModel = useRechargeDetailsContentViewModel({
+        data: rechargeDetailsData,
+        headerType,
+        getStatusColor,
+    });
 
     return (
         <>
@@ -27,24 +31,12 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
                 <View style={styles.np_status_badge_box}>
                     <PulseButton
                         {...{
-                            value: getStatusText(
-                                rechargeDetailsData?.status ??
-                                    rechargeDetailsData?.transactionPaymentStatus,
-                            ),
-                            color: getStatusColor(
-                                rechargeDetailsData?.status ??
-                                    rechargeDetailsData?.transactionPaymentStatus ??
-                                    '--',
-                            ),
+                            value: viewModel.statusText,
+                            color: viewModel.statusColor,
                         }}
                     />
                 </View>
-                <Text style={styles.np_status_date}>
-                    {formatDate(
-                        rechargeDetailsData?.createdAt,
-                        'Do MMM YYYY hh:mm A',
-                    )}
-                </Text>
+                <Text style={styles.np_status_date}>{viewModel.createdAt}</Text>
             </View>
 
             <View style={styles.np_info_container}>
@@ -55,40 +47,32 @@ const RechargeDetails: React.FC<RechargeDetailsProps> = ({
                 />
                 <InfoBox
                     {...{
-                        title: type ? 'Recharge Request ID' : 'Transaction ID',
-                        value:
-                            rechargeDetailsData?.customeRechargeRequestId ??
-                            rechargeDetailsData?.orderId ??
-                            '--',
+                        title: viewModel.isManualRecharge
+                            ? 'Recharge Request ID'
+                            : 'Transaction ID',
+                        value: viewModel.requestId,
                     }}
                 />
                 <View style={styles.np_wrapper_info_box}>
                     <InfoBox
                         {...{
                             title: 'Amount',
-                            value: formatWithCommas(
-                                rechargeDetailsData?.amount,
-                            ),
+                            value: viewModel.amount,
                         }}
                     />
                     <InfoBox
                         {...{
                             title: 'Payment Mode',
-                            value: (
-                                rechargeDetailsData?.paymentMode ??
-                                rechargeDetailsData?.chmod ??
-                                '--'
-                            ).toUpperCase(),
+                            value: viewModel.paymentMode,
                         }}
                     />
                 </View>
                 <InfoBox
                     {...{
-                        title: type ? 'Transaction ID' : 'Status message',
-                        value:
-                            rechargeDetailsData?.transactionId ??
-                            rechargeDetailsData?.statusMessage ??
-                            '--',
+                        title: viewModel.isManualRecharge
+                            ? 'Transaction ID'
+                            : 'Status message',
+                        value: viewModel.transactionValue,
                     }}
                 />
             </View>
