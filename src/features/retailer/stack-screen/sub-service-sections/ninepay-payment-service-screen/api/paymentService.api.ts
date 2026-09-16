@@ -5,6 +5,31 @@ export type EmployeeDetailsQuery =
     | { mobileNumber: string }
     | { clientCode: string };
 
+export type SendOtpRequest = {
+    clientId: string;
+};
+
+export type SendOtpResponse = {
+    clientId: string;
+    clientCode: string;
+    mobileNumber: string;
+    requestId: string;
+    message: string;
+};
+
+export type VerifyOtpRequest = {
+    clientId: string;
+    retailerId: string;
+    otp: string;
+    requestId: string;
+    cashAmount: number;
+    denominationJson: Record<string, number>;
+};
+
+export type VerifyOtpResponse = {
+    message?: string;
+};
+
 export const getEmployeeDetails = (
     params: EmployeeDetailsQuery,
 ): Promise<Employee> =>
@@ -13,4 +38,22 @@ export const getEmployeeDetails = (
         method: 'get',
         url: '/api/v1/users/cmsninepay/clients/details',
         params,
+    });
+
+export const sendOtp = (payload: SendOtpRequest): Promise<SendOtpResponse> =>
+    makeRequest<SendOtpResponse>({
+        service: 'wallet',
+        method: 'post',
+        url: '/api/v1/users/cmsninepay/cash-collections/send-otp',
+        data: payload,
+    });
+
+export const verifyOtp = (
+    payload: VerifyOtpRequest,
+): Promise<VerifyOtpResponse> =>
+    makeRequest<VerifyOtpResponse>({
+        service: 'wallet',
+        method: 'post',
+        url: '/api/v1/users/cmsninepay/cash-collections/verify-otp',
+        data: payload,
     });

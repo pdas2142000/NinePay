@@ -14,6 +14,7 @@ const Review: React.FC = () => {
         formattedTotalAmount,
         formattedDepositAmount,
         onSendOtp,
+        isSendingOtp,
     } = useReviewViewModel();
     if (!employee) return null;
 
@@ -180,7 +181,13 @@ const Review: React.FC = () => {
                     verification.
                 </Text>
             </View>
-            <Button title="Send OTP" onPress={onSendOtp} topMargin={12} />
+            <Button
+                title="Send OTP"
+                onPress={onSendOtp}
+                loading={isSendingOtp}
+                disabled={isSendingOtp}
+                topMargin={12}
+            />
         </View>
     );
 };

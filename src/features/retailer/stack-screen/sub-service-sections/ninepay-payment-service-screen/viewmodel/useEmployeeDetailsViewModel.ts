@@ -1,11 +1,10 @@
 /**Libraries */
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 /**Hooks */
 import { useToast } from '@store/toast/toast.selector';
 import { usePaymentServiceStore } from '@store/payment-service/paymentService.store';
-import { getEmployeeDetails } from '../api/paymentService.api';
+import { useGetEmployeeDetailsMutation } from '../api/paymentService.query';
 
 const IDENTIFIER_TYPE = {
     MOBILE_NUMBER: 'mobile_number',
@@ -14,7 +13,8 @@ const IDENTIFIER_TYPE = {
 
 const useEmployeeDetailsViewModel = () => {
     const { showToast } = useToast();
-    const [isLoading, setIsLoading] = useState(false);
+    const { mutateAsync: getDetails, isPending: isLoading } =
+        useGetEmployeeDetailsMutation();
 
     /**Form */
     const { control, handleSubmit, watch } = useForm({
@@ -42,9 +42,8 @@ const useEmployeeDetailsViewModel = () => {
                 return;
             }
 
-            setIsLoading(true);
             try {
-                const employee = await getEmployeeDetails(
+                const employee = await getDetails(
                     identifierType === IDENTIFIER_TYPE.MOBILE_NUMBER
                         ? { mobileNumber: normalizedValue }
                         : { clientCode: normalizedValue },
@@ -59,8 +58,6 @@ const useEmployeeDetailsViewModel = () => {
                         ? String(error.message)
                         : 'Unable to get CMS client details.';
                 showToast('error', message);
-            } finally {
-                setIsLoading(false);
             }
         },
     );

@@ -30,6 +30,19 @@ export type Review = {
     depositAmount: number;
 };
 
+export type PaymentServiceVerification = {
+    status: 'pending' | 'verified';
+    clientId?: string;
+    clientCode?: string;
+    mobileNumber?: string;
+    requestId?: string;
+    message?: string;
+    retailerId?: string;
+    otp?: string;
+    cashAmount?: number;
+    denominationJson?: Record<string, number>;
+};
+
 export type PaymentServiceState = {
     step: PaymentStep;
     depositAmount: string;
@@ -37,10 +50,11 @@ export type PaymentServiceState = {
     employee: Employee | null;
     denominations: Denomination[];
     review: Review | null;
-    verification: { status: 'pending' } | null;
+    verification: PaymentServiceVerification | null;
     setEmployee: (employee: Employee) => void;
     setDenomination: (value: number, count: number) => void;
     clearDenominations: () => void;
+    setVerification: (verification: PaymentServiceVerification) => void;
     nextStep: () => void;
     reset: () => void;
 };

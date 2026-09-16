@@ -10,7 +10,8 @@ import { NinepayPaymentServiceScreenStyles as styles } from '../styles';
 import { VerificationStyles as otpStyles } from './verification.styles';
 
 const Verification: React.FC = () => {
-    const { otp, onChangeOtp, canVerify, onVerify } = useVerificationViewModel();
+    const { otp, onChangeOtp, canVerify, onVerify, isVerifying } =
+        useVerificationViewModel();
     const [isFocused, setIsFocused] = useState(false);
 
     return (
@@ -19,15 +20,24 @@ const Verification: React.FC = () => {
                 <View style={otpStyles.hero}>
                     <View style={otpStyles.iconHalo}>
                         <View style={otpStyles.iconCircle}>
-                            <OtpIcon {...IconProps(40)} fill={colors.np_primary} />
+                            <OtpIcon
+                                {...IconProps(40)}
+                                fill={colors.np_primary}
+                            />
                         </View>
                         <View style={otpStyles.shieldBadge}>
-                            <ShieldIcon {...IconProps(18)} fill={colors.np_white} />
+                            <ShieldIcon
+                                {...IconProps(18)}
+                                fill={colors.np_white}
+                            />
                         </View>
                     </View>
-                    <Text style={otpStyles.title}>Verify your collected amount</Text>
+                    <Text style={otpStyles.title}>
+                        Verify your collected amount
+                    </Text>
                     <Text style={otpStyles.description}>
-                        Enter the 6-digit verification code to confirm your collected amount.
+                        Enter the 6-digit verification code to confirm your
+                        collected amount.
                     </Text>
                 </View>
                 <View style={otpStyles.labelRow}>
@@ -50,20 +60,26 @@ const Verification: React.FC = () => {
                     onBlur={() => setIsFocused(false)}
                     autoCorrect={false}
                     returnKeyType="done"
-                    style={[otpStyles.input, isFocused && otpStyles.inputFocused]}
+                    style={[
+                        otpStyles.input,
+                        isFocused && otpStyles.inputFocused,
+                    ]}
                 />
                 <Text style={otpStyles.inputHint}>
                     You can type or paste the full code.
                 </Text>
                 <Button
                     title="Verify OTP"
-                    disabled={!canVerify}
+                    disabled={!canVerify || isVerifying}
                     onPress={onVerify}
+                    loading={isVerifying}
                     topMargin={20}
                 />
                 <View style={otpStyles.securityRow}>
                     <LockIcon {...IconProps(13)} fill={colors.np_primary} />
-                    <Text style={otpStyles.securityText}>Keep your verification code private</Text>
+                    <Text style={otpStyles.securityText}>
+                        Keep your verification code private
+                    </Text>
                 </View>
             </View>
         </View>

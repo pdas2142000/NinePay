@@ -1,6 +1,7 @@
 import React from 'react';
 import renderer, { act } from 'react-test-renderer';
 import { Text } from 'react-native';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import EmployeeDetails from '../src/features/retailer/stack-screen/sub-service-sections/ninepay-payment-service-screen/view/steps/EmployeeDetails';
 
 const mockStore = {
@@ -22,11 +23,17 @@ jest.mock('@store/payment-service/paymentService.store', () => ({
     ),
 }));
 
+const queryClient = new QueryClient();
+
 test('shows mobile number as the default CMS identifier input', () => {
     let component: renderer.ReactTestRenderer;
 
     act(() => {
-        component = renderer.create(<EmployeeDetails />);
+        component = renderer.create(
+            <QueryClientProvider client={queryClient}>
+                <EmployeeDetails />
+            </QueryClientProvider>,
+        );
     });
 
     const textValues = component!.root

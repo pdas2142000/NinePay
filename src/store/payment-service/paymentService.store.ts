@@ -44,6 +44,7 @@ export const usePaymentServiceStore = create<PaymentServiceState>((set) => ({
             review: null,
             verification: null,
         }),
+    setVerification: (verification) => set({ verification }),
     nextStep: () =>
         set((state) => {
             if (state.step === 1 && state.employee) return { step: 2 };
@@ -73,7 +74,12 @@ export const usePaymentServiceStore = create<PaymentServiceState>((set) => ({
                 };
             }
             if (state.step === 3 && state.review)
-                return { step: 4, verification: { status: 'pending' } };
+                return {
+                    step: 4,
+                    verification: state.verification ?? {
+                        status: 'pending',
+                    },
+                };
             return state;
         }),
     reset: () => set(initialState()),
