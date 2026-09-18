@@ -10,6 +10,7 @@ import useHomeServicesViewModel from '../../viewmodel/useHomeServicesViewModel';
 
 /**Components */
 import NotFound from '@comp/not-found';
+import { isUat } from '@core/theme';
 
 interface HomeServicesProps {
     services: ServiceDisplay[];
@@ -48,10 +49,15 @@ const HomeServices: React.FC<HomeServicesProps> = ({
             {PSService ? <ServiceSection service={PSService} /> : null}
 
             {/* Bharat Connect Payment Service */}
-            {bbpsService ? <ServiceSection service={bbpsService} /> : null}
+            {isUat && bbpsService ? (
+                <ServiceSection service={bbpsService} />
+            ) : null}
 
-            {/* Bharat Connect banner */}
-            {bbpsService ? <BbpsServiceBanner service={bbpsService} /> : null}
+            {/* Bharat Connect banner */} 
+            {isUat && bbpsService ? (
+                <BbpsServiceBanner service={bbpsService} />
+            ) : null}
+
             {children}
         </>
     );

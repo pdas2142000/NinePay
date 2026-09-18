@@ -261,21 +261,15 @@ const useTrackDetailsViewModel = () => {
                       },
                       {
                           label: 'GST',
-                          value: -Math.abs(
-                              commercialCalculationQuery.data.totalGstAmount,
-                          ),
+                          value: commercialCalculationQuery.data.totalGstAmount,
                       },
                       {
                           label: 'TDS',
-                          value: -Math.abs(
-                              commercialCalculationQuery.data.totalTdsAmount,
-                          ),
+                          value: commercialCalculationQuery.data.totalTdsAmount,
                       },
                       {
                           label: 'Total Tax',
-                          value: -Math.abs(
-                              commercialCalculationQuery.data.totalTaxAmount,
-                          ),
+                          value: commercialCalculationQuery.data.totalTaxAmount,
                       },
                   ],
                   total: commercialCalculationQuery.data.totalNetCommission,

@@ -112,13 +112,12 @@ const DetailsCommercials: React.FC<DetailsCommercialsProps> = ({
                     ) : (
                         <>
                             {details.items.map((item) => {
-                                const { formatted, isNegative } =
-                                    formatCurrencyValue(item.value);
+                                const { formatted } = formatCurrencyValue(
+                                    item.value,
+                                );
+
                                 const isGrossCommission =
                                     item.label === 'Gross Commission';
-                                const isTaxRow = ['GST', 'TDS'].includes(
-                                    item.label,
-                                );
                                 const isTotalTax = item.label === 'Total Tax';
 
                                 return (
@@ -143,21 +142,7 @@ const DetailsCommercials: React.FC<DetailsCommercialsProps> = ({
                                             ) : null}
                                         </View>
 
-                                        <Text
-                                            style={[
-                                                styles.value,
-                                                isGrossCommission &&
-                                                    styles.valuePositive,
-                                                isTaxRow &&
-                                                    styles.valueNegative,
-                                                isTotalTax &&
-                                                    styles.taxTotalValue,
-                                                !isGrossCommission &&
-                                                    !isTaxRow &&
-                                                    isNegative &&
-                                                    styles.valueNegative,
-                                            ]}
-                                        >
+                                        <Text style={[styles.value]}>
                                             {formatted}
                                         </Text>
                                     </View>

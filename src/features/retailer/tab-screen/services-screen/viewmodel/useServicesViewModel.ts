@@ -7,6 +7,9 @@ import { usePullToRefresh, useScrollHandler } from '@hooks';
 /**Context */
 import { useAuth } from '@store/auth-session/authSession.selector';
 
+/**Theme */
+import { isUat } from '@core/theme';
+
 /**Queries */
 import { useServiceCatalog } from '@features/retailer/shared/api/retailerShared.query';
 
@@ -23,10 +26,15 @@ const useServicesViewModel = () => {
         isError,
         refetch,
     } = useServiceCatalog(userId);
-    const services = useMemo(
-        () => resolveAllServices(catalog, isError),
-        [catalog, isError],
-    );
+    const services = useMemo(() => {
+        const resolvedServices = resolveAllServices(catalog, isError);
+
+        return isUat
+            ? resolvedServices
+            : resolvedServices.filter(
+                  (service) => service.serviceCode !== 'BBPS',
+              );
+    }, [catalog, isError]);
     const { refreshing, onRefresh } = usePullToRefresh([refetch]);
 
     /** Values consumed by the Services screen's ContentLayout. */
