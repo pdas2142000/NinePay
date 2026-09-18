@@ -8,6 +8,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { TrackDetailsRouteProp } from '../model/trackDetails.model';
 import {
     useAirpaySingleStatus,
+    useCommercialCalculation,
     useRechargeDetails,
     useServiceRechargeDetails,
     useSupportTicketDetails,
@@ -42,7 +43,7 @@ const useTrackDetailsViewModel = () => {
         billPaymentData,
         complaintData,
     } = route.params;
-    
+
     const isHistoryDetails = type === 'BBPS_HISTORY' && !!billPaymentData;
     const isComplaintDetails = type === 'COMPLAINT' && !!complaintData;
     const isServiceRechargeDetails = type === 'RECHARGE_HISTORY';
@@ -50,6 +51,14 @@ const useTrackDetailsViewModel = () => {
     const navigation = useNavigation<any>();
     const { userId } = useAuth();
     const serviceRechargeQuery = useServiceRechargeDetails(userId, id, type);
+    const commercialTransactionCustomId =
+        type === 'BBPS_HISTORY'
+            ? billPaymentData?.ninepayTransctionCustomId
+            : serviceRechargeQuery.data?.requestId;
+    const commercialCalculationQuery = useCommercialCalculation(
+        userId,
+        commercialTransactionCustomId,
+    );
 
     /**Hook */
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
@@ -198,6 +207,11 @@ const useTrackDetailsViewModel = () => {
         });
     };
 
+    const fetchCommercialDetails = async () => {
+        if (!commercialTransactionCustomId) return;
+        await commercialCalculationQuery.refetch();
+    };
+
     const onBackNavigate = () => {
         navigation.popToTop();
         navigation.navigate('ProfileScreen');
@@ -237,6 +251,38 @@ const useTrackDetailsViewModel = () => {
         isHistoryDetails,
         complaintData,
         isComplaintDetails,
+        commercialDetails: commercialCalculationQuery.data
+            ? {
+                  items: [
+                      {
+                          label: 'Gross Commission',
+                          value: commercialCalculationQuery.data
+                              .totalGrossCommission,
+                      },
+                      {
+                          label: 'GST',
+                          value: -Math.abs(
+                              commercialCalculationQuery.data.totalGstAmount,
+                          ),
+                      },
+                      {
+                          label: 'TDS',
+                          value: -Math.abs(
+                              commercialCalculationQuery.data.totalTdsAmount,
+                          ),
+                      },
+                      {
+                          label: 'Total Tax',
+                          value: -Math.abs(
+                              commercialCalculationQuery.data.totalTaxAmount,
+                          ),
+                      },
+                  ],
+                  total: commercialCalculationQuery.data.totalNetCommission,
+                  totalLabel: 'Net Commission',
+              }
+            : null,
+        fetchCommercialDetails,
     };
 };
 

@@ -11,7 +11,11 @@ export type TrackDetailsRouteProp = RouteProp<
         TrackDetailsScreen: {
             id: string;
             ref?: string;
-            type: RequestTabType | 'BBPS_HISTORY' | 'RECHARGE_HISTORY' | 'COMPLAINT';
+            type:
+                | RequestTabType
+                | 'BBPS_HISTORY'
+                | 'RECHARGE_HISTORY'
+                | 'COMPLAINT';
             backToProfile?: boolean;
             headerType?: string;
             billPaymentData?: BbpsTransactionDetails;
@@ -70,6 +74,16 @@ export interface AirpaySingleTransactionProps {
     userId: string | null;
     orderId: string;
     headerType?: string;
+}
+
+export interface CommercialCalculationResponse {
+    transactionCustomId: string;
+    transactionAmount: number;
+    totalGrossCommission: number;
+    totalGstAmount: number;
+    totalTdsAmount: number;
+    totalTaxAmount: number;
+    totalNetCommission: number;
 }
 
 export interface WithdrawalDocument {

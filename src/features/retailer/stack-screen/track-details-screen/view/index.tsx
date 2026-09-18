@@ -59,6 +59,8 @@ const TrackDetailsScreen: React.FC = () => {
         complaintData,
         isComplaintDetails,
         type,
+        commercialDetails,
+        fetchCommercialDetails,
     } = useTrackDetailsViewModel();
 
     const attachmentPreview = useAttachmentPreviewViewModel({
@@ -77,17 +79,6 @@ const TrackDetailsScreen: React.FC = () => {
         !isStaticDetailsScreen &&
         type !== 'RECHARGE_HISTORY' &&
         headerType !== 'online';
-
-    const demoCommercialDetails = {
-        items: [
-            { label: 'GST', value: '₹84.00' },
-            { label: 'Surcharge', value: '₹120.00' },
-            { label: 'Commission', value: '₹25.00' },
-            { label: 'Convenience Fee', value: '₹40.00' },
-        ],
-        total: '₹269.00',
-        totalLabel: 'Total charges',
-    };
 
     const detailsContent = (() => {
         switch (type) {
@@ -175,10 +166,13 @@ const TrackDetailsScreen: React.FC = () => {
                         <View style={styles.np_content_wrapper}>
                             {detailsContent}
 
-                            {type !== 'SUPPORT' && (
+                            {(type === 'BBPS_HISTORY' ||
+                                (type === 'RECHARGE_HISTORY' &&
+                                    serviceRechargeDetailsData?.status ===
+                                        'SUCCESS')) && (
                                 <DetailsCommercials
-                                    details={demoCommercialDetails}
-                                    onViewDetails={async () => undefined}
+                                    details={commercialDetails}
+                                    onViewDetails={fetchCommercialDetails}
                                 />
                             )}
 

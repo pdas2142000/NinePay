@@ -5,6 +5,33 @@ import RightIcon from '@svgs/angle-right.svg';
 import { colors, IconProps } from '@theme';
 
 import { DetailsCommercialsStyles as styles } from './styles';
+import LoaderBox from '@comp/loader-box';
+
+const formatCurrencyValue = (
+    value: string | number | null | undefined,
+): { formatted: string; isNegative: boolean } => {
+    if (value === null || value === undefined || value === '') {
+        return { formatted: '--', isNegative: false };
+    }
+
+    const numericValue =
+        typeof value === 'number'
+            ? value
+            : Number(String(value).replace(/[^0-9.-]/g, ''));
+
+    if (!Number.isFinite(numericValue)) {
+        return { formatted: String(value), isNegative: false };
+    }
+
+    const absoluteValue = Math.abs(numericValue);
+    const formatted = `₹${absoluteValue.toFixed(2)}`;
+
+    return {
+        formatted:
+            numericValue < 0 ? `-₹${absoluteValue.toFixed(2)}` : formatted,
+        isNegative: numericValue < 0,
+    };
+};
 
 export interface CommercialChargeItem {
     label: string;
@@ -48,7 +75,7 @@ const DetailsCommercials: React.FC<DetailsCommercialsProps> = ({
                     <View style={styles.headerIndicator} />
                     <View style={styles.headerContent}>
                         <Text style={styles.title} numberOfLines={1}>
-                            Payment Breakdown
+                            Commission Breakdown
                         </Text>
 
                         <Text style={styles.subtitle} numberOfLines={2}>
@@ -81,21 +108,29 @@ const DetailsCommercials: React.FC<DetailsCommercialsProps> = ({
             {isExpanded && (
                 <View style={styles.details}>
                     {!details ? (
-                        <Text style={styles.empty}>
-                            Charges are not available.
-                        </Text>
+                        <LoaderBox />
                     ) : (
                         <>
                             {details.items.map((item) => {
-                                const displayValue =
-                                    item.value === null ||
-                                    item.value === undefined ||
-                                    item.value === ''
-                                        ? '--'
-                                        : String(item.value);
+                                const { formatted, isNegative } =
+                                    formatCurrencyValue(item.value);
+                                const isGrossCommission =
+                                    item.label === 'Gross Commission';
+                                const isTaxRow = ['GST', 'TDS'].includes(
+                                    item.label,
+                                );
+                                const isTotalTax = item.label === 'Total Tax';
 
                                 return (
-                                    <View key={item.label} style={styles.row}>
+                                    <View
+                                        key={item.label}
+                                        style={[
+                                            styles.row,
+                                            isGrossCommission &&
+                                                styles.grossRow,
+                                            isTotalTax && styles.taxTotalRow,
+                                        ]}
+                                    >
                                         <View style={styles.copy}>
                                             <Text style={styles.label}>
                                                 {item.label}
@@ -108,8 +143,22 @@ const DetailsCommercials: React.FC<DetailsCommercialsProps> = ({
                                             ) : null}
                                         </View>
 
-                                        <Text style={styles.value}>
-                                            {displayValue}
+                                        <Text
+                                            style={[
+                                                styles.value,
+                                                isGrossCommission &&
+                                                    styles.valuePositive,
+                                                isTaxRow &&
+                                                    styles.valueNegative,
+                                                isTotalTax &&
+                                                    styles.taxTotalValue,
+                                                !isGrossCommission &&
+                                                    !isTaxRow &&
+                                                    isNegative &&
+                                                    styles.valueNegative,
+                                            ]}
+                                        >
+                                            {formatted}
                                         </Text>
                                     </View>
                                 );
@@ -126,7 +175,8 @@ const DetailsCommercials: React.FC<DetailsCommercialsProps> = ({
                                         details.total === undefined ||
                                         details.total === ''
                                             ? '--'
-                                            : String(details.total)}
+                                            : formatCurrencyValue(details.total)
+                                                  .formatted}
                                     </Text>
                                 </View>
                             ) : null}

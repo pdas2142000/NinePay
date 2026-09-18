@@ -8,9 +8,17 @@ import {
 import { trackDetailsKeys } from '@features/retailer/shared/api/retailerShared.key';
 import { AirpaySingleTransactionProps } from '../model/trackDetails.model';
 import { useQuery } from '@tanstack/react-query';
-import { fetchServiceRechargeDetails, fetchWithdrawalDetails } from './trackDetails.api';
+import {
+    fetchCommercialCalculation,
+    fetchServiceRechargeDetails,
+    fetchWithdrawalDetails,
+} from './trackDetails.api';
 
-export const useServiceRechargeDetails = (userId: string, requestId: string, type: string) =>
+export const useServiceRechargeDetails = (
+    userId: string,
+    requestId: string,
+    type: string,
+) =>
     useQuery({
         queryKey: ['service_recharge_details', userId, requestId],
         queryFn: () => fetchServiceRechargeDetails(userId, requestId),
@@ -47,6 +55,17 @@ export const useWithdrawalDetails = (requestId: string, type: string) =>
         queryKey: trackDetailsKeys.withdrawal(requestId),
         queryFn: () => fetchWithdrawalDetails(requestId),
         enabled: !!requestId && type === 'WITHDRAWAL',
+    });
+
+export const useCommercialCalculation = (
+    userId: string | null,
+    transactionCustomId: string | undefined,
+) =>
+    useQuery({
+        queryKey: trackDetailsKeys.commercial(userId, transactionCustomId),
+        queryFn: () =>
+            fetchCommercialCalculation(userId!, transactionCustomId!),
+        enabled: false,
     });
 
 /**

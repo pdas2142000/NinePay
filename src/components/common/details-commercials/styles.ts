@@ -91,6 +91,18 @@ export const DetailsCommercialsStyles = StyleSheet.create({
         gap: ms(12),
     },
 
+    grossRow: {
+        paddingBottom: ms(10),
+        borderBottomWidth: 1,
+        borderBottomColor: colors.np_primary + '0D',
+    },
+
+    taxTotalRow: {
+        paddingTop: ms(10),
+        borderTopWidth: 1,
+        borderTopColor: colors.np_primary + '0D',
+    },
+
     copy: {
         flex: 1,
         minWidth: 0,
@@ -117,6 +129,19 @@ export const DetailsCommercialsStyles = StyleSheet.create({
         textAlign: 'right',
     },
 
+    valuePositive: {
+        color: colors.np_primary,
+    },
+
+    valueNegative: {
+        color: colors.np_error,
+    },
+
+    taxTotalValue: {
+        color: colors.np_error,
+        fontFamily: fonts.Font_700,
+    },
+
     totalRow: {
         paddingTop: ms(10),
         borderTopWidth: 1,
@@ -130,7 +155,7 @@ export const DetailsCommercialsStyles = StyleSheet.create({
     },
 
     totalValue: {
-        color: colors.np_primary,
+        color: colors.np_green,
         fontFamily: fonts.Font_700,
         fontSize: ms(13),
         textAlign: 'right',
