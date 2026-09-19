@@ -47,6 +47,7 @@ const useTrackRequestSingleScreenViewModel = () => {
     const [withdrawalSearchText, setWithdrawalSearchText] = useState('');
     const [withdrawalFilterData, setWithdrawalFilterData] =
         useState<WithdrawalRequestFilterData>(defaultWithdrawalFilterData);
+    const [expandedBankId, setExpandedBankId] = useState<string | null>(null);
     const { userId } = useAuth();
 
     const route = useRoute<TrackRequestRouteProp>();
@@ -142,7 +143,8 @@ const useTrackRequestSingleScreenViewModel = () => {
             : type === 'RECHARGE'
             ? filteredRechargeData
             : type === 'WITHDRAWAL'
-            ? withdrawalList : type === 'BANK_REQUEST'
+            ? withdrawalList
+            : type === 'BANK_REQUEST'
             ? bankList
             : [];
     const isError =
@@ -227,6 +229,8 @@ const useTrackRequestSingleScreenViewModel = () => {
         setWithdrawalFilterData,
         clearWithdrawalFilter,
         hasActiveWithdrawalFilter,
+        expandedBankId, 
+        setExpandedBankId,
 
         /**Service */
         ListData,

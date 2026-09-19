@@ -1,5 +1,5 @@
 /**React Imports */
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { View } from 'react-native';
 
 /**Local Import */
@@ -51,6 +51,8 @@ const TrackRequestSingleScreen: React.FC = () => {
         setWithdrawalFilterData,
         clearWithdrawalFilter,
         hasActiveWithdrawalFilter,
+        expandedBankId,
+        setExpandedBankId,
 
         /**menual data */
         manualData,
@@ -71,8 +73,6 @@ const TrackRequestSingleScreen: React.FC = () => {
         refreshing,
         onRefresh,
     } = useTrackRequestSingleScreenViewModel();
-
-    const [expandedBankId, setExpandedBankId] = useState<string | null>(null);
 
     console.log('type', type);
 
