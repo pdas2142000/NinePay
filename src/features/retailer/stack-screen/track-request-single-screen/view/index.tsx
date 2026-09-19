@@ -74,8 +74,6 @@ const TrackRequestSingleScreen: React.FC = () => {
         onRefresh,
     } = useTrackRequestSingleScreenViewModel();
 
-    console.log('type', type);
-
     const filterConfig = useMemo(
         () =>
             type === 'SUPPORT'
