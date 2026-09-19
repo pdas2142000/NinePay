@@ -137,6 +137,41 @@ export const BankDetailsScreenStyles = StyleSheet.create({
         fontSize: ms(10),
         color: colors.np_white,
     },
+    np_approval_status_row: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingTop: ms(10),
+        borderTopWidth: 1,
+        borderTopColor: colors.np_primary + '0A',
+    },
+    np_approval_status_label: {
+        fontFamily: fonts.Font_500,
+        fontSize: ms(10.5),
+        color: colors.np_text + '73',
+    },
+    np_approval_status_badge: {
+        paddingHorizontal: ms(8),
+        paddingVertical: ms(4),
+        borderRadius: ms(8),
+    },
+    np_approval_status_pending: {
+        backgroundColor: colors.np_orange + '1A',
+    },
+    np_approval_status_approved: {
+        backgroundColor: colors.np_green + '1A',
+    },
+    np_approval_status_rejected: {
+        backgroundColor: colors.np_error + '1A',
+    },
+    np_approval_status_unknown: {
+        backgroundColor: colors.np_text + '1A',
+    },
+    np_approval_status_text: {
+        fontFamily: fonts.Font_600,
+        fontSize: ms(9),
+        color: colors.np_text,
+    },
     np_expand_button: {
         width: ms(30),
         height: ms(30),
@@ -169,6 +204,9 @@ export const BankDetailsScreenStyles = StyleSheet.create({
         borderColor: colors.np_primary + '0D',
         borderRadius: ms(12),
         backgroundColor: colors.np_primary + '05',
+    },
+    np_primary_toggle_disabled: {
+        opacity: 0.45,
     },
     np_primary_toggle_text: {
         flex: 1,

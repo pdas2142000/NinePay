@@ -39,6 +39,11 @@ const BankCard: React.FC<BankCardProps> = ({
     onTogglePrimary,
     onRemovePress,
 }) => {
+    const approvalStatus = bank.approvalStatus?.toUpperCase() || 'UNKNOWN';
+    const isApprovalPending = approvalStatus === 'PENDING';
+    const isApprovalApproved = approvalStatus === 'APPROVED';
+    const isApprovalRejected = approvalStatus === 'REJECTED';
+
     return (
         <View style={styles.np_bank_card}>
             {bank.primary && (
@@ -114,9 +119,17 @@ const BankCard: React.FC<BankCardProps> = ({
 
             {isExpanded && (
                 <>
-                    <View style={styles.np_primary_toggle_row}>
+                    <View
+                        style={[
+                            styles.np_primary_toggle_row,
+                            !isApprovalApproved &&
+                                styles.np_primary_toggle_disabled,
+                        ]}
+                    >
                         <Text style={styles.np_primary_toggle_text}>
-                            Set as Primary
+                            {isApprovalApproved
+                                ? 'Set as Primary'
+                                : 'Primary selection unavailable'}
                         </Text>
                         <ToggleSwitch
                             isActive={isPrimarySelected}
@@ -124,6 +137,7 @@ const BankCard: React.FC<BankCardProps> = ({
                             nagativeText="No"
                             positiveText="Yes"
                             toggleColor={colors.np_primary}
+                            disabled={!isApprovalApproved}
                         />
                     </View>
 
@@ -180,6 +194,28 @@ const BankCard: React.FC<BankCardProps> = ({
                     )}
                 </>
             )}
+
+            <View style={styles.np_approval_status_row}>
+                <Text style={styles.np_approval_status_label}>
+                    Approval Status
+                </Text>
+                <View
+                    style={[
+                        styles.np_approval_status_badge,
+                        isApprovalPending
+                            ? styles.np_approval_status_pending
+                            : isApprovalApproved
+                            ? styles.np_approval_status_approved
+                            : isApprovalRejected
+                            ? styles.np_approval_status_rejected
+                            : styles.np_approval_status_unknown,
+                    ]}
+                >
+                    <Text style={styles.np_approval_status_text}>
+                        {approvalStatus}
+                    </Text>
+                </View>
+            </View>
         </View>
     );
 };

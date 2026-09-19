@@ -21,6 +21,7 @@ interface ToggleSwitchProps {
     nagativeText: string;
     positiveText: string;
     toggleColor: string;
+    disabled?: boolean;
 }
 
 /**Main Export */
@@ -30,6 +31,7 @@ const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
     nagativeText,
     positiveText,
     toggleColor,
+    disabled = false,
 }) => {
     /**
      * Shared Animation Value
@@ -62,10 +64,12 @@ const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
 
     return (
         <TouchableOpacity
-            activeOpacity={0.8}
+            activeOpacity={disabled ? 1 : 0.8}
+            disabled={disabled}
             onPress={() => onToggle(!isActive)}
             style={[
                 styles.switchContainer,
+                disabled && { opacity: 0.55 },
                 isActive
                     ? {
                           borderColor: toggleColor + '33',

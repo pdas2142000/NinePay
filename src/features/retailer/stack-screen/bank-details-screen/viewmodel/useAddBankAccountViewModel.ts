@@ -35,6 +35,7 @@ const useAddBankAccountViewModel = () => {
     const { invalidate } = useInvalidateQueries();
     const scrollRef = useRef<Animated.ScrollView>(null);
     const { scrollY, onScroll, headerAnimatedStyle } = useAnimatedHeader();
+
     const [expandedBankId, setExpandedBankId] = useState<string | null>(null);
     const [isRemoveModalVisible, setIsRemoveModalVisible] = useState(false);
     const [selectedBank, setSelectedBank] = useState<BankAccountItem | null>(
@@ -44,7 +45,6 @@ const useAddBankAccountViewModel = () => {
         useDeleteUserBankAccountMutation();
     const { mutate: setPrimaryBankAccount, isPending: isSettingPrimary } =
         useSetPrimaryBankAccountMutation();
-
     const checkWalletAccess = useWalletAccessStore(
         (state) => state.checkWalletAccess,
     );
@@ -84,6 +84,7 @@ const useAddBankAccountViewModel = () => {
             setPrimaryBankAccount(
                 { userId, bankDetailsId },
                 {
+
                     onSuccess: async () => {
                         await invalidate([BANK_ACCOUNTS_QUERY_KEY, userId]);
                         showToast(
