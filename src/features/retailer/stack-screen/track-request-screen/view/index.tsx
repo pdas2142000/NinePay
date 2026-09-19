@@ -1,6 +1,6 @@
 /**React Imports */
 import React from 'react';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
 
 /**Local Import */
 import useTrackRequestViewModel from '../viewmodel/useTrackRequestViewModel';
@@ -59,13 +59,6 @@ const TrackRequestScreen: React.FC = () => {
                                     {...IconProps(item.size)}
                                     fill={colors.np_primary}
                                 />
-                            }
-                            titleAccessory={
-                                <View style={styles.np_type_badge}>
-                                    <Text style={styles.np_type_text}>
-                                        {item.type?.replace('_', ' ')}
-                                    </Text>
-                                </View>
                             }
                             showChevron
                         />

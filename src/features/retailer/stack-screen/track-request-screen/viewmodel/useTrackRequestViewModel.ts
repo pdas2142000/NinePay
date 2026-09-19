@@ -6,10 +6,11 @@ import { navigate } from '@navigation/navigationService';
 import { useScrollHandler } from '@hooks';
 
 /**Icons */
-import SupportIcon from '@svgs/support.svg';
+import SupportIcon from '@svgs/user-headset.svg';
 import WithdrawalIcon from '@svgs/wallet/withdraw.svg';
 import RechargeIcon from '@svgs/wallet/add-money.svg';
 import BankIcon from '@svgs/dmt.svg';
+import CmsIcon from '@svgs/cms.svg';
 
 const useTrackRequestViewModel = () => {
     /**Hook */
@@ -27,8 +28,7 @@ const useTrackRequestViewModel = () => {
                     header: 'Support Request',
                     type: 'SUPPORT',
                 }),
-            size: 20,
-            type: 'SUPPORT',
+            size: 18,
         },
         {
             id: 2,
@@ -41,7 +41,6 @@ const useTrackRequestViewModel = () => {
                     type: 'RECHARGE',
                 }),
             size: 18,
-            type: 'RECHARGE',
         },
         {
             id: 3,
@@ -53,8 +52,7 @@ const useTrackRequestViewModel = () => {
                     header: 'Withdrawal Request',
                     type: 'WITHDRAWAL',
                 }),
-            size: 20,
-            type: 'WITHDRAWAL',
+            size: 19,
         },
         {
             id: 4,
@@ -68,7 +66,19 @@ const useTrackRequestViewModel = () => {
                     type: 'BANK_REQUEST',
                 }),
             size: 18,
-            type: 'BANK_REQUEST',
+        },
+        {
+            id: 5,
+            title: 'Payment Request',
+            subText: 'Make secure payments using CMS.',
+            Icon: CmsIcon,
+
+            action: () =>
+            navigate('TrackRequestSingleScreen', {
+                    header: 'Payment Request',
+                    type: 'PAYMENT_REQUEST',
+                }),
+            size: 21,
         },
     ];
 

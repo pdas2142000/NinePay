@@ -229,7 +229,7 @@ const useTrackRequestSingleScreenViewModel = () => {
         setWithdrawalFilterData,
         clearWithdrawalFilter,
         hasActiveWithdrawalFilter,
-        expandedBankId, 
+        expandedBankId,
         setExpandedBankId,
 
         /**Service */
