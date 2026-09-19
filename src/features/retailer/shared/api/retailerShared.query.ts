@@ -20,11 +20,11 @@ type Params = Record<string, unknown>;
 
 export const BANK_ACCOUNTS_QUERY_KEY = 'userBankAccounts';
 
-export const useUserBankAccountsQuery = (userId: string) =>
+export const useUserBankAccountsQuery = (userId: string, enabled = true) =>
     useQuery({
         queryKey: [BANK_ACCOUNTS_QUERY_KEY, userId],
         queryFn: () => getUserBankAccounts(userId),
-        enabled: Boolean(userId),
+        enabled: Boolean(userId) && enabled,
     });
 
 export const useInfinitePgTransactionsQuery = (

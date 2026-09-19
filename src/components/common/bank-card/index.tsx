@@ -10,31 +10,49 @@ import VerifyCheckIcon from '@svgs/verify-check.svg';
 
 /** Local Imports */
 import { formatDate, formatText } from '@utils';
-import { BankAccountItem } from '../../model/addBankAccount.model';
+import type { BankAccountItem } from '@features/retailer/shared/model/retailerShared.model';
 
 /** Components */
 import ToggleSwitch from '@comp/toggle-switch';
-import { BankInfoBox } from '../bank-info-card/BankInfoCard';
 
 /** Styles */
 import { colors, IconProps } from '@theme';
-import { BankDetailsScreenStyles as styles } from '../styles';
+import { BankCardStyles as styles } from './styles';
 
-/** Types */
 interface BankCardProps {
-    isExpanded: boolean;
     bank: BankAccountItem;
-    onRemovePress: () => void;
-    isPrimarySelected: boolean;
-    onToggleDetails: () => void;
-    onTogglePrimary: (value: boolean) => void;
+    isExpanded?: boolean;
+    isPrimarySelected?: boolean;
+    onToggleDetails?: () => void;
+    onTogglePrimary?: (value: boolean) => void;
+    onRemovePress?: () => void;
 }
+
+const BankInfoBox: React.FC<{ label: string; value: string }> = ({
+    label,
+    value,
+}) => (
+    <View style={styles.np_info_box}>
+        <View style={styles.np_info_label_row}>
+            <View style={styles.np_info_label_dot} />
+            <Text style={styles.np_info_label}>{label}</Text>
+        </View>
+        <Text
+            style={styles.np_info_value}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.75}
+        >
+            {value}
+        </Text>
+    </View>
+);
 
 /** Main Export */
 const BankCard: React.FC<BankCardProps> = ({
     bank,
-    isExpanded,
-    isPrimarySelected,
+    isExpanded = false,
+    isPrimarySelected = false,
     onToggleDetails,
     onTogglePrimary,
     onRemovePress,
@@ -43,6 +61,8 @@ const BankCard: React.FC<BankCardProps> = ({
     const isApprovalPending = approvalStatus === 'PENDING';
     const isApprovalApproved = approvalStatus === 'APPROVED';
     const isApprovalRejected = approvalStatus === 'REJECTED';
+    const hasHeaderActions = Boolean(onToggleDetails || onRemovePress);
+    const showPrimaryControl = Boolean(onTogglePrimary);
 
     return (
         <View style={styles.np_bank_card}>
@@ -56,7 +76,6 @@ const BankCard: React.FC<BankCardProps> = ({
                 </View>
             )}
 
-            {/* Top Identity Row */}
             <View style={styles.np_bank_card_top}>
                 <View style={styles.np_bank_identity_box}>
                     <View style={styles.np_bank_logo_box}>
@@ -80,68 +99,82 @@ const BankCard: React.FC<BankCardProps> = ({
                     </View>
                 </View>
 
-                <View style={styles.np_bank_header_actions}>
-                    <TouchableOpacity
-                        activeOpacity={0.8}
-                        style={styles.np_expand_button}
-                        onPress={onToggleDetails}
-                        accessibilityRole="button"
-                        accessibilityLabel={
-                            isExpanded
-                                ? 'Collapse bank details'
-                                : 'Expand bank details'
-                        }
-                    >
-                        <View
-                            style={{
-                                transform: [
-                                    { rotate: isExpanded ? '-90deg' : '90deg' },
-                                ],
-                            }}
-                        >
-                            <AngleRightIcon
-                                {...IconProps(14)}
-                                fill={colors.np_primary}
-                            />
-                        </View>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        activeOpacity={0.8}
-                        style={styles.np_remove_button}
-                        onPress={onRemovePress}
-                        accessibilityRole="button"
-                        accessibilityLabel={`Remove ${bank.bankName} bank account`}
-                    >
-                        <TrashIcon {...IconProps(13)} fill={colors.np_error} />
-                    </TouchableOpacity>
-                </View>
+                {hasHeaderActions && (
+                    <View style={styles.np_bank_header_actions}>
+                        {onToggleDetails && (
+                            <TouchableOpacity
+                                activeOpacity={0.8}
+                                style={styles.np_expand_button}
+                                onPress={onToggleDetails}
+                                accessibilityRole="button"
+                                accessibilityLabel={
+                                    isExpanded
+                                        ? 'Collapse bank details'
+                                        : 'Expand bank details'
+                                }
+                            >
+                                <View
+                                    style={{
+                                        transform: [
+                                            {
+                                                rotate: isExpanded
+                                                    ? '-90deg'
+                                                    : '90deg',
+                                            },
+                                        ],
+                                    }}
+                                >
+                                    <AngleRightIcon
+                                        {...IconProps(14)}
+                                        fill={colors.np_primary}
+                                    />
+                                </View>
+                            </TouchableOpacity>
+                        )}
+                        {onRemovePress && (
+                            <TouchableOpacity
+                                activeOpacity={0.8}
+                                style={styles.np_remove_button}
+                                onPress={onRemovePress}
+                                accessibilityRole="button"
+                                accessibilityLabel={`Remove ${bank.bankName} bank account`}
+                            >
+                                <TrashIcon
+                                    {...IconProps(13)}
+                                    fill={colors.np_error}
+                                />
+                            </TouchableOpacity>
+                        )}
+                    </View>
+                )}
             </View>
 
             {isExpanded && (
                 <>
-                    <View
-                        style={[
-                            styles.np_primary_toggle_row,
-                            !isApprovalApproved &&
-                                styles.np_primary_toggle_disabled,
-                        ]}
-                    >
-                        <Text style={styles.np_primary_toggle_text}>
-                            {isApprovalApproved
-                                ? 'Set as Primary'
-                                : 'Primary selection unavailable'}
-                        </Text>
-                        <ToggleSwitch
-                            isActive={isPrimarySelected}
-                            onToggle={onTogglePrimary}
-                            nagativeText="No"
-                            positiveText="Yes"
-                            toggleColor={colors.np_primary}
-                            disabled={!isApprovalApproved}
-                        />
-                    </View>
+                    {showPrimaryControl && (
+                        <View
+                            style={[
+                                styles.np_primary_toggle_row,
+                                !isApprovalApproved &&
+                                    styles.np_primary_toggle_disabled,
+                            ]}
+                        >
+                            <Text style={styles.np_primary_toggle_text}>
+                                {isApprovalApproved
+                                    ? 'Set as Primary'
+                                    : 'Primary selection unavailable'}
+                            </Text>
+                            <ToggleSwitch
+                                isActive={isPrimarySelected}
+                                onToggle={(value) => onTogglePrimary?.(value)}
+                                nagativeText="No"
+                                positiveText="Yes"
+                                toggleColor={colors.np_primary}
+                                disabled={!isApprovalApproved}
+                            />
+                        </View>
+                    )}
 
-                    {/* Account & IFSC Row */}
                     <View style={styles.np_bank_grid}>
                         <BankInfoBox
                             label="Account Number"
@@ -153,7 +186,6 @@ const BankCard: React.FC<BankCardProps> = ({
                         />
                     </View>
 
-                    {/* Branch & City Row */}
                     <View style={styles.np_bank_grid}>
                         <BankInfoBox
                             label="Branch Name"
@@ -165,7 +197,6 @@ const BankCard: React.FC<BankCardProps> = ({
                         />
                     </View>
 
-                    {/* Branch Address */}
                     {Boolean(bank.branchAddress) && (
                         <View style={styles.np_branch_address_container}>
                             <View style={styles.np_info_label_row}>
@@ -180,7 +211,6 @@ const BankCard: React.FC<BankCardProps> = ({
                         </View>
                     )}
 
-                    {/* Footer Date */}
                     {Boolean(bank.createdAt) && (
                         <View style={styles.np_card_footer}>
                             <Text style={styles.np_created_text}>

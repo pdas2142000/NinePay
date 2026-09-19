@@ -28,4 +28,7 @@ export const TrackRequestSingleScreenStyles = StyleSheet.create({
     np_recharge_header_box: {
         marginBottom: ms(12),
     },
+    np_bank_list: {
+        gap: ms(16),
+    },
 });

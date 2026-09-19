@@ -63,7 +63,7 @@ const TrackRequestScreen: React.FC = () => {
                             titleAccessory={
                                 <View style={styles.np_type_badge}>
                                     <Text style={styles.np_type_text}>
-                                        {item.type}
+                                        {item.type?.replace('_', ' ')}
                                     </Text>
                                 </View>
                             }

@@ -9,6 +9,7 @@ import { useScrollHandler } from '@hooks';
 import SupportIcon from '@svgs/support.svg';
 import WithdrawalIcon from '@svgs/wallet/withdraw.svg';
 import RechargeIcon from '@svgs/wallet/add-money.svg';
+import BankIcon from '@svgs/dmt.svg';
 
 const useTrackRequestViewModel = () => {
     /**Hook */
@@ -39,7 +40,7 @@ const useTrackRequestViewModel = () => {
                     header: 'Recharge Request',
                     type: 'RECHARGE',
                 }),
-            size: 20,
+            size: 18,
             type: 'RECHARGE',
         },
         {
@@ -54,6 +55,20 @@ const useTrackRequestViewModel = () => {
                 }),
             size: 20,
             type: 'WITHDRAWAL',
+        },
+        {
+            id: 4,
+            title: 'Bank Requests',
+            subText: 'Track your bank requests and status.',
+            Icon: BankIcon,
+
+            action: () =>
+                navigate('TrackRequestSingleScreen', {
+                    header: 'Bank Requests',
+                    type: 'BANK_REQUEST',
+                }),
+            size: 18,
+            type: 'BANK_REQUEST',
         },
     ];
 

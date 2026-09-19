@@ -9,7 +9,6 @@ import useAddBankAccountViewModel from '../viewmodel/useAddBankAccountViewModel'
 import NotFound from '@comp/not-found';
 import { ContentLayout } from '@layout';
 import ActionInfo from '@comp/action-info';
-import BankCard from './bank-card/BankCard';
 import ActionModal from '@comp/action-modal';
 import DataStateWrapper from '@comp/view-state';
 import SectionHeader from '@comp/section-header';
@@ -18,12 +17,13 @@ import AddBankHeaderCard from './add-bank-button/AddBankHeaderCard';
 
 /** Styles */
 import { BankDetailsScreenStyles as styles } from './styles';
+import BankCard from '@comp/bank-card';
 
 /** Main Export */
 const BankDetailsScreen: React.FC = () => {
     const {
         onScroll,
-        scrollRef, 
+        scrollRef,
         scrollY,
         bankList,
         isLoading,
@@ -85,6 +85,9 @@ const BankDetailsScreen: React.FC = () => {
                 >
                     <View style={styles.np_bank_list}>
                         {[...bankList]
+                            .filter(
+                                (bank) => bank.approvalStatus !== 'REJECTED',
+                            )
                             .sort(
                                 (a, b) =>
                                     Number(Boolean(b.primary)) -

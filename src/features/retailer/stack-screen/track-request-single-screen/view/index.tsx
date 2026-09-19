@@ -1,5 +1,5 @@
 /**React Imports */
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 /**Local Import */
@@ -21,6 +21,7 @@ import SearchBar from '@comp/search-bar';
 
 /**Styles */
 import { TrackRequestSingleScreenStyles as styles } from './styles';
+import BankCard from '@comp/bank-card';
 
 /** Main Export */
 const TrackRequestSingleScreen: React.FC = () => {
@@ -35,6 +36,7 @@ const TrackRequestSingleScreen: React.FC = () => {
         isError,
         isLoading,
         isDataLength,
+        bankList,
         type,
         filterModal,
         setFilterModal,
@@ -69,6 +71,10 @@ const TrackRequestSingleScreen: React.FC = () => {
         refreshing,
         onRefresh,
     } = useTrackRequestSingleScreenViewModel();
+
+    const [expandedBankId, setExpandedBankId] = useState<string | null>(null);
+
+    console.log('type', type);
 
     const filterConfig = useMemo(
         () =>
@@ -214,7 +220,9 @@ const TrackRequestSingleScreen: React.FC = () => {
                 emptyComponent={
                     <NotFound
                         title={
-                            type === 'RECHARGE'
+                            type === 'BANK_REQUEST'
+                                ? 'No bank requests found.'
+                                : type === 'RECHARGE'
                                 ? 'No recharge transactions found.'
                                 : type === 'WITHDRAWAL'
                                 ? 'No withdrawal requests found.'
@@ -245,6 +253,29 @@ const TrackRequestSingleScreen: React.FC = () => {
                                 'manual',
                             )}
                         </>
+                    </View>
+                ) : type === 'BANK_REQUEST' ? (
+                    <View style={styles.np_bank_list}>
+                        {bankList
+                            .filter(
+                                (bank) => bank.approvalStatus === 'REJECTED',
+                            )
+                            .map((bank) => (
+                                <BankCard
+                                    key={bank.bankDetailsId}
+                                    bank={bank}
+                                    isExpanded={
+                                        expandedBankId === bank.bankDetailsId
+                                    }
+                                    onToggleDetails={() =>
+                                        setExpandedBankId((current) =>
+                                            current === bank.bankDetailsId
+                                                ? null
+                                                : bank.bankDetailsId,
+                                        )
+                                    }
+                                />
+                            ))}
                     </View>
                 ) : (
                     <RequestListData

@@ -12,7 +12,7 @@ export interface BankAccountItem {
     updatedAt: string;
     primary: boolean;
     operation: string;
-    approvalStatus: string;
+    approvalStatus: 'PENDING' | 'APPROVED' | 'REJECTED';
     bankStatus: string;
 }
 

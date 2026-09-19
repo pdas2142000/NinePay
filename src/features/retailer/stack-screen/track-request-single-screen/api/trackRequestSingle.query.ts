@@ -87,10 +87,13 @@ export const useWithdrawalRequest = (
 /**
  * Get PG transaction request history
  */
-export const usePGTransactionRequestHistory = (userId: string | null) => {
+export const usePGTransactionRequestHistory = (
+    userId: string | null,
+    activeToggle: string,
+) => {
     return usePgTransactionsQuery(
         userId,
         trackRequestSingleKeys.paymentHistory(userId),
-        !!userId,
+        !!userId && activeToggle === 'RECHARGE',
     );
 };

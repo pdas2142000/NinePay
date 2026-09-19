@@ -24,6 +24,7 @@ import { useAuth } from '@store/auth-session/authSession.selector';
 /**Hooks */
 import { usePullToRefresh, useScrollHandler } from '@hooks';
 import { getStatusColor, getStatusText } from '@utils';
+import { useUserBankAccountsQuery } from '@features/retailer/shared/api/retailerShared.query';
 
 const defaultSupportFilterData: TrackRequestFilterData = {
     category: null,
@@ -61,11 +62,7 @@ const useTrackRequestSingleScreenViewModel = () => {
         hasNextPage: hasNextSupportPage,
         isFetchingNextPage: isFetchingNextSupportPage,
         refetch: refetchSupportData,
-    } = useGetSupportRequest(
-        userId,
-        type as RequestTabType,
-        filterData,
-    ); // Support request data
+    } = useGetSupportRequest(userId, type as RequestTabType, filterData); // Support request data
 
     const supportList =
         getSupportData?.pages.flatMap((page: any) => page.data) ?? [];
@@ -82,7 +79,7 @@ const useTrackRequestSingleScreenViewModel = () => {
         isLoading: PGTransactionHistoryLoading,
         isError: PGTransactionHistoryError,
         refetch: refetchPGTransactionHistory,
-    } = usePGTransactionRequestHistory(userId ?? null);
+    } = usePGTransactionRequestHistory(userId ?? null, type as RequestTabType);
 
     const {
         data: withdrawalData,
@@ -98,6 +95,16 @@ const useTrackRequestSingleScreenViewModel = () => {
         withdrawalSearchText.trim(),
         withdrawalFilterData,
     );
+
+    /** Query to fetch bank accounts */
+    const {
+        data: bankResponse,
+        isLoading: bankAccountsLoading,
+        isError: bankAccountsError,
+        refetch,
+    } = useUserBankAccountsQuery(userId, type === 'BANK_REQUEST');
+
+    const bankList = bankResponse?.banks ?? [];
 
     const withdrawalList =
         withdrawalData?.pages.flatMap((page) => page.content) ?? [];
@@ -135,7 +142,8 @@ const useTrackRequestSingleScreenViewModel = () => {
             : type === 'RECHARGE'
             ? filteredRechargeData
             : type === 'WITHDRAWAL'
-            ? withdrawalList
+            ? withdrawalList : type === 'BANK_REQUEST'
+            ? bankList
             : [];
     const isError =
         type === 'SUPPORT'
@@ -144,6 +152,8 @@ const useTrackRequestSingleScreenViewModel = () => {
             ? isCombinedRechargeError
             : type === 'WITHDRAWAL'
             ? isWithdrawalError
+            : type === 'BANK_REQUEST'
+            ? bankAccountsError
             : false;
     const isLoading =
         type === 'SUPPORT'
@@ -152,6 +162,8 @@ const useTrackRequestSingleScreenViewModel = () => {
             ? isCombinedRechargeLoading
             : type === 'WITHDRAWAL'
             ? isWithdrawalLoading
+            : type === 'BANK_REQUEST'
+            ? bankAccountsLoading
             : false;
 
     const isDataLength =
@@ -164,16 +176,14 @@ const useTrackRequestSingleScreenViewModel = () => {
             ? [refetchRechargeData, refetchPGTransactionHistory]
             : type === 'WITHDRAWAL'
             ? [refetchWithdrawalData]
+            : type === 'BANK_REQUEST'
+            ? [refetch]
             : [];
 
     const fetchNextPage =
-        type === 'WITHDRAWAL'
-            ? fetchNextWithdrawalPage
-            : fetchNextSupportPage;
+        type === 'WITHDRAWAL' ? fetchNextWithdrawalPage : fetchNextSupportPage;
     const hasNextPage =
-        type === 'WITHDRAWAL'
-            ? hasNextWithdrawalPage
-            : hasNextSupportPage;
+        type === 'WITHDRAWAL' ? hasNextWithdrawalPage : hasNextSupportPage;
     const isFetchingNextPage =
         type === 'WITHDRAWAL'
             ? isFetchingNextWithdrawalPage
@@ -193,9 +203,8 @@ const useTrackRequestSingleScreenViewModel = () => {
         setFilterModal(false);
         setWithdrawalFilterData({ ...defaultWithdrawalFilterData });
     }, []);
-    const hasActiveWithdrawalFilter = Object.values(
-        withdrawalFilterData,
-    ).some(Boolean);
+    const hasActiveWithdrawalFilter =
+        Object.values(withdrawalFilterData).some(Boolean);
 
     return {
         scrollY,
@@ -224,6 +233,7 @@ const useTrackRequestSingleScreenViewModel = () => {
         isError,
         isLoading,
         isDataLength,
+        bankList,
 
         // Manual
         manualData: filteredRechargeData,

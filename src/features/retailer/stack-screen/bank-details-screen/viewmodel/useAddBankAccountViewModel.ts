@@ -80,11 +80,9 @@ const useAddBankAccountViewModel = () => {
             if (!value || !userId || isSettingPrimary) {
                 return;
             }
-
             setPrimaryBankAccount(
                 { userId, bankDetailsId },
                 {
-
                     onSuccess: async () => {
                         await invalidate([BANK_ACCOUNTS_QUERY_KEY, userId]);
                         showToast(

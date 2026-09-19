@@ -30,9 +30,7 @@ export interface TrackRequestFilterData {
 
 export interface SupportRequestFilterProps {
     filterData: TrackRequestFilterData;
-    setFilterData: React.Dispatch<
-        React.SetStateAction<TrackRequestFilterData>
-    >;
+    setFilterData: React.Dispatch<React.SetStateAction<TrackRequestFilterData>>;
     setFilterModal: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
