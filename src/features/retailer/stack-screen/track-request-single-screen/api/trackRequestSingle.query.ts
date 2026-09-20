@@ -3,6 +3,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 
 /**Local Import */
 import {
+    useInfinitePaymentRequestsQuery,
     useInfiniteSupportRequestsQuery,
     usePgTransactionsQuery,
     useRechargeRequestsQuery,
@@ -57,6 +58,15 @@ export const useRechargeRequest = (
         !!userId && activeToggle === 'RECHARGE',
     );
 };
+
+export const usePaymentRequest = (
+    userId: string | null,
+    activeToggle: RequestTabType | undefined,
+) =>
+    useInfinitePaymentRequestsQuery(
+        trackRequestSingleKeys.paymentRequests(userId),
+        Boolean(userId) && activeToggle === 'PAYMENT_REQUEST',
+    );
 
 /** Fetch withdrawal requests with infinite pagination. */
 export const useWithdrawalRequest = (

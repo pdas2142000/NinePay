@@ -3,6 +3,7 @@ import {
     KycSubmissionResponse,
     PgTransactionListResponse,
     PgTransactionStatusResponse,
+    PaymentRequestListResponse,
     RechargeRequestDetailsResponse,
     RechargeRequestListResponse,
     SupportTicketDetailsResponse,
@@ -54,6 +55,17 @@ export const fetchRechargeRequests = (
         params,
     });
 
+export const fetchPaymentRequests = (
+    page = 0,
+    size: number | string = 10,
+): Promise<PaymentRequestListResponse> =>
+    makeRequest<PaymentRequestListResponse>({
+        service: 'wallet',
+        method: 'get',
+        url: '/api/v1/users/cmsninepay/requests',
+        params: { page, size },
+    });
+
 export const fetchSupportRequests = (
     userId: string,
     params: RequestParams = {},
@@ -90,10 +102,9 @@ export const fetchRequestAttachment = (
     makeRequest<string>({
         service: 'wallet',
         method: 'get',
-        url:
-            ['RECHARGE', 'WITHDRAWAL'].includes(type.toUpperCase())
-                ? `/api/v1/users/wallet/document/${id}/presigned-url`
-                : `/api/v1/users/support/${id}/presigned-url`,
+        url: ['RECHARGE', 'WITHDRAWAL'].includes(type.toUpperCase())
+            ? `/api/v1/users/wallet/document/${id}/presigned-url`
+            : `/api/v1/users/support/${id}/presigned-url`,
     });
 
 export const fetchPgTransactionStatus = (

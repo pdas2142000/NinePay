@@ -220,6 +220,8 @@ const TrackRequestSingleScreen: React.FC = () => {
                         title={
                             type === 'BANK_REQUEST'
                                 ? 'No bank requests found.'
+                                : type === 'PAYMENT_REQUEST'
+                                ? 'No payment requests found.'
                                 : type === 'RECHARGE'
                                 ? 'No recharge transactions found.'
                                 : type === 'WITHDRAWAL'
@@ -256,7 +258,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                     <View style={styles.np_bank_list}>
                         {bankList
                             .filter(
-                                (bank) => bank.approvalStatus === 'REJECTED',
+                                (bank) => bank.approvalStatus !== 'REJECTED',
                             )
                             .map((bank) => (
                                 <BankCard

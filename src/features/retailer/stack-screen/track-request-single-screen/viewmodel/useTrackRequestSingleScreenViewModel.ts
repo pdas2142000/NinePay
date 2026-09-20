@@ -15,6 +15,7 @@ import {
 } from '../model/trackRequestSingle.model';
 import {
     useGetSupportRequest,
+    usePaymentRequest,
     usePGTransactionRequestHistory,
     useRechargeRequest,
     useWithdrawalRequest,
@@ -97,6 +98,16 @@ const useTrackRequestSingleScreenViewModel = () => {
         withdrawalFilterData,
     );
 
+    const {
+        data: paymentRequestData,
+        isLoading: isPaymentRequestLoading,
+        isError: isPaymentRequestError,
+        fetchNextPage: fetchNextPaymentRequestPage,
+        hasNextPage: hasNextPaymentRequestPage,
+        isFetchingNextPage: isFetchingNextPaymentRequestPage,
+        refetch: refetchPaymentRequestData,
+    } = usePaymentRequest(userId, type as RequestTabType);
+
     /** Query to fetch bank accounts */
     const {
         data: bankResponse,
@@ -106,6 +117,9 @@ const useTrackRequestSingleScreenViewModel = () => {
     } = useUserBankAccountsQuery(userId, type === 'BANK_REQUEST');
 
     const bankList = bankResponse?.banks ?? [];
+
+    const paymentRequestList =
+        paymentRequestData?.pages.flatMap((page) => page.content) ?? [];
 
     const withdrawalList =
         withdrawalData?.pages.flatMap((page) => page.content) ?? [];
@@ -146,6 +160,8 @@ const useTrackRequestSingleScreenViewModel = () => {
             ? withdrawalList
             : type === 'BANK_REQUEST'
             ? bankList
+            : type === 'PAYMENT_REQUEST'
+            ? paymentRequestList
             : [];
     const isError =
         type === 'SUPPORT'
@@ -156,6 +172,8 @@ const useTrackRequestSingleScreenViewModel = () => {
             ? isWithdrawalError
             : type === 'BANK_REQUEST'
             ? bankAccountsError
+            : type === 'PAYMENT_REQUEST'
+            ? isPaymentRequestError
             : false;
     const isLoading =
         type === 'SUPPORT'
@@ -166,6 +184,8 @@ const useTrackRequestSingleScreenViewModel = () => {
             ? isWithdrawalLoading
             : type === 'BANK_REQUEST'
             ? bankAccountsLoading
+            : type === 'PAYMENT_REQUEST'
+            ? isPaymentRequestLoading
             : false;
 
     const isDataLength =
@@ -180,15 +200,27 @@ const useTrackRequestSingleScreenViewModel = () => {
             ? [refetchWithdrawalData]
             : type === 'BANK_REQUEST'
             ? [refetch]
+            : type === 'PAYMENT_REQUEST'
+            ? [refetchPaymentRequestData]
             : [];
 
     const fetchNextPage =
-        type === 'WITHDRAWAL' ? fetchNextWithdrawalPage : fetchNextSupportPage;
+        type === 'WITHDRAWAL'
+            ? fetchNextWithdrawalPage
+            : type === 'PAYMENT_REQUEST'
+            ? fetchNextPaymentRequestPage
+            : fetchNextSupportPage;
     const hasNextPage =
-        type === 'WITHDRAWAL' ? hasNextWithdrawalPage : hasNextSupportPage;
+        type === 'WITHDRAWAL'
+            ? hasNextWithdrawalPage
+            : type === 'PAYMENT_REQUEST'
+            ? hasNextPaymentRequestPage
+            : hasNextSupportPage;
     const isFetchingNextPage =
         type === 'WITHDRAWAL'
             ? isFetchingNextWithdrawalPage
+            : type === 'PAYMENT_REQUEST'
+            ? isFetchingNextPaymentRequestPage
             : isFetchingNextSupportPage;
 
     const { refreshing, onRefresh } = usePullToRefresh(refetchFunctions);

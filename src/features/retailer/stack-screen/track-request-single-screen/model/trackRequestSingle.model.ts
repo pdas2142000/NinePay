@@ -6,7 +6,12 @@ type TrackRequestRouteParams = {
     type: string;
 };
 
-export type RequestTabType = 'SUPPORT' | 'RECHARGE' | 'WITHDRAWAL';
+export type RequestTabType =
+    | 'SUPPORT'
+    | 'RECHARGE'
+    | 'WITHDRAWAL'
+    | 'BANK_REQUEST'
+    | 'PAYMENT_REQUEST';
 
 export interface RequestListDataProps {
     ListData?: any[];

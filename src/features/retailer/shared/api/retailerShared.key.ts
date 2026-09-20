@@ -22,6 +22,8 @@ export const trackRequestSingleKeys = {
         ['recharge_request', userId, 'RECHARGE'] as const,
     paymentHistory: (userId: string | null) =>
         ['pg_transaction_request_history', userId] as const,
+    paymentRequests: (userId: string | null) =>
+        ['cms_payment_requests', userId] as const,
 };
 
 export const trackDetailsKeys = {

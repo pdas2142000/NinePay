@@ -2,6 +2,7 @@ import { QueryKey, useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import {
     fetchPgTransactions,
     fetchPgTransactionStatus,
+    fetchPaymentRequests,
     fetchRechargeRequestDetails,
     fetchRechargeRequests,
     fetchRequestAttachment,
@@ -87,6 +88,22 @@ export const useInfiniteRechargeRequestsQuery = (
         enabled,
         getNextPageParam: (lastPage) => {
             const nextPage = lastPage.pageable.pageNumber + 1;
+            return nextPage < lastPage.totalPages ? nextPage : undefined;
+        },
+    });
+
+export const useInfinitePaymentRequestsQuery = (
+    queryKey: QueryKey,
+    enabled: boolean,
+    size: number | string = 10,
+) =>
+    useInfiniteQuery({
+        queryKey,
+        queryFn: ({ pageParam }) => fetchPaymentRequests(pageParam, size),
+        initialPageParam: 0,
+        enabled,
+        getNextPageParam: (lastPage) => {
+            const nextPage = lastPage.page + 1;
             return nextPage < lastPage.totalPages ? nextPage : undefined;
         },
     });

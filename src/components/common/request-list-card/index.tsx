@@ -14,7 +14,7 @@ interface RequestListCardProps {
     subtitle: string;
     status: string;
     statusColor: string;
-    onPress: () => void;
+    onPress?: () => void;
     accessibilityLabel: string;
     actionMeta?: React.ReactNode;
 }
@@ -34,9 +34,10 @@ const RequestListCard: React.FC<RequestListCardProps> = ({
     <TouchableOpacity
         activeOpacity={0.75}
         style={styles.np_request_card}
-        accessibilityRole="button"
+        accessibilityRole={onPress ? 'button' : undefined}
         accessibilityLabel={accessibilityLabel}
         onPress={onPress}
+        disabled={!onPress}
     >
         <View style={styles.np_card_top_row}>
             <View style={styles.np_category_row}>

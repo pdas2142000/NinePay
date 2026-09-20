@@ -94,6 +94,25 @@ export interface RechargeRequestListResponse {
     totalElements?: number;
 }
 
+export interface PaymentRequestItem {
+    cmsTxnId: string;
+    collectionNumber: string;
+    status: string;
+    amount: number;
+    submittedAt: string;
+    updatedAt: string;
+}
+
+export interface PaymentRequestListResponse {
+    content: PaymentRequestItem[];
+    page: number;
+    size: number;
+    totalElements: number;
+    totalPages: number;
+    first: boolean;
+    last: boolean;
+}
+
 export interface TicketAttachment {
     attachmentId: string;
     ticketId: string;
