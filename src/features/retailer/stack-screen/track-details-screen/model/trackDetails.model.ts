@@ -131,3 +131,45 @@ export interface WithdrawalDetailsProps {
     withdrawalDetailsData: WithdrawalDetailsResponse;
     getStatusColor: (status: string) => string;
 }
+
+export interface PaymentRequestDetailsResponse {
+    amount: number;
+    calculationDetails: PaymentRequestCalculationDetails | null;
+    clientCode: string;
+    clientEmpId: string;
+    clientMobileNumber: string;
+    collectionNumber: string;
+    denominationJson: Record<string, number> | null;
+    district: string;
+    fullAddress: string;
+    location: string | null;
+    misDate: string;
+    pincode: string;
+    state: string;
+    status: string;
+    submittedAt: string;
+    updatedAt: string;
+    utrNumber: string | null;
+}
+
+export interface PaymentRequestCalculationDetails {
+    calculationType: string;
+    grossAmount: number;
+    surchargeType: string;
+    surchargeRate: number;
+    surchargeAmount: number;
+    gstRate: number;
+    gstAmount: number;
+    tdsRate: number;
+    tdsAmount: number;
+    commissionType: string;
+    commissionRate: number;
+    commissionAmount: number;
+    clientPayableAmount: number;
+    calculatedAt: string;
+}
+
+export interface PaymentRequestDetailsProps {
+    paymentRequestDetailsData: PaymentRequestDetailsResponse;
+    getStatusColor: (status: string) => string;
+}

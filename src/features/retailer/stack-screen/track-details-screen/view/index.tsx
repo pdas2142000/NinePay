@@ -12,6 +12,7 @@ import SupportDetails from './details-content/SupportDetails';
 import BillPaymentDetails from './details-content/BillPaymentDetails';
 import ComplaintDetails from './details-content/ComplaintDetails';
 import WithdrawalDetails from './details-content/WithdrawalDetails';
+import PaymentRequestDetails from './details-content/PaymentRequestDetails';
 
 /**Components */
 import { ContentLayout } from '@layout';
@@ -48,6 +49,7 @@ const TrackDetailsScreen: React.FC = () => {
         rechargeDetailsData,
         serviceRechargeDetailsData,
         withdrawalDetailsData,
+        paymentRequestDetailsData,
         isDraftStatus,
         ClickFinalSubmit,
         getStatusColor,
@@ -78,6 +80,7 @@ const TrackDetailsScreen: React.FC = () => {
     const showAttachments =
         !isStaticDetailsScreen &&
         type !== 'RECHARGE_HISTORY' &&
+        type !== 'PAYMENT_REQUEST' &&
         headerType !== 'online';
 
     const detailsContent = (() => {
@@ -114,6 +117,13 @@ const TrackDetailsScreen: React.FC = () => {
                 return withdrawalDetailsData ? (
                     <WithdrawalDetails
                         withdrawalDetailsData={withdrawalDetailsData}
+                        getStatusColor={getStatusColor}
+                    />
+                ) : null;
+            case 'PAYMENT_REQUEST':
+                return paymentRequestDetailsData ? (
+                    <PaymentRequestDetails
+                        paymentRequestDetailsData={paymentRequestDetailsData}
                         getStatusColor={getStatusColor}
                     />
                 ) : null;

@@ -9,6 +9,7 @@ import { TrackDetailsRouteProp } from '../model/trackDetails.model';
 import {
     useAirpaySingleStatus,
     useCommercialCalculation,
+    usePaymentRequestDetails,
     useRechargeDetails,
     useServiceRechargeDetails,
     useSupportTicketDetails,
@@ -100,6 +101,16 @@ const useTrackDetailsViewModel = () => {
     } = useWithdrawalDetails(id, type);
 
     const {
+        data: paymentRequestDetailsData,
+        refetch: paymentRequestRefetch,
+        isLoading: paymentRequestLoading,
+        isError: paymentRequestError,
+        isSuccess: paymentRequestSuccess,
+        isFetchedAfterMount: paymentRequestFetched,
+        dataUpdatedAt: paymentRequestUpdatedAt,
+    } = usePaymentRequestDetails(userId, id, type);
+
+    const {
         data: airpayDetailsData,
         refetch: airpayRefetch,
         isLoading: airpayLoading,
@@ -119,6 +130,12 @@ const useTrackDetailsViewModel = () => {
         ? ([supportSuccess, supportFetched, supportUpdatedAt] as const)
         : type === 'WITHDRAWAL'
         ? ([withdrawalSuccess, withdrawalFetched, withdrawalUpdatedAt] as const)
+        : type === 'PAYMENT_REQUEST'
+        ? ([
+              paymentRequestSuccess,
+              paymentRequestFetched,
+              paymentRequestUpdatedAt,
+          ] as const)
         : type === 'RECHARGE'
         ? headerType === 'online'
             ? ([airpaySuccess, airpayFetched, airpayUpdatedAt] as const)
@@ -143,6 +160,8 @@ const useTrackDetailsViewModel = () => {
             );
         } else if (type === 'WITHDRAWAL') {
             invalidate(trackRequestKeys.withdrawBase(userId));
+        } else if (type === 'PAYMENT_REQUEST') {
+            invalidate(trackRequestSingleKeys.paymentRequests(userId));
         }
     }, [
         detailsSuccess,
@@ -159,6 +178,8 @@ const useTrackDetailsViewModel = () => {
         ? serviceRechargeQuery.refetch
         : type === 'WITHDRAWAL'
         ? withdrawalRefetch
+        : type === 'PAYMENT_REQUEST'
+        ? paymentRequestRefetch
         : type === 'RECHARGE'
         ? headerType === 'online'
             ? airpayRefetch
@@ -169,6 +190,8 @@ const useTrackDetailsViewModel = () => {
         ? serviceRechargeQuery.isLoading
         : type === 'WITHDRAWAL'
         ? withdrawalLoading
+        : type === 'PAYMENT_REQUEST'
+        ? paymentRequestLoading
         : type === 'RECHARGE'
         ? headerType === 'online'
             ? airpayLoading
@@ -179,6 +202,8 @@ const useTrackDetailsViewModel = () => {
         ? serviceRechargeQuery.isError
         : type === 'WITHDRAWAL'
         ? withdrawalError
+        : type === 'PAYMENT_REQUEST'
+        ? paymentRequestError
         : type === 'RECHARGE'
         ? headerType === 'online'
             ? airpayError
@@ -232,6 +257,8 @@ const useTrackDetailsViewModel = () => {
             ? ref
             : type === 'WITHDRAWAL'
             ? 'Withdrawal Details'
+            : type === 'PAYMENT_REQUEST'
+            ? 'Payment Request Details'
             : 'Recharge Details',
         ClickFinalSubmit,
         isDraftStatus,
@@ -244,6 +271,7 @@ const useTrackDetailsViewModel = () => {
         rechargeDetailsData:
             headerType === 'online' ? airpayDetailsData : rechargeDetailsData,
         withdrawalDetailsData,
+        paymentRequestDetailsData,
         backToProfile,
         onBackNavigate,
         headerType,

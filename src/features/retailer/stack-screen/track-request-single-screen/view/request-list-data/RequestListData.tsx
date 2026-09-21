@@ -69,12 +69,12 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                     statusColor={getStatusColor(status)}
                     accessibilityLabel={`Open ${category} request`}
                     onPress={
-                        isPaymentRequest
-                            ? undefined
-                            : () =>
-                                  navigate('TrackDetailsScreen', {
+                        () =>
+                            navigate('TrackDetailsScreen', {
                                       id:
-                                          type === 'RECHARGE'
+                                          isPaymentRequest
+                                              ? item?.cmsTxnId
+                                              : type === 'RECHARGE'
                                               ? item?.rechargeRequestId ??
                                                 item?.orderId
                                               : type === 'SUPPORT'
@@ -83,7 +83,7 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                                       ref: item?.ticketRef,
                                       type,
                                       headerType,
-                                  })
+                            })
                     }
                 />
             );

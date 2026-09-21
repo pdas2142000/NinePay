@@ -10,6 +10,7 @@ import { AirpaySingleTransactionProps } from '../model/trackDetails.model';
 import { useQuery } from '@tanstack/react-query';
 import {
     fetchCommercialCalculation,
+    fetchPaymentRequestDetails,
     fetchServiceRechargeDetails,
     fetchWithdrawalDetails,
 } from './trackDetails.api';
@@ -55,6 +56,17 @@ export const useWithdrawalDetails = (requestId: string, type: string) =>
         queryKey: trackDetailsKeys.withdrawal(requestId),
         queryFn: () => fetchWithdrawalDetails(requestId),
         enabled: !!requestId && type === 'WITHDRAWAL',
+    });
+
+export const usePaymentRequestDetails = (
+    retailerId: string | null,
+    cmsTxnId: string,
+    type: string,
+) =>
+    useQuery({
+        queryKey: trackDetailsKeys.paymentRequest(retailerId, cmsTxnId),
+        queryFn: () => fetchPaymentRequestDetails(retailerId!, cmsTxnId),
+        enabled: !!retailerId && !!cmsTxnId && type === 'PAYMENT_REQUEST',
     });
 
 export const useCommercialCalculation = (
