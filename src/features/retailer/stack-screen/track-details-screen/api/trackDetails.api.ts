@@ -12,7 +12,7 @@ export const fetchServiceRechargeDetails = (
     requestId: string,
 ) =>
     makeRequest<RechargeHistoryItem>({
-        service: 'bbps',
+        service: 'wallet',
         method: 'get',
         url: `/api/v1/users/${encodeURIComponent(
             userId,

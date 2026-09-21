@@ -18,7 +18,7 @@ export const getRechargeHistory = (
     filterData: BbpsHistoryFilterData,
 ): Promise<RechargeHistoryResponse> =>
     makeRequest<RechargeHistoryResponse>({
-        service: 'bbps',
+        service: 'wallet',
         method: 'get',
         url: `/api/v1/users/${encodeURIComponent(userId)}/recharge/history`,
         params: {

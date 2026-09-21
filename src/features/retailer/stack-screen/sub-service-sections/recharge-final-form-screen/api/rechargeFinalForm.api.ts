@@ -9,7 +9,7 @@ export const createRecharge = (
     payload: RechargeCreatePayload,
 ) =>
     makeRequest<RechargeCreateResponse, RechargeCreatePayload>({
-        service: 'bbps',
+        service: 'wallet',
         method: 'post',
         url: `/api/v1/users/${encodeURIComponent(userId)}/recharge/create`,
         data: payload,
