@@ -95,11 +95,12 @@ export const useInfiniteRechargeRequestsQuery = (
 export const useInfinitePaymentRequestsQuery = (
     queryKey: QueryKey,
     enabled: boolean,
+    userId: string | null,
     size: number | string = 10,
 ) =>
     useInfiniteQuery({
         queryKey,
-        queryFn: ({ pageParam }) => fetchPaymentRequests(pageParam, size),
+        queryFn: ({ pageParam }) => fetchPaymentRequests(pageParam, size,userId),
         initialPageParam: 0,
         enabled,
         getNextPageParam: (lastPage) => {

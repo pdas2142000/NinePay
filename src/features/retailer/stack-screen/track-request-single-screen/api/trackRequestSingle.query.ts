@@ -66,6 +66,7 @@ export const usePaymentRequest = (
     useInfinitePaymentRequestsQuery(
         trackRequestSingleKeys.paymentRequests(userId),
         Boolean(userId) && activeToggle === 'PAYMENT_REQUEST',
+        userId,
     );
 
 /** Fetch withdrawal requests with infinite pagination. */

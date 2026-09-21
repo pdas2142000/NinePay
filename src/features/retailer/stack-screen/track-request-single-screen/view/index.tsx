@@ -232,7 +232,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                     />
                 }
             >
-                {type === 'RECHARGE' ? (
+                {type === 'RECHARGE' ? ( 
                     <View>
                         <>
                             {renderRechargeSection(

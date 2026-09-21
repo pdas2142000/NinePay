@@ -40,10 +40,10 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                 : isRecharge
                 ? `₹${formatWithCommas(item?.amount ?? 0)}`
                 : isPaymentRequest
-                ? 'Payment Request'
+                ? `₹${item?.amount ?? 0}`
                 : requestCategory;
             const title = formatText(
-                (isPaymentRequest ? item?.cmsTxnId : undefined) ??
+                (isPaymentRequest ? item?.collectionNumber : undefined) ??
                     item?.customeWithdrawRequestId ??
                     item?.subCategory ??
                     item?.customeRechargeRequestId ??
@@ -54,10 +54,6 @@ const RequestListData: React.FC<RequestListDataProps> = ({
                 ? `${bankName} • ${item?.beneficiaryName ?? '--'}`
                 : isRecharge
                 ? requestCategory
-                : isPaymentRequest
-                ? `₹${formatWithCommas(item?.amount ?? 0)} • Collection No: ${
-                      item?.collectionNumber ?? '--'
-                  }`
                 : 'Tap to view request details and updates';
 
             return (

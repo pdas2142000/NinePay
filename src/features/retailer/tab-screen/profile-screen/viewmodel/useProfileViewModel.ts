@@ -63,7 +63,7 @@ const useProfileViewModel = () => {
     const userData = {
         userName: extractUserData()?.name || '',
         userEmail: extractUserData()?.email || '',
-        userDisplayId: extractUserData()?.['cognito:username'] || null,
+        userDisplayId: extractUserData()?.['cognito:username'] || null, 
         userRole: Role,
     };
 

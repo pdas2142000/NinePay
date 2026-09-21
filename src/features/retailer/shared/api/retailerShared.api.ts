@@ -58,11 +58,12 @@ export const fetchRechargeRequests = (
 export const fetchPaymentRequests = (
     page = 0,
     size: number | string = 10,
+    userId: string | null,
 ): Promise<PaymentRequestListResponse> =>
     makeRequest<PaymentRequestListResponse>({
         service: 'wallet',
         method: 'get',
-        url: '/api/v1/users/cmsninepay/requests',
+        url: `/api/v1/users/cmsninepay/requests/${userId}`,
         params: { page, size },
     });
 

@@ -11,10 +11,13 @@ import WithdrawalIcon from '@svgs/wallet/withdraw.svg';
 import RechargeIcon from '@svgs/wallet/add-money.svg';
 import BankIcon from '@svgs/dmt.svg';
 import CmsIcon from '@svgs/cms.svg';
+import { useAuth } from '@store/auth-session/authSession.selector';
 
 const useTrackRequestViewModel = () => {
     /**Hook */
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
+
+    const {} = useAuth()
 
     /**List data */
     const serviceRequests: ServiceRequestType[] = [

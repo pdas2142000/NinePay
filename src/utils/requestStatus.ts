@@ -21,6 +21,7 @@ const STATUS_DETAILS: Record<string, StatusDetails> = {
     DRAFT: { color: colors.np_primary, text: 'Draft' },
     REJECTED: { color: colors.np_error, text: 'Rejected' },
     FAILED: { color: colors.np_error, text: 'Failed' },
+    PENDING_ADMIN: { color: colors.np_orange, text: 'Pending' },
 };
 
 const DEFAULT_STATUS_DETAILS: StatusDetails = {
