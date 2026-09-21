@@ -29,8 +29,8 @@ export const deleteUserBankAccount = async ({
 }: DeleteBankAccountMutationParams): Promise<DeleteBankAccountResponse> => {
     return makeRequest<DeleteBankAccountResponse>({
         service: 'wallet',
-        method: 'delete',
-        url: `/api/v1/users/${userId}/banks/${bankDetailsId}`,
+        method: 'post',
+        url: `/api/v1/users/${userId}/banks/${bankDetailsId}/delete-request`,
     });
 };
 

@@ -5,7 +5,7 @@ import { usePaymentServiceStore } from '@store/payment-service/paymentService.st
 import { useRoute, type RouteProp } from '@react-navigation/native';
 
 /**Hooks */
-import { useScrollHandler } from '@hooks';
+import { useScrollHandler, useScrollToTopOnFocus } from '@hooks';
 
 /**Types */
 import type { ContentStackParamList } from '@navigation/navigationTypes';
@@ -31,6 +31,8 @@ const useNinepayPaymentServiceViewModel = () => {
         setShowExitModal(false);
         goBack();
     };
+
+    useScrollToTopOnFocus(scrollRef, false, step);
 
     /**Display */
     const screenName = {

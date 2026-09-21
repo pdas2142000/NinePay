@@ -23,6 +23,7 @@ const useSetDenominationViewModel = () => {
     const checkWalletAccess = useWalletAccessStore(
         (state) => state.checkWalletAccess,
     );
+
     const {
         denominations,
         setDenomination,

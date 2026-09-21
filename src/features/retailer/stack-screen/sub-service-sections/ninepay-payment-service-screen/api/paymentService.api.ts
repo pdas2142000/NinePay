@@ -28,6 +28,7 @@ export type VerifyOtpRequest = {
 
 export type VerifyOtpResponse = {
     message?: string;
+    cmsTxnId?: string;
 };
 
 export const getEmployeeDetails = (

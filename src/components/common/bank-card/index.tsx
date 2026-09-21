@@ -61,7 +61,12 @@ const BankCard: React.FC<BankCardProps> = ({
     const isApprovalPending = approvalStatus === 'PENDING';
     const isApprovalApproved = approvalStatus === 'APPROVED';
     const isApprovalRejected = approvalStatus === 'REJECTED';
-    const hasHeaderActions = Boolean(onToggleDetails || onRemovePress);
+    const isPrimaryApprovedAccount = bank.primary && isApprovalApproved;
+    const shouldShowRemoveButton =
+        Boolean(onRemovePress) &&
+        !isPrimaryApprovedAccount &&
+        !isApprovalPending;
+    const hasHeaderActions = Boolean(onToggleDetails || shouldShowRemoveButton);
     const showPrimaryControl = Boolean(onTogglePrimary);
 
     return (
@@ -131,7 +136,7 @@ const BankCard: React.FC<BankCardProps> = ({
                                 </View>
                             </TouchableOpacity>
                         )}
-                        {onRemovePress && (
+                        {shouldShowRemoveButton && (
                             <TouchableOpacity
                                 activeOpacity={0.8}
                                 style={styles.np_remove_button}
@@ -227,7 +232,9 @@ const BankCard: React.FC<BankCardProps> = ({
 
             <View style={styles.np_approval_status_row}>
                 <Text style={styles.np_approval_status_label}>
-                    Approval Status
+                    {bank?.operation === 'DELETE'
+                        ? 'Deletion Status'
+                        : 'Approval Status'}
                 </Text>
                 <View
                     style={[

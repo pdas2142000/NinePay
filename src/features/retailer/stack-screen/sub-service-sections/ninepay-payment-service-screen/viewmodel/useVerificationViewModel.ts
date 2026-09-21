@@ -1,10 +1,10 @@
 import { useCallback, useState } from 'react';
-import { navigationRef, replace } from '@navigation/navigationService';
 import { useAuth } from '@store/auth-session/authSession.selector';
 import { usePaymentServiceStore } from '@store/payment-service/paymentService.store';
 import { useToast } from '@store/toast/toast.selector';
 import { useVerifyOtpMutation } from '../api/paymentService.query';
 import { DENOMINATION_CONFIGS } from '../model/denomination.config';
+import { replace } from '@navigation/navigationService';
 
 const useVerificationViewModel = () => {
     const [otp, setOtp] = useState('');
@@ -17,20 +17,7 @@ const useVerificationViewModel = () => {
         setOtp(value.replace(/\D/g, '').slice(0, 6));
     }, []);
 
-    const onDone = useCallback(() => {
-        usePaymentServiceStore.getState().reset();
-        if (navigationRef.isReady()) {
-            navigationRef.resetRoot({
-                index: 0,
-                routes: [
-                    {
-                        name: 'BottomNavigation',
-                        params: { screen: 'HomeScreen' },
-                    },
-                ],
-            });
-        }
-    }, []);
+    const ClearStore = usePaymentServiceStore((state) => state.reset);
 
     const onVerify = useCallback(async () => {
         const state = usePaymentServiceStore.getState();
@@ -62,7 +49,7 @@ const useVerificationViewModel = () => {
         });
 
         try {
-            await verifyOtpMutation({
+            const response = await verifyOtpMutation({
                 clientId,
                 retailerId: userId,
                 otp,
@@ -71,14 +58,24 @@ const useVerificationViewModel = () => {
                 denominationJson,
             });
 
+            const trackDetailsId =
+                response?.cmsTxnId ?? state.verification.requestId;
+
             replace('ThankYouScreen', {
                 title: 'Payment is Pending',
                 subtext:
                     'Your payment is being processed. We’ll update you once the transaction is completed.',
-                buttonName: 'Done',
+                buttonName: 'Track Status',
                 type: 'payment-service',
-                onNavigate: onDone,
+                onNavigate: () => {
+                    replace('TrackDetailsScreen', {
+                        id: trackDetailsId,
+                        type: 'PAYMENT_REQUEST',
+                        backToProfile: true,
+                    });
+                },
             });
+            ClearStore();
         } catch (error: unknown) {
             const message =
                 error && typeof error === 'object' && 'message' in error
@@ -86,7 +83,7 @@ const useVerificationViewModel = () => {
                     : 'Unable to verify OTP. Please try again.';
             showToast('error', message);
         }
-    }, [canVerify, onDone, otp, showToast, userId, verifyOtpMutation]);
+    }, [canVerify, otp, showToast, userId, verifyOtpMutation, ClearStore]);
 
     return { otp, onChangeOtp, canVerify, onVerify, isVerifying };
 };

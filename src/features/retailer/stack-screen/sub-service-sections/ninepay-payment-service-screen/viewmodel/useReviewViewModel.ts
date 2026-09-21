@@ -11,6 +11,7 @@ const useReviewViewModel = () => {
     const [isSendingOtp, setIsSendingOtp] = useState(false);
     const { mutateAsync: sendPaymentOtp, isPending } = useSendOtpMutation();
     const review = usePaymentServiceStore((state) => state.review);
+
     const denominations = useMemo(
         () =>
             (review?.denominations ?? [])

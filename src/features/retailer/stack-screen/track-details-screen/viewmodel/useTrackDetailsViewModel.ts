@@ -238,6 +238,19 @@ const useTrackDetailsViewModel = () => {
     };
 
     const onBackNavigate = () => {
+        if (backToProfile) {
+            navigation.reset({
+                index: 0,
+                routes: [
+                    {
+                        name: 'BottomNavigation',
+                        params: { screen: 'HomeScreen' },
+                    },
+                ],
+            });
+            return;
+        }
+
         navigation.popToTop();
         navigation.navigate('ProfileScreen');
     };

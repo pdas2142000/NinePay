@@ -232,7 +232,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                     />
                 }
             >
-                {type === 'RECHARGE' ? ( 
+                {type === 'RECHARGE' ? (
                     <View>
                         <>
                             {renderRechargeSection(
@@ -258,7 +258,7 @@ const TrackRequestSingleScreen: React.FC = () => {
                     <View style={styles.np_bank_list}>
                         {bankList
                             .filter(
-                                (bank) => bank.approvalStatus !== 'REJECTED',
+                                (bank) => bank.approvalStatus !== 'APPROVED',
                             )
                             .map((bank) => (
                                 <BankCard

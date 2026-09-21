@@ -5,7 +5,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import useVerificationViewModel from '../src/features/retailer/stack-screen/sub-service-sections/ninepay-payment-service-screen/viewmodel/useVerificationViewModel';
 
 const mockVerifyOtp = jest.fn(() =>
-    Promise.resolve({ message: 'OTP verified successfully' }),
+    Promise.resolve({
+        message: 'OTP verified successfully',
+        cmsTxnId: 'cms-txn-123',
+    }),
 );
 
 const mockStore = {
@@ -98,7 +101,7 @@ const renderHarness = () =>
         </QueryClientProvider>,
     );
 
-test('verify OTP submits the wallet payload and navigates to ThankYouScreen on success', async () => {
+test('verify OTP submits the wallet payload and routes to TrackDetails on success', async () => {
     let component: renderer.ReactTestRenderer;
 
     await act(async () => {
@@ -133,11 +136,24 @@ test('verify OTP submits the wallet payload and navigates to ThankYouScreen on s
             }),
         }),
     );
+
     expect(mockNavigateReplace).toHaveBeenCalledWith(
         'ThankYouScreen',
         expect.objectContaining({
             type: 'payment-service',
-            buttonName: 'Done',
+            buttonName: 'Track Status',
+        }),
+    );
+
+    const thankYouParams = mockNavigateReplace.mock.calls[0][1];
+    thankYouParams.onNavigate();
+
+    expect(mockNavigateReplace).toHaveBeenLastCalledWith(
+        'TrackDetailsScreen',
+        expect.objectContaining({
+            id: 'cms-txn-123',
+            type: 'PAYMENT_REQUEST',
+            backToProfile: true,
         }),
     );
 });
