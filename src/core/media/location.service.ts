@@ -50,3 +50,26 @@ export const getCurrentLocation = async (): Promise<LocationData | null> => {
         );
     });
 };
+
+export const getCurrentAddress = async (
+    latitude: number,
+    longitude: number,
+): Promise<string> => {
+    const response = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`,
+        {
+            method: 'GET',
+            headers: {
+                Accept: 'application/json',
+                'User-Agent': 'MyReactNativeApp/1.0',
+            },
+        },
+    );
+
+    if (!response.ok) {
+        throw new Error(`Unable to fetch address: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data?.display_name || '';
+};

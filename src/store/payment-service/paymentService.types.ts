@@ -23,6 +23,12 @@ export type Employee = {
 
 export type Denomination = { value: number; count: number };
 
+export type PaymentServiceLocation = {
+    latitude: number;
+    longitude: number;
+    fullAddress: string;
+};
+
 export type Review = {
     employee: Employee;
     denominations: Denomination[];
@@ -51,7 +57,9 @@ export type PaymentServiceState = {
     denominations: Denomination[];
     review: Review | null;
     verification: PaymentServiceVerification | null;
+    location: PaymentServiceLocation | null;
     setEmployee: (employee: Employee) => void;
+    setLocation: (location: PaymentServiceLocation) => void;
     setDenomination: (value: number, count: number) => void;
     clearDenominations: () => void;
     setVerification: (verification: PaymentServiceVerification) => void;

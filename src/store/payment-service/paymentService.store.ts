@@ -15,6 +15,7 @@ const initialState = () => ({
     denominations: [],
     review: null,
     verification: null,
+    location: null,
 });
 
 /** In-memory payment draft, cleared when the user confirms leaving. */
@@ -22,7 +23,13 @@ export const usePaymentServiceStore = create<PaymentServiceState>((set) => ({
     ...initialState(),
     setDepositAmount: (depositAmount) =>
         set({ depositAmount, review: null, verification: null }),
-    setEmployee: (employee) => set({ ...initialState(), employee }),
+    setEmployee: (employee) =>
+        set((state) => ({
+            ...initialState(),
+            employee,
+            location: state.location,
+        })),
+    setLocation: (location) => set({ location }),
     setDenomination: (value, count) =>
         set((state) => {
             if (state.step !== 2 || !Number.isSafeInteger(count) || count < 0)

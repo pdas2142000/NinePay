@@ -40,6 +40,14 @@ const useVerificationViewModel = () => {
             return;
         }
 
+        if (!state.location?.fullAddress) {
+            showToast(
+                'error',
+                'Current location is required. Please go back to Employee Details and allow location access.',
+            );
+            return;
+        }
+
         const denominationJson = Object.fromEntries(
             DENOMINATION_CONFIGS.map(({ value }) => [String(value), 0]),
         ) as Record<string, number>;
@@ -56,6 +64,7 @@ const useVerificationViewModel = () => {
                 requestId: state.verification.requestId,
                 cashAmount: state.review.depositAmount,
                 denominationJson,
+                location: state.location.fullAddress,
             });
 
             const trackDetailsId =

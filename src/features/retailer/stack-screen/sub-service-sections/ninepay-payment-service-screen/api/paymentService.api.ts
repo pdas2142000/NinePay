@@ -24,6 +24,7 @@ export type VerifyOtpRequest = {
     requestId: string;
     cashAmount: number;
     denominationJson: Record<string, number>;
+    location: string;
 };
 
 export type VerifyOtpResponse = {
