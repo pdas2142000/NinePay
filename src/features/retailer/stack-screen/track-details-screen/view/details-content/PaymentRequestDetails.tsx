@@ -103,12 +103,15 @@ const PaymentRequestDetails: React.FC<PaymentRequestDetailsProps> = ({
                     subtitle="Pickup location details"
                     style={styles.np_header_box}
                 />
-                <InfoBox title="Address" value={data.fullAddress ?? '--'} />
+                <InfoBox
+                    title="Address"
+                    value={data.location ?? data.fullAddress ?? '--'}
+                />
                 <View style={styles.np_wrapper_info_box}>
                     <InfoBox title="District" value={data.district ?? '--'} />
                     <InfoBox title="State" value={data.state ?? '--'} />
                 </View>
-                <InfoBox title="Pincode" value={data.pincode ?? '--'} />
+                {/* <InfoBox title="Pincode" value={data.pincode ?? '--'} /> */}
             </View>
 
             {data.denominationJson && (
