@@ -9,6 +9,7 @@ import useHomeViewModel from '../viewmodel/useHomeViewModel';
 import HomeBanner from './home-banner/HomeBanner';
 import { HomeSkeleton } from './HomeSkeleton';
 import OfferCarousel from './offer-carousel/OfferCarousel';
+import HomeWalletQuickActions from './home-wallet-quick-actions/HomeWalletQuickActions';
 
 /**Components */
 import AppFooter from '@comp/app-footer';
@@ -92,6 +93,7 @@ const HomeScreen: React.FC = () => {
                         <HomeBanner />
                     </Animated.View>
                     <View style={styles.np_inner_container}>
+                        <HomeWalletQuickActions />
                         <HomeServices
                             services={serviceCatalogData ?? []}
                             isError={serviceCatalogError}
