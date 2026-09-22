@@ -70,16 +70,12 @@ const HomeWalletQuickActions: React.FC = () => {
                         accessibilityLabel={title}
                     >
                         <LinearGradient
-                            colors={['#070d5bdf', '#252c7be0', '#5557e8e9']}
+                            colors={['#202B7F', '#3B449F', '#5658DE']}
                             locations={[0, 0.58, 1]}
                             start={{ x: 0, y: 0 }}
                             end={{ x: 1, y: 1 }}
                             style={styles.iconBox}
                         >
-                            <View
-                                pointerEvents="none"
-                                style={styles.iconGlow}
-                            />
                             <Icon {...IconProps(20)} fill={colors.np_white} />
                         </LinearGradient>
                         <Text style={styles.actionTitle} numberOfLines={2}>

@@ -24,8 +24,8 @@ export const HomeWalletQuickActionsStyles = StyleSheet.create({
     },
     iconBox: {
         position: 'relative',
-        width: ms(54),
-        height: ms(54),
+        width: ms(60),
+        height: ms(60),
         overflow: 'hidden',
         alignItems: 'center',
         justifyContent: 'center',
@@ -40,21 +40,21 @@ export const HomeWalletQuickActionsStyles = StyleSheet.create({
     },
     iconGlow: {
         position: 'absolute',
-        width: ms(42),
-        height: ms(42),
-        top: ms(-20),
-        right: ms(-14),
-        borderRadius: ms(21),
-        backgroundColor: colors.np_white + '12',
+        width: ms(44),
+        height: ms(44),
+        top: ms(-22),
+        right: ms(-16),
+        borderRadius: ms(22),
+        backgroundColor: colors.np_white + '1A',
     },
-    iconDot: {
+    iconShine: {
         position: 'absolute',
-        width: ms(5),
-        height: ms(5),
-        bottom: ms(9),
-        left: ms(10),
-        borderRadius: ms(3),
-        backgroundColor: colors.np_white + '99',
+        width: ms(12),
+        height: ms(90),
+        top: ms(-15),
+        left: ms(12),
+        backgroundColor: colors.np_white + '0D',
+        transform: [{ rotate: '25deg' }],
     },
     actionTitle: {
         minHeight: ms(30),
@@ -62,8 +62,10 @@ export const HomeWalletQuickActionsStyles = StyleSheet.create({
         marginTop: ms(7),
         color: colors.np_text,
         fontFamily: fonts.Font_600,
-        fontSize: ms(10.5),
+        fontSize: ms(11),
         lineHeight: ms(13),
         textAlign: 'center',
     },
+
+    
 });
