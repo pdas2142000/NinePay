@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useAttachment } from '../api/trackDetails.query';
 import type {
     attachmentDataType,
+    PaymentRequestDetailsResponse,
     WithdrawalDetailsResponse,
 } from '../model/trackDetails.model';
 import type {
@@ -53,6 +54,7 @@ interface UseAttachmentPreviewViewModelParams {
     supportDetails?: SupportTicketDetailsResponse;
     rechargeDetails?: RechargeRequestDetailsResponse;
     withdrawalDetails?: WithdrawalDetailsResponse;
+    paymentRequestDetails?: PaymentRequestDetailsResponse;
 }
 
 /** Owns attachment shaping, download state and preview-modal state. */
@@ -61,6 +63,7 @@ const useAttachmentPreviewViewModel = ({
     supportDetails,
     rechargeDetails,
     withdrawalDetails,
+    paymentRequestDetails,
 }: UseAttachmentPreviewViewModelParams) => {
     const [showModal, setShowModal] = useState(false);
     const [selectedAttachment, setSelectedAttachment] =
@@ -76,6 +79,21 @@ const useAttachmentPreviewViewModel = ({
 
         if (rechargeDetails) {
             return rechargeDetails.documents.map(toDocumentAttachment);
+        }
+
+        if (paymentRequestDetails?.paymentProofUrl) {
+            return [
+                {
+                    attachmentId: 'payment-proof',
+                    fileType: 'image/jpeg',
+                    label: 'IMAGE',
+                    directUrl: paymentRequestDetails.paymentProofUrl,
+                    Icon: PhotoIcon,
+                    size: 18,
+                    fileName: 'Payment Proof',
+                    fileSize: 'Tap to preview',
+                },
+            ];
         }
 
         return (
@@ -103,12 +121,19 @@ const useAttachmentPreviewViewModel = ({
                 };
             }) ?? []
         );
-    }, [rechargeDetails, supportDetails, withdrawalDetails]);
+    }, [
+        paymentRequestDetails,
+        rechargeDetails,
+        supportDetails,
+        withdrawalDetails,
+    ]);
 
     const { data: attachmentLink, isFetching } = useAttachment(
         selectedAttachment?.attachmentId ?? '',
         type,
     );
+
+    const previewLink = selectedAttachment?.directUrl ?? attachmentLink;
 
     useEffect(() => {
         if (!isFetching) setLoadingAttachmentId(null);
@@ -122,7 +147,7 @@ const useAttachmentPreviewViewModel = ({
 
     return {
         attachments,
-        attachmentLink,
+        attachmentLink: previewLink,
         isFetching,
         loadingAttachmentId,
         showModal,

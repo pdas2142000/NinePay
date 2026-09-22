@@ -29,6 +29,7 @@ export interface attachmentDataType {
     attachmentId: string;
     fileType: string;
     label: string;
+    directUrl?: string;
     Icon?: React.ComponentType<any>;
     size?: number;
     fileName: string;
@@ -135,6 +136,7 @@ export interface WithdrawalDetailsProps {
 export interface PaymentRequestDetailsResponse {
     amount: number;
     calculationDetails: PaymentRequestCalculationDetails | null;
+    paymentProofUrl?: string | null;
     clientCode: string;
     clientEmpId: string;
     clientMobileNumber: string;

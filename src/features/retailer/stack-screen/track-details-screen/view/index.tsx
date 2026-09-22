@@ -4,7 +4,6 @@ import React from 'react';
 
 /**Local Import */
 import useTrackDetailsViewModel from '../viewmodel/useTrackDetailsViewModel';
-import useAttachmentPreviewViewModel from '../viewmodel/useAttachmentPreviewViewModel';
 import TrackDetailsSkeleton from './track-details-skeleton/TrackDetailsSkeleton';
 import RechargeDetails from './details-content/RechargeDetails';
 import ServiceRechargeDetails from './details-content/ServiceRechargeDetails';
@@ -33,7 +32,6 @@ import BharatConnectLogo from '@images/bharat-connect/bc_promary.svg';
 /**Styles */
 import { TrackDetailsScreenStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
-import type { RechargeRequestDetailsResponse } from '@features/retailer/shared/model/retailerShared.model';
 
 const TrackDetailsScreen: React.FC = () => {
     const {
@@ -51,7 +49,7 @@ const TrackDetailsScreen: React.FC = () => {
         withdrawalDetailsData,
         paymentRequestDetailsData,
         isDraftStatus,
-        ClickFinalSubmit,
+        handleFinalSubmit,
         getStatusColor,
         backToProfile,
         onBackNavigate,
@@ -59,29 +57,14 @@ const TrackDetailsScreen: React.FC = () => {
         billPaymentData,
         isHistoryDetails,
         complaintData,
-        isComplaintDetails,
         type,
+        isStaticDetailsScreen,
+        showAttachments,
+        showCommercialDetails,
+        attachmentPreview,
         commercialDetails,
         fetchCommercialDetails,
     } = useTrackDetailsViewModel();
-
-    const attachmentPreview = useAttachmentPreviewViewModel({
-        type,
-        supportDetails: supportDetailsData,
-        rechargeDetails:
-            type === 'RECHARGE' && headerType !== 'online'
-                ? (rechargeDetailsData as
-                      | RechargeRequestDetailsResponse
-                      | undefined)
-                : undefined,
-        withdrawalDetails: withdrawalDetailsData,
-    });
-    const isStaticDetailsScreen = isHistoryDetails || isComplaintDetails;
-    const showAttachments =
-        !isStaticDetailsScreen &&
-        type !== 'RECHARGE_HISTORY' &&
-        type !== 'PAYMENT_REQUEST' &&
-        headerType !== 'online';
 
     const detailsContent = (() => {
         switch (type) {
@@ -176,10 +159,7 @@ const TrackDetailsScreen: React.FC = () => {
                         <View style={styles.np_content_wrapper}>
                             {detailsContent}
 
-                            {(type === 'BBPS_HISTORY' ||
-                                (type === 'RECHARGE_HISTORY' &&
-                                    serviceRechargeDetailsData?.status ===
-                                        'SUCCESS')) && (
+                            {showCommercialDetails && (
                                 <DetailsCommercials
                                     details={commercialDetails}
                                     onViewDetails={fetchCommercialDetails}
@@ -292,7 +272,7 @@ const TrackDetailsScreen: React.FC = () => {
                             <Button
                                 {...{
                                     title: 'Final submit',
-                                    onPress: ClickFinalSubmit,
+                                    onPress: handleFinalSubmit,
                                 }}
                             />
                         </View>

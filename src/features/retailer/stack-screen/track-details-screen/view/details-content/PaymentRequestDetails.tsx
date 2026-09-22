@@ -4,6 +4,7 @@ import { Text, View } from 'react-native';
 import InfoBox from '@comp/info-box';
 import PulseButton from '@comp/pulse-button';
 import SectionHeader from '@comp/section-header';
+import DetailsCommercials from '@comp/details-commercials';
 import { formatDate, formatWithCommas, getStatusText } from '@utils';
 import { DENOMINATION_CONFIGS } from '@features/retailer/stack-screen/sub-service-sections/ninepay-payment-service-screen/model/denomination.config';
 
@@ -14,6 +15,48 @@ const PaymentRequestDetails: React.FC<PaymentRequestDetailsProps> = ({
     paymentRequestDetailsData: data,
     getStatusColor,
 }) => {
+    const calculationDetails = data.calculationDetails;
+    const commercialDetails = useMemo(() => {
+        if (!calculationDetails) {
+            return null;
+        }
+
+        return {
+            items: [
+                {
+                    label: 'Gross Amount',
+                    value: calculationDetails.grossAmount,
+                },
+                {
+                    label: 'Commission',
+                    value: calculationDetails.commissionAmount,
+                    hint: `${
+                        calculationDetails.commissionRate
+                    }% ${calculationDetails.commissionType.toLowerCase()}`,
+                },
+                {
+                    label: 'Surcharge',
+                    value: calculationDetails.surchargeAmount,
+                    hint: `${
+                        calculationDetails.surchargeRate
+                    }% ${calculationDetails.surchargeType.toLowerCase()}`,
+                },
+                {
+                    label: 'GST',
+                    value: calculationDetails.gstAmount,
+                    hint: `${calculationDetails.gstRate}% GST`,
+                },
+                {
+                    label: 'TDS',
+                    value: -Math.abs(calculationDetails.tdsAmount),
+                    hint: `${calculationDetails.tdsRate}% TDS`,
+                },
+            ].filter((item) => Number(item.value) !== 0),
+            total: calculationDetails.clientPayableAmount,
+            totalLabel: 'Client Payable Amount',
+        };
+    }, [calculationDetails]);
+
     const denominationRows = useMemo(
         () =>
             DENOMINATION_CONFIGS.map((config) => {
@@ -96,6 +139,10 @@ const PaymentRequestDetails: React.FC<PaymentRequestDetailsProps> = ({
                     />
                 </View>
             </View>
+
+            {data.status === 'SUCCESS' && commercialDetails && (
+                <DetailsCommercials details={commercialDetails} />
+            )}
 
             <View style={styles.np_info_container}>
                 <SectionHeader
