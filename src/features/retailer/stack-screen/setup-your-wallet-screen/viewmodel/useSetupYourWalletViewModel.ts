@@ -509,19 +509,6 @@ const useSetupYourWalletViewModel = () => {
         }
     };
 
-    // useEffect(() => {
-    //     setValue('business_name', 'Pratik Enterprise Pvt. Ltd.');
-    //     setValue('bank_branch_address', 'Park Street Branch');
-    //     setValue('bank_branch_city', 'Kolkata');
-    //     setValue('bank_branch_name', 'Park Street');
-    //     setValue('city', 'Kolkata');
-    //     setValue('district', 'Kolkata');
-    //     setValue('state', 'West Bengal');
-    //     setValue('trade_license_number', 'TL7026KOL4456');
-    //     setValue('pincode', '700038');
-    //     setValue('business_address', '12 Park Street, Kolkata, West Bengal');
-    // }, [setValue]);
-
     /**
      * This is the header content for the wallet setup screen. It changes based on whether the wallet form is filled or not.
      */
@@ -666,3 +653,4 @@ const useSetupYourWalletViewModel = () => {
     };
 };
 export default useSetupYourWalletViewModel;
+
