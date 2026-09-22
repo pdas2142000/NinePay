@@ -12,6 +12,7 @@ export const WalletOptionsStyles = StyleSheet.create({
     np_wallet_options_box: {
         gap: ms(12),
         marginTop: ms(22),
+        flexGrow: 1,
     },
     np_options_list: {
         gap: ms(12),

@@ -98,6 +98,7 @@ const WalletOptionsScreen: React.FC = () => {
                     </View>
                 </View>
                 <AppFooter />
+            </ContentLayout>
                 <ActionModal
                     {...{
                         isModalVisible,
@@ -115,7 +116,6 @@ const WalletOptionsScreen: React.FC = () => {
                         ) : null}
                     </View>
                 </ActionModal>
-            </ContentLayout>
         </>
     );
 };
