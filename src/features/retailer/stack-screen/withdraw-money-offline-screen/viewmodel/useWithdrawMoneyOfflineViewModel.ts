@@ -42,10 +42,12 @@ const useWithdrawMoneyOfflineViewModel = () => {
         });
 
     const bankOptions =
-        bankResponse?.banks.map((bank) => ({
-            id: bank.bankDetailsId,
-            value: bank.bankName,
-        })) ?? [];
+        bankResponse?.banks
+            ?.filter((bank) => bank.approvalStatus === 'APPROVED')
+            .map((bank) => ({
+                id: bank.bankDetailsId,
+                value: bank.bankName,   
+            })) ?? [];
 
     const handleAmountSelect = (item: WithdrawQuickAmount) => {
         setValue('amount', String(item.amount), {

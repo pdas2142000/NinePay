@@ -114,8 +114,6 @@ const useWalletInfoViewModel = () => {
             (a, b) => getTransactionTimestamp(b) - getTransactionTimestamp(a),
         );
 
-    console.log('object', AllTransactions);
-
     /**
      * Wallet Loading
      */
