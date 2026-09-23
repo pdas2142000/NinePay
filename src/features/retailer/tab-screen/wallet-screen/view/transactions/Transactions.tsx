@@ -66,6 +66,7 @@ const Transactions: React.FC<TransactionsProps> = ({
                     keyExtractor={(item, index) =>
                         item.orderId ??
                         item.rechargeRequestId ??
+                        item.withdrawRequestId ??
                         item.transactionId ??
                         index.toString()
                     }
@@ -76,10 +77,14 @@ const Transactions: React.FC<TransactionsProps> = ({
                         const category = `₹${formatWithCommas(
                             item.amount ?? 0,
                         )}`;
-                        const title =
-                            item.orderId ??
-                            item.customeRechargeRequestId ??
-                            'N/A';
+                        const isWithdrawal = item.requestType === 'WITHDRAWAL';
+                        const title = isWithdrawal
+                            ? item.customeWithdrawRequestId ??
+                              item.withdrawRequestId ??
+                              'N/A'
+                            : item.orderId ??
+                              item.customeRechargeRequestId ??
+                              'N/A';
                         const subtitle = formatText(
                             item.paymentMode ?? 'Online Recharge',
                         ).toUpperCase();
@@ -87,18 +92,23 @@ const Transactions: React.FC<TransactionsProps> = ({
                         return (
                             <RequestListCard
                                 category={category}
-                                date={formatDate(item.createdAt, 'Do MMM YYYY')}
+                                date={formatDate(item.updatedAt, 'Do MMM YYYY')}
                                 title={title}
                                 subtitle={subtitle}
                                 status={getStatusText(status)}
                                 statusColor={getStatusColor(status)}
                                 onPress={() =>
                                     navigate('TrackDetailsScreen', {
-                                        id:
-                                            item.rechargeRequestId ??
-                                            item.orderId,
-                                        type: 'RECHARGE',
-                                        headerType: item.orderId
+                                        id: isWithdrawal
+                                            ? item.withdrawRequestId
+                                            : item.rechargeRequestId ??
+                                              item.orderId,
+                                        type: isWithdrawal
+                                            ? 'WITHDRAWAL'
+                                            : 'RECHARGE',
+                                        headerType: isWithdrawal
+                                            ? undefined
+                                            : item.orderId
                                             ? 'online'
                                             : 'manual',
                                     })

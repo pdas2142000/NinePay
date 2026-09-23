@@ -205,10 +205,13 @@ export interface BankAccountResponseType {
 }
 
 export interface MergedTransactionType {
+    requestType?: 'RECHARGE' | 'WITHDRAWAL';
     amount?: number;
     paymentMode?: string;
     transactionId?: string;
     rechargeRequestId?: string;
+    withdrawRequestId?: string;
+    customeWithdrawRequestId?: string;
     isReceiptUploaded?: boolean;
     status?: string | null;
     walletId?: string;

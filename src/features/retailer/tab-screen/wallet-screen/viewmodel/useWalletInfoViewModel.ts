@@ -19,17 +19,17 @@ import {
     usePgTransactionsQuery,
     useRechargeRequestsQuery,
 } from '@features/retailer/shared/api/retailerShared.query';
+import { useWithdrawalRequest } from '@features/retailer/stack-screen/track-request-single-screen/api/trackRequestSingle.query';
 import { transactionHistoryKeys } from '@features/retailer/shared/api/retailerShared.key';
 import { trackRequestKeys } from '@features/retailer/stack-screen/track-request-screen/api/trackRequest.key';
+import type { WithdrawalRequestFilterData } from '@features/retailer/stack-screen/track-request-single-screen/model/trackRequestSingle.model';
+import type { MergedTransactionType } from '../model/wallet.model';
 
-const getTransactionTimestamp = (transaction: {
-    updatedAt?: string;
-    createdAt?: string;
-}) => {
-    const timestamp = new Date(
-        transaction.updatedAt ?? transaction.createdAt ?? 0,
-    ).getTime();
-
+const getTransactionTimestamp = (transaction: { updatedAt?: string }) => {
+    if (!transaction.updatedAt) {
+        return 0;
+    }
+    const timestamp = Date.parse(transaction.updatedAt);
     return Number.isNaN(timestamp) ? 0 : timestamp;
 };
 
@@ -73,8 +73,17 @@ const useWalletInfoViewModel = () => {
         trackRequestKeys.rechargeList(userId ?? ''),
         !!userId,
     );
+    const withdrawalFilterData: WithdrawalRequestFilterData = {
+        startDate: null,
+        endDate: null,
+    };
+    const {
+        data: WithdrawalRequestData,
+        isLoading: withdrawalRequestLoading,
+        refetch: refetchWithdrawalRequest,
+    } = useWithdrawalRequest(userId, 'WITHDRAWAL', '', withdrawalFilterData);
 
-    const AllTransactions = [
+    const AllTransactions: MergedTransactionType[] = [
         ...(PGTransation?.data?.map((item) => ({
             ...item,
             transactionPaymentStatus: [
@@ -87,10 +96,25 @@ const useWalletInfoViewModel = () => {
         ...(RechargeRequestData?.content?.filter(
             (item) => item.status !== 'DRAFT',
         ) ?? []),
-    ].sort(
-        (a, b) =>
-            getTransactionTimestamp(b) - getTransactionTimestamp(a),
-    );
+        ...(WithdrawalRequestData?.pages.flatMap((page) =>
+            page.content.map((item) => ({
+                requestType: 'WITHDRAWAL' as const,
+                amount: item.amount,
+                status: item.status,
+                withdrawRequestId: item.withdrawRequestId,
+                customeWithdrawRequestId: item.customeWithdrawRequestId,
+                createdAt: item.createdAt,
+                updatedAt: item.updatedAt,
+                paymentMode: 'Withdrawal',
+            })),
+        ) ?? []),
+    ]
+        .filter((transaction) => getTransactionTimestamp(transaction) > 0)
+        .sort(
+            (a, b) => getTransactionTimestamp(b) - getTransactionTimestamp(a),
+        );
+
+    console.log('object', AllTransactions);
 
     /**
      * Wallet Loading
@@ -104,6 +128,7 @@ const useWalletInfoViewModel = () => {
         refreshWalletStatus,
         refetchPGTransactionHistory,
         refetchRechargeRequest,
+        refetchWithdrawalRequest,
     ]);
 
     /**
@@ -129,6 +154,7 @@ const useWalletInfoViewModel = () => {
         transactionHistoryLoading: combineLoading(
             transactionHistoryLoading,
             RechargeRequestLoading,
+            withdrawalRequestLoading,
         ),
         transactionHistoryData: AllTransactions,
         dashboardError,
