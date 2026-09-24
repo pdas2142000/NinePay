@@ -24,6 +24,7 @@ import SettlementPolicyIcon from '@svgs/settlement-policy.svg';
 import DocumentIcon from '@svgs/document-fill.svg';
 import BankIcon from '@svgs/dmt.svg';
 import SocialLinksIcon from '@svgs/share.svg';
+import PasswordIcon from '@svgs/password.svg';
 
 /**
  * Styles
@@ -81,6 +82,18 @@ export const AccountMenuData = [
     },
     {
         id: 5,
+        menu: 'Change Password',
+        size: ms(18),
+        icon: PasswordIcon,
+        isLine: true,
+        navIcon: true,
+        type: 'change_password',
+        onClickButton: () => {
+            navigate('ProfileChangePasswordScreen');
+        },
+    },
+    {
+        id: 6,
         menu: 'App Lock',
         size: ms(16),
         icon: LockIcon,

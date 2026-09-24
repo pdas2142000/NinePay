@@ -82,6 +82,7 @@ export type ContentStackParamList = {
     SocialLinksScreen: undefined;
     AccountDetailsScreen: undefined;
     MyCertificatesScreen: undefined;
+    ProfileChangePasswordScreen: undefined;
     PaymentStatusScreen: PaymentStatusParams;
     GatewayWebview: {
         paymentHtml?: string;

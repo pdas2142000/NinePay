@@ -169,6 +169,45 @@
             }
         }
     },
+    "Profile_Change_Password": {
+        "currentPassword": {
+            "label": "Current Password",
+            "placeholder": "enter current password",
+            "validation": {
+                "min": 8
+            },
+            "errors": {
+                "required": "Current password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character"
+            }
+        },
+        "newPassword": {
+            "label": "New Password",
+            "placeholder": "enter new password",
+            "validation": {
+                "min": 8
+            },
+            "errors": {
+                "required": "New password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character"
+            }
+        },
+        "confirmPassword": {
+            "label": "Confirm Password",
+            "placeholder": "confirm new password",
+            "validation": {
+                "min": 8
+            },
+            "errors": {
+                "required": "Confirm password is required",
+                "min": "Password must be at least 8 characters",
+                "valid": "Password must contain uppercase, lowercase, number and special character",
+                "match": "Passwords must match"
+            }
+        }
+    },
     "Set_New_Password": {
         "otp": {
             "label": "OTP",

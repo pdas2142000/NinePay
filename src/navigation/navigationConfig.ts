@@ -74,6 +74,7 @@ import BbpsBillDetailsScreen from '@features/retailer/stack-screen/bbps-service-
 import AccountDetailsScreen from '@features/retailer/stack-screen/account-details-screen/view';
 import MyCertificatesScreen from '@features/retailer/stack-screen/my-certificates-screen/view';
 import RaiseComplaintScreen from '@features/retailer/stack-screen/raise-complaint-screen/view';
+import ProfileChangePasswordScreen from '@features/retailer/stack-screen/profile-change-password-screen/view';
 
 const defaultScreenOptions: NativeStackNavigationOptions = {
     animation: 'simple_push',
@@ -123,6 +124,7 @@ const MainStackScreens = [
     ['SocialLinksScreen', SocialLinksScreen],
     ['AccountDetailsScreen', AccountDetailsScreen],
     ['MyCertificatesScreen', MyCertificatesScreen],
+    ['ProfileChangePasswordScreen', ProfileChangePasswordScreen],
     ['PaymentStatusScreen', PaymentStatusScreen],
     ['GatewayWebview', GatewayWebview],
     ['TransactionHistoryScreen', TransactionHistoryScreen],
