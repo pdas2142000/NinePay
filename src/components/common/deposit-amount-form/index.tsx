@@ -61,6 +61,81 @@ export const formatDepositAmount = (value: string) => {
     return decimal === undefined ? grouped : `${grouped}.${decimal}`;
 };
 
+const belowTwenty = [
+    '',
+    'One',
+    'Two',
+    'Three',
+    'Four',
+    'Five',
+    'Six',
+    'Seven',
+    'Eight',
+    'Nine',
+    'Ten',
+    'Eleven',
+    'Twelve',
+    'Thirteen',
+    'Fourteen',
+    'Fifteen',
+    'Sixteen',
+    'Seventeen',
+    'Eighteen',
+    'Nineteen',
+];
+const tens = [
+    '',
+    '',
+    'Twenty',
+    'Thirty',
+    'Forty',
+    'Fifty',
+    'Sixty',
+    'Seventy',
+    'Eighty',
+    'Ninety',
+];
+
+const belowThousandToWords = (amount: number): string => {
+    if (amount < 20) return belowTwenty[amount];
+    if (amount < 100) {
+        return `${tens[Math.floor(amount / 10)]}${
+            amount % 10 ? ` ${belowTwenty[amount % 10]}` : ''
+        }`;
+    }
+
+    return `${belowTwenty[Math.floor(amount / 100)]} Hundred${
+        amount % 100 ? ` ${belowThousandToWords(amount % 100)}` : ''
+    }`;
+};
+
+export const amountToIndianWords = (amount: number): string => {
+    if (amount === 0) return 'Zero';
+
+    const units: Array<[number, string]> = [
+        [1000000000000000, 'Padma'],
+        [10000000000000, 'Neel'],
+        [100000000000, 'Kharab'],
+        [1000000000, 'Arab'],
+        [10000000, 'Crore'],
+        [100000, 'Lakh'],
+        [1000, 'Thousand'],
+    ];
+    let remaining = amount;
+    const parts: string[] = [];
+
+    units.forEach(([value, label]) => {
+        const count = Math.floor(remaining / value);
+        if (count > 0) {
+            parts.push(`${belowThousandToWords(count)} ${label}`);
+            remaining %= value;
+        }
+    });
+    if (remaining > 0) parts.push(belowThousandToWords(remaining));
+
+    return parts.join(' ');
+};
+
 const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
     // label = 'Enter Amount',
     // quickChoiceLabel = 'Quick Choice',
@@ -78,6 +153,13 @@ const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
     style,
 }) => {
     const displayValue = formatDepositAmount(value);
+    const numericValue = Number(value);
+    const amountInWords =
+        /^\d+$/.test(value) &&
+        Number.isSafeInteger(numericValue) &&
+        numericValue > 0
+            ? `Rupees ${amountToIndianWords(numericValue)} only`
+            : null;
     return (
         <View
             style={[
@@ -86,7 +168,6 @@ const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
                 style,
             ]}
         >
-          
             <View
                 style={[styles.np_amount_wrapper, hasError && styles.np_error]}
             >
@@ -103,13 +184,27 @@ const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
                     scrollEnabled
                     multiline={false}
                     editable={editable}
-                    style={[styles.np_input, displayValue.length > 12 && styles.np_input_large_amount]}
+                    style={[
+                        styles.np_input,
+                        displayValue.length > 12 &&
+                            styles.np_input_large_amount,
+                    ]}
                     onBlur={onBlur}
                     onChangeText={(text) =>
                         onChangeText(sanitizeAmount(text, allowDecimal))
                     }
                 />
             </View>
+            {amountInWords ? (
+                <View style={styles.np_amount_in_words_container}>
+                    <Text
+                        style={styles.np_amount_in_words}
+                        accessibilityLiveRegion="polite"
+                    >
+                        {amountInWords}
+                    </Text>
+                </View>
+            ) : null}
             {errorText || helperText ? (
                 <Text
                     style={[
@@ -135,7 +230,7 @@ const DepositAmountForm: React.FC<DepositAmountFormProps> = ({
                                 onPress={() => onQuickAmountSelect(item)}
                             >
                                 <Text style={styles.np_quick_amount_text}>
-                                                {formatDepositAmount(String(item.amount))}
+                                    {formatDepositAmount(String(item.amount))}
                                 </Text>
                             </Pressable>
                         ))}

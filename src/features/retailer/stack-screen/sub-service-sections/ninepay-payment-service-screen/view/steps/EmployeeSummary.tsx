@@ -11,13 +11,15 @@ const EmployeeSummary: React.FC<{ employee: Employee }> = ({ employee }) => {
     const employeeDetails = [
         { label: 'Shop Name', value: employee.shopName },
         { label: 'Email', value: employee.email },
+        { label: 'Client Code', value: employee.clientCode },
         { label: 'Company Code', value: employee.companyCode },
         { label: 'State', value: employee.stateName },
         { label: 'District', value: employee.districtName },
         { label: 'Pincode', value: employee.pincode },
-        { label: 'Address', value: employee.fullAddress },
         { label: 'Remark', value: employee.remark },
+        { label: 'Address', value: employee.fullAddress },
     ];
+
     return (
         <>
             <SectionHeader

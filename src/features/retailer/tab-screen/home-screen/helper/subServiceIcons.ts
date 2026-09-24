@@ -32,8 +32,8 @@ import SunDirectIcon from '@svgs/sub-services/sun-direct.svg';
 import TataSkyIcon from '@svgs/sub-services/tata-sky.svg';
 import BsnlIcon from '@svgs/sub-services/bsnl.svg';
 import ViIcon from '@svgs/sub-services/vi.svg';
-import JioIcon from '@svgs/sub-services/jio.svg';
-import CocacolaIcon from '@svgs/sub-services/coca-cola.svg';
+import JioIcon from '@svgs/sub-services/jio.svg';   
+import NinepayIcon from '@images/logo.svg';
 
 /**Types */
 import type { CategoryGridItem } from '@comp/category-grid';
@@ -219,9 +219,9 @@ const iconRegistry: Record<string, SubServiceIcon> = {
         icon: JioIcon,
         iconSize: 25,
     },
-    COCA_COLA: {
-        icon: CocacolaIcon,
-        iconSize: 35,
+    NINEPAY_SERVICE: {
+        icon: NinepayIcon,
+        iconSize: 30,
     },
 };
 
