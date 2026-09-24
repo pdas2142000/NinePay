@@ -2,9 +2,6 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
-/**Libraries */
-import LinearGradient from 'react-native-linear-gradient';
-
 /**Local Import */
 import { navigate } from '@navigation/navigationService';
 
@@ -69,15 +66,10 @@ const HomeWalletQuickActions: React.FC = () => {
                         accessibilityRole="button"
                         accessibilityLabel={title}
                     >
-                        <LinearGradient
-                            colors={['#202B7F', '#3B449F', '#5658DE']}
-                            locations={[0, 0.58, 1]}
-                            start={{ x: 0, y: 0 }}
-                            end={{ x: 1, y: 1 }}
-                            style={styles.iconBox}
-                        >
-                            <Icon {...IconProps(20)} fill={colors.np_white} />
-                        </LinearGradient>
+                        <View style={styles.iconBox}>
+                            <Icon {...IconProps(20)} fill={colors.np_primary} />
+                        </View>
+
                         <Text style={styles.actionTitle} numberOfLines={2}>
                             {title}
                         </Text>

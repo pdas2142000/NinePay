@@ -31,12 +31,8 @@ export const HomeWalletQuickActionsStyles = StyleSheet.create({
         justifyContent: 'center',
         borderRadius: ms(16),
         borderWidth: 1,
-        borderColor: colors.np_white + '2E',
-        shadowColor: colors.np_primary_dark,
-        shadowOffset: { width: 0, height: ms(4) },
-        shadowOpacity: 0.12,
-        shadowRadius: ms(4),
-        elevation: 2,
+        backgroundColor: colors.np_primary + '08',
+        borderColor: colors.np_primary + '0D',
     },
     iconGlow: {
         position: 'absolute',
@@ -66,6 +62,4 @@ export const HomeWalletQuickActionsStyles = StyleSheet.create({
         lineHeight: ms(13),
         textAlign: 'center',
     },
-
-    
 });

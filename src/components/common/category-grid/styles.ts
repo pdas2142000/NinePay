@@ -22,9 +22,9 @@ export const CategoryGridStyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: colors.np_primary + '08',
+        borderColor: colors.np_primary + '0D',
         borderRadius: ms(16),
         borderWidth: 1,
-        borderColor: colors.np_primary + '0D',
     },
     np_title: {
         minHeight: ms(30),

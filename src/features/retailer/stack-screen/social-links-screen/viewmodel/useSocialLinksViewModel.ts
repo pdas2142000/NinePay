@@ -57,7 +57,6 @@ const useSocialLinksViewModel = () => {
         return url ? [{ ...channel, url }] : [];
     });
 
-    console.log('links', links);
     const openLink = async (url: string) => {
         if (!/^https?:\/\/[^\s/]+(?:[/?#][^\s]*)?$/i.test(url)) {
             showToast('error', 'This social link is unavailable.');

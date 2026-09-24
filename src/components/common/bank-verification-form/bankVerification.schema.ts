@@ -30,10 +30,6 @@ export const BankDetailsSchemaFields = {
         .string()
         .trim()
         .required(fields.bank_account_name.errors.required)
-        .matches(
-            /^[a-zA-Z0-9&.'()\-\s]+$/,
-            fields.bank_account_name.errors.valid,
-        )
         .min(
             fields.bank_account_name.validation.min,
             fields.bank_account_name.errors.min,
