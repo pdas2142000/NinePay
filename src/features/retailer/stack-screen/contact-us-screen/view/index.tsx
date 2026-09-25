@@ -1,6 +1,9 @@
 /**React Imports */
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Text, View } from 'react-native';
+
+/**Libraries */
+import DeviceInfo from 'react-native-device-info';
 
 /**Local Import */
 import useContactUsViewModel from '../viewmodel/useContactUsViewModel';
@@ -29,6 +32,68 @@ const contactHelperText: Record<string, string> = {
 const ContactUsScreen: React.FC = () => {
     const { scrollY, onScroll, scrollRef, contactOption, handdleClickAction } =
         useContactUsViewModel();
+
+    useEffect(() => {
+        let isMounted = true;
+
+        const logDeviceInformation = async () => {
+            try {
+                const [
+                    deviceName,
+                    uniqueId,
+                    manufacturer,
+                    buildId,
+                    apiLevel,
+                    ipAddress,
+                    carrier,
+                    totalMemory,
+                ] = await Promise.all([
+                    DeviceInfo.getDeviceName(),
+                    DeviceInfo.getUniqueId(),
+                    DeviceInfo.getManufacturer(),
+                    DeviceInfo.getBuildId(),
+                    DeviceInfo.getApiLevel(),
+                    DeviceInfo.getIpAddress(),
+                    DeviceInfo.getCarrier(),
+                    DeviceInfo.getTotalMemory(),
+                ]);
+
+                if (!isMounted) return;
+
+                console.log('[ContactUsScreen] Device information:', {
+                    deviceName,
+                    uniqueId,
+                    manufacturer,
+                    brand: DeviceInfo.getBrand(),
+                    model: DeviceInfo.getModel(),
+                    deviceId: DeviceInfo.getDeviceId(),
+                    systemName: DeviceInfo.getSystemName(),
+                    systemVersion: DeviceInfo.getSystemVersion(),
+                    apiLevel,
+                    buildId,
+                    bundleId: DeviceInfo.getBundleId(),
+                    appVersion: DeviceInfo.getVersion(),
+                    readableAppVersion: DeviceInfo.getReadableVersion(),
+                    ipAddress,
+                    carrier,
+                    totalMemory,
+                    isTablet: DeviceInfo.isTablet(),
+                    hasNotch: DeviceInfo.hasNotch(),
+                });
+            } catch (error) {
+                console.log(
+                    '[ContactUsScreen] Device information error:',
+                    error,
+                );
+            }
+        };
+
+        logDeviceInformation();
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
     return (
         <ContentLayout

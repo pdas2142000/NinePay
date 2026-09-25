@@ -7,6 +7,7 @@ import { navigate } from '@navigation/navigationService';
 
 /**Context */
 import { useToast } from '@store/toast/toast.selector';
+import { useWalletAccessStore } from '@store/wallet/walletAccess.store';
 
 /**Icons */
 import AddMoneyIcon from '@svgs/wallet/add-money.svg';
@@ -26,6 +27,9 @@ type QuickAction = {
 
 const HomeWalletQuickActions: React.FC = () => {
     const { showToast } = useToast();
+    const checkWalletAccess = useWalletAccessStore(
+        (state) => state.checkWalletAccess,
+    );
 
     const actions: QuickAction[] = [
         {
@@ -62,7 +66,10 @@ const HomeWalletQuickActions: React.FC = () => {
                         key={id}
                         activeOpacity={0.8}
                         style={styles.actionItem}
-                        onPress={onPress}
+                        onPress={() => {
+                            if (!checkWalletAccess()) return;
+                            onPress();
+                        }}
                         accessibilityRole="button"
                         accessibilityLabel={title}
                     >
