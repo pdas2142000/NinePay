@@ -7,6 +7,14 @@ export interface LocationData {
     longitude: number;
 }
 
+export interface DeviceLocationInfo {
+    country: string;
+    state: string;
+    city: string;
+    latitude: number;
+    longitude: number;
+}
+
 export const requestLocationPermission = async (): Promise<boolean> => {
     try {
         const permission =
@@ -72,4 +80,69 @@ export const getCurrentAddress = async (
 
     const data = await response.json();
     return data?.display_name || '';
+};
+
+export const getLocationDeviceInfo = async (): Promise<DeviceLocationInfo> => {
+    const fallback: DeviceLocationInfo = {
+        country: '',
+        state: '',
+        city: '',
+        latitude: 0,
+        longitude: 0,
+    };
+
+    try {
+        const hasPermission = await requestLocationPermission();
+
+        if (!hasPermission) {
+            return fallback;
+        }
+
+        const location = await getCurrentLocation();
+
+        if (!location) {
+            return fallback;
+        }
+
+        const response = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${location.latitude}&lon=${location.longitude}&zoom=10&addressdetails=1`,
+            {
+                method: 'GET',
+                headers: {
+                    Accept: 'application/json',
+                    'User-Agent': 'MyReactNativeApp/1.0',
+                },
+            },
+        );
+
+        if (!response.ok) {
+            return {
+                country: '',
+                state: '',
+                city: '',
+                latitude: Number(location.latitude) || 0,
+                longitude: Number(location.longitude) || 0,
+            };
+        }
+
+        const data = await response.json();
+        const address = data?.address ?? {};
+
+        return {
+            country: address.country ?? '',
+            state: address.state ?? address.region ?? '',
+            city:
+                address.city ??
+                address.town ??
+                address.village ??
+                address.county ??
+                address.state_district ??
+                '',
+            latitude: Number(location.latitude) || 0,
+            longitude: Number(location.longitude) || 0,
+        };
+    } catch (error) {
+        console.log('Location device info error:', error);
+        return fallback;
+    }
 };

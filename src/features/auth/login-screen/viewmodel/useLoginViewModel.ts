@@ -1,11 +1,13 @@
 /**React Imports */
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 /** Library*/
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useForm } from 'react-hook-form';
+import DeviceInfo from 'react-native-device-info';
 
 /**Local Import*/
+import { getLocationDeviceInfo } from '@core/media/location.service';
 import { LoginSchema } from '../schema/login.schema';
 import { navigate } from '@navigation/navigationService';
 import { LoginFormValues } from '../model/login.model';
@@ -24,11 +26,21 @@ import { useToast } from '@store/toast/toast.selector';
 const useLoginViewModel = () => {
     const [otpModal, setOtpModal] = useState<boolean>(false); // otp modal state
     const [isFourcedPassword, setIsFourcedPassword] = useState<boolean>(false);
+    const [isLocationLoading, setIsLocationLoading] = useState<boolean>(false);
+    const [deviceInfo, setDeviceInfo] = useState({
+        systemName: '',
+        ipAddress: '',
+        userAgent: {} as any,
+        os: '',
+        deviceType: '',
+    });
+
     const { showToast } = useToast();
     const { setAuthData, clearAuthData } = useAuthOtp();
-    const { login } = useAuth();
-    const submitting = useRef(false);
     const { receivedOtp, startConsent, stopConsent } = useLoginOtpConsent();
+    const { login } = useAuth();
+
+    const submitting = useRef(false);
 
     /**
      * Form hook
@@ -46,6 +58,33 @@ const useLoginViewModel = () => {
     const phoneNumber = watch('userId');
 
     /**
+     * Get device information
+     */
+    useEffect(() => {
+        const getDeviceInfo = async () => {
+            try {
+                const ipAddress = await DeviceInfo.getIpAddress();
+                const systemName = DeviceInfo.getSystemName();
+
+                setDeviceInfo({
+                    systemName,
+                    ipAddress,
+                    userAgent: DeviceInfo.getUserAgent(),
+                    os: DeviceInfo.getSystemVersion(),
+                    deviceType: DeviceInfo.getDeviceType(),
+                });
+            } catch (error) {
+                console.log(
+                    '[ContactUsScreen] Device information error:',
+                    error,
+                );
+            }
+        };
+
+        getDeviceInfo();
+    }, []);
+
+    /**
      * Handle form submit
      */
     const onSubmit = async (data: LoginFormValues) => {
@@ -55,60 +94,99 @@ const useLoginViewModel = () => {
         setIsFourcedPassword(false);
         clearAuthData();
         startConsent();
-        const payload = {
-            username: data.userId.trim().toUpperCase(),
-            password: data.password,
-        };
-        mutate(payload, {
-            onSuccess: async (res) => {
-                try {
-                    const forcedPassword = res?.status === 'FORCE_PASSWORD_CHANGE';
-                    if (forcedPassword || res?.session) {
-                        if (!res?.session || !res?.username) {
-                            stopConsent();
-                            showToast('error', 'Login session was not received. Please try again.');
+
+        try {
+            setIsLocationLoading(true);
+            const locationInfo = await getLocationDeviceInfo();
+            const payload = {
+                username: data.userId.trim().toUpperCase(),
+                password: data.password,
+                deviceInfo: {
+                    ...locationInfo,
+                    ...deviceInfo,
+                },
+            };
+            mutate(payload, {
+                onSuccess: async (res) => {
+                    try {
+                        const forcedPassword =
+                            res?.status === 'FORCE_PASSWORD_CHANGE';
+                        if (forcedPassword || res?.session) {
+                            if (!res?.session || !res?.username) {
+                                stopConsent();
+                                showToast(
+                                    'error',
+                                    'Login session was not received. Please try again.',
+                                );
+                                return;
+                            }
+                            setAuthData({
+                                username: res.username,
+                                sessionId: res.session,
+                                phoneNumber: res.username,
+                                password: data.password,
+                                resendTime: res.resendCooldownSeconds ?? 60,
+                            });
+                            setIsFourcedPassword(forcedPassword);
+                            if (forcedPassword) {
+                                stopConsent();
+                                navigate('ChangePasswordScreen', {
+                                    isFourcedPassword: true,
+                                });
+                            } else {
+                                setOtpModal(true);
+                                showToast(
+                                    'success',
+                                    'Enter the OTP sent to your registered mobile number.',
+                                );
+                            }
                             return;
                         }
-                        setAuthData({
-                            username: res.username,
-                            sessionId: res.session,
-                            phoneNumber: res.username,
-                            password: data.password,
-                            resendTime: res.resendCooldownSeconds ?? 60,
-                        });
-                        setIsFourcedPassword(forcedPassword);
-                        if (forcedPassword) {
+                        if (res?.accessToken) {
                             stopConsent();
-                            navigate('ChangePasswordScreen', { isFourcedPassword: true });
-                        } else {
-                            setOtpModal(true);
-                            showToast('success', 'Enter the OTP sent to your registered mobile number.');
+                            await login({ token: res.accessToken, user: res });
+                            clearAuthData();
+                            return;
                         }
-                        return;
-                    }
-                    if (res?.accessToken) {
                         stopConsent();
-                        await login({ token: res.accessToken, user: res });
-                        clearAuthData();
-                        return;
+                        showToast(
+                            'error',
+                            'Login response did not include an OTP session or login token. Please try again.',
+                        );
+                    } catch {
+                        stopConsent();
+                        showToast(
+                            'error',
+                            'Unable to complete login. Please try again.',
+                        );
+                    } finally {
+                        submitting.current = false;
+                        setIsLocationLoading(false);
                     }
+                },
+                onError: (error) => {
                     stopConsent();
-                    showToast('error', 'Login response did not include an OTP session or login token. Please try again.');
-                } catch {
-                    stopConsent();
-                    showToast('error', 'Unable to complete login. Please try again.');
-                } finally {
                     submitting.current = false;
-                }
-            },
-            onError: (error) => {
-                stopConsent();
-                submitting.current = false;
-                setOtpModal(false);
-                clearAuthData();
-                showToast('error', error?.message ?? 'Login failed. Please check your credentials.');
-            },
-        });
+                    setOtpModal(false);
+                    clearAuthData();
+                    setIsLocationLoading(false);
+                    showToast(
+                        'error',
+                        error?.message ??
+                            'Login failed. Please check your credentials.',
+                    );
+                },
+            });
+        } catch {
+            stopConsent();
+            submitting.current = false;
+            setIsLocationLoading(false);
+            clearAuthData();
+            showToast(
+                'error',
+                'Unable to get your current location. Please try again.',
+            );
+        }
     };
 
     /**
@@ -148,7 +226,7 @@ const useLoginViewModel = () => {
         /** Closes the OTP modal without changing the saved session. */
         onModalClose,
         /** True while the login API request is in progress. */
-        isPending,
+        isPending: isPending || isLocationLoading,
     };
 };
 

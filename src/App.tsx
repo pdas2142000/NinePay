@@ -17,6 +17,7 @@ import { navigationRef } from '@navigation/navigationService';
 import { linking } from '../src/navigation/linking';
 import { useAppViewModel } from './useAppViewModel';
 import { initializeCrashlytics } from '@utils/crashlytics';
+import { requestLocationPermission } from '@core/media/location.service';
 
 /**Context */
 import { useAuthSessionStore } from '@store/auth-session/authSession.store';
@@ -44,6 +45,7 @@ const SupportedApp = () => {
 
     useEffect(() => {
         initializeCrashlytics();
+        void requestLocationPermission();
     }, []);
 
     /** Initializes persisted session and biometric state once without providers. */

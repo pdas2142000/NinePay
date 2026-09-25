@@ -11,6 +11,13 @@ export interface LoginFormValues {
 export interface LoginRequest {
     username: string;
     password: string;
+    deviceInfo?: {
+        country: string;
+        state: string;
+        city: string;
+        latitude: number;
+        longitude: number;
+    };
 }
 export interface ResendFormValues {
     username: string;
