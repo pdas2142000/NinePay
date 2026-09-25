@@ -30,14 +30,27 @@ import {
     useResendOTPQuery,
 } from '../api/otp.query';
 import { getFCMTokenOnly } from '@core/media/notification.service';
+import { getLocationDeviceInfo } from '@core/media/location.service';
 import { ResendFormValues } from '../../login-screen/model/login.model';
 
 /**
  * Handles login OTP verification, resend timing, automatic SMS entry, and
  * device-token registration before completing the authenticated login.
  */
-const useOtpViewModel = ({ isForgotPassword, receivedOtp, externalSmsConsent }: OtpScreenProps) => {
+const useOtpViewModel = ({
+    isForgotPassword,
+    receivedOtp,
+    externalSmsConsent,
+}: OtpScreenProps) => {
     const [fcmToken, SetFcmToken] = useState<string>('');
+    const [isLocationLoading, setIsLocationLoading] = useState<boolean>(false);
+    const [deviceInfo, setDeviceInfo] = useState({
+        systemName: '',
+        ipAddress: '',
+        userAgent: {} as any,
+        os: '',
+        deviceType: '',
+    });
 
     /**
      * Form Hook
@@ -65,6 +78,27 @@ const useOtpViewModel = ({ isForgotPassword, receivedOtp, externalSmsConsent }: 
      */
     const { login } = useAuth();
     const { showToast } = useToast();
+
+    useEffect(() => {
+        const loadDeviceInfo = async () => {
+            try {
+                const ipAddress = await DeviceInfo.getIpAddress();
+                const systemName = DeviceInfo.getSystemName();
+
+                setDeviceInfo({
+                    systemName,
+                    ipAddress,
+                    userAgent: DeviceInfo.getUserAgent(),
+                    os: DeviceInfo.getSystemVersion(),
+                    deviceType: DeviceInfo.getDeviceType(),
+                });
+            } catch (error) {
+                console.log('[OtpScreen] Device information error:', error);
+            }
+        };
+
+        loadDeviceInfo();
+    }, []);
 
     /**
      * OTP Timer
@@ -120,75 +154,91 @@ const useOtpViewModel = ({ isForgotPassword, receivedOtp, externalSmsConsent }: 
     /**
      * Submit Handler
      */
-    const onSubmit = (data: OtpFormValues) => {
-        const payload = {
-            otp: data.otp,
-            session: authData?.sessionId,
-            username: authData?.username,
-        };
+    const onSubmit = async (data: OtpFormValues) => {
+        setIsLocationLoading(true);
 
-        mutate(payload, {
-            onSuccess: async (res) => {
-                if (isForgotPassword) {
-                    return;
-                }
+        try {
+            const locationInfo = await getLocationDeviceInfo();
+            const payload = {
+                otp: data.otp,
+                session: authData?.sessionId,
+                username: authData?.username,
+                deviceInfo: {
+                    ...locationInfo,
+                    ...deviceInfo,
+                },
+            };
 
-                const token = res?.accessToken;
-                const idToken = res?.idToken;
-
-                if (!token) {
-                    showToast(
-                        'error',
-                        'OTP verified, but the login token was not received. Please try again.',
-                    );
-                    return;
-                }
-
-                try {
-                    /**
-                     * Establish the authenticated session first. AppNavigation reacts to
-                     * this token and replaces AuthStack with MainStack immediately.
-                     */
-                    await login({ token, user: res || null });
-                    showToast('success', 'OTP verified successfully');
-                    clearAuthData();
-
-                    /** Device registration is optional and must not block authentication. */
-                    if (!idToken) {
+            mutate(payload, {
+                onSuccess: async (res) => {
+                    if (isForgotPassword) {
                         return;
                     }
 
-                    const decoded = jwtDecode<DecodedUser>(idToken);
+                    const token = res?.accessToken;
+                    const idToken = res?.idToken;
 
-                    const fcmPayload: RegisterDeviceRequest = {
-                        userId: decoded['custom:user_id'],
-                        userType: decoded['cognito:groups']?.[0] || '',
-                        fcmToken,
-                        platform: 'ANDROID',
-                        deviceId: await DeviceInfo.getUniqueId(),
-                        appVersion: DeviceInfo.getVersion(),
-                    };
+                    if (!token) {
+                        showToast(
+                            'error',
+                            'OTP verified, but the login token was not received. Please try again.',
+                        );
+                        return;
+                    }
 
-                    AddFCM(fcmPayload, {
-                        onError: () => undefined,
-                    });
-                } catch (error) {
-                    /** Session is already active; decoding/FCM failures are non-blocking. */
-                    console.warn(
-                        'Post-login device registration failed',
-                        error,
+                    try {
+                        /**
+                         * Establish the authenticated session first. AppNavigation reacts to
+                         * this token and replaces AuthStack with MainStack immediately.
+                         */
+                        await login({ token, user: res || null });
+                        showToast('success', 'OTP verified successfully');
+                        clearAuthData();
+
+                        /** Device registration is optional and must not block authentication. */
+                        if (!idToken) {
+                            return;
+                        }
+
+                        const decoded = jwtDecode<DecodedUser>(idToken);
+
+                        const fcmPayload: RegisterDeviceRequest = {
+                            userId: decoded['custom:user_id'],
+                            userType: decoded['cognito:groups']?.[0] || '',
+                            fcmToken,
+                            platform: 'ANDROID',
+                            deviceId: await DeviceInfo.getUniqueId(),
+                            appVersion: DeviceInfo.getVersion(),
+                        };
+
+                        AddFCM(fcmPayload, {
+                            onError: () => undefined,
+                        });
+                    } catch (error) {
+                        /** Session is already active; decoding/FCM failures are non-blocking. */
+                        console.warn(
+                            'Post-login device registration failed',
+                            error,
+                        );
+                    }
+                },
+
+                onError: (error) => {
+                    showToast(
+                        'error',
+                        error?.message ??
+                            'OTP verification failed. Please try again.',
                     );
-                }
-            },
-
-            onError: (error) => {
-                showToast(
-                    'error',
-                    error?.message ??
-                        'OTP verification failed. Please try again.',
-                );
-            },
-        });
+                },
+            });
+        } catch {
+            showToast(
+                'error',
+                'Unable to get your current location. Please try again.',
+            );
+        } finally {
+            setIsLocationLoading(false);
+        }
     };
 
     /** Automatically fills the OTP when the user consents to reading the SMS. */
@@ -212,7 +262,11 @@ const useOtpViewModel = ({ isForgotPassword, receivedOtp, externalSmsConsent }: 
         /** Requests a new OTP, updates the session, and restarts the timer. */
         handleResendOtp,
         /** True while OTP verification or device registration is running. */
-        isPending: combineLoading(isOtpVerificationPending, isAddFCMPending),
+        isPending: combineLoading(
+            isOtpVerificationPending,
+            isAddFCMPending,
+            isLocationLoading,
+        ),
         /** True while the resend-OTP request is running. */
         isResendPending,
     };

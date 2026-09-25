@@ -53,7 +53,7 @@ const PaymentRequestDetails: React.FC<PaymentRequestDetailsProps> = ({
                 },
             ].filter((item) => Number(item.value) !== 0),
             total: calculationDetails.clientPayableAmount,
-            totalLabel: 'Client Payable Amount',
+            totalLabel: 'Final Payable Amount',
         };
     }, [calculationDetails]);
 
@@ -141,7 +141,13 @@ const PaymentRequestDetails: React.FC<PaymentRequestDetailsProps> = ({
             </View>
 
             {data.status === 'SUCCESS' && commercialDetails && (
-                <DetailsCommercials details={commercialDetails} />
+                <DetailsCommercials
+                    {...{
+                        title: 'Commission and Surcharge',
+                        subtitle: 'View all charges and deductions',
+                        details: commercialDetails,
+                    }}
+                />
             )}
 
             <View style={styles.np_info_container}>

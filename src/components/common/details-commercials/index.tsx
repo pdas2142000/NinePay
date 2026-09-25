@@ -48,11 +48,15 @@ export interface CommercialDetails {
 interface DetailsCommercialsProps {
     details?: CommercialDetails | null;
     onViewDetails?: () => void | Promise<void>;
+    title?: string;
+    subtitle?: string;
 }
 
 const DetailsCommercials: React.FC<DetailsCommercialsProps> = ({
     details,
     onViewDetails,
+    title = 'Commission Breakdown',
+    subtitle = 'View all charges and deductions',
 }) => {
     const [isExpanded, setIsExpanded] = useState(false);
 
@@ -75,11 +79,11 @@ const DetailsCommercials: React.FC<DetailsCommercialsProps> = ({
                     <View style={styles.headerIndicator} />
                     <View style={styles.headerContent}>
                         <Text style={styles.title} numberOfLines={1}>
-                            Commission Breakdown
+                            {title}
                         </Text>
 
                         <Text style={styles.subtitle} numberOfLines={2}>
-                            View all charges and deductions
+                            {subtitle}
                         </Text>
                     </View>
                 </View>
@@ -134,12 +138,6 @@ const DetailsCommercials: React.FC<DetailsCommercialsProps> = ({
                                             <Text style={styles.label}>
                                                 {item.label}
                                             </Text>
-
-                                            {item.hint ? (
-                                                <Text style={styles.hint}>
-                                                    {item.hint}
-                                                </Text>
-                                            ) : null}
                                         </View>
 
                                         <Text style={[styles.value]}>
