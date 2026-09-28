@@ -89,7 +89,7 @@ export type ContentStackParamList = {
         checkoutUrl?: string;
         orderId?: string;
     };
-    WalletHistoryScreen: undefined;
+    WalletTransactionsScreen: undefined;
     HistoryDetailsScreen: HistoryDetailsScreenParams;
     RaiseComplaintScreen: { referenceId?: string } | undefined;
     TopupListScreen: undefined;

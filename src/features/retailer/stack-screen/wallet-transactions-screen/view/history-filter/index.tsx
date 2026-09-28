@@ -5,7 +5,7 @@ import React from 'react';
 /**Local Import */
 import { HistoryFilterBuilder } from '../../builder/history-filter.builder';
 import useHistoryFilterContentViewModel from '../../viewmodel/useHistoryFilterContentViewModel';
-import { HistoryFilterContentProps } from '@features/retailer/stack-screen/wallet-history-screen/model/historyFilter.model';
+import { HistoryFilterContentProps } from '@features/retailer/stack-screen/wallet-transactions-screen/model/historyFilter.model';
 
 /**Components */
 import { DateInputForm, DropdownForm, InputForm } from '@formFields';

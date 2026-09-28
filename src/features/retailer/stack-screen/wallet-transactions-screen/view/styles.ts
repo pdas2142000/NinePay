@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 /**Styles */
 import { colors, fonts, ms } from '@theme';
 
-export const WalletHistoryScreenStyles = StyleSheet.create({
+export const WalletTransactionsScreenStyles = StyleSheet.create({
     np_balance_row: {
         flexDirection: 'row',
         justifyContent: 'space-between',

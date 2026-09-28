@@ -68,12 +68,12 @@ const WalletScreen: React.FC = () => {
                             <WalletInfoCard />
                             <View style={styles.np_info_box}>
                                 <ActionListCard
-                                    title="Wallet History"
+                                    title="Wallet Transactions"
                                     subtitle="View all wallet credits and debits"
                                     onPress={() =>
-                                        navigate('WalletHistoryScreen')
+                                        navigate('WalletTransactionsScreen')
                                     }
-                                    accessibilityLabel="Open wallet history"
+                                    accessibilityLabel="Open wallet transactions"
                                     leading={
                                         <WalletIcon
                                             {...IconProps(19)}

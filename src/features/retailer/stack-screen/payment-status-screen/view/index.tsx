@@ -209,7 +209,9 @@ const PaymentStatusScreen: React.FC = () => {
                                             Icon: WalletIcon,
                                             iconSize: 20,
                                             onClickBanner: () => {
-                                                navigate('WalletHistoryScreen');
+                                                navigate(
+                                                    'WalletTransactionsScreen',
+                                                );
                                             },
                                         }}
                                     /> */}

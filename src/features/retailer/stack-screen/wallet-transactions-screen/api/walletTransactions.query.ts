@@ -2,20 +2,25 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 
 /**Local Import */
-import { TransactionHistoryResponse } from '../model/walletHistory.model';
-import { walletHistoryApi } from './walletHistory.api';
+import { TransactionHistoryResponse } from '../model/walletTransactions.model';
+import { walletTransactionsApi } from './walletTransactions.api';
 import { FilterData } from '../model/historyFilter.model';
-import { walletHistoryKeys } from './walletHistory.key';
+import { walletTransactionsKeys } from './walletTransactions.key';
 
-export const useWalletHistory = (
+export const useWalletTransactions = (
     userId: string,
     search: string,
     filterData: FilterData,
 ) => {
     return useInfiniteQuery<TransactionHistoryResponse>({
-        queryKey: walletHistoryKeys.list(userId, search, filterData),
+        queryKey: walletTransactionsKeys.list(userId, search, filterData),
         queryFn: ({ pageParam }) =>
-            walletHistoryApi(userId, pageParam as number, search, filterData),
+            walletTransactionsApi(
+                userId,
+                pageParam as number,
+                search,
+                filterData,
+            ),
         initialPageParam: 0,
         getNextPageParam: (lastPage) => {
             if (lastPage.isLast) {

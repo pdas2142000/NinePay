@@ -3,7 +3,7 @@ import { View, Text } from 'react-native';
 import React, { useMemo } from 'react';
 
 /**Local Import */
-import useWalletHistoryViewModel from '../viewmodel/useWalletHistoryViewModel';
+import useWalletTransactionsViewModel from '../viewmodel/useWalletTransactionsViewModel';
 import HistorySkeleton from './history-skeleton/HistorySkeleton';
 import { navigate } from '@navigation/navigationService';
 import { formatDate, formatWithCommas, timeFormatter } from '@utils';
@@ -21,10 +21,10 @@ import SearchBar from '@comp/search-bar';
 import RupeeIcon from '@svgs/rupee.svg';
 
 /**Styles */
-import { WalletHistoryScreenStyles as styles } from './styles';
+import { WalletTransactionsScreenStyles as styles } from './styles';
 import { colors, IconProps } from '@theme';
 
-const WalletHistoryScreen: React.FC = () => {
+const WalletTransactionsScreen: React.FC = () => {
     const {
         onScroll,
         scrollRef,
@@ -47,7 +47,7 @@ const WalletHistoryScreen: React.FC = () => {
         searchText,
         setSearchText,
         clearSearch,
-    } = useWalletHistoryViewModel();
+    } = useWalletTransactionsViewModel();
 
     const filterConfig = useMemo(() => {
         if (transactionHistoryLoading || !updatedTransactionHistory) {
@@ -256,4 +256,4 @@ const WalletHistoryScreen: React.FC = () => {
     );
 };
 
-export default WalletHistoryScreen;
+export default WalletTransactionsScreen;

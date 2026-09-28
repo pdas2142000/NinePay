@@ -62,7 +62,7 @@ import TransactionHistoryScreen from '@features/retailer/stack-screen/transactio
 import TrackRequestScreen from '@features/retailer/stack-screen/track-request-screen/view';
 import TrackRequestSingleScreen from '@features/retailer/stack-screen/track-request-single-screen/view';
 import TrackDetailsScreen from '@features/retailer/stack-screen/track-details-screen/view';
-import WalletHistoryScreen from '@features/retailer/stack-screen/wallet-history-screen/view';
+import WalletTransactionsScreen from '@features/retailer/stack-screen/wallet-transactions-screen/view';
 import HistoryDetailsScreen from '@features/retailer/stack-screen/history-details-screen/view';
 import TopupListScreen from '@features/retailer/stack-screen/topup-list-screen/view';
 import NinepayPaymentServiceScreen from '@features/retailer/stack-screen/sub-service-sections/ninepay-payment-service-screen/view';
@@ -128,7 +128,7 @@ const MainStackScreens = [
     ['PaymentStatusScreen', PaymentStatusScreen],
     ['GatewayWebview', GatewayWebview],
     ['TransactionHistoryScreen', TransactionHistoryScreen],
-    ['WalletHistoryScreen', WalletHistoryScreen],
+    ['WalletTransactionsScreen', WalletTransactionsScreen],
     ['HistoryDetailsScreen', HistoryDetailsScreen],
     ['RaiseComplaintScreen', RaiseComplaintScreen],
     ['TopupListScreen', TopupListScreen],

@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
 /**Local Import */
-import { HistoryFilterContentProps } from '@features/retailer/stack-screen/wallet-history-screen/model/historyFilter.model';
+import { HistoryFilterContentProps } from '@features/retailer/stack-screen/wallet-transactions-screen/model/historyFilter.model';
 
 const useHistoryFilterContentViewModel = ({
     setFilterData,

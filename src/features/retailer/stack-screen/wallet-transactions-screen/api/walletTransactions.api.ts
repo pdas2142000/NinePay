@@ -1,10 +1,10 @@
 /**Local Import */
 import { makeRequest } from '@core/network/makeRequest';
-import { TransactionHistoryResponse } from '../model/walletHistory.model';
+import { TransactionHistoryResponse } from '../model/walletTransactions.model';
 import { FilterData } from '../model/historyFilter.model';
 import { formatDate } from '@utils';
 
-export const walletHistoryApi = async (
+export const walletTransactionsApi = async (
     userId: string,
     page: number,
     search: string,
