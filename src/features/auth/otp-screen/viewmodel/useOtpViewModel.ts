@@ -47,7 +47,7 @@ const useOtpViewModel = ({
     const [deviceInfo, setDeviceInfo] = useState({
         systemName: '',
         ipAddress: '',
-        userAgent: {} as any,
+        userAgent: null,
         os: '',
         deviceType: '',
     });
@@ -88,7 +88,8 @@ const useOtpViewModel = ({
                 setDeviceInfo({
                     systemName,
                     ipAddress,
-                    userAgent: DeviceInfo.getUserAgent(),
+                    // userAgent: DeviceInfo.getUserAgent(),
+                    userAgent: null,
                     os: DeviceInfo.getSystemVersion(),
                     deviceType: DeviceInfo.getDeviceType(),
                 });
