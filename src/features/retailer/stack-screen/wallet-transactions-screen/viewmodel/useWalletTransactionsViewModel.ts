@@ -76,7 +76,6 @@ const useWalletTransactionsViewModel = () => {
      */
     const clearFilter = useCallback(() => {
         setFilterData(createDefaultFilterData());
-        setFilterModal(false);
     }, []);
     const clearSearch = useCallback(() => setSearchText(''), []);
 

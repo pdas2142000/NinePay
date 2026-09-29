@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { colors, ms } from '@theme';
+import { ms } from '@theme';
 
 export const FilterBoxStyles = StyleSheet.create({
     np_actions: {
@@ -8,11 +8,9 @@ export const FilterBoxStyles = StyleSheet.create({
         alignItems: 'center',
         gap: ms(8),
     },
-    np_clear_button: {
-        backgroundColor: colors.np_error + '0D',
-        borderColor: colors.np_error + '0D',
-    },
-    np_hidden_action: {
-        opacity: 0,
+    np_active_filter: {
+        position: 'absolute',
+        top: ms(1),
+        right: ms(1),
     },
 });

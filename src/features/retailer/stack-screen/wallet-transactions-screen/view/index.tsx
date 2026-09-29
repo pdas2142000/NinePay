@@ -34,7 +34,7 @@ const WalletTransactionsScreen: React.FC = () => {
         refreshing,
         transactionHistoryLoading,
         transactionHistoryError,
-        updatedTransactionHistory,
+        updatedTransactionHistory, 
         fetchNextPage,
         hasNextPage,
         isFetchingNextPage,
