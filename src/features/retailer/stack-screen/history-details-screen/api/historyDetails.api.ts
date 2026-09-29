@@ -47,7 +47,7 @@ export const getBbpsTransactionHistory = (
     filterData: BbpsHistoryFilterData,
 ): Promise<BbpsTransactionHistoryResponse> =>
     makeRequest<BbpsTransactionHistoryResponse>({
-        service: 'bbps',
+        service: 'wallet',
         method: 'get',
         url: `/api/v1/users/bbps/${userId}/transactions/all`,
         params: {

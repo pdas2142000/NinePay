@@ -11,7 +11,7 @@ export const payBbpsBill = (
     payload: BbpsBillPaymentRequestDto,
 ): Promise<BbpsBillPaymentResponseDto> =>
     makeRequest<BbpsBillPaymentResponseDto, BbpsBillPaymentRequestDto>({
-        service: 'bbps',
+        service: 'wallet',
         method: 'post',
         url: '/api/v1/users/bbps/bill-payment',
         data: payload,

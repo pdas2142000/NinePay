@@ -27,11 +27,11 @@ import ShieldCheckIcon from '@svgs/shield-check.svg';
 import EmailIcon from '@svgs/register/email.svg';
 import CallIcon from '@svgs/register/phone-call.svg';
 import LogoImage from '@images/logo.svg';
+import BbpsAssuredLogo from '@images/bbps_assured.svg';
 
 /**Styles */
 import { PaymentStatusScreenStyles as styles } from './styles';
 import { colors, IconProps, ms } from '@theme';
-import ImageBox from '@comp/image-box';
 
 const PaymentStatusScreen: React.FC = () => {
     const {
@@ -114,9 +114,9 @@ const PaymentStatusScreen: React.FC = () => {
                             </View>
                             {isBbpsPayment ? (
                                 <View style={styles.np_bbps_assured_image_box}>
-                                    <ImageBox
-                                        source={require('@images/bbps_assured.png')}
-                                        resizeMode="contain"
+                                    <BbpsAssuredLogo
+                                        width="100%"
+                                        height="100%"
                                     />
                                 </View>
                             ) : null}

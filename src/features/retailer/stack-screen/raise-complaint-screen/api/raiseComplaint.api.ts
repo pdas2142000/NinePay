@@ -13,7 +13,7 @@ export const registerComplaint = ({
     payload,
 }: RegisterComplaintMutationParams): Promise<RegisterComplaintResponse> =>
     makeRequest<RegisterComplaintResponse, RegisterComplaintPayload>({
-        service: 'bbps',
+        service: 'wallet',
         method: 'post',
         url: `/api/v1/bbps/complaints/${userId}/register`,
         data: payload,

@@ -22,7 +22,7 @@ export const fetchBbpsBill = (
     payload: BbpsFetchBillPayload,
 ): Promise<BbpsFetchBillResponse> =>
     makeRequest<BbpsFetchBillResponse, BbpsFetchBillPayload>({
-        service: 'bbps',
+        service: 'wallet',
         method: 'post',
         url: '/api/v1/users/bbps/bill-fetch',
         data: payload,
