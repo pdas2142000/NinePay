@@ -1,5 +1,5 @@
 /**React Imports */
-import React, { useMemo } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 
 /**Local Import */
@@ -18,6 +18,7 @@ import DataStateWrapper from '@comp/view-state';
 import InternalError from '@comp/internal-error';
 import SectionHeader from '@comp/section-header';
 import SearchBar from '@comp/search-bar';
+import FilterBox from '@comp/filter-box';
 
 /**Styles */
 import { TrackRequestSingleScreenStyles as styles } from './styles';
@@ -73,54 +74,6 @@ const TrackRequestSingleScreen: React.FC = () => {
         refreshing,
         onRefresh,
     } = useTrackRequestSingleScreenViewModel();
-
-    const filterConfig = useMemo(
-        () =>
-            type === 'SUPPORT'
-                ? {
-                      visible: filterModal,
-                      setVisible: setFilterModal,
-                      title: 'Filter Support Requests',
-                      hasActiveFilter,
-                      onClearFilter: clearFilter,
-                      content: (
-                          <SupportRequestFilter
-                              filterData={filterData}
-                              setFilterData={setFilterData}
-                              setFilterModal={setFilterModal}
-                          />
-                      ),
-                  }
-                : type === 'WITHDRAWAL'
-                ? {
-                      visible: filterModal,
-                      setVisible: setFilterModal,
-                      title: 'Filter Withdrawal Requests',
-                      hasActiveFilter: hasActiveWithdrawalFilter,
-                      onClearFilter: clearWithdrawalFilter,
-                      content: (
-                          <WithdrawalRequestFilter
-                              filterData={withdrawalFilterData}
-                              setFilterData={setWithdrawalFilterData}
-                              setFilterModal={setFilterModal}
-                          />
-                      ),
-                  }
-                : undefined,
-        [
-            clearFilter,
-            clearWithdrawalFilter,
-            filterData,
-            filterModal,
-            hasActiveFilter,
-            hasActiveWithdrawalFilter,
-            setFilterData,
-            setFilterModal,
-            setWithdrawalFilterData,
-            type,
-            withdrawalFilterData,
-        ],
-    );
 
     const renderRechargeSection = (
         title: string,
@@ -206,7 +159,36 @@ const TrackRequestSingleScreen: React.FC = () => {
                             style={styles.np_search_bar}
                         />
                     ) : undefined,
-                filterConfig,
+                headerChildren:
+                    type === 'SUPPORT' ? (
+                        <FilterBox
+                            visible={filterModal}
+                            setVisible={setFilterModal}
+                            title="Filter Support Requests"
+                            hasActiveFilter={hasActiveFilter}
+                            onClearFilter={clearFilter}
+                        >
+                            <SupportRequestFilter
+                                filterData={filterData}
+                                setFilterData={setFilterData}
+                                setFilterModal={setFilterModal}
+                            />
+                        </FilterBox>
+                    ) : type === 'WITHDRAWAL' ? (
+                        <FilterBox
+                            visible={filterModal}
+                            setVisible={setFilterModal}
+                            title="Filter Withdrawal Requests"
+                            hasActiveFilter={hasActiveWithdrawalFilter}
+                            onClearFilter={clearWithdrawalFilter}
+                        >
+                            <WithdrawalRequestFilter
+                                filterData={withdrawalFilterData}
+                                setFilterData={setWithdrawalFilterData}
+                                setFilterModal={setFilterModal}
+                            />
+                        </FilterBox>
+                    ) : undefined,
             }}
         >
             <DataStateWrapper

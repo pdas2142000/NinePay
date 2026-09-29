@@ -1,10 +1,11 @@
 /**React Imports */
-import React, { useMemo } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 
 /**Components */
 import { ContentLayout } from '@layout';
 import SearchBar from '@comp/search-bar';
+import FilterBox from '@comp/filter-box';
 import DataStateWrapper from '@comp/view-state';
 import NotFound from '@comp/not-found';
 import BbpsHistoryFilter from './history-filter';
@@ -53,33 +54,21 @@ const HistoryDetailsScreen: React.FC = () => {
     } = useHistoryDetailsViewModel();
     const isPaginatedHistory =
         historyType === 'BBPS' || historyType === 'RECHARGE';
-
-    const filterConfig = useMemo(
-        () => ({
-            visible: filterModal,
-            setVisible: setFilterModal,
-            title: 'Filter',
-            placement: 'headerBottom' as const,
-            hasActiveFilter,
-            onClearFilter: clearFilter,
-            content: (
-                <BbpsHistoryFilter
-                    isRecharge={historyType === 'RECHARGE'}
-                    filterData={filterData}
-                    setFilterData={setFilterData}
-                    setFilterModal={setFilterModal}
-                />
-            ),
-        }),
-        [
-            historyType,
-            clearFilter,
-            filterData,
-            filterModal,
-            hasActiveFilter,
-            setFilterData,
-            setFilterModal,
-        ],
+    const filterBox = (
+        <FilterBox
+            visible={filterModal}
+            setVisible={setFilterModal}
+            title="Filter"
+            hasActiveFilter={hasActiveFilter}
+            onClearFilter={clearFilter}
+        >
+            <BbpsHistoryFilter
+                isRecharge={historyType === 'RECHARGE'}
+                filterData={filterData}
+                setFilterData={setFilterData}
+                setFilterModal={setFilterModal}
+            />
+        </FilterBox>
     );
 
     return (
@@ -99,31 +88,35 @@ const HistoryDetailsScreen: React.FC = () => {
             isScrollWhenLoading={isPaginatedHistory && isLoading}
             headerBottomContent={
                 isPaginatedHistory ? (
-                    <SearchBar
-                        value={searchText}
-                        onChangeText={setSearchText}
-                        onClear={clearSearch}
-                        placeholder={
-                            historyType === 'RECHARGE'
-                                ? 'Mobile number or customer ID'
-                                : 'Search by transaction reference ID'
-                        }
-                        accessibilityLabel={
-                            historyType === 'RECHARGE'
-                                ? 'Mobile number or customer ID'
-                                : 'Search by transaction reference ID'
-                        }
-                        clearAccessibilityLabel="Clear search"
-                        style={styles.np_search_bar}
-                    />
+                    <View style={styles.np_header_actions}>
+                        <SearchBar
+                            value={searchText}
+                            onChangeText={setSearchText}
+                            onClear={clearSearch}
+                            placeholder={
+                                historyType === 'RECHARGE'
+                                    ? 'Mobile number or customer ID'
+                                    : 'Search by transaction reference ID'
+                            }
+                            accessibilityLabel={
+                                historyType === 'RECHARGE'
+                                    ? 'Mobile number or customer ID'
+                                    : 'Search by transaction reference ID'
+                            }
+                            clearAccessibilityLabel="Clear search"
+                            style={styles.np_search_bar}
+                        />
+                        {historyType === 'BBPS' ? filterBox : null}
+                    </View>
                 ) : undefined
             }
-            filterConfig={isPaginatedHistory ? filterConfig : undefined}
             headerChildren={
                 historyType === 'BBPS' ? (
                     <View style={styles.np_image_box}>
                         <BharatConnectLogo width="100%" height="100%" />
                     </View>
+                ) : historyType === 'RECHARGE' ? (
+                    filterBox
                 ) : undefined
             }
         >

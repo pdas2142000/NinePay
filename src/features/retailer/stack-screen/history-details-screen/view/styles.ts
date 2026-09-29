@@ -13,7 +13,13 @@ export const HistoryDetailsScreenStyles = StyleSheet.create({
         paddingTop: ms(10),
     },
     np_image_box: { width: ms(96), height: ms(35) },
+    np_header_actions: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: ms(10),
+    },
     np_search_bar: {
+        flex: 1,
         height: ms(43),
         borderRadius: ms(13),
     },

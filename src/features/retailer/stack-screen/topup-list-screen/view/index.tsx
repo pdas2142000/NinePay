@@ -1,5 +1,5 @@
 /**React Imports */
-import React, { useMemo } from 'react';
+import React from 'react';
 
 /**Local Import */
 import useTopupListViewModel from '../viewmodel/useTopupListViewModel';
@@ -16,6 +16,7 @@ import NotFound from '@comp/not-found';
 import { AnimatedFlatList } from '@comp/animated-list';
 import RequestListCard from '@comp/request-list-card';
 import SearchBar from '@comp/search-bar';
+import FilterBox from '@comp/filter-box';
 
 /**Styles */
 import { TopupListScreenStyles as styles } from './styles';
@@ -59,38 +60,6 @@ const TopupListScreen: React.FC = () => {
         clearSearch,
     } = useTopupListViewModel();
 
-    const filterConfig = useMemo(() => {
-        // ONLINE type ke liye filter hide
-        if (type === 'online') {
-            return undefined;
-        }
-
-        return {
-            visible: filterModal,
-            setVisible: setFilterModal,
-            title: 'Filter',
-            onClearFilter: clearFilter,
-            hasActiveFilter,
-            content: (
-                <TopupFilter
-                    {...{
-                        setFilterData,
-                        setFilterModal,
-                        filterData,
-                    }}
-                />
-            ),
-        };
-    }, [
-        type,
-        filterModal,
-        setFilterModal,
-        setFilterData,
-        filterData,
-        clearFilter,
-        hasActiveFilter,
-    ]);
-
     return (
         <ContentLayout
             {...{
@@ -118,7 +87,22 @@ const TopupListScreen: React.FC = () => {
                         style={styles.np_search_bar}
                     />
                 ),
-                filterConfig,
+                headerChildren:
+                    type !== 'online' ? (
+                        <FilterBox
+                            visible={filterModal}
+                            setVisible={setFilterModal}
+                            title="Filter"
+                            hasActiveFilter={hasActiveFilter}
+                            onClearFilter={clearFilter}
+                        >
+                            <TopupFilter
+                                setFilterData={setFilterData}
+                                setFilterModal={setFilterModal}
+                                filterData={filterData}
+                            />
+                        </FilterBox>
+                    ) : undefined,
             }}
         >
             <DataStateWrapper

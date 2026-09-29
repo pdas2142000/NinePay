@@ -32,7 +32,7 @@ const WalletTransactionsScreen: React.FC = () => {
         scrollY,
         onRefresh,
         refreshing,
-        transactionHistoryLoading,
+        transactionHistoryLoading, 
         transactionHistoryError,
         updatedTransactionHistory, 
         fetchNextPage,
