@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 /*Local Import*/
 import { ContentLayoutStyles as styles } from './styles';
-import { colors, IconProps, ms } from '@theme';
+import { colors, ms } from '@theme';
 
 /**Library*/
 import Animated, { SharedValue, useSharedValue } from 'react-native-reanimated';
@@ -24,10 +24,6 @@ import HomeHeader from '../../../features/retailer/tab-screen/home-screen/view/h
 import Header from '@comp/header';
 import { handleInfiniteScroll } from '@utils';
 import Spinner from '@comp/spinner';
-import IconButton from '@comp/icon-button';
-import FilterIcon from '@svgs/filter.svg';
-import ClearFilterIcon from '@svgs/clear-filter.svg';
-import ActionModal from '@comp/action-modal';
 
 interface ContentLayoutProps {
     scrollRef: RefObject<AnimatedScrollView | null>;
@@ -56,18 +52,7 @@ interface ContentLayoutProps {
     navBackType?: string;
     isNestedBack?: boolean;
     nestedBackHandler?: () => void;
-    filterConfig?: FilterConfig;
 }
-
-type FilterConfig = {
-    visible: boolean;
-    setVisible: (value: boolean) => void;
-    title: string;
-    content: React.ReactNode;
-    hasActiveFilter?: boolean;
-    onClearFilter?: () => void;
-    placement?: 'header' | 'headerBottom';
-};
 
 const ContentLayout: React.FC<ContentLayoutProps> = ({
     scrollRef,
@@ -95,44 +80,18 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     navBackType,
     isNestedBack,
     nestedBackHandler,
-    filterConfig,
 }) => {
     const insets = useSafeAreaInsets();
     const defaultScrollY = useSharedValue(0);
     const refreshOffset =
         refreshControlOffset ?? (isHomeHeader ? insets.top + ms(20) : 0);
-    const filterActions = filterConfig ? (
-        <>
-            <IconButton onPress={() => filterConfig.setVisible(true)}>
-                <FilterIcon {...IconProps(17)} fill={colors.np_primary} />
-            </IconButton>
-
-            {filterConfig.hasActiveFilter && (
-                <IconButton
-                    onPress={filterConfig.onClearFilter}
-                    btnStyles={styles.np_filter_button}
-                >
-                    <ClearFilterIcon
-                        {...IconProps(16)}
-                        fill={colors.np_error + 'E6'}
-                    />
-                </IconButton>
-            )}
-        </>
-    ) : null;
-    const hasHeaderBottomActions =
-        filterConfig?.placement === 'headerBottom' && Boolean(filterActions);
-    const bottomContent =
-        headerBottomContent || hasHeaderBottomActions ? (
-            <View style={styles.np_header_bottom_row}>
-                {headerBottomContent ? (
-                    <View style={styles.np_header_bottom_content}>
-                        {headerBottomContent}
-                    </View>
-                ) : null}
-                {hasHeaderBottomActions ? filterActions : null}
+    const bottomContent = headerBottomContent ? (
+        <View style={styles.np_header_bottom_row}>
+            <View style={styles.np_header_bottom_content}>
+                {headerBottomContent}
             </View>
-        ) : undefined;
+        </View>
+    ) : undefined;
 
     return (
         <View style={[styles.np_container, containerStyle]}>
@@ -147,8 +106,6 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                     nestedBackHandler={nestedBackHandler}
                 >
                     {headerChildren}
-                    {filterConfig?.placement !== 'headerBottom' &&
-                        filterActions}
                 </Header>
             )}
             <Animated.ScrollView
@@ -200,16 +157,6 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
                 >
                     <HomeHeader />
                 </Animated.View>
-            )}
-            {filterConfig && (
-                <ActionModal
-                    isModalVisible={filterConfig.visible}
-                    setIsModalVisible={filterConfig.setVisible}
-                    header={filterConfig.title}
-                    onCloseModal={() => filterConfig.setVisible(false)}
-                >
-                    {filterConfig.content}
-                </ActionModal>
             )}
         </View>
     );

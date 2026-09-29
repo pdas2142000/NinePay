@@ -35,17 +35,15 @@ export const HeaderStyles = StyleSheet.create({
         borderColor: colors.np_primary + '0D',
     },
     np_screen_header_text_box: {
-        // backgroundColor: 'red',
         flex: 1,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
+        minWidth: 0,
     },
     np_screen_header_text: {
         color: colors.np_text,
         fontFamily: fonts.Font_600,
         fontSize: ms(17),
         textTransform: 'capitalize',
+        flexShrink: 1,
     },
     np_screen_header_sub_text: {
         color: colors.np_text + '80',
@@ -56,8 +54,11 @@ export const HeaderStyles = StyleSheet.create({
         paddingTop: ms(5),
     },
     np_screen_header_child: {
+        flexShrink: 0,
         flexDirection: 'row',
         alignItems: 'center',
         gap: ms(8),
+        position: 'relative',
+        zIndex: 1,
     },
 });

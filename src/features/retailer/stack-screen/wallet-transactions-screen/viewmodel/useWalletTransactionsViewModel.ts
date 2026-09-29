@@ -18,19 +18,21 @@ import ArrowDownIcon from '@svgs/arrow-down.svg';
 /**Styles */
 import { colors } from '@theme';
 
-const defaultFilterData: FilterData = {
+const createDefaultFilterData = (): FilterData => ({
     minAmount: null,
     maxAmount: null,
     startDate: null,
     endDate: null,
     txnStatus: null,
     txnType: null,
-};
+});
 
 const useWalletTransactionsViewModel = () => {
     const [searchText, setSearchText] = useState('');
     const [filterModal, setFilterModal] = useState<boolean>(false);
-    const [filterData, setFilterData] = useState<FilterData>(defaultFilterData);
+    const [filterData, setFilterData] = useState<FilterData>(
+        createDefaultFilterData,
+    );
 
     const { scrollY, onScroll, scrollRef } = useScrollHandler();
     const { userId } = useAuth();
@@ -72,9 +74,10 @@ const useWalletTransactionsViewModel = () => {
     /**
      * Clear all filters
      */
-    const clearFilter = () => {
-        setFilterData(defaultFilterData);
-    };
+    const clearFilter = useCallback(() => {
+        setFilterData(createDefaultFilterData());
+        setFilterModal(false);
+    }, []);
     const clearSearch = useCallback(() => setSearchText(''), []);
 
     return {

@@ -1,6 +1,6 @@
 /**React Imports */
 import { View, Text } from 'react-native';
-import React, { useMemo } from 'react';
+import React from 'react';
 
 /**Local Import */
 import useWalletTransactionsViewModel from '../viewmodel/useWalletTransactionsViewModel';
@@ -22,7 +22,8 @@ import RupeeIcon from '@svgs/rupee.svg';
 
 /**Styles */
 import { WalletTransactionsScreenStyles as styles } from './styles';
-import { colors, IconProps } from '@theme';
+import { colors, IconProps } from '@core/theme';
+import FilterBox from '@comp/filter-box';
 
 const WalletTransactionsScreen: React.FC = () => {
     const {
@@ -40,7 +41,6 @@ const WalletTransactionsScreen: React.FC = () => {
         hasActiveFilter,
         clearFilter,
         filterModal,
-        // modalOpen,
         setFilterModal,
         filterData,
         setFilterData,
@@ -48,38 +48,6 @@ const WalletTransactionsScreen: React.FC = () => {
         setSearchText,
         clearSearch,
     } = useWalletTransactionsViewModel();
-
-    const filterConfig = useMemo(() => {
-        if (transactionHistoryLoading || !updatedTransactionHistory) {
-            return undefined;
-        }
-        return {
-            visible: filterModal,
-            setVisible: setFilterModal,
-            title: 'Filter',
-            placement: 'header' as const,
-            hasActiveFilter,
-            onClearFilter: clearFilter,
-            content: (
-                <HistoryFilterContent
-                    {...{
-                        setFilterData,
-                        setFilterModal,
-                        filterData,
-                    }}
-                />
-            ),
-        };
-    }, [
-        updatedTransactionHistory,
-        transactionHistoryLoading,
-        filterModal,
-        hasActiveFilter,
-        filterData,
-        clearFilter,
-        setFilterData,
-        setFilterModal,
-    ]);
 
     return (
         <ContentLayout
@@ -108,7 +76,25 @@ const WalletTransactionsScreen: React.FC = () => {
                         style={styles.np_search_bar}
                     />
                 ),
-                filterConfig,
+                headerChildren: (
+                    <FilterBox
+                        {...{
+                            visible: filterModal,
+                            setVisible: setFilterModal,
+                            title: 'Filter',
+                            hasActiveFilter,
+                            onClearFilter: clearFilter,
+                        }}
+                    >
+                        <HistoryFilterContent
+                            {...{
+                                setFilterData,
+                                setFilterModal,
+                                filterData,
+                            }}
+                        />
+                    </FilterBox>
+                ),
             }}
         >
             <DataStateWrapper

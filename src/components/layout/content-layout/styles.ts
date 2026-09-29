@@ -34,10 +34,6 @@ export const ContentLayoutStyles = StyleSheet.create({
         fontSize: ms(14),
         fontFamily: fonts.Font_600,
     },
-    np_filter_button: {
-        backgroundColor: colors.np_error + '0D',
-        borderColor: colors.np_error + '0D',
-    },
     np_header_bottom_row: {
         paddingHorizontal: ms(16),
         paddingBottom: ms(12),
