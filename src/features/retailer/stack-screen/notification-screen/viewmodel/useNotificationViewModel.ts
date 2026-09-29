@@ -14,6 +14,7 @@ import {
     useReadSingleNotification,
 } from '../api/notification.query';
 import { notificationKeys } from '../api/notification.key';
+import { unreadNotificationKeys } from '@features/retailer/shared/api/retailerShared.key';
 
 /**Context */
 import { useToast } from '@store/toast/toast.selector';
@@ -40,6 +41,8 @@ const useNotificationViewModel = () => {
     const { userId } = useAuth();
     const { invalidate } = useInvalidateQueries();
     const { showToast } = useToast();
+    const invalidateUnreadNotificationCount = () =>
+        invalidate(unreadNotificationKeys.count(userId ?? ''));
 
     const {
         data: notification,
@@ -103,9 +106,8 @@ const useNotificationViewModel = () => {
                 {
                     onSuccess: async () => {
                         setReadingId(null);
-                        await invalidate(
-                            notificationKeys.list(userId ?? ''),
-                        );
+                        await invalidate(notificationKeys.list(userId ?? ''));
+                        await invalidateUnreadNotificationCount();
 
                         setNotificationData(data);
                         setShowModal(true);
@@ -128,6 +130,7 @@ const useNotificationViewModel = () => {
         readAllNotification(userId!, {
             onSuccess: async () => {
                 await invalidate(notificationKeys.list(userId ?? ''));
+                await invalidateUnreadNotificationCount();
             },
         });
     };
@@ -145,6 +148,7 @@ const useNotificationViewModel = () => {
                         res?.message ?? 'Notification deleted successfully .',
                     );
                     await invalidate(notificationKeys.list(userId ?? ''));
+                    await invalidateUnreadNotificationCount();
                     setShowModal(false);
                 },
             },
@@ -155,6 +159,7 @@ const useNotificationViewModel = () => {
         deleteAllNotification(userId!, {
             onSuccess: async () => {
                 await invalidate(notificationKeys.list(userId ?? ''));
+                await invalidateUnreadNotificationCount();
                 showToast('success', 'Notifications cleared successfully.');
                 setShowModal(false);
             },

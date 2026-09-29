@@ -21,6 +21,7 @@ import { usePullToRefresh, useScrollHandler } from '@hooks';
 import messaging from '@react-native-firebase/messaging';
 import DeviceInfo from 'react-native-device-info';
 import { useGetSingleDocument } from '@features/retailer/stack-screen/account-details-screen/api/details.query';
+import { useUnreadNotificationCount } from '@features/retailer/shared/api/retailerShared.query';
 
 /** Main Export */
 const useProfileViewModel = () => {
@@ -43,6 +44,10 @@ const useProfileViewModel = () => {
         refetch: kycRefetch,
         isLoading: kycLoading,
     } = useUserKycDetails(userId);
+    const {
+        data: unreadNotificationData,
+        refetch: refetchUnreadNotificationCount,
+    } = useUnreadNotificationCount(userId);
 
     const profileDocumentId = userKycDetails?.documents?.find(
         (doc) => doc.documentType === 'SELFIE',
@@ -58,6 +63,7 @@ const useProfileViewModel = () => {
         refetchUserProfile,
         kycRefetch,
         profileImageRefetch,
+        refetchUnreadNotificationCount,
     ]);
 
     const userData = {
@@ -111,6 +117,7 @@ const useProfileViewModel = () => {
         profileImage,
         isProfileImageLoading: combineLoading(kycLoading, profileImageLoading),
         appVersion,
+        unreadNotificationCount: unreadNotificationData?.unreadCount ?? 0,
     };
 };
 

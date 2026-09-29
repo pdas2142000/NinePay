@@ -53,6 +53,7 @@ const ProfileScreen: React.FC = () => {
         profileImage,
         isProfileImageLoading,
         appVersion,
+        unreadNotificationCount,
     } = useProfileViewModel();
 
     return (
@@ -205,6 +206,7 @@ const ProfileScreen: React.FC = () => {
                             {...{
                                 Data: AccountMenuData,
                                 title: 'Account',
+                                unreadNotificationCount,
                             }}
                         />
                         <ProfileMenu

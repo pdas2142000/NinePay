@@ -13,9 +13,19 @@ import {
     ServiceWithSubServices,
     SubServiceResponse,
     UserBankAccountsResponse,
+    UnreadNotificationCountResponse,
 } from '../model/retailerShared.model';
 
 type RequestParams = Record<string, unknown>;
+
+export const fetchUnreadNotificationCount = (
+    userId: string,
+): Promise<UnreadNotificationCountResponse> =>
+    makeRequest<UnreadNotificationCountResponse>({
+        service: 'onboard',
+        method: 'get',
+        url: `/api/v1/users/${userId}/notifications/unread-count`,
+    });
 
 export const getUserBankAccounts = (
     userId: string,

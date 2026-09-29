@@ -1,3 +1,7 @@
+export interface UnreadNotificationCountResponse {
+    unreadCount: number;
+}
+
 /** User Bank Account */
 export interface BankAccountItem {
     bankDetailsId: string;

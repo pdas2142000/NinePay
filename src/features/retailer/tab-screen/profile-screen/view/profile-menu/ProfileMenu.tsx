@@ -23,6 +23,7 @@ import { colors, IconProps } from '@theme';
 const ProfileMenu: React.FC<ProfileMenuProps> = ({
     Data,
     title,
+    unreadNotificationCount = 0,
     // setModalType,
     // setIsModalVisible,
 }) => {
@@ -34,6 +35,9 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
             <View style={styles.np_profile_details}>
                 {Data.map((item: AccountMenuItem) => {
                     const Icon = item?.icon;
+                    const showUnreadCount =
+                        item.type === 'notification' &&
+                        unreadNotificationCount > 0;
                     return (
                         <View key={`${item.id}-${item.type}`}>
                             <TouchableOpacity
@@ -41,7 +45,11 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
                                 activeOpacity={0.5}
                                 onPress={item?.onClickButton}
                                 accessibilityRole="button"
-                                accessibilityLabel={item.menu}
+                                accessibilityLabel={
+                                    showUnreadCount
+                                        ? `${item.menu}, ${unreadNotificationCount} unread`
+                                        : item.menu
+                                }
                             >
                                 <View style={styles.np_profile_btn_container}>
                                     <View style={styles.np_menu_icon_box}>
@@ -54,25 +62,39 @@ const ProfileMenu: React.FC<ProfileMenuProps> = ({
                                         {item?.menu}
                                     </Text>
                                 </View>
-                                {item?.navIcon && (
-                                    <View style={styles.np_direction_box}>
-                                        <RightIcon
-                                            {...IconProps(15)}
-                                            fill={colors.np_primary}
+                                <View style={styles.np_profile_actions}>
+                                    {showUnreadCount && (
+                                        <View style={styles.np_unread_badge}>
+                                            <Text
+                                                numberOfLines={1}
+                                                style={
+                                                    styles.np_unread_badge_text
+                                                }
+                                            >
+                                                {unreadNotificationCount}
+                                            </Text>
+                                        </View>
+                                    )}
+                                    {item?.navIcon && (
+                                        <View style={styles.np_direction_box}>
+                                            <RightIcon
+                                                {...IconProps(15)}
+                                                fill={colors.np_primary}
+                                            />
+                                        </View>
+                                    )}
+                                    {item?.type === 'app_lock' && (
+                                        <ToggleSwitch
+                                            {...{
+                                                isActive: isBiometricEnabled,
+                                                onToggle: toggleBiometricLock,
+                                                nagativeText: 'Off',
+                                                positiveText: 'On',
+                                                toggleColor: colors.np_primary,
+                                            }}
                                         />
-                                    </View>
-                                )}
-                                {item?.type === 'app_lock' && (
-                                    <ToggleSwitch
-                                        {...{
-                                            isActive: isBiometricEnabled,
-                                            onToggle: toggleBiometricLock,
-                                            nagativeText: 'Off',
-                                            positiveText: 'On',
-                                            toggleColor: colors.np_primary,
-                                        }}
-                                    />
-                                )}
+                                    )}
+                                </View>
                             </TouchableOpacity>
                             {item?.isLine && (
                                 <View style={styles.np_profile_line} />

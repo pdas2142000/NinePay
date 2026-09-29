@@ -38,6 +38,7 @@ export interface userDetailsType {
 export type ProfileMenuProps = {
     Data: AccountMenuItem[];
     title: string;
+    unreadNotificationCount?: number;
 };
 
 export interface AccountMenuItem {

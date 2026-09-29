@@ -9,10 +9,12 @@ import { PendingWalletContentProps } from '../../model/home.model';
 
 /**Context */
 import { useWallet } from '@store/wallet/wallet.selector';
+import { useAuth } from '@store/auth-session/authSession.selector';
 // import { useToast } from '@store/toast/toast.selector';
 
 /**Components */
 import AnimateView from '@comp/animate-view';
+import { useUnreadNotificationCount } from '@features/retailer/shared/api/retailerShared.query';
 
 /**Icons */
 // import LanguageIcon from '@svgs/language.svg';
@@ -30,6 +32,10 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
     WalletStatus,
 }) => {
     const { walletDetails } = useWallet();
+    const { userId } = useAuth();
+    const { data: unreadNotificationData } =
+        useUnreadNotificationCount(userId);
+    const unreadNotificationCount = unreadNotificationData?.unreadCount ?? 0;
     // const { showToast } = useToast();
     const status = walletDetails?.walletUserStatus ?? WalletStatus;
 
@@ -97,12 +103,26 @@ const PendingWalletContent: React.FC<PendingWalletContentProps> = ({
                     activeOpacity={0.8}
                     style={styles.np_btn_box}
                     accessibilityRole="button"
-                    accessibilityLabel="Notifications"
+                    accessibilityLabel={
+                        unreadNotificationCount > 0
+                            ? `Notifications, ${unreadNotificationCount} unread`
+                            : 'Notifications'
+                    }
                 >
                     <NotificationIcon
                         {...IconProps(18)}
                         fill={colors.np_white}
                     />
+                    {unreadNotificationCount > 0 && (
+                        <View style={styles.np_notification_badge}>
+                            <Text
+                                numberOfLines={1}
+                                style={styles.np_notification_badge_text}
+                            >
+                                {unreadNotificationCount}
+                            </Text>
+                        </View>
+                    )}
                 </TouchableOpacity>
             </View>
 

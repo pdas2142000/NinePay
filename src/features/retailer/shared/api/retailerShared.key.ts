@@ -1,3 +1,7 @@
+export const unreadNotificationKeys = {
+    count: (userId: string) => ['notification_unread_count', userId] as const,
+};
+
 export const transactionHistoryKeys = {
     list: (userId: string) => ['transaction_history_airpay', userId] as const,
 };

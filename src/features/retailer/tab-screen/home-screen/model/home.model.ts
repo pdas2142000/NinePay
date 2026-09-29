@@ -39,5 +39,6 @@ export interface PendingWalletContentProps {
         | 'PENDING'
         | 'DETAILS_SUBMITTED'
         | 'UNDER_REVIEW'
-        | 'APPROVED';
+        | 'APPROVED'
+        | 'REJECTED';
 }

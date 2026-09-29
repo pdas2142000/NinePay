@@ -10,16 +10,28 @@ import {
     fetchSupportTicket,
     fetchUserKyc,
     fetchServiceCatalog,
+    fetchUnreadNotificationCount,
     getUserBankAccounts,
 } from './retailerShared.api';
-import type { ServiceWithSubServices } from '../model/retailerShared.model';
+import type {
+    ServiceWithSubServices,
+    UnreadNotificationCountResponse,
+} from '../model/retailerShared.model';
 import {
     SERVICE_CATALOG_STALE_TIME_MS,
     serviceCatalogKeys,
+    unreadNotificationKeys,
 } from './retailerShared.key';
 type Params = Record<string, unknown>;
 
 export const BANK_ACCOUNTS_QUERY_KEY = 'userBankAccounts';
+
+export const useUnreadNotificationCount = (userId: string | null) =>
+    useQuery<UnreadNotificationCountResponse>({
+        queryKey: unreadNotificationKeys.count(userId ?? ''),
+        queryFn: () => fetchUnreadNotificationCount(userId!),
+        enabled: Boolean(userId),
+    });
 
 export const useUserBankAccountsQuery = (userId: string, enabled = true) =>
     useQuery({

@@ -33,6 +33,7 @@ import UserImage from '@images/user.svg';
 /**Styles */
 import { colors, IconProps } from '@theme';
 import { useGetSingleDocument } from '@features/retailer/stack-screen/account-details-screen/api/details.query';
+import { useUnreadNotificationCount } from '@features/retailer/shared/api/retailerShared.query';
 
 interface ApprovedWalletContentProps {
     shouldAnimate: boolean;
@@ -55,6 +56,9 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
 
     const { data: profileImage, isLoading: profileImageLoading } =
         useGetSingleDocument(profileDocumentId ?? '');
+    const { data: unreadNotificationData } =
+        useUnreadNotificationCount(userId);
+    const unreadNotificationCount = unreadNotificationData?.unreadCount ?? 0;
 
     const isProfileImageLoading = combineLoading(
         kycLoading,
@@ -100,12 +104,26 @@ const ApprovedWalletContent: React.FC<ApprovedWalletContentProps> = ({
                         style={styles.np_icon_button}
                         onPress={() => navigate('NotificationScreen')}
                         accessibilityRole="button"
-                        accessibilityLabel="Notifications"
+                        accessibilityLabel={
+                            unreadNotificationCount > 0
+                                ? `Notifications, ${unreadNotificationCount} unread`
+                                : 'Notifications'
+                        }
                     >
                         <NotificationIcon
                             {...IconProps(18)}
                             fill={colors.np_white}
                         />
+                        {unreadNotificationCount > 0 && (
+                            <View style={styles.np_notification_badge}>
+                                <Text
+                                    numberOfLines={1}
+                                    style={styles.np_notification_badge_text}
+                                >
+                                    {unreadNotificationCount}
+                                </Text>
+                            </View>
+                        )}
                     </TouchableOpacity>
                 </View>
             </AnimateView>
