@@ -1,6 +1,7 @@
 /**React Imports */
 import React from 'react';
 import { View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 /**Local Import */
 import useTrackRequestViewModel from '../viewmodel/useTrackRequestViewModel';
@@ -19,6 +20,8 @@ import { colors, IconProps } from '@theme';
 import { TrackRequestScreenStyles as styles } from './styles';
 
 const TrackRequestScreen: React.FC = () => {
+    const navigation = useNavigation();
+    const isTabScreen = navigation.getState()?.type === 'tab';
     const { onScroll, scrollRef, scrollY, serviceRequests } =
         useTrackRequestViewModel();
 
@@ -29,7 +32,7 @@ const TrackRequestScreen: React.FC = () => {
             scrollY={scrollY}
             scrollRef={scrollRef}
             contentStyle={styles.np_container}
-            isScreenBack
+            isScreenBack={!isTabScreen}
         >
             <IntroBanner
                 title="Track your requests"

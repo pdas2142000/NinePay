@@ -139,6 +139,7 @@ export type BottomTabParamList = {
     ServicesScreen: undefined;
     WalletScreen: undefined;
     HistoryScreen: undefined;
+    TrackRequestScreen: undefined;
     ProfileScreen: undefined;
 };
 

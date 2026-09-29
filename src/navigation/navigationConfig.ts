@@ -51,6 +51,7 @@ import HistoryIcon from '@svgs/history.svg';
 import HistoryActiveIcon from '@svgs/history-active.svg';
 import ProfileIcon from '@svgs/user.svg';
 import ProfileActiveIcon from '@svgs/user-active.svg';
+import RequestIcon from '@svgs/help-center/ticket.svg';
 import WelcomeScreen from '@features/onboarding/welcome-screen/view';
 import AddMoneyOnline from '@features/retailer/stack-screen/add-money-online-screen/view';
 import VerifyScreen from '@features/auth/register-screen/view/verify-screen';
@@ -185,6 +186,13 @@ export const getTabs = (isDistributor: boolean): BottomScreenType[] => [
         Icon: HistoryIcon,
         ActiveIcon: HistoryActiveIcon,
         size: ms(19),
+    },
+    {
+        name: 'TrackRequestScreen',
+        component: TrackRequestScreen,
+        label: 'Requests',
+        Icon: RequestIcon,
+        size: ms(17),
     },
     {
         name: 'ProfileScreen',
