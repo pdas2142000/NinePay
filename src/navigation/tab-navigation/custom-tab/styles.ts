@@ -2,55 +2,56 @@ import { StyleSheet } from 'react-native';
 import { colors, fonts, ms } from '@theme';
 
 export const customTabStyles = StyleSheet.create({
-    as_tab_bar: {
-        overflow: 'visible',
+    as_main_wrapper: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-around',
         backgroundColor: colors.np_white,
-        boxShadow: '0px -2px 7px rgba(4, 10, 86, 0.06)',
+        height: ms(55),
+        // marginHorizontal: ms(15),
+        // marginBottom: ms(10),
+        // borderRadius: ms(22),
+        paddingHorizontal: ms(5),
+        shadowColor: fonts.Font_500,
+        shadowOffset: {
+            width: 0,
+            height: -4,
+        },
+        shadowOpacity: 0.08,
+        shadowRadius: 10,
+
+        elevation: 15,
     },
-    as_safe_area: {
+    as_content_box: {
         flex: 1,
         justifyContent: 'center',
-        paddingTop: ms(3),
-        backgroundColor: colors.np_white,
-    },
-    as_main_wrapper: {
-        height: ms(54),
-        paddingHorizontal: ms(2),
-        paddingVertical: ms(6),
-        flexDirection: 'row',
         alignItems: 'center',
-        justifyContent: 'center',
-        gap: ms(11),
-        backgroundColor: colors.np_white,
-    },
-    as_tab_button: {
-        height: ms(38),
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'flex-start',
-        paddingHorizontal: ms(4),
-        borderRadius: ms(19),
-        borderWidth: 1,
-        overflow: 'hidden',
-    },
-    as_icon_box: {
-        flexShrink: 0,
-        width: ms(25),
-        height: ms(25),
-        borderRadius: ms(14),
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    as_label_box: {
-        overflow: 'hidden',
-        justifyContent: 'center',
     },
     as_button_text: {
-        marginLeft: ms(5),
-        color: colors.np_primary_dark,
-        fontFamily: fonts.Font_700,
-        fontSize: ms(9.5),
-        lineHeight: ms(12),
-        includeFontPadding: false,
+        fontSize: ms(11),
+        marginTop: ms(4),
+    },
+    as_center_btn_wrapper: {
+        top: -28,
+    },
+    as_center_btn: {
+        width: ms(45),
+        height: ms(45),
+        borderRadius: ms(10),
+        backgroundColor: colors.np_primary,
+        justifyContent: 'center',
+        alignItems: 'center',
+        transform: [{ rotate: '-45deg' }],
+        shadowColor: colors.np_primary,
+        shadowOffset: {
+            width: 0,
+            height: 6,
+        },
+        shadowOpacity: 0.3,
+        shadowRadius: 10,
+        elevation: 8,
+    },
+    as_center_btn_icon: {
+        transform: [{ rotate: '45deg' }],
     },
 });

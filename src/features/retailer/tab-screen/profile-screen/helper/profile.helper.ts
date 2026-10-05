@@ -16,6 +16,7 @@ import LockIcon from '@svgs/lock.svg';
 import ProfileDetailsIcon from '@svgs/user-gear.svg';
 import HelpCenterIcon from '@svgs/user-headset.svg';
 import ContactUsIcon from '@svgs/phone-call.svg';
+import TicketIcon from '@svgs/help-center/ticket.svg';
 import PrivacyPolicyIcon from '@svgs/privacy-policy.svg';
 import RefundIcon from '@svgs/refund.svg';
 import TermsCheckIcon from '@svgs/terms-check.svg';
@@ -117,6 +118,19 @@ export const SupportData = [
     },
     {
         id: 2,
+        menu: 'Track Requests',
+        size: ms(15),
+        icon: TicketIcon,
+        isLine: true,
+        navIcon: true,
+        type: 'track_request',
+        screenName: 'TrackRequestScreen',
+        onClickButton: () => {
+            navigate('TrackRequestScreen');
+        },
+    },
+    {
+        id: 3,
         menu: 'Contact Us',
         size: ms(13),
         icon: ContactUsIcon,
@@ -128,7 +142,7 @@ export const SupportData = [
         },
     },
     {
-        id: 3,
+        id: 4,
         menu: 'Social Media Links',
         size: ms(15),
         icon: SocialLinksIcon,
