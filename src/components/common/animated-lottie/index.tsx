@@ -23,7 +23,7 @@ const AnimatedLottie = forwardRef<LottieView, AnimatedLottieProps>(
                 style={[styles.animation, style]}
             />
         );
-    },
+    }, 
 );
 
 export default AnimatedLottie;

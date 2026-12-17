@@ -81,7 +81,7 @@ const ContentLayout: React.FC<ContentLayoutProps> = ({
     isNestedBack,
     nestedBackHandler,
 }) => {
-    const insets = useSafeAreaInsets();
+    const insets = useSafeAreaInsets(); 
     const defaultScrollY = useSharedValue(0);
     const refreshOffset =
         refreshControlOffset ?? (isHomeHeader ? insets.top + ms(20) : 0);
